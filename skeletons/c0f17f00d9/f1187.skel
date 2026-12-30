@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.{OTHER,Row}
+L23 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.types.star
+L147 sql ( sql`ALTER TABLE delta . `n9` CHANGE COLUMN n186 TYPE INT` )
+L184 sql ( sql`ALTER TABLE delta . `n9` CHANGE COLUMN n186 TYPE INT` )
+L189 val v2185 = sql ( sql`SELECT min ( n186 ) , max ( n186 ) , count ( * ) FROM delta . `n9`` )

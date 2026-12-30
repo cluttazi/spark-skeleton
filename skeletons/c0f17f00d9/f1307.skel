@@ -1,0 +1,14 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.{
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L40 import org.apache.spark.internal.OTHER
+L41 import org.apache.spark.sql.SparkSession
+L42 import org.apache.spark.sql.OTHER.catalog.OTHER
+L354 val v12986 = SparkSession . m933 . sessionState . conf . getConf ( v142 . m2049 )
+L356 if ( v12986 > 0 ) math . max ( 0 , v12987 - v12986 ) else v12987

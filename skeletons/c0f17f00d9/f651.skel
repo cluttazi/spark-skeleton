@@ -1,0 +1,5 @@
+language scala
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.util.OTHER
+L33 import org.apache.spark.SparkConf
+L49 class v7825 ( v82 : SparkConf , v451 : v149 ) extends v7803 ( v82 , v451 )

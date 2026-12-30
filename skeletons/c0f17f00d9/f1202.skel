@@ -1,0 +1,27 @@
+language scala
+L24 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.{Column,OTHER}
+L30 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.functions.star
+L67 val v12003~2 = spark . range ( v12614 ) . map {
+L80 val v12615 = v12616 ( v12003~2 ( "n183" ) , v1014 )
+L81 val v12617 = v12003~2 . groupBy ( "n1886" ) . agg ( v12615 ) . as [ ( String , ( Long , Long , Array [ v1200 ] ) ) ] . collect ( ) . m15 . mapValues ( v36 => v943 . m3992 ( v36 . m2579 ) )
+L89 val v12618 = v12003~2 . select ( "n183" ) . where ( sql`n1886 = "n3842"` ) . as [ Long ] . collect ( )
+L94 val v12619 = v12003~2 . select ( "n183" ) . where ( sql`n1886 = "n3849"` ) . as [ Long ] . collect ( )
+L100 v12620 ( v12617 ( "n3842" ) , v12618 )
+L101 v12620 ( v12617 ( "n3849" ) , v12619 )
+L102 v12003~2 . unpersist ( )
+L133 val v12003~2 = spark . range ( v12614 ) . flatMap {
+L148 val v12615 = v12616 ( v12003~2 ( "n183" ) , v1014 )
+L150 val v12617 = v12003~2 . groupBy ( "n1886" ) . agg ( v12615 , count ( "n183" ) ) . as [ ( String , ( Long , Long , Array [ v1200 ] ) , Long ) ] . collect ( ) . map ( v185 => ( v185 . m3 -> ( v943 . m3992 ( v185 . m4 . m2579 ) , v185 . m2579 ) ) ) . m15
+L159 val v12618 = v12003~2 . select ( "n183" ) . where ( sql`n1886 = "n3842"` ) . distinct ( ) . as [ Long ] . collect ( )
+L165 val v12619 = v12003~2 . select ( "n183" ) . where ( sql`n1886 = "n3849"` ) . distinct ( ) . as [ Long ] . collect ( )
+L172 val v12621 = v12617 ( "n3842" )
+L173 assert ( v12621 . m4 > v12621 . m3 . m434 )
+L174 val v12622 = v12617 ( "n3849" )
+L175 assert ( v12622 . m4 > v12622 . m3 . m434 )
+L177 v12620 ( v12621 . m3 , v12618 )
+L178 v12620 ( v12622 . m3 , v12619 )

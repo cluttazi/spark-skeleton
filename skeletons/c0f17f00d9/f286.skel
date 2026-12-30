@@ -1,0 +1,12 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.SparkConf
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L71 val v2528 = v2529 . m1248 ( spark )
+L72 val v2530 = v2528 . exists {
+L78 assert ( ! v2530 , s1311[digits,letters,space,edge,quote] + s1312[digits,letters,space,edge] + s1313[letters,space] )
+L115 abstract override protected def v82 : SparkConf =
+L116 super . m45 . set ( v142 . m1215 . m71 , "STRICT" )

@@ -1,0 +1,2 @@
+language java
+L401 String v940 = v365 == 0 ? sql`CREATE TABLE` : "n1247~2"

@@ -1,0 +1,28 @@
+language java
+L32 import org.apache.spark.sql.OTHER.catalog.OTHER
+L33 import org.apache.spark.sql.OTHER.catalog.OTHER
+L34 import org.apache.spark.sql.delta.OTHER
+L35 import org.apache.spark.sql.delta.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.catalog.OTHER
+L92 v1797 v165 = v12632 ( v65 )
+L93 v149 v2 = spark ( ) . sessionState ( ) . m197 ( )
+L94 if ( v165 . m1212 ( ) . isDefined ( ) )
+L95 v465 . m4034 ( v165 . m1212 ( ) . get ( ) . m73 ( ) . properties ( ) ) . m143 ( v2 : : v209 )
+L98 return v2
+L104 v2405 v655 = ( v2405 ) spark ( ) . sessionState ( ) . m321 ( ) . catalog ( v2909 [ 0 ] )
+L105 return ( v1797 ) v655 . m309 ( v657 . m91 ( new String [ ] { v2909 [ 1 ] } , v2909 [ INT ] ) )
+L230 v149 v2 = v12740 ( v65 )
+L231 return v12741 ( v840 , v2 )
+L254 private v12742 v12741 ( String v840 , v149 v2 )
+L256 v536 v811 = new v536 ( v2 )
+L257 v165~2 v165 = v811 . load ( v840 )
+L259 v2721~2 . m913 ( v165 instanceof v12743 , s5117[letters,space,edge] + v165 . m313 ( ) )
+L262 int v4798 = ( ( v12743 ) v165 ) . m4035 ( ) . m4036 ( ) . m4037 ( )
+L263 v2721~2 . m4038 ( v5966 ( ) , v4798 , s5118[letters,space] )
+L266 Map < String , String > v366 = new v2367 < > ( v165 . properties ( ) )
+L267 org . apache . m358 . m64~2 v2083 = v165 . m261 ( )
+L272 return new v12742 ( v165 , v366 , v581 , v12744 )
+L277 final v165~2 v165
+L282 v12742 ( v165~2 v165 , Map < String , String > v366 , long v581 , long v12745 )
+L287 this . m324 = v165

@@ -1,0 +1,53 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.storage.{OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.{OTHER,SparkSession}
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.util.OTHER
+L63 val v10498 = spark . conf . getOption ( v140 )
+L64 if ( v1904 ) spark . conf . set ( v140 , "true" ) else spark . conf . unset ( v140 )
+L66 assert ( spark . sessionState . conf . getConf ( v142 . m1965 ) == v1904 )
+L68 if ( ! v1904 ) assert ( ! spark . conf . contains ( v140 ) , s3374[letters,space] )
+L71 v10498 match
+L72 case Some ( v141 ) => spark . conf . set ( v140 , v141 )
+L73 case None => spark . conf . unset ( v140 )
+L91 val v5 = v90 . m49 ( spark , v92 , v1729 )
+L92 assert ( ! spark . sparkContext . m1996 . contains ( v2393 . m3696 ( "n1665" ) ) )
+L95 assert ( v5 . m50 ( ) . m48 ( Seq ( v122 ) , v89 ) == 0 )
+L96 val v10499 = v5 . m60 . m212 [ v8050 ] . m3260 ( v5 . m57 , v5 . m56 ( ) )
+L98 assert ( v10499 . m212 [ v8342 ] . m3354 . m313 . m66 == v10500 , s3375[digits,letters,space] )
+L102 v100 ( v10501 , v5 )
+L118 override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit =
+L119 v441 . add ( v84 )
+L130 ( v10501 , v5 ) =>
+L133 val v84 = v5 . m50 ( )
+L134 assert ( v84 . m46 == 0 )
+L135 assert ( ! v84 . m3404 , s3376[digits,letters,space] )
+L137 v84 . m3697 ( v5707 )
+L138 ( v93 , v84 , v5707 )
+L144 case ( v93 , v84 , _ ) =>
+L145 v1663 . m1324 ( new v10502 [ Long ] { override def v10503 ( ) : Long = spark . m1217 { v10504 . m3698 ( ) assert ( v2063 . await ( INT , v771 . m942 ) , s3377[letters,space] ) v84 . m48 ( Seq ( v8169 ( v1845 = v93 ) ) , v89 ) } } )
+L160 val v2600 = v5 . m60 . read ( v10501 . path ( v10505 ( v365 ) ) , v5 . m56 ( ) ) . map ( v396~2 . m3268 ) . collect {
+L162 assert ( v2600 == Seq ( v93 ) , s3378[letters,space] )
+L178 val v532~2 = v5 . update ( )
+L179 assert ( v532~2 . m65 == INT )
+L180 assert ( v532~2 . m328 . collect ( ) . map ( _ . m76 ) . m34 . m2 == Seq ( s3379[letters] , s3380[letters] ) )
+L193 ( v10501 , v5 ) =>
+L194 val v84 = v5 . m50 ( )
+L196 v84 . m3697 ( v5707 )
+L199 assert ( v84 . m48 ( Seq ( v8169 ( v1845 = s3381[letters] ) ) , v89 ) == 1 )
+L214 val v532~2 = v5 . update ( )
+L215 assert ( v532~2 . m65 == 1 )
+L216 assert ( v532~2 . m328 . collect ( ) . map ( _ . m76 ) . m2 == Seq ( s3381[letters] ) )
+L217 assert ( v5 . m3269 ( ) . exists ( _ . m65 == 1 ) , s3382[letters,space] )
+L224 assert ( v5 . m1303 ( v365 = 1 ) . m296 , s3383[letters,space,backslash] + v10506 ( v10501 ) )
+L233 ( v10501 , v5 ) =>
+L234 val v84 = v5 . m50 ( )
+L236 v84 . m3697 ( v5707 )
+L241 v84 . m48 ( Seq ( v8169 ( v1845 = s3384[letters] ) ) , v89 )
+L256 assert ( v84 . m3699 . isEmpty )

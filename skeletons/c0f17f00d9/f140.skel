@@ -1,0 +1,19 @@
+language scala
+L38 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L39 import org.apache.spark.sql.delta.OTHER.OTHER
+L71 spark . sql ( sql`CREATE TABLE delta . `n9` ( n183 INTEGER ) USING DELTA` + sql`TBLPROPERTIES ( s14[letters] = s14[letters] )` )
+L150 Seq ( ( true , new v1265 ( INT , INT , Set ( "n1526" ) . m166 , Set ( "n1526" ) . m166 ) ) , ( false , new v1265 ( 1 , INT , v422 . m621 ( ) , v422 . m621 ( ) ) ) ) . foreach ( { case ( v1266 , v1267 ) => v1117 ( sql`CREATE TABLE WITH n1526 n1527 : TEMPLATE` ) { v1268 { ( v92 , v277~2 ) => val v88 = if ( v1266 ) { new v228 ( ) . add ( "n1528" , v1269 . m622 ) } else { new v228 ( ) . add ( "n183" , v264~2 ) } val v84 = v1270 ( v277~2 , v92 , v88 ) assert ( v84 . m86 ( v277~2 ) === v88 ) assert ( v84 . m111 ( v277~2 ) . isEmpty ) val v1271 = v1272 ( v84 , v277~2 , v1273 ( ) ) assert ( v1271 . m597 === 0 ) val v1274 = v1275 ( v277~2 , v92 , 0 ) assert ( v1274 . m296 ) val v121~2 = v1265 . m623 ( v1274 . m26 ) assert ( v121~2 . m591 === v1267 . m591 ) assert ( v121~2 . m592 === v1267 . m592 ) assert ( v121~2 . m593 . m624 ( v1267 . m593 ) ) assert ( v121~2 . m595 . m624 ( v1267 . m595 ) ) } } } )
+L188 spark . sql ( sql`ALTER TABLE n1109~2 . `` + v92 + sql`` n1078~2 n1196 n1529 TIMESTAMP_NTZ` )
+L190 spark . sql ( sql`ALTER TABLE n1109~2 . `` + v92 + sql`` SET TBLPROPERTIES ( "n1109~2.n1182.n1526" = "n1184" )` )
+L192 spark . sql ( sql`ALTER TABLE n1109~2 . `` + v92 + sql`` n1078~2 n1196 n1529 TIMESTAMP_NTZ` )
+L320 spark . sql ( sql`ALTER TABLE n1109~2 . `` + v92 + sql`` SET TBLPROPERTIES ( "n1109~2.n1182.n1530" = "n1184" )` )
+L339 spark . sql ( sql`ALTER TABLE n1109~2 . `` + v92 + sql`` SET TBLPROPERTIES ( "n1109~2.n1182.n1531" = "n1184" )` )
+L352 v1276 ( v277~2 , v92 = v92 , v88 = v859 , v672~2 = Map ( "delta.enableTypeWidening" -> "true" ) )
+L392 spark . sql ( sql`CREATE TABLE delta . `n9` ( n183 INT ) USING DELTA` + sql`TBLPROPERTIES ( s935[letters] = "n1184" )` )
+L414 v1276 ( v277~2 , v92 = v92 , v88 = v859 , v672~2 = Map ( "delta.enableVariantShredding" -> "true" ) )
+L455 v1276 ( v277~2 , v92 = v92 , v88 = v859 , v672~2 = Map ( "n1109~2.n1182.n1532" -> "n1184" ) )
+L479 v1276 ( v277~2 , v92 = v92 , v88 = v859 , v672~2 = Map ( s936[letters] -> "n1184" ) )
+L502 v1276 ( v277~2 , v92 = v92 , v88 = v859 , v672~2 = Map ( "n1109~2.n1182.n1532" -> "n1184" , s936[letters] -> "n1184" ) )
+L687 val v90~2 = v90 . m49 ( spark , v1277 )
+L688 v90~2 . update ( )
+L689 v90~2 . m64 . m360

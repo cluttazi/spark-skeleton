@@ -1,0 +1,13 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER=>OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L25 import org.apache.spark.sql.SparkSession
+L26 import org.apache.spark.sql.OTHER.expressions.star
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L34 class v1873 ( override val spark : SparkSession ) extends v1874 ( spark )
+L44 v1875 . m1010 ( v14 , v1514 , spark )
+L58 val v1876 = v1877 ( spark , v90~2 , v90~2 . m223 , v445 = None , v1878 = v1879 , v1880 = Some ( v532~2 . m65 ) )
+L66 v1875 . m1011 ( v1881 , v1876 )
+L79 v1875 . m1010 ( v14 , v1514 , spark )
+L96 override def v1882 ( v1556 : v1883 ) : Boolean = v1750 . m995 ( v1556 . conf ) && ( spark . conf . get ( v142 . m1012 . m71 ) == "true" )

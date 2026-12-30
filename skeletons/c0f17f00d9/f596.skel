@@ -1,0 +1,5 @@
+language scala
+L19 import org.apache.spark.sql.SparkSession
+L20 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table}
+L71 def v7362 ( v165 : Table , spark : SparkSession , v656 : v657 , v5392 : Boolean ) : v711 =
+L78 v7363 . m3005 ( v165 , spark , v656 )

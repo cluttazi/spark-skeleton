@@ -1,0 +1,6 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.delta.OTHER.OTHER
+L30 import org.apache.spark.internal.OTHER
+L31 import org.apache.spark.sql.internal.OTHER
+L52 case class v1844 private [ spark ] ( v1845 : v91 , v1846 : String , v1788 : Map [ String , String ] , v1847 : Option [ Long ] , v1795 : Option [ String ] , v1791 : v1848 , v1792 : v1735 . m1004 )

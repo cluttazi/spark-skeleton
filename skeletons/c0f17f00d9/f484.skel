@@ -1,0 +1,17 @@
+language scala
+L19 import org.apache.spark.sql.delta.{
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.{Row,SparkSession}
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L64 override def v5964 ( v345 : SparkSession ) : Seq [ Row ] =
+L73 v1557 . m375 ( v345 )
+L76 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] = v4408 match
+L79 v5964 ( v345 )
+L86 v5965 ( v165 , v345 , v5966 )
+L107 def v5967 ( spark : SparkSession , v532~2 : v693 , v25~2 : Seq [ v94 ] ) : Seq [ v94 ]
+L119 override def v5967 ( spark : SparkSession , v532~2 : v693 , v25~2 : Seq [ v94 ] ) : Seq [ v94 ] =
+L126 val v5968 : Seq [ v94 ] = v5969 ( spark , v25~2 , v532~2 , v5970 = false )
+L134 ( v5968 ++ v5971 ) . distinct
+L142 override def v5967 ( spark : SparkSession , v532~2 : v693 , v25~2 : Seq [ v94 ] ) : Seq [ v94 ] =
+L161 override def v5967 ( spark : SparkSession , v532~2 : v693 , v25~2 : Seq [ v94 ] ) : Seq [ v94 ] =
+L166 v5969 ( spark , v25~2 , v532~2 , v5970 = false )

@@ -1,0 +1,13 @@
+language scala
+L22 import org.apache.spark.sql.delta.star
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.{Row,SparkSession}
+L27 import org.apache.spark.sql.OTHER.catalog.OTHER
+L28 import org.apache.spark.sql.OTHER.command.OTHER
+L40 def v6496 ( spark : SparkSession , v90~2 : v90 , v445 : Option [ v446~2 ] , v6497 : String , v6498 : v6499 ) : v6500
+L49 override def v1526 ( spark : SparkSession ) : Seq [ Row ] =
+L52 val v6501 = spark . conf . get ( v142 . m2770 )
+L60 val v6500~2 = v6496 ( spark , v90~2 , v445 , v6497 , v6498 )
+L62 val v6502 = v6500~2 . m375 ( v6501 )
+L64 Array . empty [ Row ] ++ v6502 . map ( Row ( _ ) )

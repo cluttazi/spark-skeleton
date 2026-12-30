@@ -1,0 +1,22 @@
+language PY
+L41 import SparkSession
+L42 import DeltaTable
+L45 v168 = s639[letters]
+L46 v169 = "n1121"
+L51 def u2(v170):
+L53   spark.sql(fstring(sql`DROP TABLE IF EXISTS TEMPLATE`, v169))
+L59 spark = SparkSession.builder.appName("n1123").remote(v171.m75("n1122")).getOrCreate()
+L65 u2(spark)
+L70 try:
+L71   DeltaTable.forPath(spark, v168).toDF().show()
+L78 try:
+L79   DeltaTable.forName(spark, v169).toDF().show()
+L88 spark.range(INT).write.format("delta").saveAsTable(v169)
+L89 v172(DeltaTable.forName(spark, v169).toDF(), spark.range(INT))
+L90 v172(spark.read.format("delta").table(v169), spark.range(INT))
+L91 v172(spark.sql(fstring(sql`SELECT * FROM TEMPLATE`, v169)), spark.range(INT))
+L94 spark.range(INT).write.format("delta").save(v168)
+L95 v172(DeltaTable.forPath(spark, v168).toDF(), spark.range(INT))
+L96 v172(spark.read.format("delta").load(v168), spark.range(INT))
+L97 v172(spark.sql(fstring(sql`SELECT * FROM delta . `n9``, v168)), spark.range(INT))
+L100 u2(spark)

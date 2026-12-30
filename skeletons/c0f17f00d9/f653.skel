@@ -1,0 +1,10 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.util.OTHER
+L30 import org.apache.spark.internal.{OTHER,OTHER}
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.sql.OTHER.streaming.OTHER
+L33 import org.apache.spark.sql.types.{DataType,StructType}
+L103 class v7535 [ v185~2 < : v7826 : v7827 : v4852~2 ] ( v345 : SparkSession , v91~2 : String , v7536 : v7536~2 [ v185~2 ] )
+L107 extends v7828 [ v185~2 ] ( v345 , v91~2 ) with v7806

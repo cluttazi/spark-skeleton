@@ -1,0 +1,97 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L29 import org.apache.spark.sql.delta.implicits.star
+L30 import org.apache.spark.sql.delta.schema.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.SparkSession
+L36 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.catalog.OTHER
+L38 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.OTHER.OTHER.star
+L40 import org.apache.spark.sql.types.StructType
+L45 case class v6907 ( v3413 : Seq [ ( v2446 , Seq [ v94 ] ) ] , v318 : Seq [ v94 ] , v6908 : Long = 0 )
+L53 abstract class v3688 ( val spark : SparkSession , override val v90~2 : v90 , val v91~2 : v91 )
+L62 override def v3744 : Seq [ v91 ] = v91~2 : : v96
+L82 case ( v252 , v318 ) =>
+L83 ( v6909 ( v252 ) , v318 )
+L96 val v6910 = v6350 ( v1576 , v1851 )
+L97 val v6911 = v6910 . groupBy ( _ . m114 )
+L98 ( v6912 ( v6911 . m2 ) , v6910 )
+L104 val v6911 = v6913 ( v1576 , v1851 )
+L105 v6914 ( v6912 ( v6911 . m2 ) )
+L112 v6350 ( v1576 , v1851 ) . groupBy ( _ . m114 )
+L119 val v102 = new v278 ( v94~2 . m33 , false , 0 , 1 , v94~2 . m1294 , v6171 ( v94~2 . m76 ) )
+L126 val v122 = v3144 . Map . empty [ String , Any ]
+L127 v94~2 . m1297 . foreach ( v4841 => v122 . put ( v288~2 . m2883 , v4841 ) )
+L128 v94~2 . m1298 . foreach ( v4226~2 => v122 . put ( v4226 . m2884 , v4226~2 ) )
+L132 v122 . put ( v4428 . m2885 , v94~2 . m433 . m2886 ( ) )
+L138 val v6915 = v6564 . m18 ( Map . empty ) . m18 ( v94~2 . m76 , v6847 . m2887 )
+L140 v122 . put ( v4428 . m2888 , v6915 )
+L142 v3746 ( v102 , v122 . m15 )
+L145 private [ v691 ] def v6914 ( v6911 : Seq [ ( v2446 , Seq [ v94 ] ) ] ) : Seq [ v6916 ] =
+L147 val v1505 = spark . sessionState . conf . m1207
+L148 v6911 . map {
+L156 val v1505 = spark . sessionState . conf . m1207
+L157 val v6917 = v494 . map {
+L160 v729~2 ( v6918 , v1088 . m211 , Option ( v1505 ) , v6627 = false ) . eval ( )
+L162 new v6919 ( v6917 )
+L165 override def v494 : StructType = v122 . m272
+L174 new v91 ( v91~2 , v1088 )
+L180 val v6920 = v6921 ( v91~2 . m10 , v6922 = INT )
+L201 def v6923 ( v168 : v91 ) : Option [ v91 ] = Some ( v91~2 )
+L206 abstract class v6567 ( spark : SparkSession , v90~2 : v90 , v91~2 : v91 , v532~2 : v693 ) extends v3688 ( spark , v90~2 , v91~2 )
+L212 override def v365 : Long = v532~2 . m65
+L213 override def v122 : Metadata = v532~2 . m53
+L214 override def v121~2 : v121 = v532~2 . m360
+L215 override def v757 : v91 = v532~2 . m223
+L216 override def v613 : v91 = v532~2 . m57
+L219 protected [ v691 ] def v1866 : Option [ Long ] = v532~2 . m2889
+L220 protected [ v691 ] def v1867 : Option [ Long ] = v532~2 . m1291
+L228 class v6924 ( v532~2 : v532 , v445 : Option [ v446~2 ] ) extends v693
+L231 override val v90~2 : v90 = v532~2 . m194
+L232 override val v365 : Long = v532~2 . m65
+L233 override val v122 : Metadata = v532~2 . m53
+L234 override val v121~2 : v121 = v532~2 . m360
+L235 override val v757 : v91 = v532~2 . m223
+L236 override val v613 : v91 = v532~2 . m57
+L238 override protected [ v691 ] def v1866 : Option [ Long ] = v90~2 . m431 ( v365 , v445 = v445 ) . m2889
+L240 override protected [ v691 ] def v1867 : Option [ Long ] = v90~2 . m431 ( v365 , v445 = v445 ) . m1291
+L258 case class v1861 ( override val spark : SparkSession , override val v90~2 : v90 , override val v91~2 : v91 , v6925 : v693 , v445 : Option [ v446~2 ] , v1576 : Seq [ v855 ] , v3686 : Boolean )
+L266 extends v3688 ( spark , v90~2 , v91~2 )
+L269 def this ( spark : SparkSession , v90~2 : v90 , v91~2 : v91 , v6925 : v532 , v445 : Option [ v446~2 ] , v1576 : Seq [ v855 ] = v96 , v3686 : Boolean = false ) = this ( spark , v90~2 , v91~2 , if ( v3686 ) v6925 else new v6924 ( v6925 , v445 ) , v445 , v1576 , v3686 )
+L291 override def v365 : Long =
+L292 if ( v3686 ) v6925 . m65 else v90~2 . m52 . m65
+L297 override def v122 : Metadata = v6925 . m53
+L298 override def v121~2 : v121 = v6925 . m360
+L299 override def v757 : v91 = v90~2 . m223
+L300 override def v613 : v91 = v90~2 . m57
+L303 spark . sessionState . conf . getConf ( v142 . m2890 )
+L306 private def v6926 : Boolean = spark . conf . get ( v142 . m2891 )
+L313 v90~2 . update ( v4615 = true , v445 = v445 )
+L318 def v6927 : Option [ Long ] = if ( v3686 ) Some ( v6925 . m65 ) else None
+L331 val v6928 = v4475 . m53 . schema
+L332 if ( ! v608 . m1631 ( v6925 . schema , v6928 ) || ! v540 . m2892 ( v4475 . m53 , v6925 . m53 ) )
+L335 throw v1155 . m2893 ( v6925 . schema , v6928 )
+L342 var v2831 = v719 ( v90~2 . m223 . m10 , Some ( "n1109~2" ) ) . m1371
+L343 throw v1155 . m2894 ( v2831 )
+L352 v6929 . m613 ( this . m2001 ++ v1576 ++ v1851 ) . m615
+L356 v6929 . m613 ( v1576 ) . m615 . map ( v100 => v6171 ( v100 . m76 ) . m10 ) . m14
+L363 override def v3036 : Long = v90~2 . m52 . m251
+L367 v185 . m76 == v91~2 && ( if ( v6926 ) { v185 . m194 . m2895 ( v90~2 ) } else { v185 . m194 . m223 == v90~2 . m223 } ) && v185 . m2896 == v6927 && v185 . m2001 == v1576
+L378 if ( v6926 )
+L379 v235 . m2897 ( v91~2 , v90~2 . m1667 , v6927 , v1576 )
+L381 v235 . m2897 ( v91~2 , v90~2 . m223 , v6927 , v1576 )
+L385 protected [ v691 ] def v1866 : Option [ Long ] = v90~2 . m52 . m2889
+L388 protected [ v691 ] def v1867 : Option [ Long ] = v90~2 . m52 . m1291
+L393 def v2188 ( spark : SparkSession , v90~2 : v90 , v445 : Option [ v446~2 ] ) : v1861 = new v1861 ( spark , v90~2 , v90~2 . m223 , v90~2 . m52 , v445 )
+L400 def v2188 ( spark : SparkSession , v90~2 : v90 , v91~2 : v91 , v6925 : v532 , v445 : Option [ v446~2 ] , v1576 : Seq [ v855 ] = v96 , v3686 : Boolean = false ) : v1861
+L408 = new v1861 ( spark , v90~2 , v91~2 , v6925 , v445 , v1576 , v3686 )
+L416 class v3684 ( spark : SparkSession , val v3300 : String , val v318 : Seq [ v94 ] , v90~2 : v90 , v91~2 : v91 , val v532~2 : v693 , val v6930 : Boolean = false )
+L424 extends v6567 ( spark , v90~2 , v91~2 , v532~2 )
+L429 v90 . m1510 ( v494 , v318 . toDF ( spark ) , v1576 ) . as [ v94 ] . collect ( )
+L435 v318 . map ( v112 => v6171 ( v112 . m76 ) . m10 ) . m14
+L439 override lazy val v3036 : Long = v318 . map ( _ . m33 ) . m27

@@ -1,0 +1,10 @@
+language java
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.storage.OTHER
+L26 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L27 import org.apache.spark.sql.types.DataType
+L28 import org.apache.spark.sql.types.StructField
+L29 import org.apache.spark.sql.types.StructType

@@ -1,0 +1,7 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.Metadata
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.util.OTHER.star
+L23 import org.apache.spark.sql.SparkSession
+L89 def v7859 ( spark : SparkSession , v1241 : Long , v3266 : v7860 , v3268 : v7860 ) : Option [ Metadata ] =
+L108 else if ( v489 . m225 . m239 ( v122 ) && ! v7861 && v7862 ( v3268 . m53 ) . m296 && v7862 ( v122 ) . isEmpty && spark . conf . get ( v142 . m3194 ) )

@@ -1,0 +1,103 @@
+language scala
+L27 import org.apache.spark.sql.delta.star
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata}
+L29 import org.apache.spark.sql.delta.catalog.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.convert.{OTHER,OTHER,OTHER}
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L35 import org.apache.spark.sql.delta.util.star
+L36 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L39 import org.apache.spark.SparkContext
+L40 import org.apache.spark.internal.OTHER
+L41 import org.apache.spark.sql.{AnalysisException,Row,SparkSession}
+L42 import org.apache.spark.sql.OTHER.OTHER
+L43 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L44 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L45 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L46 import org.apache.spark.sql.OTHER.command.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L48 import org.apache.spark.sql.types.StructType
+L83 override lazy val v1688 : Map [ String , v5580 ] = Map ( "n2250" -> v5601 . m2427 ( SparkContext . getOrCreate ( ) , s1516[letters,space] ) )
+L98 override def v1526 ( spark : SparkSession ) : Seq [ Row ] =
+L99 val v5602 = v5603 ( spark , v719~2 ) match
+L107 val v2169 = v5604 ( spark , v5602 )
+L108 val v5605 = new v91 ( v176 . m18 ( v5602 . m2428 ) )
+L109 val v90~2 = v90 . m49 ( spark , v5605 )
+L110 val v84 = v90~2 . m50 ( v5602 . m1212 )
+L111 if ( v84 . m46 > - 1 )
+L112 v5606 ( spark , v84 , v5602 , v2169 . m1417~2 )
+L116 v5607 ( v2169 )
+L117 v5608 ( spark , v84 , v5602 , v2169 )
+L122 case v5609 ( v88 ) =>
+L123 v3958 . m2429 ( v88 , sql`CONVERT TO DELTA` )
+L129 private def v5603 ( spark : SparkSession , v719~2 : v719 ) : Option [ v5610 ] =
+L132 val v5611 = spark . sessionState . m321 . m322 . m212 [ v2405 ]
+L136 if ( v3803 ( spark . sessionState . m1156 , v719~2 ) )
+L137 val v3385 = v719~2 . m323 . map ( Array ( _ ) ) . m18 ( spark . sessionState . m321 . m2430 )
+L140 val v656 = v657 . m91 ( v3385 , v719~2 . m324 )
+L141 v5611 . m309 ( v656 ) match
+L179 var v5612 = v446 . copy ( v1094 = Some ( "n1109~2" ) , v88 = new StructType ( ) , v2805 = Seq . empty , v366 = Map . empty , v912 = v446 . m73 . copy ( v5613 = None , v5614 = None , v2915 = None ) )
+L192 v2400 . m337 ( v5612 )
+L193 v5615 ( sql`CONVERT TO DELTA n2251 n1249` )
+L248 private def v5606 ( spark : SparkSession , v84 : v85 , v1285 : v5610 , v5616 : String ) : Unit =
+L259 val v5617 = v84 . m53 . m1193
+L260 val v5618 = v5617 ++ v1338
+L262 if ( v5618 != v5617 )
+L263 if ( v5617 . m23 && v2 . getConf ( v142 . m2431 ) )
+L265 throw v1155 . m2432 ( v1338 , v5617 )
+L267 val v604 = v84 . m53 . copy ( v149~2 = v5618 )
+L270 v84 . m48 ( v604 : : v96 , v908 . m1706~2 ( v1659 = 0 , v494 . map ( _ . fieldNames . m2 ) . m18 ( v96 ) , v760 = false , v446 = v446 . map ( v185 => v185 . m304 . m10 ) , v5616 = Some ( v5616 ) ) )
+L280 v5619 ( v446 . m26 , spark . sessionState . catalog )
+L299 protected def v5620 ( spark : SparkSession , v84 : v85 , v318 : Seq [ v94 ] ) : v110 [ v94 ] =
+L303 val v612~2 = new v612 ( v84 . m194 . m57 , v84 . m194 , v84 . m53 )
+L304 v759 . m2433 ( v84 . m194 , v612~2 , v318 )
+L310 protected def v5621 ( spark : SparkSession , v4852 : v496 , v494 : StructType , v84 : v85 , v102 : v2168 ) : v110 [ v94 ] =
+L318 var v1659 = 0
+L319 v4852 . m2434 . m196 ( v5622 ) . flatMap {
+L320 val v2600 = v285 . map ( v3363 . m2424 ( _ , v84 . m194 . m223 , v102 , v2 , Some ( v494 ) , v176 . m296 ) )
+L329 v1659 + = v5622
+L330 v5620 ( spark , v84 , v2600 )
+L335 v2600 . m350
+L337 v2600 . m350
+L343 protected def v5604 ( spark : SparkSession , v1285 : v5610 ) : v533 =
+L349 v3363 . m2425 ( spark , v1285 . m2428 , v1285 . m1212 , v494 )
+L355 v3363 . m2426 ( spark , v1285 . m2428 , v3362 = None , v760 )
+L373 private def v5608 ( spark : SparkSession , v84 : v85 , v5602 : v5610 , v2169 : v533 ) : Seq [ Row ] = v3717 ( v84 . m194 , "n1109~2.n2252" )
+L379 v84 . m194 . m2435 ( )
+L380 val v3394 = new v91 ( v5602 . m2428 )
+L382 val v5623 = spark . sessionState . m197 ( )
+L384 val v102 = v3394 . m55 ( v5623 )
+L385 val v4852 = v2169 . m2420
+L387 if ( ! v4852 . m2434 . m1526 )
+L388 throw v1155 . m2436 ( v5602 . m2428 )
+L391 val v5624 = v2169 . m272
+L392 val v88 = v2169 . m2422
+L393 val v122 = Metadata ( v87 = v88 . m608 , v2260 = v5624 . fieldNames , v149~2 = v5602 . m284 ++ v2169 . m284 , v4546 = Some ( v480 . m218 ( ) ) )
+L398 v84 . m2437 ( v122 )
+L400 v5625 ( v84 , v2169 )
+L402 val v1659 = v2169 . m250
+L403 val v5626 = v5621 ( spark , v4852 , v5624 , v84 , v102 ) . m1650
+L404 val v5627 = Map [ String , String ] ( "n2250" -> v1659 . m10 )
+L407 v1688 ( "n2250" ) + = v1659
+L408 v5628 ( spark , v1688 )
+L409 val v5629 = v5626 . m1526
+L410 if ( v5629 )
+L411 assert ( v5626 . head . m1295 , s1517[letters,space] )
+L413 v84 . m1976 ( spark , v5626 , Some ( v84 . m360 ) , v5630 ( v1659 , v5602 , v2169 . m1417~2 ) , v5631 , v5627 , v922 = v5629 )
+L422 v4852 . close ( )
+L426 if ( v5602 . m1212 . m296 )
+L427 v5619 ( v5602 . m1212 . m26 , spark . sessionState . catalog )
+L441 protected def v5630 ( v5632 : Long , v5602 : v5610 , v5616 : String ) : v908 . m429~2 =
+L445 v908 . m1706~2 ( v5632 , v494 . map ( _ . fieldNames . m2 ) . m18 ( v96 ) , v760 = v760 && v5633 , v5602 . m1212 . map ( v185 => v185 . m304 . m10 ) , v5616 = Some ( v5616 ) )
+L468 private def v5625 ( v84 : v85 , v2169 : v533 ) : Unit =
+L473 v5634 ( v84 . m53 , v2169 )
+L474 v3261 . m2438 ( v84 . m360 , v760 , v5633 )
+L495 def v5635 ( v90~2 : v90 , v532~2 : v532 , v318 : Seq [ v94 ] ) : v110 [ v94 ] =
+L499 import org.apache.spark.sql.functions.star
+L500 val v5636 = v90~2 . createDataFrame ( v532~2 , v318 ) . groupBy ( input_file_name ( ) ) . agg ( v4948 ( v532~2 . m2439 , v532~2 . m274 ) )
+L504 val v5637 = v5638 ( v90~2 . m223 , v318 )
+L505 v5636 . collect ( ) . m341 . map {
+L506 val v94~2 = v5639 ( v90~2 . m223 , v139 . getString ( 0 ) , v5637 )
+L507 v94~2 . copy ( v523 = v139 . getString ( 1 ) )

@@ -1,0 +1,26 @@
+language scala
+L20 import org.apache.spark.sql.delta.star
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,Row}
+L25 import org.apache.spark.sql.OTHER.expressions.OTHER
+L26 import org.apache.spark.sql.errors.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L28 import org.apache.spark.sql.functions.lit
+L29 import org.apache.spark.sql.types.star
+L54 def v6612 ( v9 : DataFrame ) : Unit = if ( v7060 )
+L56 v8373 ( v9 . withColumn ( "n3144" , lit ( 1 ) ) , v5701 = Seq ( "n1142" ) )
+L58 v8373 ( v9 )
+L61 v6612 ( v49 . m3976 )
+L62 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n1142 TYPE TEMPLATE` )
+L65 v12541 ( v9795 = v8382 ( ) . select ( "n1142" ) , v1692~2 = v49 . m3976 . select ( $ "n1142" . cast ( v49 . m3597 ) ) , v2784 = v49 . m3597 )
+L71 v6612 ( v49 . m3977 )
+L73 v12541 ( v9795 = v8382 ( ) . select ( "n1142" ) , v1692~2 = v49 . m3438 . select ( $ "n1142" . cast ( v49 . m3597 ) ) , v2784 = v49 . m3597 )
+L90 v8373 ( v49 . m3976 . withColumn ( "n3144" , lit ( 1 ) ) , v5701 = Seq ( "n1142" ) )
+L95 val v12540 = sql`ALTER TABLE TEMPLATE CHANGE COLUMN n1142 TYPE TEMPLATE`
+L135 v8373 ( Seq ( 1 , INT ) . toDF ( "n1142" ) . select ( $ "n1142" . cast ( ShortType ) ) )
+L137 sql ( sql`ALTER TABLE TEMPLATE REPLACE COLUMNS ( n1142 INT )` )
+L169 v1927 ( v758 [ v2343 ] { sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE TIMESTAMP_NTZ` ) } , "n3621" , v1731 = Map ( "n4867" -> "n1526" , "n3623" -> v12542 ) )
+L185 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE INT` )
+L204 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE INT` )
+L209 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE INT` )

@@ -1,0 +1,4 @@
+language scala
+L21 import org.apache.spark.sql.delta.{
+L28 import org.apache.spark.sql.DataFrame
+L45 override def v880 ( v881 : String ) : DataFrame = v882 ( v881 )

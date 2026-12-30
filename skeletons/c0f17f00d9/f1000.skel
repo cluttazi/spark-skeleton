@@ -1,0 +1,33 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L23 import org.apache.spark.SparkConf
+L24 import org.apache.spark.sql.DataFrame
+L25 import org.apache.spark.sql.OTHER
+L26 import org.apache.spark.sql.streaming.OTHER
+L43 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L77 protected def v2473 ( v2474 : => DataFrame ) : DataFrame = v2474
+L94 sql ( sql`CREATE TABLE TEMPLATE ( n1142 INT ) USING DELTA` )
+L96 val v9 = v2473
+L97 spark . readStream . format ( "delta" ) . table ( v2328 )
+L102 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v2179~2 { _ => v11737 { Seq ( 1 , INT ) . toDF ( ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v2328 ) } } , v1922 ( ) , v718~2 ( 1 , INT ) , v2179~2 { _ => v11738 ( 1 ) } , v2179~2 { _ => v11739 ( INT ) } )
+L127 val v1913 = v6614 . toDF ( ) . writeStream . format ( "delta" ) . option ( "checkpointLocation" , v114 ) . toTable ( v10211 )
+L133 v1913 . processAllAvailable ( )
+L137 v1913 . processAllAvailable ( )
+L142 val v6004~2 = spark . read . format ( "delta" ) . table ( v10211 )
+L143 v2241 ( v6004~2 . as [ Int ] , 1 )
+L149 v1913 . processAllAvailable ( )
+L153 v2241 ( v6004~2 . as [ Int ] , 1 , INT )
+L158 v1913 . stop ( )
+L171 sql ( sql`CREATE TABLE TEMPLATE ( n1142 INT ) USING DELTA` )
+L175 val v1913 = spark . readStream . format ( "delta" ) . table ( v2328 ) . toDF ( ) . writeStream . format ( "delta" ) . option ( "checkpointLocation" , v114 ) . toTable ( v10211 )
+L183 v1913 . processAllAvailable ( )
+L191 Seq ( 1 ) . toDF ( ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v2328 )
+L193 v1913 . processAllAvailable ( )
+L199 val v6004~2 = spark . read . format ( "delta" ) . table ( v10211 )
+L200 v2241 ( v6004~2 . as [ Int ] , 1 )
+L206 Seq ( INT ) . toDF ( ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v2328 )
+L208 v1913 . processAllAvailable ( )
+L213 v2241 ( v6004~2 . as [ Int ] , 1 , INT )
+L218 v1913 . stop ( )

@@ -1,0 +1,15 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.optimizer.OTHER
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.stats.OTHER
+L26 import io.delta.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER
+L29 import org.apache.spark.sql.OTHER.optimizer.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER
+L33 import org.apache.spark.sql.internal.OTHER
+L129 val v357~2 = v353 . forName ( "n1176.n1109~2.n1708.n1165.n1961" ) . m1351 ( v778 [ org . apache . spark . sql . SparkSession ] )
+L139 v357~2 . m148 ( v776 ) . m212 [ v2373 [ v1883 ] ]

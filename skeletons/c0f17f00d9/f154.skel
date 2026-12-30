@@ -1,0 +1,16 @@
+language scala
+L29 import org.apache.spark.sql.delta.OTHER
+L171 spark . sql ( sql`CREATE TABLE delta . `n9` ( n1100 LONG , n1101 STRING , n1615 STRING , n1616 LONG ) | USING DELTA PARTITIONED BY ( n1615 , n1616 ) | TBLPROPERTIES ( | "delta.columnMapping.mode" = s14[letters] , | "delta.minReaderVersion" = s786[digits] , | "delta.minWriterVersion" = s961[digits] ) |` . m32 )
+L180 spark . sql ( sql`INSERT INTO delta . `n9` VALUES ( TEMPLATE , s14[letters] , s14[letters] , TEMPLATE )` )
+L268 spark . sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 STRING ) USING DELTA` + sql`PARTITIONED BY ( n186 ) n1148 s14[letters]` + sql`TBLPROPERTIES ( "delta.checkpointInterval" = s786[digits] )` )
+L271 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" )` )
+L272 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n127" ) , ( INT , "n191" )` )
+L273 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n1382" ) , ( INT , "n215~2" )` )
+L287 spark . sql ( sql`CREATE TABLE delta . `n9` ( n183 INT , n1617 DOUBLE , n1618 FLOAT ) USING DELTA` + sql`PARTITIONED BY ( n1617 , n1618 )` )
+L290 spark . sql ( sql`INSERT INTO delta . `n9`` + sql`VALUES ( 1 , cast ( s962[digits] AS DOUBLE ) , cast ( s962[digits] AS FLOAT ) )` )
+L292 spark . sql ( sql`INSERT INTO delta . `n9`` + sql`VALUES ( INT , cast ( s963[digits] AS DOUBLE ) , cast ( s963[digits] AS FLOAT ) )` )
+L295 val v252 = v90 . m49 ( spark , v92 ) . update ( ) . m328 . collect ( ) . map ( _ . m114 ) . m156
+L297 assert ( v252 === Set ( Map ( "n1617" -> s962[digits] , "n1618" -> s962[digits] ) , Map ( "n1617" -> s963[digits] , "n1618" -> s963[digits] ) ) )
+L313 val v1394 = spark . sql ( sql`SELECT n183 FROM delta . `n9` WHERE TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m2 . m34
+L315 assert ( v1394 === v1395 , s964[letters,space] )
+L329 spark . sql ( sql`SELECT * FROM delta . `n9` TEMPLATE` ) . collect ( ) . map ( v1225 ( _ ) )

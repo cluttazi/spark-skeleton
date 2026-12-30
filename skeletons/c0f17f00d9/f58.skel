@@ -1,0 +1,18 @@
+language scala
+L31 import org.apache.spark.sql.delta.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L67 import org.apache.spark.internal.OTHER
+L109 val v395 = v86 . map ( _ . m62 ) . filter ( v396 => v396 . m165 != null ) . map ( _ . m165 ) . map ( v146 => { val v91~2 = v146 . m155 val v397 = v398 ( v92 , v91~2 ) ( v397 , v91~2 . m66 ) } ) . groupBy ( _ . m3 ) . map ( v36 => ( v36 . m3 , v36 . m4 . map ( _ . m4 ) . m166 ) ) . m166
+L119 v399 . m167 ( v395 )
+L213 val v400 = v401 . m168 . map ( v402 => v403 . m91 ( v402 , v404 . m169 ( v402 , v405 ) ) ) . filter ( v406 => ! v406 . m170 . m170 . isEmpty ) . map ( v407 => v407 . m119 -> { val v402 = v407 . m119 val v408 = v409 . m171 ( v402 ) . flatMap ( v410 => v410 . m172 ) . collect ( v272 . m118 [ v411 ] ) val v412 = v408 . m168 . map ( v413 => v413 . m150 -> v413 ) . m15 v407 . m170 . m170 . m168 . map ( v414 => { val v413 = v412 . m18 ( v414 . m173 , null ) new v415 ( v416 . m174 ( v413 . m175 , v413 . m176 ) , false ) } ) . m166 } ) . m15 . m166
+L232 if ( v400 . isEmpty ) return
+L248 val v417 = new v418 ( v419 , v420 , v421 . m177 . m19 , v422 . m178 [ String , v423 . List [ String ] ] , v424 . m179 , v400 , v422 . m180 [ String ] , v422 . m178 [ String , String ] )
+L255 v425 . m181 ( v426 , v427 . m182 ( v417 ) )
+L259 val v428 = v400 . m183 . m168 . map ( v429 => { val v397 = v429 . m119 val v406 = v429 . m170 . m168 . map ( _ . m173 ) . m166 new v430 ( v431 . m184 , v397 , v406 , v406 , v422 . m180 [ String ] , v405 . m26 . m185 , v420 ) } ) . m2 . m166
+L265 val v432 = v433 . m186 ( v434 , v435 . empty [ java . m187 . Long ] , v428 , java . m188 . m189 . m178 [ String , String ] )
+L271 v436 . update ( v432 , v434 )
+L273 v425 . m190 ( v437 , v427 . m191 ( v432 ) )

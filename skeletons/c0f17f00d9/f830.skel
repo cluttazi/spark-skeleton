@@ -1,0 +1,81 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L31 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L33 import org.apache.spark.SparkConf
+L34 import org.apache.spark.sql.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.sql.types.StructType
+L44 private lazy val v1469 = spark . range ( 1 ) . schema
+L45 override protected def v82 : SparkConf =
+L50 super . m45 . set ( v142 . m3418 . m71 , "false" )
+L55 protected def v9076 ( v121~2 : v121 , v91~2 : v93~2 , v88 : StructType = v1469 ) : v90 =
+L59 val v5 = v90 . m49 ( spark , v91~2 )
+L60 v5 . m2435 ( )
+L61 v5 . m60 . write ( v4572 ( v5 . m57 , 0 ) , v110 ( Metadata ( v87 = v88 . m608 ) . m608 , v121~2 . m608 ) , v2677 = false , v5 . m56 ( ) )
+L66 v5 . update ( )
+L67 v5
+L141 assert ( v121 . m1812 ( spark , Some ( v122 ) ) . m2009 === Set ( v8004 . m19 , v8005 . m19 , v9597 . m19 , v9119 . m19 , v2339 . m19 ) )
+L223 val v121~2 = v121 ( INT , v4746 ) . m1048 ( v9080 )
+L225 assert ( ! v121~2 . m3495 . m296 )
+L226 assert ( v121~2 . m421 . m26 === Set ( v9080 . m19 ) )
+L337 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( "n545~2" )
+L338 val v532~2 = v90 . m49 ( spark , v719 ( "n545~2" ) ) . update ( )
+L341 assert ( ! v2067 . m2088 ( v532~2 . m360 , v532~2 . m53 , spark ) , s2586[letters,space,edge,newline,long] . m32 )
+L359 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( "n545~2" )
+L360 val v5 = v90 . m49 ( spark , v719 ( "n545~2" ) )
+L361 val v121~2 = v5 . update ( ) . m360
+L362 assert ( v121~2 . m2009 === Set ( v8004 . m19 , v8005 . m19 , v730 . m19 , v8003 . m19 ) )
+L373 spark . range ( 0 ) . write . format ( "delta" ) . saveAsTable ( "n545~2" )
+L374 val v5 = v90 . m49 ( spark , v719 ( "n545~2" ) )
+L375 val v9598 = v5 . update ( ) . m360
+L381 val v9599 = v5 . update ( ) . m360
+L382 assert ( v9598 === v9599 )
+L394 spark . range ( 0 ) . write . format ( "delta" ) . saveAsTable ( "n1202" )
+L398 val v8234 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L399 val v121~2 = v8234 . update ( ) . m360
+L400 assert ( v121~2 . m2009 === Set ( v730 . m19 ) )
+L410 spark . range ( 0 ) . write . format ( "delta" ) . saveAsTable ( "n545~2" )
+L411 val v5 = v90 . m49 ( spark , v719 ( "n545~2" ) )
+L416 val v121~2 = v5 . update ( ) . m360
+L417 assert ( v121~2 . m2009 === Set ( v8004 . m19 , v8005 . m19 , v2073 . m19 , v8003 . m19 ) )
+L432 spark . range ( 0 ) . write . format ( "delta" ) . saveAsTable ( "n545~2" )
+L433 val v5 = v90 . m49 ( spark , v719 ( "n545~2" ) )
+L434 assert ( v5 . update ( ) . m360 === v121 ( INT , INT ) . m2086 ( Seq ( v8004 , v8005 , v730 ) ) )
+L442 val v2338 = v5 . update ( ) . m360
+L443 assert ( v2338 . m2009 === Set ( v8004 . m19 , v8005 . m19 , v730 . m19 , v8003 . m19 ) )
+L457 spark . range ( 0 ) . write . format ( "delta" ) . saveAsTable ( v165 )
+L458 val v5 = v90 . m49 ( spark , v719 ( v165 ) )
+L459 val v121~2 = v5 . update ( ) . m360
+L460 assert ( ! v121~2 . m2009 . contains ( v8772 . m19 ) )
+L465 val v9600 = v5 . update ( ) . m360
+L466 assert ( ! v9600 . m2009 . contains ( v8772 . m19 ) )
+L473 val v9601 = v5 . update ( ) . m360
+L474 assert ( v9601 . m2009 . contains ( v8772 . m19 ) )
+L492 spark . range ( 0 ) . write . format ( "delta" ) . saveAsTable ( v165 )
+L493 val v5 = v90 . m49 ( spark , v719 ( v165 ) )
+L494 assert ( ! v5 . update ( ) . m360 . m2009 . contains ( v9602 . m19 ) )
+L503 assert ( v5 . update ( ) . m360 . m2009 . contains ( v9602 . m19 ) )
+L508 v1117 ( sql`DROP TABLE n1182 n3418 WITH n301 - n1599 n1557` )
+L516 spark . range ( 0 ) . write . format ( "delta" ) . option ( v9140 ( v2809 ) , "n1184" ) . saveAsTable ( v165 )
+L519 val v5 = v90 . m49 ( spark , v719 ( v165 ) )
+L521 assert ( v5 . update ( ) . m2054 )
+L522 assert ( ! v5 . update ( ) . m360 . m2009 . contains ( v1574 ) )
+L529 assert ( v5 . update ( ) . m360 . m2009 . contains ( v1574 ) )
+L538 assert ( v886 . m2712 ( spark , v1797 ( spark , v719 ( v165 ) , s895[letters,space] ) , v5 . update ( ) ) )
+L542 val v655 = spark . sessionState . catalog
+L544 val v446 = v655 . m370 ( v657~2 )
+L545 v655 . m337 ( v446 . copy ( v912 = v446 . m73 . copy ( v366 = v446 . m73 . m284 + ( v9603 . m3580 -> v9603 . m3581 ) ) ) )
+L549 v655 . m3582 ( v657~2 )
+L553 sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 TEMPLATE` )
+L558 v5 . m50 ( ) . m51 ( )
+L559 v5 . checkpoint ( )
+L560 v5 . m2709 ( v5 . update ( ) , v445 = v1797 ( spark , v719 ( v165 ) , s895[letters,space] ) . m1212 , v6425 = Some ( - LONG ) )
+L565 sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 TEMPLATE` )
+L566 assert ( ! v5 . update ( ) . m360 . m2009 . contains ( v1574 ) )

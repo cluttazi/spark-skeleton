@@ -1,0 +1,19 @@
+language scala
+L23 import org.apache.spark.sql.delta.catalog.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.delta.OTHER.OTHER
+L31 import org.apache.spark.internal.OTHER
+L32 import org.apache.spark.sql.SQLContext
+L33 import org.apache.spark.sql.OTHER.OTHER
+L47 private [ v1773 ] def v1774 ( sqlContext : SQLContext , v1729 : v1730 , v165 : v1728 , v1559 : v1727 ) : v1775 =
+L62 val v1776 = sqlContext . sparkSession . sessionState . conf . getConf ( v142 . m947 )
+L64 val v1777 = v1559 . m948 ( v165 , v1729 . m949 , v1778 = true , v1759 = None , v1776 = v1776 )
+L79 val v1779 = if ( v1777 . m950 )
+L85 val v1780 = v1735 . m951 ( v1781 , v1779 )
+L87 val v1782 = if ( v1777 . m950 )
+L89 v1771 . m952 ( v1783 = v1777 . m953 , v1784 = v1780 )
+L94 v1771 . m954 ( v1783 = v1777 . m953 , v1784 = v1780 , v1785 = None , v1786 = None )
+L103 v1787 . m955 . register ( v92 = v1735 . m951 ( v91~2 , v1779 ) , v1788 = v1782 . m956 , v1789 = Seq ( new v1790 ( this ) ) , v1791 = v1559 . m957 , v1792 = v1735 . m958 ( v1559 = v1559 , v165 = v165 , v1793 = v1729 . m949 , v1776 = v1776 ) , v1794 = if ( v1787 . m955 . m959 ( v1782 . m960 ) ) { v1782 . m960 . m26 } else { v480 . m218 ( ) + v1787 . m955 . m961 } , v1795 = None )
+L129 val v1796 = Map ( v1730 . m962 -> v1782 . m963 . m10 , v1730 . m964 -> v1782 . m965 . m10 , v1730 . m966 -> "true" )
+L134 val v179 = v1797 ( spark = sqlContext . sparkSession , v91~2 = v1771 . encode ( v1780 ) , v1729 = if ( v1777 . m950 ) Map . empty else v1796 )
+L139 v179 . m967

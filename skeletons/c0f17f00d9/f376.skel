@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.sql.delta.catalog.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.SparkSession
+L23 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L25 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L33 case class v3562 ( v776 : SparkSession )
+L37 val v3563 = v776 . conf . get ( v142 . m1625 )
+L39 val v3564 = v776 . conf . get ( v142 . m1557 )
+L44 if v3563 && v3565 ( v3566 ) && v3567 ( v3566 , v11 , v1546 , v2827 , v3318 = false ) =>
+L51 if v3564 && v3566 . m1538 && ! v3565 ( v3566 ) && v3567 ( v3566 , v11 , v1546 , v2827 , v3318 = true ) =>
+L59 if v3564 && ! v3566 . m1538 && ! v3332 ( v2827 ) && v3311 ( v1546 , v3566 . m1539 , v11 . schema , v2827 , v3336 = true ) =>

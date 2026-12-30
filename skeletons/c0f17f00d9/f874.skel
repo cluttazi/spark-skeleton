@@ -1,0 +1,31 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.{SparkConf,SparkException,OTHER}
+L27 import org.apache.spark.sql.{DataFrame,OTHER}
+L28 import org.apache.spark.sql.Row
+L29 import org.apache.spark.sql.internal.OTHER
+L193 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE ( n183 LONG , TEMPLATE TEMPLATE )` + sql`USING n1109` )
+L195 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE ( n183 LONG , TEMPLATE TEMPLATE )` + sql`USING n1109` )
+L197 sql ( sql`INSERT INTO TEMPLATE VALUES ( 0 , LONG )` )
+L200 sql ( sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n18 . n183 = n17 . n183 | WHEN NOT MATCHED THEN INSERT *` . m32 )
+L225 sql ( sql`CREATE TABLE TEMPLATE USING DELTA | AS SELECT cast ( TEMPLATE AS TEMPLATE ) AS n1142 |` . m32 )
+L228 val v6192~2 = sql`UPDATE TEMPLATE SET n1142 = TEMPLATE`
+L250 sql ( sql`CREATE TABLE TEMPLATE ( | n1075 STRUCT < n184 : INT > , | n1076 STRUCT < n184 : INT , n84 : INT > | ) USING DELTA` . m32 )
+L255 sql ( sql`INSERT INTO TEMPLATE VALUES ( NULL , NULL )` )
+L259 sql ( sql`UPDATE TEMPLATE SET | n1075 = cast ( NULL AS STRUCT < n184 : LONG > ) , | n1076 = cast ( NULL AS STRUCT < n84 : INT , n184 : INT > ) |` . m32 )
+L273 v718 ( spark . table ( v169 ) , Seq ( v2449~2 ) )
+L308 sql ( sql`CREATE TABLE TEMPLATE USING DELTA | AS SELECT n1689 AS n1171 , | cast ( TEMPLATE AS TEMPLATE ) AS n1142 | FROM explode ( sequence ( 0 , TEMPLATE ) )` . m32 )
+L314 sql ( sql`CREATE n1201 VIEW TEMPLATE | AS SELECT n1171 + ( TEMPLATE / INT ) AS n1171 , | cast ( TEMPLATE AS TEMPLATE ) AS n1142 | FROM TEMPLATE` . m32 )
+L318 val v10148 = sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n18 . n1171 = n17 . n1171 | TEMPLATE |` . m32
+L352 sql ( sql`CREATE TABLE TEMPLATE ( n1171 INT , n1142 TEMPLATE )` + sql`USING n1109` )
+L354 sql ( sql`CREATE TABLE TEMPLATE ( n1171 INT , n1142 TEMPLATE )` + sql`USING n1109` )
+L357 def v212 ( v186 : DataFrame , v187 : Long ) : Unit =
+L358 v186 . createOrReplaceTempView ( "n3957" )
+L360 v186 . sparkSession . sql ( sql`MERGE INTO TEMPLATE n17 | USING n3957 n18 | ON n18 . n1171 = n17 . n1171 | WHEN NOT MATCHED THEN INSERT * |` . m32 )
+L367 val v10149 = spark . readStream . table ( v2328 )
+L368 val v9253 = v10149 . writeStream . format ( "delta" ) . foreachBatch ( v212 _ ) . outputMode ( "update" ) . start ( )
+L376 sql ( sql`INSERT INTO TEMPLATE ( n1171 , n1142 ) VALUES ( 0 , TEMPLATE )` )
+L379 v9253 . processAllAvailable ( )
+L382 v9253 . processAllAvailable ( )

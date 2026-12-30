@@ -1,0 +1,44 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L25 import org.apache.spark.OTHER
+L26 import org.apache.spark.sql.OTHER.catalog.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER
+L80 case ( v140 , _ ) => v140 -> spark . conf . getOption ( v140 )
+L83 case ( v140 , v141 ) => spark . conf . set ( v140 , v141 )
+L88 case Some ( v36 ) => spark . conf . set ( v140 , v36 )
+L89 case None => spark . conf . unset ( v140 )
+L99 val v51 = v12975 . m4118 ( v165 , spark )
+L100 assert ( v51 . isEmpty , s5397[letters,space] )
+L111 val v51 = v12975 . m4118 ( v165 , spark )
+L112 assert ( v51 . isEmpty , s5398[letters,space] )
+L124 v12975 . m4118 ( v165 , spark )
+L137 v12975 . m4118 ( v165 , spark )
+L147 v12975 . m4118 ( v165 , spark )
+L157 val v51 = v12975 . m4118 ( v165 , spark )
+L159 assert ( v51 . m296 , s5399[letters,space] )
+L160 val v73 = v51 . m26
+L162 assert ( v73 . m4271 == v13589 , s5400[letters,space] )
+L163 assert ( v73 . m131 == v13590 , s5401[letters,space] )
+L166 assert ( v73 . m4272 . m3205 == v13591 )
+L167 assert ( v73 . m4272 . m4273 == "n1180" )
+L168 assert ( v73 . m4272 . m4274 == "n545~2" )
+L169 assert ( v73 . m4275 == v13592 , s5402[letters,space] )
+L170 val v11817 = v73 . m4276
+L171 assert ( v11817 . get ( "n1211" ) == "n2433" , s5403[letters,space] s942[] )
+L174 assert ( v11817 . get ( "n1213" ) == v13593 , s5404[letters,space] s942[] )
+L207 case ( v140 , _ ) => v140 -> spark . conf . getOption ( v140 )
+L210 case ( v140 , v141 ) => spark . conf . set ( v140 , v141 )
+L212 val v51 = v12975 . m4118 ( v165 , spark )
+L213 assert ( v51 . m296 , s5399[letters,space] )
+L215 val v73 = v51 . m26
+L217 assert ( v73 . m4275 == v13594 , s5405[letters,space,quote] )
+L220 val v11817 = v73 . m4276
+L221 assert ( v11817 . get ( "n1211" ) == "n2433" , s5406[letters,space] )
+L222 assert ( v11817 . get ( "n1213" ) == v13595 , s5407[letters,space,quote] s942[] )
+L225 assert ( v73 . m4271 == v13596 , s5408[letters,space] )
+L226 assert ( v73 . m131 == v13597 , s5409[letters,space] )
+L229 assert ( v73 . m4272 . m3205 == v13598 )
+L230 assert ( v73 . m4272 . m4273 == "n1180" )
+L231 assert ( v73 . m4272 . m4274 == "n545~2" )
+L235 case Some ( v36 ) => spark . conf . set ( v140 , v36 )
+L236 case None => spark . conf . unset ( v140 )

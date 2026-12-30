@@ -1,0 +1,21 @@
+language scala
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L23 import org.apache.spark.sql.delta.stats.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER
+L48 val v5 = v90 . m49 ( spark , new v91 ( v361 . m83 ) )
+L49 v5 . m50 ( None ) . m48 ( Metadata ( ) : : v96 , v908 . m630 )
+L50 v5 . m50 ( None ) . m48 ( v93 : : v96 , v908 . m630 )
+L53 spark . sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( s14[letters] = s14[letters] )` )
+L55 v5 . checkpoint ( v5 . update ( ) )
+L59 val v25~2 = v12403 ( v5 )
+L60 assert ( v25~2 . m33 === 1 )
+L61 assert ( v25~2 . head . m3852 === Some ( "n3406" ) )
+L67 v5 =>
+L68 v5 . update ( ) . m328 . collect ( )
+L71 v5 =>
+L72 val v781~2 = v5 . update ( ) . m368 . withColumn ( "n1341" , v4147 . m1855 )
+L73 v781~2 . as [ v94 ] . collect ( )

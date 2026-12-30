@@ -1,0 +1,34 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L35 val v10801 = v11797 ( v1511 ) . build ( spark , Map . empty )
+L36 val v2 = v10801 . m1063 ( v90~2 . m57 , v261 . empty ( ) , - 1 , v11798 , v121 ( 1 , 1 ) )
+L38 v4354~2 ( v10801 , v90~2 , v2 . m168 . m15 )
+L51 v11799 . m3870 ( v90~2 . m57 , v365 )
+L54 override protected def v11753 ( v4354 : v4354~2 , v613 : v91 , v365 : Long ) : Unit =
+L65 v11757 ( v36 , v613 , Some ( v36 ) )
+L83 val v11772 = v11800 . build ( spark , Map . empty )
+L84 assert ( v11772 . m47 [ v9037 ] )
+L85 assert ( v11772 . m212 [ v9037 ] . m3871 == INT )
+L87 val v11777 = v11800 . build ( spark , Map . empty )
+L88 assert ( v11777 . m47 [ v9037 ] )
+L89 assert ( v11772 == v11777 )
+L92 val v11774 = v11801 . build ( spark , Map . empty )
+L93 assert ( v11774 . m47 [ v9037 ] )
+L94 assert ( v11774 . m212 [ v9037 ] . m3871 == INT )
+L95 assert ( v11774 v2559 v11772 )
+L98 val v11802 = v11803 . build ( spark , Map . empty )
+L99 assert ( v11802 . m47 [ v9037 ] )
+L100 assert ( v11802 . m212 [ v9037 ] . m3871 == INT )
+L101 assert ( v11802 v2559 v11774 )
+L106 val v613 = v90 . m49 ( spark , v1288 . m10 ) . m57
+L107 val v2136 = v11797 ( v1511 ) . build ( spark , Map . empty )
+L109 val v11804 = new v4349 ( v613 , v261 . empty ( ) , Map . empty . m166 )
+L110 assert ( v2136 . m1061 ( v11804 , null , null ) . m1062 == - 1 )
+L112 val v11805 = new v4349 ( v613 , v261 . empty ( ) , Map ( v3326 . m1549 -> v2313 . m1016 ( ) . m10 ) . m166 )
+L116 assert ( v2136 . m1061 ( v11805 , null , null ) . m1062 == 0 )
+L123 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L124 val v613 = v5 . m57
+L125 val v11769 = v11761 ( v5 )
+L130 v11767 ( INT , 1 , v3500 = false , v3514 ( INT , 0 , v11769 ) )

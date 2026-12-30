@@ -1,0 +1,19 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.status.OTHER
+L29 import org.apache.spark.util.OTHER
+L47 Seq ( ( 1 , 1 ) , ( 0 , INT ) ) . toDF ( "n1171" , "n1142" ) . createOrReplaceTempView ( "n1112" )
+L48 Seq ( ( INT , INT ) , ( 1 , INT ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . save ( v7927 )
+L49 spark . sql ( sql`| MERGE INTO delta . `n9` n1120 | USING n1112 n1202 | ON n1202 . n1171 = n1120 . n1171 | WHEN MATCHED THEN UPDATE SET * | WHEN NOT MATCHED THEN INSERT * |` . m32 )
+L64 spark . sparkContext . m3583 . m3584 ( INT )
+L66 val v3031 = spark . sparkContext . m36 . m60
+L67 val v1211 = v3031 . m648 ( v778 [ v10324 ] ) . m3666 ( )
+L70 val v10325 = v1211 . m168 . m1885 . flatMap {
+L74 assert ( ! v10325 . contains ( v10326 . m3667 ) )
+L76 v1211 . close ( )
+L90 spark . sparkContext . m3583 . m3668 ( v9617 )
+L95 spark . sparkContext . m3583 . m3584 ( INT )
+L99 spark . sparkContext . m3583 . removeListener ( v9617 )

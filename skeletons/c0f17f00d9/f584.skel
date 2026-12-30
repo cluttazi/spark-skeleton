@@ -1,0 +1,33 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.delta.expressions.{OTHER,OTHER}
+L22 import org.apache.spark.{RangePartitioner,SparkContext}
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.OTHER.OTHER
+L25 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.util.OTHER
+L37 case class v7117 ( v776 : SparkSession )
+L50 val v7118 = new v2718 ( v776 , v7119 )
+L53 val v7120 = v776 . sparkContext . getLocalProperty ( SparkContext . m2052 )
+L54 v7121 ( v776 . sparkContext , v2146 )
+L55 v2922 . m1392 ( v7118 )
+L56 v7122 ( v776 . sparkContext , v7120 , v2146 )
+L61 val v7123 = v7118 . m1393 . m2949 {
+L68 val v7124 = new RangePartitioner ( v1086 , v7123 , true , v7125 )
+L70 v7126 ( v1591 , v7124 )
+L83 private def v7122 [ v185~2 ] ( v3623 : SparkContext , v7127 : String , v1634 : String )
+L88 val v7128 = v3623 . getLocalProperty ( "spark.job.OTHER" )
+L89 val v7129 = v3623 . getLocalProperty ( "spark.jobGroup.id" )
+L90 val v7130 = v3623 . getLocalProperty ( "spark.job.interruptOnCancel" )
+L91 v3623 . setJobGroup ( v7127 , v1634 , v8 = true )
+L93 v3623 . setJobGroup ( v7129 , v7128 , Option ( v7130 ) . map ( _ . m1038 ) . m18 ( false ) )
+L102 private def v7121 [ v185~2 ] ( v3623 : SparkContext , v7131 : String ) ( v2417 : => v185~2 ) : v185~2 =
+L103 val v7132 = v3623 . getLocalProperty ( "n2418.n1496" )
+L104 val v7133 = v3623 . getLocalProperty ( "n2418.n1498" )
+L105 v3623 . m2950 ( v7131 )
+L107 v3623 . setLocalProperty ( "n2418.n1496" , v7132 )
+L108 v3623 . setLocalProperty ( "n2418.n1498" , v7133 )

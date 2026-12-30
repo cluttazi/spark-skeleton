@@ -1,0 +1,19 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.Row
+L30 sql ( sql`DELETE FROM TEMPLATE TEMPLATE` )
+L48 v1117 ( sql`DELETE FROM n186 n3095~2 VIEW` , v8365 ( sql`n3154 FROM n3095~2 n3155 n3156 NOT n1560 n1184 ON n3157` ) )
+L52 Seq ( ( 1 , 1 ) , ( 0 , INT ) , ( 1 , INT ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( "n3158" )
+L53 spark . table ( "n3158" ) . as ( "n1104" ) . createTempView ( "n1187" )
+L54 sql ( sql`DELETE FROM n1187 WHERE n1171 = 1` )
+L55 v718 ( spark . table ( "n3158" ) , Row ( 0 , INT ) )
+L60 v1117 ( sql`DELETE FROM n186 n1277~2 n3095~2 VIEW` , v8365 ( sql`n3154 FROM n3095~2 n3155 n3156 NOT n1560 n1184 ON n3157` ) )
+L64 Seq ( ( 1 , 1 ) , ( 0 , INT ) , ( 1 , INT ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( "n3158" )
+L65 sql ( sql`CREATE n3095 VIEW n1187 AS SELECT * FROM n3158` )
+L66 sql ( sql`DELETE FROM n1187 WHERE n1171 = 1 AND n1142~2 = INT` )
+L67 v718 ( spark . table ( "n3158" ) , Seq ( Row ( 1 , 1 ) , Row ( 0 , INT ) ) )
+L75 sql ( sql`CREATE TABLE n3158 USING DELTA | TEMPLATE | TBLPROPERTIES ( "delta.enableChangeDataFeed" = FALSE ) | AS SELECT n183 , int ( n183 / INT ) AS n1083 , "n510" AS n1117 | FROM n1188~2 ( INT ) |` . m32 )
+L84 sql ( sql`SELECT n183 , n1117 FROM n3158` ) . collect ( ) . foreach {
+L112 v8157 ( spark , v97 = true )
+L130 v8366 ( s1884[letters,space] ) ( v1090 = sql`SELECT n1171 , n1142 , 1 FROM n3158` , v8367 = Row ( 0 , INT , 1 ) : : v96 )

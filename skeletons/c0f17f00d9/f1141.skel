@@ -1,0 +1,101 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.schema.OTHER.star
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import io.delta.tables.DeltaTable
+L38 import org.apache.spark.sql.{AnalysisException,Column,DataFrame,OTHER,Row}
+L39 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L40 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L41 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L43 import org.apache.spark.sql.functions.star
+L44 import org.apache.spark.sql.internal.OTHER
+L45 import org.apache.spark.sql.OTHER.OTHER
+L46 import org.apache.spark.sql.types.star
+L1055 val v3386 = org . apache . spark . sql . m609 . m1365 . m3195
+L1059 v608 . m2336 ( v1187~2 , v88 , v3386 )
+L1972 private def v12319 ( v9 : DataFrame , v12320 : Seq [ String ] ) : Unit =
+L1979 val v1556 = v9 . queryExecution . m367
+L1980 val v6583 = v1556 . m212 [ v3891 ] . m2693
+L1981 for ( v3312 <- v6583 )
+L1989 val v9 = Seq ( ( 1 , INT , INT ) ) . toDF ( "n3092" , "n3093~2" , "n1077~4" )
+L2001 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2006 v12319 ( v4996 , Seq . empty )
+L2007 assert ( v4996 . schema == v473 )
+L2011 val v9 = spark . read . json ( Seq ( s4533[digits,letters,space,quote] ) . toDS ( ) )
+L2025 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2030 v12319 ( v4996 , Seq ( "n127.n191~2" ) )
+L2031 assert ( v4996 . schema === v473 )
+L2045 val v9 = spark . read . schema ( v12321 ) . json ( Seq ( s4534[digits,letters,space,quote] ) . toDS ( ) )
+L2065 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2070 v12319 ( v4996 , Seq ( "n1099" ) )
+L2071 assert ( v4996 . schema === v473 )
+L2075 val v9 = spark . read . json ( Seq ( s4535[digits,letters,space,quote] ) . toDS ( ) )
+L2079 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2084 v12319 ( v4996 , Seq ( "n84" ) )
+L2085 assert ( v4996 . schema == v550 )
+L2090 val v9 = spark . range ( 1 ) . toDF ( "n184~2" ) . withColumn ( "n84" , lit ( null ) . cast ( v3607 ) ) . select ( col ( "n84" ) , col ( "n184~2" ) )
+L2102 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2107 v12319 ( v4996 , Seq ( "n84" ) )
+L2108 assert ( v4996 . schema === v473 )
+L2130 val v9 = spark . range ( 1 ) . toDF ( "n183" ) . select ( lit ( null ) . cast ( v12322 ) . as ( "n18" ) )
+L2132 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2137 v12319 ( v4996 , Seq ( "n18" ) )
+L2138 assert ( v4996 . schema === v473 )
+L2148 val v9 = spark . range ( 1 ) . toDF ( "n183" ) . select ( lit ( null ) . cast ( v228~2 ) . as ( "n184" ) , lit ( null ) . cast ( v1496 ) . as ( "n84" ) , lit ( null ) . cast ( v1054 ) . as ( "n86" ) )
+L2156 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2162 v12319 ( v4996 , Seq . empty )
+L2163 assert ( v4996 . schema === v550 )
+L2167 val v9 = spark . range ( 1 ) . toDF ( "n183" ) . select ( lit ( 1 ) . as ( "n1081" ) , lit ( INT ) . as ( "n1082" ) )
+L2173 v7250 ( v90~2 = null , v550 , v9 )
+L2191 val v9 = spark . range ( 1 ) . toDF ( "n183" ) . select ( lit ( null ) . cast ( v12322 ) . as ( "n18" ) )
+L2199 v7250 ( v90~2 = null , v550 , v9 )
+L2235 val v9 = spark . range ( 1 ) . toDF ( "n183" ) . select ( lit ( null ) . cast ( v12322 ) . as ( "n18" ) )
+L2240 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2245 v12319 ( v4996 , Seq ( "n18" ) )
+L2246 assert ( v4996 . schema === v550 )
+L2251 spark . range ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "delta.enableRowTracking" , "true" ) . saveAsTable ( "n1202" )
+L2257 val v9 = spark . read . format ( "delta" ) . table ( "n1202" ) . select ( col ( "*" ) , col ( "n10.n1814" ) . as ( "n1814" ) ) . withMetadata ( "n1814" , v288~2 . m3942 . metadata ( "n1104" , v4457 = false ) )
+L2268 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2270 assert ( v4996 . schema . fieldNames === Seq ( "n183" , "n1814" ) )
+L2276 spark . range ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "delta.enableRowTracking" , "true" ) . saveAsTable ( "n1202" )
+L2282 val v9 = spark . read . format ( "delta" ) . table ( "n1202" ) . select ( col ( "*" ) , col ( "n10.n1814" ) . as ( "n1814" ) , col ( "n10.n1815" ) . as ( "n1815" ) ) . withMetadata ( "n1814" , v288~2 . m3942 . metadata ( "n1104" , v4457 = false ) ) . withMetadata ( "n1815" , v3233 . m3943 . metadata ( "n1104" , v4457 = false ) )
+L2298 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2300 assert ( v4996 . schema . fieldNames === Seq ( "n183" , "n1814" , "n1815" ) )
+L2305 val v9 = Seq ( ( 1 , INT , INT , INT ) ) . toDF ( "n1077~5" , "n3092" , "n3093~2" , v1820 . m2683 )
+L2310 val v4996 = v7250 ( v90~2 = null , v550 , v9 )
+L2315 v12319 ( v4996 , Seq . empty )
+L2316 assert ( v4996 . schema . fieldNames === v550 . fieldNames : + v1820 . m2683 )
+L2323 val v532~2 = v90 . m49 ( spark , v719 ( v169 ) ) . update ( )
+L2324 val v5762 = v532~2 . m328 . orderBy ( desc ( "n1644" ) ) . limit ( 1 ) . withColumn ( "n1341" , from_json ( col ( "n1341" ) , v532~2 . m274 ) ) . select ( "n1341.*" )
+L2337 case None => Seq ( assert_true ( col ( s4536[letters] + v6445 ) . isNull ) , assert_true ( col ( s4537[letters] + v6445 ) . isNull ) , assert_true ( col ( s4538[letters] + v6445 ) === lit ( 1 ) ) )
+L2343 v5762 . select ( v2721 : _ * ) . collect ( )
+L2351 val v6664~2 = v1400 . toDF ( "n4721" , "n1386" , "n4722" , "n1385" , "n4723" )
+L2365 assert ( v6664~2 . schema === v1798 )
+L2366 val v12323 = sql`CREATE TABLE n17 ( | n4722~2 LONG , n1385~2 STRING , n4721~2 LONG , n1386~2 STRING , n4724 INT , | n4723~2 STRUCT < n4725 : STRING , n4726 : LONG , n4727 : STRING , | n4728 : LONG , n4729 : INT , n4730 : STRING > | ) USING DELTA |` . m32
+L2376 v6664~2 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n17" )
+L2380 spark . table ( "n17" ) . select ( assert_true ( col ( "n4722~2" ) === INT ) , assert_true ( col ( "n1385~2" ) === "n1687" ) , assert_true ( col ( "n4721~2" ) === INT ) , assert_true ( col ( "n1386~2" ) === "n510" ) , assert_true ( col ( "n4724" ) . isNull ) , assert_true ( col ( "n4723~2.n4725" ) === "n4731" ) , assert_true ( col ( "n4723~2.n4726" ) === INT ) , assert_true ( col ( "n4723~2.n4727" ) === "n4732" ) , assert_true ( col ( "n4723~2.n4728" ) === INT ) , assert_true ( col ( "n4723~2.n4729" ) . isNull ) , assert_true ( col ( "n4723~2.n4730" ) === "n4365~2" ) ) . collect ( )
+L2597 import org.apache.spark.sql.functions.star
+L2601 spark . range ( 1 . m3350 ) . select ( col ( "n183" ) v729 ByteType ) . write . save ( v1288 + s4539[letters] )
+L2602 spark . range ( 1 . m3349 ) . select ( col ( "n183" ) v729 ShortType ) . write . save ( v1288 + s4540[letters] )
+L2603 spark . range ( 1 ) . select ( col ( "n183" ) v729 IntegerType ) . write . save ( v1288 + s4541[letters] )
+L2608 spark . read . schema ( v12324 ) . parquet ( v1288 + s4539[letters] ) . collect ( ) === Seq ( Row ( 1 . m3349 ) )
+L2609 spark . read . schema ( v12325 ) . parquet ( v1288 + s4540[letters] ) . collect ( ) === Seq ( Row ( 1 ) )
+L2610 spark . read . schema ( v12325 ) . parquet ( v1288 + s4539[letters] ) . collect ( ) === Seq ( Row ( 1 ) )
+L3735 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4733" ) , v3888 = s4542[letters,space,quote] , v88 , v12326 ) === false )
+L3744 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4734" , "n4735" , "n1171" ) , v3888 = s4543[letters,space,quote] , v88 , v12326 ) === true )
+L3752 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4734~2" ) , v3888 = s4544[digits,letters,space] , v88 , v12327 ) === false )
+L3760 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4734" , "n4735" , "n1171" ) , v3888 = s4545[digits,letters,space] , v88 , v12326 ) === false )
+L3768 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4734" , "n4735" , "n1171" ) , v3888 = s4546[digits,letters,space] , v88 , v12326 ) === false )
+L3776 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4733" , "n2372" ) , v3888 = s4546[digits,letters,space] , v88 , v12326 ) === true )
+L3784 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4734" , "n4736" , "n1171" , "n1099" ) , v3888 = s4546[digits,letters,space] , v88 , v12326 ) === true )
+L3792 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4733" , "n2372" ) , v3888 = s4547[letters,space,quote] , v88 , v12326 ) === true )
+L3800 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4733~2" ) , v3888 = s4548[digits,letters,space,quote] , v88 , v12326 ) === true )
+L3808 assert ( v608 . m2834 ( spark , v7323 = Seq ( "n4733~2" , "n2372" ) , v3888 = s4548[digits,letters,space,quote] , v88 , v12327 ) === false )

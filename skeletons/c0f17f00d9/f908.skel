@@ -1,0 +1,25 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,Row}
+L24 import org.apache.spark.sql.functions.struct
+L25 import org.apache.spark.sql.internal.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.util.OTHER
+L39 protected def v8326 ( v51 : DataFrame , v217 : Seq [ Seq [ Any ] ] , v1567 : Seq [ String ] ) : Unit =
+L43 v718 ( v51 . select ( v1567 . head , v1567 . m667 : _ * ) , v217 . map { v6 => Row ( v6 : _ * ) } )
+L46 assert ( v51 . columns . m2 == v10693 )
+L54 Seq ( 1 -> 1 ) . toDF ( "n3146" , "n3884" ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v1288 . m10 )
+L62 v8326 ( sql ( sql`SHOW COLUMNS IN TEMPLATE TEMPLATE` ) , v10694 , v10693 )
+L85 v8326 ( sql ( sql`SHOW COLUMNS IN n4180` ) , v10694 , v10693 )
+L94 sql ( sql`SHOW COLUMNS IN `n9` IN TEMPLATE` )
+L113 v8326 ( sql ( sql`SHOW COLUMNS IN TEMPLATE` ) , v10694 , v10693 )
+L117 v8326 ( sql ( sql`SHOW COLUMNS IN TEMPLATE . TEMPLATE` ) , v10694 , v10693 )
+L123 sql ( sql`SHOW COLUMNS IN TEMPLATE IN TEMPLATE` )
+L132 sql ( sql`SHOW COLUMNS IN TEMPLATE . TEMPLATE IN TEMPLATE` )
+L140 v10695 ( v10696 , v2010 , v758 [ AnalysisException ] { sql ( sql`SHOW COLUMNS IN TEMPLATE . TEMPLATE IN TEMPLATE` ) } )
+L146 v9874 ( sql`SHOW COLUMNS ON n3095~2 VIEW n1523 n4181 TO n1165~3` )
+L149 Seq ( 1 -> 1 ) . toDF ( "n3146" , "n3884" ) . write . format ( "delta" ) . saveAsTable ( v169 )
+L156 v8326 ( sql ( sql`SHOW COLUMNS IN TEMPLATE` ) , v10694 , v10693 )
+L162 ( INT . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ) . toDF ( "n183" ) . withColumn ( "n1198" , struct ( struct ( ' v136 + INT as "n1099" , ' v136 + INT as "n127" ) as "n4182" ) ) . write . format ( "delta" ) . save ( v1288 . m10 )
+L168 v8326 ( sql ( sql`SHOW COLUMNS IN n1109~2 . `n9`` ) , Seq ( Seq ( "n183" ) , Seq ( "n1198" ) ) , v10693 )
+L193 val v10697 = Seq ( sql`SHOW COLUMNS WITH n3874 DATABASES : s14[letters] != s14[letters]` , sql`SHOW COLUMNS WITH n3874 NAMESPACES : `n9` != `n9`` )

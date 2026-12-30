@@ -1,0 +1,17 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.optimize.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L27 import org.apache.spark.sql.OTHER
+L28 import org.apache.spark.sql.SparkSession
+L51 spark . range ( v2063 = 0 , v1229 = v11950 , v2279 = 1 , v2284 = v11950 ) . selectExpr ( sql`n183 % TEMPLATE AS n3097` , sql`n183 AS n1100` ) . write . format ( "delta" ) . partitionBy ( "n3097" ) . mode ( "append" ) . save ( v361 )
+L62 spark . range ( v2063 = 0 , v1229 = v1659 , v2279 = 1 , v2284 = v1659 ) . selectExpr ( sql`n183 AS n3097` , sql`n183 AS n1100` , sql`n183 AS n1101` ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L76 val v1262 = spark . sql ( sql`OPTIMIZE n4561 . `n9` TEMPLATE` )
+L77 val v1688 : v2332 = v1262 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L78 v1688
+L91 var v1688 : Option [ v2332 ] = None
+L93 v1688 = Some ( v6981 . m2920 ( spark , v90 . m49 ( spark , v92 ) ) . head )
+L101 v1688 . m26

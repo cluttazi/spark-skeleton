@@ -1,0 +1,18 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.internal.OTHER
+L26 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L27 import org.apache.spark.sql.OTHER.OTHER
+L42 def v3833 ( spark : SparkSession ) : v91 =
+L44 val v122 = spark . sessionState . catalog . m370 ( v165 . m26 )
+L45 new v91 ( v122 . m332 )
+L78 def v3834 ( spark : SparkSession , v657~2 : v719 ) : Boolean =
+L79 val v655 = spark . sessionState . catalog
+L80 def v3835 = v655 . m1720 ( v657~2 )
+L83 v655 . databaseExists ( v657~2 . m323 . m26 ) && v655 . tableExists ( v657~2 )
+L92 spark . sessionState . conf . m1730 && new v91 ( v657~2 . m324 ) . m1309 && v2386 . isDeltaTable ( v657~2 . m323 ) && ! v3835 && ! v633
+L103 def v2188 ( spark : SparkSession , v657~2 : v719 )
+L106 if ( v3834 ( spark , v657~2 ) )
+L108 else if ( v1811 . isDeltaTable ( spark , v657~2 ) )

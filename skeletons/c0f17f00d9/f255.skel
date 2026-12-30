@@ -1,0 +1,19 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.catalog.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L33 import org.apache.spark.internal.OTHER
+L34 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER,Column,OTHER,OTHER,OTHER,Table,OTHER,OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.catalog.OTHER
+L36 import org.apache.spark.sql.OTHER.catalog.functions.OTHER
+L37 import org.apache.spark.sql.OTHER.catalog.OTHER.{OTHER=>OTHER,OTHER=>OTHER}
+L38 import org.apache.spark.sql.OTHER.expressions.OTHER
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.read.OTHER
+L41 import org.apache.spark.sql.internal.OTHER
+L42 import org.apache.spark.sql.types.StructType
+L43 import org.apache.spark.sql.util.OTHER

@@ -1,0 +1,137 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.star
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata}
+L30 import org.apache.spark.sql.delta.expressions.OTHER
+L31 import org.apache.spark.sql.delta.implicits.star
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.schema.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.stats.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.stats.OTHER.star
+L37 import org.apache.spark.sql.delta.util.OTHER
+L38 import org.apache.spark.sql.util.OTHER.star
+L41 import org.apache.spark.sql.{DataFrame,star}
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L44 import org.apache.spark.sql.OTHER.expressions.star
+L45 import org.apache.spark.sql.OTHER.expressions.OTHER.{OTHER,OTHER}
+L46 import org.apache.spark.sql.OTHER.util.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER
+L48 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L49 import org.apache.spark.sql.expressions.OTHER
+L50 import org.apache.spark.sql.functions.star
+L51 import org.apache.spark.sql.internal.OTHER
+L52 import org.apache.spark.sql.types.{AtomicType,BooleanType,CalendarIntervalType,DataType,DateType,LongType,NumericType,StringType,StructField,StructType,TimestampNTZType,TimestampType,VariantType}
+L53 import org.apache.spark.OTHER.types.{OTHER,OTHER}
+L58 case class v7613 ( v25~2 : Seq [ v94 ] , v7614 : Option [ Long ] , v7615 : Option [ Long ] , v4781 : Option [ Long ] )
+L272 def v505 : Dataset [ v94 ]
+L281 private def v7616 = spark . sessionState . conf . getConf ( v142 . m3129 )
+L283 private lazy val v7586 = spark . sessionState . conf . getConf ( v142 . m3130 )
+L285 private lazy val v7585 = spark . sessionState . conf . getConf ( v142 . m3131 ) . m156 . flatMap ( ( v2871 : String ) => v2871 . split ( "," ) )
+L291 private def v7617 : DataFrame =
+L303 v505 . withColumn ( "n1341" , v7618 )
+L306 private lazy val v7619 = v4481 ( v7617 , s1675[letters,space] )
+L309 protected def v7620 : DataFrame = v7619 . m3132
+L312 def v7621 : DataFrame = v505 . drop ( "n1341" )
+L320 final def v7622 : DataFrame =
+L321 v7620
+L325 def v7623 : DataFrame = v7622
+L354 val ( v7624 , v7625 ) = v7626 . m2423 ( Option ( ( v7627 , v4922 . m212 [ DataType ] ) ) )
+L356 case ( v7628 : String , Some ( ( v1187~2 : Column , v6451 : StructType ) ) ) =>
+L360 ( v1187~2 . getField ( v7628 ) , v973 )
+L385 case ( v1009 , Some ( ( v7629 , v4922 : StructType , v550 : StructType ) ) ) =>
+L396 v7630 . map ( v7631 => ( v7629 . getField ( v7631 . m19 ) , v7631 . m211 , v7632 . m26 . m211 ) )
+L405 case ( v7629 , TimestampType , _ ) if v7626 . head == v7599 =>
+L406 v7633 ( v7629 , TimestampType )
+L407 case ( v7629 , TimestampNTZType , _ ) if v7626 . head == v7599 =>
+L408 v7633 ( v7629 , TimestampNTZType )
+L409 case ( v7629 , _ , _ ) =>
+L410 v7629
+L441 val v7634 = Option . when ( v4922 . fieldNames . contains ( v7635 ) ) ( v7627 . getField ( v7635 ) )
+L443 val v7636 = Option . when ( v7637 ) ( v7627 . getField ( v7638 ) )
+L445 v4166 . m3133 ( v7634 , v7636 )
+L452 override protected def v4898 : Int = v4899 . m2151 ( spark , v122 )
+L488 v7639 ( v2645 ) . isNotNull || ( v7639 ( v7593 , v2645 . m3134 ) === v7639 ( v7640 ) )
+L493 v7639 ( v2645 ) . isNotNull
+L508 spark . sparkContext . register ( v7641 )
+L534 override def v4133 ( v1576 : Seq [ v855 ] ) : DataFrame =
+L535 v90 . m1510 ( v122 . m272 , v7622 , v1576 )
+L547 v7622 . withColumn ( "n1341" , to_json ( struct ( v782 ( "n1341.n1356" ) as "n1356" ) ) )
+L551 v505 . withColumn ( "n1341" , v7642 )
+L553 v7643 ( v2240 . toDF ( ) )
+L562 val v2568 = v90 . m3135 ( v122 . m272 , spark . sessionState . conf . m376 , v3773 )
+L564 v2568 . m1399 ( v875 ) . map {
+L579 val v7644 = spark . sessionState . conf . getConf ( v142 . m3136 )
+L581 val v7645 = v5831 || v7644
+L582 val v9 = if ( v7645 )
+L584 val v4150 = v90 . m1510 ( v122 . m272 , v7622 , v1576 )
+L586 v4150 . withColumn ( "n1341" , to_json ( struct ( v782 ( "n1341.n1356" ) as "n1356" ) ) )
+L590 val v4150 = v90 . m1510 ( v122 . m272 , v505 . toDF ( ) , v1576 )
+L592 v4150 . withColumn ( "n1341" , v7642 )
+L595 val v25~2 = v7643 ( v9 )
+L596 val v7646 = v25~2 . map ( _ . m33 ) . m27
+L598 val ( v1473 , v7647 ) = if ( v7644 )
+L599 v7648 ( v25~2 )
+L603 v25~2 . m2 -> v7649 ( Some ( v7646 ) , v1473 , Some ( v25~2 . m33 ) , v7647 )
+L612 private def v7648 ( v25~2 : Seq [ v94 ] ) : ( Option [ Long ] , Option [ Long ] ) =
+L617 v25~2 . foreach {
+L617 v93 =>
+L618 v7650 = v7650 || v93 . m2496 . isEmpty
+L619 v7651 = v7651 || v93 . m2817 . isEmpty
+L620 v7652 + = v93 . m2496 . m18 ( 0 )
+L621 v7653 + = v93 . m2817 . m18 ( 0 )
+L647 val v4150 = v7622 . where ( v7654 ( v5847~2 ) && v1657 ( v1576 ) && v7655 ( v1851 . m1362 || ! v7656 ( v1851 . m3137 ) ) )
+L658 val v25~2 = v3054 ( "n1109~3" , "n2463.n2464.n2465" )
+L661 val v9 = v4150 . withColumn ( "n1341" , v4901~2 )
+L662 v7643 ( v9 )
+L664 v25~2 . m2 -> Seq ( v7649 ( v2122 ) , v7649 ( v7657 ) , v7649 ( v7658 ) )
+L684 val v7644 = spark . sessionState . conf . getConf ( v142 . m3136 )
+L686 val v7645 = v5831 || v7644
+L687 lazy val v25~2 = v7659 ( v7645 )
+L689 val ( v1473 , v7647 ) = if ( v7644 )
+L690 v7648 ( v25~2 )
+L694 val v7649~2 = v7649 ( v7660 = v1867 , v138 = v1473 , v25~2 = v1866 , v7653 = v7647 )
+L700 return v1879~2 ( v365 = v365 , v25~2 = v25~2 , v7661 = v7649~2 , v402 = v7649~2 , v7662 = v7649~2 ) ( v2682 = v4475 , v1576 = v7663 ( v96 ) , v1851 = v7663 ( v96 ) , v7664 = v7663 ( v96 ) , v7665 = Set . empty , v7666 = v7663 ( v96 ) , v7667 = v4241 . m222 ( v7668 ) , v7669 = Some ( v7668 ) , v7582 = v7670 ( v7583 . m3138 ) )
+L734 val ( v1576 , v1851 ) = v7671 . partition ( v3810 ( _ , v2260 , spark ) )
+L740 val ( v25~2 , v7658 ) = v7672 ( v1576 , v5831 )
+L742 v1879~2 ( v365 = v365 , v25~2 = v25~2 , v7661 = v7649 ( v1867 , None , v1866 ) , v402 = v7658 , v7662 = v7658 ) ( v2682 = v4475 , v1576 = v7663 ( v1576 ) , v1851 = v7663 ( v96 ) , v7664 = v7663 ( v96 ) , v7665 = Set . empty , v7666 = v7663 ( v7673 ) , v7667 = v4241 . m222 ( v7668 ) , v7669 = Some ( v7668 ) , v7582 = v7670 ( v7583 . m3139 ) )
+L768 var ( v7674 , v7666 ) = if ( v7616 )
+L769 val v7675 = new v7581 ( spark = spark , v7582 = v7582 , v7584 = ( v4 : v4901 ) => v7584 ( v4 ) , v7585 = v7585 , v7586 = v7586 )
+L777 v1851 . map ( v100 => ( v100 , v7675 ( v100 ) ) ) . partition ( v100 => v100 . m4 . m296 )
+L791 val v7676 = v7616 && spark . conf . get ( v142 . m3140 ) && v5455 . m1778 ( v4475 . m360 ) && v4475 . m2889 . exists ( _ >= spark . conf . get ( v142 . m3141 ) ) && v7666 . m23
+L798 val v7677 = if ( v7676 )
+L801 val v7675 = new v7581 ( spark = spark , v7582 = v7582 , v7584 = ( v4 : v4901 ) => v7584 ( v4 ) , v7585 = v7585 , v7586 = v7586 )
+L811 val v7678 = v7675 . m3142 ( v1571 , v1591 )
+L813 ( v1591 , v7678 )
+L831 val ( v25~2 , v7679 ) =
+L836 v1879~2 ( v365 = v365 , v25~2 = v25~2 , v7661 = v7679 ( 0 ) , v402 = v7679 ( 1 ) , v7662 = v7679 ( INT ) ) ( v2682 = v4475 , v1576 = v7663 ( v1576 ) , v1851 = v7663 ( v7674 . map ( _ . m3 ) ) , v7664 = v7663 ( v7677 . map ( _ . m3 ) ) , v7665 = v7677 . map ( _ . m4 . m1362 . m1362 ) . m156 , v7666 = v7663 ( v7666 . map ( _ . m3 ) ++ v7673 ) , v7667 = v4241 . m222 ( v7668 ) , v7669 = Some ( v7668 ) , v7582 = v7670 ( v7582 ) )
+L866 v7680 ( v7622 . where ( v7681 ) , v1584 )
+L876 val v7682 = new v7649 ( v1881 . m3143 , v1881 . m2496 , Some ( v1881 . m615 . m33 ) , v1881 . m2817 )
+L884 v1879~2 ( v365 = v365 , v25~2 = v1881 . m615 , v7661 = v7683 , v402 = null , v7662 = v7682 ) ( v2682 = v4475 , v1576 = v7663 ( v1576 ) , v1851 = v7663 ( v96 ) , v7664 = v7663 ( v96 ) , v7665 = Set . empty , v7666 = v7663 ( v96 ) , v7667 = v4241 . m222 ( v7668 ) , v7669 = Some ( v7668 ) , v7582 = v7583 . m3144 )
+L912 val v3186~2 = v24~2 . toDF ( spark , "n1131" )
+L913 val v9 = v505 . join ( v3186~2 , Seq ( "n1131" ) , "leftsemi" )
+L914 v7643 ( v9 )
+L919 def v7684 ( v9 : DataFrame ) : v110 [ ( v94 , v340~2 ) ] with v7685 = v3054 ( "n1109~3" , "n2466.n2467" )
+L922 import org.apache.spark.sql.delta.implicits.star
+L927 val v51 = v9 . withColumn ( "n2468" , v782 ( "n1341.n1356" ) ) . withColumn ( "n2421" , v4781 ) . withColumn ( "n1341" , v7642 ) . select ( struct ( v782 ( "*" ) ) . as [ v94 ] , v782 ( "n2468" ) . as [ java . m187 . Long ] , v782 ( "n2421" ) . as [ java . m187 . Long ] ) . collectAsList ( )
+L935 private val v3668 = v51 . m341
+L936 override def v3289 : Boolean = v3668 . m1526
+L937 override def v3290 ( ) : ( v94 , v340~2 ) =
+L938 val v3290 = v3668 . m462 ( )
+L939 ( v3290 . m3 , v340~2 ( v7615 = v3290 . m4 , v4781 = v3290 . m2579 ) )
+L948 protected def v7643 ( v9 : DataFrame ) : Array [ v94 ] =
+L949 v9 . as [ v94 ] . collect ( )
+L952 protected [ v691 ] def v7680 ( v9 : DataFrame , v1584 : Long ) : v7613 =
+L954 v7684 ( v9 )
+L976 while ( v1211 . m1526 && v7686 < v1584 )
+L977 val v93 = v1211 . m462 ( )
+L978 if ( v93 . m4 . m2496 == null || v93 . m4 . m2817 == null )
+L980 v7687 + = v93 . m3 . m33
+L981 v7688 + = v93 . m3
+L983 v7689 + = v93 . m4 . m2496 . m317
+L984 v7686 + = v93 . m4 . m2817 . m317
+L985 v7690 + = v93 . m3 . m33
+L986 v7691 + = v93 . m3

@@ -1,0 +1,11 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.util.OTHER.star
+L23 import org.apache.spark.OTHER.star
+L24 import org.apache.spark.sql.SparkSession
+L25 import org.apache.spark.sql.types.{DataType,LongType,MetadataBuilder,StructField}
+L36 class v2849 private [ v811 ] ( private val spark : SparkSession , private val v946 : String )
+L57 this . m211 = spark . sessionState . m1152 . m902 ( v973 )
+L218 throw v1155 . m1357 ( v946 )
+L220 StructField ( v946 , v973 , v813 = v813 , v122 = v968~2 )

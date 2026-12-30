@@ -1,0 +1,166 @@
+language scala
+L29 import org.apache.spark.sql.delta.OTHER
+L30 import org.apache.spark.sql.delta.OTHER
+L31 import org.apache.spark.sql.delta.OTHER
+L32 import org.apache.spark.sql.delta.OTHER
+L33 import org.apache.spark.sql.delta.OTHER
+L34 import org.apache.spark.sql.delta.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.Metadata
+L39 import org.apache.spark.sql.delta.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.OTHER.OTHER
+L41 import org.apache.spark.sql.delta.OTHER.OTHER
+L42 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.delta.OTHER.OTHER
+L44 import org.apache.spark.sql.delta.OTHER.OTHER
+L45 import org.apache.spark.sql.delta.OTHER.OTHER
+L46 import org.apache.spark.sql.delta.OTHER.OTHER
+L47 import org.apache.spark.sql.delta.OTHER.OTHER
+L48 import org.apache.spark.sql.delta.OTHER.OTHER
+L49 import org.apache.spark.sql.delta.OTHER.OTHER
+L50 import org.apache.spark.sql.delta.OTHER.OTHER
+L51 import org.apache.spark.sql.delta.OTHER.OTHER
+L52 import org.apache.spark.sql.delta.storage.OTHER
+L53 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L54 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L55 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L56 import org.apache.spark.sql.delta.OTHER.OTHER
+L57 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L58 import org.apache.spark.sql.delta.OTHER.read.OTHER.star
+L59 import org.apache.spark.sql.delta.OTHER.read.OTHER.star
+L60 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L61 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L62 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L63 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L66 import org.apache.spark.internal.OTHER
+L67 import org.apache.spark.sql.SparkSession
+L68 import org.apache.spark.sql.OTHER.util.OTHER
+L69 import org.apache.spark.sql.OTHER.read.OTHER
+L70 import org.apache.spark.sql.OTHER.read.OTHER
+L71 import org.apache.spark.sql.OTHER.read.streaming.star
+L72 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L73 import org.apache.spark.sql.internal.OTHER
+L74 import org.apache.spark.sql.OTHER.OTHER
+L75 import org.apache.spark.sql.types.StructType
+L84 private [ v2474 ] class v12903 ( v2581 : v2587 , override protected val v1744 : v532 , v451 : v149 , override protected val spark : SparkSession , override protected val v1729 : v1742 , v12904 : String , v765 : StructType , v494 : StructType , v12831 : StructType , v12905 : StructType , v12906 : Array [ v289~2 ] , v12907 : scala . m1122 . m4040 . Map [ String , String ] , override protected val v1745 : Option [ v2511 ] , override protected val v910 : String , v12908 : v2583 )
+L124 v235 . m93 ( v1744 , s5136[letters,space] )
+L126 override protected val v7448 : v7406 = new v12909 ( v2581 , v12908 , v1744 . m65 , spark , v1729 )
+L131 v235 . m93 ( spark , s5137[letters,space] )
+L132 v235 . m93 ( v1729 , s5138[letters,space] )
+L150 private val v4651 = v1744
+L153 private val v7435 : StructType = v235 . m93 ( v7436 . schema , s5139[letters,space] )
+L155 override protected val v88 : StructType = v1741 . m3040 ( spark , v1729 , v7435 )
+L165 val v12910 : Boolean = spark . sessionState . conf . getConf ( v142 . m4100 )
+L170 if ( v12910 )
+L176 override protected val v7447 : Boolean = spark . sessionState . conf . getConf ( v142 . m3043 )
+L184 val v7433 : Boolean = this . m3524 . m53 . m1274 != v3449
+L186 val v7434 : Boolean = v2355~2 . m1778 ( this . m3524 . m360 )
+L188 v235 . m93 ( v3234 . m3037 . m3038 ( spark , v7433 , v7434 ) , s5140[letters,space] )
+L195 val v12911 : Boolean = spark . sessionState . conf . getConf ( v142 . m4101 )
+L203 if ( v12911 && ! v7492 )
+L204 v12912 ( v765 , v494 , v7435 )
+L222 var v365 : Long = 0
+L227 v365 = v1785 . m26
+L232 v365 = v1744 . m65
+L236 v12913 = v1754 . apply ( v918 , v365 , v1754 . m1019 , v1901 )
+L242 override def v7449 ( ) : v1752~2 =
+L255 override def v7449 ( v1757 : v1752~2 , v1584 : v7450 ) : v1752~2 = v3717 ( v4651 , "n1109~2.n1141.n1112.n2460" )
+L290 v1741 . m3041 . m3044 ( v1729 )
+L320 override def v12815 ( v2063 : v1752~2 , v1229 : v1752~2 ) : Array [ v12814 ] = v3717 ( v4651 , "n1109~2.n568~2.n1141.n1112.n5189" )
+L336 val v12914 : Boolean = v1729 . m983
+L341 v12915 . m4102 ( if ( v12914 ) { v12916 ( v7439 , v7440 , v1901 , v261 . empty ( ) , v261 . m91 ( v1765 ) ) . m3026 ( _ . flatMap ( _ . m4 ) ) } else { v12917 ( v7439 , v7440 , v1901 , v261 . m91 ( v1765 ) ) . m3026 [ ( v6904 , v12918 ) ] ( _ . map ( v93 => ( v93 , null ) ) ) } )
+L355 val ( v6904~2 , v2116 ) = v12919 . m462 ( )
+L356 v7484 = v6904~2 . m65
+L357 v12822 ( v6904~2 , v12914 , v2116 , v12820 ) . foreach {
+L359 v12920 ( v6904~2 , v2116 )
+L368 v4775 . m4057 ( spark , v12818 , v12921 , v451 , v777~2 )
+L373 v4775 . m4103 ( v7436 , v765 , v494 , v12831 , v12905 , v1851 , v12907 , v451 , v777~2 , v1729 . m983 )
+L386 private def v12920 ( v93 : v6904 , v2116 : v12918 ) : Unit =
+L388 if ( v12922 || ! v93 . m3064 ( ) ) return
+L391 if ( v2116 != null )
+L392 v12923 = v2116 . m4104 ( )
+L393 v91~2 = v2116 . m150 ( )
+L394 else if ( v93 . m2134 != null )
+L395 v12923 = v93 . m2134 . m433 != null
+L396 v91~2 = v93 . m2134 . m76
+L402 val v12924 = if ( v1729 . m983 ) "n1971~2" else "n1296"
+L408 throw v1155 . m4105 ( v93 . m65 , v1744 . m65 )
+L417 private def v12822 ( v6904~2 : v6904 , v12914 : Boolean , v2116 : v12918 , v12820 : v12824 ) : Option [ v3774 ] =
+L423 if ( v12914 )
+L424 if ( v2116 == null )
+L427 if ( v12925 ( v2116 . m150 ( ) ) ) return None
+L428 return Some ( v4775 . m4106 ( v2116 , v6904~2 . m65 , v12820 , v92 ) )
+L435 return Some ( v4775 . m4107 ( v94~2 , v12820 , v92 ) )
+L444 override def v3514 ( v1229 : v1752~2 ) : Unit = v3717 ( v4651 , "n1109~2.n1141.n1112.n1769" )
+L487 if ( v1729 . m983 )
+L488 return v12916 ( v7439 , v7440 , v1901 , v5040 , v1765 = v261 . empty ( ) ) . m3026 ( _ . flatMap ( _ . m4 ) . map { case ( v93 , v2116 ) => v12920 ( v93 , v2116 ) v93 } )
+L505 v7441 ( v1013 ) . m3026 ( _ . map { v93 => v12920 ( v93 , v2116 = null ) v93 } )
+L555 v51 = new v12926 ( v12817 . m168 ( v1123 . m553 ( 1 , INT ) . iterator ( ) ) ) . m4108 ( v1536 => { if ( v1536 == 1 ) { val ( v532~2 , v12927 ) = v5529 ( v7439 ) val v25~2 = v532~2 . m3024 val v2431 = v2486 . m64 . m289 var v12928 = v25~2 . m3026 ( _ . map { v93 => val v2116 = if ( v93 . m2134 != null ) { v12918 . m2204 ( v93 . m2134 , v2431 ) } else null ( v93 , v2116 ) } ) v12928 = new v12929 ( v12928 ) . m3026 ( v110~2 => v110~2 . filter ( v93 => v12930 ( v93 . m3 , v7439 , v7440 ) ) ) if ( v5040 . m653 ( ) ) { v12928 = new v12929 ( v12928 ) . m3026 ( v110~2 => v110~2 . m3448 ( v93 => v5040 . get ( ) . m4109 ( v93 . m3 ) ) ) } val v73 = v686 . empty ( Some ( - 1 ) ) . copy ( v1241 = v12927 ) v12928 . m3026 { v4276 => v110 . m1425~2 ( ( v7439 , v4276 , Option ( v73 ) ) ) } } else { v12931 ( v7439 + 1 , v7439 , v7440 , v5040 , v1765 ) } } )
+L603 v441 =>
+L605 val v12932 = v441 . map {
+L605 case ( v365 , v25~2 , v73 ) => ( v365 , v25~2 . m1650 , v73 )
+L606 val ( v9020 , v7475 ) = v12932 . span {
+L606 case ( v365 , v25~2 , _ ) =>
+L607 val v12933 = v12934 . forall ( v365 < _ . m946 )
+L609 def v12935 : Boolean = v25~2 . m1526 && v25~2 . head . m3 . index == v1754 . m3547
+L611 v12933 && ! v12935
+L615 case ( v365 , _ , _ ) =>
+L616 v12934 . forall ( v365 <= _ . m946 )
+L617 case ( v365 , v25~2 , v73 ) =>
+L618 val v12936 = v12937 [ ( v6904 , v12918 ) ] ( v25~2 . m3024 , v12934 , _ . m3 )
+L620 ( v365 , v12938 ( v12936 ) , v73 )
+L638 return v51 . m3026 ( _ . m3448 { v429 => val v93 = v6904~2 ( v429 ) v93 . m65 < v12934 . m946 || ( v93 . m65 == v12934 . m946 && v93 . index <= v12934 . index ) } )
+L655 if ( v132 == v1744 . m65 )
+L656 v12939 = v1744
+L659 v12939 = v7448 . m431 ( v132 )
+L669 if ( ! v1820 . m1870 ( v12939 . m53 , spark ) )
+L683 v119 ( v1729 . m4110 || ! v7492 , s5141[letters,space] )
+L686 var v441 : v3540 [ v3538 ] = v7448 . m3023 ( v132 , v1729 . m4110 , v2366 . m4111 ( v1765 ) )
+L694 v441 = new v12929 ( v441 ) . m3026 ( v110~2 => v110~2 . m3448 ( _ => v5040 . get ( ) . m4112 ) )
+L701 val v25~2 = new v12926 ( v441 ) . m4108 ( v3514 => v12940 ( v3514 , v132 , v5040 , v1765 , v12941 , v12942 ) )
+L712 v12943 ( v25~2 , v441 )
+L744 private [ v2474 ] def v12940 ( v3514 : v3538 , v132 : Long , v5040 : v261 [ v1741 . m3041 ] , v12944 : v261 [ v1754 ] , v12941 : Long , v12942 : Long ) : v3540 [ ( Long , v110 [ ( v6904 , v12918 ) ] , Option [ v686 ] ) ] =
+L753 val v365 : Long = v3514 . m65
+L754 val v386 : Long = v3514 . m289
+L756 if ( v12945 ( v12944 , v365 ) )
+L757 val v25~2 : v110 [ ( v6904 , v12918 ) ] = v110 ( ( v12946 ( v365 , v1754 . m1019 ) , null ) , ( v12946 ( v365 , v1754 . m4113 ) , null ) )
+L760 return v110 . m1425~2 ( ( v365 , v25~2 , Option . empty [ v686 ] ) ) . m3024
+L763 val ( v4840 , v686~2 ) = v12947 ( v3514 , v365 , v386 , v132 , v12944 )
+L769 if ( v365 == v12941 )
+L774 v51 = v12948 ( v51 , v5040 . get ( ) , v365 )
+L779 v51 . add ( ( v12946 ( v365 , v1754 . m4113 ) , null ) )
+L781 v110 . m1425~2 ( ( v365 , v12817 . m168 ( v51 ) . m341 , v686~2 ) ) . m3024
+L797 private def v12947 ( v3514 : v3538 , v365 : Long , v386 : Long , v132 : Long , v12944 : v261 [ v1754 ] ) : ( List [ ( v6904 , v12918 ) ] , Option [ v686 ] ) =
+L814 v12915 . m4102 ( v3514 . m1622 ( 0 ) )
+L820 v8591~2 = v12949 ( v122 , v8591~2 , v365 , v132 , v12944 , ! v7492 )
+L828 if ( ! v1820 . m1870 ( v8591~2 , spark ) )
+L829 throw v1155 . m4114 ( v365 , v132 , v12944 . map [ java . m187 . Long ] ( _ . m946 ) . m562 ( v365 ) )
+L835 v121 . m1665 ( spark , v121~2 , v92 , v7436 )
+L845 case v2116 : v2495 =>
+L846 v12950 . add ( v12918 . m4115 ( v2116 , v386 ) )
+L849 v12951 . add ( v12918 . m2300 ( v146 , v386 ) )
+L852 v12951 . add ( v12918 . m2204 ( v103 , v386 ) )
+L861 val v12952 = v12915 . m4102 ( v12953 ( Option ( v8591~2 ) , Option ( v1302 ) , v365 ) )
+L870 if ( v12952 . m296 )
+L871 return ( v12952 . m26 , v3656 )
+L882 v51 . add ( ( v12946 ( v365 , v1754 . m1019 ) , null ) )
+L888 for ( v2116 <- v12817 . m168 ( v12950 ) )
+L889 v51 . add ( v12954 ( v365 , v1837 , v2116 ) )
+L929 v51 . add ( v12954 ( v365 , v1837 , v6316 ) )
+L938 val v757 : String = v1744 . m223 . m10 ( )
+L939 for ( v100 <- v12817 . m168 ( v12955 . m4116 ( v103 , v146 , v386 , v757 , v451 ) ) )
+L942 v51 . add ( v12954 ( v365 , v1837 , v100 ) )
+L947 v51 . add ( v12954 ( v365 , v1837 , v12918 . m2204 ( v103 , v386 ) ) )
+L951 v51 . add ( v12954 ( v365 , v1837 , v12918 . m2300 ( v146 , v386 ) ) )
+L988 for ( v93 <- v12817 . m168 ( v3643 ) )
+L989 if ( v93 . m3 . m3064 ( ) )
+L990 v515 . add ( v93 )
+L997 v12956 = Some ( v93 )
+L1039 val v93 : ( v6904 , v12918 ) = v12957 . m462 ( )
+L1040 if ( v7455~2 . m4109 ( v93 . m3 ) )
+L1041 v12958 . add ( v93 )
+L1049 v12956 . foreach ( v93 => v51 . add ( v93 ) )
+L1064 private def v12949 ( v122 : Metadata , v7263 : Metadata , v365 : Long , v132 : Long , v12944 : v261 [ v1754 ] , v12959 : Boolean ) : Metadata =
+L1079 v12960 ( v122 , v365 , v132 , v12961 , false )

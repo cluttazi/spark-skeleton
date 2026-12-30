@@ -1,0 +1,114 @@
+language scala
+L28 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER
+L30 import org.apache.spark.sql.delta.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.schema.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L47 import org.apache.spark.internal.OTHER
+L48 import org.apache.spark.sql.SparkSession
+L49 import org.apache.spark.sql.OTHER.catalog.OTHER
+L75 class v555 ( protected val spark : SparkSession , protected val v446 : v446~2 , protected val v2 : v149 , protected val v556 : v532 , protected val v557 : v558 = v559 , protected val v560 : Option [ Long ] = None , protected val v561 : Option [ Long ] = None , protected val v562 : Option [ String ] = None , protected val v563 : java . m188 . m255 [ v564 ] = new java . m188 . m255 [ v564 ] ( ) ) extends v565
+L99 def v566 : v518~2 = v566 ( v567 = false )
+L101 def v566 ( v567 : Boolean ) : v518~2 = v568 ( v94~2 , v92 , v569 , v570 , v571 , v572 . m256 , v567 )
+L111 def v573 : v574 = v575 . m257 . m258 ( v94~2 , v569 , v570 , v556 )
+L120 def v566 : v518~2 = v576 ( v577 , v92 , v569 , v570 , v572 . m64 )
+L128 def v573 : v574 = v575 . m257 . m258 ( v577 , v569 , v570 , v556 )
+L148 if ( v578 . m259 ( v556 . m53 , INT ) )
+L151 v579 . m260 ( v84 , v580 - 1 )
+L159 protected def v581 : Option [ Long ] = Option ( v84 . table ( ) . m261 ( ) ) . map ( _ . m262 ( ) )
+L180 v582 . m263 ( v103 . m264 )
+L197 v583 . m265 ( v584 ( v146 , v92 ) )
+L212 v585 . addFile ( v103 . m264 )
+L216 v585 . m265 ( v146 . m264 )
+L236 v586 . addFile ( v103 . m264 ( v567 ) )
+L238 v586 . addFile ( v103 . m258 )
+L244 v586 . m265 ( v146 . m264 )
+L246 v586 . m265 ( v146 . m258 )
+L251 v581 . foreach ( v586 . m266 )
+L294 v587 . m267 ( v94~2 . m258 )
+L301 v587 . m268 ( v577 . m258 )
+L312 case v103 : v94 => v587 . m269 ( v103 . m264 )
+L313 case v146 : v577~2 => v587 . m270 ( v146 . m264 )
+L315 v581 . foreach ( v587 . m266 )
+L340 protected val v92 = v556 . m194 . m223
+L342 protected val v572 = new v588 ( v556 , v446 )
+L344 protected def v589 : v589~2 = v572 . schema
+L347 protected def v590 : v590~2 = v572 . m271
+L351 Some ( v84 . table ( ) ) . map ( _ . m253 ( ) ) . m18 ( v590 )
+L355 protected val v570 = v591 ( v572 . m256 . m53 . m272 )
+L359 private val v571 = v442 . m273 ( v572 . m256 . m274 )
+L363 private [ v592 ] val ( v84 , v593 ) = v594 ( v595 ( ) )
+L380 val v596 = new v597 ( v84 . m275 ( ) )
+L381 v598 + = v596
+L382 v596
+L386 val v596 = new v599 ( v84 . m276 ( ) )
+L387 v598 + = v596
+L388 v596
+L392 val v596 = new v600 ( v84 . m277 ( ) )
+L393 v598 + = v596
+L394 v596
+L398 val v596 = new v601 ( v84 . m278 ( ) )
+L399 v598 + = v596
+L400 v596
+L404 val v596 = new v602 ( v84 . m279 ( ) )
+L405 v598 + = v596
+L406 v596
+L410 val v596 = new v603 ( v84 . m280 ( ) )
+L411 v598 + = v596
+L412 v596
+L425 val v604 = v556 . m53
+L428 if ( v604 . m281 != v605 . m281 )
+L435 if ( v604 . schema != v605 . schema || v557 == v606 )
+L436 val v607 = v608 . m282 ( v605 . schema , v604 . schema )
+L446 v563 . add ( new v609 ( v589 , v572 . m283 ) )
+L448 v447 ( v556 . m194 , "n1109~2.n1164.n1281.n1300" , v63 = Map ( "n1301" -> v556 . m65 , "n1302" -> v607 , "n1303" -> v589 . m10 . replace ( s754[letters] , s755[letters] ) ) )
+L461 val v610 = v572 . m284
+L462 val v611 = new v588 ( new v612 ( v613 = v556 . m76 , v90~2 = v556 . m194 , v122 = v605 ) , v446 ) . m284
+L470 if ( v611 == v610 )
+L473 ( v611 . m285 . diff ( v610 . m285 ) , v610 )
+L481 val v614 = v84 . m286 ( )
+L482 v615 . foreach ( v614 . m165 )
+L483 v616 . foreach ( v617 => v614 . set ( v617 . m3 , v617 . m4 ) )
+L484 v614 . m48 ( )
+L486 v447 ( v556 . m194 , "n1109~2.n1164.n1281.n1304" , v63 = Map ( "n1301" -> v556 . m65 ) ++ ( if ( v615 . m23 ) Map ( "n1305" -> v615 . m2 ) else Map . empty ) ++ ( if ( v616 . m23 ) Map ( "n1306" -> v616 ) else Map . empty ) )
+L502 if ( v557 == v559 )
+L507 val v618 = v619 . toJson ( v620 . create ( v589 ) )
+L509 var v621 = v84 . m286 ( )
+L510 v621 = v621 . set ( v622 . m287 , v556 . m65 . m10 ) . set ( v622 . m288 , v556 . m289 . m10 ) . set ( v623 . m290 , v618 )
+L515 val v624 = spark . sessionState . conf . getConf ( v142 . m291 )
+L517 v621 = v561 match
+L518 case Some ( v36 ) if v624 =>
+L519 v621 . set ( v622 . m292 , v36 . m10 )
+L521 v621 . remove ( v622 . m292 )
+L523 if ( v578 . m259 ( v556 . m53 , INT ) )
+L524 v621 . set ( v622 . m293 , v288~2 . m294 ( v556 ) . m18 ( v288~2 . m295 ) . m10 )
+L530 v621 . m48 ( )
+L546 if ( v593 . m296 && v560 != v593 )
+L556 if ( v578 . m259 ( v556 . m53 , INT ) )
+L558 v579 . m260 ( v84 , v556 . m65 )
+L561 v575 . m297 . m298 ( v556 , v84 )
+L563 v84 . m299 ( )
+L584 def v625 : ( String , v626 ) = v84 . m212 [ v627 ] . m300 ( ) match
+L606 val v628 = ( v629 . m18 ( v557 ) , v562 ) match
+L617 val v630 = new v631 ( v563 , v628 . m301 )
+L621 v630 . initialize ( null , new java . m188 . m302 [ String , String ] ( ) )
+L622 v630 . setConf ( v2 )
+L624 val v632 = v579 . m303 ( v446 . m304 )
+L627 val v633 = v630 . tableExists ( v632 )
+L630 val v634 = v556 . m223 . m10
+L631 v630 . m305 ( v632 , v589 ) . m306 ( v590 ) . m307 ( v572 . m284 . m166 ) . m308 ( v634 )
+L638 val v84 = v629 . m18 ( v557 ) match
+L640 if ( v633 )
+L642 v630 . m309 ( v632 ) . m310 ( )
+L648 if ( v633 )
+L656 if ( v633 )
+L669 if ( v629 . m18 ( v557 ) == v635 )
+L670 v579 . m311 ( v84 , v589 )
+L671 v579 . m312 ( v84 , v590 )
+L673 v84
+L687 private def v594 ( v84 : v636 ) : ( v636 , Option [ Long ] ) = ( v84 , Option ( v84 . table ( ) . m261 ( ) ) . map ( _ . m262 ( ) ) )
+L702 v447 ( v556 . m194 , s756[letters,space,edge] s757[letters,edge] s758[] , v63 = Map ( "n1301" -> v556 . m65 , "n1143" -> v556 . m289 , "n1307" -> v557 . m313 . m314 . m315 ( s759[] ) , "n1308" -> v561 , "n1309" -> v556 . m251 , "n1310" -> v598 . map ( _ . m316 ) . m27 ) ++ v637 ++ v638 )

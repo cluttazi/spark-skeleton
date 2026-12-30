@@ -1,0 +1,18 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.OTHER
+L28 import org.apache.spark.sql.{Row,SparkSession}
+L29 import org.apache.spark.sql.OTHER.{OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.expressions.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L33 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.command.OTHER
+L35 import org.apache.spark.sql.types.StructType
+L84 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L88 case ( Some ( v122 ) , _ ) => v90 . m49 ( v345 , v122 , v451 )
+L89 case ( _ , Some ( v91~2 ) ) => v90 . m49 ( v345 , new v91 ( v91~2 ) , v451 )
+L107 v5972 ( v345 , v90~2 , v532~2 , v626~2 )
+L155 private def v5972 ( v345 : SparkSession , v90~2 : v90 , v532~2 : v532 , v626~2 : Option [ v446~2 ] ) : Seq [ Row ] =

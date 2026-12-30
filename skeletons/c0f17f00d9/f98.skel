@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.{SparkConf,OTHER}
+L20 import org.apache.spark.sql.{Row,SparkSession}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.uniform.OTHER.OTHER
+L33 override protected def v82 : SparkConf = v950 ( super . m45 ) . set ( v142 . m440 . m71 , "true" ) . set ( v142 . m441 . m71 , "true" ) . set ( v142 . m442 . m71 , "true" )
+L39 private var v951 : Option [ SparkSession ] = None
+L51 v952 ( v953 )
+L52 v718 ( v776 . sql ( sql`SELECT TEMPLATE FROM TEMPLATE ORDER BY TEMPLATE` ) , v846 )
+L56 protected def v953 : SparkSession =
+L57 if ( v951 . isEmpty )
+L61 v951 = Some ( v954 ( v955 ) )
+L63 v951 . m26

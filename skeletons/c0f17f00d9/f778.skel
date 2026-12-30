@@ -1,0 +1,233 @@
+language scala
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L32 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L33 import org.apache.spark.sql.delta.catalog.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.implicits.{OTHER,OTHER}
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.stats.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.OTHER
+L39 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L40 import org.apache.spark.sql.delta.util.OTHER
+L43 import org.apache.spark.{SparkConf,SparkException}
+L44 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,Row}
+L45 import org.apache.spark.sql.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L47 import org.apache.spark.sql.OTHER.util.OTHER
+L48 import org.apache.spark.sql.OTHER.catalog.OTHER
+L49 import org.apache.spark.sql.functions.col
+L50 import org.apache.spark.sql.internal.OTHER
+L51 import org.apache.spark.sql.OTHER.OTHER
+L52 import org.apache.spark.util.OTHER
+L65 protected implicit def v8824 ( v135 : Long ) : v386~2 = new v386~2 ( v135 )
+L69 protected def v1825 ( v165 : String , v365 : Long ) : String =
+L73 protected def v1826 ( v165 : String , v1591 : String ) : String =
+L85 protected def v8825 ( v657~2 : String , v135 : Long ) : String =
+L91 protected def v8826 ( v165 : String ) : String =
+L92 spark . sessionState . catalog . m370 ( v719 ( v165 ) ) . m332 . m10
+L96 protected def v8827 ( v90~2 : v90 , v441 : Long * ) : Unit =
+L98 var v132 = v90~2 . m64 . m65 + 1
+L99 v135 =>
+L100 val v396 = v8169 ( v1845 = v132 . m10 , v521 = v132 )
+L102 v90~2 . m50 ( ) . m51 ( v396 )
+L103 v2475 ( v90~2 , v132 , v135 )
+L104 v132 + = 1
+L108 protected def v8828 ( v165 : String , v91~2 : String , v441 : Long * ) : Unit =
+L109 v8829 ( v165 , Some ( v91~2 ) , v441 : _ * )
+L113 protected def v8830 ( v165 : String , v441 : Long * ) : Unit =
+L114 v8829 ( v165 , None , v441 : _ * )
+L117 private def v8829 ( v165 : String , v91~2 : Option [ String ] , v441 : Long * ) : Unit =
+L120 if ( ! spark . sessionState . catalog . tableExists ( v719 ( v165 ) ) )
+L122 spark . range ( 0 , INT ) . write . format ( "delta" ) . mode ( "append" ) . option ( "path" , v91~2 . m26 ) . saveAsTable ( v165 )
+L127 spark . range ( 0 , INT ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v165 )
+L131 val v90~2 = v90 . m49 ( spark , new v719 ( v165 ) )
+L132 v2475 ( v90~2 , 0 , v3560 . head )
+L134 var v132 = v90~2 . m64 . m65 + 1
+L135 v135 =>
+L136 val v133 = v132 * INT
+L137 val v134 = v133 + INT
+L138 spark . range ( v133 , v134 ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v165 )
+L139 v2475 ( v90~2 , v132 , v135 )
+L140 v132 + = 1
+L155 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L179 val v1415 = spark . range ( INT ) . withColumn ( "n1084" , ' v136 % INT )
+L181 v1415 . write . format ( "delta" ) . partitionBy ( "n1084" ) . mode ( "append" ) . save ( v137 )
+L182 val v90~2 = v90 . m49 ( spark , v137 )
+L184 val v87 = spark . range ( INT , INT ) . withColumn ( "n1085" , ' v136 % INT ) . schema . m608
+L185 v90~2 . m50 ( ) . m48 ( Seq ( v90~2 . m64 . m53 . copy ( v87 = v87 , v2260 = Seq ( "n1085" ) ) ) , v908 . m630 )
+L191 v718 ( spark . read . option ( "versionAsOf" , 0 ) . format ( "delta" ) . load ( v137 ) . where ( sql`n1084 = 1` ) , v1415 . where ( sql`n1084 = 1` ) )
+L199 spark . read . option ( "n3425" , 1 ) . option ( "n1889~2" , "n3327" ) . format ( "delta" ) . load ( s2056[letters] )
+L210 spark . range ( INT ) . write . format ( v1014 ) . mode ( "append" ) . save ( v91~2 )
+L211 spark . range ( INT ) . write . format ( v1014 ) . mode ( "append" ) . save ( v91~2 )
+L213 v718 ( spark . read . format ( v1014 ) . load ( v91~2 ) , spark . range ( INT ) . union ( spark . range ( INT ) ) . toDF ( ) )
+L218 v718 ( spark . table ( s2057[letters,quote] ) , spark . range ( INT ) . union ( spark . range ( INT ) ) . toDF ( ) )
+L224 spark . read . format ( v1014 ) . load ( v91~2 + s2010[digits,letters] ) . count ( )
+L228 spark . table ( s2058[digits,letters,quote] ) . count ( )
+L239 spark . range ( INT ) . write . format ( "parquet" ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L240 spark . range ( INT , INT ) . write . format ( "parquet" ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L245 spark . sql ( sql`SELECT * FROM n1919 VERSION AS OF 0` )
+L258 v8830 ( v1694 , v2063 , v2063 + INT . m1236 , v2063 + INT . m1236 )
+L261 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L269 v718 ( sql ( sql`SELECT count ( * ) FROM` + sql`$ { n1889 ( n18` v691 . ` $ { v8826 ( v1694 ) } ` sql`, n1208 + INT . n3426 ) }` ) , Row ( INT ) )
+L277 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L288 v8830 ( v1694 , v2063 , v2063 + INT . m1236 )
+L291 val v135 = Seq ( new v386~2 ( v2063 ) , new v386~2 ( v2063 + INT . m1236 ) ) . toDF ( "n1156" ) . select ( $ "n1156" . cast ( sql`STRING` ) ) . as [ String ] . collect ( ) . map ( v95 => s1292[letters,quote] )
+L295 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L299 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L305 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L310 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L322 v8828 ( v1694 , v361 . m10 , v2063 , v2063 + INT . m1236 , v2063 + INT . m1236 )
+L324 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L331 v718 ( spark . read . format ( "delta" ) . option ( "versionAsOf" , s702[digits] ) . load ( v8826 ( v1694 ) ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L337 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L341 v718 ( spark . read . format ( "delta" ) . option ( "versionAsOf" , 1 ) . load ( v8826 ( v1694 ) ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L346 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L351 sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) . collect ( )
+L355 val v90~2 = v90 . m49 ( spark , v8826 ( v1694 ) )
+L356 new v93~2 ( v109 . m61 ( v90~2 . m57 , 0 ) . m58 ) . delete ( )
+L360 val v8831 = v758 [ AnalysisException ]
+L361 sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) . collect ( )
+L364 assert ( v8831 . m373 . contains ( s2059[letters,space] ) )
+L366 assert ( v8831 . m373 . contains ( s2060[letters,space] ) )
+L376 v8830 ( v1694 , v2063 )
+L379 val v135 = Seq ( new v386~2 ( v2063 + INT . m1236 ) ) . toDF ( "n1156" ) . select ( $ "n1156" . cast ( sql`STRING` ) ) . as [ String ] . collect ( ) . map ( v95 => s1292[letters,quote] )
+L384 sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) . collect ( )
+L396 val v8831 = v758 [ v1155 . m3429 ]
+L397 sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) . collect ( )
+L399 v1927 ( v8831 , "n1865" , v1929 = s2061[digits] , v1731 = Map ( "n3427" -> s2062[digits,space] , "n3428" -> s2063[digits,space] , "n3429" -> s2064[digits,space] ) )
+L409 v718 ( sql ( sql`SELECT count ( * ) FROM $ { n1889 ( n3430 ,` ' INT - INT - INT INT : INT : INT ' sql`) }` ) , Row ( INT ) )
+L415 v718 ( spark . read . format ( "delta" ) . option ( "timestampAsOf" , s2064[digits,space] ) . load ( v8826 ( v1694 ) ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L433 v8830 ( v1694 , v2063 , v2063 - INT . m942~2 , v2063 + INT . m1236 )
+L435 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L440 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L445 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( INT ) )
+L451 sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) . collect ( )
+L460 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v1694 )
+L461 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMNS ( n1083 BIGINT )` )
+L462 spark . range ( INT , INT ) . withColumn ( "n1083" , ' v136 ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v1694 )
+L465 val v8832 = v8826 ( v1694 )
+L466 v718 ( sql ( sql`SELECT * FROM TEMPLATE` ) , spark . range ( INT ) . toDF ( ) )
+L470 v718 ( sql ( sql`SELECT * FROM $ { n3425~2 ( n18` v691 . ` $ v8832 ` sql`, 0 ) }` ) , spark . range ( INT ) . toDF ( ) )
+L474 v718 ( spark . read . option ( "versionAsOf" , 0 ) . format ( "delta" ) . load ( v8832 ) , spark . range ( INT ) . toDF ( ) )
+L485 v8830 ( v1694 , v2063 , v2063 + INT . m1236 )
+L487 def v8833 ( v9 : DataFrame ) : Unit =
+L488 val v1881 = v7148 ( v9 )
+L489 assert ( v1881 . m617 . m616 . m26 < v1881 . m614 . m616 . m26 )
+L492 v8833 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n183 = INT` ) )
+L494 v8833 ( spark . read . format ( "delta" ) . option ( "versionAsOf" , 0 ) . load ( v8826 ( v1694 ) ) . where ( sql`n183 = INT` ) )
+L503 spark . range ( INT ) . write . mode ( "append" ) . parquet ( v361 )
+L504 spark . range ( INT ) . write . mode ( "append" ) . parquet ( v361 )
+L516 sql ( sql`SELECT * FROM $ { n3425~2 ( n18` v835~2 . ` $ v361 ` sql`, 0 ) }` ) . collect ( )
+L520 sql ( sql`SELECT * FROM $ { n3425~2 ( n18` v835~2 . ` $ v361 ` sql`, 0 ) }` ) . collect ( )
+L524 v718 ( spark . read . option ( "versionAsOf" , 0 ) . parquet ( v361 ) , spark . range ( INT ) . union ( spark . range ( INT ) ) . toDF ( ) )
+L529 v718 ( spark . read . option ( "timestampAsOf" , s2065[digits,space] ) . parquet ( v361 ) , spark . range ( INT ) . union ( spark . range ( INT ) ) . toDF ( ) )
+L537 sql ( sql`CREATE TABLE TEMPLATE USING PARQUET AS SELECT * FROM parquet . `n9`` )
+L539 sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( )
+L550 sql ( sql`CREATE n3095~2 VIEW TEMPLATE AS SELECT * FROM $ { n3425~2 ( n18` v835~2 . ` $ v361 ` sql`, 0 ) }` )
+L561 v8830 ( v1694 , v2063 , v2063 + INT . m1236 )
+L565 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT , INT )` )
+L573 sql ( sql`DELETE FROM TEMPLATE n183 < INT` )
+L577 sql ( sql`MERGE INTO TEMPLATE n3317 | USING TEMPLATE n3337 | ON n3317 . n183 = n3337 . n183 | WHEN NOT MATCHED THEN INSERT *` . m32 )
+L594 v8830 ( v1694 , v2063 , v2063 + INT . m1236 )
+L595 sql ( sql`OPTIMIZE TEMPLATE` )
+L601 sql ( sql`VACUUM TEMPLATE RETAIN 0 HOURS` )
+L603 sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( )
+L606 sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) . collect ( )
+L618 v8830 ( v1694 , v2063 , v2063 + INT . m1236 , v2063 + INT . m1236 )
+L620 assert ( spark . read . format ( "delta" ) . option ( "versionAsOf" , s702[digits] ) . table ( v1694 ) . count ( ) == INT )
+L621 assert ( spark . read . format ( "delta" ) . option ( "versionAsOf" , 1 ) . table ( v1694 ) . count ( ) == INT )
+L622 assert ( spark . read . format ( "delta" ) . option ( "versionAsOf" , INT ) . table ( v1694 ) . count ( ) == INT )
+L624 spark . read . format ( "delta" ) . option ( "versionAsOf" , INT ) . table ( v1694 ) . collect ( )
+L628 val v8831 = v758 [ org . apache . spark . sql . AnalysisException ]
+L629 spark . read . format ( "delta" ) . option ( "versionAsOf" , INT ) . option ( "timestampAsOf" , s2066[digits,space] ) . table ( v1694 ) . collect ( )
+L635 assert ( v8831 . m373 . contains ( s2067[letters,space] ) )
+L644 v8830 ( v1694 , v2063 , v2063 + INT . m1236 , v2063 + INT . m1236 , v2063 + INT . m1236 )
+L645 val v165 = v1797 ( spark , v719 ( v1694 ) )
+L653 val v783 = v165 . m194 . m635 . m636 ( v2063 , v8834 , v165 . m1212 )
+L654 assert ( v783 . map ( _ . m597 ) == v1349 )
+L671 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA` )
+L672 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 ) , ( INT ) , ( INT )` )
+L673 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT ) , ( INT )` )
+L674 sql ( sql`INSERT OVERWRITE TEMPLATE VALUES ( INT )` )
+L675 val v165 = v1797 ( spark , v719 ( v1694 ) )
+L676 val v90~2 = v165 . m194
+L677 val v532~2 = v90~2 . update ( )
+L678 val v8835 = v532~2 . m65
+L681 val v4223 = v90~2 . m2072 ( 0 , v8835 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . as [ v116 ] . collect ( )
+L685 assert ( v4223 . exists ( _ . m2134 != null ) , s2068[letters,space] )
+L686 assert ( v4223 . exists ( _ . m165 != null ) , s2069[letters,space] )
+L689 val v8836 = v8835 - 1
+L690 val v8837 = v90~2 . m2072 ( 0 , v8836 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . as [ v116 ] . collect ( )
+L694 assert ( ! v8837 . exists ( _ . m165 != null ) , s2070[letters,space] )
+L696 val v8838 = v8837 . filter ( _ . m2134 != null ) . map ( _ . m2134 . m76 ) . m156
+L697 val v8839 = v90~2 . m431 ( v8836 ) . m328 . collect ( ) . map ( _ . m76 ) . m156
+L699 assert ( v8838 === v8839 , s2071[letters,space,quote] )
+L704 v90~2 . m2072 ( v8835 + 1 , v8835 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . collect ( )
+L710 v90~2 . m2072 ( 0 , v8835 + 1 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . collect ( )
+L721 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA` )
+L722 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 ) , ( INT ) , ( INT )` )
+L723 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT ) , ( INT )` )
+L724 val v165 = v1797 ( spark , v719 ( v1694 ) )
+L725 val v90~2 = v165 . m194
+L726 val v532~2 = v90~2 . update ( )
+L727 val v8835 = v532~2 . m65
+L728 val v451 = v90~2 . m56 ( )
+L735 val v8840 = v109 . m1672 ( v90~2 . m57 )
+L736 v8840 . m55 ( v451 ) . m59 ( v8840 )
+L737 v90~2 . m60 . write ( v109 . m3430 ( v90~2 . m57 , v8835 ) , v110 ( v8841 . m608 ) , v2677 = false , v451 )
+L744 val v8842 = v90~2 . m2072 ( 0 , v8835 , v532~2 , v3640 = false , v3641 = false , v3642 = None )
+L747 val v86 = v8842 . as [ v116 ] . collect ( )
+L748 assert ( v86 . exists ( _ . m2134 != null ) , s2072[letters,space] )
+L749 assert ( ! v86 . exists ( v112 => v112 . m165 != null && v112 . m165 . m76 == v8841 . m76 ) , s2073[letters,space] )
+L751 assert ( v8842 . where ( sql`n1338 IS NOT NULL` ) . count ( ) === 0 )
+L759 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA` )
+L760 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 ) , ( INT ) , ( INT )` )
+L761 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT ) , ( INT )` )
+L762 sql ( sql`INSERT OVERWRITE TEMPLATE VALUES ( INT )` )
+L763 val v165 = v1797 ( spark , v719 ( v1694 ) )
+L764 val v90~2 = v165 . m194
+L765 val v532~2 = v90~2 . update ( )
+L766 val v8835 = v532~2 . m65
+L769 v532~2 . m2025 ( v165 . m1212 )
+L774 val v86 = v90~2 . m2072 ( 0 , v8835 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . as [ v116 ] . collect ( )
+L778 val v3293 = v86 . filter ( _ . m2134 != null ) . map ( _ . m2134 . m76 )
+L779 val v3294 = v86 . filter ( _ . m165 != null ) . map ( _ . m165 . m76 )
+L780 assert ( v3293 . m23 && v3294 . m23 )
+L781 assert ( v3293 . distinct . m33 === v3293 . m33 , s2074[letters,space] )
+L782 assert ( v3294 . distinct . m33 === v3294 . m33 , s2075[letters,space] )
+L785 assert ( v3294 . m156 . m601 ( v3293 . m156 ) )
+L795 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA` )
+L796 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 ) , ( INT ) , ( INT )` )
+L797 sql ( sql`INSERT OVERWRITE TEMPLATE VALUES ( INT )` )
+L798 val v165 = v1797 ( spark , v719 ( v1694 ) )
+L799 val v90~2 = v165 . m194
+L800 val v532~2 = v90~2 . update ( )
+L801 val v8835 = v532~2 . m65
+L804 val v4279 = v90~2 . m2072 ( 0 , v8835 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . where ( sql`n1338 IS NOT NULL` ) . select ( col ( "n1338" ) . as [ v577~2 ] ) . collect ( )
+L808 assert ( v4279 . m23 , s2076[letters,space] )
+L809 assert ( v4279 . forall ( _ . m76 != null ) )
+L812 assert ( v90~2 . m2072 ( 0 , v8835 - 1 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . where ( sql`n1338 IS NOT NULL` ) . count ( ) === 0 )
+L819 v90~2 . m2072 ( v8835 + 1 , v8835 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . where ( sql`n1338 IS NOT NULL` ) . count ( )
+L831 spark . range ( 1 ) . write . format ( "delta" ) . save ( v92 )
+L832 spark . range ( 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L833 val v90~2 = v90 . m49 ( spark , v92 )
+L834 val v532~2 = v90~2 . update ( )
+L835 assert ( v532~2 . m65 === 1 )
+L836 assert ( new v93~2 ( v109 . m61 ( v90~2 . m57 , 0 ) . m58 ) . delete ( ) )
+L842 v90~2 . m2072 ( 0 , 1 , v532~2 , v3640 = true , v3641 = false , v3642 = None ) . collect ( )
+L848 val v86 = v90~2 . m2072 ( 0 , 1 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . as [ v116 ] . collect ( )
+L852 assert ( v86 . exists ( _ . m2134 != null ) )
+L863 v8830 ( v1694 , v2063 )
+L864 val v90~2 = v90 . m49 ( spark , v8826 ( v1694 ) )
+L866 val v4556~2 = new v93~2 ( v109 . m61 ( v90~2 . m57 , 0 ) . m58 )
+L867 assert ( v4556~2 . delete ( ) , s2077[letters,space] )
+L870 v90~2 . m635 . m3431 ( 0 , 1 , v2063 )
+L873 v1927 ( v14 , "n3431" , v1731 = Map ( "n3380" -> v90~2 . m57 . m10 ) )
+L893 v8830 ( v1694 , v8843 : _ * )
+L894 val v165 = v1797 ( spark , v719 ( v1694 ) )
+L895 val v90~2 = v165 . m194
+L899 new v93~2 ( v109 . m61 ( v90~2 . m57 , v365 ) . m58 )
+L903 assert ( v90~2 . m635 . m3431 ( 0 , INT , v2063 + ( INT * INT ) . m1236 ) . m65 == INT )
+L912 override protected def v82 : SparkConf =
+L913 super . m45 . set ( v777 . m3432 . m71 , s2078[letters] )

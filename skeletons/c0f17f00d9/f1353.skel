@@ -1,0 +1,16 @@
+language java
+L34 import org.apache.spark.sql.delta.OTHER
+L35 import org.apache.spark.sql.delta.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L112 v90 v90~2 = v90 . m49 ( spark , new v91 ( v456 ) )
+L113 org . apache . spark . sql . m72 . m64~2 v531 = v90~2 . m52 ( )
+L116 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( INT , "n1806" )` , v478 ) )
+L128 v90 v90~2 = v90 . m49 ( spark , new v91 ( v456 ) )
+L133 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( INT , "n1806" )` , v478 ) )
+L135 org . apache . spark . sql . m72 . m64~2 v531 = v90~2 . update ( false , Option . empty ( ) , Option . empty ( ) )
+L138 org . apache . spark . sql . m72 . m64~2 v4578 = v90~2 . m52 ( )
+L154 v90 v90~2 = v90 . m49 ( spark , new v91 ( v456 ) )
+L159 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( % n191 , s5242[letters,percent] )` , v478 , INT + v95 , INT + v95 ) )
+L162 org . apache . spark . sql . m72 . m64~2 v531 = v90~2 . update ( false , Option . empty ( ) , Option . empty ( ) )

@@ -1,0 +1,11 @@
+language scala
+L20 import org.apache.spark.sql.OTHER
+L21 import org.apache.spark.sql.OTHER.expressions.star
+L22 import org.apache.spark.sql.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.types.StringType
+L29 val v12415 = new v7581 ( spark , v7583 . m3959 , v7584 = _ => None )
+L50 assert ( v12415 . m3960 ( v855~2 , v7597 = 0 ) . isEmpty )
+L116 sql ( sql`CREATE TABLE n4785 TEMPLATE ( n1171 STRING ) USING DELTA` )
+L117 sql ( sql`CREATE TABLE n4786 TEMPLATE ( n1171 STRING , n1104 STRING ) USING DELTA` )
+L119 sql ( sql`CREATE TABLE n4787 ( n1104 STRING ) USING DELTA` )

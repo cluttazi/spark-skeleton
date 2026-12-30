@@ -1,0 +1,37 @@
+language scala
+L23 import org.apache.spark.sql.delta.expressions.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.SparkException
+L28 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,Row}
+L29 import org.apache.spark.sql.OTHER.expressions.OTHER
+L30 import org.apache.spark.sql.functions.lit
+L31 import org.apache.spark.sql.internal.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER
+L44 v718 ( v181~2 . shuffle ( v63 ) . toDF ( "n1689" ) . withColumn ( "n4753" , v7387 ( $ "n1689" , v63 . m33 / v12369 ) ) , v63 . map ( v95 => Row ( v95 , v95 / v12369 ) ) )
+L55 v718 ( v181~2 . shuffle ( v63 ) . toDF ( "n1100" , "n1101" ) . withColumn ( "n4754" , v7387 ( $ "n1100" , INT ) ) . withColumn ( "n4755" , v7387 ( $ "n1101" , INT ) ) , Seq ( Row ( "n186" , INT , 0 , 0 ) , Row ( "n1099" , INT , 0 , 1 ) , Row ( "n127" , INT , 1 , INT ) , Row ( "n191" , INT , 1 , INT ) ) )
+L70 v718 ( v181~2 . shuffle ( v63 ) . toDF ( "n1100" , "n1101" ) . withColumn ( "n4754" , v7387 ( $ "n1100" , INT ) ) . distinct . withColumn ( "n4755" , v7387 ( $ "n1101" , INT ) ) , Seq ( Row ( "n186" , INT , 0 , 0 ) , Row ( "n1099" , INT , 0 , 1 ) , Row ( "n127" , INT , 1 , INT ) , Row ( "n191" , INT , 1 , INT ) ) )
+L81 v718 ( v181~2 . shuffle ( v63 ) . toDF ( "n1100" , "n1101" ) . where ( v7387 ( $ "n1100" , INT ) === 0 ) . sort ( v7387 ( $ "n1101" , INT ) ) , Seq ( Row ( "n186" , INT ) , Row ( "n1099" , INT ) ) )
+L93 spark . range ( INT ) . select ( v7387 ( $ "n183" , 0 ) ) . show
+L99 spark . range ( INT ) . withColumn ( "n4753" , v7387 ( $ "n183" , INT ) ) . show
+L105 v718 ( spark . range ( 1 ) . withColumn ( "n4753" , v7387 ( $ "n183" , INT ) ) , Row ( 0 , 0 ) )
+L110 v718 ( spark . range ( 0 ) . withColumn ( "n4753" , v7387 ( $ "n183" , INT ) ) , Seq . empty [ Row ] )
+L115 v718 ( Seq ( "n186" , null , "n1099" , null ) . toDF ( "n183" ) . withColumn ( "n4753" , v7387 ( $ "n183" , INT ) ) , Seq ( Row ( "n186" , 0 ) , Row ( "n1099" , 1 ) , Row ( null , 0 ) , Row ( null , 0 ) ) )
+L124 v718 ( spark . range ( 1 ) . withColumn ( "n183" , lit ( null ) ) . withColumn ( "n4753" , v7387 ( $ "n183" , INT ) ) , Row ( null , 0 ) )
+L129 v718 ( spark . range ( 1 ) . withColumn ( "n183" , lit ( Array ( 1 , INT ) ) ) . withColumn ( "n4753" , v7387 ( $ "n183" , INT ) ) , Row ( Array ( 1 , INT ) , 0 ) )
+L137 v718 ( v63 . toDF ( "n183" ) . select ( v7388 ( $ "n183" ) ) , v63 . map ( v95 => Row ( v12370 ( v95 ) ) ) )
+L145 val v12371 = spark . range ( 1 ) . select ( )
+L150 v718 ( 1 . to ( v1086 ) . m2156 ( v12371 ) ( ( v9 , v95 ) => v9 . withColumn ( s4563[letters] , lit ( 0 v12372 ) ) ) . select ( v7388 ( 1 . to ( v1086 ) . map ( v95 => $ s4564[letters] ) : _ * ) ) , Row ( Array . fill ( v1086 * INT ) ( 0 v12373 . m3350 ) ) )
+L163 v718 ( 1 . to ( v1086 ) . m2156 ( v12371 ) ( ( v9 , v95 ) => v9 . withColumn ( s4563[letters] , lit ( 0 v12374 ) ) ) . select ( v7388 ( 1 . to ( v1086 ) . map ( v95 => $ s4564[letters] ) : _ * ) ) , Row ( Array . fill ( v1086 * INT - 1 ) ( 0 v12373 . m3350 ) : + ( ( 1 < < v1086 ) - 1 ) . m3350 ) )
+L170 v718 ( 1 . to ( v1086 ) . m2156 ( v12371 ) ( ( v9 , v95 ) => v9 . withColumn ( s4563[letters] , lit ( 0 v12375 ) ) ) . select ( v7388 ( 1 . to ( v1086 ) . map ( v95 => $ s4564[letters] ) : _ * ) ) , Row ( Array . fill ( v1086 * INT ) ( 0 v12376 . m3350 ) ) )
+L179 v718 ( spark . range ( 1 ) . select ( v7388 ( lit ( null ) ) ) , Row ( Array . fill ( INT ) ( 0 v12373 . m3350 ) ) )
+L185 v718 ( spark . range ( 1 ) . select ( v7388 ( ) ) , Row ( Array . empty [ v1200 ] ) )
+L192 Seq ( false ) . toDF ( "n1689" ) . select ( v7388 ( $ "n1689" ) ) . show
+L196 def v12377 ( v9 : DataFrame ) : Unit =
+L198 v9 . select ( v7388 ( $ "n1689" ) ) . show
+L204 v12377 ( Seq ( 0 ) . toDF ( "n1689" ) )
+L205 v12377 ( Seq ( FLOAT ) . toDF ( "n1689" ) )
+L206 v12377 ( Seq ( "n4756" ) . toDF ( "n1689" ) )
+L207 v12377 ( Seq ( Array ( 1 , INT , INT ) ) . toDF ( "n1689" ) )
+L212 v718 ( spark . range ( INT ) . select ( v7388 ( v7387 ( $ "n183" , INT ) ) ) , 0 . m3918 ( INT ) . map ( v95 => Row ( v12370 ( v95 / INT ) ) ) )
+L218 v718 ( Seq ( ( false , 0 , s702[digits] ) , ( true , 1 , s663[digits] ) ) . toDF ( "n1100" , "n1101" , "n1621" ) . select ( v7388 ( v7387 ( $ "n1100" , INT ) , v7387 ( $ "n1101" , INT ) , v7387 ( $ "n1621" , INT ) ) ) , Seq ( Row ( Array . fill ( INT * INT ) ( 0 v12373 . m3350 ) ) , Row ( Array . fill ( INT * INT - 1 ) ( 0 v12373 . m3350 ) : + 0 v12378 . m3350 ) ) )

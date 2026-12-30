@@ -1,0 +1,22 @@
+language scala
+L19 import org.apache.spark.sql.delta.catalog.OTHER
+L20 import io.delta.sql.OTHER
+L22 import org.apache.spark.{SparkConf,SparkException,OTHER}
+L23 import org.apache.spark.rdd.RDD
+L24 import org.apache.spark.sql.{OTHER,DataFrame,Dataset,OTHER,Encoder,OTHER,SparkSession,SQLImplicits}
+L25 import org.apache.spark.sql.internal.{OTHER,OTHER}
+L26 import org.apache.spark.sql.OTHER.OTHER
+L37 override protected def v82 : SparkConf =
+L38 super . m45 . set ( v8018 . m3974 . m71 , v778 [ v12527 ] . m66 ) . set ( v777 . m380 . m71 , v778 [ v779 ] . m66 )
+L54 if ( spark . conf . contains ( v140 ) )
+L55 Some ( spark . conf . get ( v140 ) )
+L61 spark . conf . set ( v35 , v36 )
+L65 case ( v140 , Some ( v141 ) ) => spark . conf . set ( v140 , v141 )
+L66 case ( v140 , None ) => spark . conf . unset ( v140 )
+L92 class v12528 [ v3369~2 ] ( v2240 : Dataset [ v3369~2 ] ) extends v12529 [ v3369~2 ]
+L93 override def toDS ( ) : Dataset [ v3369~2 ] = v2240
+L94 override def toDF ( ) : DataFrame = v2240 . toDF ( )
+L95 override def toDF ( v2883 : String * ) : DataFrame = v2240 . toDF ( v2883 : _ * )
+L105 override protected def v776 : SparkSession = spark
+L107 override implicit def v12530 [ v185~2 : Encoder ] ( v4 : Seq [ v185~2 ] ) : v12528 [ v185~2 ] = new v12528 [ v185~2 ] ( v776 . createDataset ( v4 ) )
+L110 override implicit def v12531 [ v185~2 : Encoder ] ( v200 : RDD [ v185~2 ] ) : v12528 [ v185~2 ] = new v12528 [ v185~2 ] ( v776 . createDataset ( v200 ) )

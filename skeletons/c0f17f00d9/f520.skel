@@ -1,0 +1,84 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.merge.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.stats.OTHER
+L29 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.sql.{Column,Dataset,SparkSession}
+L32 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L33 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L34 import org.apache.spark.sql.functions.{coalesce,col,count,input_file_name,lit,monotonically_increasing_id,sum}
+L72 protected def v5727 ( spark : SparkSession , v4782 : v85 ) : ( Seq [ v94 ] , v5980~2 ) = v6019 ( v6020 = "n2387" , v3077 = s1635[letters,space] , v6011 = "n2286" )
+L80 val v6657 = spark . sessionState . m1156 . m376
+L84 spark . sparkContext . register ( v6658 , v6659 )
+L87 var v6660 = v6009 ( spark )
+L98 v6660 = Seq ( v6661 )
+L103 val v6662 = v6660 . m1399 ( v875 ) . m18 ( v251 . m611 )
+L104 v6660 = Seq ( v877 ( v6662 , v6661 ) )
+L107 val v6663 = v4782 . m2459 ( v6660 , v5831 = true )
+L120 val v6662 = if ( v6000 )
+L130 v208 . m1748 . map ( _ . m19 ) ++ v4782 . m64 . m53 . m281 ++ v6662 . m1748 . map ( _ . m19 )
+L136 v1000 => v6657 ( v1000 , v800 )
+L141 val v6664 = v5944 . m2542 . withColumn ( v6665 , Column ( v6666 ) ) . filter ( v6665 ) . drop ( v6665 )
+L145 val v2867 = v6006 ( spark , v4782 , v6663 , v3822 )
+L151 val v5729~2 = v2317 . m1158 ( spark , v2867 ) . withColumn ( v6667 , monotonically_increasing_id ( ) ) . withColumn ( v5766 , input_file_name ( ) )
+L155 val v6668 = v6664 . join ( v5729~2 , Column ( v208 ) , v6669 )
+L168 val v6670 = v6668 . select ( col ( v6667 ) , v6671 ( col ( v5766 ) , Column ( v6662 ) ) . as ( "n1081" ) )
+L173 val v6672 = v6670 . groupBy ( v6667 ) . agg ( sum ( "n1081" ) . as ( "n14" ) )
+L176 import org.apache.spark.sql.delta.implicits.star
+L177 val ( v6673 , v6674 ) = v6672 . filter ( sql`n14 > 1` ) . select ( coalesce ( count ( Column ( "*" ) ) , lit ( 0 ) ) , coalesce ( sum ( "n14" ) , lit ( 0 ) ) ) . as [ ( Long , Long ) ] . collect ( ) . head
+L184 v6014 ( spark , v5944 . m2542 . queryExecution . m1387 )
+L187 v6001 ( v6002 , spark )
+L202 val v5735 = v5638 ( v5591 . m223 , v6663 )
+L203 val v6675 = v6676 . map ( v5639 ( v5591 . m223 , _ , v5735 ) )
+L206 if ( v1688 ( "n2303" ) . m724 == 0 && ( v6663 . isEmpty || v6663 . forall ( _ . m2817 . m18 ( 0 ) == 0 ) ) )
+L211 val v6677 = v6664 . count ( )
+L212 v1688 ( "n2303" ) . set ( v6677 )
+L217 val ( v6678 , v6679 ) = v5838 ( v6663 )
+L219 v1688 ( "n2315" ) + = v6663 . m33
+L222 val ( v5857 , v5858 ) = v5838 ( v6675 )
+L223 v1688 ( "n2316" ) + = v6675 . m33
+L229 ( v6675 , v6680 )
+L275 v875 ( col ( v6665 ) . isNull . m1362 , v6681 )
+L290 v875 ( col ( v6682 ) . isNull . m1362 , v6681 )
+L303 protected def v5982 ( spark : SparkSession , v4782 : v85 , v5849 : Seq [ v94 ] , v5980 : v5980~2 , v5983 : Boolean ) : Seq [ v699 ] = v6019 ( v6020 = if ( ! v5983 ) { "n2388" } else if ( v5999 ( spark ) ) { "n2389" } else { "n2390" } , v3077 = s1636[letters,space] , v6011 = "n2287" )
+L327 val v2867 = v6006 ( spark , v4782 , v5849 , v3822 = v96 )
+L332 val v6683 = v3261 . m2521 ( v4469 = v2317 . m1158 ( spark , v2867 ) , v532~2 = v4782 . m64 )
+L337 if ( v5999 ( spark ) )
+L377 var v6664 = v5944 . m2542
+L381 v6664 = v6664 . withColumn ( v6684 , monotonically_increasing_id ( ) )
+L383 val v3818 = v6664 . withColumn ( v6665 , Column ( v6666 ) ) . filter ( v6665 )
+L390 val v5729~2 = v6683 . withColumn ( v6682 , lit ( true ) )
+L393 v5729~2 . withColumn ( v6685 , monotonically_increasing_id ( ) )
+L395 v5729~2
+L397 v3818 . join ( v3186~2 , Column ( v208 ) , v6669 )
+L400 val v5789~2 = if ( v5983 )
+L410 val ( v6686 , v6687 ) = v6688 ( v5789~2 , v2869 = v5941 ++ v5942 ++ v5995 )
+L416 val v6689 = v3323 . m2636 ( v4782 . m64 , v6686 )
+L419 val v6690 = v3324 . m2636 ( v4782 . m64 , v6686 )
+L433 val v6691 = v6692 . map ( _ . m19 ) ++ v6689 . map ( _ . m19 ) ++ v6690 . map ( _ . m19 ) ++ Seq ( v6693 ) ++ ( if ( v4172 ) Some ( v5880 ) else None )
+L443 val v6694 = v6692 ++ v6689 ++ v6690 ++ Seq ( v6695 ) ++ ( if ( v4172 ) Seq ( v5882 ) else Seq ( ) )
+L452 val v6359 = v6696 ( v6692 , v6689 , v6690 , v6691 , v6694 , v5983 , v6687 , v4172 , v6697 )
+L465 v6698 ( v6686 , v6359 , v6691 , v6694 , v6689 . map ( _ . m19 ) , v6690 . map ( _ . m19 ) , v5980 , v6697 = v6697 )
+L477 v6686 . select ( v6359 : _ * )
+L489 val v4142 = v6003 ( spark , v4782 , v6004 )
+L491 v6014 ( spark , v5944 . m2542 . queryExecution . m1387 )
+L494 val ( v6159 , v6699 ) = v5838 ( v4142 )
+L495 v1688 ( "n2317" ) + = v4142 . count ( _ . m47 [ v94 ] )
+L496 v1688 ( "n2318" ) + = v4142 . count ( _ . m47 [ v2495 ] )
+L497 v1688 ( "n2319" ) + = v4142 . collect {
+L512 v4142
+L518 protected def v5984 ( spark : SparkSession , v4782 : v85 , v5849 : Seq [ v94 ] ) : Seq [ v699 ] = v6019 ( v6020 = "n2391" , v3077 = s1637[letters,space] , v6011 = "n2287" )
+L526 val v1837 = new v3684 ( spark , v3300 = "n1401" , v318 = v5849 , v90~2 = v4782 . m194 , v91~2 = v4782 . m194 . m223 , v532~2 = v4782 . m64 )
+L534 val v5729~2 = v5843 . m2518 ( spark , v1285 , v1837 )
+L548 val v5789~2 = v5944 . m2542 . withColumn ( v6665 , lit ( true ) ) . join ( v5729~2 , Column ( v208 ) , v6669 )
+L553 val v6700 = v5732 . m2492 ( spark , v4782 , v5779 = true , v5729 = v5789~2 , v5733 = v5849 , v208 = v6701 )
+L563 val v5735 = v5638 ( v5591 . m223 , v5849 )
+L565 val v6702 = v5843 . m2818 ( v4782 , v5735 , v6700 )
+L568 val ( v6189 , v6703 ) = v5843 . m2520 ( spark , v6702 , v4782 . m64 , v4899 . m2151 ( spark , v4782 . m53 ) )
+L584 val v6704 = v6702 . filter ( _ . m2819 ( ) ) . map ( _ . m2626 )
+L585 val ( v5857 , v5858 ) = v5838 ( v6704 )

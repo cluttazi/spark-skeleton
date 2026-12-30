@@ -1,0 +1,275 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.{AnalysisException,DataFrame,Row}
+L23 import org.apache.spark.sql.functions.{col,concat,count,lit}
+L24 import org.apache.spark.sql.internal.OTHER
+L37 protected def v8932 ( v6664 : DataFrame , v1285 : String , v3755 : String , v8933 : String = "n1433" , v7211 : Boolean = false , v1729 : Map [ String , String ] = Map . empty ) : Unit
+L64 sql ( sql`INSERT INTO n1112 SELECT n183 , n3476 , "n1112" FROM n1120` )
+L65 val v3394 = sql ( sql`DESCRIBE n1149 n1120` ) . select ( "n1148~2" ) . as [ String ] . head ( )
+L66 val v166 = spark . table ( "n1112" ) . where ( sql`n3476 <= current_timestamp ( )` )
+L68 v8932 ( v166 , v3394 , "n183" )
+L81 val v91~2 = v361 . m135
+L82 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L86 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L92 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L104 val v91~2 = v361 . m135
+L105 Seq ( ( 1 , "n186" , "n1120" ) , ( 1 , "n1099" , "n1120" ) , ( INT , "n186" , "n1120" ) ) . toDF ( "n183" , "n1171" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L109 v8932 ( v6664 = Seq ( ( 1 , "n186" , "n1112" ) , ( INT , "n1099" , "n1112" ) , ( INT , "n186" , "n1112" ) ) . toDF ( "n183" , "n1171" , "n1142" ) , v1285 = v91~2 , v3755 = s2225[letters,space] )
+L115 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n186" , "n1112" ) : : Row ( 1 , "n1099" , "n1120" ) : : Row ( INT , "n186" , "n1120" ) : : Row ( INT , "n1099" , "n1112" ) : : Row ( INT , "n186" , "n1112" ) : : v96 )
+L128 val v91~2 = v361 . m135
+L131 spark . range ( 0 , v1659 * v8934 , 1 , v1659 ) . toDF ( "n183" ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , true ) . save ( v91~2 )
+L136 v8932 ( v6664 = spark . range ( 0 , INT ) . toDF ( "n183" ) , v1285 = v91~2 , v3755 = "n183" )
+L144 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . select ( "n183" ) , v8935 . toDF ( "n183" ) )
+L146 val v90~2 = v90 . m49 ( spark , v91~2 )
+L147 val v365 = v90~2 . update ( ) . m65
+L148 val v8936 = v1820 . m3426 ( v90~2 , v365 , v365 , spark ) . select ( "n183" , v1820 . m2683 )
+L150 val v8937 = v8938 . m2 . toDF ( "n183" ) . withColumn ( v1820 . m2683 , lit ( v1820 . m3380 ) ) . union ( v8938 . m2 . toDF ( "n183" ) . withColumn ( v1820 . m2683 , lit ( v1820 . m2682 ) ) )
+L156 v718 ( v8936 , v8937 )
+L163 val v91~2 = v361 . m135
+L164 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , true ) . save ( v91~2 )
+L170 v8932 ( v6664 = Seq ( ( INT , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L175 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n1120" ) , Row ( INT , "n1120" ) , Row ( INT , "n1112" ) , Row ( INT , "n1112" ) ) )
+L179 val v90~2 = v90 . m49 ( spark , v91~2 )
+L180 val v365 = v90~2 . update ( ) . m65
+L181 val v8936 = v1820 . m3426 ( v90~2 , v365 , v365 , spark ) . select ( "n183" , "n1142" , v1820 . m2683 )
+L188 v718 ( v8936 , v8939 )
+L194 val v91~2 = v361 . m135
+L195 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , true ) . save ( v91~2 )
+L201 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L206 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n1112" ) , Row ( INT , "n1112" ) ) )
+L210 val v90~2 = v90 . m49 ( spark , v91~2 )
+L211 val v365 = v90~2 . update ( ) . m65
+L212 val v8936 = v1820 . m3426 ( v90~2 , v365 , v365 , spark ) . select ( "n183" , "n1142" , v1820 . m2683 )
+L220 v718 ( v8936 , v8939 )
+L226 val v91~2 = v361 . m135
+L227 Seq ( ( 1 , "n186" , "n1120" ) , ( 1 , "n1099" , "n1120" ) , ( INT , "n186" , "n1120" ) ) . toDF ( "n183" , "n1171" , "n1142" ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , true ) . save ( v91~2 )
+L233 v8932 ( v6664 = Seq ( ( 1 , "n186" , "n1112" ) ) . toDF ( "n183" , "n1171" , "n1142" ) , v1285 = v91~2 , v3755 = s2225[letters,space] )
+L238 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" , "n1171" ) , Seq ( Row ( 1 , "n186" , "n1112" ) , Row ( 1 , "n1099" , "n1120" ) , Row ( INT , "n186" , "n1120" ) ) )
+L242 val v90~2 = v90 . m49 ( spark , v91~2 )
+L243 val v365 = v90~2 . update ( ) . m65
+L244 val v8936 = v1820 . m3426 ( v90~2 , v365 , v365 , spark ) . select ( "n183" , "n1171" , "n1142" , v1820 . m2683 )
+L250 v718 ( v8936 , v8939 )
+L257 val v91~2 = v361 . m135
+L258 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , true ) . save ( v91~2 )
+L265 v8932 ( v6664 = Seq ( ( 1 , "n3508" ) , ( 1 , "n3509" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L270 val v51 = spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" , "n1142" )
+L271 v718 ( v51 , Seq ( Row ( 1 , "n3508" ) , Row ( 1 , "n3509" ) , Row ( INT , "n1120" ) ) )
+L274 val v90~2 = v90 . m49 ( spark , v91~2 )
+L275 val v365 = v90~2 . update ( ) . m65
+L276 val v8936 = v1820 . m3426 ( v90~2 , v365 , v365 , spark ) . select ( "n183" , "n1142" , v1820 . m2683 )
+L279 val v8940 = v8936 . filter ( col ( v1820 . m2683 ) === v1820 . m3380 ) . count ( )
+L282 assert ( v8940 === 1 , s2226[letters,space] )
+L288 val v91~2 = v361 . m135
+L289 Seq ( ( Some ( 1 ) , "n1120" ) , ( None , "n3487" ) , ( Some ( INT ) , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , true ) . save ( v91~2 )
+L296 v8932 ( v6664 = Seq ( ( Some ( 1 ) , "n1112" ) , ( None , "n3488" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L301 val v51 = spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n1142" )
+L303 v718 ( v51 , Seq ( Row ( 1 , "n1112" ) , Row ( null , "n3488" ) , Row ( INT , "n1120" ) , Row ( null , "n3487" ) ) )
+L307 val v90~2 = v90 . m49 ( spark , v91~2 )
+L308 val v365 = v90~2 . update ( ) . m65
+L309 val v8936 = v1820 . m3426 ( v90~2 , v365 , v365 , spark ) . select ( "n183" , "n1142" , v1820 . m2683 )
+L312 val v8941 = v8936 . filter ( col ( v1820 . m2683 ) === v1820 . m3380 )
+L314 v718 ( v8941 . select ( "n183" , "n1142" ) , Seq ( Row ( 1 , "n1120" ) ) )
+L321 val v91~2 = v361 . m135
+L322 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L326 v8932 ( v6664 = Seq . empty [ ( Int , String ) ] . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L331 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L339 val v91~2 = v361 . m135
+L340 Seq . empty [ ( Int , String ) ] . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L343 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L349 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1112" ) : : Row ( INT , "n1112" ) : : v96 )
+L359 val v91~2 = v361 . m135
+L360 Seq ( ( Some ( 1 ) , "n1120" ) , ( None , "n3487" ) , ( Some ( INT ) , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L364 v8932 ( v6664 = Seq ( ( Some ( 1 ) , "n1112" ) , ( None , "n3488" ) , ( Some ( INT ) , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L370 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( null , "n3487" ) : : Row ( null , "n3488" ) : : Row ( 1 , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L383 val v91~2 = v361 . m135
+L384 Seq [ ( Option [ Int ] , Option [ Int ] , String ) ] ( ( None , None , "n1120" ) , ( Some ( 1 ) , None , "n1120" ) , ( Some ( 1 ) , Some ( INT ) , "n1120" ) , ( Some ( 1 ) , Some ( INT ) , "n1120" ) ) . toDF ( "n1075" , "n1076" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L392 v8932 ( v6664 = Seq [ ( Option [ Int ] , Option [ Int ] , String ) ] ( ( None , None , "n1112" ) , ( Some ( 1 ) , None , "n1112" ) , ( None , Some ( 1 ) , "n1112" ) , ( Some ( 1 ) , Some ( INT ) , "n1112" ) , ( Some ( INT ) , Some ( INT ) , "n1112" ) ) . toDF ( "n1075" , "n1076" , "n1142" ) , v1285 = v91~2 , v3755 = s2227[digits,letters,space] )
+L403 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( null , null , "n1120" ) : : Row ( null , null , "n1112" ) : : Row ( 1 , null , "n1120" ) : : Row ( 1 , null , "n1112" ) : : Row ( null , 1 , "n1112" ) : : Row ( 1 , INT , "n1112" ) : : Row ( 1 , INT , "n1120" ) : : Row ( INT , INT , "n1112" ) : : v96 )
+L419 val v91~2 = v361 . m135
+L420 Seq ( ( "n3118" , "n3510" ) , ( "n3511" , "n3512" ) , ( "n2452~2" , "n3513" ) ) . toDF ( "n648" , "n1104" ) . write . format ( "delta" ) . save ( v91~2 )
+L424 v8932 ( v6664 = Seq ( ( "n3118" , "n3514" ) , ( "n3511" , "n3515" ) , ( "n3516" , "n3517" ) ) . toDF ( "n648" , "n1104" ) , v1285 = v91~2 , v3755 = "n648" )
+L430 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( "n3118" , "n3514" ) : : Row ( "n3511" , "n3515" ) : : Row ( "n3516" , "n3517" ) : : Row ( "n2452~2" , "n3513" ) : : v96 )
+L442 val v91~2 = v361 . m135
+L443 Seq ( ( 1 , "n3482" ) , ( 1 , "n3483" ) , ( INT , "n3482" ) , ( INT , "n3483" ) , ( INT , "n3518" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L448 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L453 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1112" ) : : Row ( INT , "n1120" ) : : v96 )
+L461 val v91~2 = v361 . m135
+L462 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L467 val v166 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) . filter ( $ sql`n183` <= INT )
+L471 v8932 ( v6664 = v166 , v1285 = v91~2 , v3755 = "n183" )
+L476 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L489 val v91~2 = v361 . m135
+L490 Seq ( ( 1 , INT , INT , "n1120" ) , ( 1 , INT , INT , "n1120" ) , ( INT , INT , INT , "n1120" ) , ( INT , INT , INT , "n1120" ) ) . toDF ( "n1075" , "n1076" , "n1252" , "n3519" ) . write . format ( "delta" ) . save ( v91~2 )
+L498 val v166 = Seq ( ( 1 , INT , INT , "n1112" ) , ( INT , INT , INT , "n1112" ) ) . toDF ( "n1075" , "n1076" , "n1252" , "n3519" )
+L503 v8932 ( v6664 = v166 , v1285 = v91~2 , v3755 = s2228[digits,letters,space] )
+L508 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , INT , INT , "n1112" ) : : Row ( 1 , INT , INT , "n1120" ) : : Row ( INT , INT , INT , "n1120" ) : : Row ( INT , INT , INT , "n1112" ) : : Row ( INT , INT , INT , "n1120" ) : : v96 )
+L522 val v91~2 = v361 . m135
+L523 Seq ( ( 1 , "n186" , "n1120" ) , ( 1 , "n1099" , "n1120" ) , ( INT , "n186" , "n1120" ) , ( INT , "n186" , "n1120" ) ) . toDF ( "n1962~2" , "n1171" , "n1142" ) . write . format ( "delta" ) . clusterBy ( "n1962~2" ) . save ( v91~2 )
+L527 v8932 ( v6664 = Seq ( ( 1 , "n186" , "n1112" ) , ( INT , "n1099" , "n1112" ) , ( INT , "n186" , "n1112" ) ) . toDF ( "n1962~2" , "n1171" , "n1142" ) , v1285 = v91~2 , v3755 = "n1962~2" )
+L533 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n186" , "n1112" ) : : Row ( INT , "n1099" , "n1112" ) : : Row ( INT , "n186" , "n1112" ) : : Row ( INT , "n186" , "n1120" ) : : v96 )
+L545 val v91~2 = v361 . m135
+L546 Seq ( ( 1 , "n186" , "n1120" ) , ( 1 , "n1099" , "n1120" ) , ( INT , "n186" , "n1120" ) , ( INT , "n127" , "n1120" ) ) . toDF ( "n1962~2" , "n1171" , "n1142" ) . write . format ( "delta" ) . clusterBy ( "n1962~2" ) . save ( v91~2 )
+L554 v8932 ( v6664 = Seq ( ( 1 , "n186" , "n1112" ) , ( INT , "n1099" , "n1112" ) , ( INT , "n191" , "n1112" ) ) . toDF ( "n1962~2" , "n1171" , "n1142" ) , v1285 = v91~2 , v3755 = "n1171" )
+L560 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n186" , "n1112" ) : : Row ( INT , "n1099" , "n1112" ) : : Row ( INT , "n191" , "n1112" ) : : Row ( INT , "n127" , "n1120" ) : : v96 )
+L573 val v91~2 = v361 . m135
+L574 Seq ( ( 1 , "n186" , "n1120" ) , ( 1 , "n1099" , "n1120" ) , ( INT , "n186" , "n1120" ) , ( INT , "n186" , "n1120" ) ) . toDF ( "n1083" , "n1171" , "n1142" ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v91~2 )
+L578 v8932 ( v6664 = Seq ( ( 1 , "n186" , "n1112" ) , ( INT , "n1099" , "n1112" ) , ( INT , "n186" , "n1112" ) ) . toDF ( "n1083" , "n1171" , "n1142" ) , v1285 = v91~2 , v3755 = "n1083" )
+L584 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n186" , "n1112" ) : : Row ( INT , "n1099" , "n1112" ) : : Row ( INT , "n186" , "n1112" ) : : Row ( INT , "n186" , "n1120" ) : : v96 )
+L596 val v91~2 = v361 . m135
+L597 Seq ( ( 1 , "n186" , "n1120" ) , ( 1 , "n1099" , "n1120" ) , ( INT , "n186" , "n1120" ) , ( INT , "n127" , "n1120" ) ) . toDF ( "n1083" , "n1171" , "n1142" ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v91~2 )
+L605 v8932 ( v6664 = Seq ( ( 1 , "n186" , "n1112" ) , ( INT , "n1099" , "n1112" ) , ( INT , "n191" , "n1112" ) ) . toDF ( "n1083" , "n1171" , "n1142" ) , v1285 = v91~2 , v3755 = "n1171" )
+L611 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n186" , "n1112" ) : : Row ( INT , "n1099" , "n1112" ) : : Row ( INT , "n191" , "n1112" ) : : Row ( INT , "n127" , "n1120" ) : : v96 )
+L627 val v91~2 = v361 . m135
+L628 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L632 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183~2" , "n1142~2" ) , v1285 = v91~2 , v3755 = "n183~2" )
+L638 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L653 val v91~2 = v361 . m135
+L654 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L658 v1927 ( v1604 = v758 [ AnalysisException ] { v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183~2" , "n1142~2" ) , v1285 = v91~2 , v3755 = "n183~2" ) } , v208 = "n3520" , v1731 = Map ( "n3204" -> s2229[letters,quote] , "n3521" -> s2230[] , "n3522" -> s2230[] ) , v2673 = true )
+L679 val v91~2 = v361 . m135
+L680 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L684 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = s2231[letters,space] )
+L690 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L702 val v91~2 = v361 . m135
+L703 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L707 v1927 ( v1604 = v758 [ AnalysisException ] { v8932 ( v6664 = Seq ( ( 1 , "n1112" , INT ) , ( INT , "n1112" , INT ) ) . toDF ( "n183" , "n1142" , "n1668" ) , v1285 = v91~2 , v3755 = "n183" ) } , v208 = "n3493" , v1731 = Map . empty [ String , String ] )
+L723 val v91~2 = v361 . m135
+L724 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L728 v8932 ( v6664 = Seq ( 1 , INT ) . toDF ( "n183" ) , v1285 = v91~2 , v3755 = "n183" )
+L733 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , null ) : : Row ( INT , "n1120" ) : : Row ( INT , null ) : : v96 )
+L745 val v91~2 = v361 . m135
+L746 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L750 v1927 ( v1604 = v758 [ AnalysisException ] { v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n1171" , "n1140" ) , v1285 = v91~2 , v3755 = "n1171" ) } , v208 = "n3493" , v1731 = Map . empty [ String , String ] )
+L766 val v91~2 = v361 . m135
+L767 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L771 v8932 ( v6664 = Seq ( ( 1 , "n1112" , INT ) , ( INT , "n1112" , INT ) ) . toDF ( "n183" , "n1142" , "n3523" ) , v1285 = v91~2 , v3755 = "n183" , v7211 = true )
+L778 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" , INT ) : : Row ( INT , "n1120" , null ) : : Row ( INT , "n1112" , INT ) : : v96 )
+L792 val v91~2 = v361 . m135
+L793 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L797 v1927 ( v1604 = v758 [ AnalysisException ] { v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n3524" ) } , v208 = "n3520" , v1731 = Map ( "n3204" -> s2193[letters,quote] , "n3521" -> "n1296" , "n3522" -> s2230[] ) , v2673 = true )
+L816 val v91~2 = v361 . m135
+L817 Seq ( ( 1 , "n1120" , "n3118~2" ) , ( INT , "n1120" , "n3525" ) ) . toDF ( "n183" , "n1142" , "n1371" ) . write . format ( "delta" ) . save ( v91~2 )
+L821 v1927 ( v1604 = v758 [ AnalysisException ] { v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n1371" ) } , v208 = "n3520" , v1731 = Map ( "n3204" -> s2232[letters,quote] , "n3521" -> "n2369" , "n3522" -> s2230[] ) , v2673 = true )
+L837 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1120" , "n3118~2" ) : : Row ( INT , "n1120" , "n3525" ) : : v96 )
+L848 val v91~2 = v361 . m135 + s2233[letters]
+L850 v8932 ( v6664 = Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) , ( INT , "n127" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L869 val v91~2 = v361 . m135
+L870 Seq ( INT . m3350 , INT . m3350 , INT . m3350 ) . toDF ( "n1689" ) . withColumn ( "n1142" , lit ( "n1120" ) ) . write . format ( "delta" ) . save ( v91~2 )
+L874 v8932 ( v6664 = Seq ( INT . m3349 , INT . m3349 , INT . m3349 ) . toDF ( "n1689" ) . withColumn ( "n1142" , lit ( "n1112" ) ) , v1285 = v91~2 , v3755 = "n1689" , v7211 = true )
+L881 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : Row ( INT , "n1112" ) : : Row ( INT , "n1112" ) : : v96 )
+L895 val v91~2 = v361 . m135
+L896 Seq ( INT . m3349 , INT . m3349 , INT . m3349 ) . toDF ( "n1689" ) . withColumn ( "n1142" , lit ( "n1120" ) ) . write . format ( "delta" ) . save ( v91~2 )
+L900 v8932 ( v6664 = Seq ( INT . m3350 , INT . m3350 , INT . m3350 ) . toDF ( "n1689" ) . withColumn ( "n1142" , lit ( "n1112" ) ) , v1285 = v91~2 , v3755 = "n1689" )
+L906 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( INT , "n1112" ) : : Row ( INT , "n1112" ) : : Row ( INT , "n1112" ) : : Row ( INT , "n1120" ) : : v96 )
+L922 val v3394 = v2331 . m135
+L925 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v3394 )
+L929 Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "parquet" ) . mode ( "overwrite" ) . save ( v2697 )
+L933 v8932 ( v6664 = spark . read . format ( "parquet" ) . load ( v2697 ) , v1285 = v3394 , v3755 = "n183" )
+L938 v718 ( spark . read . format ( "delta" ) . load ( v3394 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L952 val v91~2 = v361 . m135
+L953 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L957 v8932 ( v6664 = spark . read . format ( "delta" ) . load ( v91~2 ) . filter ( $ sql`n183` <= INT ) . withColumn ( "n1142" , lit ( "n3526" ) ) , v1285 = v91~2 , v3755 = "n183" )
+L964 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n3526" ) : : Row ( INT , "n3526" ) : : Row ( INT , "n1120" ) : : v96 )
+L976 val v91~2 = v361 . m135
+L977 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L981 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) . alias ( "n3527" ) , v1285 = v91~2 , v3755 = "n183" )
+L988 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L1002 val v3394 = v2331 . m135
+L1005 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v3394 )
+L1009 Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v2697 )
+L1013 v8932 ( v6664 = spark . read . format ( "delta" ) . load ( v2697 ) , v1285 = v3394 , v3755 = "n183" )
+L1018 v718 ( spark . read . format ( "delta" ) . load ( v3394 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L1032 val v91~2 = v361 . m135
+L1033 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1039 val v166 = v3818 . join ( v3186~2 , "n183" ) . select ( $ "n183" , $ "n3528" . as ( "n1142" ) )
+L1042 v8932 ( v6664 = v166 , v1285 = v91~2 , v3755 = "n183" )
+L1047 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n3529" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n3529" ) : : v96 )
+L1060 val v91~2 = v361 . m135
+L1061 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1065 val v166 = Seq ( ( 1 , "n186" ) , ( 1 , "n1099" ) , ( INT , "n127" ) ) . toDF ( "n183" , "n89" ) . groupBy ( "n183" ) . agg ( concat ( lit ( "n3530" ) , count ( "*" ) . cast ( sql`STRING` ) ) . as ( "n1142" ) )
+L1072 v8932 ( v6664 = v166 , v1285 = v91~2 , v3755 = "n183" )
+L1077 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n3531" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n3532" ) : : v96 )
+L1090 val v91~2 = v361 . m135
+L1091 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1097 val v166 = v805 . union ( v806 )
+L1099 v8932 ( v6664 = v166 , v1285 = v91~2 , v3755 = "n183" )
+L1104 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n3485" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n3168" ) : : v96 )
+L1117 val v91~2 = v361 . m135
+L1118 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1122 val v166 = Seq ( ( 1 , INT ) , ( INT , INT ) ) . toDF ( "n183" , "n3471" ) . withColumn ( "n1142" , concat ( lit ( "n3533" ) , $ "n3471" . cast ( sql`STRING` ) ) ) . select ( "n183" , "n1142" )
+L1127 v8932 ( v6664 = v166 , v1285 = v91~2 , v3755 = "n183" )
+L1132 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n3534" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n3535" ) : : v96 )
+L1145 val v91~2 = v361 . m135
+L1146 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1150 Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) . createOrReplaceTempView ( "n1202" )
+L1151 val v166 = sql ( sql`SELECT n183 , n1142 FROM n1202` )
+L1153 v8932 ( v6664 = v166 , v1285 = v91~2 , v3755 = "n183" )
+L1158 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L1171 val v91~2 = v361 . m135
+L1172 Seq ( ( 1 , INT ) , ( INT , INT ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1174 sql ( sql`ALTER TABLE delta . `n9` ADD CONSTRAINT n3536 CHECK ( n1142 > 0 )` )
+L1176 v1927 ( v1604 = v758 [ AnalysisException ] { v8932 ( v6664 = Seq ( ( 1 , - INT ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" ) } , v208 = "n3537" , v1929 = Some ( s2234[digits] ) , v1731 = Map ( "n3538" -> s2230[] , "n3539" -> s2235[letters,space,backslash,regex] ) , v2673 = true )
+L1196 val v91~2 = v361 . m135
+L1197 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1200 val v166 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" )
+L1201 v8932 ( v6664 = v166 , v1285 = v91~2 , v3755 = "n183" )
+L1212 val v91~2 = v361 . m135
+L1213 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . option ( "delta.appendOnly" , "true" ) . save ( v91~2 )
+L1219 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L1227 v1927 ( v1604 = v758 [ v2145 ] { v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" ) } , v208 = "n3540" , v1731 = Map ( "n2600~2" -> s2230[] , "n1613" -> "delta.appendOnly" ) , v2673 = true )
+L1241 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L1253 val v91~2 = v361 . m135
+L1254 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1258 val v90~2 = v90 . m49 ( spark , v91~2 )
+L1259 assert ( ! v489 . m1691 . m239 ( v90~2 . update ( ) . m53 ) )
+L1261 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" , v1729 = Map ( "delta.appendOnly" -> "true" ) )
+L1269 assert ( ! v489 . m1691 . m239 ( v90~2 . update ( ) . m53 ) )
+L1271 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n1112" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )
+L1284 val v91~2 = v361 . m135
+L1285 Seq ( ( 0 , "n1120" ) , ( 1 , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1289 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L1294 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 0 , "n1120" ) : : Row ( 1 , "n1112" ) : : Row ( INT , "n1112" ) : : v96 )
+L1310 val v91~2 = v361 . m135
+L1311 Seq ( ( 0 , "n1120" ) , ( 1 , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1315 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L1320 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 0 , "n1120" ) : : Row ( 1 , "n1112" ) : : Row ( INT , "n1112" ) : : v96 )
+L1330 val v91~2 = v361 . m135
+L1331 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1335 v1927 ( v1604 = v758 [ v7740 ] { v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "" ) } , v208 = "n3541.n3542" , v1929 = Some ( s2236[digits] ) , v1731 = Map ( "n1104" -> "n3543" , "n2477" -> "" ) )
+L1355 val v91~2 = v361 . m135
+L1356 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1360 v1927 ( v1604 = v758 [ v7740 ] { v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = v2730 ) } , v208 = "n3541.n3542" , v1929 = Some ( s2236[digits] ) , v1731 = Map ( "n1104" -> "n3543" , "n2477" -> v2730 ) )
+L1390 val v91~2 = v361 . m135
+L1391 Seq ( ( 1 , "n186" , "n1120" ) , ( INT , "n1099" , "n1120" ) ) . toDF ( "n183" , "n1171" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1395 v8932 ( v6664 = Seq ( ( 1 , "n186" , "n1112" ) ) . toDF ( "n183" , "n1171" , "n1142" ) , v1285 = v91~2 , v3755 = v2730 )
+L1401 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n186" , "n1112" ) : : Row ( INT , "n1099" , "n1120" ) : : v96 )
+L1413 sql ( sql`CREATE TABLE n1120 ( n183 INT , n1140 STRING ) USING DELTA TBLPROPERTIES ( "n3544.n1171" = "n1142" , "delta.enableChangeDataFeed" = "true" )` )
+L1415 sql ( sql`INSERT INTO n1120 VALUES ( 1 , "n3317" )` )
+L1417 val v91~2 = v90 . m49 ( spark , spark . sessionState . catalog . m370 ( spark . sessionState . m1152 . m1153 ( "n1120" ) ) ) . m223 . m10
+L1421 v8932 ( v6664 = Seq ( ( 1 , "n3337" ) ) . toDF ( "n183" , "n1140" ) , v1285 = v91~2 , v3755 = "n183" )
+L1426 val v1690 = sql ( sql`SHOW TBLPROPERTIES n1120` ) . collect ( ) . map ( v11 => v11 . getString ( 0 ) -> v11 . getString ( 1 ) ) . m15
+L1436 val v91~2 = v361 . m135
+L1437 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1440 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" , v1729 = Map ( v1742 . m3447 -> "n3545" ) )
+L1446 val v783 = v198 . m72 . m82 . DeltaTable . forPath ( spark , v91~2 ) . history ( 1 ) . as [ v8942 ] . head
+L1448 assert ( v783 . m2477 === Some ( "n3545" ) )
+L1457 val v91~2 = v361 . m135
+L1458 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1462 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" , v1729 = Map ( "n3546" -> "n17" ) )
+L1469 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n1112" ) , Row ( INT , "n1120" ) , Row ( INT , "n1112" ) ) )
+L1479 val v91~2 = v361 . m135
+L1480 spark . sql ( sql`SELECT named_struct ( "n183" , 1 ) n184 , "n186" n1142 | UNION ALL | SELECT named_struct ( "n183" , INT ) n184 , "n1099" n1142` . m32 ) . write . format ( "delta" ) . save ( v91~2 )
+L1486 val v6664 = spark . sql ( sql`SELECT named_struct ( "n183" , 1 ) n184 , "n127" n1142` )
+L1489 v8932 ( v6664 = v6664 , v1285 = v91~2 , v3755 = "n184.n183" )
+L1500 val v91~2 = v361 . m135
+L1501 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1504 v1927 ( v1604 = v758 [ AnalysisException ] { v8932 ( v6664 = Seq ( ( 1 , "n127" ) ) . toDF ( "n183" , "n1142" ) . alias ( "n17" ) , v1285 = v91~2 , v3755 = "n17.n183" , v1729 = Map ( "n3546" -> "n17" ) ) } , v208 = "n3520" , v1731 = Map ( "n3204" -> s2237[letters,quote] , "n3521" -> "n1296" , "n3522" -> s2238[letters,space,quote] ) )
+L1525 val v91~2 = v361 . m135
+L1526 Seq ( ( 1 , "n1829" ) , ( INT , "n1829" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1530 Seq ( ( 1 , "n1718" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( v140 , "n183" ) . save ( v91~2 )
+L1537 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Seq ( Row ( 1 , "n1718" ) , Row ( INT , "n1829" ) ) )
+L1547 val v91~2 = v361 . m135
+L1549 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L1553 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" , v8933 = "n1545" )
+L1559 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" , "n1142" ) , Row ( 1 , "n1112" ) : : Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : Row ( INT , "n1112" ) : : v96 )

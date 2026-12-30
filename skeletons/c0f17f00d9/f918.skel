@@ -1,0 +1,49 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L25 import org.apache.spark.sql.{AnalysisException,OTHER,Row}
+L26 import org.apache.spark.sql.errors.OTHER.OTHER
+L27 import org.apache.spark.sql.functions.col
+L28 import org.apache.spark.sql.internal.OTHER
+L29 import org.apache.spark.sql.internal.OTHER.OTHER
+L40 sql ( sql`UPDATE TEMPLATE SET TEMPLATE TEMPLATE` )
+L58 val v5729~2 = spark . read . json ( s3455[digits,letters,space,edge,quote,newline] . split ( "\\n" ) . m2 . toDS ( ) )
+L64 v10772 ( v5729~2 , v209 = s3456[digits,letters,space] : : s3457[digits,letters,space] : : v96 , v10773 = s3151[letters,space] : : v96 )
+L69 v10772 ( v5729~2 , v209 = s3458[letters,space,quote] : : s3459[digits,letters,space,quote] : : v96 , v10773 = s3151[letters,space] : : v96 )
+L78 Seq ( ( 0 , INT ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( "n3158" )
+L79 spark . table ( "n3158" ) . as ( "n1104" ) . createTempView ( "n1187" )
+L80 sql ( sql`UPDATE n1187 SET n1171 = 1 WHERE n1171 = 0 AND n1142 = INT` )
+L81 v718 ( spark . table ( "n3158" ) , Row ( 1 , INT ) )
+L89 Seq ( ( 0 , INT ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( "n3158" )
+L90 sql ( sql`CREATE n3095 VIEW n1187 AS SELECT * FROM n3158` )
+L91 v7920 . m1129 ( sql ( sql`UPDATE n1187 SET n1171 = 1 WHERE n1171 = 0 AND n1142 = INT` ) , Seq ( Row ( 1 ) ) )
+L92 v718 ( spark . table ( "n3158" ) , Row ( 1 , INT ) )
+L100 sql ( sql`CREATE TABLE n3158 USING DELTA | TEMPLATE | TBLPROPERTIES ( "delta.enableChangeDataFeed" = FALSE ) | AS SELECT n183 , int ( n183 / INT ) AS n1083 , "n510" AS n1117 | FROM n1188~2 ( INT ) |` . m32 )
+L109 sql ( sql`SELECT n183 , n1117 FROM n3158` ) . collect ( ) . foreach {
+L174 v8157 ( spark , v1172 = true )
+L193 val v5 = v90 . m49 ( spark , v91~2 )
+L194 spark . range ( 0 , INT , 1 , v2284 = INT ) . write . format ( "delta" ) . save ( v91~2 )
+L211 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , v1224 )
+L213 val v6370 = v5 . m663 ( v5 . update ( ) . m65 ) . flatMap ( _ . m4 ) . collect {
+L216 val v318 = v6370 . collect {
+L217 val v6083 = v6370 . collect {
+L219 val ( v10774 , v10775 ) = v318 . partition ( _ . m433 != null )
+L231 val ( v10776 , v10777 ) = v6083 . partition ( _ . m433 != null )
+L252 val v165 = v198 . m72 . m82 . DeltaTable . forPath ( v91~2 )
+L253 val v10778 = v8353 . m3358 ( v165 )
+L254 assert ( v10778 . m18 ( "n2360" , - 1 ) === v10328 )
+L255 assert ( v10778 . m18 ( "n2284" , - 1 ) === v5859 )
+L256 assert ( v10778 . m18 ( "n2291" , - 1 ) === v4054 )
+L257 assert ( v10778 . m18 ( "n2292" , - 1 ) === v4055 )
+L259 assert ( v10778 . m18 ( "n2293" , - 1 ) === v5871 )
+L318 val v5 = v90 . m49 ( spark , v91~2 )
+L319 spark . range ( INT ) . withColumn ( "n1083" , col ( "n183" ) % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v91~2 )
+L326 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , Row ( - 1 , 0 ) : : Row ( 1 , 1 ) : : Row ( - 1 , 0 ) : : Row ( INT , 1 ) : : Row ( - 1 , 0 ) : : Row ( INT , 1 ) : : Row ( - 1 , 0 ) : : Row ( INT , 1 ) : : Row ( - 1 , 0 ) : : Row ( INT , 1 ) : : v96 )
+L332 val v6370 = v5 . m663 ( v5 . update ( ) . m65 ) . flatMap ( _ . m4 ) . collect {
+L335 val v318 = v6370 . collect {
+L336 val v6083 = v6370 . collect {
+L337 assert ( v318 . map ( _ . m2496 . m18 ( 0 ) ) . m27 === INT )
+L338 assert ( v6083 . map ( _ . m2496 . m18 ( 0 ) ) . m27 === INT )
+L339 for ( v112 <- v318 ) assert ( v112 . m433 === null )

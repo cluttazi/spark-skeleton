@@ -1,0 +1,24 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.SparkContext
+L27 import org.apache.spark.sql.{Row,SparkSession}
+L28 import org.apache.spark.sql.OTHER.expressions.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.OTHER.command.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L43 @ v2383 private lazy val sc : SparkContext = SparkContext . getOrCreate ( )
+L45 override lazy val v1688 = Map [ String , v5580 ] ( "n2262" -> v5640 ( sc , s1611[letters,space] ) , "n2276" -> v5640 ( sc , s1612[letters,space] ) , "n2255" -> v5640 ( sc , s1520[letters,space] ) , "n2256" -> v5640 ( sc , s1521[letters,space] ) )
+L57 final override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L71 v1688 ( "n2256" ) . set ( v5834 )
+L76 v1688 ( "n2262" ) . set ( v5825 . m33 )
+L78 v1688 ( "n2255" ) . set ( v5862 )
+L93 v1688 ( "n2276" ) . set ( v5839 . m26 )
+L97 v84 . m2524 ( v345 , v1688 )
+L101 v5628 ( v345 , v1688 )
+L109 case Some ( v165 ) => v345 . read . table ( v165 )
+L110 case _ => v345 . read . format ( "delta" ) . load ( v179 . m76 . m10 )
+L112 v345 . sharedState . m2412 . m2625 ( v6177 , v6178 = true )

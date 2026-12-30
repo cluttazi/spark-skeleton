@@ -1,0 +1,30 @@
+language scala
+L46 import org.apache.spark.{OTHER,SparkConf,OTHER}
+L47 import org.apache.spark.OTHER.OTHER
+L48 import org.apache.spark.internal.config.OTHER
+L49 import org.apache.spark.sql.OTHER.expressions.OTHER
+L50 import org.apache.spark.sql.OTHER.optimizer.OTHER
+L51 import org.apache.spark.sql.internal.{OTHER,OTHER}
+L52 import org.apache.spark.sql.OTHER.OTHER
+L101 protected def v82 : SparkConf =
+L102 val v2 = new SparkConf ( ) . set ( "spark.hadoop.fs.file.impl" , v778 [ v8014 ] . m66 ) . set ( v8015 , true ) . set ( v777 . m3244 . m71 , "false" ) . set ( v777 . m3245 . m71 , v8016 . m3246 . m10 ) . set ( v777 . m3247 . m71 , v8017 . m3248 )
+L112 v2 . set ( v8018 . m3249 , v2 . get ( v8018 . m3249 ) + "/" + v8019 . m3221 )
+L115 v2 . set ( v8018 . m3250 , false )
+L116 v2 . set ( v8018 . m3251 , v34 . m17 . m18 ( "n3054" , v8018 . m3251 . m3252 ) . m35 )
+L119 v2 . set ( v8018 . m3253 , v34 . m17 . m18 ( "n3055" , v8018 . m3253 . m3252 ) . m35 )
+L130 private var v8020 : v8009 . SparkSession = null
+L132 protected override def spark : SparkSession = v8020
+L137 protected implicit def sqlContext : SQLContext = v8020 . sqlContext
+L139 protected def v488 : v8009 . SparkSession =
+L140 v8009 . SparkSession . m3254 ( )
+L141 new v775 ( v82 )
+L144 protected def v777~2 : v777 = v8020 . sessionState . conf
+L156 if ( v8020 == null )
+L157 v8020 = v488
+L179 if ( v8020 != null )
+L181 v8020 . sessionState . catalog . m3255 ( )
+L183 v8020 . stop ( )
+L184 v8020 = null
+L188 SparkSession . clearActiveSession ( )
+L189 SparkSession . clearDefaultSession ( )
+L202 v8020 . sharedState . m2412 . clearCache ( )

@@ -1,0 +1,16 @@
+language PY
+L21 import SparkSession
+L114 spark = SparkSession.builder.appName("n1145").master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").config("spark.OTHER.OTHER.OTHER.OTHER", v13706).config("spark.OTHER.OTHER.OTHER.OTHER", v13706).config("spark.OTHER.OTHER.OTHER.OTHER", v13706).config("spark.io.OTHER.OTHER.OTHER.OTHER.OTHER", v13705).config("spark.io.OTHER.OTHER.OTHER.OTHER.OTHER", v13704).config("spark.io.OTHER.OTHER.OTHER.OTHER", v13703).config("spark.io.OTHER.OTHER.OTHER.OTHER.OTHER", INT).config("spark.io.OTHER.OTHER.OTHER.OTHER.OTHER", INT).getOrCreate()
+L132 v63 = spark.createDataFrame([], sql`n183 : n1150~2 , n186 : n1150~2`)
+L133 print(s5443[letters], v63.collect())
+L134 v63.write.format("delta").mode("overwrite").partitionBy("n183").save(v13707)
+L137 def u277(v1086):
+L138   v63 = spark.createDataFrame([[v1086, v1086]], sql`n183 : n1150~2 , n186 : n1150~2`)
+L139   print(s5443[letters], v63.collect())
+L140   v63.write.format("delta").mode("append").partitionBy("n183").save(v13707)
+L146 def u278():
+L147   while COND:
+L148     print(s5444[letters,space].format(spark.read.format("delta").load(v13707).distinct().count()))
+L171 v2656 = spark.read.format("delta").load(v13707).distinct().count()
+L172 print(s5445[letters,space], v2656)
+L174 assert (v2656 == v13708)

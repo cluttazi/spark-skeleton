@@ -1,0 +1,78 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L21 import org.apache.spark.sql.delta.catalog.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.schema.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.internal.OTHER
+L30 import org.apache.spark.internal.config.OTHER
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.sql.OTHER.catalog.OTHER
+L33 import org.apache.spark.sql.internal.OTHER
+L34 import org.apache.spark.sql.types.star
+L118 override def v3938 ( v88 : StructType , v366 : Map [ String , String ] ) : Boolean =
+L122 val v3939 = v608 . m1758 ( v88 )
+L123 val v3940 = v3941 . m1759 . m1439 ( _ == VariantType . m313 ) . exists ( v3942 => v608 . m1760 ( v88 ) ( _ . m313 == v3942 ) )
+L126 val v3943 = v88 . m120 . exists ( v3944 . m1761 )
+L128 val v3945 = v3941 . m1762 . exists ( v3942 => v608 . m1760 ( v88 ) ( _ . m313 == v3942 ) )
+L132 v3946 || v3939 || v3940 || v3943 || v3945
+L198 def v3938 ( v88 : StructType , v366 : Map [ String , String ] ) : Boolean = false
+L217 def v3947 ( spark : SparkSession , v446 : Option [ v446~2 ] , v443 : v532 , v3948 : v121 , v3949 : Metadata , v940 : Option [ v908 . m429~2 ] , v86 : Seq [ v396~2 ] ) : ( Option [ v121 ] , Option [ Metadata ] ) =
+L238 val v239 = v3950 ( spark , v446 , v443 , v3948 , v3949 , v940 , v86 , v918 , v365 )
+L249 v3951 . apply ( v239 )
+L346 val v239 = v3950 ( spark , v446 , v443 , v3952 . m18 ( v3948 ) , v3953 . m18 ( v3949 ) , v940 , v86 , v918 , v365 )
+L357 v3954 . foreach ( _ . apply ( v239 ) )
+L514 override def v2188 ( v239 : v3950 ) : Unit =
+L515 val spark = v239 . spark
+L516 if ( ! v3955 . exists ( v2 => spark . conf . get ( v2 ) ) )
+L517 throw v1155 . m1763 ( v239 . m65 )
+L522 case class v3950 ( spark : SparkSession , v446 : Option [ v446~2 ] , v443 : v532 , v3948 : v121 , v3949 : Metadata , v940 : Option [ v908 . m429~2 ] , v86 : Seq [ v396~2 ] , v918 : String , v365 : v264 )
+L543 override def v2188 ( v239 : v3950 ) : Unit =
+L546 if ( v3956 . m934 ( v239 . m1764 ) ) 1 else 0
+L549 throw v1155 . m1765 ( v239 . m65 )
+L555 override def v2188 ( v239 : v3950 ) : Unit =
+L557 v239 . m1505 . collect {
+L567 override def v2188 ( v239 : v3950 ) : Unit =
+L579 if ( v239 . m1766 . m281 . m23 && v239 . m1766 . m281 != v239 . m1764 . m281 )
+L581 throw v1155 . m1767 ( v239 . m65 , v239 . m1766 . m281 , v239 . m1764 . m281 )
+L590 override def v2188 ( v239 : v3950 ) : Unit =
+L591 v608 . m1768 ( v239 . m1764 . schema )
+L595 throw v1155 . m1769 ( v239 . m65 , v3957 , v239 . m1764 . schema )
+L607 override def v2188 ( v239 : v3950 ) : Unit =
+L608 v608 . m1768 ( v239 . m1764 . schema ) ( v185 => v3958 . m1770 ( v185 ) )
+L613 throw v1155 . m1769 ( v239 . m65 , v3957 , v239 . m1764 . schema )
+L623 override def v2188 ( v239 : v3950 ) : Unit =
+L624 v608 . m1768 ( v239 . m1764 . schema ) ( v185 => ! v3959 . contains ( v185 . m313 ) )
+L628 throw v1155 . m1769 ( v239 . m65 , v3957 , v239 . m1764 . schema )
+L657 override def v2188 ( v239 : v3950 ) : Unit =
+L658 val v494 = v239 . m1764 . m272
+L659 v494 . m120 . find ( v800 => ! v3960 . contains ( v800 . m211 . m313 ) )
+L662 throw v1155 . m1771 ( v239 . m65 , v800 . m211 , v494 )
+L675 override def v2188 ( v239 : v3950 ) : Unit =
+L676 if ( v239 . m1772 . m361 ( v2487 ) )
+L679 val v3961 = v679 . m1773 ( v239 . m429 )
+L684 if ( v3961 )
+L685 if ( v3962 . m1774 ( v121~2 = v239 . m1772 , v122 = v239 . m1764 ) )
+L689 throw v1155 . m1775 ( v239 . m65 )
+L696 if ( v3962 . m1774 ( v239 . m1776 ) || v3962 . m1774 ( v121~2 = v239 . m1772 , v122 = v239 . m1764 ) )
+L701 throw v1155 . m1775 ( v239 . m65 )
+L716 override def v2188 ( v239 : v3950 ) : Unit =
+L717 val v3963 = v239 . spark . sessionState . conf . getConf ( v142 . m1777 )
+L720 if ( v3963 || ! v2355~2 . m1778 ( v239 . m1772 ) ) return
+L722 v3964 . m1779 ( v239 . m1764 . schema ) . foreach {
+L729 throw v1155 . m1780 ( v239 . m65 , v3965 , v2783 , v2784 )
+L737 override def v2188 ( v239 : v3950 ) : Unit =
+L739 if ( v239 . m1776 . m65 >= 0 && v578 . m259 ( v239 . m1766 , INT ) && ! v578 . m259 ( v239 . m1764 , INT ) )
+L775 val v88 = v3966 . m1781 ( v122 . schema )
+L776 if ( v88 != v122 . schema ) Some ( v122 . copy ( v87 = v88 . m608 ) ) else None
+L786 override def v2188 ( v239 : v3950 ) : Unit =
+L787 val v88 = v239 . m1764 . schema
+L788 v88 . m120 . find ( v800 => v3966 . m1782 ( v800 ) && ! v3966 . m1783 ( v800 ) ) . foreach ( v800 => throw v1155 . m1784 ( v239 . m65 , v800 ) )
+L807 override def v2188 ( v239 : v3950 ) : Unit =
+L808 v239 . m429 match
+L810 if ! v578 . m259 ( v239 . m1766 , INT ) && v3261 . m934 ( v239 . m1785 , v239 . m1766 ) =>
+L812 throw new v964 ( sql`ALTER TABLE n1250 n2096 WITH n1612~2 n1527 IS NOT n1184 .` + s1469[letters,space] )

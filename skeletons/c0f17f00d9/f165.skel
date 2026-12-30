@@ -1,0 +1,28 @@
+language scala
+L32 import org.apache.spark.sql.delta.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.stats.OTHER
+L36 import org.apache.spark.sql.functions.col
+L182 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L198 spark . range ( INT ) . withColumn ( "n1101" , col ( "n183" ) % INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L216 spark . range ( INT ) . withColumn ( "n1083" , col ( "n183" ) % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v91~2 )
+L278 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L279 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L305 spark . range ( INT ) . withColumn ( "n1083" , col ( "n183" ) % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v91~2 )
+L333 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L335 spark . sql ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` )
+L364 v1253 ( v91~2 )
+L382 v1253 ( v91~2 )
+L386 v1253 ( v91~2 )
+L406 v1253 ( v91~2 )
+L410 v1253 ( v91~2 )
+L412 v1253 ( v91~2 )
+L413 v1253 ( v91~2 )
+L434 v1253 ( v91~2 )
+L438 v1253 ( v91~2 )
+L441 v1253 ( v91~2 )
+L461 def v1253 ( v91~2 : String ) : Unit = spark . range ( INT ) . repartition ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L465 spark . sql ( sql`DELETE FROM delta . `n1114` WHERE n183 = INT` . format ( v91~2 ) )
+L469 val v90~2 = v90 . m49 ( spark , new org . apache . m626 . m627 . m76~2 ( v91~2 ) )
+L470 v1474 . m668 ( spark , v90~2 , v446 = None )
+L475 v90 . m49 ( spark , v91~2 ) . checkpoint ( )

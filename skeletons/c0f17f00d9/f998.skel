@@ -1,0 +1,61 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import io.delta.tables.{DeltaTable=>OTHER}
+L26 import org.apache.spark.sql.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER
+L47 spark . range ( INT ) . write . format ( "delta" ) . save ( v7927 )
+L51 val v90~2 = v90 . m49 ( spark , v7927 )
+L58 v90~2 . m2671 {
+L71 val v5856 = v84 . m64 . m328 . collect ( ) . map ( _ . m165 ) . m2
+L72 v84 . m48 ( v5856 , v908 . m630 )
+L84 val v1262 = spark . read . format ( "delta" ) . load ( v7927 ) . collect ( )
+L85 assert ( v1262 . isEmpty )
+L94 spark . range ( INT ) . write . format ( "delta" ) . save ( v7927 )
+L98 val v90~2 = v90 . m49 ( spark , v7927 )
+L100 val v11727 = new v2620 ( ( ) => { v11728 . m3858 ( v11729 ) { v90~2 . m2671 { v84 => val v5856 = v84 . m64 . m328 . collect ( ) . map ( _ . m165 ) . m2 v84 . m48 ( v5856 , v908 . m630 ) } } } )
+L109 v11727 . start ( )
+L137 v11727 . join ( v1915 . m222 )
+L138 assert ( ! v11727 . m3788 )
+L140 val v1262 = spark . read . format ( "delta" ) . load ( v7927 ) . collect ( )
+L141 assert ( v1262 . isEmpty )
+L150 spark . range ( INT ) . write . format ( "delta" ) . save ( v7927 )
+L154 val v90~2 = v90 . m49 ( spark , v7927 )
+L161 v90~2 . m2671 {
+L167 val v5856 = v84 . m64 . m328 . collect ( ) . map ( _ . m165 ) . m2
+L168 v84 . m48 ( v5856 , v908 . m630 )
+L172 v90~2 . m2671 {
+L178 val v5856 = v84 . m64 . m328 . collect ( ) . map ( _ . m165 ) . m2
+L179 v84 . m48 ( v5856 , v908 . m630 )
+L184 v90~2 . m2671 {
+L185 val v5856 = v84 . m64 . m328 . collect ( ) . map ( _ . m165 ) . m2
+L186 v84 . m48 ( v5856 , v908 . m630 )
+L190 val v1262 = spark . read . format ( "delta" ) . load ( v7927 ) . collect ( )
+L191 assert ( v1262 . isEmpty )
+L200 spark . range ( INT ) . write . format ( "delta" ) . save ( v7927 )
+L204 val v90~2 = v90 . m49 ( spark , v7927 )
+L205 val v179 = v9234 . forPath ( spark , v7927 )
+L207 def v11730 ( ) : Unit = assert ( v179 . toDF . count ( ) === INT )
+L210 val v11727 = new v2620 ( ( ) => { v11728 . m3858 ( v11729 ) { v179 . delete ( ) } } )
+L216 v11727 . start ( )
+L221 v11730 ( )
+L228 v11730 ( )
+L236 v11730 ( )
+L244 v11727 . join ( v1915 . m222 )
+L245 assert ( ! v11727 . m3788 )
+L247 val v1262 = spark . read . format ( "delta" ) . load ( v7927 ) . collect ( )
+L248 assert ( v1262 . isEmpty )
+L256 spark . range ( v1229 = 1 ) . write . format ( "delta" ) . save ( v7927 )
+L260 val v90~2 = v90 . m49 ( spark , v7927 )
+L261 val v11731 = v90~2 . update ( ) . m65
+L271 v90~2 . m2671 {
+L273 val v5856 = v84 . m64 . m328 . collect ( ) . map ( _ . m165 ) . m2
+L274 v84 . m48 ( v5856 , v908 . m630 )
+L276 val v11732 = v90~2 . update ( ) . m65
+L277 assert ( v11732 === v11731 + 1 , s4221[letters,space] )
+L286 val v3451 = v90~2 . update ( ) . m53
+L287 val v604 = v3451 . copy ( v149~2 = Map ( "n510" -> "n1687" ) )
+L289 v90~2 . m2671 {
+L290 v84 . m48 ( Seq ( v604 ) , v908 . m630 )
+L292 assert ( v90~2 . update ( ) . m65 === v11732 + 1 , s4221[letters,space] )

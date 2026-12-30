@@ -1,0 +1,32 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.{AnalysisException,OTHER,Row}
+L25 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L26 import org.apache.spark.sql.internal.OTHER
+L27 import org.apache.spark.sql.types.star
+L51 Seq ( ( 1 , null ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( v378 )
+L54 val v9 = spark . read . format ( "delta" ) . table ( v378 )
+L55 v718 ( v9 , Row ( 1 , null ) : : v96 )
+L56 v718 ( v9 . where ( sql`n1142 IS NULL` ) , Row ( 1 , null ) : : v96 )
+L57 v718 ( v9 . where ( sql`n1142 IS NOT NULL` ) , v96 )
+L58 v718 ( v9 . select ( "n1142" ) , Row ( null ) : : v96 )
+L68 Seq ( ( 1 , ( 1 , null ) ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( v378 )
+L71 val v9 = spark . read . format ( "delta" ) . table ( v378 )
+L72 v718 ( v9 , Row ( 1 , Row ( 1 , null ) ) : : v96 )
+L73 v718 ( v9 . where ( sql`n1142 . n1098 IS NULL` ) , Row ( 1 , Row ( 1 , null ) ) : : v96 )
+L74 v718 ( v9 . where ( sql`n1142 . n1098 IS NOT NULL` ) , v96 )
+L75 v718 ( v9 . select ( "n1142.n1098" ) , Row ( null ) : : v96 )
+L83 Seq ( ( ( null , INT ) , 1 ) , ( null , INT ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( v169 )
+L87 val v9055 = spark . read . format ( "delta" ) . table ( v169 ) . filter ( $ sql`n1142` === INT )
+L88 v718 ( v9055 , Row ( null , INT ) : : v96 )
+L94 Seq ( ( ( null , INT ) , 1 ) , ( null , INT ) ) . toDF ( s2304[letters,quote] , s2305[letters,quote] ) . write . format ( "delta" ) . saveAsTable ( v169 )
+L98 val v9055 = spark . read . format ( "delta" ) . table ( v169 ) . filter ( $ sql``n3595`` === INT )
+L99 v718 ( v9055 , Row ( null , INT ) : : v96 )
+L107 v1927 ( v758 [ v3509 ] { Seq ( ( 1 , new v9056 ( ) ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( v378 ) } , "n3596" , v1929 = Some ( s2201[digits] ) , v1731 = Map ( "n2097" -> "n1142" , "n3597" -> v778 [ v9056 ] . m66 ) )
+L122 v1927 ( v758 [ v3509 ] { Seq ( ( 1 , new v9057 ( ) ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( v378 ) } , "n3596" , v1929 = Some ( s2201[digits] ) , v1731 = Map ( "n2097" -> "n1142" , "n3597" -> v778 [ v9057 ] . m66 ) )
+L145 val v9 = spark . createDataFrame ( spark . sparkContext . emptyRDD [ org . apache . spark . sql . Row ] , v88 )
+L150 v1927 ( v758 [ v3509 ] { v9 . write . format ( "delta" ) . saveAsTable ( v169 ) } , v208 = "n3598" , v1731 = Map ( "n3599" -> "n186" , "n3600" -> v88 . m120 . head . m211 . m313 . m314 ) )
+L177 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L180 val v9 = spark . createDataFrame ( spark . sparkContext . parallelize ( v63 ) , v88 )
+L183 v1927 ( v758 [ v3509 ] { v9 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 ) } , v208 = s2306[letters] , v1731 = v6434 . map ( v1088 => Map ( "n3601" -> v1088 ) ) . m18 ( Map . empty ) )

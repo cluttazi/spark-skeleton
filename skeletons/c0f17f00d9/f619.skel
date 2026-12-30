@@ -1,0 +1,33 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.star
+L28 import org.apache.spark.sql.delta.OTHER
+L29 import org.apache.spark.sql.delta.schema.OTHER
+L30 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L32 import org.apache.spark.sql.{Column,DataFrame,SparkSession}
+L33 import org.apache.spark.sql.OTHER.OTHER.star
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.types.StructType
+L45 def v7554 ( v2799~2 : v2799 , v9 : DataFrame , v1600 : Column * ) : DataFrame =
+L49 val v7555 = v9 . select ( v1600 : _ * )
+L50 val v7556 = v2790 ( v7555 . sparkSession , v7555 . queryExecution . m1387 , v2799~2 . m3096 , v2799~2 . m3097 , v2799~2 . m3098 , v2799~2 . runId , v2799~2 . m3099 , v2799~2 . m3100 , v2799~2 . m3101 , v2799~2 . m3102 , v2799~2 . m3103 )
+L62 v7556 . m1237
+L63 v2317 . m1158 ( v7556 )
+L97 case class v7432~2 ( v7557 : Boolean , v7558 : Boolean , v7559 : Boolean , v7560 : Boolean , v7433 : Boolean , v3584 : Boolean , v7561 : Boolean )
+L118 def v7562 ( spark : SparkSession , v7433 : Boolean , v7434 : Boolean ) : v7432~2 =
+L122 val v7557 = spark . sessionState . conf . getConf ( v142 . m3104 )
+L125 val v7558 = spark . sessionState . conf . getConf ( v142 . m3105 )
+L128 val v7559 = spark . sessionState . conf . getConf ( v142 . m3106 )
+L131 val v7560 = spark . sessionState . conf . getConf ( v142 . m3107 )
+L133 val v3584 = spark . sessionState . conf . getConf ( v142 . m3075 ) && v7434
+L136 val v7561 = spark . sessionState . conf . getConf ( v142 . m3108 )
+L140 new v3234 . m3037 ( v7557 = v7557 , v7558 = v7558 , v7559 = v7559 , v7560 = v7560 , v7433 = v7433 , v3584 = v3584 , v7561 = v7561 )
+L196 val v7563 = ! v7564 . m3109
+L201 val v7565 = v7564 . m3110 && ! v7564 . m3111
+L210 val v7566 = v7564 . m3112 && v7564 . m3039 && v7567
+L215 val v7568 = if ( v7565 && v7567 )
+L221 if ( ! v608 . m1631 ( v2275 = v765 , v796 = v796 , v6603 = v7563 , v3592 = v7566 , v3571 = v7568 , v4187 = v4187 , v4186 = v4186 ) )
+L232 val v7569 = if ( v7565 )
+L245 val v3500 = ! v7567 && v608 . m1631 ( v2275 = v796 , v796 = v765 , v6603 = v7563 , v3571 = v7569 )
+L251 if ( v3500 )

@@ -1,0 +1,5 @@
+language PY
+L17 import SparkSession
+L22 try:
+L26   spark = SparkSession.builder.appName(s641[letters,space]).master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").getOrCreate()
+L33   spark.range(0, INT).write.format("delta").save(v91~2)

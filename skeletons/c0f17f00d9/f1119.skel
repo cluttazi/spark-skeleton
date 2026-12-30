@@ -1,0 +1,33 @@
+language scala
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L30 import org.apache.spark.sql.{OTHER,Row}
+L31 import org.apache.spark.sql.OTHER.OTHER
+L32 import org.apache.spark.util.OTHER
+L42 spark . range ( v2063 = 0 , v1229 = v191 , v2279 = 1 , v2284 = v1659 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 . m135 )
+L48 spark . sql ( sql`ALTER TABLE delta . `n9` | SET TBLPROPERTIES ( s14[letters] = s14[letters] ) |` . m32 )
+L75 val v5 = v90 . m49 ( spark , v1288 )
+L76 v11706 ( v5 )
+L86 val v5 = v90 . m49 ( spark , v1288 )
+L87 val v11990 = v5 . update ( ) . m328 . collect ( )
+L88 val v12097 = v11990 . map ( v100 => v100 . m76 -> v100 . m1297 . m26 ) . m15
+L91 v5 . m50 ( ) . m48 ( v11990 , v89 )
+L104 v11706 ( v5 )
+L105 val v11993 = v5 . update ( ) . m328 . collect ( )
+L106 val v12098 = v11993 . map ( v100 => v100 . m76 -> v100 . m1297 . m26 ) . m15
+L107 v11990 . foreach {
+L108 assert ( v12097 ( v93 . m76 ) === v12098 ( v93 . m76 ) )
+L119 val v5 = v90 . m49 ( spark , v361 )
+L120 val v11990 = v5 . update ( ) . m328 . collect ( )
+L121 assert ( v11990 . m24 === INT )
+L127 val v11339 = v11990 . last . copy ( v922 = true )
+L128 v5 . m50 ( ) . m48 ( Seq ( v11339 , v9227 ) , v89 )
+L135 v5 . m50 ( ) . m48 ( Seq ( v11990 . head ) , v89 )
+L150 v11706 ( v5 )
+L152 val v12098 = v5 . update ( ) . m328 . collect ( ) . map ( v100 => v100 . m76 -> v100 . m1297 ) . m15
+L153 v11990 . foreach {
+L154 assert ( v93 . m1297 === v12098 ( v93 . m76 ) )

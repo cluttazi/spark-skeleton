@@ -1,0 +1,21 @@
+language scala
+L24 import org.apache.spark.OTHER.OTHER
+L25 import org.apache.spark.sql.{DataFrame,SparkSession}
+L26 import org.apache.spark.sql.OTHER.OTHER.star
+L27 import org.apache.spark.sql.OTHER.delta.OTHER.star
+L38 class v2193 private ( private val v345 : SparkSession , private val v165 : v2172 . DeltaTable )
+L62 def v2194 ( ) : DataFrame =
+L63 v2179 ( Seq . empty )
+L75 def v2195 ( v1567 : String * ) : DataFrame =
+L76 v2179 ( v1567 )
+L79 private def v2179 ( v2196 : Seq [ String ] ) : DataFrame =
+L80 val v1588 = v2172 . m816 . m204 ( ) . m1091 ( v165 ) . m1092 ( v1576 . m166 ) . m1093 ( v2196 . m166 )
+L85 val v1558 = v2172 . m706 . m204 ( ) . m1094 ( v1588 ) . build ( )
+L86 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1558 )
+L87 val v2183 = v2184 . m1086 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L88 val v51 = v345 . m1088 ( _ . m1089 ( v2183 ) ) . m1095 ( )
+L90 v51 . m14 . m2 . m166
+L92 v51 . close ( )
+L94 v345 . createDataFrame ( v63 , v51 . schema )
+L105 private [ v691 ] def v2188 ( v345 : SparkSession , v165 : v2172 . DeltaTable ) : v2193 =
+L108 new v2193 ( v345 , v165 )

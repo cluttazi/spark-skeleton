@@ -1,0 +1,13 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.SaveMode
+L22 import org.apache.spark.sql.internal.OTHER
+L32 spark . conf . set ( v777 . m3433 . m71 , "true" )
+L215 v2280~2 ( s2088[letters,space] , Seq ( s2089[digits,letters,space,quote] ) ) . toDF . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L218 sql ( sql`INSERT INTO n1120 BY NAME SELECT 1 AS n186 , cast ( INT AS INT ) AS n1099` )
+L219 v718 ( spark . table ( "n1120" ) , v2280~2 ( s2088[letters,space] , Seq ( s2089[digits,letters,space,quote] , s2090[digits,letters,space,quote] ) ) . toDF )
+L230 v2280~2 ( s2088[letters,space] , Seq ( s2089[digits,letters,space,quote] ) ) . toDF . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L235 v718 ( spark . table ( "n1120" ) , v2280~2 ( s2088[letters,space] , Seq ( s2089[digits,letters,space,quote] , s2090[digits,letters,space,quote] ) ) . toDF )
+L245 v2280~2 ( s2088[letters,space] , Seq ( s2089[digits,letters,space,quote] ) ) . toDF . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L248 v2280~2 ( s2091[letters,space] , Seq ( s2090[digits,letters,space,quote] ) ) . toDF . write . mode ( SaveMode . Append ) . format ( "delta" ) . insertInto ( "n1120" )
+L250 v718 ( spark . table ( "n1120" ) , v2280~2 ( s2088[letters,space] , Seq ( s2089[digits,letters,space,quote] , s2090[digits,letters,space,quote] ) ) . toDF )

@@ -1,0 +1,7 @@
+language scala
+L43 import org.apache.spark.sql.functions.col
+L58 v1117 ( sql`CREATE TABLE , INSERT n1140 AND n1505 n1506` )
+L70 spark . sql ( sql`CREATE OR REPLACE TABLE delta . `n9` ( n183 LONG ) USING DELTA` )
+L74 spark . range ( 0 , v365 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1227 )
+L93 spark . sql ( sql`CREATE OR REPLACE TABLE delta . `n9`` + sql`( n183 LONG , n1083 LONG ) USING n1109 PARTITIONED BY ( n1083 )` )
+L99 spark . range ( 0 , v365 ) . withColumn ( v1228 , col ( "n183" ) % INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1227 )

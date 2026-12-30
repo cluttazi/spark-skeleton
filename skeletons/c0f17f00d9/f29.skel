@@ -1,0 +1,15 @@
+language scala
+L18 import io.delta.tables.DeltaTable
+L20 import org.apache.spark.sql.SparkSession
+L27 val v199 = SparkSession . builder ( ) . appName ( s652[letters] ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )
+L36 v199 . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L39 v199 . conf . set ( "spark.databricks.delta.clusteredTable.enableClusteringTablePreview" , "true" )
+L45 v199 . sql ( sql`CREATE TABLE TEMPLATE ( n1075 INT , n1076 STRING ) USING DELTA | CLUSTER BY ( n1075 , n1076 )` . m32 )
+L51 v199 . sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , s653[digits] )` )
+L55 v199 . sql ( sql`OPTIMIZE TEMPLATE` )
+L59 v199 . sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1076 , n1075 )` . m32 )
+L65 v199 . sql ( sql`DESCRIBE n1149 TEMPLATE` ) . show ( false )
+L68 v199 . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L73 val v165 = v198 . m72 . m82 . DeltaTable . create ( ) . tableName ( v169 ) . addColumn ( "n1075" , "n1150" ) . addColumn ( "n1076" , "n1151" ) . clusterBy ( "n1075" , "n1076" ) . execute ( )
+L81 v199 . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L82 v199 . stop ( )

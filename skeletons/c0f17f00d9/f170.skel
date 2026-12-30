@@ -1,0 +1,38 @@
+language scala
+L46 import org.apache.spark.sql.delta.OTHER
+L82 lazy val v859 = new v228 ( ) . add ( "n183" , v264~2 )
+L83 lazy val v1309 = v1402 ( v859 , Seq . empty , Map . empty , INT , INT )
+L84 lazy val v1305 = v1402 ( v859 , Seq . empty , Map . empty , INT , INT )
+L85 lazy val v1506 = Seq ( Map . empty [ String , v251 ] -> v1309 )
+L86 lazy val v1507 = Seq ( Map . empty [ String , v251 ] -> v1305 )
+L89 val v1508 = new v228 ( ) . add ( "n183" , v264~2 ) . add ( "n1516" , v264~2 ) . add ( "n1085" , v264~2 )
+L94 val v1509 = v1402 ( v1508 , v1510 , Map ( "n1516" -> v1316 ( 1 ) , "n1085" -> v1316 ( INT ) ) , v1511 = INT , v1512 = INT )
+L101 val v1317 = v1402 ( v1508 , v1510 , Map ( "n1516" -> v1316 ( INT ) , "n1085" -> v1316 ( INT ) ) , v1511 = INT , v1512 = INT )
+L109 val v1513 = v1402 ( v1508 , v1514 = Seq . empty , v252 = Map . empty , v1511 = INT , v1512 = INT )
+L116 val v1515 = v1402 ( v1508 , v1514 = Seq . empty , v252 = Map . empty , v1511 = INT , v1512 = INT )
+L148 spark . read . format ( "delta" ) . option ( "versionAsOf" , v1516 - 1 ) . load ( v92 )
+L155 spark . sql ( sql`ALTER TABLE delta . `n9`` + sql`SET TBLPROPERTIES ( "delta.checkpointInterval" = s14[letters] )` )
+L212 val v139 = v138 . m462
+L213 val v596 = v343~2 ( v139 )
+L214 if ( v596 . m296 )
+L215 return v596
+L239 v1517 ( v277~2 , v165 . m150 ( v277~2 ) , v365 , ( v139 ) => { val v1518 = v139 . m86 . indexOf ( "n1249~2" ) if ( ! v139 . isNullAt ( v1518 ) ) { Option ( v139 . getStruct ( v1518 ) ) } else { Option . empty } } ) . map {
+L259 v1517 ( v277~2 , v92 , v365 , ( v139 ) => { val v1518 = v139 . m86 . indexOf ( "n1508" ) if ( ! v139 . isNullAt ( v1518 ) ) { Some ( v139 . getStruct ( v1518 ) ) } else { Option . empty } } ) . map {
+L486 v1270 ( v277~2 , v92 , v859 , v672~2 = Map ( v140 . m119 -> v141 ) , v481 = v481 )
+L493 v1303 ( v277~2 , v92 , v88 = if ( v1318 ) v859 else null , v672~2 = Map ( v140 . m119 -> v141 ) , v481 = v481 )
+L520 val v1519 = spark . sql ( sql`SELECT * FROM delta . `n9`` ) . collect ( ) . map ( v1225 ( _ ) )
+L521 v718 ( v1519 , v1520 )
+L530 val v139 = spark . sql ( sql`DESCRIBE HISTORY delta . `n9`` ) . filter ( sql`n1301 = TEMPLATE` ) . select ( "n1301" , "n1649.n1650" , "n1651" , "n1652" , "n1515" ) . collect ( ) . last
+L540 assert ( v139 . getAs [ Long ] ( "n1301" ) === v365 )
+L541 assert ( v139 . getAs [ Long ] ( "n1650" ) === ( if ( v1514 == null ) null else v1521 . m682 ( v1514 . m166 ) ) )
+L544 assert ( ! v139 . getAs [ Boolean ] ( "n1651" ) )
+L545 assert ( v139 . getAs [ Seq [ String ] ] ( "n1652" ) === s1000[letters] + v1522 . m683 + "/" + v1523 )
+L547 assert ( v139 . getAs [ String ] ( "n1515" ) === v1524 . m684 )
+L565 val v1525 = spark . sql ( sql`DESCRIBE EXTENDED n1109~2 . `n9`` ) . filter ( sql`n852 = s1001[letters,space]` ) . select ( "n1653" ) . collect ( ) . map ( v1225 ( _ ) )
+L579 v718 ( v1525 , Seq ( v173 . m10 ( ) ) . map ( v1225 ( _ ) ) )
+L597 v139 =>
+L598 val v103 = v139 . getStruct ( v139 . m86 . indexOf ( "n1078" ) )
+L599 val v275 = v103 . m86 . indexOf ( "n1341" )
+L600 if ( v275 >= 0 && ! v103 . isNullAt ( v275 ) ) List ( v103 . getString ( v275 ) ) else v96
+L654 val v124 = v1270 ( v277~2 , v92 , v859 )
+L655 v1272 ( v124 , v277~2 , v1273 ( ) )

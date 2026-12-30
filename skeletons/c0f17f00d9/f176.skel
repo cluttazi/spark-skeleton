@@ -1,0 +1,4 @@
+language PY
+L17 import DeltaTable
+L18 import configure_spark_with_delta_pip
+L19 import m686

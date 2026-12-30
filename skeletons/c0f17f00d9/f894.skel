@@ -1,0 +1,23 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER
+L25 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L26 import org.apache.spark.sql.functions.{current_timestamp,lit,timestamp_seconds}
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.util.OTHER
+L33 spark . conf . set ( v142 . m2551 . m71 , "false" )
+L42 spark . range ( 0 , INT ) . toDF ( "n183" ) . withColumn ( "n1718" , lit ( false ) ) . withColumn ( "n4116" , timestamp_seconds ( lit ( 1 ) ) ) . withColumn ( "n4117" , timestamp_seconds ( lit ( INT ) ) ) . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L50 spark . range ( 0 , INT ) . toDF ( "n183" ) . withColumn ( "n1718" , lit ( true ) ) . withColumn ( "n4116" , current_timestamp ( ) ) . withColumn ( "n4117" , current_timestamp ( ) ) . createOrReplaceTempView ( "n1112" )
+L61 sql ( sql`DROP VIEW IF EXISTS n1112` )
+L62 sql ( sql`DROP TABLE IF EXISTS n1120` )
+L68 sql ( sql`MERGE INTO n1120 n17 | USING n1112 n18 | ON n18 . n183 = n17 . n183 AND n18 . n4116 = now ( ) | WHEN MATCHED THEN UPDATE SET *` . m32 )
+L79 sql ( sql`MERGE INTO n1120 n17 | USING n1112 n18 | ON n18 . n183 = n17 . n183 | WHEN MATCHED AND n18 . n4116 = now ( ) AND n18 . n4117 = now ( ) | THEN UPDATE SET *` . m32 )
+L91 sql ( sql`MERGE INTO n1120 n17 | USING n1112 n18 | ON n18 . n183 = n17 . n183 | WHEN MATCHED THEN UPDATE | SET n1718 = n18 . n1718 , n17 . n4116 = n18 . n4116 , n17 . n4117 = now ( ) |` . m32 )
+L105 sql ( sql`MERGE INTO n1120 n17 | USING n1112 n18 | ON n18 . n183 = n17 . n183 | WHEN NOT MATCHED AND n18 . n4116 = now ( ) AND n18 . n4117 = now ( ) | THEN INSERT * |` . m32 )
+L118 sql ( sql`MERGE INTO n1120 n17 | USING n1112 n18 | ON n18 . n183 = n17 . n183 | WHEN NOT MATCHED THEN INSERT ( n183 , n1718 , n4116 , n4117 ) | VALUES ( n18 . n183 , n18 . n1718 , n18 . n4116 , now ( ) ) |` . m32 )
+L134 sql ( sql`CREATE OR REPLACE n1201 VIEW TEMPLATE | AS SELECT * FROM n1112 WHERE n4116 in ( SELECT now ( ) ) |` . m32 ) . collect ( )
+L139 sql ( sql`MERGE INTO n1120 n17 | USING TEMPLATE n18 | ON n18 . n183 = n17 . n183 | WHEN MATCHED THEN UPDATE SET *` . m32 )
+L151 val v10495 = sql ( sql`SELECT * FROM n1120 WHERE n1718 = FALSE` ) . count ( )
+L156 val v10496 = sql ( sql`SELECT * FROM n1112 n18 LEFT ANTI JOIN n1120 n17 ON n18 . n183 = n17 . n183` ) . count ( )
+L164 val v10497 = sql ( sql`SELECT n4116 , n4117 | FROM n1120 WHERE n1718 = TRUE GROUP BY n4116 , n4117 |` . m32 )

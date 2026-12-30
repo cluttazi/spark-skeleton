@@ -1,0 +1,17 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.schema.{OTHER,OTHER}
+L23 import org.apache.spark.sql.star
+L24 import org.apache.spark.sql.OTHER.catalog.OTHER
+L25 import org.apache.spark.sql.types.StructType
+L42 def v1526 ( spark : SparkSession , v4412 : Boolean ) : Unit =
+L50 val v6608 = v6609 ( v84 , v6610 )
+L57 val v1742~2 = v6611 ( spark )
+L58 val v6057 = v6612 ( v84 , v6608 , v1742~2 )
+L61 v84 . m48 ( v86 = v6613 ++ v6057 , v907 = v908 . m2790 ( ) , v1249 = v3261 . m2550 ( v84 . m64 ) )
+L111 def v6611 ( spark : SparkSession ) : v1742 =
+L112 new v1742 ( Map ( v1742 . m2791 -> s702[digits] ) , spark . sessionState . conf )
+L118 def v6609 ( v84 : v85 , v6610 : Seq [ v94 ] ) : DataFrame = v3717 ( v84 . m194 , "n1109~2.n2383.n2384" )
+L125 def v6612 ( v84 : v85 , v63 : DataFrame , v1742~2 : v1742 ) : Seq [ v94 ] =
+L129 v84 . m2557 ( v6614 = v3261 . m2521 ( v63 , v84 . m64 ) , v2827 = Some ( v1742~2 ) , v6082 = true , v6615 = Seq . empty ) . m212 [ Seq [ v94 ] ] . map ( _ . copy ( v922 = false ) )

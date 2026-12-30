@@ -1,0 +1,12 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L21 import org.apache.spark.sql.{functions,Row}
+L30 val v179 : v198 . m72 . m82 . DeltaTable = v2529 . m3365 ( spark , v2529 . m3366 ( v1285 ) )
+L36 v179 . delete ( v1601 )
+L38 v179 . delete ( )
+L48 val v165 = v198 . m72 . m82 . DeltaTable . forPath ( v7927 )
+L49 v165 . delete ( )
+L55 val v165 = v198 . m72 . m82 . DeltaTable . forPath ( v7927 )
+L56 v165 . delete ( sql`n1171 = 1 OR n1171 = INT` )
+L62 val v165 = v198 . m72 . m82 . DeltaTable . forPath ( v7927 )
+L63 v165 . delete ( functions . expr ( sql`n1171 = 1 OR n1171 = INT` ) )

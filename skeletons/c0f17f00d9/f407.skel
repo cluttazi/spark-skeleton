@@ -1,0 +1,7 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L23 import org.apache.spark.sql.DataFrame
+L24 import org.apache.spark.sql.OTHER.expressions.OTHER
+L119 private [ v691 ] def v4010 ( v532~2 : v693 , v2065 : DataFrame ) : Option [ v714~2 ] =
+L128 val v4011 = v2065 . queryExecution . m367
+L129 v4011 . m1259 . m648 . find ( v3570 => v4012 == v3570 . m19 )

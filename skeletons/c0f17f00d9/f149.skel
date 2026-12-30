@@ -1,0 +1,10 @@
+language scala
+L42 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L43 import org.apache.spark.sql.delta.OTHER.OTHER
+L44 import org.apache.spark.sql.delta.OTHER.{OTHER=>OTHER,OTHER}
+L45 import org.apache.spark.sql.delta.OTHER.OTHER
+L166 spark . sql ( sql`| n1507 TABLE delta . `n9` | SET n1487 | ( s14[letters] = "n1527" ) |` . m32 )
+L173 val v90~2 = v90 . m49 ( spark , v91~2 )
+L176 v90~2 . m50 ( ) . m48 ( v906 , v1393 ( ) )
+L227 spark . conf . set ( v142 . m659 . m71 , "false" )
+L235 spark . conf . set ( v142 . m659 . m71 , "true" )

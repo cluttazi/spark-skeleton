@@ -1,0 +1,18 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.{SparkException,OTHER}
+L22 import org.apache.spark.sql.DataFrame
+L23 import org.apache.spark.sql.functions.col
+L29 protected def v8199 ( v9 : DataFrame , v1292 : Seq [ String ] = Seq . empty [ String ] ) ( v3904 : v8200 => Unit ) : Unit =
+L35 v9 . write . format ( "parquet" ) . mode ( "overwrite" ) . partitionBy ( v1292 : _ * ) . save ( v1288 )
+L37 v9 . write . format ( "parquet" ) . mode ( "overwrite" ) . save ( v1288 )
+L48 val v9 = spark . range ( INT ) . withColumn ( "n1269" , col ( "n183" ) % INT ) . withColumn ( "n1270" , col ( "n183" ) % INT v729 "n1151~3" )
+L52 v8199 ( v9 , Seq ( "n1269" , "n1270" ) )
+L56 sql ( sql`CREATE TABLE TEMPLATE TEMPLATE CLONE TEMPLATE` )
+L67 protected def v8199 ( v9 : DataFrame , v1292 : Seq [ String ] = Seq . empty [ String ] ) ( v3904 : v8200 => Unit ) : Unit =
+L73 v9 . write . format ( "parquet" ) . partitionBy ( v1292 : _ * ) . saveAsTable ( v169 )
+L75 v9 . write . format ( "parquet" ) . saveAsTable ( v169 )
+L83 val v9 = spark . range ( INT ) . withColumn ( "n1269" , col ( "n183" ) % INT ) . withColumn ( "n1270" , col ( "n183" ) % INT v729 "n1151~3" )
+L87 v8199 ( v9 , Seq ( "n1269" , "n1270" ) )
+L90 sql ( sql`CREATE TABLE TEMPLATE TEMPLATE CLONE TEMPLATE` )
+L92 v718 ( spark . table ( v169 ) , v9 )

@@ -1,0 +1,10 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L31 import org.apache.spark.paths.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L34 import org.apache.spark.sql.types.{MetadataBuilder,StructField,StructType}
+L307 import org.apache.spark.sql.delta.implicits.star

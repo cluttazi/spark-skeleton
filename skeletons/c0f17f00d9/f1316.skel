@@ -1,0 +1,12 @@
+language java
+L24 import org.apache.spark.sql.*
+L25 import org.apache.spark.sql.types.DataTypes
+L34 spark . sql ( v11610 ( sql`CREATE TABLE n3157~2 . % n18 . n5196 ( n183 INT , n1104 STRING , n1142 DOUBLE )` , v3385~2 ) )
+L39 Dataset < Row > v2656 = spark . sql ( v11610 ( sql`DESCRIBE TABLE n3157~2 . % n18 . n5196` , v3385~2 ) )
+L46 v13023 ( v2656 , v1315 )
+L51 AnalysisException v14 = org . m4135 . m4136 . m4137 . m4138 . m4012 ( AnalysisException . class , ( ) -> spark . sql ( v11610 ( sql`SELECT * FROM n3157~2 . % n18 . n5197` , v3385~2 ) ) )
+L55 v332 ( "n1663" , v14 . m1192 ( ) , s5148[letters,space] )
+L66 Dataset < Row > v2280 = spark . createDataFrame ( v1123 . m553 ( RowFactory . create ( 1 , "n1420~2" , FLOAT ) , RowFactory . create ( INT , "n1342~2" , FLOAT ) , RowFactory . create ( INT , "n1802" , FLOAT ) ) , DataTypes . createStructType ( v1123 . m553 ( DataTypes . createStructField ( "n183" , DataTypes . IntegerType , false ) , DataTypes . createStructField ( "n1104" , DataTypes . StringType , false ) , DataTypes . createStructField ( "n1142" , DataTypes . DoubleType , false ) ) ) )
+L78 v2280 . write ( ) . format ( "delta" ) . save ( v92 )
+L82 Dataset < Row > v2656 = spark . sql ( v11610 ( sql`DESCRIBE TABLE n3157~2 . n1109~2 . `n1114`` , v92 ) )
+L90 v13023 ( v2656 , v1315 )

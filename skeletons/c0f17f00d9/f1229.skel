@@ -1,0 +1,17 @@
+language java
+L25 import org.apache.spark.sql.OTHER.catalog.OTHER
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.delta.OTHER
+L29 import org.apache.spark.sql.delta.OTHER
+L30 import org.apache.spark.sql.delta.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.catalog.OTHER
+L80 v3444 ( "n5162" , s5119[letters,space] , null , v2625~2 . m2328 , v12746 ( ) , v65 -> { v12742 v12747 = v12748 ( v65 , 0 , false ) ; sql ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" )` , v65 ) ; v3951 ( v65 , List . m91 ( v139 ( s663[digits] , "n186" ) ) ) ; v12749 ( v65 ) ; v12742 v12750 = v12751 ( v65 , 1 , 0 , v12747 . m4039 ) ; sql ( sql`INSERT INTO % n18 VALUES ( INT , "n1099" )` , v65 ) ; v3951 ( v65 , List . m91 ( v139 ( s663[digits] , "n186" ) , v139 ( s786[digits] , "n1099" ) ) ) ; v12749 ( v65 ) ; v12751 ( v65 , INT , 1 , v12750 . m4039 ) ; } )
+L121 String v65 = v65 ( "n5163" )
+L122 sql ( sql`DROP TABLE IF EXISTS % n18` , v65 )
+L125 sql ( sql`CREATE TABLE % n18 USING DELTA` + sql`TBLPROPERTIES ( "n1109~2.n1182.n1183" = "n1184" , % n18 )` + sql`AS SELECT 1 AS n183 , "n186" AS n1140` , v65 , v12746 ( ) )
+L138 sql ( sql`INSERT INTO % n18 VALUES ( INT , "n1099" )` , v65 )
+L144 sql ( sql`DROP TABLE IF EXISTS % n18` , v65 )
+L161 v3444 ( "n5164" , s5119[letters,space] , null , v2625~2 . m2328 , v12746 ( ) , v65 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" )` , v65 ) ; v12749 ( v65 ) ; v12742 v12750 = v12751 ( v65 , 1 , 0 , - 1 ) ; sql ( sql`INSERT INTO % n18 VALUES ( INT , "n1099" )` , v65 ) ; v12749 ( v65 ) ; v12742 v12752 = v12751 ( v65 , INT , 1 , v12750 . m4039 ) ; sql ( sql`RESTORE TABLE % n18 TO VERSION AS OF 1` , v65 ) ; v12749 ( v65 ) ; long v12753 = v3519 ( v65 ) ; v12751 ( v65 , v12753 , INT , v12752 . m4039 ) ; } )
+L217 v3444 ( "n5165" , s3621[letters,space] , null , v2625~2 . m2328 , v12746 ( ) , v65 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 )` , v65 ) ; v1797 v165 = v12632 ( v65 ) ; v90 v90~2 = v165 . m194 ( ) ; v532 v12754 = v165 . update ( ) ; Option < v446~2 > v12755 = v165 . m1212 ( ) ; v85 v84 = v90~2 . m50 ( v12755 , Option . apply ( v12754 ) ) ; sql ( sql`INSERT INTO % n18 VALUES ( INT )` , v65 ) ; scala . m1122 . m4040 . Seq < v396~2 > v12756 = v465 . m206 ( java . m188 . m189 . < v396~2 > v12757 ( ) ) . m118 ( ) ; List < v10362 > v914 = v465 . m4041 ( v8901 . m3441 ( new v12758 < v12759 > ( ) { @ v12760 public v12759 v2188 ( ) { v84 . m48 ( v12756 , v908 . m630 $ . m1198 $ ) ; return v12759 . m4042 ; } } ) ) ; long v1370 = v165 . update ( ) . version ( ) ; List < v10362 > v12761 = scala . m1122 . m4043 . m4041 ( v2529 . m4044 ( v465 . m206 ( v914 ) . m2 ( ) , "n1109~2.n1164.n1281.n1282" ) ) ; v2721~2 . m4038 ( INT , v12761 . size ( ) , sql`n1825 INT n1282 n5166 ( n5167 n2216 + n5168 )` ) ; v1093 v1087 = new v1093 ( ) ; v983 v12762 = v1087 . m544 ( v12761 . get ( v12761 . size ( ) - 1 ) . m3295 ( ) ) ; v2721~2 . m4038 ( v1370 , v12762 . get ( "n1283" ) . m516 ( ) , sql`n5168~2 n1881 n2252 FROM n1439 n5169 n568~2 n3495 ( n1283 =` + v1370 + s5120[digits,letters,space,edge] + ( v1370 - 1 ) ) ; v2721~2 . m4038 ( v1370 , v12762 . get ( "n1284" ) . m516 ( ) , s5121[letters,space] ) ; } )

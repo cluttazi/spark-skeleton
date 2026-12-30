@@ -1,0 +1,12 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.storage.OTHER
+L25 import org.apache.spark.sql.delta.storage.OTHER.star
+L27 import org.apache.spark.sql.SparkSession
+L28 import org.apache.spark.sql.OTHER.catalog.OTHER
+L29 import org.apache.spark.sql.OTHER.expressions.OTHER
+L38 private [ v691 ] class v6587 ( v90~2 : v90 , v445 : ( ) => Option [ v446~2 ] , spark : SparkSession , v1729 : v1742 , v3773 : Seq [ v855 ] ) extends v7406
+L54 override def v7407 ( v532~2 : v532 ) : v6903 = new v6903 ( spark , v532~2 , v3773 )
+L103 v1741 . m3025 ( spark , v3514 ) . m3026 ( _ . map ( ( v3514 . m65 , _ ) ) )

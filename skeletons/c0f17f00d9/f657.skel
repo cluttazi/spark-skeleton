@@ -1,0 +1,7 @@
+language scala
+L22 import org.apache.spark.sql.{DataFrame,Dataset,Row,SparkSession}
+L45 class v7834 [ v185~2 ] private [ v423 ] ( v7835 : ( ) => Dataset [ v185~2 ] )
+L47 private val v7836 = new v7837 [ Dataset [ v185~2 ] ]
+L49 private [ v691 ] def v7838 ( ) = v7836 . set ( null )
+L51 def v271 : Dataset [ v185~2 ] = Option ( v7836 . get ( ) ) . filter ( _ . sparkSession v2542 SparkSession . m933 ) . m18 {
+L55 v7836 . set ( v9 )

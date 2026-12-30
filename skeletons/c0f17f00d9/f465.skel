@@ -1,0 +1,164 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.star
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L33 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L39 import org.apache.spark.sql.{DataFrame,Dataset,SaveMode,SparkSession}
+L40 import org.apache.spark.sql.OTHER.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L42 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L43 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L44 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L45 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table,OTHER,OTHER,OTHER}
+L46 import org.apache.spark.sql.OTHER.catalog.OTHER.star
+L47 import org.apache.spark.sql.OTHER.catalog.OTHER.star
+L48 import org.apache.spark.sql.OTHER.catalog.OTHER
+L49 import org.apache.spark.sql.OTHER.expressions.star
+L50 import org.apache.spark.sql.OTHER.write.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L51 import org.apache.spark.sql.errors.OTHER
+L52 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L53 import org.apache.spark.sql.OTHER.{OTHER,OTHER,OTHER}
+L54 import org.apache.spark.sql.types.StructType
+L55 import org.apache.spark.sql.util.OTHER
+L56 import org.apache.spark.util.{OTHER,OTHER}
+L64 class v1797 private ( val spark : SparkSession , val v91~2 : v91 , val v446 : Option [ v446~2 ] , val v719~2 : Option [ String ] , val v5526 : Option [ v2364 ] , val v1729 : Map [ String , String ] )
+L84 if ( v446 . m296 )
+L86 v5527 ( new v91 ( v446 . m26 . m332 ) , Seq . empty , None )
+L88 val ( v3714 , v3773 , v4444~2 ) = v1818 . m2377 ( spark , v91~2 . m10 , v1729 )
+L111 lazy val v90~2 : v90 =
+L112 v1797 . m2378 ( v446 , v719~2 )
+L117 val v5528 = if ( v446 . m296 )
+L120 val v2905 = v446 . m26 . m73 . m284 . filter {
+L123 v2905 ++ v1729
+L125 v1729
+L127 v90 . m49 ( spark , v3714 , v5528 , v446 )
+L135 override def v3616 : Map [ v3617 , String ] = v90~2 . m1275
+L141 def v1172 ( ) : v532 = v90~2 . update ( v445 = v446 )
+L143 def v1172 ( v3716 : Option [ Long ] ) : v532 = v90~2 . update ( v3716 = v3716 , v445 = v446 )
+L149 def v5529 ( v365 : Long ) : v532 = v90~2 . m431 ( v365 , v445 = v446 )
+L152 def v5530 : Option [ v719 ] = v719~2 . map {
+L153 spark . sessionState . m1152 . m1379 ( v169 ) . m1588
+L156 override def v1000 ( ) : String = v446 . map ( _ . m304 . m1566 ) . m562 ( v719~2 ) . m18 ( s790[letters,quote] )
+L161 if ( v5526 . m296 && v5531 . m296 )
+L164 v5526 . m562 ( v5531 )
+L167 private lazy val v5532 = new v2388 ( v1729 . m166 )
+L180 lazy val v2486 : v532 = v1797 . m2378 ( v446 , v719~2 )
+L185 if ( v1820 . m2379 ( v5532 ) && ! spark . sessionState . conf . getConf ( v142 . m2380 ) )
+L190 val ( v365 , v5533 ) = v1811 . m2381 ( spark . sessionState . conf , v90~2 , v446 , v1713 )
+L193 v447 ( v90~2 , s1515[letters] , v63 = Map ( "n1742" -> v90~2 . m52 . m65 , "n2245" -> v365 , "n2246" -> v5533 ) )
+L199 v90~2 . m431 ( v365 , v445 = v446 , v5534 = v1713 . m2382 )
+L203 . m18 ( v90~2 . update ( v4615 = true , v3716 = Some ( v5535 ) , v445 = v446 ) )
+L215 if ( v1820 . m2379 ( v5532 ) )
+L216 v447 ( v90~2 , "n1109~2.n2247.n1594" , v63 = v5532 . m2383 ( ) )
+L218 Some ( v1820 . m2384 ( spark , v2486 , v446 , v5536 . m23 , spark . sessionState . conf , v5532 ) )
+L227 val v5537 = v5538 . map ( _ . schema ) . m18 ( v2486 . schema )
+L228 v1811 . m999 ( spark , v1811 . m981 ( spark , v5537 ) )
+L236 v2486 . m53 . m281 . map {
+L242 val v1957 = v2486 . m418
+L243 v1957 . put ( v2405 . m2385 , "n1109~2" )
+L244 v1957 . put ( v2405 . m2343 , v5412 . m2386 ( v91~2 . m58 ) )
+L245 v446 . foreach {
+L247 v1957 . put ( v2405 . m2387 , v165 . m2388 )
+L249 v5428 . m73 . m284 . foreach {
+L251 v1957 . put ( v2405 . m2355 + v140 , v141 )
+L254 if ( v5428 . m2330 == v2626 . m1272 )
+L255 v1957 . put ( v2405 . m2344 , "true" )
+L257 if ( v5428 . m2330 == v2626 . m2328 )
+L258 v1957 . put ( v2405 . m2389 , "true" )
+L265 v1957 . put ( v140 , v141 )
+L268 Option ( v2486 . m53 . m638 ) . foreach ( v1957 . put ( v2405 . m2390 , _ ) )
+L269 v1957 . m166
+L277 def v633 : Boolean = v90~2 . m1384
+L281 new v5539 ( this , v73 . m1006 , spark . sessionState . conf . m1629 )
+L291 def v5540 ( ) : v85 = v3633 ( Some ( v2486 ) )
+L299 v90~2 . m50 ( v446 , v3634 )
+L307 v90~2 . checkpoint ( v3010 , v446 )
+L316 v2486
+L317 if ( ! v633 )
+L319 if ( v446 . isEmpty && ! v3714 . m55 ( v90~2 . m56 ( ) ) . exists ( v3714 ) )
+L324 val v136 = v446 . map ( v3391 => v2907 ( v165 = Some ( v3391 . m304 ) ) ) . m18 ( v2907 ( v91~2 = Some ( v91~2 . m10 ) ) )
+L326 throw v1155 . m2391 ( v136 )
+L328 val v5541 = v1818 . m2392 ( v91~2 . m10 , v2486 , v1576 )
+L332 v90~2 . m990 ( v5541 , Some ( v2486 ) , v446 , v5536 . m296 )
+L340 v3436 ( v1558 , v2389 ( v1558 . schema ) , v5542 , v3438 = false , v183 = None )
+L349 def v5543 ( v345 : SparkSession ) : DataFrame =
+L350 val v1556 = v446 . m2156 [ v1883 ] ( v5544 )
+L354 v2317 . m1158 ( v345 , v1556 )
+L358 lazy val v5543 : DataFrame = v5543 ( spark )
+L368 ( v5526 , v5545 ) match
+L370 if v5546 . m65 != v5547 . m65 || v5546 . m2393 ( spark . sessionState . conf ) . map ( _ . m388 ) != v5547 . m2393 ( spark . sessionState . conf ) . map ( _ . m388 ) =>
+L379 if ( v5526 . isEmpty && v5545 . m23 )
+L380 v3445 ( v5526 = v5545 )
+L382 v5548 ( v5549 )
+L384 this . m2394 ( v446 = v446 . map ( _ . copy ( v523 = None ) ) , v1729 = v5550 )
+L390 private def v5548 ( v1729 : v2388 ) : Unit =
+L392 if ( v1729 . containsKey ( v1818 . m2395 ) && v1729 . containsKey ( v1818 . m2396 ) )
+L396 if ( v1729 . containsKey ( v1818 . m2397 ) && v1729 . containsKey ( v1818 . m2398 ) )
+L400 if ( ! v1729 . containsKey ( v1818 . m2396 ) && ! v1729 . containsKey ( v1818 . m2395 ) )
+L407 lazy val v5542 : Option [ v446~2 ] = v446 match
+L408 case Some ( v3391 ) if v5536 . m296 => Some ( v3391 . copy ( v523 = None ) )
+L412 override def v5428 : v446~2 = v5542 . m18 {
+L418 if ( v5455 . m1778 ( v2486 . m360 ) )
+L419 val v1571 = v5551 . m2399 ( v2486 )
+L421 Some ( v5435 . m2400 ( v1571 ) )
+L427 def v3445 ( spark : SparkSession = this . spark , v91~2 : v91 = this . m76 , v446 : Option [ v446~2 ] = this . m1212 , v719~2 : Option [ String ] = this . m1563 , v5526 : Option [ v2364 ] = this . m1583 , v1729 : Map [ String , String ] = this . m1006 ) : v1797 =
+L435 val v1797~2 = new v1797 ( spark , v91~2 , v446 , v719~2 , v5526 , v1729 )
+L437 v1797~2 . m2401 . m2402 = v5531
+L438 v1797~2 . m2401 . m2001 = v1576
+L439 v1797~2
+L446 val v5552 = v446 . map {
+L447 v3391 . copy ( v912 = v3391 . m73 . copy ( v366 = v3391 . m73 . m284 . m1439 { case ( v35 , _ ) => v1797 . m2403 . exists ( v35 . m20 ) } ) )
+L452 val v5553 = v1729 . m1439 {
+L469 def v2824 ( v179 : v1797 ) : Option [ ( SparkSession , v91 , Option [ v446~2 ] , Option [ String ] , Option [ v2364 ] , Map [ String , String ] ) ] =
+L477 Some ( ( v179 . spark , v179 . m76 , v179 . m1212 , v179 . m1563 , v179 . m1583 , v179 . m1006 ) )
+L487 def v2188 ( spark : SparkSession , v91~2 : v91 , v446 : Option [ v446~2 ] = None , v719~2 : Option [ String ] = None , v1729 : Map [ String , String ] = Map . empty [ String , String ] , v5526 : Option [ v2364 ] = None ) : v1797 =
+L495 val v179 = new v1797 ( spark , v91~2 , v446 = v446 , v719~2 = v719~2 , v5526 = v5526 , v1729 = v1729 )
+L503 if ( spark == null || spark . sessionState == null || ! spark . sessionState . conf . getConf ( v5554 ) )
+L505 return v179
+L510 val v90~2 = v179 . m194
+L511 val v5555 = v90 . m2404 ( v179 . m2405 . m10 )
+L512 val v5556 = v90 . m2406 ( spark , v1729 , v5555 )
+L513 if ( v5556 == v90~2 . m57 )
+L515 v179
+L518 val v446 = v90~2 . m2407
+L519 val v5557 = new v91 ( v90~2 . m223 . m58 )
+L520 new v1797 ( spark , v91~2 = v5557 , v446 = v446 , v719~2 = v446 . map ( _ . m304 . m304 ) , v5526 = v5526 , v1729 = v1729 )
+L533 def v2188 ( spark : SparkSession , v92 : v91 , v1729 : Map [ String , String ] , v1676 : String )
+L535 val v5558 = v5559 ( v92 . m10 , v1729 , v1676 )
+L536 v5560 ( ( new v3307 ( spark ) ) ( v5558 ) , v1676 )
+L540 def v2188 ( spark : SparkSession , v918 : v719 , v1676 : String ) : v1797 =
+L541 val v5558 = v2838 ( v918 . m1536 , v1676 )
+L542 v5560 ( spark . sessionState . m1156 . m1535 ( v5558 ) , v1676 )
+L549 def v5560 ( v1556 : v1883 , v1676 : String ) : v1797 = v5561 ( v1556 ) . m18 ( throw v1155 . m1378 ( v1676 ) )
+L556 def v5561 ( v1556 : v1883 ) : Option [ v1797 ] = v1556 match
+L558 case v2321 ( _ , _ , v185 : v5428~2 , _ ) if v1811 . isDeltaTable ( v185 . m1212 ) =>
+L559 Some ( v1797 ( SparkSession . m933 , new v91 ( v185 . m2329 . m332 ) , Some ( v185 . m2329 ) ) )
+L568 def v5562 ( spark : SparkSession , v91~2 : v91 , v481 : v481~2 ) : v1797 =
+L570 new v1797 ( spark , v91~2 , v446 = None , v719~2 = None , v5526 = None , v1729 = Map . empty )
+L578 override lazy val v90~2 : v90 = v90 . m49 ( spark , v91~2 , v481 )
+L588 def v5563 [ v185~2 ] ( v446 : Option [ v446~2 ] , v169 : Option [ String ] = None ) ( v3635 : => v185~2 ) : v185~2 =
+L592 lazy val v5564 = v446 match
+L593 case Some ( v3391 ) => Some ( v3391 . m304 . copy ( v655 = None ) . m1566 )
+L598 case v14 : v5565 if v5564 . exists ( _ != v14 . m2408 ) =>
+L599 throw v14 . copy ( v5566 = v5564 . m26 ) . m2409 ( v14 )
+L601 v5564 . exists ( _ != v14 . m2408 ) =>
+L602 throw v14 . copy ( v5566 = v5564 . m26 ) . m2409 ( v14 )
+L615 private val v1729 = v3144 . m302 [ String , String ] ( v2827 . m2383 ( ) . m168 . m2 : _ * )
+L634 v1729 . put ( "n2248" , v2386 . m2410 ( v3773 ) . sql )
+L643 v1729 . put ( v1742 . m1599 , v1742 . m1600 )
+L653 override def v1933 ( v63 : DataFrame , v2677 : Boolean ) : Unit =
+L654 val v776 = v63 . sparkSession
+L659 v1729 . put ( v3589 . m2411 , "true" )
+L665 val v1742~2 = new v1742 ( v1729 . m15 , v776 . sessionState . conf )
+L666 if ( v1742~2 . m1601 )
+L667 if ( v1742~2 . m1553 . m296 && ! v776 . sessionState . conf . getConf ( v142 . m1554 ) )
+L670 else if ( v1742~2 . m1555 . m296 && ! v776 . sessionState . conf . getConf ( v142 . m1556 ) )
+L675 v3341 ( v165 . m194 , if ( v5567 ) SaveMode . m1558 else SaveMode . Append , v1742~2 , v96 , v165 . m194 . m52 . m53 . m1193 , v63 , v165 . m1212 ) . m375 ( v776 )
+L687 v776 . sharedState . m2412 . m2413 ( v776 , v165 . m2414 )

@@ -1,0 +1,23 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.schema.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L31 import io.delta.tables.DeltaTableBuilder
+L33 import org.apache.spark.SparkConf
+L34 import org.apache.spark.sql.{AnalysisException,DataFrame,Dataset,OTHER,Row}
+L35 import org.apache.spark.sql.OTHER.OTHER
+L36 import org.apache.spark.sql.OTHER.util.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.util.OTHER
+L38 import org.apache.spark.sql.functions.{current_timestamp,lit}
+L39 import org.apache.spark.sql.internal.OTHER
+L40 import org.apache.spark.sql.streaming.{StreamingQueryException,Trigger}
+L41 import org.apache.spark.sql.OTHER.OTHER
+L42 import org.apache.spark.sql.types.{ArrayType,DateType,IntegerType,MetadataBuilder,StringType,StructField,StructType,TimestampType}
+L43 import org.apache.spark.OTHER.types.OTHER
+L93 v1600 . foreach ( v782 => { val ( v946 , v973 ) = v782 val v813 = ! v4163 . contains ( v946 ) var v2229 = v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , v946 ) v2229 . dataType ( v973 . sql ) v2229 . nullable ( v813 ) if ( v2252 . contains ( v946 ) ) { v2229 . generatedAlwaysAs ( v2252 ( v946 ) ) } if ( v1671 . contains ( v946 ) ) { v2229 . comment ( v1671 ( v946 ) ) } v173 . addColumn ( v2229 . build ( ) ) } )
+L128 var v242 = v198 . m72 . m82 . DeltaTable . create ( spark )
+L129 v7917 ( v242 , v169 , v91~2 , v87 , v2252 , v2260 , v4163 , v1671 , v366 ) . execute ( )

@@ -1,0 +1,5 @@
+language scala
+L26 import org.apache.spark.sql.{Row,SparkSession}
+L128 def v849 ( spark : SparkSession , v169 : String ) : Unit =
+L133 val v63 = spark . sparkContext . parallelize ( 0 v807 INT , v850 = INT ) . map ( v95 => Row ( v95 , v95 . m317 , v95 * FLOAT , v95 . m409 , s804[letters] , v95 % INT == 0 , BigDecimal ( v95 ) . m410 , java . sql . m378 . m92 ( s805[digits] ) , java . sql . m289~2 . m92 ( s656[digits,space] ) , java . sql . m378 . m92 ( s805[digits] ) , java . sql . m289~2 . m92 ( s656[digits,space] ) , java . sql . m289~2 . m92 ( s656[digits,space] ) , Row ( v95 * INT ) , Row ( s806[letters] ) , Row ( s807[letters] ) , s808[letters] , s809[letters] ) )
+L154 spark . createDataFrame ( v63 , v851 . m411 ) . write . format ( "iceberg" ) . mode ( "append" ) . save ( v169 )

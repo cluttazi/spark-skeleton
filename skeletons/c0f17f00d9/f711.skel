@@ -1,0 +1,7 @@
+language scala
+L43 import org.apache.spark.OTHER.OTHER
+L44 import org.apache.spark.util.OTHER
+L58 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L67 v8011 . m2505 ( v100 ) ( v8012 . foreach { v1000 => spark . sql ( sql`DROP VIEW IF EXISTS TEMPLATE` ) } )
+L80 spark . sql ( sql`DROP TEMPLATE FUNCTION IF EXISTS TEMPLATE` )
+L81 assert ( ! spark . catalog . functionExists ( v8013 ) , s1720[letters,space] )

@@ -1,0 +1,109 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.optimize.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.sql.delta.util.OTHER
+L27 import io.delta.tables.DeltaTable
+L29 import org.apache.spark.sql.OTHER
+L30 import org.apache.spark.sql.functions.floor
+L31 import org.apache.spark.sql.OTHER.OTHER
+L32 import org.apache.spark.sql.types.star
+L41 v1117 ( sql`OPTIMIZE n1698` )
+L45 v12004 . toDF ( ) . withColumn ( "n1485" , floor ( ' v141 / INT ) ) . repartition ( INT ) . write . partitionBy ( "n1485" ) . format ( "delta" ) . save ( v1288 . m10 )
+L47 val v90~2 = v90 . m49 ( spark , v1288 )
+L48 val v12005 = v90~2 . m52 . m430
+L49 val v12006 = v90~2 . m52 . m328 . select ( ' v1250 ) . as [ Long ] . collect ( )
+L50 val v1262 = spark . sql ( sql`OPTIMIZE delta . `n9`` )
+L51 val v1688 : v2332 = v1262 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L52 val v12007 = v90~2 . m52 . m328 . select ( ' v1250 ) . collect ( ) . map ( _ . getLong ( 0 ) )
+L54 val v12008 = v90~2 . m52 . m430
+L55 assert ( v1688 . m916 == v12008 )
+L56 assert ( v1688 . m917 == v12005 )
+L57 assert ( v1688 . m3896 . m1789 . m26 == v12007 . m1789 )
+L58 assert ( v1688 . m3896 . m1452 . m26 == v12007 . m1452 )
+L59 assert ( v1688 . m3896 . m3897 == v12007 . m27 )
+L60 assert ( v1688 . m3896 . m3898 == v12007 . m24 )
+L61 assert ( v1688 . m3899 . m1452 . m26 == v12006 . m1452 )
+L62 assert ( v1688 . m3899 . m1789 . m26 == v12006 . m1789 )
+L63 assert ( v1688 . m3899 . m3897 == v12006 . m27 )
+L64 assert ( v1688 . m3899 . m3898 == v12006 . m24 )
+L65 assert ( v1688 . m919 == v12005 )
+L66 assert ( v1688 . m918 == 0 )
+L67 assert ( v1688 . m3900 == INT )
+L68 assert ( v1688 . m3624 == INT )
+L152 spark . range ( 0 , INT ) . write . format ( "delta" ) . save ( v1288 . m10 )
+L153 val v1262 = sql ( sql`OPTIMIZE delta . `n9`` )
+L154 assert ( v1262 . schema == v12009 )
+L165 v12010 . toDF ( ) . withColumn ( "n1485" , floor ( ' v141 / INT ) ) . repartition ( INT ) . write . partitionBy ( "n1485" ) . format ( "delta" ) . save ( v1288 . m10 )
+L168 spark . sql ( sql`OPTIMIZE delta . `n9`` )
+L170 val v12011 = DeltaTable . forPath ( spark , v1288 . m135 ) . history ( 1 ) . select ( "n3590" , "n1515" ) . head
+L175 val v10673 = v12011 . getMap ( 0 ) . m212 [ Map [ String , String ] ]
+L181 Seq ( "n2275" , "n2285" , "n2256" , "n2262" , "n2256" , "n2339" , "n2343" , "n2340" , "n2341" , "n2342" , "n2292" ) . foreach ( v5320 => assert ( v10673 . get ( v5320 ) . m296 ) )
+L195 val v3154 = v12011 ( 1 ) . m212 [ String ]
+L196 assert ( v3154 === v908 . m3901 )
+L205 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v1694 )
+L208 spark . sql ( sql`OPTIMIZE TEMPLATE` )
+L211 val v1262 = spark . sql ( sql`OPTIMIZE TEMPLATE` )
+L212 val v12012 : v2332 = v1262 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L215 val v12013 = v2332 ( v2286 = 0 , v2287 = 0 , v12014 = v12015 ( ) . m3902 , v12016 = v12015 ( ) . m3902 , v12017 = 0 , v12018 = None , v12019 = 0 , v1512 = 1 , v12020 = 1 , v12021 = 1 , v12022 = v12022 , v3148 = v12012 . m3903 , v12023 = v12012 . m3904 , v12024 = INT , v12025 = 0 , v12026 = 1 , v12027 = 1 )
+L234 assert ( v12012 === v12013 )
+L242 spark . range ( INT ) . withColumn ( "n1076" , ' v136 * INT ) . withColumn ( "n1252" , ' v136 * INT ) . withColumn ( "n1253" , ' v136 * INT ) . withColumn ( "n1254" , ' v136 * INT ) . write . format ( "delta" ) . saveAsTable ( v1694 )
+L250 spark . sql ( sql`| n1507 TABLE TEMPLATE | SET TBLPROPERTIES ( | "delta.dataSkippingNumIndexedCols" = s950[digits] | )` . m32 )
+L257 val v1262 = spark . sql ( sql`OPTIMIZE TEMPLATE` )
+L258 val v12012 : v2332 = v1262 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L261 assert ( v12012 . m3900 == INT )
+L263 assert ( v12012 . m3624 == INT )
+L273 0 . to ( INT ) . m3713 . toDF ( ) . withColumn ( "n1075" , floor ( ' v141 % INT ) ) . withColumn ( "n1076" , floor ( ' v141 % INT ) ) . withColumn ( "n1485" , floor ( ' v141 % INT ) ) . repartition ( INT ) . write . partitionBy ( "n1485" ) . format ( "delta" ) . save ( v1288 . m10 )
+L279 val v12006 = v90 . m49 ( spark , v1288 ) . m52 . m328 . select ( ' v1250 ) . as [ Long ] . collect ( ) . m34
+L282 spark . sql ( sql`OPTIMIZE delta . `n9` ZORDER BY ( n1075 , n1076 )` ) . show ( )
+L284 val v12007 = v90 . m49 ( spark , v1288 ) . m52 . m328 . select ( ' v1250 ) . collect ( ) . map ( _ . getLong ( 0 ) ) . m34
+L287 val v12028 = DeltaTable . forPath ( spark , v1288 . m135 ) . history ( 1 ) . select ( "n1649.n4567" , "n3590" , "n1515" ) . head
+L295 val v12029 = v12028 . getString ( 0 )
+L296 assert ( v12029 === s4315[digits,letters,quote,backslash] )
+L299 val v12030 = v12028 . getMap ( 1 ) . m212 [ Map [ String , String ] ]
+L317 val v12013 = v113 . fromJson [ Map [ String , String ] ] ( v12031 )
+L318 assert ( v12030 === v12013 )
+L320 val v3154 = v12028 ( INT ) . m212 [ String ]
+L321 assert ( v3154 === v908 . m3901 )
+L331 0 . to ( INT ) . m3713 . toDF ( ) . withColumn ( "n1075" , floor ( ' v141 % INT ) ) . withColumn ( "n1076" , floor ( ' v141 % INT ) ) . withColumn ( "n1485" , floor ( ' v141 % INT ) ) . repartition ( INT ) . write . partitionBy ( "n1485" ) . format ( "delta" ) . save ( v1288 . m10 )
+L337 val v90~2 = v90 . m49 ( spark , v1288 )
+L338 val v12005 = v90~2 . m52 . m328 . count ( )
+L339 val v12006 = v90~2 . m52 . m328 . select ( ' v1250 ) . as [ Long ] . collect ( )
+L341 val v51 = spark . sql ( sql`OPTIMIZE delta . `n9` ZORDER BY ( n1075 , n1076 )` )
+L342 val v1688 : v2332 = v51 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L344 val v12007 = v90~2 . m52 . m328 . select ( ' v1250 ) . collect ( ) . map ( _ . getLong ( 0 ) )
+L346 val v12008 = v90~2 . m52 . m328 . collect ( ) . m24
+L348 assert ( v1688 . m3896 . m3898 === v12008 )
+L349 assert ( v1688 . m3899 . m3898 === v12005 )
+L350 assert ( v1688 . m3896 . m1789 . m26 === v12007 . m1789 )
+L351 assert ( v1688 . m3896 . m1452 . m26 === v12007 . m1452 )
+L352 assert ( v1688 . m3899 . m1452 . m26 === v12006 . m1452 )
+L353 assert ( v1688 . m3899 . m1789 . m26 === v12006 . m1789 )
+L354 assert ( v1688 . m918 === 0 )
+L355 assert ( v1688 . m919 === v1688 . m917 )
+L375 assert ( v1688 . m920 === Some ( v113 . fromJson [ v12018~2 ] ( v12032 ) ) )
+L387 spark . range ( 0 , INT , v2279 = 1 , v2284 = v1659 ) . write . format ( "delta" ) . save ( v91~2 )
+L390 val v179 = DeltaTable . forPath ( spark , v91~2 )
+L391 val v90~2 = v90 . m49 ( spark , v91~2 )
+L393 var v505 = v90~2 . m52 . m328 . collect ( ) . m2
+L397 v505 . take ( v11869 ) . foreach ( v93 => v8395 ( v90~2 , v93 , Seq ( 1 , INT ) ) )
+L400 v505 = v90~2 . m52 . m328 . collect ( ) . m2
+L401 assert ( v505 . m33 === v1659 )
+L402 assert ( v505 . filter ( _ . m433 != null ) . m33 === v11869 )
+L405 val v1688 : Seq [ v2332 ] = v1676 match
+L407 spark . sql ( sql`OPTIMIZE TEMPLATE` ) . select ( "n1698.*" ) . as [ v2332 ] . collect ( ) . m2
+L410 spark . sql ( sql`OPTIMIZE TEMPLATE ZORDER BY ( n183 )` ) . select ( "n1698.*" ) . as [ v2332 ] . collect ( ) . m2
+L414 spark . sql ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` ) . select ( "n1698.*" ) . as [ v2332 ] . collect ( ) . m2
+L420 assert ( v1688 . m24 === 1 )
+L421 val v12033 = v1688 . head . m2586
+L422 assert ( v12033 . m26 . m3467 === v11869 )
+L423 assert ( v12033 . m26 . m3905 === v5839 )
+L426 val v12034 = v179 . m635 . select ( "n3590" , "n1515" ) . head
+L429 val v10660 = v12034 . getMap ( 0 ) . m212 [ Map [ String , String ] ]
+L432 val v6089 = v10660 . m339 . filter ( _ . contains ( "n1475~2" ) )
+L433 assert ( v6089 === Set ( "n2292" ) )
+L434 assert ( v10660 ( "n2292" ) === v11869 . m10 )
+L436 val v3154 = v12034 ( 1 ) . m212 [ String ]
+L437 assert ( v3154 === v12035 )

@@ -1,0 +1,97 @@
+language scala
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.schema.{OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L32 import org.apache.spark.internal.OTHER
+L33 import org.apache.spark.rdd.RDD
+L34 import org.apache.spark.sql.{Column,DataFrame,Row,SparkSession,SQLContext}
+L35 import org.apache.spark.sql.OTHER.catalog.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L37 import org.apache.spark.sql.internal.OTHER
+L38 import org.apache.spark.sql.OTHER.{OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.types.{LongType,StringType,StructType,TimestampType}
+L40 import org.apache.spark.sql.util.OTHER
+L48 case class v6572 ( v365 : Long , v386 : Option [ v386~2 ] )
+L50 def v6573 : Boolean = v386 . m296
+L54 case class v6517~2 ( v532~2 : v532 , v6574 : v6575 )
+L62 abstract class v6520 ( v6517 : v6517~2 , sqlContext : SQLContext , v445 : Option [ v446~2 ] , v6518 : Option [ v6519 ] , v1758 : Option [ Long ] ) extends v1775 with v6576
+L70 val v196 : Option [ Long ] = v6518 . map ( _ . m65 )
+L94 protected val v6525 : v532 = v6517 . m2779 match
+L113 private def v6577 ( v796 : StructType , v2063 : v6519 ) : StructType =
+L118 if ( v2063 . m65 >= v6525 . m65 || v608 . m2780 ( v796 , v6578 = true ) ( ! _ . m848 ) . isEmpty )
+L120 return v796
+L124 val v6579 = v540 . m2781 ( v796 )
+L125 v554 . m381 ( v796 )
+L128 val v6580 = v6581 . get ( v6579 ( v3965 ) )
+L129 v800 . copy ( v813 = v800 . m848 || v6580 . exists ( _ . m848 ) )
+L134 var v796 = v6568 ( v6525 . m53 . schema )
+L136 v796 = v6518 match
+L137 case Some ( v2063 ) if sqlContext . sparkSession . sessionState . conf . getConf ( v142 . m2782 ) =>
+L139 v6577 ( v796 , v2063 )
+L140 case _ => v796
+L142 v796 = v1811 . m981 ( sqlContext . sparkSession , v796 )
+L143 v796 = v1811 . m999 ( sqlContext . sparkSession , v796 )
+L144 v796
+L149 protected def v6526 ( v9 : DataFrame , v6522 : Seq [ v714~2 ] , v3773 : Seq [ v855 ] ) : RDD [ Row ] =
+L155 val v6582 = v9 . queryExecution . m367 . m1250 . map ( v112 => v112 . m19 -> v112 ) . m15
+L156 val v6583 = v6522 . map ( v112 => Column ( v6582 ( v112 . m19 ) ) )
+L158 lazy val v6584 = sqlContext . sparkSession . sessionState . conf . getConf ( v142 . m2783 )
+L161 val v289 = Column ( v3773 . filter ( v748 => v748 . m1742 || ! v6584 ) . map ( _ . transform { case v112 : v714~2 => v6582 ( v112 . m19 ) } ) . m1399 ( v875 ) . m18 ( v251 . m611 ) )
+L170 v9 . filter ( v289 ) . select ( v6583 : _ * ) . rdd
+L184 private def v6585 ( spark : SparkSession , v90~2 : v90 , v445 : Option [ v446~2 ] , v2 : v777 , v1729 : v2388 , v4769 : String , v6586 : String ) : Option [ v6572 ] =
+L195 Some ( v6572 ( v365 . m317 , v386 = None ) )
+L202 val v386 = v1713 . getTimestamp ( spark . sessionState . conf )
+L207 v1741 . m2784 ( spark , new v6587 ( v90~2 , ( ) => v445 , spark , new v1742 ( Map . empty [ String , String ] , v2 ) , v3773 = v96 ) , v90~2 . m52 , v386 , v6588 )
+L220 Some ( v6572 ( v6589 , Some ( v386 ) ) )
+L230 def v6590 ( spark : SparkSession , v4179 : Boolean ) : v6575 =
+L233 if ( v4179 )
+L236 v6575 ( spark . sessionState . conf . getConf ( v142 . m1619 ) )
+L254 def v6591 ( spark : SparkSession , v2097 : v532 , v445 : Option [ v446~2 ] , v3686 : Boolean , v2 : v777 , v1729 : v2388 ) : v1775 =
+L261 val v196 = v6585 ( spark , v2097 . m194 , v445 , v2 , v1729 , v1818 . m2396 , v1818 . m2395 ) . m18 {
+L272 val v1786 = v6585 ( spark , v2097 . m194 , v445 , v2 , v1729 , v1818 . m2397 , v1818 . m2398 )
+L282 v6592 ( spark , v2097 , v445 , v2 , v196 ) match
+L288 v6593 ( spark , v2097 , v445 , v196 , v1786 ) match
+L299 val v2106 = v2097 . m194 . m431 ( v196 . m65 , v445 = v445 , v5534 = true )
+L303 val v6594 = v2106 . m53 . m1274 != v3449
+L306 val v6595 = v1786 . exists {
+L322 val v4179 = v6596 || v6595 || v6594
+L324 val v6574 = v6590 ( spark , v4179 = v4179 )
+L328 if ( v3686 && v6574 != v6597 )
+L329 throw v1155 . m2785 ( v142 . m1619 . m71 , v6574 . m19 )
+L334 v6570 ( v6517~2 ( v2097 , v6574 ) , spark . sqlContext , v445 , Some ( v6519 ( v2106 . m65 , v2106 . m53 . schema ) ) , v1786 . map ( _ . m65 ) )
+L345 private def v6592 ( spark : SparkSession , v2097 : v532 , v445 : Option [ v446~2 ] , v2 : v777 , v196 : v6572 ) : Option [ v1775 ] =
+L353 if ( v196 . m65 > v2097 . m65 )
+L356 return Some ( v6598 ( spark , v2097 , v445 , v6597 ) )
+L358 throw v1155 . m2786 ( v196 . m65 , v2097 . m65 )
+L364 private def v6593 ( spark : SparkSession , v2097 : v532 , v445 : Option [ v446~2 ] , v196 : v6572 , v1786 : Option [ v6572 ] ) : Option [ v1775 ] =
+L376 v1786 . foreach {
+L377 if ( v196 . m2787 && v1758 . m2787 )
+L380 if ( v196 . m289 . m26 . after ( v1758 . m289 . m26 ) )
+L381 throw v1155 . m2788 ( v196 . m65 , v1758 . m65 )
+L385 if ( v1758 . m65 == v196 . m65 - 1 )
+L386 return Some ( v6598 ( spark , v2097 , v445 , v6597 ) )
+L389 if ( v1786 . exists ( _ . m65 < v196 . m65 ) )
+L390 throw v1155 . m2788 ( v196 . m65 , v1786 . m26 . m65 )
+L398 private def v6598 ( spark : SparkSession , v532~2 : v532 , v445 : Option [ v446~2 ] , v6574 : v6575 ) =
+L403 new v6516 ( v6517~2 ( v532~2 , v6574 ) , spark . sqlContext , v445 , v6518 = None , v1758 = None )
+L409 override def v6521 ( v6522 : Seq [ v714~2 ] , v3773 : Seq [ v855 ] ) : RDD [ Row ] = sqlContext . sparkSession . sparkContext . emptyRDD [ Row ]
+L427 protected def v6537 ( v6524 : v693 , v2063 : Long , v1229 : Long , v6534 : Boolean , v122 : Metadata , v6599 : Long , v3526 : Boolean , v6600 : Boolean = true , v6539 : Boolean = true ) : Unit =
+L438 if ( v6534 )
+L462 v6601 ( v6602 = v122 . schema , v796 = v6524 . schema )
+L474 v608 . m1631 ( v2275 = v6524 . schema , v796 = v122 . schema , v6603 = false )
+L527 private def v6601 ( v6602 : StructType , v796 : StructType ) : Boolean =
+L530 v608 . m1631 ( v2275 = v6602 , v796 = v796 , v6603 = true , v6604 = v6602 . m23 )
+L589 v6601 ( v6602 = v122 . schema , v796 = v6524 . schema )
+L593 v608 . m1631 ( v2275 = v6524 . schema , v796 = v122 . schema , v6603 = false )
+L692 def v6534 ( spark : SparkSession , v90~2 : v90 , v3438 : Boolean ) : Boolean =
+L697 val v6605 = spark . sessionState . conf . getConf ( v142 . m2789 )
+L701 if ( v6605 )
+L705 ! v3438 && ! v6605
+L708 def v6570 ( v6517 : v6517~2 , sqlContext : SQLContext , v445 : Option [ v446~2 ] , v6518 : Option [ v6519 ] , v1758 : Option [ Long ] ) : v1775
+L743 v441 . map ( v100 => ( v100 . m65 -> new v386~2 ( v100 . m289 ) ) ) . m15
+L752 case class v6530 ( v6606 : DataFrame , v1659 : Long , v6607 : Long )

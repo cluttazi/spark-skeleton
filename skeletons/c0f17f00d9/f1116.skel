@@ -1,0 +1,101 @@
+language scala
+L28 import org.apache.spark.sql.delta.star
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.stats.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L34 import org.apache.spark.sql.delta.util.OTHER
+L36 import org.apache.spark.sql.{AnalysisException,DataFrame,Row}
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.expressions.OTHER
+L39 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L40 import org.apache.spark.sql.internal.OTHER
+L41 import org.apache.spark.sql.types.TimestampType
+L42 import org.apache.spark.util.OTHER
+L43 import org.apache.spark.util.OTHER
+L57 protected def v12045 ( v91~2 : String , v9 : DataFrame ) =
+L58 v9 . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L101 private def v12046 ( v1558 : DataFrame ) : ( Seq [ v855 ] , Seq [ v12047 ] ) =
+L103 var v3773 = Seq . empty [ v855 ]
+L105 v3773 = v12048 ( v1558 . queryExecution )
+L107 v3773 -> v3910
+L134 private def v12049 ( v3773 : Seq [ v855 ] , v1187~2 : String ) : Boolean =
+L135 v3773 . exists ( _ . m1748 . exists ( _ . m19 == v1187~2 ) )
+L154 sql ( sql`INSERT INTO TEMPLATE ( n4569 ) n1110 | ( s4324[digits] ) , ( s4325[digits] ) , ( s4326[letters] )` . m32 )
+L199 val v122 = v90 . m1045 ( spark , v719 ( v165 ) ) . m4 . m53
+L200 assert ( v122 . m1751 ( v12050 . m18 ( v12051 ) . m563 ( v1145 . m564 ) ) == v12052 : : v96 )
+L203 val v1576 = v12048 ( sql ( sql`SELECT * FROM TEMPLATE WHERE TEMPLATE` ) . queryExecution )
+L226 val v122 = v90 . m1045 ( spark , v719 ( v165 ) ) . m4 . m53
+L229 assert ( v122 . m1751 ( v12053 ) == v12052 : : v96 )
+L233 val v1576 = v12048 ( sql ( sql`SELECT * FROM TEMPLATE WHERE TEMPLATE` ) . queryExecution )
+L999 v12045 ( v1288 . m83 , Seq ( v704 ) . toDF ( "n1100" , "n1101" ) . withColumn ( "n1101" , $ "n1101" . cast ( TimestampType ) ) )
+L1014 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE` + sql`n1101 >= s4327[digits,space] AND n1101 <= s4328[digits,space]` ) , Row ( INT , v2013 ( s4327[digits,space] ) , v2023 ( s4329[digits] ) ) )
+L1019 v718 ( sql ( sql`SELECT n1100 FROM TEMPLATE WHERE` + sql`n1101 >= s4327[digits,space] AND n1101 <= s4328[digits,space]` ) , Row ( INT ) )
+L1025 v718 ( sql ( sql`SELECT n1100 , n1101 FROM TEMPLATE WHERE` + sql`n1101 >= s4327[digits,space] AND n1101 <= s4328[digits,space]` ) , Row ( INT , v386~2 . m92 ( s4327[digits,space] ) ) )
+L1029 v718 ( sql ( sql`SELECT n1101 , n1100 FROM TEMPLATE WHERE` + sql`n1101 >= s4327[digits,space] AND n1101 <= s4328[digits,space]` ) , Row ( v386~2 . m92 ( s4327[digits,space] ) , INT ) )
+L1035 val v12054 = sql ( sql`SELECT * FROM TEMPLATE | WHERE n1101 >= s4327[digits,space] AND n1101 <= s4328[digits,space] | n3873 INT` . m32 )
+L1060 v12045 ( v1288 . m83 , Seq ( v12055 ( "" ) ) . toDF ( "n1100" ) )
+L1064 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n1100 = ""` ) , Row ( "" , null ) )
+L1070 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n1100 = ""` ) , Row ( "" , null ) )
+L1089 v12045 ( v1288 . m83 , Seq ( v12055 ( "n4570" ) ) . toDF ( "n1100" ) )
+L1093 val v12056 = sql`SELECT * FROM TEMPLATE WHERE n1100 > "n4571"`
+L1291 val v3773 = v12048 ( sql ( sql`SELECT n4569 FROM TEMPLATE WHERE TEMPLATE` ) . queryExecution )
+L1294 assert ( v12049 ( v3773 , v1187~2 ) , s4330[letters,space] )
+L1299 v718 ( sql ( sql`SELECT n4569 FROM TEMPLATE WHERE n4569 = s4325[digits]` ) , Row ( s4325[digits] ) )
+L1309 sql ( sql`INSERT INTO TEMPLATE ( n4569 ) VALUES ( s14[letters] )` )
+L1316 val v1558 = sql ( sql`SELECT n4569 FROM TEMPLATE WHERE TEMPLATE` )
+L1317 val v3773 = v12048 ( v1558 . queryExecution )
+L1319 assert ( v12049 ( v3773 , v1187~2 ) , s4330[letters,space] )
+L1322 v718 ( v1558 , Row ( v141 ) )
+L1342 val v3773 = v12048 ( sql ( sql`SELECT n4569 FROM TEMPLATE WHERE TEMPLATE` ) . queryExecution )
+L1345 assert ( ! v12049 ( v3773 , v1187~2 ) , s4331[letters,space] )
+L1348 assert ( v12049 ( v3773 , "n4572" ) , s4332[letters,space] )
+L1352 val v12057 = sql ( sql`SELECT * FROM TEMPLATE WHERE n4569 IS NULL` )
+L1353 val ( v12058 , v12059 ) = v12046 ( v12057 )
+L1355 assert ( v12049 ( v12058 , v1187~2 ) )
+L1364 v718 ( sql ( sql`SELECT n4569 FROM TEMPLATE WHERE n4569 < s4325[digits]` ) , Row ( s4324[digits] ) )
+L1369 val v1558 = sql ( sql`SELECT * FROM TEMPLATE WHERE n4569 = s4326[letters]` )
+L1370 val ( v3773 , v3910 ) = v12046 ( v1558 )
+L1371 v12060 . foreach ( v1187~2 => assert ( ! v12049 ( v3773 , v1187~2 ) ) )
+L1372 assert ( v12049 ( v3773 , "n4572" ) )
+L1379 v718 ( v1558 . select ( "n4569" ) , Row ( s4326[letters] ) )
+L1392 val v1558 = sql ( sql`SELECT n4569 FROM TEMPLATE WHERE TEMPLATE` )
+L1393 val ( v3773 , v3910 ) = v12046 ( v1558 )
+L1394 assert ( v3773 . isEmpty , s4331[letters,space] )
+L1405 val v1558 = sql ( sql`SELECT n4569 FROM TEMPLATE WHERE TEMPLATE` )
+L1406 val ( v3773 , v3910 ) = v12046 ( v1558 )
+L1408 assert ( ! v12049 ( v3773 , v1187~2 ) , s4331[letters,space] )
+L1411 assert ( v12049 ( v3773 , "n4572" ) , s4332[letters,space] )
+L1429 val v1558 = sql ( sql`SELECT * FROM TEMPLATE WHERE n4569 < s4325[digits]` )
+L1430 val ( v3773 , v3910 ) = v12046 ( v1558 )
+L1433 v12060 . foreach ( v1187~2 => assert ( ! v12049 ( v3773 , v1187~2 ) ) )
+L1435 v12060 . foreach ( v1187~2 => assert ( v12049 ( v3773 , v1187~2 ) ) )
+L1437 assert ( v12049 ( v3773 , "n4572" ) )
+L1473 val v1558 = sql ( sql`SELECT * FROM TEMPLATE WHERE TEMPLATE < s4325[digits]` )
+L1474 val ( v3773 , v3910 ) = v12046 ( v1558 )
+L1475 assert ( v12049 ( v3773 , v7108 ) )
+L1510 val v122 = v90 . m49 ( spark , v719 ( v165 ) ) . update ( ) . m53
+L1511 assert ( ! v122 . m1751 . contains ( "n1142" ) )
+L1513 val v1558 = sql ( sql`SELECT * FROM TEMPLATE WHERE TEMPLATE` )
+L1514 val ( v3773 , v3910 ) = v12046 ( v1558 )
+L1515 assert ( v3773 . isEmpty )
+L1537 v12045 ( v1288 . m83 , Seq ( v12055 ( s4333[digits,space] ) ) . toDF ( "n1100" ) . withColumn ( "n1100" , $ "n1100" . cast ( TimestampType ) ) )
+L1544 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n1100 = cast ( s4333[digits,space] AS TIMESTAMP )` ) , Row ( new v386~2 ( LONG ) , INT , INT , INT ) )
+L1548 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n1100 = cast ( s4333[digits,space] AS TIMESTAMP )` ) , Row ( new v386~2 ( LONG ) , INT , INT , INT ) )
+L1566 v12045 ( v1288 . m83 , Seq ( v12055 ( s4333[digits,space] ) ) . toDF ( "n1100" ) . withColumn ( "n1100" , $ "n1100" . cast ( TimestampType ) ) )
+L1573 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n1100 = cast ( s4333[digits,space] AS TIMESTAMP )` ) , Row ( new v386~2 ( LONG ) , s4334[digits] ) )
+L1577 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n1100 = cast ( s4333[digits,space] AS TIMESTAMP )` ) , Row ( new v386~2 ( LONG ) , s4334[digits] ) )
+L1595 v12045 ( v1288 . m83 , Seq ( v12055 ( s4333[digits,space] ) ) . toDF ( "n1100" ) . withColumn ( "n1100" , $ "n1100" . cast ( TimestampType ) ) )
+L1602 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n1100 = cast ( s4333[digits,space] AS TIMESTAMP )` ) , Row ( new v386~2 ( LONG ) , s4335[digits] ) )
+L1606 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n1100 = cast ( s4333[digits,space] AS TIMESTAMP )` ) , Row ( new v386~2 ( LONG ) , s4335[digits] ) )
+L1633 v12045 ( v1288 . m83 , Seq ( v12055 ( s4336[digits,space] ) ) . toDF ( "n1100" ) . withColumn ( "n1100" , $ "n1100" . cast ( TimestampType ) ) )
+L1639 v12045 ( v1288 . m83 , Seq ( v12055 ( s4337[digits,space] ) ) . toDF ( "n1100" ) . withColumn ( "n1100" , $ "n1100" . cast ( TimestampType ) ) )
+L1651 v12045 ( v1288 . m83 , Seq ( v12055 ( s4338[digits,space] ) ) . toDF ( "n1100" ) . withColumn ( "n1100" , $ "n1100" . cast ( TimestampType ) ) )
+L1657 v12045 ( v1288 . m83 , Seq ( v12055 ( s4339[digits,space] ) ) . toDF ( "n1100" ) . withColumn ( "n1100" , $ "n1100" . cast ( TimestampType ) ) )
+L1680 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE` + sql`n1100 >= s4340[digits,space]` ) , Row ( new v386~2 ( LONG ) , s4341[digits] ) : : Row ( new v386~2 ( LONG ) , s4342[digits] ) : : v96 )
+L1702 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE` + sql`n1100 >= s4340[digits,space]` ) , Row ( new v386~2 ( LONG ) , s4341[digits] ) : : Row ( new v386~2 ( LONG ) , s4342[digits] ) : : v96 )
+L1727 v12045 ( v91~2 , Seq ( v12055 ( s4343[digits,space] ) , v12055 ( s4344[digits,space] ) ) . toDF ( "n3476" ) . withColumn ( "n3476" , $ "n3476" . cast ( TimestampType ) ) )
+L1747 val v10063 = v3558 . m1324 ( ( ) => { spark . read . format ( "delta" ) . load ( v91~2 ) . where ( sql`n3476 = s4343[digits,space]` ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 ) true } )
+L1752 val v10064 = v3558 . m1324 ( ( ) => { spark . read . format ( "delta" ) . load ( v91~2 ) . where ( sql`n3476 = s4344[digits,space]` ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 ) true } )
+L1761 v10063 . get ( INT , v771 . m942 )
+L1762 v10064 . get ( INT , v771 . m942 )

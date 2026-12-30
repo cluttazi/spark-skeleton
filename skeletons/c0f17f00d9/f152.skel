@@ -1,0 +1,8 @@
+language scala
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L300 spark . sql ( sql`CREATE TABLE delta . `n9` USING DELTA AS` + sql`SELECT 0 AS n183` )
+L303 spark . sql ( sql`INSERT INTO delta . `n9` SELECT 1 AS n183` )
+L317 spark . sql ( sql`CREATE TABLE delta . `n9` USING DELTA AS` + sql`SELECT 0 AS n183` )
+L320 spark . sql ( sql`INSERT INTO delta . `n9` SELECT 1 AS n183` )
+L331 spark . sql ( sql`CREATE TABLE delta . `n9` USING DELTA AS` + sql`SELECT 0 AS n183` )
+L334 spark . sql ( sql`INSERT INTO delta . `n9` SELECT 1 AS n183` )

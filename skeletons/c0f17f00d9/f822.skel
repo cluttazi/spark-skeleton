@@ -1,0 +1,14 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER
+L24 import org.apache.spark.sql.streaming.OTHER
+L46 Seq ( ( 1 , "n1420~2" ) , ( INT , "n1342~2" ) ) . toDF ( "n183" , "n1104" ) . write . format ( "delta" ) . option ( v489 . m1839 . m71 , "true" ) . save ( v91~2 )
+L52 val v9 = v2504 ( v91~2 , Map . empty ) . selectExpr ( sql`n183` , sql`n10 . n1814 AS n1814` )
+L54 v1907 ( v9 ) ( v1922 ( ) )
+L68 Seq ( ( 1 , "n1420~2" ) , ( INT , "n1342~2" ) ) . toDF ( "n183" , "n1104" ) . write . format ( "delta" ) . option ( "delta.enableChangeDataFeed" , "true" ) . option ( "delta.enableRowTracking" , "true" ) . save ( v91~2 )
+L74 val v9 = v2504 ( v91~2 , Map ( "n3228~2" -> "true" , "n3217" -> s702[digits] ) ) . select ( "n183" , "n1104" )
+L78 v1907 ( v9 ) ( v1922 ( ) , v718~2 ( ( 1 , "n1420~2" ) , ( INT , "n1342~2" ) ) )
+L92 sql ( sql`CREATE TABLE delta . `n9` ( n183 LONG , n1942 STRING ) USING DELTA` + sql`TBLPROPERTIES ( s14[letters] = "n1104" ,` + sql`"delta.enableChangeDataFeed" = "true" ,` + sql`s14[letters] = "true" )` )
+L96 Seq ( ( 1 , "n1420~2" ) , ( INT , "n1342~2" ) ) . toDF ( "n183" , "n1942" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L100 val v9 = v2504 ( v91~2 , Map ( "n3228~2" -> "true" , "n3217" -> s702[digits] ) ) . selectExpr ( sql`n183` , sql`n10 . n1814` )
+L103 v1907 ( v9 ) ( v1922 ( ) )

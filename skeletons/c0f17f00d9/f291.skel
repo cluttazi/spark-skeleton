@@ -1,0 +1,72 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.types.{LongType,StructType}
+L30 import org.apache.spark.util.OTHER
+L50 val v2581 = v2582 ( v757 )
+L51 val v532~2 = v2581 . m1229 ( v2583 . empty ) . m212 [ v2584 ]
+L53 new v2585 ( v446 = None , v532~2 , v2581 )
+L56 override protected def v2586 ( ) : Metadata = Metadata ( v87 = new StructType ( ) . add ( "n183" , LongType ) . m608 )
+L93 private def v2582 ( v757 : v91 ) : v2587 = v2588 . m49 ( spark , v757 . m10 , v422 . m178 ( ) , None )
+L96 private def v2589 ( v361 : v93~2 ) : v2584 = v2582 ( new v91 ( v361 . m83 ) ) . m1229 ( v2583 . empty ) . m212 [ v2584 ]
+L102 spark . range ( 0 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . format ( "delta" ) . save ( v361 . m83 )
+L111 spark . range ( 0 , 1 ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 . m83 )
+L158 spark . range ( 0 , INT ) . toDF ( "n183" ) . selectExpr ( sql`n183` , sql`n183 % INT AS n1485` ) . write . format ( "delta" ) . partitionBy ( "n1485" ) . save ( v361 . m83 )
+L163 assert ( v84 . m64 . m47 [ v2584 ] )
+L174 val v103 = v94 ( v91~2 = s1328[letters] , v252 = Map . empty , v1250 = 1 , v521 = 1 , v922 = true )
+L180 v84 . m48 ( v103 : : v96 , v908 . m630 )
+L182 val v2590 = v2589 ( v361 )
+L183 assert ( v2590 . m65 === 1 )
+L184 assert ( v2590 . m328 . collect ( ) . map ( _ . m76 ) . contains ( s1328[letters] ) )
+L197 spark . range ( INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . parquet ( v2591 . m83 )
+L207 val v103 = v94 ( v91~2 = v2592 , v252 = Map . empty , v1250 = v1285 . length ( ) , v521 = v1285 . m1261 ( ) , v922 = true )
+L213 v84 . m48 ( v103 : : v96 , v908 . m630 )
+L215 v718 ( spark . read . format ( "delta" ) . load ( v361 . m83 ) , Seq ( 0 , 1 , INT , INT , INT , INT , INT ) . toDF ( "n183" ) )
+L227 val v103 = v94 ( s1329[letters] , Map . empty , 1 , 1 , v922 = true )
+L228 v84 . m48 ( v103 : : v96 , v908 . m630 )
+L230 val v2590 = v2589 ( v361 )
+L231 assert ( v2590 . m65 === INT )
+L232 assert ( v2590 . m328 . collect ( ) . map ( _ . m76 ) . count ( _ . m20 ( s1330[letters] ) ) === INT )
+L255 val v103 = v94 ( v91~2 = s1331[letters] , v252 = Map . empty , v1250 = 1 , v521 = 1 , v922 = true , v523 = v2593 )
+L262 v84 . m48 ( v103 : : v96 , v908 . m630 )
+L272 val v2590 = v2589 ( v361 )
+L273 assert ( v2590 . m65 === 1 )
+L274 val v1917 = v2590 . m328 . collect ( ) . find ( _ . m76 == s1331[letters] ) . m26
+L277 assert ( v1917 . m362 . contains ( s1332[digits,letters,quote,backslash] ) )
+L286 assert ( v2589 ( v361 ) . m65 === 1 )
+L295 val v2590 = v2589 ( v361 )
+L296 val v1917 = v2590 . m328 . collect ( ) . find ( _ . m76 == s1331[letters] ) . m26
+L297 assert ( v1917 . m362 . contains ( s1333[digits,letters,quote,backslash] ) )
+L313 assert ( v2589 ( v361 ) . m65 === 0 )
+L327 assert ( v2589 ( v361 ) . m65 === 0 )
+L351 spark . sql ( sql`CREATE TABLE delta . `n9` ( n183 LONG , n1485 TEMPLATE ) | USING DELTA PARTITIONED BY ( n1485 ) TEMPLATE` . m32 )
+L354 spark . sql ( sql`INSERT INTO delta . `n9` VALUES ( 1 , TEMPLATE )` )
+L356 val v1957 = v2589 ( v361 )
+L357 val v2594 = v1957 . m328 . collect ( ) . head
+L358 val v2595 = v540 . m556 ( v1957 . m53 . schema ( sql`n1485` ) )
+L359 assert ( v2594 . m114 . m285 === Set ( v2595 ) )
+L361 assert ( v2595 . m20 ( s1334[letters] ) )
+L364 val v103 = v94 ( v91~2 = s1329[letters] , v252 = v2594 . m114 , v1250 = 1 , v521 = 1 , v922 = true )
+L370 v2596 ( new v91 ( v361 . m83 ) ) . m48 ( v103 : : v96 , v908 . m630 )
+L373 val v2590 = v2589 ( v361 )
+L374 assert ( v2590 . m65 === v1957 . m65 + 1 )
+L375 val v2597 = v2590 . m328 . collect ( ) . filter ( _ . m76 == v103 . m76 )
+L376 assert ( v2597 . m24 === 1 )
+L377 assert ( v2597 . head . m114 === v2594 . m114 )
+L429 spark . sql ( sql`CREATE TABLE delta . `n9` ( n183 LONG , n1485 INT ) | USING DELTA PARTITIONED BY ( n1485 )` . m32 )
+L436 val v1957 = v2589 ( v361 )
+L437 val v2598 = v1957 . m65
+L439 val v2599 = v1957 . m328 . collect ( ) . groupBy ( _ . m114 ) . map {
+L443 assert ( v2599 . m33 === INT , s1335[letters,space] )
+L446 val v2600 = v2599 . m2 . flatMap {
+L446 case ( v252 , v2594 ) =>
+L456 assert ( v2600 . m33 === INT )
+L459 v84 . m48 ( v2600 . m118 , v908 . m630 )
+L461 val v2590 = v2589 ( v361 )
+L462 assert ( v2590 . m65 === v2598 + 1 )
+L463 val v2601 = v2590 . m328 . collect ( ) . map ( _ . m76 )
+L464 v2600 . foreach ( v103 => assert ( v2601 . contains ( v103 . m76 ) , s1336[letters,space] ) )
+L465 assert ( v2601 . count ( _ . m20 ( s1337[digits,letters] ) ) === INT )
+L466 assert ( v2601 . count ( _ . m20 ( s1338[digits,letters] ) ) === INT )

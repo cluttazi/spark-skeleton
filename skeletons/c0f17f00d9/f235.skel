@@ -1,0 +1,32 @@
+language scala
+L46 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L47 import org.apache.spark.sql.OTHER.util.OTHER.OTHER
+L48 import org.apache.spark.sql.OTHER.OTHER.star
+L49 import org.apache.spark.sql.OTHER.SparkSession
+L50 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L51 import org.apache.spark.util.OTHER.star
+L57 def spark : SparkSession
+L67 protected def v718 ( v9 : => DataFrame , v1224 : Seq [ Row ] ) : Unit =
+L68 v2238 . m1129 ( v9 , v1224 )
+L71 protected def v718 ( v9 : => DataFrame , v1224 : Row ) : Unit =
+L72 v718 ( v9 , Seq ( v1224 ) )
+L75 protected def v718 ( v9 : => DataFrame , v1224 : DataFrame ) : Unit =
+L76 v718 ( v9 , v1224 . collect ( ) . m1130 )
+L79 protected def v718 ( v9 : => DataFrame , v1224 : Array [ Row ] ) : Unit =
+L80 v718 ( v9 , v1224 . m1130 )
+L87 protected def v2239 [ v185~2 ] ( v2240 : => Dataset [ v185~2 ] , v1224 : v185~2 * ) : Unit =
+L90 if ( ! v2238 . m1131 ( v51 . m2 , v1224 ) )
+L103 protected def v2241 [ v185~2 : v2242 ] ( v2240 : => Dataset [ v185~2 ] , v1224 : v185~2 * ) : Unit =
+L108 if ( ! v2238 . m1131 ( v51 . m2 . m34 , v1224 . m34 ) )
+L128 def v718 ( v9 : DataFrame , v1224 : Seq [ Row ] , v2243 : Boolean = false ) : Unit =
+L129 v2244 ( v9 , v1224 , v2243 ) match
+L145 def v2244 ( v9 : DataFrame , v1224 : Seq [ Row ] , v2243 : Boolean = false ) : Option [ String ] =
+L149 val v2245 = try v9 . collect ( ) . m2
+L164 v2246 ( v1224 , v2245 , v2243 ) . map {
+L210 private def v2247 ( v1224 : Seq [ Row ] , v2245 : Seq [ Row ] , v2243 : Boolean = false ) : String =
+L236 def v2248 ( v1315 : Seq [ Row ] , v2245 : Seq [ Row ] ) : Option [ String ] =
+L237 if ( ! v2249 ( v1315 , true ) . m156 . m601 ( v2249 ( v2245 , true ) . m156 ) )
+L239 return Some ( v2247 ( v1315 , v2245 , true ) )
+L268 def v2246 ( v1224 : Seq [ Row ] , v2245 : Seq [ Row ] , v2243 : Boolean = false ) : Option [ String ] =
+L272 if ( ! v2250 ( v2249 ( v1224 , v2243 ) , v2249 ( v2245 , v2243 ) ) )
+L273 return Some ( v2247 ( v1224 , v2245 , v2243 ) )

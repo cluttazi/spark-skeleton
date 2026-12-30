@@ -1,0 +1,74 @@
+language scala
+L22 import org.apache.spark.sql.delta.star
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.implicits.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.storage.OTHER
+L28 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.util.OTHER
+L34 import org.apache.spark.SparkConf
+L35 import org.apache.spark.sql.OTHER
+L47 override protected def v82 : SparkConf = super . m45 . set ( v7813 , v778 [ v11806 ] . m66 )
+L98 spark . range ( 0 , INT ) . write . format ( "delta" ) . save ( v91~2 )
+L100 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L104 val v90~2 = v90 . m49 ( spark , v91~2 )
+L105 val v613 = v90~2 . m57
+L106 val v6640 = v90~2 . m60 . m1643 ( v109 . m3387 ( v613 , 0 ) , v90~2 . m56 ( ) ) . map ( _ . m150 ) . m2
+L110 val v11807 = v6640 . filter ( _ . m605 . m66 == v109 . m3872 ) . map ( v109 . m3389 )
+L113 assert ( v11807 === Seq ( 1 ) , s4237[digits,letters,space] )
+L123 spark . range ( 0 , INT ) . write . format ( "delta" ) . save ( v91~2 )
+L124 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L127 val v90~2 = v90 . m49 ( spark , v91~2 )
+L128 val v451 = v90~2 . m56 ( )
+L129 v90~2 . m60 . write ( v109 . m63 ( v90~2 . m57 , 0 ) , v110 ( s752[] ) , v2677 = false , v451 )
+L134 v90~2 . m60 . write ( v109 . m3452 ( v90~2 . m57 , 0 , 0 ) , v110 ( s752[] ) , v2677 = false , v451 )
+L142 v90~2 . m3873 ( v132 = 0 , v1135 = None , v4553 = v4553 ) . m3 . m18 ( Array . empty ) . map {
+L167 spark . range ( 0 , INT ) . write . format ( "delta" ) . save ( v91~2 )
+L168 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L175 v90 . m1049 ( spark , new v91 ( v91~2 ) )
+L180 v90 . m49 ( spark , v91~2 ) . update ( )
+L185 v90 . m1049 ( spark , new v91 ( v91~2 ) )
+L189 val v532~2 = v90 . m49 ( spark , v91~2 ) . update ( )
+L190 assert ( v532~2 . m65 == 1 )
+L191 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , ( 0 v807 INT ) . map ( v95 => org . apache . spark . sql . Row ( v95 . m317 ) ) )
+L202 spark . range ( 0 , INT ) . write . format ( "delta" ) . save ( v91~2 )
+L204 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L206 val v90~2 = v90 . m49 ( spark , v91~2 )
+L207 val v613 = v90~2 . m57
+L215 v2136 . m3484 ( v613 , v1405 = 1 )
+L220 v90 . m1049 ( spark , new v91 ( v91~2 ) )
+L222 val v532~2 = v90 . m49 ( spark , v91~2 ) . update ( )
+L223 assert ( v532~2 . m65 == 0 , s4238[letters,space] )
+L225 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , ( 0 v807 INT ) . map ( v95 => org . apache . spark . sql . Row ( v95 . m317 ) ) )
+L236 spark . range ( 0 , INT ) . write . format ( "delta" ) . save ( v91~2 )
+L237 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L244 v90 . m1049 ( spark , new v91 ( v91~2 ) )
+L245 val v90~2 = v90 . m49 ( spark , v91~2 )
+L249 val ( v11808 , _ ) = v90~2 . m3873 ( v132 = 0 , v1135 = None , v4553 = false )
+L258 val v532~2 = v90~2 . update ( )
+L259 assert ( v532~2 . m65 == 1 , s4239[digits,letters,space] )
+L262 val v11809 = v532~2 . m1050 . m1052 . find ( v100 => v109 . m3389 ( v100 . m150 ) == 1 ) . m18 ( v1918 ( s4240[digits,letters,space] ) )
+L265 v9626 ( v11809 )
+L267 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , ( 0 v807 INT ) . map ( v95 => org . apache . spark . sql . Row ( v95 . m317 ) ) )
+L282 spark . range ( 0 , INT ) . write . format ( "delta" ) . save ( v91~2 )
+L284 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v91~2 )
+L286 val v90~2 = v90 . m49 ( spark , v91~2 )
+L287 val v532~2 = v90~2 . update ( )
+L288 assert ( v532~2 . m65 === 1 )
+L294 val v11810 = v109 . m3430 ( v90~2 . m57 , 1 , Some ( s4241[digits] ) )
+L296 v90~2 . m60 . write ( v11810 , v110 ( v8841 . m608 ) , v2677 = false , v90~2 . m56 ( ) )
+L303 assert ( v1307 . head . m66 == v11810 . m66 )
+L307 val v11811 = v90~2 . m431 ( 0 ) . m328 . collect ( ) . map ( _ . m76 )
+L310 val v4279 = v90~2 . m2072 ( 0 , 1 , v532~2 , v3640 = false , v3641 = false , v3642 = None ) . as [ v116 ] . collect ( ) . filter ( _ . m165 != null ) . map ( _ . m165 . m76 )
+L314 assert ( v4279 . m34 === v11811 . m34 )
+L315 assert ( ! v4279 . contains ( v8841 . m76 ) )
+L329 class v11806 ( v82 : SparkConf , v451 : v149 )
+L330 extends v7807 ( v82 , v451 )
+L332 override def v11812 ( v91~2 : v91 , v451 : v149 ) : v110 [ v278 ] =
+L333 val v102 = v91~2 . m55 ( v451 )
+L336 if ( ! v102 . exists ( v9493 ) )
+L342 val v11813 = v102 . listFiles ( v9493 , true )
+L343 while ( v11813 . m1526 )
+L344 v11368 + = v11813 . m462 ( )

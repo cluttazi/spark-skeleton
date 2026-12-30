@@ -1,0 +1,94 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.catalog.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.backfill.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.optimize.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L34 import org.apache.spark.sql.util.OTHER.star
+L38 import org.apache.spark.sql.SparkSession
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.functions.{approx_count_distinct,col,not}
+L70 def v4384 ( spark : SparkSession ) : v4385
+L77 override def v4384 ( spark : SparkSession ) : v4385 =
+L88 v4386 ( v165 , v366 , v2843 = true , v4387 = true ) . m375 ( spark )
+L96 override def v4384 ( spark : SparkSession ) : v4385 = v4385 . m1973
+L102 override def v4384 ( spark : SparkSession ) : v4385 = v4385 . m1973
+L110 override def v4384 ( spark : SparkSession ) : v4385 =
+L118 v4386 ( v165 , v366 , v2843 = true , v4387 = true ) . m375 ( spark )
+L128 override def v4384 ( spark : SparkSession ) : v4385 =
+L139 v4386 ( v165 , v366 , v2843 = true , v4387 = true ) . m375 ( spark )
+L148 override def v4384 ( spark : SparkSession ) : v4385 =
+L154 v4386 ( v165 , v366 , v2843 = true , v4387 = true ) . m375 ( spark )
+L163 override def v4384 ( spark : SparkSession ) : v4385 =
+L170 v4386 ( v165 , v366 , v2843 = true , v4387 = true ) . m375 ( spark )
+L201 private def v4388 ( spark : SparkSession , v4389 : Long , v1688 : v4390 ) : Unit =
+L206 import org.apache.spark.sql.delta.implicits.star
+L208 if ( ! spark . conf . get ( v142 . m1974 ) ) return
+L225 val v4391 = v2097 . m1279 . filter ( col ( "n1475" ) . isNotNull ) . filter ( not ( v4392 ) ) . select ( v4393 . as ( "n1131" ) ) . filter ( col ( "n1131" ) . isNotNull ) . distinct ( )
+L234 val v4394 = v2097 . m1279 . filter ( col ( "n1475" ) . isNull ) . select ( "n1131" )
+L238 val v4395 = v4391 . join ( v4394 , "n1131" , "left_anti" ) . as [ String ]
+L242 val v667 = v4395 . toLocalIterator ( ) . m168 . map {
+L261 val v4396 = v4395 . select ( approx_count_distinct ( "n1131" ) ) . as [ Long ] . first
+L264 val v4397 = spark . conf . get ( v142 . m1975 )
+L267 if ( v4396 > v4397 )
+L268 v165 . m50 ( Some ( v2097 ) ) . m1976 ( spark , v4213 = v667 , v907 = v908 . m1977 , v4214 = None , v239 = Map . empty , v1688 = Map ( "n2143" -> v4396 . m10 ) , v922 = false )
+L280 v165 . m50 ( Some ( v2097 ) ) . m48 ( v667 . m118 , v908 . m1977 )
+L284 v1688 . m1978 = v771 . m1979 . m222 ( v480 . m1226 ( ) - v4398 )
+L285 v1688 . m1980 = v4396
+L288 private def v4399 ( spark : SparkSession ) =
+L291 import org.apache.spark.sql.OTHER.catalog.OTHER.star
+L292 val v655 = v165 . spark . sessionState . m321 . m1221 . m1569
+L295 v4400 ( v1285 = v2321 . create ( v655 , v918 , v165 ) ) ( v96 ) . m375 ( v165 . spark )
+L308 override def v4384 ( spark : SparkSession ) : v4385 =
+L318 v4386 ( v165 , v366 , v2843 = true , v4387 = true ) . m375 ( spark )
+L321 v4399 ( spark )
+L324 val v1688 = new v4390 ( v4401 = v532~2 . m1477 . m18 ( 0 ) , v4402 = v532~2 . m1478 . m18 ( 0 ) )
+L328 v4399 ( spark )
+L333 v4388 ( spark , v4398 , v1688 )
+L335 v1688 . m1981 = v771 . m1979 . m222 ( v165 . m194 . m1982 . m1226 ( ) - v4398 )
+L338 v447 ( v165 , v652 = "n1109~2.n2144" , v63 = v1688 )
+L350 override def v4384 ( spark : SparkSession ) : v4385 =
+L355 v4385 ( v4403 = v4224 . m1983 ( spark , v165 ) )
+L369 override def v4384 ( spark : SparkSession ) : v4385 =
+L377 v2899 ( v165 , v366 ) . m375 ( spark )
+L405 override def v4384 ( spark : SparkSession ) : v4385 =
+L458 override def v4384 ( spark : SparkSession ) : v4385 = v4385 . m1984
+L475 override def v4384 ( spark : SparkSession ) : v4385 =
+L482 v4386 ( v165 , v366 , v2843 = true , v4387 = true ) . m375 ( spark )
+L484 val v4404 = v4405 ( spark )
+L487 v447 ( v165 , v652 = "n1109~2.n2145.n2146" , v63 = Map ( "n2147" -> v771 . m1979 . m222 ( v480 . m1226 ( ) - v4398 ) , "n2148" -> v4404 , "n2149" -> v4406 ) )
+L496 v4385 ( v4403 = v4404 > 0 || v4406 )
+L504 private def v4405 ( spark : SparkSession ) : Long =
+L511 import org.apache.spark.sql.OTHER.catalog.OTHER.star
+L512 val v655 = spark . sessionState . m321 . m1221 . m1569
+L515 val v4407 = v4400 ( v1285 = v2321 . create ( v655 , v918 , v165 ) , v4408 = v4409 ( v4410 . m1985 , None ) ) ( v96 )
+L520 val v138 = v4407 . m375 ( spark )
+L521 val v1688 = v138 . head . getAs [ v2332 ] ( 1 )
+L522 v1688 . m917
+L553 override def v4384 ( spark : SparkSession ) : v4385 =
+L574 override def v4384 ( spark : SparkSession ) : v4385 = v4385 . m1984
+L592 override def v4384 ( spark : SparkSession ) : v4385 =
+L602 v4411 ( v165 . m194 , v165 . m1212 ) . m375 ( spark , v4412 = true )
+L621 override def v4384 ( spark : SparkSession ) : v4385 =
+L630 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L631 import org.apache.spark.sql.delta.OTHER.star
+L652 override def v4384 ( spark : SparkSession ) : v4385 =
+L674 v4386 ( v165 , Seq ( v4413 ) , v2843 = true , v4387 = true ) . m375 ( spark )
+L691 override def v4384 ( spark : SparkSession ) : v4385 =
+L698 v4386 ( v165 , v366 , v2843 = false , v4387 = true ) . m375 ( spark )
+L712 override def v4384 ( spark : SparkSession ) : v4385 =
+L719 v4386 ( v165 , v366 , v2843 = false , v4387 = true ) . m375 ( spark )
+L742 override def v4384 ( spark : SparkSession ) : v4385 =
+L750 v2899 ( v165 , v4414 ) . m375 ( spark )
+L752 val v4415 = v4416 ( v165 . m194 , v4417 = v908 . m1986 , v165 . m1212 ) . m375 ( spark )
+L757 v4385 ( v4403 = true , v4415 . m1987 . map ( _ . getLong ( 0 ) ) )
+L776 override def v4384 ( spark : SparkSession ) : v4385 =
+L782 val v667 = v532~2 . m649 . map ( _ . copy ( v1373 = true ) )
+L786 v165 . m50 ( ) . m48 ( v667 , v908 . m1988 ( v667 . m24 ) )
+L804 override def v4384 ( spark : SparkSession ) : v4385 =

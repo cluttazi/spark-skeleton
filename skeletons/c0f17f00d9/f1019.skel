@@ -1,0 +1,50 @@
+language scala
+L21 import org.apache.spark.sql.{Column,OTHER,Row}
+L22 import org.apache.spark.sql.OTHER.expressions.variant.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.OTHER
+L27 import org.apache.spark.sql.functions.{col,from_json}
+L28 import org.apache.spark.sql.types.{IntegerType,LongType,StringType,StructField,StructType,VariantType}
+L29 import org.apache.spark.types.variant.OTHER
+L30 import org.apache.spark.OTHER.types.{OTHER,VariantVal}
+L51 val v9 = spark . range ( 1 ) . selectExpr ( sql`s4266[letters,quote] AS n4549` )
+L55 val v11904 = v9 . withColumn ( "n3042" , from_json ( col ( "n4549" ) , v4922 ) )
+L58 val v11905 = v11904 . withColumn ( "n4550" , Column ( v11906 ( col ( "n3042" ) . m1362 ) ) )
+L64 val v51 = v11905 . select ( "n4550.n1187" ) . head ( ) . get ( 0 )
+L65 val v11907 = v51 . m212 [ VariantVal ]
+L67 assert ( v1123 . m214 ( v11908 . m451 , v11907 . m451 ) , s4267[letters,space] )
+L69 assert ( v1123 . m214 ( v11908 . m170 , v11907 . m170 ) , s4268[letters,space] )
+L108 val v9 = spark . range ( 1 ) . selectExpr ( sql`s14[letters] AS n1341` )
+L110 val v11904 = v9 . withColumn ( "n3042" , from_json ( col ( "n1341" ) , v4922 ) )
+L111 val v11905 = v11904 . withColumn ( "n4550" , Column ( v11906 ( col ( "n3042" ) . m1362 ) ) )
+L116 val v51 = v11905 . select ( "n4550.n1356" , "n4550.n3083.n1416" , "n4550.n3083.n1413" , "n4550.n3083.n1187" , "n4550.n3083.n568~2" , "n4550.n3083.n4551" , "n4550.n3084.n1416" , "n4550.n3084.n1413" , "n4550.n3084.n1187" , "n4550.n3084.n568~2" ) . head ( )
+L130 assert ( v51 . getLong ( 0 ) == INT )
+L131 assert ( v51 . getInt ( 1 ) == 1 )
+L132 assert ( v51 . getString ( INT ) == "n186" )
+L135 val v11909 = v51 . get ( INT ) . m212 [ VariantVal ]
+L136 assert ( v1123 . m214 ( v11910 . m451 , v11909 . m451 ) )
+L137 assert ( v1123 . m214 ( v11910 . m170 , v11909 . m170 ) )
+L140 assert ( v51 . isNullAt ( INT ) )
+L143 assert ( v51 . isNullAt ( INT ) )
+L146 assert ( v51 . getInt ( INT ) == INT )
+L147 assert ( v51 . getString ( INT ) == "n86" )
+L149 val v11911 = v51 . get ( INT ) . m212 [ VariantVal ]
+L150 assert ( v1123 . m214 ( v11910 . m451 , v11911 . m451 ) )
+L151 assert ( v1123 . m214 ( v11910 . m170 , v11911 . m170 ) )
+L153 val v11912 = v51 . get ( INT ) . m212 [ VariantVal ]
+L154 assert ( v1123 . m214 ( v11913 . m451 , v11912 . m451 ) )
+L155 assert ( v1123 . m214 ( v11913 . m170 , v11912 . m170 ) )
+L173 val v9 = spark . range ( 1 ) . selectExpr ( sql`s14[letters] AS n1341` )
+L175 val v11904 = v9 . withColumn ( "n3042" , from_json ( col ( "n1341" ) , v4922 ) )
+L178 val v11905 = v11904 . withColumn ( "n4550" , Column ( v11906 ( col ( "n3042" ) . m1362 ) ) )
+L183 val v51 = v11905 . select ( "n4550.n1356" , "n4550.n3083.n1416" , "n4550.n3083.n1187" ) . head ( )
+L190 assert ( v51 . getLong ( 0 ) == INT )
+L191 assert ( v51 . getInt ( 1 ) == 1 )
+L194 assert ( v51 . isNullAt ( INT ) , s4269[digits,letters,space] )
+L213 val v9 = spark . range ( 1 ) . selectExpr ( sql`s14[letters] AS n1341` )
+L215 val v11904 = v9 . withColumn ( "n3042" , from_json ( col ( "n1341" ) , v4922 ) )
+L218 val v11905 = v11904 . withColumn ( "n4550" , Column ( v11906 ( col ( "n3042" ) . m1362 ) ) )
+L223 val v51 = v11905 . select ( "n4550.n1187" ) . head ( )
+L226 assert ( v51 . isNullAt ( 0 ) , s4270[digits,letters,space] )

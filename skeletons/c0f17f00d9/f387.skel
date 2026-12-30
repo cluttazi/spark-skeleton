@@ -1,0 +1,89 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.{OTHER=>OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.internal.{OTHER,OTHER}
+L31 import org.apache.spark.sql.{Column,DataFrame,SparkSession}
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L34 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.expressions.star
+L36 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L37 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.OTHER.util.OTHER
+L40 import org.apache.spark.sql.OTHER.catalog.OTHER
+L41 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L42 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L43 import org.apache.spark.sql.internal.OTHER
+L44 import org.apache.spark.sql.types.star
+L45 import org.apache.spark.sql.util.OTHER
+L61 object DeltaTable
+L76 case v3800 ( v3434 @ DeltaTable ( v745 : v1861 ) ) =>
+L100 def v2222 ( v165 : v446~2 ) : Boolean = v2386 . m815~2 ( v165 . m1544 )
+L106 def v2222 ( spark : SparkSession , v169 : v719 ) : Boolean =
+L107 val v655 = spark . sessionState . catalog
+L108 val v3801 = ! v655 . m1720 ( v169 )
+L110 ( v169 . m323 . isEmpty || v655 . databaseExists ( v169 . m323 . m26 ) ) && v655 . tableExists ( v169 )
+L113 v3801 && v633 && v2222 ( v655 . m370 ( v169 ) )
+L117 def v2222 ( spark : SparkSession , v91~2 : v91 , v1729 : Map [ String , String ] = Map . empty ) : Boolean =
+L121 v3802 ( spark , v91~2 , v1729 ) . m296
+L131 def v3803 ( v655 : v2400~2 , v3365 : v719 ) : Boolean =
+L132 val ( v3804 , v3805 ) = v3806 ( v655 , v3365 )
+L139 if ( ( v3804 || v3365 . m323 . isEmpty ) && v721 ( v655 . tableExists ( v3365 ) ) . m18 ( false ) )
+L158 private def v3806 ( v655 : v2400~2 , v656 : v719 ) : ( Boolean , Boolean ) =
+L162 v656 . m323 . forall ( v655 . m1721 )
+L188 def v3802 ( spark : SparkSession , v91~2 : v91 , v1729 : Map [ String , String ] = Map . empty ) : Option [ v91 ] =
+L193 val v102 = v91~2 . m55 ( spark . sessionState . m1314 ( v1729 ) )
+L197 v3802 ( v102 , v91~2 )
+L201 def v3802 ( v102 : v2168 , v91~2 : v91 ) : Option [ v91 ] =
+L202 v3802 ( v102 , v91~2 , v3807 = SparkSession . m933 . conf . get ( v142 . m1722 ) )
+L209 private [ v691 ] def v3802 ( v102 : v2168 , v91~2 : v91 , v3807 : Boolean ) : Option [ v91 ] =
+L214 v3808 ( v102 , v91~2 )
+L216 v3809 ( v102 , v91~2 )
+L225 private def v3809 ( v102 : v2168 , v91~2 : v91 ) : Option [ v91 ] =
+L230 if ( v721 ( v102 . exists ( v1459 ) ) . m18 ( false ) )
+L243 private def v3808 ( v102 : v2168 , v91~2 : v91 ) : Option [ v91 ] =
+L259 if ( v102 . exists ( v1459 ) )
+L343 def v3810 ( v208 : v855 , v2260 : Seq [ String ] , spark : SparkSession ) : Boolean =
+L347 val v3811 = spark . sessionState . m1156 . m376
+L349 v2260 . exists ( v3811 ( v11 . m19 , _ ) )
+L358 def v3812 ( v208 : v855 , v2260 : Seq [ String ] , spark : SparkSession ) : ( Seq [ v855 ] , Seq [ v855 ] ) =
+L362 val ( v3813 , v3814 ) = v1259 ( v208 ) . partition ( v3815 ( _ , v2260 , spark ) )
+L368 v3816 ( v3814 . reduce ( v875 ) , v2260 , spark ) . map ( v1259 ) . m18 ( Seq . empty )
+L382 private def v3816 ( v208 : v855 , v2260 : Seq [ String ] , spark : SparkSession ) : Option [ v855 ] =
+L388 val v3817 = v3816 ( v3818 , v2260 , spark )
+L389 val v3819 = v3816 ( v3186~2 , v2260 , spark )
+L390 ( v3817 . m2 ++ v3819 . m2 ) . m1399 ( v875 )
+L406 v3817 <- v3816 ( v3818 , v2260 , spark )
+L407 v3819 <- v3816 ( v3186~2 , v2260 , spark )
+L408 yield v877 ( v3817 , v3819 )
+L414 if ( v3810 ( v1936 , v2260 , spark ) )
+L433 def v3815 ( v208 : v855 , v2260 : Seq [ String ] , spark : SparkSession ) : Boolean =
+L437 v3810 ( v208 , v2260 , spark ) && ! v3820 ( v208 )
+L488 def v3821 ( spark : SparkSession , v1285 : v1883 , v3822 : Seq [ String ] ) : v1883 =
+L492 val v3386 = spark . sessionState . m1156 . m376
+L515 v3822 . exists ( v3386 ( _ , v782 . m19 ) )
+L532 def v3823 ( v9 : DataFrame ) : Column = v9 . metadataColumn ( v1842~2 . m1723 )
+L557 def v3824 ( v776 : SparkSession , v91~2 : String , v1729 : Map [ String , String ] ) : ( String , Option [ v2364 ] ) =
+L561 val v2 = v776 . sessionState . conf
+L562 if ( ! v2364 . m1724 ( v2 , v91~2 ) ) return v91~2 -> None
+L567 val v102 = v3825 . m55 ( v776 . sessionState . m1314 ( v1729 ) )
+L571 if ( v102 . exists ( v3825 ) ) return v91~2 -> None
+L573 val ( v2932 , v3826 ) = v2364 . m1725 ( v2 , v91~2 )
+L581 def v3827 ( v2 : v777 , v90~2 : v90 , v445 : Option [ v446~2 ] , v2932 : v2364 , v3828 : Boolean = false ) : ( Long , String ) =
+L592 val v386 = v2932 . getTimestamp ( v2 )
+L593 val v3514 = v90~2 . m635 . m1726 ( v386 , v445 , v3828 )
+L595 v3514 . m65 -> "n1143"
+L608 def v2856 [ v185~2 ] ( spark : SparkSession ) ( v2417 : => v185~2 ) : v185~2 = spark . m1217 ( v2417 )
+L635 val v3829 = SparkSession . m348 . map ( _ . sessionState . conf ) . exists ( _ . getConf ( v142 . m1311 ) )
+L637 if ( v3829 )
+L672 def v3830 ( spark : SparkSession , v88 : StructType ) : StructType =
+L673 if ( spark . sessionState . conf . getConf ( v142 . m1727 ) )
+L700 def v3831 ( spark : SparkSession , v88 : StructType ) : StructType =
+L701 v3589 . m1728 ( v3830 ( spark , v88 ) )
+L712 def v3832 ( spark : SparkSession , v88 : StructType ) : StructType =
+L715 val v2 = spark . sessionState . conf
+L716 if ( v2 . getConf ( v142 . m1729 ) )

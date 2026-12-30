@@ -1,0 +1,50 @@
+language scala
+L20 import org.apache.spark.sql.delta.star
+L21 import org.apache.spark.sql.delta.catalog.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.SparkConf
+L26 import org.apache.spark.sql.{DataFrame,Dataset,OTHER,Row,SaveMode}
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.internal.OTHER
+L30 import org.apache.spark.sql.internal.OTHER.OTHER
+L31 import org.apache.spark.sql.types.star
+L32 import org.apache.spark.sql.util.OTHER
+L44 protected override def v82 : SparkConf =
+L45 super . m45 . set ( v142 . m3693 . m71 , "true" )
+L59 sql ( sql`| SELECT * FROM n1110 | ( INT , cast ( TEMPLATE AS TEMPLATE ) ) , | ( INT , cast ( TEMPLATE AS TEMPLATE ) ) , | ( INT , cast ( NULL AS TEMPLATE ) ) | AS n4634 ( n183 , n1083 ) |` . m32 ) . write . format ( "delta" ) . mode ( "append" ) . partitionBy ( "n1083" ) . save ( v91~2 )
+L68 sql ( sql`| SELECT * FROM n1110 | ( INT , cast ( TEMPLATE AS TEMPLATE ) ) , | ( INT , cast ( NULL AS TEMPLATE ) ) | AS n4877 ( n183 , n1083 ) |` . m32 ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "mergeSchema" , "true" ) . option ( "partitionOverwriteMode" , "dynamic" ) . save ( v91~2 )
+L80 val v51 = spark . read . format ( "delta" ) . load ( v91~2 )
+L88 assert ( v51 . schema ( sql`n1083` ) . m211 == v217 . schema ( sql`n1083` ) . m211 )
+L89 v718 ( v51 , v217 )
+L102 protected override def v82 : SparkConf =
+L103 super . m45 . set ( v142 . m3693 . m71 , "true" )
+L127 v49 . m3977 . write . format ( "delta" ) . mode ( "append" ) . option ( "mergeSchema" , "true" ) . insertInto ( v8375 )
+L136 v12541 ( v9795 = v8382 ( ) . select ( "n1142" ) , v1692~2 = v49 . m3438 . select ( $ "n1142" . cast ( v49 . m3597 ) ) , v2784 = v49 . m3597 )
+L153 v49 . m3977 . write . format ( "delta" ) . mode ( "append" ) . option ( "mergeSchema" , "true" ) . insertInto ( v8375 )
+L176 v49 . m3977 . write . format ( "delta" ) . mode ( "append" ) . option ( "mergeSchema" , "true" ) . insertInto ( v8375 )
+L198 v49 . m3977 . write . format ( "delta" ) . mode ( "append" ) . option ( "mergeSchema" , "true" ) . insertInto ( v8375 )
+L217 v49 . m3977 . write . mode ( "append" ) . insertInto ( v8375 )
+L223 v12541 ( v9795 = v8382 ( ) . select ( "n1142" ) , v1692~2 = v49 . m3438 . select ( $ "n1142" . cast ( v49 . m3597 ) ) , v2784 = v49 . m3597 )
+L241 v49 . m3977 . write . mode ( "append" ) . insertInto ( v8375 )
+L249 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L252 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 ) , ( INT )` )
+L254 v718 ( v8382 ( ) , Seq ( 1 , INT ) . toDF ( "n186" ) . select ( $ "n186" . cast ( ShortType ) ) )
+L260 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT ) , ( INT )` )
+L267 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L269 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 ) , ( INT )` )
+L271 v718 ( v8382 ( ) , Seq ( 1 , INT ) . toDF ( "n186" ) . select ( $ "n186" . cast ( ShortType ) ) )
+L278 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L279 Seq ( 1 , INT ) . toDF ( "n186" ) . write . format ( "delta" ) . mode ( "append" ) . option ( "mergeSchema" , "true" ) . insertInto ( v169 )
+L286 val v51 = spark . read . format ( "delta" ) . table ( v169 )
+L287 assert ( v51 . schema ( sql`n186` ) . m211 === IntegerType )
+L288 v718 ( v51 , Seq ( 1 , INT ) . toDF ( "n186" ) )
+L297 private def v12545 ( v9 : DataFrame ) : v1883 =
+L298 val v1558 = v2380 . create ( v165 = v1797 ( spark , new v91 ( v7927 ) ) , v655 = None , v657~2 = None , v1729 = new v2388 ( Map . empty [ String , String ] . m166 ) )
+L304 v1294~2 . m3978 ( v1558 , v9 . queryExecution . m1387 )
+L309 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L311 val v1933 = v12545 ( Seq ( 1 ) . toDF ( "n186" ) )
+L315 v2317 . m1158 ( spark , v1933 ) . collect ( )
+L322 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L323 val v1933 = v12545 ( Seq ( 1 ) . toDF ( "n186" ) )
+L328 v2317 . m1158 ( spark , v1933 ) . collect ( )

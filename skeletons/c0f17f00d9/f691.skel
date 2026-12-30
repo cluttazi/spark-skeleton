@@ -1,0 +1,33 @@
+language java
+L23 import io.delta.tables.DeltaTable
+L26 import org.apache.spark.sql.*
+L27 import org.apache.spark.util.OTHER
+L30 private v2383 SparkSession spark
+L35 spark = v7916 ( )
+L41 if ( spark != null )
+L42 spark . stop ( )
+L43 spark = null
+L49 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L52 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L53 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L58 v1285 . updateExpr ( v209 )
+L62 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L67 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L70 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L71 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L76 v1285 . update ( v209 )
+L80 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L85 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L88 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L89 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L94 v1285 . updateExpr ( sql`n1171 = 1 OR n1171 = INT` , v209 )
+L98 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L103 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L106 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L107 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L112 v1285 . update ( functions . expr ( sql`n1171 = 1 OR n1171 = INT` ) , v209 )
+L116 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L119 private Dataset < Row > v7925 ( List < v7926~2 < v264 , v264 > > v63 , String v7928 , String v7929 )
+L122 return spark . createDataset ( v63 , v4783 ) . toDF ( v7928 , v7929 )
+L125 private Dataset < Row > v7925 ( List < v7926~2 < v264 , v264 > > v63 )
+L127 return spark . createDataset ( v63 , v4783 ) . toDF ( )

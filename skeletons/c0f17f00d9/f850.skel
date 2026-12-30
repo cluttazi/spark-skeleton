@@ -1,0 +1,23 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.storage.{OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.OTHER
+L30 import org.apache.spark.SparkConf
+L31 import org.apache.spark.sql.OTHER.OTHER
+L33 class v9930 ( v82 : SparkConf , v7805 : v149 )
+L34 extends v7804 ( v82 , v7805 )
+L49 override def v82 : SparkConf =
+L50 super . m45 . set ( "spark.databricks.OTHER.OTHER.OTHER" , v778 [ v9930 ] . m66 )
+L54 def v9722 ( v90~2 : v90 , v168 : String ) : Boolean =
+L55 val v102 = v90~2 . m57 . m55 ( v90~2 . m56 ( ) )
+L56 v102 . exists ( v1998 . m1039 ( v90~2 . m223 . m10 , v168 ) )
+L62 spark . range ( INT ) . write . format ( "delta" ) . save ( v361 . m135 )
+L63 val v179 = v198 . m72 . m82 . DeltaTable . forPath ( v361 . m135 )
+L64 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L72 v119 ( v9722 ( v90~2 , v9725 . m10 ) )
+L73 v119 ( v9722 ( v90~2 , v9931 . m10 ) )
+L76 v179 . vacuum ( 0 )
+L79 assert ( ! v9722 ( v90~2 , v9725 . m10 ) )
+L82 v179 . vacuum ( 0 )
+L83 assert ( ! v9722 ( v90~2 , v9931 . m10 ) )

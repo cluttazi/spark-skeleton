@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.OTHER.OTHER
+L20 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L21 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L22 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.sql.internal.OTHER
+L25 import org.apache.spark.sql.types.star
+L26 import org.apache.spark.types.variant.{OTHER,OTHER}
+L27 import org.apache.spark.OTHER.types.VariantVal

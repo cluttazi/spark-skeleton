@@ -1,0 +1,38 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.sql.{DataFrame,OTHER}
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.functions.col
+L27 import org.apache.spark.sql.OTHER.OTHER
+L42 val v445 = if ( v8201 ) Some ( spark . sessionState . catalog . m370 ( v8202 ) ) else None
+L44 v3366 ( v8202 , v445 , spark )
+L53 protected def v8199 ( v9 : DataFrame , v1292 : Seq [ String ] = Seq . empty [ String ] ) ( v3904 : v8200 => Unit ) : Unit
+L56 protected def v8203 ( v8183 : Map [ String , Any ] , v98 : String , v166 : v3366 , v1285 : v90 ) : Unit =
+L62 val v451 = spark . sessionState . m197 ( )
+L66 val v8204 = v2697 . m55 ( v451 )
+L67 val v8205 = v8204 . m1315 ( v2697 )
+L69 val v3394 = v1285 . m223
+L70 val v5592 = v3394 . m55 ( v451 )
+L71 val v8206 = v5592 . m1315 ( v3394 )
+L73 assert ( v8183 ( "n3091" ) === v8205 . m10 )
+L74 assert ( v8183 ( "n1120" ) === v8206 . m10 )
+L81 val v9 = spark . range ( INT ) . withColumn ( "n1171" , col ( "n183" ) % INT )
+L82 v8199 ( v9 )
+L86 sql ( sql`CREATE TABLE TEMPLATE TEMPLATE CLONE TEMPLATE` )
+L90 val v1285 = v90 . m49 ( spark , v719 ( v169 ) )
+L97 v8203 ( v8183 , v98 , v166 , v1285 )
+L100 val v3676 = v1285 . update ( ) . m53
+L102 assert ( v2803 . schema === v3676 . schema )
+L103 assert ( v2803 . m1193 === v3676 . m1193 )
+L104 assert ( v2803 . m939 === v3676 . m939 )
+L105 assert ( v2803 . m281 === v3676 . m281 )
+L111 val v9 = spark . range ( INT ) . withColumn ( "n1269" , col ( "n183" ) % INT ) . withColumn ( "n1270" , col ( "n183" ) % INT v729 "n1151~3" )
+L115 v8199 ( v9 )
+L118 sql ( sql`CREATE TABLE TEMPLATE TEMPLATE CLONE TEMPLATE` )
+L120 v718 ( spark . table ( v169 ) , v9 )
+L126 val v9 = spark . range ( INT ) . withColumn ( "n1269" , col ( "n183" ) % INT ) . withColumn ( "n1270" , col ( "n183" ) % INT v729 "n1151~3" )
+L130 v8199 ( v9 )
+L133 sql ( sql`CREATE TABLE delta . `n9` TEMPLATE CLONE TEMPLATE` )
+L135 v718 ( spark . read . format ( "delta" ) . load ( v814 ) , v9 )

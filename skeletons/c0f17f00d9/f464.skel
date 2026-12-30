@@ -1,0 +1,11 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.SparkSession
+L23 import org.apache.spark.sql.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER,Table,OTHER}
+L25 import org.apache.spark.sql.OTHER.catalog.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.catalog.OTHER.OTHER
+L32 def v5524 ( spark : SparkSession , v655 : v2891~2 , v656 : v657 ) : v1797 =
+L39 v1797 ( spark , v91~2 = new v91 ( v2375 . m2329 . m332 ) , v446 = Some ( v2375 . m2329 ) , v719~2 = Some ( v656 . m10 ) )
+L54 def v5525 ( spark : SparkSession , v655 : String , v656 : Seq [ String ] ) : ( v2891~2 , v657 ) =
+L58 ( spark . sessionState . m321 . catalog ( v655 ) , v656 . m2000 )

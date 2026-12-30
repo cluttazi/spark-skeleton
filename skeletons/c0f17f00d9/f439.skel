@@ -1,0 +1,20 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.schema.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L25 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.expressions.star
+L28 import org.apache.spark.sql.OTHER.expressions.OTHER.{OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER.star
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.OTHER.types.OTHER
+L33 import org.apache.spark.sql.internal.OTHER
+L34 import org.apache.spark.sql.types.star
+L673 val v345 = SparkSession . m933
+L698 v3924 ( v345 , v1591 : : v96 , v2874 ) . head
+L706 v345 . sessionState . m1156 . m1361 ( v2874 )
+L826 v4720 . copy ( v4721 = "" " boolean $ { v4720 . isNull } = true ; $ { v4722 . m2080 ( v973 ) } $ { v4720 . m724 } = $ { v4722 . defaultValue ( v973 ) } ; try { $ { v4723 . m2081 } $ { v4720 . isNull } = $ { v4723 . isNull } ; $ { v4720 . m724 } = $ { v4723 . m724 } ; } catch ( $ v4724 v14 ) { throw org . apache . spark . sql . m72 . m2082 . m2083 ( $ v4725 , $ v4726 , $ v782 ) ; } "" " )

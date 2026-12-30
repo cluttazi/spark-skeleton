@@ -1,0 +1,5 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.OTHER.expressions.OTHER
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L30 case v1558 @ DeltaTable ( v745 : v1861 ) if v745 . m2001 . m23 =>

@@ -1,0 +1,179 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.catalog.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.stats.OTHER
+L25 import org.apache.spark.sql.delta.stats.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L29 import io.delta.tables.DeltaTable
+L33 import org.apache.spark.sql.{DataFrame,Dataset,OTHER,Row,SaveMode}
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.functions.star
+L37 import org.apache.spark.sql.OTHER.OTHER
+L49 var v12061 : DataFrame = null
+L50 var v12062 : DataFrame = null
+L59 v12061 = v12063 ( spark . range ( 1 , INT ) )
+L60 v12062 = v12063 ( spark . range ( INT , INT ) )
+L63 v12061 . write . format ( "delta" ) . mode ( SaveMode . m1558 ) . saveAsTable ( v12064 )
+L64 v12061 . write . format ( "delta" ) . mode ( SaveMode . m1558 ) . saveAsTable ( v12065 )
+L66 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` )
+L67 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` )
+L69 v12062 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v12064 )
+L73 v12061 . write . format ( "delta" ) . mode ( SaveMode . m1558 ) . saveAsTable ( v478 )
+L75 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` )
+L77 v12062 . write . format ( "delta" ) . mode ( SaveMode . Append ) . saveAsTable ( v478 )
+L78 v12062 . write . format ( "delta" ) . mode ( SaveMode . Append ) . saveAsTable ( v12065 )
+L83 spark . sql ( sql`UPDATE TEMPLATE SET n1140 = s14[letters] WHERE n183 = INT` )
+L85 spark . sql ( sql`UPDATE TEMPLATE SET n1140 = NULL WHERE n183 = INT` )
+L88 v12063 ( spark . range ( INT , INT ) ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v478 )
+L90 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 = INT` )
+L94 val v51 = spark . sql ( sql`SELECT count ( * ) , min ( n183 ) , max ( n183 ) FROM TEMPLATE` ) . head
+L95 v11675 = v51 . getLong ( 0 )
+L96 v12066 = v51 . getLong ( 1 )
+L97 v3475 = v51 . getLong ( INT )
+L102 case class v12067 ( v1000 : String , v12068 : ( ) => DataFrame , v12069 : String )
+L104 Seq ( new v12067 ( v1000 = s4345[letters,space] , v12068 = ( ) => spark . read . format ( "delta" ) . table ( v478 ) . agg ( count ( col ( "*" ) ) ) , v12069 = s4346[digits,letters,space] ) , new v12067 ( v1000 = s4347[letters,space] , v12068 = ( ) => spark . read . format ( "delta" ) . table ( v478 ) . agg ( min ( col ( "n183" ) ) , max ( col ( "n183" ) ) , min ( col ( "n4573" ) ) , max ( col ( "n4573" ) ) , min ( col ( "n4574" ) ) , max ( col ( "n4574" ) ) , min ( col ( "n4575" ) ) , max ( col ( "n4575" ) ) , min ( col ( "n4576" ) ) , max ( col ( "n4576" ) ) , min ( col ( "n4577" ) ) , max ( col ( "n4577" ) ) , min ( col ( "n4578" ) ) , max ( col ( "n4578" ) ) , min ( col ( "n4579" ) ) , max ( col ( "n4579" ) ) ) , v12069 = s4348[digits,letters,space] + s4349[digits,letters,space] ) ) . foreach {
+L125 v12070 ( v12071 . m3908 , v12071 . m3909 )
+L136 Seq ( new v12072 ( v1000 = s4345[letters,space] , v12073 = sql`SELECT count ( * ) FROM TEMPLATE` , v12069 = s4346[digits,letters,space] ) , new v12072 ( v1000 = s4347[letters,space] , v12073 = sql`SELECT min ( n183 ) , max ( n183 )` + sql`, min ( n4573 ) , max ( n4573 )` + sql`, min ( n4574 ) , max ( n4574 )` + sql`, min ( n4575 ) , max ( n4575 )` + sql`, min ( n4576 ) , max ( n4576 )` + sql`, min ( n4577 ) , max ( n4577 )` + sql`, min ( n4578 ) , max ( n4578 )` + sql`, min ( n4579 ) , max ( n4579 )` + sql`FROM TEMPLATE` , v12069 = s4348[digits,letters,space] + s4349[digits,letters,space] ) , new v12072 ( v1000 = sql`n1234 - n1235 - n1196~2 n1104 n1598 - n3758 CASE` , v12073 = sql`SELECT min ( n183~2 ) , max ( n183~3 )` + sql`, min ( n4573~2 ) , max ( n4573~3 )` + sql`, min ( n4574~2 ) , max ( n4574~3 )` + sql`, min ( n4575~2 ) , max ( n4575~3 )` + sql`, min ( n4576~2 ) , max ( n4576~3 )` + sql`, min ( n4577~2 ) , max ( n4577~3 )` + sql`, min ( n4578~2 ) , max ( n4578~3 )` + sql`, min ( n4579~2 ) , max ( n4579~3 )` + sql`FROM TEMPLATE` , v12069 = s4348[digits,letters,space] + s4349[digits,letters,space] ) , new v12072 ( v1000 = s4350[letters,space] , v12073 = sql`SELECT count ( * ) AS n4580 FROM TEMPLATE` , v12069 = s4346[digits,letters,space] ) , new v12072 ( v1000 = s4351[letters,space] , v12073 = sql`SELECT count ( * ) AS n4580 , min ( n183 ) AS n4581 , max ( n183 ) AS n4582` + sql`FROM TEMPLATE` , v12069 = s4352[digits,letters,space] ) , new v12072 ( v1000 = s4353[letters,space] , v12073 = sql`SELECT count ( * ) , min ( n183 ) , max ( n183 ) FROM TEMPLATE n1682~2` , v12069 = s4352[digits,letters,space] ) , new v12072 ( v1000 = s4354[digits,letters,space] , v12073 = sql`SELECT count ( * ) , min ( n183 ) , max ( n183 )` + sql`FROM TEMPLATE VERSION AS OF 0` , v12069 = s4352[digits,letters,space] ) , new v12072 ( v1000 = s4355[digits,letters,space] , v12073 = sql`SELECT count ( * ) , min ( n183 ) , max ( n183 )` + sql`FROM TEMPLATE VERSION AS OF 1` , v12069 = s4352[digits,letters,space] ) , new v12072 ( v1000 = s4356[digits,letters,space] , v12073 = sql`SELECT count ( * ) , min ( n183 ) , max ( n183 )` + sql`FROM TEMPLATE VERSION AS OF INT` , v12069 = s4352[digits,letters,space] ) , new v12072 ( v1000 = s4357[letters,space] , v12073 = sql`SELECT ( SELECT count ( * ) FROM TEMPLATE )` , v12069 = sql`n4583 [ n4584 - n4585 # 0 [ ] AS # 0 ] \ n220~2` + s4358[digits,letters,space,backslash] ) , new v12072 ( v1000 = s4359[letters,space] , v12073 = sql`SELECT ( SELECT min ( n183 ) FROM TEMPLATE )` , v12069 = sql`n4583 [ n4584 - n4585 # 0 [ ] AS # 0 ] \ n220~2` + s4358[digits,letters,space,backslash] ) , new v12072 ( v1000 = s4360[letters,space] , v12073 = sql`SELECT ( SELECT max ( n183 ) FROM TEMPLATE )` , v12069 = sql`n4583 [ n4584 - n4585 # 0 [ ] AS # 0 ] \ n220~2` + s4358[digits,letters,space,backslash] ) , new v12072 ( v1000 = s4361[letters,space] , v12073 = sql`SELECT "n1077~3" WHERE` + sql`( SELECT count ( * ) FROM TEMPLATE ) = TEMPLATE` , v12069 = sql`n4583 [ n1077~3 AS # 0 ] \ n220~2 + - filter ( n4584 - n4585 # 0 [ ] =` + v11675 + s4362[digits,letters,space,backslash] ) , new v12072 ( v1000 = s4363[letters,space] , v12073 = sql`SELECT "n1077~3" WHERE` + sql`( SELECT min ( n183 ) FROM TEMPLATE ) = TEMPLATE` , v12069 = sql`n4583 [ n1077~3 AS # 0 ] \ n220~2 + - filter ( n4584 - n4585 # 0 [ ] =` + v12066 + s4362[digits,letters,space,backslash] ) , new v12072 ( v1000 = s4364[letters,space] , v12073 = sql`SELECT "n1077~3" WHERE` + sql`( SELECT max ( n183 ) FROM TEMPLATE ) = TEMPLATE` , v12069 = sql`n4583 [ n1077~3 AS # 0 ] \ n220~2 + - filter ( n4584 - n4585 # 0 [ ] =` + v3475 + s4362[digits,letters,space,backslash] ) , new v12072 ( v1000 = sql`n14 - n1234 - n1235 - n2369 WITH n3873` , v12073 = sql`SELECT count ( * ) , min ( n183 ) , max ( n183 ) FROM TEMPLATE LIMIT INT` , v12069 = s4352[digits,letters,space] ) , new v12072 ( v1000 = s4365[letters,space] , v12073 = sql`SELECT count ( * ) , count ( * ) , min ( n183 ) , min ( n183 ) , max ( n183 ) , max ( n183 )` + sql`FROM TEMPLATE` , v12069 = s4366[digits,letters,space] ) , new v12072 ( v1000 = s4367[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4586 ( n1100 INT ) USING DELTA` ) ) , v12073 = sql`SELECT count ( * ) FROM n4586` , v12069 = s4346[digits,letters,space] ) , new v12072 ( v1000 = s4368[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4587` + sql`( n3146~2 DATE , n3884~2 DATE , n4588 DATE ) USING n1109 ;` , sql`INSERT INTO n4587` + sql`( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , current_date ( ) , current_date ( ) ) ;` , sql`INSERT INTO n4587` + sql`( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , NULL , current_date ( ) ) ;` ) ) , v12073 = sql`SELECT count ( * ) , min ( n3146~2 ) , max ( n3146~2 ) , min ( n3884~2 )` + sql`, max ( n3884~2 ) , min ( n4588 ) , max ( n4588 ) FROM n4587` , v12069 = s4369[digits,letters,space] ) , new v12072 ( v1000 = s4370[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4589 ( n4577 FLOAT , n4578 DOUBLE ) USING DELTA` , sql`INSERT INTO n4589 ( n4577 , n4578 ) VALUES ( 1 , 1 ) ;` , sql`INSERT INTO n4589 ( n4577 , n4578 ) VALUES ( NULL , NULL ) ;` , sql`INSERT INTO n4589 ( n4577 , n4578 ) n1110` + sql`( float ( "n4590" ) , double ( "n4590" ) )` + sql`, ( float ( s4371[letters] ) , double ( s4371[letters] ) )` + sql`, ( float ( "n4591" ) , double ( "n4591" ) )` + sql`, ( float ( s4372[letters] ) , double ( s4372[letters] ) )` + sql`, ( float ( s4373[letters] ) , double ( s4373[letters] ) )` + sql`, ( float ( s4374[letters] ) , double ( s4374[letters] ) )` ) ) , v12073 = sql`SELECT count ( * ) , min ( n4577 ) , max ( n4577 ) , min ( n4578 )` + sql`, max ( n4578 ) FROM n4589` , v12069 = s4375[digits,letters,space] ) , new v12072 ( v1000 = sql`n1234 - n1235 - n4592 n1882 n4593 n1110~2` , v12074 = Some ( Seq ( sql`CREATE TABLE n4594 ( n4577 FLOAT , n4578 DOUBLE ) USING DELTA` , sql`INSERT INTO n4594 ( n4577 , n4578 ) VALUES ( 1 , 1 ) ;` , sql`INSERT INTO n4594 ( n4577 , n4578 ) VALUES ( NULL , NULL ) ;` , sql`INSERT INTO n4594 ( n4577 , n4578 ) n1110` + sql`( float ( "n4590" ) , double ( "n4590" ) )` + sql`, ( float ( s4371[letters] ) , double ( s4371[letters] ) )` + sql`, ( float ( "n4591" ) , double ( "n4591" ) )` + sql`, ( float ( s4372[letters] ) , double ( s4372[letters] ) )` + sql`, ( float ( s4373[letters] ) , double ( s4373[letters] ) )` + sql`, ( float ( s4374[letters] ) , double ( s4374[letters] ) )` , sql`INSERT INTO n4594 ( n4577 , n4578 ) n1110` + sql`( float ( "NaN" ) , double ( "NaN" ) ) ;` ) ) , v12073 = sql`SELECT count ( * ) , min ( n4577 ) , max ( n4577 ) , min ( n4578 )` + sql`, max ( n4578 ) FROM n4594` , v12069 = s4375[digits,letters,space] ) , new v12072 ( v1000 = s4376[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4595 ( n4577 FLOAT , n4578 DOUBLE ) USING DELTA` , sql`INSERT INTO n4595 ( n4577 , n4578 ) n1110` + sql`( cast ( s4377[digits,letters] AS FLOAT ) , cast ( s4378[digits,letters] AS DOUBLE ) )` + sql`, ( cast ( s4379[digits,letters] AS FLOAT ) , cast ( s4380[digits,letters] AS DOUBLE ) )` + sql`, ( 0 , 0 ) ;` ) ) , v12073 = sql`SELECT count ( * ) , min ( n4577 ) , max ( n4577 ) , min ( n4578 )` + sql`, max ( n4578 ) FROM n4595` , v12069 = s4375[digits,letters,space] ) , new v12072 ( v1000 = sql`n1234 - n1235 - NULL AND n1598 - NULL n1110~2` , v12074 = Some ( Seq ( sql`CREATE TABLE n4596 ( n3146~2 INT , n3884~2 INT , n4588 INT ) USING DELTA` , sql`INSERT INTO n4596 ( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , 1 , 1 ) ;` , sql`INSERT INTO n4596 ( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , NULL , 1 ) ;` ) ) , v12073 = sql`SELECT count ( * ) , min ( n3146~2 ) , max ( n3146~2 ) ,` + sql`min ( n3884~2 ) , max ( n3884~2 ) FROM n4596` , v12069 = s4375[digits,letters,space] ) , new v12072 ( v1000 = sql`n1234 - n1235 - n1442 NULL n1110~2` , v12074 = Some ( Seq ( sql`CREATE TABLE n4597 ( n3146~2 INT , n3884~2 INT , n4588 INT ) USING DELTA` , sql`INSERT INTO n4597 ( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , NULL , 1 ) ;` , sql`INSERT INTO n4597 ( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , NULL , INT ) ;` ) ) , v12073 = sql`SELECT count ( * ) , min ( n3146~2 ) , max ( n3146~2 ) , min ( n3884~2 ) , max ( n3884~2 ) ,` + sql`min ( n4588 ) , max ( n4588 ) FROM n4597` , v12069 = s4369[digits,letters,space] ) , new v12072 ( v1000 = s4381[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4598 (` + s4382[letters,space,edge] + s4383[letters,space] , sql`INSERT INTO n4598 ( n4573~4 , n4574~4 , n4575~4 , n4576~4 ,` + s4384[letters,space,edge] + sql`VALUES ( - INT , - INT , - LONG , - LONG ,` + sql`- FLOAT , - FLOAT , cast ( s4385[digits] AS DATE ) ) ;` , sql`INSERT INTO n4598 ( n4573~4 , n4574~4 , n4575~4 , n4576~4 ,` + s4384[letters,space,edge] + sql`VALUES ( INT , INT , INT , LONG ,` + sql`FLOAT , FLOAT , cast ( s4386[digits] AS DATE ) ) ;` ) ) , v12073 = sql`SELECT count ( * ) ,` + sql`min ( n4573~4 ) , max ( n4573~4 )` + sql`, min ( n4574~4 ) , max ( n4574~4 )` + sql`, min ( n4575~4 ) , max ( n4575~4 )` + sql`, min ( n4576~4 ) , max ( n4576~4 )` + sql`, min ( n4577~4 ) , max ( n4577~4 )` + sql`, min ( n4578~4 ) , max ( n4578~4 )` + sql`, min ( n4579~4 ) , max ( n4579~4 )` + sql`FROM n4598` , v12069 = s4387[digits,letters,space] + s4388[digits,letters,space] ) , new v12072 ( v1000 = s4389[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4599 ( n3146~2 INT , n3884~2 INT , n4588 INT , n4600 INT )` + sql`USING n1109 PARTITIONED BY ( n3884~2 , n4588 )` , sql`INSERT INTO n4599` + sql`( n3146~2 , n3884~2 , n4588 , n4600 ) VALUES ( 1 , INT , INT , INT ) ;` , sql`INSERT INTO n4599` + sql`( n3146~2 , n3884~2 , n4588 , n4600 ) VALUES ( INT , INT , INT , INT ) ;` , sql`INSERT INTO n4599` + sql`( n3146~2 , n3884~2 , n4588 , n4600 ) VALUES ( INT , INT , INT , INT ) ;` , sql`INSERT INTO n4599` + sql`( n3146~2 , n3884~2 , n4588 , n4600 ) VALUES ( INT , INT , INT , INT ) ;` ) ) , v12073 = sql`SELECT count ( * )` + sql`, min ( n3146~2 ) , max ( n3146~2 )` + sql`, min ( n3884~2 ) , max ( n3884~2 )` + sql`, min ( n4588 ) , max ( n4588 )` + sql`, min ( n4600 ) , max ( n4600 )` + sql`FROM n4599` , v12069 = s4390[digits,letters,space] + s4391[digits,letters,space,edge] ) , new v12072 ( v1000 = s4392[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4601` + sql`( n3146~2 INT , n3884~2 INT , n4588 INT , n4600 INT )` + sql`USING n1109 PARTITIONED BY ( n3884~2 , n4588 )` + sql`TBLPROPERTIES ( "delta.dataSkippingNumIndexedCols" = 0 )` , sql`INSERT INTO n4601` + sql`( n3146~2 , n3884~2 , n4588 , n4600 ) VALUES ( 1 , INT , INT , INT ) ;` , sql`INSERT INTO n4601` + sql`( n3146~2 , n3884~2 , n4588 , n4600 ) VALUES ( INT , INT , INT , INT ) ;` , sql`INSERT INTO n4601` + sql`( n3146~2 , n3884~2 , n4588 , n4600 ) VALUES ( INT , INT , INT , INT ) ;` , sql`INSERT INTO n4601` + sql`( n3146~2 , n3884~2 , n4588 , n4600 ) VALUES ( INT , INT , INT , INT ) ;` ) ) , v12073 = sql`SELECT count ( * )` + sql`, min ( n3884~2 ) , max ( n3884~2 )` + sql`, min ( n4588 ) , max ( n4588 )` + sql`FROM n4601` , v12069 = s4375[digits,letters,space] ) , new v12072 ( v1000 = s4393[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4602 (` + s4382[letters,space,edge] + s4394[letters,space] + sql`PARTITIONED BY ( n4573~4 , n4574~4 , n4575~4 , n4576~4 ,` + s4384[letters,space,edge] , sql`INSERT INTO n4602` + sql`( n4573~4 , n4574~4 , n4575~4 , n4576~4 ,` + s4395[letters,space,edge] + sql`VALUES ( NULL , NULL , NULL , NULL , NULL , NULL , NULL , NULL ) ;` , sql`INSERT INTO n4602` + sql`( n4573~4 , n4574~4 , n4575~4 , n4576~4 ,` + s4395[letters,space,edge] + sql`VALUES ( - INT , - INT , - LONG , - LONG ,` + sql`- FLOAT , - FLOAT , cast ( s4385[digits] AS DATE ) , 1 ) ;` ) ) , v12073 = sql`SELECT count ( * ) ,` + sql`min ( n4573~4 ) , max ( n4573~4 )` + sql`, min ( n4574~4 ) , max ( n4574~4 )` + sql`, min ( n4575~4 ) , max ( n4575~4 )` + sql`, min ( n4576~4 ) , max ( n4576~4 )` + sql`, min ( n4577~4 ) , max ( n4577~4 )` + sql`, min ( n4578~4 ) , max ( n4578~4 )` + sql`, min ( n4579~4 ) , max ( n4579~4 )` + sql`, min ( n1140~2 ) , max ( n1140~2 )` + sql`FROM n4602` , v12069 = s4396[digits,letters,space,edge] + s4397[digits,letters,space] ) , new v12072 ( v1000 = sql`n1234 - n1235 - n1574 TABLE - n1442 NULL n1110~2` , v12074 = Some ( Seq ( sql`CREATE TABLE n4603 (` + s4382[letters,space,edge] + s4394[letters,space] + sql`PARTITIONED BY ( n4573~4 , n4574~4 , n4575~4 , n4576~4 ,` + s4384[letters,space,edge] , sql`INSERT INTO n4603` + sql`( n4573~4 , n4574~4 , n4575~4 , n4576~4 ,` + s4395[letters,space,edge] + sql`VALUES ( NULL , NULL , NULL , NULL , NULL , NULL , NULL , NULL ) ;` ) ) , v12073 = sql`SELECT count ( * ) ,` + sql`min ( n4573~4 ) , max ( n4573~4 )` + sql`, min ( n4574~4 ) , max ( n4574~4 )` + sql`, min ( n4575~4 ) , max ( n4575~4 )` + sql`, min ( n4576~4 ) , max ( n4576~4 )` + sql`, min ( n4577~4 ) , max ( n4577~4 )` + sql`, min ( n4578~4 ) , max ( n4578~4 )` + sql`, min ( n4579~4 ) , max ( n4579~4 )` + sql`, min ( n1140~2 ) , max ( n1140~2 )` + sql`FROM n4603` , v12069 = s4396[digits,letters,space,edge] + s4397[digits,letters,space] ) , new v12072 ( v1000 = sql`n1234 - n1235 - n1574 TABLE - NULL AND n1598~2 - NULL n1110~2` , v12074 = Some ( Seq ( sql`CREATE TABLE n4604 ( n3146~2 INT , n3884~2 INT , n4588 INT )` + sql`USING n1109 PARTITIONED BY ( n3884~2 , n4588 )` , sql`INSERT INTO n4604 ( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , NULL , 1 ) ;` , sql`INSERT INTO n4604 ( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , NULL , NULL ) ;` , sql`INSERT INTO n4604 ( n3146~2 , n3884~2 , n4588 ) VALUES ( NULL , NULL , INT ) ;` ) ) , v12073 = sql`SELECT count ( * ) , min ( n3146~2 ) , max ( n3146~2 ) , min ( n3884~2 ) , max ( n3884~2 ) ,` + sql`min ( n4588 ) , max ( n4588 ) FROM n4604` , v12069 = s4369[digits,letters,space] ) , new v12072 ( v1000 = s4398[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4605 ( `n4606` INT ) USING DELTA` , sql`INSERT INTO n4605 ( `n4606` ) VALUES ( 1 ) , ( INT ) , ( INT ) ;` ) ) , v12073 = sql`SELECT count ( * ) , min ( `n4606` ) , max ( `n4606` )` + sql`FROM n4605` , v12069 = s4399[digits,letters,space] ) , new v12072 ( v1000 = s4400[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4607 ( `n4606` INT , n1140~2 INT )` + sql`USING n1109 PARTITIONED BY ( `n4606` )` , sql`INSERT INTO n4607` + sql`( `n4606` , n1140~2 ) VALUES ( 1 , 1 ) , ( INT , 1 ) , ( INT , 1 ) ;` ) ) , v12073 = sql`SELECT count ( * ) , min ( `n4606` ) , max ( `n4606` )` + sql`FROM n4607` , v12069 = s4399[digits,letters,space] ) , new v12072 ( v1000 = s4401[letters,space] , v12074 = Some ( Seq ( sql`CREATE TABLE n4608` + sql`( n3146~2 INT , n3884~2 INT , `n4609` INT , n4600 INT )` + sql`USING n1109 PARTITIONED BY ( n3884~2 , `n4609` )` + sql`TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` , sql`INSERT INTO n4608` + sql`( n3146~2 , n3884~2 , `n4609` , n4600 )` + sql`VALUES ( 1 , INT , INT , INT ) ;` , sql`INSERT INTO n4608` + sql`( n3146~2 , n3884~2 , `n4609` , n4600 )` + sql`VALUES ( INT , INT , INT , INT ) ;` , sql`INSERT INTO n4608` + sql`( n3146~2 , n3884~2 , `n4609` , n4600 )` + sql`VALUES ( INT , INT , INT , INT ) ;` , sql`INSERT INTO n4608` + sql`( n3146~2 , n3884~2 , `n4609` , n4600 )` + sql`VALUES ( INT , INT , INT , INT ) ;` ) ) , v12073 = sql`SELECT count ( * )` + sql`, min ( n3146~2 ) , max ( n3146~2 )` + sql`, min ( n3884~2 ) , max ( n3884~2 )` + sql`, min ( `n4609` ) , max ( `n4609` )` + sql`, min ( n4600 ) , max ( n4600 )` + sql`FROM n4608` , v12069 = s4390[digits,letters,space] + s4391[digits,letters,space,edge] ) ) . foreach {
+L515 v12071 . m3910 . m26 . foreach ( spark . sql )
+L517 v12070 ( v12071 . m3911 , v12071 . m3909 )
+L524 v12061 . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v456 )
+L525 DeltaTable . forPath ( spark , v456 ) . delete ( sql`n183 = 1` )
+L526 v12062 . write . format ( "delta" ) . mode ( SaveMode . Append ) . save ( v456 )
+L528 v12070 ( sql`SELECT count ( * ) , min ( n183 ) , max ( n183 ) FROM delta . `n9`` , s4352[digits,letters,space] )
+L538 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 INT , n3884~2 INT )` + sql`USING n1109 PARTITIONED BY ( n3884~2 )` )
+L541 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( 1 , INT ) ;` )
+L542 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( INT , INT ) ;` )
+L545 v12075 ( sql`SELECT count ( * ) , min ( n3884~2 ) , max ( n3884~2 ) FROM TEMPLATE` )
+L549 v12070 ( sql`SELECT min ( n3884~2 ) , max ( n3884~2 ) FROM TEMPLATE` , s4402[digits,letters,space] )
+L558 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 INT , n3884~2 INT ) USING DELTA` + sql`TBLPROPERTIES ( "delta.dataSkippingNumIndexedCols" = 0 )` )
+L561 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( 1 , INT ) ;` )
+L562 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( INT , INT ) ;` )
+L563 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( INT , INT ) ;` )
+L565 v12075 ( sql`SELECT count ( * ) , min ( n3146~2 ) , max ( n3146~2 ) FROM TEMPLATE` )
+L567 spark . sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "delta.dataSkippingNumIndexedCols" = 1 ) ;` )
+L569 v1474 . m668 ( spark , v90 . m49 ( spark , v719 ( v169 ) ) , v1797 ( spark , v719 ( v169 ) ) . m1212 )
+L574 v12070 ( sql`SELECT count ( * ) , min ( n3146~2 ) , max ( n3146~2 ) FROM TEMPLATE` , s4399[digits,letters,space] )
+L578 v12075 ( sql`SELECT count ( * ) , min ( n3884~2 ) , max ( n3884~2 ) FROM TEMPLATE` )
+L580 spark . sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "delta.dataSkippingNumIndexedCols" = INT ) ;` )
+L582 v1474 . m668 ( spark , v90 . m49 ( spark , v719 ( v169 ) ) , v1797 ( spark , v719 ( v169 ) ) . m1212 )
+L587 v12070 ( sql`SELECT count ( * ) , min ( n3884~2 ) , max ( n3884~2 ) FROM TEMPLATE` , s4399[digits,letters,space] )
+L595 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 INT ) USING DELTA` )
+L596 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 ) VALUES ( 1 ) ;` )
+L598 spark . sql ( sql`ALTER TABLE TEMPLATE ADD COLUMN ( n3884~2 INT )` )
+L600 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( INT , INT ) ;` )
+L602 v12070 ( sql`SELECT count ( * ) , min ( n3146~2 ) , max ( n3146~2 ) FROM TEMPLATE` , s4399[digits,letters,space] )
+L606 v12075 ( sql`SELECT count ( * ) ,` + sql`min ( n3146~2 ) , max ( n3146~2 ) , min ( n3884~2 ) , max ( n3884~2 ) FROM TEMPLATE` )
+L609 v1474 . m668 ( spark , v90 . m49 ( spark , v719 ( v169 ) ) , v1797 ( spark , v719 ( v169 ) ) . m1212 )
+L614 v12070 ( sql`SELECT count ( * ) ,` + sql`min ( n3146~2 ) , max ( n3146~2 ) , min ( n3884~2 ) , max ( n3884~2 ) FROM TEMPLATE` , s4375[digits,letters,space] )
+L620 sql ( sql`CREATE TABLE n4610 ( n1100 INT ) USING DELTA` )
+L621 spark . sql ( sql`INSERT INTO n4610 VALUES ( 1 )` )
+L624 val v1913 = sql`SELECT ( SELECT count ( * ) FROM n4610 ) ,` + sql`( SELECT count ( * ) FROM n4610 )`
+L627 v12070 ( v1913 , s4403[digits,letters,space,backslash] + s4404[digits,letters,space,backslash] + s4405[digits,letters,space,backslash] + s4406[letters,space] )
+L634 v12076 . m3912 ( v7695 => { v12077 + = v7695 . m3153 . m65 spark . sql ( sql`INSERT INTO n4610 VALUES ( 1 )` ) } )
+L642 val v51 = spark . sql ( v1913 ) . collect ( ) ( 0 )
+L643 val v10079 = v51 . getLong ( 0 )
+L644 val v12041 = v51 . getLong ( 1 )
+L645 v12078 ( v10079 , s4407[letters,space] ) ( v12041 )
+L655 v3996 = spark . sql ( sql`SELECT count ( * ) , min ( n183 ) , max ( n183 ) FROM TEMPLATE` ) . head
+L662 val v12079 = v2529 . m3679 ( spark , v9611 = true )
+L663 spark . sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) . collect ( )
+L665 val v12080 = v12079 . collect {
+L666 assert ( v12080 . m33 === 1 )
+L667 assert ( v12080 . head . head . getLong ( 0 ) === v11675 )
+L669 val v12081 = v2529 . m3679 ( spark , v9611 = true )
+L670 spark . sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) . show ( )
+L672 val v12082 = v12081 . collect {
+L673 assert ( v12082 . m33 === 1 )
+L674 assert ( v12082 . head . head . getString ( 0 ) . m317 === v11675 )
+L676 val v12083 = v2529 . m3679 ( spark , v9611 = true )
+L677 spark . sql ( sql`SELECT count ( * ) , min ( n183 ) , max ( n183 ) FROM TEMPLATE` ) . show ( )
+L680 val v12084 = v12083 . collect {
+L681 assert ( v12084 . m33 === 1 )
+L682 val v12085 = v12084 . head . head
+L683 assert ( v12085 . getString ( 0 ) . m317 === v11675 )
+L684 assert ( v12085 . getString ( 1 ) . m317 === v12066 )
+L685 assert ( v12085 . getString ( INT ) . m317 === v3475 )
+L691 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 INT ) USING DELTA` )
+L692 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 ) VALUES ( NULL ) ;` )
+L694 val v12083 = v2529 . m3679 ( spark , v9611 = true )
+L695 spark . sql ( sql`SELECT min ( n3146~2 ) , max ( n3146~2 ) FROM TEMPLATE` ) . show ( )
+L698 val v12084 = v12083 . collect {
+L699 assert ( v12084 . m33 === 1 )
+L700 val v12085 = v12084 . head . head
+L701 assert ( v12085 . getString ( 0 ) === "NULL" )
+L702 assert ( v12085 . getString ( 1 ) === "NULL" )
+L708 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 DATE , n3884~2 DATE ) USING DELTA` )
+L709 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) n1110` + sql`( cast ( s4385[digits] AS DATE ) , NULL ) ;` )
+L712 val v12083 = v2529 . m3679 ( spark , v9611 = true )
+L713 spark . sql ( sql`SELECT min ( n3146~2 ) , min ( n3884~2 ) FROM TEMPLATE` ) . show ( )
+L716 val v12084 = v12083 . collect {
+L717 assert ( v12084 . m33 === 1 )
+L718 val v12085 = v12084 . head . head
+L719 assert ( v12085 . getString ( 0 ) === s4385[digits] )
+L720 assert ( v12085 . getString ( 1 ) === "NULL" )
+L726 spark . range ( 1 , INT , 1 , 1 ) . write . format ( "delta" ) . save ( v7927 )
+L729 DeltaTable . forPath ( spark , v7927 ) . delete ( sql`n183 = 1` )
+L730 assert ( ! v2494 ( v90 . m49 ( spark , new v91 ( v7927 ) ) ) . isEmpty )
+L732 v12070 ( sql`SELECT count ( * ) FROM delta . `n9`` , s4346[digits,letters,space] )
+L741 val v9 = spark . range ( 1 , INT )
+L742 val v2125 = v9 . count ( )
+L743 v9 . write . format ( "delta" ) . save ( v7927 )
+L747 val v5 = v90 . m49 ( spark , v7927 )
+L748 val v84 = v5 . m50 ( )
+L749 v84 . m51 ( v2529 . m3509 ( v1845 = s4408[digits,letters] , v523 = s4409[digits,letters,space,quote,backslash] ) , v2529 . m3509 ( v1845 = s4410[digits,letters] , v523 = s4409[digits,letters,space,quote,backslash] ) , v2529 . m3509 ( v1845 = s4411[digits,letters] , v523 = s4409[digits,letters,space,quote,backslash] ) )
+L755 val v11892 = spark . sql ( sql`SELECT count ( * ) FROM delta . `n9`` )
+L756 val v9611 = v11892 . queryExecution . m612 . m3913 . m10 ( )
+L758 assert ( v11892 . head ( ) . getLong ( 0 ) === v2125 )
+L761 v9611 . m7
+L769 Seq ( ( sql`SELECT count ( * ) FROM TEMPLATE` , s4412[letters,space] ) , ( sql`SELECT count ( * ) FROM TEMPLATE` , s4412[letters,space] ) , ( sql`SELECT min ( n183 ) , max ( n183 ) FROM TEMPLATE` , s4412[letters,space] ) , ( sql`SELECT min ( n183 ) , max ( n183 ) FROM TEMPLATE` , s4412[letters,space] ) , ( sql`SELECT GROUP , count ( * ) FROM TEMPLATE GROUP BY GROUP` , sql`GROUP BY` ) , ( sql`SELECT GROUP , min ( n183 ) , max ( n183 ) FROM TEMPLATE GROUP BY GROUP` , sql`GROUP BY` ) , ( sql`SELECT count ( * ) + 1 FROM TEMPLATE` , s4413[letters,space] ) , ( sql`SELECT max ( n183 ) + 1 FROM TEMPLATE` , s4413[letters,space] ) , ( sql`SELECT count ( DISTINCT n1140 ) FROM TEMPLATE` , s4414[letters,space] ) , ( sql`SELECT count ( * ) FROM TEMPLATE WHERE n183 > 0` , "n1780" ) , ( sql`SELECT max ( n183 ) FROM TEMPLATE WHERE n183 > 0` , "n1780" ) , ( sql`SELECT ( SELECT count ( * ) FROM TEMPLATE WHERE n183 > 0 )` , s4415[letters,space] ) , ( sql`SELECT ( SELECT max ( n183 ) FROM TEMPLATE WHERE n183 > 0 )` , s4415[letters,space] ) , ( sql`SELECT count ( ALL n1140 ) FROM TEMPLATE` , s4416[letters,space] ) , ( sql`SELECT count ( n1140 ) FROM TEMPLATE` , s4416[letters,space] ) , ( sql`SELECT count ( * ) FROM TEMPLATE n186~2 , TEMPLATE n1099~2` , sql`JOIN` ) , ( sql`SELECT max ( n186~2 . n183 ) FROM TEMPLATE n186~2 , TEMPLATE n1099~2` , sql`JOIN` ) , ( sql`SELECT count ( * ) OVER ( ) FROM TEMPLATE LIMIT 1` , "n4611" ) , ( sql`SELECT max ( n183 ) OVER ( ) FROM TEMPLATE LIMIT 1` , "n4611" ) ) . foreach {
+L798 spark . sql ( sql`CREATE TABLE TEMPLATE` + sql`( n3603~2 STRING , n4612 decimal ( 38 , 0 )` + sql`, n4613 TIMESTAMP , n4614 BINARY ,` + sql`n4615 BOOLEAN , n4616 ARRAY < INT > , n4617 MAP < INT , INT > ,` + sql`n4618 STRUCT < n183~4 : INT , n1104~3 : STRING > ) USING n1109` )
+L804 spark . sql ( sql`INSERT INTO TEMPLATE` + sql`( n3603~2 , n4612 , n4613 , n4614` + sql`, n4615 , n4616 , n4617 , n4618 ) n1110` + sql`( "n186~2" , - LONG , cast ( s4417[digits,space] AS TIMESTAMP )` + sql`, n184~2 s737[digits,letters] , TRUE , array ( 1 , INT , INT ) , map ( 1 , INT , INT , INT ) , struct ( 1 , "n1165~3" ) ) ;` )
+L813 v7870 . foreach ( v946 => v12075 ( sql`SELECT max ( TEMPLATE ) FROM TEMPLATE` ) )
+L821 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 INT , n3884~2 INT ) USING DELTA` + sql`TBLPROPERTIES ( "delta.dataSkippingNumIndexedCols" = 1 )` )
+L823 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( 1 , INT ) ;` )
+L825 v12075 ( sql`SELECT max ( n3884~2 ) FROM TEMPLATE` )
+L833 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 INT ) USING DELTA` )
+L835 v12075 ( sql`SELECT min ( n3146~2 ) , max ( n3146~2 ) FROM TEMPLATE` )
+L842 spark . range ( 1 , INT , 1 , 1 ) . write . format ( "delta" ) . save ( v7927 )
+L843 val v12073 = sql`SELECT min ( n183 ) , max ( n183 ) FROM delta . `n9``
+L844 v12070 ( v12073 , s4418[digits,letters,space] )
+L847 DeltaTable . forPath ( spark , v7927 ) . delete ( sql`n183 = 1` )
+L848 assert ( ! v2494 ( v90 . m49 ( spark , new v91 ( v7927 ) ) ) . isEmpty )
+L856 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 INT , n3884~2 INT )` + sql`USING n1109 PARTITIONED BY ( n3884~2 )` )
+L859 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( 1 , INT ) ;` )
+L860 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( INT , INT ) ;` )
+L861 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( INT , INT ) ;` )
+L862 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 ) VALUES ( INT , INT ) ;` )
+L865 v12075 ( sql`SELECT count ( * )` + sql`, min ( n3146~2 ) , max ( n3146~2 )` + sql`, min ( n3884~2 ) , max ( n3884~2 )` + sql`FROM TEMPLATE WHERE n3884~2 = INT` )
+L872 v12075 ( sql`SELECT count ( * )` + sql`, min ( n3146~2 ) , max ( n3146~2 )` + sql`, min ( n3884~2 ) , max ( n3884~2 )` + sql`FROM TEMPLATE WHERE n3146~2 = INT AND n3884~2 = INT` )
+L882 spark . sql ( sql`CREATE TABLE TEMPLATE ( n3146~2 INT , n3884~2 INT , n4588 INT ) USING DELTA` )
+L884 spark . sql ( sql`INSERT INTO TEMPLATE ( n3146~2 , n3884~2 , n4588 ) VALUES ( 1 , INT , INT ) ;` )
+L886 v12075 ( sql`SELECT max ( n3884~2 ) FROM ( SELECT n3146~2 AS n3884~2 FROM TEMPLATE )` )
+L889 v12075 ( sql`SELECT max ( n3146~2 ) , max ( n3884~2 ) , max ( n4588 ) FROM` + sql`( SELECT n3146~2 AS n3884~2 , n3884~2 AS n4588 , n4588 AS n3146~2 FROM TEMPLATE )` )
+L897 spark . sql ( sql`CREATE TABLE TEMPLATE` + sql`( n3146~2 STRUCT < n183~4 : INT > ,` + sql``n4619` INT ) USING n1109` )
+L901 spark . sql ( sql`INSERT INTO TEMPLATE` + sql`( n3146~2 , `n4619` ) n1110` + sql`( struct ( 1 ) , INT ) ;` )
+L906 v12075 ( sql`SELECT max ( n3146~2 . n183~4 ) FROM TEMPLATE` )
+L909 v12075 ( sql`SELECT max ( n3146~2 . n183~4 ) AS n3424~2 FROM TEMPLATE` )
+L914 v12075 ( sql`SELECT max ( n3146~2 . n183~4 ) ,` + sql`max ( `n4619` ) FROM TEMPLATE` )
+L919 v12070 ( sql`SELECT max ( `n4619` ) FROM TEMPLATE` , s4419[digits,letters,space] )
+L923 private def v12063 ( v166 : Dataset [ java . m187 . Long ] ) : DataFrame =
+L926 v166 . select ( ' v136 , ' v136 . cast ( sql`TINYINT` ) as ' v12086 , ' v136 . cast ( sql`SMALLINT` ) as ' v12087 , ' v136 . cast ( sql`INT` ) as ' v12088 , ' v136 . cast ( sql`BIGINT` ) as ' v12089 , ( ' v136 / FLOAT ) . cast ( sql`FLOAT` ) as ' v12090 , ( ' v136 / FLOAT ) . cast ( sql`DOUBLE` ) as ' v12091 , date_add ( lit ( s4420[digits] ) . cast ( sql`DATE` ) , col ( "n183" ) . cast ( sql`INT` ) ) as ' v12092 , ( ' v136 % INT ) . cast ( sql`INTEGER` ) as ' v8303 , ' v136 . cast ( sql`STRING` ) as ' v63 )
+L941 private def v12070 ( v1913 : String , v12093 : String ) : Unit =
+L944 v12070 ( ( ) => spark . sql ( v1913 ) , v12093 )
+L950 private def v12070 ( v12094 : ( ) => DataFrame , v12093 : String ) : Unit =
+L955 v1224 = v12094 ( ) . collect ( )
+L959 val v11892 = v12094 ( )
+L960 val v9611 = v11892 . queryExecution . m612 . m3913 . m10 ( )
+L962 assert ( v11892 . collect ( ) . m3351 ( v1224 ) )
+L965 v9611 . m7
+L982 val v12094 = spark . sql ( v1913 )
+L983 v12093 = v12094 . queryExecution . m612 . m3913 . m10 ( )
+L985 v1224 = v12094 . collect ( )
+L990 val v12094 = spark . sql ( v1913 )
+L991 val v12095 = v12094 . queryExecution . m612 . m3913 . m10 ( )
+L994 assert ( v12094 . collect ( ) . m3351 ( v1224 ) )
+L997 v12095

@@ -1,0 +1,27 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.OTHER
+L27 import org.apache.spark.sql.AnalysisException
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.OTHER.types.OTHER
+L30 import org.apache.spark.util.OTHER
+L85 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA` )
+L87 val v8690 = v90 . m49 ( spark , v361 , v481 ) . m64 . m2228
+L90 assert ( v8690 . isEmpty )
+L95 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( "delta.setTransactionRetentionDuration" = "1 days" ) |` . m32 )
+L102 val v5 = v90 . m49 ( spark , v361 , v481 )
+L103 val v8690 = v5 . m64 . m2228
+L104 assert ( v5 . m1982 . m1686 ( ) == v481 . m1686 ( ) )
+L108 assert ( v8690 . contains ( v8691 ) )
+L114 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( "delta.setTransactionRetentionDuration" = s1992[digits,letters,space] ) |` . m32 )
+L127 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( "delta.autoOptimize.autoCompact" = TRUE ) |` . m32 )
+L136 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( "delta.setTransactionRetentionDuration" = s1992[digits,letters,space] ) |` . m32 )
+L152 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( "n1109~2.n510" = TRUE ) |` . m32 )
+L167 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( "delta.isolationLevel" = "n3297" ) |` . m32 )
+L172 val v1245 = v90 . m49 ( spark , v361 . m83 ) . m50 ( ) . m3405 ( )
+L175 assert ( v1245 == v4220 )
+L182 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( "delta.isolationLevel" = "n3068" ) |` . m32 )
+L195 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( "delta.isolationLevel" = "n3298" ) |` . m32 )

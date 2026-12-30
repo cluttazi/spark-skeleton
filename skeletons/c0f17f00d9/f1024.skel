@@ -1,0 +1,6 @@
+language scala
+L21 import org.apache.spark.{Partitioner,RangePartitioner,OTHER,OTHER}
+L22 import org.apache.spark.sql.OTHER.expressions.star
+L23 import org.apache.spark.sql.OTHER.OTHER
+L38 val v200 = spark . sparkContext . parallelize ( v63 ) . filter ( _ != null ) . map ( v140 => ( new v6919 ( Array [ Any ] ( v140 ) ) , null ) )
+L42 new RangePartitioner ( v3413 , v200 )

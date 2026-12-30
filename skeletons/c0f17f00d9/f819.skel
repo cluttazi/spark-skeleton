@@ -1,0 +1,77 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L27 import org.apache.spark.sql.delta.util.OTHER
+L30 import org.apache.spark.sql.Row
+L31 import org.apache.spark.sql.streaming.{DataStreamWriter,StreamingQuery,StreamingQueryException}
+L42 spark . conf . set ( v142 . m3418 . m71 , "true" )
+L45 protected def v9303 ( v361 : v93~2 ) : Unit = v2491 ( sql`ALTER TABLE delta . `n9` | DROP n1182~2 TEMPLATE |` . m32 )
+L51 protected def v9304 ( v361 : v93~2 ) : Unit = v2491 ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( | n1109~2 . n1182 . TEMPLATE = "n1184" | )` . m32 )
+L57 protected def v9305 ( v361 : v93~2 , v9306 : Boolean = false ) : DataStreamWriter [ Row ] = v2504 ( v361 . m83 , Map ( v1742 . m1249 -> v9306 . m10 ) ) . writeStream . format ( "noop" )
+L66 protected def v8769 ( v361 : v93~2 , v141 : Int ) : Unit = Seq ( v141 ) . toDF . write . mode ( "append" ) . format ( "delta" ) . save ( v361 . m83 )
+L69 protected lazy val v9306 = spark . conf . getOption ( v489 . m1027 . m226 ) . map ( _ . m1038 ) . m18 ( false )
+L76 v8769 ( v8480 , v141 = 1 )
+L82 v9305 ( v8480 , v9306 ) . start ( )
+L99 v8769 ( v8480 , v141 = 1 )
+L101 v8769 ( v8480 , v141 = INT )
+L102 val v9307 = v90 . m49 ( spark , v8480 ) . update ( ) . m65
+L108 v9305 ( v8480 , v9306 ) . start ( )
+L114 "n3218" -> v2323 ( v9307 )
+L116 "n3217" -> v9307 . m10
+L119 val v44 = v2504 ( v8480 . m83 , Map ( v1742 . m1249 -> v9306 . m10 , v9308 ) ) . writeStream . format ( "noop" ) . start ( )
+L131 v44 . processAllAvailable ( )
+L140 v8769 ( v8480 , v141 = 1 )
+L142 v8769 ( v8480 , v141 = INT )
+L143 val v9307 = v90 . m49 ( spark , v8480 ) . update ( ) . m65
+L150 val v44 = v2504 ( v8480 . m83 , Map ( v1742 . m1249 -> v9306 . m10 , "n3217" -> v9307 . m10 ) ) . writeStream . format ( "noop" ) . start ( )
+L161 v44 . processAllAvailable ( )
+L163 v44 . stop ( )
+L171 v8769 ( v8480 , v141 = 1 )
+L172 v8769 ( v8480 , v141 = INT )
+L173 val v9309 = v90 . m49 ( spark , v8480 ) . update ( ) . m65
+L178 val v183 = v2504 ( v8480 . m83 , Map ( v1742 . m1249 -> v9306 . m10 , "n3217" -> v9309 . m10 ) ) . writeStream . format ( "noop" )
+L187 val v44 = v183 . start ( )
+L190 v44 . processAllAvailable ( )
+L192 v44 . stop ( )
+L200 v8769 ( v8480 , v141 = 1 )
+L201 v8769 ( v8480 , v141 = INT )
+L204 val v183 = v2504 ( v8480 . m83 , Map ( v1742 . m1249 -> v9306 . m10 , v1742 . m3378 -> s663[digits] ) ) . drop ( v1820 . m2683 ) . drop ( v1820 . m3379 ) . drop ( v1820 . m1240 ) . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" )
+L216 val v44 = v183 . start ( v1924 . m83 )
+L217 v44 . processAllAvailable ( )
+L220 val v1961 = v44 . recentProgress . filter ( _ . m1028 != 0 )
+L221 assert ( v1961 . m24 === INT )
+L222 v1961 . foreach {
+L223 v718 ( spark . read . format ( "delta" ) . load ( v1924 . m135 ) , ( 1 v807 INT ) . toDF ( ) )
+L227 v44 . stop ( )
+L230 v8769 ( v8480 , v141 = INT )
+L231 v8769 ( v8480 , v141 = INT )
+L232 v8769 ( v8480 , v141 = INT )
+L243 val v1943 = v183 . start ( v1924 . m83 )
+L247 v1943 . processAllAvailable ( )
+L250 v1943 . stop ( )
+L260 v8769 ( v8480 , v141 = 1 )
+L261 v8769 ( v8480 , v141 = INT )
+L263 def v9310 ( ) : DataStreamWriter [ Row ] = v2504 ( v8480 . m83 , Map ( v1742 . m1249 -> v9306 . m10 , v1742 . m3378 -> s663[digits] ) ) . drop ( v1820 . m2683 ) . drop ( v1820 . m3379 ) . drop ( v1820 . m1240 ) . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" )
+L277 val v1942 = v9310 ( ) . start ( v1924 . m83 )
+L278 v1942 . processAllAvailable ( )
+L279 v1942 . stop ( )
+L283 v8769 ( v8480 , v141 = INT )
+L291 val v1943 = v9310 ( ) . start ( v1924 . m83 )
+L293 v1943 . processAllAvailable ( )
+L295 v1943 . stop ( )
+L303 val v90~2 = v90 . m49 ( spark , v8480 )
+L306 v8769 ( v8480 , v141 = 0 )
+L307 v8769 ( v8480 , v141 = 1 )
+L308 v8769 ( v8480 , v141 = INT )
+L309 v8769 ( v8480 , v141 = INT )
+L310 v90~2 . checkpoint ( v90~2 . update ( ) )
+L311 v8769 ( v8480 , v141 = INT )
+L314 new v93~2 ( v109 . m61 ( v90~2 . m57 , 1 ) . m58 ) . delete ( )
+L319 val v44 = v2504 ( v8480 . m83 , Map ( v1742 . m1249 -> v9306 . m10 , "n3217" -> s786[digits] ) ) . writeStream . format ( "noop" ) . start ( )
+L330 if ( v9306 )
+L335 assert ( v758 [ StreamingQueryException ] { v44 . processAllAvailable ( ) } . m1029 . m373 . contains ( "n3654" ) )
+L339 v44 . processAllAvailable ( )
+L342 v44 . stop ( )

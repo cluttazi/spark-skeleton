@@ -1,0 +1,78 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.schema.{OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L35 import org.apache.spark.internal.OTHER
+L36 import org.apache.spark.sql.star
+L37 import org.apache.spark.sql.OTHER.catalog.OTHER
+L38 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L39 import org.apache.spark.sql.OTHER.types.OTHER
+L40 import org.apache.spark.sql.OTHER.util.{OTHER,OTHER}
+L41 import org.apache.spark.sql.OTHER.catalog.Table
+L42 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L43 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L44 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L45 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.streaming.OTHER
+L47 import org.apache.spark.sql.streaming.OutputMode
+L48 import org.apache.spark.sql.types.{ArrayType,DataType,MapType,StructType}
+L49 import org.apache.spark.util.OTHER
+L54 case class v236 ( sqlContext : SQLContext , v91~2 : v91 , v2260 : Seq [ String ] , v2791 : OutputMode , v1729 : v1742 , v446 : Option [ v446~2 ] = None )
+L66 private lazy val v90~2 = v3008 . m2324 ( sqlContext . sparkSession , v446 , v91~2 )
+L69 private val v777~2 = sqlContext . sparkSession . sessionState . conf
+L73 lazy val v2792 = sqlContext . sparkContext . getLocalProperty ( v2719~2 . m3030 )
+L86 val sc = sqlContext . sparkContext
+L87 val v1688 = Map [ String , v5580 ] ( "n2275" -> v5640 ( sc , s1672[letters,space] ) , "n2262" -> v5640 ( sc , s1611[letters,space] ) )
+L91 v1688 ( "n2262" ) . set ( v6344 . m33 )
+L92 v1688 ( "n2275" ) . set ( v4142 . m33 )
+L93 v85~2 . m2524 ( sqlContext . sparkSession , v1688 )
+L94 val v7410 = v3136 ( v1230 = v2792 , v365 = v187 , v7411 = Some ( v90~2 . m1982 . m1686 ( ) ) ) : : v96
+L97 v85~2 . m48 ( v86 = v7410 ++ v4142 ++ v6344 , v907 = v7412 )
+L106 val v3929 = sc . getLocalProperty ( v2922 . m1753 )
+L107 v5601 . m2529 ( sc , v3929 , v1688 . values . m2 )
+L111 override def v7413 ( v187 : Long , v63 : DataFrame ) : Unit =
+L112 v7414 ( v187 , v63 )
+L122 private def v7414 ( v187 : Long , v63 : DataFrame ) : Boolean =
+L123 val v84 = v90~2 . m50 ( v446 )
+L124 assert ( v2792 != null )
+L128 if ( v608 . m3031 ( v63 . schema ) || v3226 . m3032 ( v84 . m360 , v84 . m64 . schema ) )
+L134 v4079 . m2678 ( v84 . m64 . schema , v63 . queryExecution . m367 )
+L143 val v7415 = v63 . queryExecution . m367 . m1840 {
+L144 case DeltaTable ( v745 ) if v745 . m194 . m2895 ( v84 . m194 ) => true
+L146 if v7416 ( v11 . m324 , v84 . m194 ) => true
+L148 if v7416 ( v11 . m1086~2 . m324 , v84 . m194 ) => true
+L150 if ( v7415 )
+L151 v84 . m2735 ( )
+L154 val v7417 = v7418 ( v84 . m360 , v84 . m53 , v63 . schema )
+L156 v4091 ( v63 . sparkSession , v84 , v7417 , v2260 , Map . empty , v2791 == OutputMode . Complete ( ) , v5976 = false )
+L159 val v3519 = v84 . m3033 ( v2792 )
+L160 if ( v3519 >= v187 )
+L168 v90 . m1916 ( v84 . m64 )
+L169 v84 . m2459 ( ) . map ( _ . m165 )
+L173 v84 . m2557 ( v7419 ( v63 , v7417 ) , Some ( v1729 ) )
+L183 val v73 = v908 . m3034 ( v2791 , v2792 , v187 , v1729 . m2477 )
+L185 val v7420 = v7420~2 ( v187 , v84 , v73 , v4142 , v6344 )
+L186 v7420 . m48 ( )
+L200 v3571~2 . m1628 ( v3585 = v679 . m336 ( v122 ) , v3586 = v3587 . m1491 ( v777~2 ) )
+L215 private def v7419 ( v63 : DataFrame , v333 : StructType ) : DataFrame =
+L221 val v7421 = if ( v777~2 . getConf ( v142 . m3035 ) )
+L241 v7422 ( v63 . schema , v333 )
+L247 v63 . schema . exists {
+L252 if ( ! v7421 ) return v63
+L254 def v7423 ( v9 : DataFrame , v6445 : String ) : v855 = if ( v777~2 . getConf ( v142 . m3036 ) )
+L256 v9 . col ( v2408 . m1222 ( v6445 ) ) . m1362
+L258 v9 . col ( v6445 ) . m1362
+L261 val v7424 = v63 . columns . map {
+L262 val v7425 = v7426 ( v7427 = v7423 ( v63 , v6445 ) , v973 = v7428 ( v6445 ) , v7429 = v7430 ( v7431 = true ) , v6445 = v6445 )
+L268 Column ( v2197~2 ( v7425 , v6445 ) ( ) )
+L271 v63 . queryExecution match
+L273 v3234 . m1500 ( v95 , v63 , v7424 : _ * )
+L275 v63 . select ( v7424 : _ * )

@@ -1,0 +1,84 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,Metadata,OTHER}
+L21 import org.apache.spark.sql.delta.implicits.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.util.OTHER
+L26 import org.apache.spark.OTHER
+L27 import org.apache.spark.paths.OTHER
+L28 import org.apache.spark.sql.Row
+L29 import org.apache.spark.sql.OTHER.expressions.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.functions.{col,lit,struct}
+L32 import org.apache.spark.sql.internal.OTHER
+L33 import org.apache.spark.sql.types.StructType
+L51 private def v10855 ( v1094 : v2951 , v90~2 : v90 ) : Seq [ v94 ] =
+L53 val v86 = v1094 . m2019 ( spark , v90~2 ) . m18 ( v1918 ( s3519[letters,space] ) )
+L55 assert ( v86 . schema ( sql`n1078` ) . m211 == v396~2 . m2159 )
+L56 assert ( v86 . queryExecution . m612 . schema ( sql`n1078` ) . m211 == v396~2 . m2159 )
+L57 v86 . where ( col ( "n1078" ) . isNotNull ) . as [ v116 ] . collect ( ) . map ( _ . m2134 ) . m2
+L66 private def v1094 ( v90~2 : v90 , v2082 : v2082~2 , v2952 : Long ) : v2951 = v2416 ( v142 . m2182 . m71 -> s3520[digits] )
+L71 v2951 . m1446 ( spark , v90~2 , v2082 , v2952 )
+L84 val v10856 = v1094 ( v90~2 , v2082 , v2952 )
+L85 val v2600 = v10855 ( v10856 , v90~2 )
+L86 assert ( v2600 . isEmpty == v10857 , if ( v10857 ) s3521[letters,space,edge] + v2600 else s3522[letters,space] )
+L89 def v844 ( v2600 : Seq [ v94 ] ) = v2600 . map ( v10858 ) . sortBy ( _ . m3 . m76 )
+L90 val v10859 = v2951 ( v2952 , v2082 , v10856 . m1437 , v90~2 . m223 )
+L92 val v10860 = v10855 ( v10859 , v90~2 )
+L93 assert ( v844 ( v2600 ) == v844 ( v10860 ) , s3523[letters,space,backslash] + s3524[letters,edge] + v2600 . sortBy ( _ . m76 ) . m5 ( s3525[letters,edge,backslash] ) + "\\n" + s3526[letters,edge] + v10860 . sortBy ( _ . m76 ) . m5 ( s3525[letters,edge,backslash] ) )
+L97 val v3395 = v2600 . map ( v103 => v103 . m76 -> v103 ) . m15
+L98 assert ( v3395 . m33 == v2600 . m33 , s3527[letters,space] )
+L99 v3395
+L125 val v1605 = v758 [ v1604~2 ] ( v10855 ( v1094 ( v5287 . m194 , v2082 , v2082 . m65 ) , v5287 . m194 ) )
+L127 assert ( v10861 ( v1605 ) . contains ( v10697 ) , v10861 ( v1605 ) )
+L136 val v1605 = v2416 ( v777 . m3732 . m71 -> "false" )
+L137 v758 [ v1604~2 ] ( v10855 ( v1094 ( v5287 . m194 , v2082 , v2082 . m65 ) , v5287 . m194 ) )
+L140 v10862 ( v1605 , v10863 )
+L144 private def v10862 ( v1605 : v752 , v10863 : String ) : Unit =
+L145 val v10864 = v110 . m3733 ( Option ( v1605 ) ) ( _ . flatMap ( v14 => Option ( v14 . m1029 ) ) ) . m3448 ( _ . m296 ) . m414 . m1840 {
+L148 v1927 ( v10864 . m18 ( v1918 ( s3528[letters,space,edge] + v10861 ( v1605 ) ) ) , "n4202" , "n4203" , Map ( "n2037" -> v10863 ) )
+L160 val v86 = v1094 ( v5287 . m194 , v2082 , v2082 . m65 ) . m2019 ( spark , v5287 . m194 ) . m18 ( v1918 ( s3519[letters,space] ) )
+L164 val v3312 = v86 . select ( v1187~2 )
+L165 val v1605 = v758 [ v1604~2 ] ( v3312 . collect ( ) )
+L166 assert ( v10861 ( v1605 ) . contains ( v10697 ) , v10861 ( v1605 ) )
+L408 val v86 = v1094 ( v5287 . m194 , v2082 , v2082 . m65 ) . m2019 ( spark , v5287 . m194 ) . m18 ( v1918 ( s3519[letters,space] ) )
+L411 val v1258 = v86 . where ( col ( "n1078.n1131" ) . isNotNull && col ( "n1078.n1131" ) =!= "" )
+L412 val v10865 = v1258 . select ( col ( "n1078" ) ) . queryExecution . m612
+L413 val v6354 = v10865 . collect {
+L414 assert ( v6354 . m23 , v10865 )
+L415 v6354 . foreach {
+L416 assert ( ! v208 . exists ( _ . m47 [ v10866 ] ) , v10865 )
+L417 assert ( ! v208 . m1748 . exists { v714 => Set ( "n4204" , "n2205" ) . contains ( v714 . m19 ) } , v10865 )
+L421 val v24~2 = v1258 . select ( col ( "n1078.n1131" ) )
+L422 val v10867 = v24~2 . queryExecution . m612
+L423 assert ( ! v10867 . exists ( _ . m359 . exists ( _ . exists ( _ . m47 [ v10866 ] ) ) ) , v10867 )
+L425 assert ( v24~2 . collect ( ) . map ( _ . getString ( 0 ) ) . m156 == Set ( s3529[letters] , s3530[letters] ) )
+L478 val v4840 = spark . createDataFrame ( spark . sparkContext . parallelize ( v138 ) , v88 )
+L479 val v10868 = v1437 . m2113 ( v4840 ) . withColumn ( v3662 . m3734 , lit ( false ) ) . withColumn ( "n2207" , lit ( 0 ) )
+L482 val v86 = v1437 . m2131 ( v10868 , lit ( 0 ) )
+L486 assert ( v86 . select ( lit ( 1 ) ) . collect ( ) . m2 == Seq ( Row ( 1 ) , Row ( 1 ) ) )
+L495 struct ( v973 . m212 [ StructType ] . m120 . m2109 . map { v800 => ( if ( v800 . m848 ) lit ( null ) else lit ( 0 ) ) . cast ( v800 . m211 ) . as ( v800 . m19 ) } : _ * )
+L556 val v10869 = v10870 ( v1094 ( v5287 . m194 , v2082 , v2082 . m65 ) , v5287 . m194 )
+L558 v10871 ( v10869 . map ( v103 => v103 . m76 -> v103 ) . m15 , v10872 ( s3531[letters] , v340 = INT ) )
+L611 val v1094 = v2951 . m1446 ( spark , v5287 . m194 , v2082 , v2952 = v2082 . m65 )
+L615 val v4840 = spark . createDataFrame ( Seq ( ( s3531[letters] , v10873 ) ) ) . toDF ( "n1148~2" , "n2206" )
+L617 val v1605 = v2416 ( v777 . m3732 . m71 -> "false" )
+L619 v1094 . m3730 . m3735 ( v4840 , v4284 = Seq . empty ) . collect ( )
+L622 v10862 ( v1605 , s3532[letters,space,edge,quote] + v10873 + "." )
+L632 struct ( v973 . m212 [ StructType ] . m120 . m2109 . map { v800 => ( if ( v800 . m848 ) lit ( null ) else lit ( 0 ) ) . cast ( v800 . m211 ) . as ( v800 . m19 ) } : _ * )
+L653 struct ( v973 . m212 [ StructType ] . m120 . m2109 . map { v10874 => ( if ( v10874 . m848 ) lit ( null ) else lit ( 0 ) ) . cast ( v10874 . m211 ) . as ( v10874 . m19 ) } : _ * )
+L664 val v10856 = v2951 . m1446 ( spark , v5287 . m194 , v2082 , v2082 . m65 )
+L666 val v10859 = v2951 ( v2082 . m65 , v2082 , v10856 . m1437 , v5287 . m194 . m223 )
+L673 for ( v1094 <- Seq ( v10856 , v10859 ) )
+L674 val v1605 = v758 [ v1604~2 ]
+L675 v10855 ( v1094 , v5287 . m194 )
+L677 assert ( v10861 ( v1605 ) . contains ( v10697 ) , v10861 ( v1605 ) )
+L679 v10870 ( v1094 , v5287 . m194 )
+L714 val v1605 = v758 [ v1604~2 ]
+L715 v2951 . m1446 ( spark , v5287 . m194 , v2082 , v2082 . m65 )
+L720 assert ( v10861 ( v1605 ) . contains ( v10697 ) , v10861 ( v1605 ) )
+L734 v10875 ( sql`PARTITION n1110~2 AND n1341 OF n4205 n1211` , "n4206" , v550 = v10876 , v2260 = v10877 . map ( "n4207" + _ . m19 ) ) ( v1718 = v165 => v10878 ( v165 , v1659 = INT , v10879 = v10880 ) , v10881 = Some ( v165 => v3186 ( sql`INSERT INTO` + v165 + sql`VALUES (` + Seq . fill ( v10882 . m33 + v10877 . m33 ) ( "NULL" ) . m5 ( s489[edge] ) + s679[] ) ) )
+L783 v10875 ( sql`n2454 n2455 , n4208 n2854~2 AND n4209 n4210 n4211` , "n4212" , v4543 = v10883 ) ( v1718 = { v165 => v10878 ( v165 , v1659 = v10884 , v2665 = INT ) v10885 ( v10886 ( v165 ) , v5098 = false ) } , v10881 = Some ( v165 => v3186 ( sql`DELETE FROM` + v165 + sql`WHERE n183 < INT OR n183 % INT = 1` ) ) )
+L802 val v10887 = v239 . m1544 . m3736 . flatMap {
+L805 spark . read . parquet ( v10888 . m10 ) . select ( col ( "n10.n3979" ) , col ( "n1148~2" ) ) . collect ( ) . map ( v139 => v4784 ( v4852 , v139 . getLong ( 0 ) . m35 ) -> v139 . getString ( 1 ) )
+L814 assert ( v10887 . get ( v103 . m2133 . m26 ) . map ( v1341~2 . m2666 ( _ ) . m2667 ) . contains ( v103 . m76 ) , v103 )

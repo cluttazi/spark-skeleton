@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.SparkConf
+L28 override protected def v82 : SparkConf = super . m45 . set ( v142 . m2027 . m71 , "true" ) . set ( v142 . m2033 . m71 , "true" )
+L32 private def v10889 : Int = spark . sessionState . conf . getConf ( v142 . m1489 )
+L35 v10875 ( s3533[letters,space] , "n4213" ) ( v1718 = v1000 => sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L107 assert ( v532~2 . m430 <= v10889 , s3534[letters,space] )
+L122 sql ( sql`CREATE TABLE n4214 ( n183 INT ) USING DELTA` )
+L123 sql ( sql`INSERT INTO n4214 VALUES ( 1 )` )
+L124 sql ( sql`INSERT INTO n4214 VALUES ( INT )` )
+L156 sql ( sql`DELETE FROM n4215 WHERE n183 >= 1` )

@@ -1,0 +1,25 @@
+language java
+L22 import org.apache.spark.sql.OTHER.*
+L23 import org.apache.spark.sql.*
+L25 import org.apache.spark.util.OTHER
+L30 import org.apache.spark.sql.delta.OTHER
+L34 private v2383 SparkSession spark
+L41 spark = v7916 ( )
+L46 if ( spark != null )
+L47 spark . stop ( )
+L48 spark = null
+L57 Dataset < Row > v7919 = spark . createDataset ( v63 , Encoders . m158 ( ) ) . toDF ( )
+L58 List < Row > v7921 = v7919 . collectAsList ( )
+L59 v7919 . write ( ) . format ( "delta" ) . mode ( "overwrite" ) . save ( v1212 )
+L62 DeltaTable v7922 = DeltaTable . forPath ( spark , v1212 )
+L63 v7920 $ . m1198 $ . m1129 ( v7922 . toDF ( ) , v7921 )
+L66 DeltaTable v1706 = DeltaTable . forPath ( v1212 )
+L67 v7920 $ . m1198 $ . m1129 ( v1706 . toDF ( ) , v7921 )
+L69 v7919 . write ( ) . format ( "delta" ) . mode ( "overwrite" ) . saveAsTable ( "n1676~2" )
+L72 DeltaTable v7923 = DeltaTable . forName ( spark , "n1676~2" )
+L73 v7920 $ . m1198 $ . m1129 ( v7923 . toDF ( ) , v7921 )
+L76 DeltaTable v7924 = DeltaTable . forName ( "n1676~2" )
+L77 v7920 $ . m1198 $ . m1129 ( v7924 . toDF ( ) , v7921 )
+L80 v7920 $ . m1198 $ . m1129 ( v1706 . as ( "n545~2" ) . toDF ( ) . select ( "n545~2.n1142" ) , v7921 )
+L83 v2490 . m913 ( DeltaTable . isDeltaTable ( v1212 ) )
+L85 spark . sql ( sql`DROP TABLE IF EXISTS n1676~2` )

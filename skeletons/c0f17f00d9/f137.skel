@@ -1,0 +1,4 @@
+language scala
+L397 spark . sql ( sql`| CREATE TABLE delta . `n9` ( n183 INT ) USING n1109 | TBLPROPERTIES ( "delta.enableDeletionVectors" = "true" ) |` . m32 )
+L402 spark . sql ( sql`| INSERT INTO delta . `n9` VALUES ( 0 ) , ( 1 ) , ( INT ) , ( INT ) |` . m32 )
+L406 spark . sql ( sql`| DELETE FROM delta . `n9` WHERE n183 > 1 |` . m32 )

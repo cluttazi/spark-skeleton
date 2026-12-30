@@ -1,0 +1,56 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.stats.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.stats.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L28 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L32 import org.apache.spark.sql.functions.{col,lit,map_values,when}
+L33 import org.apache.spark.sql.OTHER.OTHER
+L44 v8157 ( spark . conf )
+L48 val v5729~2 = v8397 ( 0 , INT , INT )
+L49 val v6664 = v5729~2
+L51 def v8160 ( v1285 : v198 . m72 . m82 . DeltaTable ) : Int =
+L56 val v1664 = v4064 [ v198 . m72 . m82 . DeltaTable => Int ] ( v8160 )
+L59 v8162 <- v1664
+L67 v8388 ( v5729~2 )
+L70 val v10742 = v10743 . m366 . select ( col ( s1429[letters] ) ) . collect ( )
+L74 assert ( v10742 . m24 === INT )
+L76 v10742 . foreach ( v11 => assert ( v11 . m10 == v10744 ) )
+L84 val v10745 = v10746 . m366 . orderBy ( col ( "n1475" ) . asc_nulls_first ) . select ( col ( s1429[letters] ) ) . collect ( )
+L95 assert ( v10745 . m24 === v10747 )
+L96 assert ( v10745 . head . m10 === v10744 )
+L97 assert ( v10745 . last . m10 === s3446[letters] )
+L104 val v5729~2 = v8397 ( 0 , INT , INT )
+L105 v8388 ( v5729~2 , v2436~2 = true )
+L128 v532~2 . m366 . select ( s1429[letters] ) . collect ( )
+L136 v532~2 . m366 . select ( s1429[letters] ) . orderBy ( s1429[letters] ) . collect ( ) . last
+L146 v532~2 . m366 . filter ( sql`isnotnull ( n1475 )` ) . select ( s1429[letters] ) . collect ( ) . last
+L167 v532~2 . m366 . orderBy ( map_values ( col ( "n1477" ) ) ) . select ( s3447[letters] ) . collect ( )
+L176 v10748 ( v532~2 , v7593 ) . getAs [ Row ] ( v7593 )
+L182 val v5729~2 = spark . range ( 0 , INT , 1 , INT ) . withColumn ( "n1142" , when ( col ( "n183" ) < INT , col ( "n183" ) ) . otherwise ( null ) )
+L186 v8388 ( v5729~2 , v2436~2 = true )
+L197 val v5729~2 = spark . range ( 0 , INT , 1 , INT ) . withColumn ( "n1142" , col ( "n183" ) )
+L200 v8388 ( v5729~2 , v2436~2 = true )
+L212 val v5729~2 = spark . range ( 0 , INT , 1 , INT ) . withColumn ( "n1142" , when ( col ( "n183" ) < INT , col ( "n183" ) ) . otherwise ( null ) )
+L216 v8388 ( v5729~2 , v2436~2 = true )
+L226 val v5729~2 = v8397 ( 0 , INT , INT ) . withColumn ( "n1187" , col ( "n183" ) ) . withColumn ( "n1387" , ( col ( "n183" ) / lit ( INT ) ) . cast ( sql`INT` ) )
+L231 v8388 ( v5729~2 , Seq ( "n1387" ) , v2 = v2 )
+L259 v8388 ( v7919 = spark . range ( 0 , INT , 1 , 1 ) . toDF ( "n183" ) . select ( col ( "n183" ) . cast ( sql`STRING` ) . cast ( sql`BINARY` ) . as ( "n1099" ) ) , v2436~2 = true )
+L269 v2169 ( ) . delete ( col ( "n1099" ) === lit ( s663[digits] ) . cast ( sql`STRING` ) . cast ( sql`BINARY` ) )
+L281 v8388 ( v7919 = spark . range ( 0 , INT , 1 , 1 ) . toDF ( "n183" ) , v2 = Map ( v489 . m3723 . m226 -> s702[digits] ) . m2 , v2436~2 = true )
+L299 def v10749 ( v2169 : ( ) => v198 . m72 . m82 . DeltaTable , v8234 : v90 , v10750 : String ) : Unit =
+L321 val v5729~2 = spark . range ( 0 , INT , 1 , 1 ) . toDF ( )
+L322 v8388 ( v5729~2 )
+L324 v10749 ( v2169 , v8234 , s3448[digits,letters,space] )
+L328 sql ( sql`CREATE TABLE delta . `n9` SHALLOW CLONE delta . `n9`` )
+L333 v1117 ( sql`RESTORE TABLE ON TABLE WITH n4186 AND n4187 n1341` )
+L334 val v5729~2 = spark . range ( 0 , INT , 1 , 1 ) . toDF ( )
+L335 v8388 ( v5729~2 )
+L338 v10749 ( v2169 , v8234 , s3448[digits,letters,space] )
+L355 val v5729~2 = spark . range ( 0 , INT , 1 , 1 ) . toDF ( )
+L356 v8388 ( v5729~2 )
+L358 v10749 ( v2169 , v8234 , s3448[digits,letters,space] )
+L364 sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.enableRowTracking" = "true" )` )

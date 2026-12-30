@@ -1,0 +1,47 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.SparkConf
+L27 import org.apache.spark.sql.{AnalysisException,DataFrame,Dataset,OTHER,Row}
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.functions.star
+L31 import org.apache.spark.sql.internal.OTHER
+L32 import org.apache.spark.sql.types.StructType
+L33 import org.apache.spark.util.OTHER
+L51 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n227~2" , "n568~2" ) . withColumn ( "n1785" , struct ( ( col ( "n227~2" ) * INT ) . as ( "n184" ) , concat ( col ( "n568~2" ) , col ( "n568~2" ) ) . as ( "n84" ) ) ) . write . format ( "delta" ) . partitionBy ( "n227~2" ) . option ( "path" , v91~2 ) . saveAsTable ( "n3188" )
+L68 sql ( sql`CREATE n8 n1109~2` )
+L71 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n227~2" , "n568~2" ) . withColumn ( "n1785" , struct ( ( col ( "n227~2" ) * INT ) . as ( "n184" ) , concat ( col ( "n568~2" ) , col ( "n568~2" ) ) . as ( "n84" ) ) ) . write . format ( "delta" ) . partitionBy ( "n227~2" ) . option ( "path" , v91~2 ) . saveAsTable ( "n1109~2.n3188" )
+L89 val v102 = v1452~2 . m55 ( spark . sessionState . m197 ( ) )
+L91 v102 . m1315 ( v1452~2 ) . m10
+L113 v2241 ( sql ( sql`SELECT * FROM TEMPLATE` ) . as [ ( Int , String , ( Int , String ) ) ] , ( 1 , "n186" , ( INT , "n1328~2" ) ) , ( INT , "n1099" , ( INT , "n1329~2" ) ) )
+L116 v2241 ( spark . table ( v8669 ) . as [ ( Int , String , ( Int , String ) ) ] , ( 1 , "n186" , ( INT , "n1328~2" ) ) , ( INT , "n1099" , ( INT , "n1329~2" ) ) )
+L122 spark . table ( s2004[letters,quote] )
+L130 spark . table ( s2004[letters,quote] )
+L146 v8710 ( sql`DESCRIBE EXTENDED TEMPLATE` , "n227~2" -> "n1150~2" , "n568~2" -> "n1151~2" , "n1785" -> sql`STRUCT < n184 : INT , n84 : STRING >` , "n1472~2" -> "n1109~2" , "n1148~3" -> v6623 )
+L155 v8711 ( sql`SHOW n1487` )
+L156 sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( "delta.logRetentionDuration" = "INT weeks" , "n1171" = "n1142" )` )
+L162 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES TEMPLATE ( "delta.logRetentionDuration" )` ) . as [ ( String , String ) ] ) , "delta.logRetentionDuration" -> "INT weeks" )
+L167 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES TEMPLATE ( "n1171" )` ) . as [ ( String , String ) ] ) , "n1171" -> "n1142" )
+L173 val v121~2 = v121 . m1812 ( spark , Some ( v122 ) )
+L174 val v8712 = v121~2 . m2009 . map ( v1000 => s1170[letters] -> "n1184" )
+L177 val v8713 = Seq ( "delta.logRetentionDuration" -> "INT weeks" , "delta.minReaderVersion" -> v121~2 . m419 . m10 , "delta.minWriterVersion" -> v121~2 . m420 . m10 , "n1171" -> "n1142" ) ++ v8712
+L183 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES TEMPLATE` ) . as [ ( String , String ) ] ) , v8713 : _ * )
+L188 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES n1109~2 . `n9`` ) . as [ ( String , String ) ] ) , v8713 : _ * )
+L195 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES TEMPLATE ( "n1109~5.n3180~3" )` ) . as [ ( String , String ) ] ) , "n1109~5.n3180~3" -> s2005[letters,space] )
+L200 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES TEMPLATE ( "n1171~2" )` ) . as [ ( String , String ) ] ) , "n1171~2" -> s2006[letters,space] )
+L205 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES TEMPLATE ( "n1171~2" )` ) . as [ ( String , String ) ] ) , "n1171~2" -> s2007[letters,space] )
+L210 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES n1109~2 . `n9` ( "n1109~5.n3180~3" )` ) . as [ ( String , String ) ] ) , "n1109~5.n3180~3" -> s2008[letters,space,quote] )
+L216 v2241 ( v8658 ( sql ( sql`SHOW TBLPROPERTIES n1109~2 . `n9` ( "n1171~2" )` ) . as [ ( String , String ) ] ) , "n1171~2" -> s2009[letters,space,quote] )
+L223 sql ( sql`SHOW TBLPROPERTIES n1109~2 . `n3326`` ) . as [ ( String , String ) ]
+L228 v8711 ( sql`SHOW COLUMNS` )
+L230 v2241 ( sql ( sql`SHOW COLUMNS IN TEMPLATE` ) . as [ String ] , "n227~2" , "n568~2" , "n1785" )
+L235 v2241 ( sql ( sql`SHOW COLUMNS IN TEMPLATE` ) . as [ String ] , "n227~2" , "n568~2" , "n1785" )
+L239 v2241 ( sql ( sql`SHOW COLUMNS IN TEMPLATE IN n1109~2` ) . as [ String ] , "n227~2" , "n568~2" , "n1785" )
+L243 v2241 ( sql ( sql`SHOW COLUMNS IN `n9` IN n1109~2` ) . as [ String ] , "n227~2" , "n568~2" , "n1785" )
+L246 v2241 ( sql ( sql`SHOW COLUMNS IN n1109~2 . `n9` IN n1109~2` ) . as [ String ] , "n227~2" , "n568~2" , "n1785" )
+L250 sql ( sql`SHOW COLUMNS IN n1109~2 . `n3326`` )
+L267 v2241 ( sql ( sql`DESCRIBE EXTENDED TEMPLATE n227~2` ) . as [ ( String , String ) ] , "n852" -> "n227~2" , "n1653" -> "n1150~2" , "n1670" -> "NULL" )
+L280 assert ( v8714 . m373 . contains ( sql`DESC TABLE n1196 n3306 NOT n1787 n1198 COLUMN : n1785 . n184` ) )
+L296 override protected def v8247 = Seq ( sql`CREATE TABLE WITH NOT NULL - n1631~2 n3320 n2995 n1886 n3321` , sql`ALTER TABLE n1877~2 COLUMN WITH n3322 CHANGE IN n1785 TYPE - n3323` )

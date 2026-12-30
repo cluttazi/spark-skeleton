@@ -1,0 +1,12 @@
+language scala
+L23 import org.apache.spark.SparkContext
+L24 import org.apache.spark.internal.OTHER
+L60 def v4467 ( v3623 : SparkContext ) : Boolean =
+L61 v3623 . m1996 . getBoolean ( v6804 , false )
+L73 def v2219 ( v3623 : SparkContext , v91~2 : v91 , v451 : => v149 ) : Option [ v4353~2 ] =
+L77 if ( v4467 ( v3623 ) && v6805 ( v91~2 ) )
+L79 v6806 ( v3623 , v91~2 , v2 ) . flatMap ( _ . m2843 ( v2 ) )
+L86 def v6807 ( v3623 : SparkContext , v91~2 : v91 , v451 : => v149 ) : Boolean = v4467 ( v3623 ) && v6805 ( v91~2 ) && v6806 ( v3623 , v91~2 , v451 ) . m23
+L93 private def v6806 ( v3623 : SparkContext , v91~2 : v91 , v2 : v149 ) : Option [ v1733 ] =
+L97 val v6808 = v91~2 . m55 ( v3623 . m69 )
+L100 if v6809 ( v6808 ) && v6809 ( v1094 ) =>

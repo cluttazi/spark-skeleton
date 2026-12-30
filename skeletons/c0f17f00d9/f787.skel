@@ -1,0 +1,71 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.{OTHER,OTHER}
+L26 import org.apache.spark.sql.{DataFrame,OTHER,SaveMode}
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.util.OTHER
+L29 import org.apache.spark.sql.functions.{col,lit}
+L30 import org.apache.spark.sql.streaming.{StreamingQueryException,Trigger}
+L31 import org.apache.spark.sql.types.StructType
+L62 if ( v8877 ( spark ) == s1213[digits] )
+L92 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit
+L102 def v2125 ( v201~2 : DataFrame , v8881 : DataFrame ) : DataFrame =
+L105 val v2072 = if ( v98 == SaveMode . m1558 ) v201~2 . limit ( 0 ) else v201~2
+L106 v2072 . unionByName ( v8881 , v3592 = true )
+L115 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L131 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L148 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L162 val v1000 : String = sql`INSERT INTO REPLACE WHERE`
+L166 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L181 val v1000 : String = sql`INSERT OVERWRITE PARTITION ( PARTITION )`
+L185 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L192 s2168[letters,space,edge] + sql`PARTITION ( TEMPLATE = TEMPLATE )` + sql`SELECT TEMPLATE FROM n1112`
+L201 val v1000 : String = sql`INSERT OVERWRITE PARTITION ( PARTITION ) ( n1552 )`
+L205 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L212 s2168[letters,space,edge] + sql`PARTITION ( TEMPLATE = TEMPLATE ) ( TEMPLATE )` + sql`SELECT TEMPLATE FROM n1112`
+L224 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit = spark . read . table ( "n1112" ) . write . mode ( v98 ) . option ( "mergeSchema" , v2878 . m10 ) . format ( v2696 ) . insertInto ( "n1120" )
+L240 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L245 spark . read . table ( "n1112" ) . write . mode ( v98 ) . option ( "mergeSchema" , v2878 . m10 ) . format ( v2696 ) . saveAsTable ( "n1120" )
+L257 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L262 val v90~2 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L263 spark . read . table ( "n1112" ) . write . mode ( v98 ) . option ( "mergeSchema" , v2878 . m10 ) . format ( v2696 ) . save ( v90~2 . m223 . m10 )
+L276 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L281 spark . read . table ( "n1112" ) . write . mode ( v98 ) . option ( "replaceOn" , s2169[letters,space] ) . option ( "targetAlias" , "n17" ) . option ( "mergeSchema" , v2878 . m10 ) . format ( v2696 ) . insertInto ( "n1120" )
+L296 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L301 val v90~2 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L302 spark . read . table ( "n1112" ) . write . mode ( v98 ) . option ( "replaceOn" , s2169[letters,space] ) . option ( "targetAlias" , "n17" ) . option ( "mergeSchema" , v2878 . m10 ) . format ( v2696 ) . save ( v90~2 . m223 . m10 )
+L317 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit = spark . read . table ( "n1112" ) . write . mode ( v98 ) . option ( "partitionOverwriteMode" , "dynamic" ) . option ( "mergeSchema" , v2878 . m10 ) . format ( v2696 ) . insertInto ( "n1120" )
+L336 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L341 spark . read . table ( "n1112" ) . writeTo ( "n1120" ) . option ( "mergeSchema" , v2878 . m10 ) . append ( )
+L354 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L359 spark . read . table ( "n1112" ) . writeTo ( "n1120" ) . option ( "mergeSchema" , v2878 . m10 ) . overwrite ( col ( v8879 ) === lit ( v8880 ) )
+L372 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L377 spark . read . table ( "n1112" ) . writeTo ( "n1120" ) . option ( "mergeSchema" , v2878 . m10 ) . overwritePartitions ( )
+L390 def v8878 ( v1567 : Seq [ String ] , v8879 : String , v8880 : Int , v2878 : Boolean ) : Unit =
+L395 val v92 = v90 . m49 ( spark , v719 ( "n1120" ) ) . m223
+L396 val v1910 = new v91 ( v92 , "n3475" )
+L397 val v1913 = spark . readStream . table ( "n1112" ) . writeStream . option ( "checkpointLocation" , v1910 . m10 ) . option ( "mergeSchema" , v2878 . m10 ) . format ( v2696 ) . trigger ( Trigger . AvailableNow ( ) ) . toTable ( "n1120" )
+L406 v1913 . processAllAvailable ( )
+L408 v1913 . stop ( )
+L489 def toDF : DataFrame = v8882 ( v63 , v88 )
+L492 protected def v8883 ( v2656 : => DataFrame , v1933 : v1933~2 , v1399 : v2280~2 , v8109 : v2280~2 ) : Unit =
+L497 v718 ( v2656 , v1933 . m3438 ( v1399 . toDF , v8109 . toDF ) )
+L500 protected def v8883 ( v2656 : => DataFrame , v8122 : v2280~2 ) : Unit =
+L501 v718 ( v2656 , v8122 . toDF )
+L508 val v317 = v63 . toDF . write . format ( v2696 )
+L510 v317 . partitionBy ( v5701 : _ * )
+L512 v317 . saveAsTable ( v169 )
+L533 def v8884 [ v185~2 ] ( v1000 : String ) ( v1399 : v2280~2 , v5701 : Seq [ String ] = Seq . empty , v8109 : v2280~2 , v8885 : ( String , Int ) , v2125 : v2125~2 [ v185~2 ] , v8886 : Set [ v1933~2 ] = v8887 , v8888 : Set [ v1933~2 ] = Set . empty , v3955 : Seq [ ( String , String ) ] = Seq . empty , v2878 : Boolean = false ) : Unit =
+L556 def v8878 ( ) : Unit = v1933 . m3439 ( v1567 = v8109 . schema . map ( v100 => v2408 . m3440 ( v100 . m19 ) ) , v8879 = v8885 . m3 , v8880 = v8885 . m4 , v2878 = v2878 )
+L565 v2125 match
+L567 v8878 ( )
+L568 val v1285 = spark . read . table ( "n1120" )
+L569 assert ( v1285 . schema === v473 )
+L570 v8883 ( v1285 , v1933 , v1399 , v8109 )
+L572 v8878 ( )
+L573 val v1285 = spark . read . table ( "n1120" )
+L574 assert ( v1285 . schema === v8122 . schema )
+L575 v8883 ( v1285 , v8122 )
+L579 v8878 ( )
+L583 v8878 ( )

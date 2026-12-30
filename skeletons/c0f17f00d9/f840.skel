@@ -1,0 +1,92 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L30 import org.apache.spark.{SparkConf,SparkContext}
+L31 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER}
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.functions.{lit,struct}
+L34 import org.apache.spark.sql.types.{BooleanType,DoubleType,IntegerType,LongType,StringType,StructField,StructType}
+L35 import org.apache.spark.util.{OTHER,OTHER}
+L46 protected def v9685 ( ) : Unit = v9686
+L47 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L48 val v91~2 = spark . sessionState . catalog . m1589 ( v719 ( v144 ) )
+L49 try v78 . m3372 ( new v93~2 ( v91~2 ) ) catch
+L55 protected def v9686 ( v100 : => Unit ) : Unit =
+L57 v100
+L61 protected def v90~2 : v90 = v90 . m49 ( spark , v719 ( v144 ) )
+L62 protected def v532~2 : v532 = v90~2 . m52
+L63 protected def v9687 ( v36 : Long ) : v532 = v90~2 . m431 ( v36 )
+L65 protected def v9684 ( v532~2 : v532 ) : Map [ String , String ] =
+L66 Map ( v489 . m3614 -> v532~2 . m65 . m10 , v489 . m3615 -> v532~2 . m289 . m10 , v489 . m1190 . m71 -> v532~2 . m360 . m419 . m10 , v489 . m1191 . m71 -> v532~2 . m360 . m420 . m10 ) ++ v532~2 . m360 . m2009 . map {
+L74 ++ v532~2 . m53 . m1193 . get ( "delta.enableDeletionVectors" ) . map ( "delta.enableDeletionVectors" -> _ ) . m15
+L82 protected def v9679 ( v473 : StructType , v8713 : Map [ String , String ] = v9684 ( v532~2 ) , v165 : String = v144 , v9688 : Seq [ String ] = v96 ) : Unit =
+L89 v5684 ( v473 , v8713 , v165 , v9688 )
+L100 protected def v5684 ( v473 : StructType , v8713 : Map [ String , String ] = v9684 ( v532~2 ) , v165 : String = v144 , v9688 : Seq [ String ] = v96 ) : Unit =
+L106 val v9680 = spark . sessionState . catalog . m2940 . getTable ( "n1180" , v165 )
+L107 assert ( v9680 . schema === v473 , s2600[letters,space,quote] )
+L108 assert ( v9680 . m1550 === v9688 )
+L109 assert ( v9689 ( v9680 . m284 ) === v8713 , s2601[letters,space,quote] )
+L112 val v811 = spark . sessionState . catalog . m3616 ( Seq ( v719 ( v165 ) ) )
+L114 assert ( v811 . head . schema === v473 )
+L115 assert ( v811 . head . m1550 === v9688 )
+L116 assert ( v9689 ( v811 . head . m284 ) === v8713 )
+L122 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT )
+L123 v9 . writeTo ( v144 ) . using ( "delta" ) . create ( )
+L125 v5684 ( v473 = v9 . schema . m1459 )
+L127 val v210 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1317" , ' v136 )
+L128 v210 . writeTo ( v144 ) . option ( "mergeSchema" , "true" ) . append ( )
+L132 v9679 ( v473 = v210 . schema . m1459 )
+L138 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1111" , struct ( ' v136 . cast ( sql`INT` ) as "n1150~2" ) )
+L140 v9 . writeTo ( v144 ) . using ( "delta" ) . create ( )
+L142 v5684 ( v473 = v9 . schema . m1459 )
+L144 val v210 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1111" , struct ( ' v136 as "n1317" , ' v136 . cast ( sql`INT` ) as "n1150~2" ) )
+L146 v210 . writeTo ( v144 ) . option ( "mergeSchema" , "true" ) . append ( )
+L156 v9679 ( v473 = v88 )
+L163 v234
+L163 v9 =>
+L166 v9 . withColumn ( "n1317" , ' v136 ) . createOrReplaceTempView ( v9690 )
+L167 sql ( sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n17 . n183 = n18 . n183 | WHEN NOT MATCHED THEN INSERT *` . m32 )
+L174 v9679 ( v9 . withColumn ( "n1317" , ' v136 ) . schema . m1459 )
+L182 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1317" , ' v136 )
+L183 v9 . writeTo ( v144 ) . tableProperty ( "delta.checkpointInterval" , s961[digits] ) . tableProperty ( "n3837" , "n3839" ) . partitionedBy ( ' v1536 ) . using ( "delta" ) . create ( )
+L190 v5684 ( v473 = v9 . schema . m1459 , v8713 = v9684 ( v532~2 ) ++ Map ( "delta.checkpointInterval" -> s961[digits] , "n3837" -> "n3839" ) )
+L197 val v210 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT )
+L198 v210 . writeTo ( v144 ) . tableProperty ( "n3383" , "n3839" ) . using ( "delta" ) . replace ( )
+L203 v5684 ( v473 = v210 . schema . m1459 , v8713 = v9684 ( v532~2 ) ++ Map ( "n3383" -> "n3839" ) )
+L213 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 % INT ) . withColumn ( "n1317" , ' v136 )
+L214 v9 . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v361 . m83 )
+L216 sql ( sql`CREATE TABLE TEMPLATE USING DELTA LOCATION s14[letters]` )
+L217 v5684 ( v9 . schema . m1459 )
+L224 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1317" , ' v136 )
+L225 v9 . writeTo ( v144 ) . tableProperty ( "delta.checkpointInterval" , s961[digits] ) . tableProperty ( "n3837" , "n3839" ) . partitionedBy ( ' v1536 ) . using ( "parquet" ) . create ( )
+L233 v9 . writeTo ( v144 ) . using ( "delta" ) . replace ( )
+L240 v1117 ( sql`ALTER TABLE n1078 COLUMNS` )
+L241 v234
+L241 v9 =>
+L242 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMNS ( n1317 BIGINT )` )
+L243 v9679 ( v9 . withColumn ( "n1317" , ' v136 ) . schema . m1459 )
+L247 protected def v9691 ( v100 : ( String , StructType ) => Unit ) : Unit =
+L254 v234
+L255 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "n3837" = "n3839" , "n3383" = "n3839" )` )
+L256 sql ( sql`ALTER TABLE TEMPLATE UNSET TBLPROPERTIES ( "n3383" )` )
+L257 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMNS ( n1317 BIGINT , n1685 BIGINT )` )
+L258 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n1317 n1317 BIGINT n1267~2` )
+L259 sql ( sql`ALTER TABLE TEMPLATE REPLACE COLUMNS ( n1685 BIGINT , n1317 BIGINT , n183 BIGINT )` )
+L260 sql ( sql`ALTER TABLE TEMPLATE ADD CONSTRAINT n3840 CHECK ( n1685 > INT )` )
+L261 sql ( sql`ALTER TABLE TEMPLATE DROP n1629 n3840` )
+L269 v100 ( v144 , v473 )
+L278 protected def v234 ( v100 : DataFrame => Unit ) : Unit =
+L280 v9686
+L283 sql ( sql`CREATE TABLE TEMPLATE ( n183 BIGINT ) USING DELTA` )
+L284 val v9 = spark . range ( INT )
+L285 v5684 ( v9 . schema . m1459 )
+L287 v100 ( v9 . toDF ( ) )
+L294 v234 ( v9 => { v2416 ( v142 . m2934 . m71 -> "false" ) { val v9692 = v9684 ( v532~2 ) sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( n3837 . n1171 = 1 )` ) v9679 ( v473 = v9 . schema . m1459 , v8713 = v9692 ) } } )
+L306 v1117 ( sql`REORG TABLE n3306 NOT n3841 CATALOG UPDATE` )
+L308 v234
+L308 v9 =>
+L309 sql ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` )
+L310 v9679 ( v9 . schema . m1459 )

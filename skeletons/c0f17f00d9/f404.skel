@@ -1,0 +1,50 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.sql.{Column,DataFrame,Dataset,SparkSession}
+L32 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.functions.{array,max,min,to_json}
+L37 import org.apache.spark.sql.types.{MetadataBuilder,StructField,StructType}
+L92 Column ( v3967 ( v800 ) ) . alias ( v800 . m19 )
+L107 def v3968 ( spark : SparkSession , v451 : v149 , v91~2 : v91 , v88 : StructType , v3969 : Seq [ v714~2 ] , v3970 : Set [ String ] ) : Option [ v3971 ] =
+L137 case ( v1000 , v3972 ) =>
+L139 if ( v3972 ) max ( v782 ) else min ( v782 )
+L145 val v3973 = v2317 . m1158 ( spark , v3898 ( v3969 ) ) . select ( v3974 ) . queryExecution . m367
+L150 val v3975 = v3973 . m1328 . head . m1250
+L152 Some ( new v3971 ( v451 , v91~2 , v3975 , v3973 . m359 . head , v3976 ) )
+L207 protected [ v691 ] def v3977 ( v800 : StructField , v3978 : Long , v3979 : Boolean ) : ( StructField , Seq [ String ] ) =
+L215 val v3972 = v73 . m844 > 0
+L216 val v3980 = if ( v3972 ) v2242 . Long else v2242 . Long . m1786
+L225 val v3981 = v3980 . lt ( v3978 , v73 . m850 )
+L226 if ( v3981 )
+L236 val v3982 = v3983 ( v73 . m850 , v73 . m844 , v3978 )
+L237 if ( v3982 != v3978 )
+L245 v3980 . max ( v3984 , v3982 )
+L246 case _ => v3982
+L249 val v3985 = v73 . m1787 . exists ( v3984 => v3980 . lt ( v3984 , v73 . m850 ) )
+L251 if ( v3985 )
+L264 if ( v3985 || ( ! v3981 && v3986 ) )
+L280 def v3987 ( v90~2 : v90 , v88 : StructType , v3988 : Seq [ ( String , Long ) ] ) : StructType =
+L285 val v3989 = v3988 . groupBy ( _ . m3 ) . mapValues ( v36 => v36 . map ( _ . m4 ) )
+L287 StructType ( v88 . map { v100 => v3989 . get ( v540 . m556 ( v100 ) ) match { case Some ( v3990 ) if v3589 . m1788 ( v100 ) => val v3991 = v3992 ( v100 ) val v3972 = v3991 . m844 > 0 val v3978 = if ( v3972 ) { v3990 . m1452 } else { v3990 . m1789 } val ( v1161 , v3993 ) = v3977 ( v100 , v3978 , v3979 = false ) if ( v3993 . m23 ) { v447 ( v1094 = v90~2 , v652 = v3994 , v63 = Map ( "n2097" -> v100 . m19 , "n2098" -> v3993 . m5 ( s489[edge] ) , "n2099" -> v3991 . m1787 , "n2100" -> v3978 , "n2101" -> "n2102" ) ) } v1161 case _ => v100 } } )
+L405 def v3995 ( v90~2 : v90 , v800 : StructField , v9 : DataFrame , v3979 : Boolean ) : StructField =
+L415 val v3972 = v73 . m844 > 0
+L416 val v1591 = if ( v3972 ) max ( v800 . m19 ) else min ( v800 . m19 )
+L417 val v3996 = v9 . select ( v1591 ) . collect ( ) . head
+L419 if ( ! v3996 . isNullAt ( 0 ) )
+L420 val v3978 = v3996 . getLong ( 0 )
+L421 val ( v1161 , v3993 ) = v3977 ( v800 , v3978 , v3979 )
+L424 v447 ( v1094 = v90~2 , v652 = v3994 , v63 = Map ( "n2097" -> v800 . m19 , "n2098" -> v3993 . m5 ( s489[edge] ) , "n2099" -> v73 . m1787 , "n2100" -> v3978 , "n2101" -> "n2103" ) )
+L455 v3987 ( v90~2 , v3997 , v3998 )
+L469 val v3386 = SparkSession . m933 . sessionState . m1156 . m376
+L474 if ( v3999 . exists ( v3386 ( _ , v946 ) ) )
+L544 case ( ( v1000 , v3972 ) , v141 ) =>
+L546 if ( v3972 ) v36 . max ( v141 ) else v36 . min ( v141 )

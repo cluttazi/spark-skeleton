@@ -1,0 +1,6 @@
+language java
+L18 import org.apache.spark.sql.delta.OTHER.OTHER
+L19 import org.apache.spark.sql.SparkSession
+L44 if ( spark != null )
+L45 spark . stop ( )
+L47 spark = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( "n1888" ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "spark.sql.catalog.OTHER" , "n1162.n1163.n1165.n1277.n1109~2.n568~2.n301.n1799" ) . config ( "spark.sql.catalog.OTHER.OTHER" , v480 . m1213 ( "n1800.n1176.n1801" ) ) . config ( "spark.databricks.delta.changelogV2.enabled" , "true" ) . getOrCreate ( )

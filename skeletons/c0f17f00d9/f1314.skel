@@ -1,0 +1,64 @@
+language java
+L36 import org.apache.spark.sql.SparkSession
+L37 import org.apache.spark.sql.OTHER.expressions.OTHER
+L38 import org.apache.spark.sql.OTHER.expressions.OTHER
+L39 import org.apache.spark.sql.OTHER.expressions.OTHER
+L40 import org.apache.spark.sql.OTHER.read.OTHER
+L41 import org.apache.spark.sql.delta.OTHER
+L42 import org.apache.spark.sql.delta.OTHER
+L43 import org.apache.spark.sql.delta.OTHER
+L44 import org.apache.spark.sql.delta.OTHER
+L45 import org.apache.spark.sql.delta.OTHER.OTHER
+L46 import org.apache.spark.sql.delta.OTHER.OTHER
+L47 import org.apache.spark.sql.delta.OTHER.OTHER
+L48 import org.apache.spark.sql.delta.OTHER.OTHER
+L49 import org.apache.spark.sql.delta.OTHER.OTHER
+L50 import org.apache.spark.sql.delta.storage.OTHER
+L51 import org.apache.spark.sql.delta.util.OTHER
+L52 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L53 import org.apache.spark.sql.delta.OTHER.read.OTHER
+L54 import org.apache.spark.sql.delta.OTHER.read.OTHER
+L55 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L56 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L57 import org.apache.spark.sql.OTHER.OTHER
+L58 import org.apache.spark.sql.OTHER.OTHER
+L59 import org.apache.spark.sql.OTHER.OTHER
+L60 import org.apache.spark.sql.OTHER.OTHER
+L61 import org.apache.spark.sql.OTHER.OTHER
+L62 import org.apache.spark.sql.OTHER.OTHER
+L63 import org.apache.spark.sql.OTHER.OTHER
+L64 import org.apache.spark.sql.OTHER.OTHER
+L65 import org.apache.spark.sql.types.StructField
+L66 import org.apache.spark.sql.types.StructType
+L73 protected static SparkSession spark
+L79 spark = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( "n1796" ) . config ( "spark.sql.extensions" , "n1176.n1109~2.n1277.n1797" ) . config ( "spark.sql.catalog.spark_catalog" , "n1162.n1163.n1165.n1277.n1109~2.n301.n1798" ) . config ( "spark.sql.catalog.OTHER" , "n1162.n1163.n1165.n1277.n1109~2.n568~2.n301.n1799" ) . config ( "spark.sql.catalog.OTHER.OTHER" , v480 . m1213 ( "n1800.n1176.n1801" ) ) . getOrCreate ( )
+L95 return v2391 ( spark . sessionState ( ) . m197 ( ) )
+L101 return new v2392 ( v2366 . m1200 ( v1729 ) , v2393 . apply ( spark ) )
+L106 if ( spark != null )
+L107 spark . stop ( )
+L108 spark = null
+L139 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING , n1142 DOUBLE ) USING DELTA LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L143 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n1420~2" , FLOAT ) , ( INT , "n1342~2" , FLOAT ) , ( INT , "n1802" , FLOAT )` , v169 ) )
+L150 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L156 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA PARTITIONED BY ( n1104 ) LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L163 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT NOT NULL ,` + s1218[letters,space,edge] + sql`n1370 STRUCT < n1075 : INT , n1076 : STRING > ) USING n1109~2 n1148 s651[letters,percent]` + sql`TBLPROPERTIES (` + sql`"delta.columnMapping.mode" = "n1104" ,` + sql`"delta.enableTypeWidening" = "true" )` , v169 , v91~2 ) )
+L172 spark . sql ( String . format ( sql`INSERT INTO % n18 n1110` + sql`( 1 , "n1420~2" , FLOAT , named_struct ( "n1075" , INT , "n1076" , "n372" ) ) ,` + sql`( INT , "n1342~2" , NULL , named_struct ( "n1075" , INT , "n1076" , "n1803" ) )` , v169 ) )
+L248 scala . Option < String > v2394 = spark . conf ( ) . getOption ( v140 )
+L249 spark . conf ( ) . set ( v140 , v141 )
+L254 spark . conf ( ) . set ( v140 , v2394 . get ( ) )
+L256 spark . conf ( ) . unset ( v140 )
+L270 spark . sql ( String . format ( sql`DROP TABLE IF EXISTS % n18` , v169 ) )
+L315 v532 v532~2 = v90 . m49 ( spark , v1440 . m135 ( ) ) . m64 ( )
+L316 v1207 v122 = ( v1207 ) v113 . mapper ( ) . m544 ( v532~2 . metadata ( ) . json ( ) )
+L317 ( ( v1207 ) v122 . get ( "n1249~2" ) ) . m4128 ( "n1471" ) . put ( "delta.appendOnly" , "true" )
+L320 v25 . write ( new v93~2 ( v1440 , String . format ( s5145[digits,letters,percent] , v532~2 . version ( ) + 1 ) ) . m155 ( ) , List . m91 ( v122 . m10 ( ) , s5146[digits,letters,quote,backslash] + s5147[letters,quote,backslash] ) , v13020 . m4129 )
+L333 spark . sql ( String . format ( sql`CREATE TABLE `n1114` ( n1083 INT , n1103 STRING , n1102 STRING , n1104 STRING , n189 INT ) USING` + sql`n1109~2 n1148 s651[letters,percent] PARTITIONED BY ( n1103 , n1102 , n1083 )` , v169 , v91~2 ) )
+L338 spark . sql ( String . format ( sql`INSERT INTO % n18 n1110` + sql`( s663[digits] , s1219[digits] , "n1804" , "n1420~2" , s1056[digits] ) ,` + sql`( s663[digits] , s1220[digits] , "n1804" , "n1342~2" , s1221[digits] ) ,` + sql`( s663[digits] , s1222[digits] , "n1436" , "n1802" , s1223[digits] ) ,` + sql`( s786[digits] , s1219[digits] , "n1805" , "n1806" , s1224[digits] ) ,` + sql`( s786[digits] , s1225[digits] , "n1807" , "n1808" , s1226[digits] )` , v169 ) )
+L389 return new org . apache . spark . sql . m609 . m359 . m4069 ( v714 , v251 . create ( v861~2 . value ( ) , v714 . dataType ( ) ) )
+L395 return new org . apache . spark . sql . m609 . m359 . m416~2 ( v714 , v251 . create ( v876~2 . value ( ) , v714 . dataType ( ) ) )
+L400 return new org . apache . spark . sql . m609 . m359 . m4063 ( v13021 ( and . left ( ) , v550 ) , v13021 ( and . right ( ) , v550 ) )
+L405 return new org . apache . spark . sql . m609 . m359 . m4064 ( v13021 ( or . left ( ) , v550 ) , v13021 ( or . right ( ) , v550 ) )
+L409 return new org . apache . spark . sql . m609 . m359 . m4070 ( v13021 ( ( ( v862 ) v289 ) . m1176 ( ) , v550 ) )
+L415 return new org . apache . spark . sql . m609 . m359 . m20~2 ( v714 , v251 . create ( v7596~2 . value ( ) , v714 . dataType ( ) ) )
+L421 return new org . apache . spark . sql . m609 . m359 . m1310~2 ( v714 , v251 . create ( v13022 . value ( ) , v714 . dataType ( ) ) )
+L429 return new v2872 ( v1000 , v800 . dataType ( ) , v800 . nullable ( ) , v800 . metadata ( ) , org . apache . spark . sql . m609 . m359 . m4130 . m4131 ( ) , scala . m4132 . m4133 . m4134 . m168 ( v422 . < String > v12757 ( ) ) . m118 ( ) )

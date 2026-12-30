@@ -1,0 +1,3 @@
+language scala
+L387 assert ( ! v984 . m3656 ( "n1160~2" ) || v984 . get ( "n1160~2" ) . isNull )
+L406 assert ( ! v984 . m3656 ( "n1160~2" ) || v984 . get ( "n1160~2" ) . isNull )

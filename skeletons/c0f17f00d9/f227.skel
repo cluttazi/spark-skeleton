@@ -1,0 +1,6 @@
+language scala
+L28 import org.apache.spark.SparkEnv
+L29 import org.apache.spark.delta.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.storage.OTHER
+L36 private [ spark ] class v2000 extends v2168
+L110 private [ spark ] object v2000

@@ -1,0 +1,45 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.SparkException
+L30 import org.apache.spark.paths.OTHER
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L34 import org.apache.spark.sql.functions.col
+L35 import org.apache.spark.util.OTHER
+L172 private def v5032 ( spark : SparkSession ) : Boolean = spark . sessionState . conf . getConf ( v142 . m2167 )
+L176 private case class v5033 ( v5034 : Int , v5035 : Int , v5036 : Int )
+L181 private def v5033~2 ( spark : SparkSession ) : v5033 =
+L182 val v2 = spark . sessionState . conf
+L183 v5033 ( v5034 = v2 . getConf ( v142 . m2168 ) , v5035 = v2 . getConf ( v142 . m2169 ) , v5036 = v2 . getConf ( v142 . m2170 ) )
+L212 def v5037 ( spark : SparkSession , v5038 : v4792 , v898 : v110 [ v396~2 ] ) : v5039 =
+L216 if ( ! v5032 ( spark ) ) return v5039 . m2171
+L224 val v5040 = v5033~2 ( spark )
+L232 val v5041 = ! v5008 && v5042 && v5043 . m23 && v5044 . forall ( _ . m296 ) && v5044 . m414 . m27 > v3189 && v5044 . m414 . forall ( _ <= v5040 . m2172 )
+L235 if ( v5041 ) Some ( v5043 ) else None
+L237 v5039 ( v5045 = v5046 ( v4830 . m2144 . m330~2 , v5008 = v5047 , v5042 = v5038 . m2173 . isEmpty , v3189 = v5040 . m2174 ) , v5048 = v5046 ( v4830 . m2144 . m649~2 , v5008 = v5049 , v5042 = ! v5038 . m2175 . exists ( v5050 ) , v3189 = v5040 . m2176 ) )
+L274 def v5051 ( spark : SparkSession , v121~2 : v121 , v3145 : Seq [ v3136 ] , v906 : Seq [ v906~2 ] , v5052 : v5039 ) : Boolean =
+L280 v5053 ( v121~2 ) && v5032 ( spark ) &&
+L281 val v5040 = v5033~2 ( spark )
+L282 ( v5052 . m2177 . isEmpty && v5054 ( v3145 , v5040 . m2174 ) ) || ( v5052 . m2178 . isEmpty && v5055 ( v906 , v5040 . m2176 ) )
+L300 def v5056 ( spark : SparkSession , v90~2 : v90 , v121~2 : v121 , v5057 : Long , v3145 : Seq [ v3136 ] , v906 : Seq [ v906~2 ] , v5052 : v5039 = v5039 . m2171 )
+L320 if ( ! v5032 ( spark ) )
+L327 val v5033 ( v5034 , v5058 , v5036 ) = v5033~2 ( spark )
+L339 val v5059 = v5060 ( spark , v90~2 , v4830 . m2144 . m330~2 , v5057 , v3145 . sortBy ( _ . m664 ) . map ( _ . m62 ) . m196 ( v5036 ) . m2 )
+L341 ( Seq . empty [ v3136 ] , v5059 )
+L361 val v5059 = v5060 ( spark , v90~2 , v4830 . m2144 . m649~2 , v5057 , v5061 . sortBy ( _ . m650 ) . map ( _ . m62 ) . m196 ( v5036 ) . m2 )
+L364 ( v5062 , v5059 )
+L395 private def v5060 ( spark : SparkSession , v90~2 : v90 , v4830~2 : String , v5057 : Long , v5063 : Seq [ Seq [ v116 ] ] ) : Seq [ v2968 ] =
+L402 import org.apache.spark.sql.delta.implicits.star
+L408 spark . createDataset ( v1535 ) . toDF ( ) . select ( col ( v1187~2 ) )
+L416 val v3069 = new v3114 ( ) . m1460 ( spark , v3071 , Map . empty , v88 )
+L420 val v5064 = spark . sparkContext . parallelize ( v5065 , v3551 ) . mapPartitionsWithIndex {
+L430 val v3077 = v2979 . m2179 ( v2 = v3070 . m724 , v3069 = v3069 , v88 = v88 , v3075 = v2980 , v2980 = v2980 , v2981 = false , v402 = v402 , v3079 = v3551 , v138 = v138 . m341 , v3081 = true )
+L441 ( v3077 , v138 . m33 )
+L446 v5064 . map {
+L446 case ( v3077 , v191 ) =>
+L447 v2968 ( v91~2 = v3077 . m2180 . m66 , v3036 = v3077 . m24 , v521 = v3077 . m1294 , v1249 = Map ( v5066 -> v191 . m10 ) , ` type ` = Some ( v4830~2 ) )

@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.catalog.OTHER
+L21 import org.apache.spark.sql.{Row,SparkSession}
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.expressions.OTHER
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.command.OTHER
+L46 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L49 val v179 = v6173 ( v1554 , sql`SHOW COLUMNS` )

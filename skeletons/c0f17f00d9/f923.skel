@@ -1,0 +1,17 @@
+language scala
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.types.{BooleanType,StructField,StructType}
+L54 v121 . m1666 ( spark , v121~2 , "n1594" , s3497[letters] , v4651 )
+L60 v121 . m1666 ( spark , v121 ( INT , INT ) , "n1594" , s3497[letters] , v4651 )
+L64 v121 . m1666 ( spark , v121 ( 1 , INT ) , "n1594" , s3497[letters] , v4651 )
+L66 v121 . m1666 ( spark , v121 ( 1 , INT ) , "n1247" , s3497[letters] , v4651 )
+L74 v121 . m1666 ( spark , v121~2 , "n1594" , s3497[letters] , v4651 )
+L84 v121 . m1666 ( spark , v121~2 , "n1594" , s3497[letters] , v4651 )
+L88 v121 . m1666 ( spark , v121~2 , "n1594" , s3497[letters] , v4651 )
+L97 v121 . m1665 ( spark , v121 ( 1 , INT ) , v532~2 . m223 . m10 , v532~2 )
+L99 v121 . m1665 ( spark , v121 ( INT , INT ) , v532~2 . m223 . m10 , v532~2 )
+L104 v121 . m1665 ( spark , v10809 , v532~2 . m223 . m10 , v532~2 )

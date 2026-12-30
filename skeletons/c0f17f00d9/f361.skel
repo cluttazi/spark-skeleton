@@ -1,0 +1,50 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.catalog.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.util.OTHER
+L40 import org.apache.spark.internal.{OTHER,OTHER}
+L41 import org.apache.spark.sql.{DataFrame,SparkSession}
+L42 import org.apache.spark.sql.OTHER.catalog.OTHER
+L43 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L44 import org.apache.spark.sql.types.{Metadata=>OTHER,MetadataBuilder,StructType}
+L273 private [ v691 ] class v3240 ( spark : SparkSession , v3241 : v888 , v3242 : v3242~2 , v1245 : v1245~2 )
+L316 val v3243 = v699 . m349 ( v3244 . m53 , v3244 . m360 , spark )
+L318 v3240 . m1504 ( spark , v3244 . m1505 . m341 , v757 , v3243 ) . foreach ( _ => ( ) )
+L335 if ( spark . conf . get ( v142 . m1506 ) )
+L400 if ( spark . conf . get ( v142 . m1507 ) )
+L433 val v3245 = v886~2 . m1508 ( v2338 = v2338 , v2335 = v3246 , v165 = v1797 ( spark = spark , v91~2 = v757 , v446 = v888~2 . m1212 ) , v532~2 = v3247 )
+L441 if ( ! v3245 )
+L1075 import org.apache.spark.sql.delta.implicits.star
+L1076 val v3248 = v25~2 . toDF ( spark )
+L1078 spark . conf . get ( v142 . m1509 ) match
+L1080 v3249 ( v3248 , v3250 = false , v3251 = false )
+L1083 val v3252 = v3249 ( v3248 , v3250 = true , v3251 = true )
+L1086 v3252 . flatMap {
+L1086 v3252 =>
+L1087 val v3253 = v3249 ( v3248 , v3250 = false , v3251 = false )
+L1090 if ( v3253 . isEmpty )
+L1104 Some ( v3252 )
+L1106 v3253
+L1112 private def v3249 ( v3248 : DataFrame , v3250 : Boolean , v3251 : Boolean ) : Option [ v94 ] =
+L1145 import org.apache.spark.sql.delta.implicits.star
+L1148 val v3254 = v90 . m1510 ( v494 = v888~2 . m1511 , v25~2 = v3248 , v1576 = v3255 . m1512 , v3256 = v3255 . m1513 ) . as [ v94 ] . head ( 1 ) . m340
+L1154 v3254 . foreach {
+L1160 v3254
+L1342 val v3257 = spark . conf . get ( v142 . m1514 )
+L1344 val ( v3258 , v3259 ) = if ( v3257 && v3260 )
+L1392 if ( v3261 . m1515 ( spark , v3262 ) ) return
+L1435 if ( v3261 . m1515 ( spark , v888~2 . m53 ) ) return
+L1514 val v3263 = v3264 . m1516 ( spark = spark , v1241 = v3265 , v3266 = v3264 . m1517 ( v3267 , v3262 ) , v3268 = v3264 . m1517 ( v3269 , v3270 ) )
+L1521 v3263 . foreach {
+L1529 val v3271 = v3263 . m18 ( v3262 )
+L1530 if ( v489 . m1518 . m239 ( v3271 ) . contains ( v3267 ) )
+L1532 v489 . m1519 . m239 ( v3271 ) . foreach {
+L1592 v5 " [ v918 = $ { v3272 ( v3273 . m1520 , v1393~2 ( v3241 . m318 . m53 . m78 ) ) } , " + s1431[letters,space,edge] } } private [ v691 ] object v3240 extends v565 { def v3274 ( spark : SparkSession , v86 : v110 [ v396~2 ] , v90~2 : v90 , v907 : v908 . m429~2 , v3275 : String ) : v110 [ v396~2 ] = { val v3276 = v142 . m1521 . m1522 ( spark . sessionState . conf ) val v3277 = v142 . m1521 . m1523 ( spark . sessionState . conf ) val v3278 = v907 . m1524 val v3279 = v3276 != v142 . m1521 . m1525 val v3280 = v3277 != v142 . m1521 . m1525 && v3278 . m296 if ( ! v3279 && ! v3280 ) return v86 var v3281 : Option [ v699 ] = None var v3282 : Option [ v699 ] = None var v3283 = false var v3284 = false var v3285 = false var v3286 : Option [ Boolean ] = None def v3287 ( ) : Boolean = v3286 . exists { v3288 => ( v3288 && v3282 . m296 ) || ( ! v3288 && v3281 . m296 ) || ( ! v86 . m1526 && v3288 && v3281 . isEmpty ) } new v110 [ v396~2 ] { override def v3289 : Boolean = v86 . m1526 override def v3290 ( ) : v396~2 = { val v396 = v86 . m462 ( ) v396 match { case v354 : v686 if v3279 => v3286 = v354 . m1295 case v100 : v699 if v3279 && ! v100 . m47 [ v2495 ] => if ( v100 . m1295 ) { if ( v3281 . isEmpty ) v3281 = Some ( v100 ) } else { if ( v3282 . isEmpty ) v3282 = Some ( v100 ) } case _ => } if ( v3279 && ! v3283 && v3281 . m296 && v3282 . m296 ) { v3283 = true val v2831 = s1432[letters,space,edge] + s1433[letters,space,edge] + s1434[letters,space] v447 ( v90~2 , "n1109~2.n1769.n2044" , v63 = Map ( "n2045" -> v3275 , "n1515" -> v907 . m19 , "n1649" -> v907 . m1527 , "n2046" -> v3281 , "n2047" -> v3282 ) ) if ( v3276 == v142 . m1521 . m1528 ) { throw new v276 ( v2831 ) } } else if ( v3279 && ! v3285 && v3287 ( ) ) { v3285 = true val v3288 = v3286 . m26 v447 ( v90~2 , "n1109~2.n1769.n2048" , v63 = Map ( "n2045" -> v3275 , "n1515" -> v907 . m19 , "n1649" -> v907 . m1527 , "n2049" -> v3288 , "n2050" -> v3281 . m296 , "n2046" -> v3281 , "n2047" -> v3282 ) ) } v396 match { case v100 : v699 if v3280 && ! v100 . m47 [ v2495 ] && ! v3284 && v3278 . exists ( _ != v100 . m1295 ) => v3284 = true val v217 = v3278 . m26 val v1605 = v1155 . m1529 ( v907 . m19 , v100 . m313 . m314 , v100 . m1295 , v217 ) v447 ( v90~2 , "n1109~2.n1769.n2051" , v63 = Map ( "n2045" -> v3275 , "n1515" -> v907 . m19 , "n1649" -> v907 . m1527 , "n2052" -> v100 . m1295 , "n1131" -> v100 . m76 ) ) if ( v3277 == v142 . m1521 . m1528 ) { throw v1605 } v3291 ( v1605 . m373 ) case _ => } v396 } } } def v3292 ( spark : SparkSession , v86 : v110 [ v396~2 ] , v308 : v91 , v3243 : Boolean ) : v110 [ v396~2 ] = { if ( ! spark . conf . get ( v142 . m1530 ) ) return v86 val v3293 = v3144 . Map . empty [ String , Option [ String ] ] val v3294 = v3144 . Map . empty [ String , Option [ String ] ] def v3295 ( v699~2 : v699 ) : Option [ String ] = Option ( v699~2 . m433 ) . map ( _ . m1531 ( v308 , v3243 ) ) def v3296 ( v91~2 : String , v3297 : Option [ String ] ) : String = { v3297 . map ( v3298 => s1435[letters,space] ) . m18 ( v91~2 ) } def v3299 ( v3300 : String , v91~2 : String , v3301 : Option [ String ] , v3302 : Option [ String ] ) : Unit = { throw v1155 . m1532 ( v3300 , v3296 ( v91~2 , v3301 ) , v3296 ( v91~2 , v3302 ) ) } v86 . map { v396 => v396 match { case v103 : v94 => val v3298 = v3295 ( v103 ) v3293 . put ( v103 . m76 , v3298 ) . foreach { v3302 => v3299 ( "n1078" , v103 . m76 , v3298 , v3302 ) } v3294 . get ( v103 . m76 ) . foreach { v3303 => if ( v3298 == v3303 ) { v3299 ( s1436[letters] , v103 . m76 , v3298 , v3303 ) } } case v146 : v577~2 => val v3298 = v3295 ( v146 ) v3294 . put ( v146 . m76 , v3298 ) . foreach { v3302 => v3299 ( "n1338" , v146 . m76 , v3298 , v3302 ) } v3293 . get ( v146 . m76 ) . foreach { v3304 => if ( v3298 == v3304 ) { v3299 ( s1436[letters] , v146 . m76 , v3304 , v3298 ) } } case _ => } v396 } } }

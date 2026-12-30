@@ -1,0 +1,21 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.storage.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.storage.OTHER.star
+L25 import org.apache.spark.sql.delta.util.OTHER
+L28 import org.apache.spark.sql.SparkSession
+L60 if ( SparkSession . m933 . sessionState . conf . getConf ( v142 . m1642 ) )
+L78 def v4472 ( v686~2 : v686 , v3657 : Option [ v2082~2 ] ) : v110 [ v396~2 ] =
+L80 v4473 ( v3657 ) . m1920 ( SparkSession . m933 , v90~2 , v686~2 . m2007 , v686~2 . m1955 ) . m341
+L88 v4474 ( v3652 . m341 , v3641 , v4472 ) . m118
+L182 private def v4472 ( v686~2 : v686 , v3657 : Option [ v2082~2 ] ) : v110 [ v396~2 ] = v4473 ( v3657 ) . m2008 ( SparkSession . m933 , v90~2 , v686~2 . m2007 , v686~2 . m1955 )
+L191 v4474 ( v3660 , v3641 = false , v4472 )
+L203 v3668 = v4474 ( v3660 , v3641 = false , v4472 )
+L224 private def v4474 ( v3660 : v110 [ v396~2 ] , v3641 : Boolean , v4472 : ( v686 , Option [ v2082~2 ] ) => v110 [ v396~2 ] )
+L246 val v3650 = SparkSession . m933 . sessionState . conf . getConf ( v142 . m1645 )
+L255 if ( v3650 )
+L280 v4472 ( v686~2 , v3657 )
+L293 v2951 . m1446 ( SparkSession . m933 , v90~2 , v2082 , v365 )

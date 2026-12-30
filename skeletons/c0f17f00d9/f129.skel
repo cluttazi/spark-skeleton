@@ -1,0 +1,52 @@
+language scala
+L27 import io.delta.tables.DeltaTable
+L29 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.util.OTHER
+L36 import org.apache.spark.sql.Row
+L37 import org.apache.spark.sql.types.{BooleanType,IntegerType,LongType,MapType,StringType,StructType}
+L59 spark . sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 STRING ) USING DELTA` + sql`TEMPLATE BY ( n186 ) n1148 s14[letters]` + sql`TBLPROPERTIES ( "delta.checkpointInterval" = s786[digits] , "delta.checkpointPolicy" = "n568~2" )` )
+L62 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" )` )
+L63 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n127" ) , ( INT , "n191" )` )
+L64 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n1382" ) , ( INT , "n215~2" )` )
+L67 def v1214 ( v91~2 : String , v1215 : v532 , v1216 : Boolean = true , v1217 : Option [ Int ] = None , v1218 : Boolean = true ) : Unit =
+L77 val v1219 = DeltaTable . forPath ( v91~2 ) . detail ( ) . select ( "n183" ) . collect ( ) . head . getString ( 0 )
+L79 assert ( v1220 . m451 . m569 == v1219 )
+L80 assert ( v1220 . m590 . m591 == v1215 . m360 . m419 )
+L82 assert ( v1220 . m590 . m592 == v1215 . m360 . m420 )
+L84 assert ( v1220 . m590 . m593 . m168 . m156 == v1215 . m360 . m594 )
+L86 assert ( v1220 . m590 . m595 . m168 . m156 == v1215 . m360 . m596 )
+L88 assert ( v1220 . m597 ( ) == v1215 . m65 )
+L92 val v1221 = v1217 . m18 ( v1215 . m65 - ( v1215 . m65 % INT ) )
+L94 assert ( v1220 . m598 . m599 . m168 . map ( v100 => v109 . m600 ( new v91 ( v100 . m150 ) ) ) . contains ( v1221 ) )
+L106 val v472 = v1215 . m328 . collect ( ) . map ( _ . m155 . m10 ) . m156
+L108 assert ( v1222 == v472 )
+L110 assert ( v1222 . m601 ( v472 ) )
+L125 spark . createDataFrame ( spark . sparkContext . parallelize ( INT v101 INT ) . map ( v95 => Row ( v95 , v95 . m10 ) ) , new StructType ( ) . add ( "n186" , IntegerType ) . add ( "n1099" , StringType ) ) . repartition ( INT ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v144 )
+L133 v1214 ( v91~2 . m10 , v90 . m49 ( spark , v91~2 . m10 ) . update ( ) )
+L134 v1223 ( v91~2 = v91~2 . m10 , v1224 = spark . sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( ) . map ( v1225 ( _ ) ) )
+L139 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n186 = 1 OR n186 = INT` )
+L140 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n1432" ) , ( INT , "n1435" )` )
+L143 v1214 ( v91~2 . m10 , v90 . m49 ( spark , v91~2 . m10 ) . update ( ) )
+L144 v1223 ( v91~2 = v91~2 . m10 , v1224 = spark . sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( ) . map ( v1225 ( _ ) ) )
+L165 v1214 ( v91~2 . m10 , v90 . m49 ( spark , v91~2 . m10 ) . update ( ) )
+L171 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n186 = 1 OR n186 = INT` )
+L172 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n1432" ) , ( INT , "n1435" )` )
+L175 v1214 ( v91~2 . m10 , v90 . m49 ( spark , v91~2 . m10 ) . update ( ) )
+L187 val v5 = v90 . m49 ( spark , new v91 ( v91~2 . m10 ) )
+L188 new v93~2 ( v5 . m57 . m58 ) . m59 ( )
+L198 v5 . m50 ( ) . m602 ( v122 , v103 )
+L199 v5 . m603 ( None , v5 . update ( ) , v121~2 )
+L200 v5 . checkpoint ( v5 . update ( ) )
+L207 val v1215 = v90 . m49 ( spark , v91~2 . m10 ) . update ( )
+L208 v1215 . m328 . collect ( )
+L211 val v1226 = new v91 ( new v93~2 ( v5 . m57 . m58 ) . listFiles ( ) . filter ( v100 => v109 . m604 ( new v91 ( v100 . m150 ) ) ) . head . m58~2 )
+L213 new v93~2 ( v1226 . m58 ) . m67 ( new v93~2 ( new v91 ( v1226 . m605 , v1226 . m66 . replace ( "n1504.n1315~2" , s926[letters] ) ) . m58 ) )
+L219 v1214 ( v91~2 . m10 , v1215 , v1217 = Some ( 1 ) )
+L230 spark . conf . set ( v142 . m70 . m71 , "parquet" )
+L235 val v1215 = v90 . m49 ( spark , v91~2 . m10 ) . update ( )
+L236 v1215 . m328 . collect ( )
+L239 val v1226 = new v91 ( new v93~2 ( v90 . m49 ( spark , v91~2 . m10 ) . m57 . m58 ) . listFiles ( ) . filter ( v100 => v109 . m604 ( new v91 ( v100 . m150 ) ) ) . head . m58~2 )
+L242 new v93~2 ( v1226 . m58 ) . m67 ( new v93~2 ( v109 . m63 ( v1226 . m605 , INT ) . m58 ) )
+L246 v1214 ( v91~2 . m10 , v1215 , v1218 = false )

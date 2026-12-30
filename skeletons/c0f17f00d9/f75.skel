@@ -1,0 +1,105 @@
+language scala
+L27 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L32 import org.apache.spark.sql.delta.catalog.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.util.OTHER
+L48 import org.apache.spark.internal.OTHER
+L49 import org.apache.spark.sql.{Dataset,SparkSession}
+L50 import org.apache.spark.sql.OTHER.catalog.OTHER
+L51 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L79 def v639 ( v165 : Option [ v530 ] ) : Option [ Long ] = v165 . flatMap ( _ . properties ( ) . m168 . get ( v640 ) ) . map ( _ . m317 )
+L82 def v641 ( v165 : Option [ v530 ] ) : Option [ Long ] = v165 . flatMap ( _ . properties ( ) . m168 . get ( v642 ) ) . map ( _ . m317 )
+L214 val v643 = v644 ( v439 , v645 = Some ( v646 . m318 ) , v647 = v647 , v648 = new v648~2 ( v649 = v650 , v651 = Some ( v646 . m319 ) , v652 = "n1109~2.n1164.n1281.n1311" ) , v653 )
+L226 val ( v654 , _ ) = v643 . m320
+L287 val v655 = v446 . m304 . catalog . map ( spark . sessionState . m321 . catalog ) . m18 ( spark . sessionState . m321 . m322 )
+L290 val v656 = v657 . m91 ( v446 . m304 . m323 . m14 , v446 . m304 . m324 )
+L293 v658 . m309 ( v655 , v656 ) . flatMap {
+L358 val v438 = spark . sessionState . conf . getConf ( v142 . m325 )
+L367 case ( Some ( v365 ) , _ ) if v439 . m65 - v365 <= v438 =>
+L389 val v643 = new v555 ( spark , v446 , v5 . m56 ( ) , v439 , v557 , v560 , v659 , v660 )
+L400 val v661 = v662 ( v439 , v663 , v643 , v446 , v439 . m65 , v664 = true )
+L404 v643 . m326 ( v443 . m53 )
+L406 v661
+L415 val v441 = v442 . m193 ( spark = spark , v90~2 = v5 , v132 = v443 . m65 + 1 , v444 = v444 , v445 = Some ( v446 ) )
+L422 v447 ( v439 . m194 , "n1109~2.n1164.n1281.n1282" , v63 = Map ( "n1283" -> ( v443 . m65 + 1 ) , "n1284" -> v439 . m65 , "n1285" -> v441 . m24 ) )
+L432 val v448 = v442 . m195 ( spark , v441 )
+L435 val v661 = v448 . map {
+L438 v665 ( v643 , v449 . m2 , v663 , v666 )
+L448 v665 ( v643 , v667 = v648 . m327 , v663 , v666 + 1 )
+L458 v643 . m326 ( v443 . m53 )
+L459 v661 : + v668
+L474 v665 ( v643 , v439 . m328 . toLocalIterator ( ) . m168 . m2 , None , v439 . m65 )
+L482 v643 . m326 ( v439 . m53 )
+L496 v669 ( v439 , v643 )
+L499 v643 . m48 ( )
+L514 v643
+L555 private def v669 ( v439 : v532 , v643 : v555 ) : Unit =
+L558 val v603~2 = v643 . m329 ( )
+L559 val v165 = v643 . m330 . table ( )
+L560 val v634 = v670 . m331 ( v165 . m332 )
+L562 val v671 = v670 . m331 ( v165 . properties ( ) . getOrDefault ( v672 . m333 , v673 ) )
+L566 val v674 = ( v439 . m76 . m10 == v671 )
+L571 if ( v674 )
+L572 v603~2 . m334 ( false )
+L574 v603~2 . m335 ( v91~2 => { if ( v91~2 . m20 ( v671 ) ) { v165 . io ( ) . m265 ( v91~2 ) } } )
+L581 v603~2 . m48 ( v439 . m65 )
+L588 private def v675 ( v165 : v446~2 , v439 : v532 , v676 : Option [ v677 ] ) : v446~2 =
+L592 val v678 = v676 . map ( v84 => ! v679 . m336 ( v84 . m318 . m53 ) ) . m18 ( ! v679 . m336 ( v165 . m284 ) )
+L595 val v680 = v678 && v679 . m336 ( v439 . m53 )
+L597 if ( v680 )
+L598 v681 ( v165 )
+L600 v165
+L604 protected def v681 ( v165 : v446~2 ) : v446~2 =
+L606 if ( v165 . m284 . contains ( v682 ) )
+L607 val v683 = v165 . copy ( v366 = v165 . m284 - v682 - v622 . m287 - v622 . m288 )
+L612 spark . sessionState . catalog . m337 ( v683 )
+L613 v683
+L615 v165
+L622 v622 . m338 ( v684 ( v532~2 , v446 ) )
+L684 protected def v662 ( v439 : v532 , v663 : Option [ v532 ] , v643 : v555 , v446 : v446~2 , v685 : Long , v664 : Boolean ) : Seq [ Option [ v686 ] ] =
+L691 val v687 = v439 . m328 . rdd . map {
+L700 val v688 = v687 . m339 . distinct ( ) . collect ( ) . m34
+L701 val v689 = v687 . groupByKey ( ) . cache ( )
+L704 val v661 = v688 . m2 . map {
+L706 val v690 : Seq [ v396~2 ] = v689 . lookup ( v365 ) . m340 . map ( _ . m341 . m2 ) . m18 ( throw new v276 ( s760[letters,space] ) )
+L712 v665 ( v643 , v690 , v663 , v365 )
+L719 v661
+L789 private [ v691 ] def v665 ( v643 : v555 , v667 : Seq [ v396~2 ] , v692 : Option [ v693 ] , v666 : Long ) : Option [ v686 ] =
+L807 v643 . m342
+L809 v643 . m343
+L811 v643 . m344
+L819 v643 . m342
+L867 v643 . m344
+L869 v643 . m343
+L871 v643 . m342
+L873 v643 . m343
+L875 v643 . m345
+L877 v643 . m343
+L901 v643 . m346
+L903 v643 . m343
+L906 v643 . m347
+L908 v643 . m346
+L910 v643 . m342
+L966 val v165 = v684 ( v439 , v446 )
+L967 val v561 = v622 . m338 ( v165 )
+L968 v165 . map {
+L969 if ( v561 . contains ( v439 . m65 ) && v185 . m261 ( ) != null )
+L1014 override def v505 : Dataset [ v94 ] =
+L1015 SparkSession . m348 . map {
+L1015 spark =>
+L1016 import org.apache.spark.sql.delta.implicits.star
+L1017 val v694 = new v695 ( v696 = None , v697 = None , v308 = v90~2 . m223 , v698 = v699 . m349 ( v122 , v121~2 , spark ) )
+L1025 v694 . append ( 0 , v646 . m319 . m341 )
+L1031 val v700 = v701 . m328 . collect ( ) . m350
+L1032 v694 . append ( 0 , v700 )
+L1033 v694 . append ( 1 , v646 . m319 . m341 )
+L1035 val v505 : Seq [ v94 ] = v694 . m328
+L1036 spark . createDataset ( v505 )
+L1037 . m18 ( super . m328 )

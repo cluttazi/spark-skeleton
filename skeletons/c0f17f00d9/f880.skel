@@ -1,0 +1,73 @@
+language scala
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.storage.star
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L36 import org.apache.spark.{SparkConf,OTHER}
+L37 import org.apache.spark.sql.{OTHER,OTHER,SparkSession}
+L38 import org.apache.spark.sql.OTHER.OTHER
+L39 import org.apache.spark.sql.OTHER.OTHER
+L40 import org.apache.spark.util.OTHER
+L58 def v5623 : v149 = spark . sessionState . m197
+L63 assert ( spark . sparkContext . m1996 . get ( v7813 ) == v7821 )
+L64 assert ( v2393 ( spark ) . m313 . m66 == v7821 )
+L97 def v10019 ( v91~2 : v91 ) : v278 = v91~2 . m55 ( v5623 ) . m1668 ( v91~2 )
+L101 val v3031 = v3624 ( spark )
+L104 v3031 . write ( v130 . head , v110 ( "n1079" , "n1080" ) , v2677 = false , v5623 )
+L105 v3031 . write ( v130 ( 1 ) , v110 ( "n1081" ) , v2677 = false , v5623 )
+L108 assert ( v3031 . read ( v130 . head , v5623 ) == Seq ( "n1079" , "n1080" ) )
+L109 assert ( v3031 . m3454 ( v130 . head , v5623 ) . m2 == Seq ( "n1079" , "n1080" ) )
+L110 assert ( v3031 . read ( v130 ( 1 ) , v5623 ) == Seq ( "n1081" ) )
+L111 assert ( v3031 . m3454 ( v130 ( 1 ) , v5623 ) . m2 == Seq ( "n1081" ) )
+L113 assert ( v3031 . read ( v10019 ( v130 . head ) , v5623 ) == Seq ( "n1079" , "n1080" ) )
+L114 assert ( v3031 . m3454 ( v10019 ( v130 . head ) , v5623 ) . m2 == Seq ( "n1079" , "n1080" ) )
+L116 assert ( v3031 . read ( v10019 ( v130 ( 1 ) ) , v5623 ) == Seq ( "n1081" ) )
+L117 assert ( v3031 . m3454 ( v10019 ( v130 ( 1 ) ) , v5623 ) . m2 == Seq ( "n1081" ) )
+L127 val v3031 = v3624 ( spark )
+L130 v3031 . write ( v130 . head , v110 ( "n1079" ) , v2677 = false , v5623 )
+L131 v3031 . write ( v130 ( 1 ) , v110 ( "n1081" ) , v2677 = false , v5623 )
+L134 v3031 . write ( v130 ( 1 ) , v110 ( "n1762" ) , v2677 = false , v5623 )
+L142 val v3031 = v3624 ( spark )
+L146 v3031 . write ( v130 ( 1 ) , v110 ( "n1079" ) , v2677 = false , v5623 )
+L147 v3031 . write ( v130 ( INT ) , v110 ( "n1081" ) , v2677 = false , v5623 )
+L148 v3031 . write ( v130 ( INT ) , v110 ( "n1082" ) , v2677 = false , v5623 )
+L150 assert ( v3031 . m1643 ( v130 . head , v5623 ) . map ( _ . m150 . m66 ) . m14 === Seq ( 1 , INT , INT ) . map ( _ . m10 ) )
+L153 assert ( v3031 . m1643 ( v130 ( 1 ) , v5623 ) . map ( _ . m150 . m66 ) . m14 === Seq ( 1 , INT , INT ) . map ( _ . m10 ) )
+L156 assert ( v3031 . m1643 ( v130 ( INT ) , v5623 ) . map ( _ . m150 . m66 ) . m14 === Seq ( INT , INT ) . map ( _ . m10 ) )
+L158 assert ( v3031 . m1643 ( v130 ( INT ) , v5623 ) . map ( _ . m150 . m66 ) . m14 === Seq ( INT ) . map ( _ . m10 ) )
+L160 assert ( v3031 . m1643 ( v130 ( INT ) , v5623 ) . map ( _ . m150 . m66 ) . m14 === v96 )
+L166 val v9022 = v90 . m49 ( spark , new v91 ( v1288 . m83 ) )
+L167 assert ( v9022 . m60 . m313 . m66 == v7821 )
+L169 val v84 = v9022 . m50 ( )
+L170 v84 . m51 ( v8169 ( ) )
+L171 v9022 . checkpoint ( )
+L174 val v8176 = v90 . m49 ( spark , new v91 ( v1288 . m83 ) )
+L175 assert ( v8176 . m60 . m313 . m66 == v7821 )
+L177 assert ( v8176 . m3269 ( ) . map ( _ . m65 ) === Some ( 0 ) )
+L178 assert ( v8176 . m64 . m328 . count == 1 )
+L190 v3624 ( spark ) . m1643 ( v91~2 , v5623 )
+L194 v3624 ( spark ) . m1643 ( v91~2 , v5623 )
+L211 ( 1 v101 INT ) . toDF ( ) . repartition ( INT ) . write . format ( "delta" ) . save ( v1288 . m83 )
+L215 val v90~2 = v90 . m49 ( spark , v1288 . m83 )
+L217 v90~2 . checkpoint ( )
+L223 ( 1 v101 INT ) . toDF ( ) . repartition ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m83 )
+L229 v90~2 . checkpoint ( )
+L239 val v3031 = v3624 ( spark )
+L241 v3031 . write ( new v91 ( v10311 ) , v110 ( "n510" , "n1687" ) , v2677 = false , v5623 )
+L248 val v1211 = v3031 . m3454 ( new v91 ( s2870[letters] ) , v5623 )
+L252 assert ( v1211 . m118 == "n510" : : "n1687" : : v96 )
+L256 v1211 . close ( )
+L264 val v10312 = v3624 ( spark )
+L265 val v10313 = new v7824 ( v10312 , v5623 )
+L269 v10312 . write ( new v91 ( v10311 ) , v110 ( "n510" , "n1687" ) , v2677 = false , v5623 )
+L272 val v9933 = v10313 . read ( new v91 ( v10311 ) , v5623 )
+L273 assert ( v9933 . m462 ( ) == "n510" )
+L274 assert ( v9933 . m462 ( ) == "n1687" )
+L275 assert ( ! v9933 . m1526 )
+L276 v9933 . close ( )
+L280 v10313 . write ( new v91 ( v10314 ) , v110 ( "n510" , "n1687" ) . m166 , v2677 = false , v5623 )
+L283 val v10315 = v10312 . m3454 ( new v91 ( v10311 ) , v5623 )
+L284 assert ( v10315 . m118 == "n510" : : "n1687" : : v96 )
+L285 v10315 . close ( )

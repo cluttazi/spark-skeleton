@@ -1,0 +1,21 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.AnalysisException
+L24 import org.apache.spark.sql.OTHER.OTHER
+L31 sql ( sql`CREATE TABLE TEMPLATE ( n1172 INT , n1075 STRUCT < `n4781` : INT , n86 : INT > ) USING DELTA` )
+L35 val v88 = v90 . m1045 ( spark , v719 ( v165 ) ) . m4 . schema
+L36 val v12398 = v5551 ( v88 , v12399 ( v88 , v12400 ) )
+L37 val v12401 = v5551 ( v88 , v12399 ( v88 , v12402 ) )
+L39 assert ( v12398 . m3955 === v12400 )
+L40 assert ( v12401 . m3955 === v12402 )
+L54 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v165 ) )
+L61 sql ( sql`CREATE TABLE n545~2 ( n186 INT ) USING DELTA` )
+L62 val v88 = spark . table ( "n545~2" ) . schema
+L64 v12399 ( v88 , "n1099" )
+L66 v1927 ( v14 , "n4782" , v1731 = Map ( "n2097" -> "n1099" , "n3696" -> v88 . m2367 ) )
+L77 sql ( sql`CREATE TABLE n545~2 ( n186 INT , n1099 STRING ) USING DELTA` )
+L78 val v88 = spark . table ( "n545~2" ) . schema
+L80 v12399 ( v88 , "n1099.n127" )
+L82 v1927 ( v14 , "n4782" , v1731 = Map ( "n2097" -> "n1099.n127" , "n3696" -> v88 . m2367 ) )

@@ -1,0 +1,72 @@
+language scala
+L19 import io.delta.tables.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.OTHER
+L29 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.expressions.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.OTHER
+L42 assert ( v7962 . m3233 ( sql`n3028 n3029` ) === v7963 ( v2838 ( Seq ( s1702[digits] ) , "n3028~2" ) , None , None , None , false , None ) )
+L44 assert ( v7962 . m3233 ( sql`n3028 n3030 FLOAT n1354` ) === v7963 ( v2838 ( Seq ( s1703[digits,letters] , s1702[digits] ) , "n3028~2" ) , None , None , None , false , None ) )
+L47 assert ( v7962 . m3233 ( sql`VACUUM n186 FLOAT n186~2` ) === v7963 ( v2838 ( Seq ( "n186" , s1704[digits,letters] ) , "n3028~2" ) , None , None , None , false , None ) )
+L50 assert ( v7962 . m3233 ( sql`VACUUM n186 FLOAT n3031` ) === v7963 ( v2838 ( Seq ( "n186" , s1705[digits,letters] ) , "n3028~2" ) , None , None , None , false , None ) )
+L53 assert ( v7962 . m3233 ( sql`VACUUM n186 FLOAT n3032` ) === v7963 ( v2838 ( Seq ( "n186" , s1706[digits,letters] ) , "n3028~2" ) , None , None , None , false , None ) )
+L56 assert ( v7962 . m3233 ( sql`VACUUM n186 FLOAT n3033` ) === v7963 ( v2838 ( Seq ( "n186" , s1707[digits,letters] ) , "n3028~2" ) , None , None , None , false , None ) )
+L59 assert ( v7962 . m3233 ( sql`VACUUM delta . `n3034`` ) === v7963 ( v2838 ( Seq ( "n1109~2" , s1708[letters] ) , "n3028~2" ) , None , None , None , false , None ) )
+L62 assert ( v7962 . m3233 ( sql`n3028 \ " / n827 / TABLE \` ) === v7963 ( v5559 ( s1708[letters] , Map . empty , "n3028~2" ) , None , None , None , false , None ) )
+L89 var v7964 = v7962 . m3233 ( sql`OPTIMIZE n545~2` )
+L95 v7964 = v7962 . m3233 ( sql`OPTIMIZE n1295 . n545~2` )
+L101 v7964 = v7962 . m3233 ( sql`OPTIMIZE n3035 . n1295 . n545~2` )
+L107 assert ( v7962 . m3233 ( sql`OPTIMIZE n3036 TEMPLATE` ) === v2892 ( None , Some ( v7965 ( "n3037" ) ) , v96 ) ( v96 ) )
+L111 assert ( v7962 . m3233 ( sql`OPTIMIZE TEMPLATE` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , v96 ) ( v96 ) )
+L114 assert ( v7962 . m3233 ( sql`OPTIMIZE TEMPLATE` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , v96 ) ( v96 ) )
+L117 assert ( v7962 . m3233 ( sql`OPTIMIZE TEMPLATE` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , v96 ) ( v96 ) )
+L120 assert ( v7962 . m3233 ( sql`OPTIMIZE TEMPLATE` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , v96 ) ( v96 ) )
+L123 assert ( v7962 . m3233 ( sql`OPTIMIZE TEMPLATE` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , v96 ) ( v96 ) )
+L127 v7964 = v7962 . m3233 ( sql`n1486 s1709[letters]` )
+L133 v7964 = v7962 . m3233 ( sql`OPTIMIZE delta . `n3038`` )
+L139 assert ( v7962 . m3233 ( sql`OPTIMIZE n545~2 WHERE n1083 = 1` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , Seq ( sql`n1083 = 1` ) ) ( v96 ) )
+L142 assert ( v7962 . m3233 ( sql`OPTIMIZE n545~2 ZORDER BY ( n1075 )` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , v96 ) ( Seq ( v7966 ( "n1075" ) ) ) )
+L146 assert ( v7962 . m3233 ( sql`OPTIMIZE n545~2 WHERE n1083 = 1 ZORDER BY n1075 , n1076 . n3039` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , Seq ( sql`n1083 = 1` ) ) ( Seq ( v7966 ( "n1075" ) , v7966 ( "n1076" , "n3039" ) ) ) )
+L150 assert ( v7962 . m3233 ( sql`OPTIMIZE n545~2 WHERE n1083 = 1 ZORDER BY ( n1075 , n1076 . n3039 )` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , Seq ( sql`n1083 = 1` ) ) ( Seq ( v7966 ( "n1075" ) , v7966 ( "n1076" , "n3039" ) ) ) )
+L185 assert ( v7962 . m3233 ( sql`OPTIMIZE n1486~2` ) === v2892 ( None , Some ( v7965 ( "n1486~2" ) ) , v96 ) ( v96 ) )
+L188 assert ( v7962 . m3233 ( sql`OPTIMIZE n1779` ) === v2892 ( None , Some ( v7965 ( "n1779" ) ) , v96 ) ( v96 ) )
+L191 assert ( v7962 . m3233 ( sql`OPTIMIZE FULL` ) === v2892 ( None , Some ( v7965 ( "n3040" ) ) , v96 ) ( v96 ) )
+L195 assert ( v7962 . m3233 ( sql`OPTIMIZE n545~2 WHERE n1779 = 1 AND n1486~2 = INT AND FULL = INT` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , Seq ( sql`n1779 = 1 AND n1486~2 = INT AND FULL = INT` ) ) ( v96 ) )
+L200 assert ( v7962 . m3233 ( sql`OPTIMIZE n545~2 ZORDER BY ( n1486~2 , n1779 , FULL )` ) === v2892 ( None , Some ( v7965 ( "n545~2" ) ) , v96 ) ( Seq ( v7966 ( "n1486~2" ) , v7966 ( "n1779" ) , v7966 ( "n3040" ) ) ) )
+L205 v1117 ( sql`DESCRIBE n1149 n3041 IS n3042 AS n1825~2` )
+L209 assert ( v7962 . m3233 ( sql`DESCRIBE n1149 n3035 . n1295 . n545~2` ) === v2318 ( v2838 ( Seq ( "n3035" , "n1295" , "n545~2" ) , v2318 . m3234 ) , Map . empty ) )
+L215 assert ( v7962 . m3233 ( sql`DESCRIBE n1149 \ " / n827 / TABLE \` ) === v2318 ( v7967 ( s1708[letters] , Map . empty , v2318 . m3234 ) , Map . empty ) )
+L221 assert ( v7962 . m3233 ( sql`DESCRIBE n1149 delta . `n3043`` ) === v2318 ( v2838 ( Seq ( "n1109~2" , "n3043" ) , v2318 . m3234 ) , Map . empty ) )
+L227 v1117 ( sql`DESCRIBE HISTORY n3041 IS n3042 AS n1825~2` )
+L229 var v7964 = v7962 . m3233 ( sql`DESCRIBE HISTORY n3035 . n1295 . n545~2` )
+L232 v7964 = v7962 . m3233 ( sql`DESCRIBE HISTORY delta . `n3038`` )
+L235 v7964 = v7962 . m3233 ( sql`DESCRIBE HISTORY s1709[letters]` )
+L246 assert ( v7962 . m3233 ( sql`REORG TABLE n545~2 APPLY ( PURGE )` ) === v7968 ( v7969 ( "n545~2" ) ) ( v96 ) )
+L249 assert ( v7962 . m3233 ( sql`REORG TABLE n3036 TEMPLATE APPLY ( PURGE )` ) === v7968 ( v7969 ( "n3037" ) ) ( v96 ) )
+L253 assert ( v7962 . m3233 ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` ) === v7968 ( v7969 ( "n545~2" ) ) ( v96 ) )
+L256 assert ( v7962 . m3233 ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` ) === v7968 ( v7969 ( "n545~2" ) ) ( v96 ) )
+L259 assert ( v7962 . m3233 ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` ) === v7968 ( v7969 ( "n545~2" ) ) ( v96 ) )
+L262 assert ( v7962 . m3233 ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` ) === v7968 ( v7969 ( "n545~2" ) ) ( v96 ) )
+L265 assert ( v7962 . m3233 ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` ) === v7968 ( v7969 ( "n545~2" ) ) ( v96 ) )
+L269 assert ( v7962 . m3233 ( sql`REORG TABLE delta . `n3038` APPLY ( PURGE )` ) === v7968 ( v7969 ( "n1109~2" , s1709[letters] ) ) ( v96 ) )
+L272 assert ( v7962 . m3233 ( sql`REORG TABLE n545~2 WHERE n1083 = 1 APPLY ( PURGE )` ) === v7968 ( v7969 ( "n545~2" ) ) ( Seq ( sql`n1083 = 1` ) ) )
+L281 assert ( v7962 . m3233 ( sql`REORG TABLE n1489~2 APPLY ( PURGE )` ) === v7968 ( v7969 ( "n1489~2" ) ) ( v96 ) )
+L283 assert ( v7962 . m3233 ( sql`REORG TABLE n3044 APPLY ( PURGE )` ) === v7968 ( v7969 ( "n3044" ) ) ( v96 ) )
+L285 assert ( v7962 . m3233 ( sql`REORG TABLE n3045 APPLY ( PURGE )` ) === v7968 ( v7969 ( "n3045" ) ) ( v96 ) )
+L289 assert ( v7962 . m3233 ( sql`REORG TABLE n545~2 WHERE n1489~2 = 1 AND n3044 = INT AND n3045 = INT APPLY ( PURGE )` ) === v7968 ( v7969 ( "n545~2" ) ) ( Seq ( sql`n1489~2 = 1 AND n3044 = INT AND n3045 = INT` ) ) )
+L387 val sql = sql`ALTER TABLE TEMPLATE DROP n1182~2 TEMPLATE` + ( if ( v1575 ) s1710[letters,space] else "" )
+L390 assert ( v7964 === v2847 ( v2838 ( Seq ( v165 ) , sql`ALTER n1296~2 . . . n1926~2 n1182~2` ) , v1574 , v1575 ) )
+L560 val v7970 = v7962 . m3233 ( sql`CREATE TABLE n1919 SHALLOW CLONE SOURCE LOCATION TEMPLATE` )
+L565 val v7971 = v7962 . m3233 ( sql`OPTIMIZE TEMPLATE` )
+L570 var v7972 = v7962 . m3233 ( sql`DESCRIBE HISTORY TEMPLATE` )
+L575 val v7973 = v7962 . m3233 ( sql`DESCRIBE n1149 TEMPLATE` )
+L582 val v7974 = v7962 . m3233 ( sql`VACUUM TEMPLATE` )

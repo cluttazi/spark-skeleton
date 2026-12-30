@@ -1,0 +1,10 @@
+language scala
+L21 import org.apache.spark.sql.delta.storage.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.util.OTHER
+L28 private def v10677 ( v3031 : v2393 , v91~2 : v91 , v10678 : Seq [ Int ] , v451 : v149 ) : Unit =
+L33 assert ( v3031 . m1643 ( v91~2 , v451 ) . map ( v109 . m3389 ) . m2 === v10678 )
+L48 val v3031 = v3624 ( spark )
+L50 v3031 . write ( v130 ( 0 ) , v110 ( "n1079" ) , v2677 = false , v5623 )
+L51 v3031 . write ( v130 ( 1 ) , v110 ( "n1081" ) , v2677 = false , v5623 )
+L52 v3031 . write ( v130 ( INT ) , v110 ( "n1082" ) , v2677 = false , v5623 )
+L65 assert ( v3031 . read ( v130 ( INT ) , v5623 ) . head == "n510" )

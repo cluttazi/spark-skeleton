@@ -1,0 +1,71 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.{DataFrame,Row,SparkSession}
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L38 import org.apache.spark.sql.OTHER.util.OTHER
+L39 import org.apache.spark.sql.OTHER.command.OTHER
+L40 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L41 import org.apache.spark.sql.internal.OTHER
+L57 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L58 v5916 ( v345 )
+L58 v5917 =>
+L59 val v5918 = v5917 . m375 ( v345 )
+L60 v5919 ( v5917 , v5920 = Map . empty )
+L62 v5918
+L71 private def v5921 ( v345 : SparkSession ) : v5922 =
+L75 val v5923 = v345 . sessionState . m1152 . m1336 ( v3340 . m1006 . m1553 . m26 )
+L77 v5924 ( v5923 , v3340 . m1006 . m2538 )
+L91 override val v63 : DataFrame = v3340 . m2145~2
+L104 override def v5925 ( v84 : v85 , v345 : SparkSession , v5926 : Option [ v5435 ] = None , v5666 : Boolean = false ) : v5664 [ v396~2 ] =
+L109 v5916 ( v345 )
+L109 v5917 =>
+L110 val v5927 = v5917 . m2446 ( v84 , v345 , v5926 , v5666 )
+L112 v5919 ( v5917 , v5920 = Map . empty )
+L114 v5927
+L118 private def v5928 ( v345 : SparkSession , v5929 : DataFrame , v5922~2 : v5922 ) : v3341 =
+L128 val v5930 : Map [ String , String ] = v5922~2 match
+L137 val v1742~2 = new v1742 ( v3223 [ String ] ( v3340 . m1006 . m1006 ++ v5930 ) , v345 . sessionState . conf )
+L144 v3340 . copy ( v1729 = v1742~2 , v63 = v5929 , v5931 = v3344 && v5922~2 . m47 [ v5932 ] )
+L156 private def v5933 ( v345 : SparkSession , v5922~2 : v5922 , v5934 : Option [ v1883 ] = None ) : DataFrame =
+L160 v5935 . m2539 = v5936 . m2540 ( v5922~2 match { case v5924 ( v5830 , _ ) => v5830 . sql case v5932 ( v1600 ) => v1600 . m5 ( s489[edge] ) case v1936 => throw new v276 ( s1555[letters,space] ) } , INT )
+L169 val v3891 ( v5937 , v5938 ) = if ( v345 . conf . get ( v142 . m2541 ) )
+L172 v5934 . m18 ( v1913 )
+L178 val v5939 : v855 = v5922~2 match
+L187 v5940 ( spark = v345 , v166 = v5938 , v208 = v5939 , v5941 = Seq . empty , v5942 = Seq . empty , v5943 = false )
+L198 v2317 . m1158 ( v345 , v3891 ( v5937 , v5944 . m2542 . queryExecution . m367 ) )
+L203 private def v5945 ( v345 : SparkSession , v5934 : Option [ v1883 ] = None ) : Boolean =
+L206 val ( v5946 , v5947 ) = if ( v345 . conf . get ( v142 . m2541 ) )
+L209 v5948 ( v345 , v166 = v5934 . m18 ( v1913 ) , v5943 = false )
+L212 v5948 ( v345 , v166 = v1913 , v5943 = false )
+L215 v5946
+L218 private def v5949 ( v345 : SparkSession , v5950 : SparkSession => Seq [ Row ] , v5934 : Option [ v1883 ] = None ) : Seq [ Row ] =
+L222 val v5946 = if ( v345 . conf . get ( v142 . m2541 ) )
+L224 v5945 ( v345 , v5934 )
+L226 v5945 ( v345 )
+L228 if ( ! v5946 )
+L229 v5950 ( v345 )
+L231 v5951 ( spark = v345 , v90~2 = v179 . m194 , v1688 = Map . empty , v5950 = v5950 )
+L239 private def v5916 [ v185~2 ] ( v345 : SparkSession ) ( v5952 : v3341 => v185~2 ) : v185~2 =
+L242 v5953 ( v345 )
+L243 val v5922~2 = v5921 ( v345 )
+L245 val v5954 = v345 . conf . get ( v142 . m2541 )
+L250 val v5955 = if ( v5954 )
+L258 val v5934 = if ( v5954 )
+L259 v5955 . map {
+L267 v5949 ( v345 , v5950 = { spark => val v5929 = v5933 ( spark , v5922~2 , v5934 = if ( v5954 ) v5934 else None ) val v5917 = if ( v5954 ) { v5928 ( spark , v5929 , v5922~2 ) . copy ( v5956 = v5955 ) } else { v5928 ( spark , v5929 , v5922~2 ) } v5957 = Some ( v5952 ( v5917 ) ) Seq . empty } , v5934 = if ( v5954 ) v5934 else None )
+L287 private def v5953 [ v185~2 ] ( v345 : SparkSession ) ( v3904 : => v185~2 ) : v185~2 =
+L298 v447 ( v1094 = v179 , v652 = "n1109~2.n2302.n1341" , v63 = v5935 )
+L329 private [ v691 ] def v5958 ( v5959 : v1883 , v5960 : Seq [ v714~2 ] ) : v3891 =
+L339 v3891 ( v5961 , v5959 )
+L357 private [ v691 ] def v5962 ( v179 : v1797 , v63 : DataFrame , v3340 : v3341 , v3345 : v3346 ) : v3342 =
+L363 val v5963 = v63 . queryExecution . m367
+L364 v3342 ( v179 = v179 , v1913 = v5958 ( v5959 = v5963 , v5960 = v5963 . m1250 ) , v3340 = v3340 , v3343 = None , v3344 = true , v3345 = v3345 )

@@ -1,0 +1,11 @@
+language java
+L23 import org.apache.spark.sql.Dataset
+L24 import org.apache.spark.sql.Row
+L25 import org.apache.spark.sql.SparkSession
+L31 protected final SparkSession spark
+L33 public v341 ( SparkSession spark , v323 v324 , String v325 )
+L34 this . spark = spark
+L39 protected void v331 ( long v217 , Dataset < Row > v342 )
+L40 v332 ( v217 , v342 . collectAsList ( ) . get ( 0 ) . getLong ( 0 ) )
+L43 protected void v336 ( Dataset < Row > v342 , v343 < Row > v344 )
+L44 v342 . collectAsList ( ) . m143 ( v344 )

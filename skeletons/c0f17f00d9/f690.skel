@@ -1,0 +1,40 @@
+language java
+L27 import io.delta.tables.DeltaTable
+L29 import org.apache.spark.sql.*
+L30 import org.apache.spark.util.OTHER
+L35 import org.apache.spark.sql.delta.catalog.OTHER
+L36 import org.apache.spark.sql.internal.OTHER
+L39 private v2383 SparkSession spark
+L44 spark = v7916 ( )
+L46 spark . sessionState ( ) . conf ( ) . m1035 ( v777 . m380 ( ) . key ( ) , v779 . class . m3221 ( ) )
+L51 if ( spark != null )
+L52 spark . stop ( )
+L53 spark = null
+L59 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) ) , "n1269" , "n2479" )
+L61 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L63 Dataset < Row > v2804 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) ) , "n1270" , "n1688" )
+L66 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L75 v1285 . merge ( v2804 , sql`n1269 = n1270` ) . whenMatched ( ) . updateExpr ( v7931 ) . whenNotMatched ( ) . insertExpr ( v7932 ) . execute ( )
+L85 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L90 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) ) , "n1269" , "n2479" )
+L92 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L94 Dataset < Row > v2804 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) ) , "n1270" , "n1688" )
+L97 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L106 v1285 . merge ( v2804 , sql`n1269 = n1270` ) . whenMatched ( sql`n1269 = INT` ) . delete ( ) . whenMatched ( sql`n1270 = 1` ) . updateExpr ( v7931 ) . whenNotMatched ( sql`n1270 = INT` ) . insertExpr ( v7932 ) . execute ( )
+L117 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L122 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1269" , "n2479" )
+L124 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L126 Dataset < Row > v2804 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1270" , "n1688" )
+L129 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L138 v1285 . merge ( v2804 , functions . expr ( sql`n1269 = n1270` ) ) . whenMatched ( functions . expr ( sql`n1269 = INT` ) ) . delete ( ) . whenMatched ( functions . expr ( sql`n1270 = 1` ) ) . update ( v7931 ) . whenNotMatched ( functions . expr ( sql`n1270 = INT` ) ) . insert ( v7932 ) . execute ( )
+L149 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L154 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L156 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L158 Dataset < Row > v2804 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L162 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L163 v1285 . as ( "n17" ) . merge ( v2804 . as ( "n18" ) , functions . expr ( sql`n17 . n1171 = n18 . n1171` ) ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L171 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L174 private Dataset < Row > v7925 ( List < v7926~2 < v264 , v264 > > v63 , String v7928 , String v7929 )
+L177 return spark . createDataset ( v63 , v4783 ) . toDF ( v7928 , v7929 )
+L180 private Dataset < Row > v7925 ( List < v7926~2 < v264 , v264 > > v63 )
+L182 return spark . createDataset ( v63 , v4783 ) . toDF ( )

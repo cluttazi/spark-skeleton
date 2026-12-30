@@ -1,0 +1,117 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.schema.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.SparkConf
+L32 import org.apache.spark.sql.{AnalysisException,DataFrame,Dataset,Row}
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.internal.OTHER
+L35 import org.apache.spark.sql.streaming.Trigger
+L36 import org.apache.spark.sql.types.star
+L110 val v165 = v90 . m49 ( spark , v719 ( v1694 ) )
+L111 val v8570 = v540 . m3391 ( v165 . m64 . m53 . schema )
+L113 assert ( v8570 === v473 ( v8332 , v7596~2 , v10131 ) )
+L128 val v165 = v90 . m49 ( spark , v719 ( v1694 ) )
+L129 val v8570 = v540 . m3391 ( v165 . m64 . m53 . schema )
+L131 assert ( v8570 === v473 ( v8332 ) )
+L172 sql ( sql`INSERT INTO TEMPLATE ( n1686 , n1142 ) VALUES ( 1 , INT ) , ( INT , INT )` )
+L187 def v10132 ( v136 : Int , v100 : ( ) => Dataset [ _ ] ) : Unit =
+L210 val v91~2 = v90 . m49 ( spark , v719 ( v1694 ) ) . m223 . m10
+L212 val v10133 : Seq [ ( ) => Dataset [ _ ] ] = Seq ( ( ) => spark . table ( v1694 ) , ( ) => sql ( sql`SELECT * FROM TEMPLATE` ) , ( ) => sql ( sql`SELECT * FROM delta . `n9`` ) , ( ) => spark . read . format ( "delta" ) . load ( v91~2 ) , ( ) => spark . read . format ( "delta" ) . table ( v1694 ) , ( ) => spark . readStream . format ( "delta" ) . load ( v91~2 ) , ( ) => spark . readStream . format ( "delta" ) . table ( v1694 ) )
+L221 v10133 . m369 . foreach {
+L222 case ( v100 , v136 ) => v10132 ( v136 , v100 )
+L225 val v44 = spark . readStream . format ( "delta" ) . table ( v1694 ) . writeStream . trigger ( Trigger . Once ) . option ( "checkpointLocation" , v1911 . m83 ) . foreachBatch {
+L228 ( v9 : DataFrame , _ : Long ) =>
+L229 assert ( ! v3589 . m1807 ( v9 . schema ) )
+L233 v44 . processAllAvailable ( )
+L235 v44 . stop ( )
+L240 val v44 = spark . readStream . format ( "delta" ) . table ( v1694 ) . writeStream . trigger ( Trigger . Once ) . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) . start ( v1924 . m83 )
+L246 v44 . processAllAvailable ( )
+L248 v44 . stop ( )
+L250 val v90~2 = v90 . m49 ( spark , v1924 . m83 )
+L251 assert ( v90~2 . m64 . m65 >= 0 )
+L252 assert ( ! v3589 . m1807 ( v90~2 . m64 . schema ) )
+L273 val v91~2 = v1288 . m83
+L274 val v90~2 = v90 . m49 ( spark , v91~2 )
+L276 assert ( v3589 . m1807 ( v90~2 . m64 . schema ) )
+L277 val v10134 = v90~2 . m64 . m360 . m420
+L278 assert ( v10134 < v10135 . m420 )
+L279 v3904 ( v91~2 )
+L286 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , Row ( 1 , 1 , "n1081" ) : : Row ( INT , INT , "n1082" ) : : Row ( INT , INT , "n1737" ) : : v96 )
+L291 sql ( sql`INSERT INTO delta . `n9` VALUES ( INT , INT , "n1758" )` )
+L292 v718 ( sql ( sql`SELECT count ( DISTINCT n183 ) FROM delta . `n9`` ) , Row ( INT ) )
+L297 val v90~2 = v90 . m49 ( spark , v10136 )
+L298 val v4084 = v90~2 . m64 . m360
+L301 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMNS ( n1688 DOUBLE )` )
+L302 v90~2 . update ( )
+L303 assert ( v90~2 . m64 . m360 == v4084 )
+L304 assert ( ! v3589 . m1807 ( v90~2 . m64 . schema ) )
+L307 sql ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( "delta.minWriterVersion" = s650[digits] )` )
+L308 v90~2 . update ( )
+L309 assert ( v90~2 . m64 . m360 == v121 ( 1 , INT ) )
+L310 assert ( ! v3589 . m1807 ( v90~2 . m64 . schema ) )
+L323 sql ( sql`DESC n1149 TEMPLATE` ) . select ( "n1463" , "n1464" ) . as [ ( Int , Int ) ] . head ( )
+L337 assert ( v90 . m49 ( spark , v719 ( v1694 ) ) . m64 . m65 == 0 )
+L350 val v90~2 = v90 . m49 ( spark , v719 ( v1694 ) )
+L351 val v532~2 = v90~2 . update ( )
+L352 val v121~2 = v532~2 . m360
+L353 assert ( v10137 == ( 1 , INT ) || v121~2 . m1046 . contains ( v10135 ) )
+L355 assert ( v532~2 . m65 == 1 )
+L356 assert ( v10116 ( v532~2 , "n183" ) . isEmpty )
+L363 val v90~2 = v90 . m49 ( spark , v719 ( v1694 ) )
+L364 val v532~2 = v90~2 . update ( )
+L365 assert ( v3589 . m1807 ( v532~2 . m2422 ) === v10138 )
+L366 assert ( v10116 ( v532~2 , v946 = "n183" ) . m296 === v10138 )
+L415 val v90~2 = v90 . m49 ( spark , v719 ( v1694 ) )
+L418 assert ( v10116 ( v90~2 . update ( ) , v946 = "n183" ) . isEmpty )
+L422 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( 1 )` )
+L423 assert ( v10042 ( v90~2 . update ( ) , v946 = "n183" ) === v10139 )
+L443 assert ( v10116 ( v90~2 . update ( ) , v946 = "n183" ) . isEmpty )
+L446 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( - 1 )` )
+L447 assert ( v10042 ( v90~2 . update ( ) , v946 = "n183" ) === v10140 )
+L465 val v165 = v90 . m49 ( spark , v719 ( v1694 ) )
+L466 val v8570 = v540 . m3391 ( v165 . m64 . m53 . schema )
+L468 assert ( v8570 === v473 ( v8332 , v2063 , v2279 ) )
+L471 val v2427 = v758 [ org . apache . spark . SparkException ] ( sql ( sql`INSERT INTO TEMPLATE ( n1142 ) SELECT 1 UNION ALL SELECT INT` ) )
+L474 assert ( v2427 . m373 . contains ( s2801[letters,space] ) )
+L476 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) SELECT 1 UNION ALL SELECT INT` )
+L477 v718 ( sql ( sql`SELECT count ( DISTINCT n183 ) == count ( * ) FROM TEMPLATE` ) , Row ( true ) )
+L478 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) SELECT 1 UNION ALL SELECT INT` )
+L479 v718 ( sql ( sql`SELECT count ( DISTINCT n183 ) == count ( * ) FROM TEMPLATE` ) , Row ( true ) )
+L480 assert ( v10042 ( v165 . update ( ) , "n183" ) === ( v2063 + ( INT * v2279 ) ) )
+L491 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF INT` )
+L492 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( INT )` )
+L493 v718 ( sql ( sql`SELECT n183 , n1142 FROM TEMPLATE ORDER BY n1142 ASC` ) , Seq ( Row ( 0 , 0 ) , Row ( 1 , 1 ) , Row ( INT , INT ) , Row ( INT , INT ) ) )
+L504 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF INT` )
+L505 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( INT )` )
+L506 v718 ( sql ( sql`SELECT n183 , n1142 FROM TEMPLATE ORDER BY n1142 ASC` ) , Seq ( Row ( 0 , 0 ) , Row ( - 1 , 1 ) , Row ( - INT , INT ) , Row ( - INT , INT ) ) )
+L527 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( 1 ) , ( INT )` )
+L528 val v10141 = sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( )
+L530 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( INT ) , ( INT )` )
+L532 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 1` )
+L533 v718 ( sql ( sql`SELECT count ( DISTINCT n183 ) FROM TEMPLATE` ) , Row ( INT ) )
+L537 v718 ( sql ( sql`SELECT * FROM TEMPLATE` ) , v10141 )
+L542 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( INT ) , ( INT )` )
+L543 v718 ( sql ( sql`SELECT count ( DISTINCT n183 ) FROM TEMPLATE` ) , Row ( INT ) )
+L559 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( 1 ) , ( INT )` )
+L560 val v3469 = v90 . m49 ( spark , v719 ( v10142 ) ) . m64 . schema
+L566 val v1433 = v90 . m49 ( spark , v719 ( v1326 ) ) . m64 . schema
+L568 assert ( v1433 ( "n183" ) . m53 . getLong ( v2386 . m2310 ) == 1 )
+L569 assert ( v1433 ( "n183" ) . m53 . getLong ( v2386 . m2312 ) == 1 )
+L570 assert ( v3469 == v1433 )
+L572 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( 1 ) , ( INT )` )
+L573 v718 ( sql ( sql`SELECT count ( DISTINCT n183 ) FROM TEMPLATE` ) , Row ( INT ) )
+L590 Seq ( sql`CREATE TABLE` , s838[letters,space] , sql`CREATE OR REPLACE TABLE` ) . foreach {
+L599 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( INT )` )
+L600 v718 ( sql ( sql`SELECT n183 , n1142 , n3949 FROM TEMPLATE` ) , Row ( INT , INT , INT ) )
+L627 val v2427 = v758 [ v2145 ]
+L636 v1927 ( v2427 , "n3950" , s2802[digits,letters] , v1731 = Map ( "n3600" -> v3957 . m1132 ) )
+L649 val v2427 = v758 [ v3509 ]
+L653 v1927 ( v2427 , "n3951" , s2803[digits] , v1731 = Map . empty [ String , String ] )
+L661 val v2427 = v758 [ v3509 ]
+L664 v1927 ( v2427 , "n3952" , s2804[digits] , v1731 = Map . empty [ String , String ] )
+L667 val v3226~2 = v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , "n183" ) . dataType ( LongType ) . generatedAlwaysAs ( s2805[digits,letters,space] )
+L672 v3226~2 . generatedAlwaysAsIdentity ( ) . build ( )
+L676 v3226~2 . generatedByDefaultAsIdentity ( ) . build ( )

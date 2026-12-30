@@ -1,0 +1,12 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import io.delta.tables.DeltaTable
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.OTHER.OTHER
+L25 import org.apache.spark.sql.types.StructType
+L28 def v2923 ( spark : SparkSession , v719~2 : v719 , v494 : Option [ StructType ] , v176 : Option [ String ] ) : DeltaTable = v2856 ( spark )
+L35 v2303 . m375 ( spark )
+L36 if ( v2303 . m1155 ( spark . sessionState . m1156 , v719~2 ) )
+L37 DeltaTable . forName ( spark , v719~2 . m10 )
+L39 DeltaTable . forPath ( spark , v719~2 . m324 )

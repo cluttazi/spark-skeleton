@@ -1,0 +1,91 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L31 import org.apache.spark.{SparkConf,SparkContext}
+L32 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,SparkSession}
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.catalog.OTHER
+L35 import org.apache.spark.sql.functions.{lit,struct}
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.sql.types.{ArrayType,DoubleType,IntegerType,LongType,MapType,StringType,StructField,StructType}
+L38 import org.apache.spark.util.{OTHER,OTHER}
+L48 spark . conf . set ( v142 . m2934 . m71 , "true" )
+L72 implicit val v345 : SparkSession = spark
+L73 implicit val v9678 = spark . sqlContext
+L75 val v727 = v183 . toDF ( ) . toDF ( "n183" )
+L79 val v44 = v727 . writeStream . option ( "checkpointLocation" , v361 . m83 ) . format ( "delta" ) . toTable ( v144 )
+L84 v5684 ( v473 = v727 . schema . m1459 )
+L87 v44 . processAllAvailable ( )
+L88 v44 . stop ( )
+L90 val v1943 = v727 . withColumn ( "n1317" , ' v136 ) . writeStream . format ( "delta" ) . option ( "mergeSchema" , "true" ) . option ( "checkpointLocation" , v361 . m83 ) . toTable ( v144 )
+L98 v1943 . processAllAvailable ( )
+L100 v9679 ( v473 = v727 . schema . m1459 . add ( "n1317" , LongType ) )
+L102 spark . streams . m933 . foreach ( _ . stop ( ) )
+L111 implicit val v345 : SparkSession = spark
+L112 implicit val v9678 = spark . sqlContext
+L114 val v727 = v183 . toDF ( ) . toDF ( "n183" )
+L119 val v44 = v727 . writeStream . option ( "checkpointLocation" , v3067 ) . format ( "delta" ) . option ( "path" , v63 ) . toTable ( v144 )
+L125 v5684 ( v473 = v727 . schema . m1459 )
+L128 v44 . processAllAvailable ( )
+L129 v44 . stop ( )
+L131 val v1943 = v727 . withColumn ( "n1317" , ' v136 ) . writeStream . format ( "delta" ) . option ( "mergeSchema" , "true" ) . option ( "checkpointLocation" , v3067 ) . toTable ( v144 )
+L139 v1943 . processAllAvailable ( )
+L141 v9679 ( v473 = v727 . schema . add ( "n1317" , LongType ) . m1459 )
+L143 spark . streams . m933 . foreach ( _ . stop ( ) )
+L151 implicit val v345 : SparkSession = spark
+L152 implicit val v9678 = spark . sqlContext
+L154 val v727 = v183 . toDF ( ) . toDF ( "n183" )
+L160 spark . range ( INT ) . write . format ( "delta" ) . save ( v63 )
+L162 val v44 = v727 . writeStream . option ( "checkpointLocation" , v3067 ) . format ( "delta" ) . option ( "path" , v63 ) . toTable ( v144 )
+L168 v9679 ( v473 = v727 . schema . m1459 )
+L171 v44 . processAllAvailable ( )
+L172 v44 . stop ( )
+L174 val v1943 = v727 . withColumn ( "n1317" , ' v136 ) . writeStream . format ( "delta" ) . option ( "mergeSchema" , "true" ) . option ( "checkpointLocation" , v3067 ) . toTable ( v144 )
+L182 v1943 . processAllAvailable ( )
+L184 v9679 ( v473 = v727 . schema . add ( "n1317" , LongType ) . m1459 )
+L186 spark . streams . m933 . foreach ( _ . stop ( ) )
+L196 v1117 ( sql`CONVERT TO DELTA WITH n1784 n1877` )
+L198 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1317" , ' v136 )
+L199 v9 . writeTo ( v144 ) . partitionedBy ( ' v1536 ) . using ( "parquet" ) . create ( )
+L213 sql ( sql`CONVERT TO DELTA TEMPLATE PARTITIONED BY ( n1083 DOUBLE )` )
+L222 v9 . writeTo ( v144 ) . using ( "delta" ) . replace ( )
+L240 v718 ( spark . table ( v144 ) , v9 )
+L242 val v210 = spark . range ( INT ) . withColumn ( "n1317" , ' v136 )
+L244 v210 . writeTo ( v144 ) . using ( "delta" ) . replace ( )
+L255 v718 ( spark . table ( v144 ) , v210 )
+L261 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1317" , ' v136 )
+L262 v9 . writeTo ( v144 ) . partitionedBy ( ' v1536 ) . using ( "delta" ) . create ( )
+L274 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMNS ( n1685 BIGINT )` )
+L284 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1317" , ' v136 )
+L285 v9 . writeTo ( v144 ) . partitionedBy ( ' v1536 ) . using ( "parquet" ) . create ( )
+L299 sql ( sql`CONVERT TO DELTA TEMPLATE PARTITIONED BY ( n1083 DOUBLE )` )
+L307 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMNS ( n1685 BIGINT )` )
+L325 v718 ( spark . table ( v144 ) , spark . range ( INT ) . withColumn ( "n1317" , ' v136 ) . withColumn ( "n1083" , ' v136 / INT ) . withColumn ( "n1685" , lit ( null ) ) )
+L342 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L364 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L390 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L416 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L442 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA PARTITIONED BY ( n1083 )` )
+L459 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA PARTITIONED BY ( n1083 )` )
+L469 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L477 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L488 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L499 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L513 val v9680 = spark . sessionState . catalog . m2940 . getTable ( "n1180" , v165 )
+L514 assert ( v9680 . schema . isEmpty , s2598[letters,space,quote] )
+L515 assert ( v9680 . m1550 === v9681 )
+L517 assert ( v9680 . m284 . get ( v35 ) === Some ( v36 ) , s2599[letters,space,edge,quote] + s803[letters,space] )
+L521 assert ( v9680 . properties ( v5658~2 . m3613 ) === v9682 )
+L524 v718 ( spark . table ( v165 ) , v96 )
+L529 val v9 = spark . range ( INT ) . toDF ( "n183" )
+L530 v9 . writeTo ( v144 ) . using ( "delta" ) . create ( )
+L536 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( n3837 . n1171 = 1 , n2449 . n1171 = INT )` )
+L539 v9679 ( v473 = v9 . schema . m1459 , v8713 = Map ( "n3837.n1171" -> s663[digits] , "n2449.n1171" -> s786[digits] ) ++ v9683 )
+L552 sql ( sql`ALTER TABLE TEMPLATE UNSET TBLPROPERTIES ( n2449 . n1171 )` )
+L553 v9679 ( v473 = v9 . schema . m1459 , v8713 = Map ( "n3837.n1171" -> s663[digits] , "n2449.n1171" -> s786[digits] ) ++ v9683 )
+L565 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( n186 . n1753 . n1171 = INT )` )
+L566 v9679 ( v473 = v9 . schema . m1459 , v8713 = Map ( "n3837.n1171" -> s663[digits] , "n186.n1753.n1171" -> s950[digits] ) ++ v9684 ( v532~2 ) )
+L582 v1117 ( sql`ALTER TABLE n3838 UPDATE n1439 n301` )

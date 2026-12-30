@@ -1,0 +1,29 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L25 import org.apache.spark.sql.AnalysisException
+L74 val v90~2 = v90 . m49 ( spark , v91~2 )
+L76 assert ( v10046 ( v90~2 . m64 . m53 . schema ) )
+L77 assert ( ! v10047 ( v90~2 . m64 . m360 , v90~2 . m64 . m53 ) )
+L87 spark . sql ( sql`CREATE TABLE n3920 ( | n1100 INT , | n1101 INT | ) USING DELTA | n1148 s14[letters] |` . m32 )
+L102 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , spark . read . format ( "delta" ) . load ( v10048 ) )
+L112 sql ( sql`INSERT INTO delta . `n9` VALUES ( 1 , INT )` )
+L115 sql ( sql`INSERT INTO delta . `n9` ( n1101 , n1100 ) VALUES ( INT , 1 )` )
+L118 sql ( sql`INSERT OVERWRITE delta . `n9` VALUES ( 1 , INT )` )
+L121 sql ( sql`INSERT OVERWRITE delta . `n9` ( n1101 , n1100 ) VALUES ( INT , 1 )` )
+L125 Seq ( 1 ) . toDF ( "n1100" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L128 Seq ( 1 -> INT ) . toDF ( "n1100" , "n1101" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L132 Seq ( INT ) . toDF ( "n1100" ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v92 )
+L140 val v90~2 = v90 . m49 ( spark , v91~2 )
+L141 val v4084 = v90~2 . m64 . m360
+L142 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMNS ( n1621 INT )` )
+L143 v90~2 . update ( )
+L145 assert ( ! v10046 ( v90~2 . m64 . m53 . schema ) )
+L146 assert ( v90~2 . m64 . m360 == v4084 )
+L147 assert ( ! v10047 ( v90~2 . m64 . m360 , v90~2 . m64 . m53 ) )
+L153 val v90~2 = v90 . m49 ( spark , v91~2 )
+L154 sql ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( "delta.minWriterVersion" = s650[digits] )` )
+L155 v90~2 . update ( )
+L157 assert ( ! v10046 ( v90~2 . m64 . m53 . schema ) )
+L158 assert ( v90~2 . m64 . m360 == v121 ( 1 , INT ) )
+L159 assert ( ! v10047 ( v90~2 . m64 . m360 , v90~2 . m64 . m53 ) )

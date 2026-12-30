@@ -1,0 +1,8 @@
+language scala
+L24 import org.apache.spark.sql.functions.{col=>OTHER}
+L30 spark . range ( INT ) . withColumn ( "n1516" , v1396 ( "n183" ) % INT ) . withColumn ( "n1085" , v1396 ( "n183" ) % INT ) . withColumn ( "n1075" , v1396 ( "n183" ) ) . withColumn ( "n1076" , v1396 ( "n183" ) ) . drop ( "n183" ) . write . format ( "delta" ) . partitionBy ( "n1516" , "n1085" ) . save ( v91~2 )
+L46 spark . sql ( sql`CREATE TABLE delta . `n9` ( n1100 LONG , n1101 STRING , n1615 STRING , n1616 LONG ) | USING DELTA PARTITIONED BY ( n1615 , n1616 ) | TBLPROPERTIES ( | "delta.columnMapping.mode" = s14[letters] ) |` . m32 )
+L53 spark . sql ( sql`INSERT INTO delta . `n9` VALUES ( TEMPLATE , s14[letters] , s14[letters] , TEMPLATE )` )
+L139 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n1516 = 0` )
+L140 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n1516 = 1 AND n1085 = 0` )
+L141 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n1516 = 1 AND n1085 = 1 AND n1075 < INT` )

@@ -1,0 +1,11 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.implicits.star
+L53 v8844 ( s2079[letters,space] , Seq ( v94 ( "n510" , Map . empty , 0 , 0 , true ) ) . toDF ( spark ) )
+L54 v8844 ( s2080[letters,space] , Seq ( v94 ( "n510" , Map . empty , 0 , 0 , true ) ) . toDS ( spark ) )
+L55 v8844 ( s2081[letters,space] , Seq ( "n510" ) . toDF ( spark ) )
+L56 v8844 ( s2082[letters,space] , Seq ( "n510" ) . toDF ( spark , "n1111" ) )
+L57 v8844 ( s2083[letters,space] , Seq ( 1 ) . toDF ( spark ) )
+L58 v8844 ( s2084[letters,space] , Seq ( 1 ) . toDF ( spark , "n1150~2" ) )

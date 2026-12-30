@@ -1,0 +1,154 @@
+language scala
+L29 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L36 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L42 import org.apache.spark.{SparkException,TaskContext}
+L43 import org.apache.spark.internal.{OTHER,OTHER}
+L44 import org.apache.spark.paths.OTHER
+L45 import org.apache.spark.sql.{DataFrame,SparkSession}
+L46 import org.apache.spark.sql.OTHER.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L48 import org.apache.spark.sql.OTHER.expressions.OTHER
+L49 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L50 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L51 import org.apache.spark.sql.OTHER.OTHER
+L52 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L53 import org.apache.spark.sql.functions.{col,hash,struct}
+L54 import org.apache.spark.sql.types.StructType
+L55 import org.apache.spark.util.OTHER
+L57 private [ v3016 ] case class v5082 ( v131 : String , v5083 : Long , v4817~2 : v4817 )
+L71 private [ v3016 ] case class v5084 ( v4811 : v4811~2 , v4804 : Option [ v4790 ] )
+L81 def v5085 ( spark : SparkSession , v897 : v532 , v1405 : Long , v5086 : v121 , v5087 : Metadata , v4860 : Long , v2022 : String ) : v4021 =
+L92 val v5088 = spark . sessionState . conf . getConf ( v142 . m2183 )
+L105 val ( v5089 , v5090 ) = v5091 ( spark = spark , v90~2 = v90~2 , v5086 = v5086 , v5057 = v5092 , v3145 = v897 . m1470 , v906 = v897 . m649 )
+L112 v5093 ( spark = spark , v90~2 = v90~2 , v897 = v897 , v451 = v451 , v122 = v5087 , v121~2 = v5086 , v5088 = v5088 , v5092 = v5092 , v4860 = v4860 , v5094 = v5094 )
+L150 val v4811 = v5089 . m1918
+L151 val v5095 = v5090 . m2184
+L152 val v2082 = v2082~2 ( v365 = v5092 , v4811 = v4811 , v121~2 = v5086 , v122~3 = v5087 , v906 = v5095 . m2185 , v3145 = v5095 . m2186 , v5028 = v5095 . m2187 )
+L160 val v5096 = v5097 ( v2022 = v2022 , v5098 = false , v5099 = v5099 , v4811 = v4811 , v5100 = v5089 . m2188 , v5101 = v5089 . m2189 , v4284 = v5089 . m2149 . m1437 , v5102 = v5095 . m2190 , v5103 = v5095 . m2191 , v5104 = None ) . m2192 ( v5095 , v5090 . m2193 )
+L172 v4021 ( v3027 = v5092 , v2082 = v2082 , v2949 = v5089 . m2149 , v4347 = true , v5105 = v5096 )
+L190 private [ v3016 ] def v5106 ( spark : SparkSession , v90~2 : v90 , v5086 : v121 , v3027 : Long , v5107 : Seq [ v3136 ] , v5108 : Seq [ v906~2 ] , v5052 : v5039 = v5039 . m2171 )
+L199 v5109 . m2194 ( spark = spark , v90~2 = v90~2 , v121~2 = v5086 , v5057 = v3027 , v3145 = v5107 , v906 = v5108 , v5052 = v5052 )
+L209 private [ v3016 ] case class v5110 ( v5111 : v5112 , v5113 : Long )
+L236 private [ v3016 ] def v5091 [ v185~2 ] ( spark : SparkSession , v90~2 : v90 , v5086 : v121 , v5057 : Long , v3145 : Seq [ v3136 ] , v906 : Seq [ v906~2 ] , v5052 : v5039 = v5039 . m2171 ) ( v5114 : => v185~2 ) : ( v185~2 , v5110 ) =
+L247 val v5111 = v5106 ( spark = spark , v90~2 = v90~2 , v5086 = v5086 , v3027 = v5057 , v5107 = v3145 , v5108 = v906 , v5052 = v5052 )
+L255 v5110 ( v5111 , v4241 . m222 ( v480 . m1226 ( ) - v4888 ) )
+L260 val v2 = spark . sessionState . conf
+L263 val v5115 = v2 . getConf ( v142 . m2195 ) && v5109 . m2196 ( spark , v5086 , v3145 , v906 , v5052 ) && v5116 ( v90~2 , v5117 = v3025 . m2197 , v365 = v5057 , v5118 = "n1597" )
+L272 v5119 ( spark , v5120 = v5115 ) ( v5121 = v5122 ( ) ) ( v5123 = v5124 ( ) )
+L283 private [ v3016 ] def v5119 [ v185~2 , v4~2 ] ( spark : SparkSession , v5120 : Boolean ) ( v5121 : => v4~2 ) ( v5123 : => v185~2 ) : ( v185~2 , v4~2 ) =
+L297 val v5125 = spark . m1217 {
+L305 v5125 . get ( v2950 . m1401 )
+L418 case v3016 : v3006 => Some ( v3016 . m1403 . m1918 )
+L435 private case class v5126 ( v4811 : v4811~2 , v2949 : v2948 , v5100 : Long , v5101 : Long )
+L448 private def v5093 ( spark : SparkSession , v90~2 : v90 , v897 : v532 , v451 : v149 , v122 : Metadata , v121~2 : v121 , v5088 : Int , v5092 : Long , v4860 : Long , v5094 : Long ) : v5126 =
+L459 v119 ( v5088 > 0 , s1498[letters,space] )
+L465 val v5127 = math . max ( 1 , math . ceil ( v1659 . m1458 / v5088 ) . m35 )
+L471 val v5128 = v897 . m328 . toDF ( ) . repartition ( v5127 , col ( "n1131" ) )
+L474 val v5129 = v5130 ( spark = spark , v451 = v451 , v308 = v308 , v5131 = v5131 , v5128 = v5128 , v122 = v122 , v121~2 = v121~2 , v5127 = v5127 , v5132 = v5132 , v5133 = v897 . m2198 . isEmpty )
+L485 v5129 match
+L491 val v4811 = v4811~2 ( v91~2 = v5134 . m332 , v3036 = v5134 . m2123 , v365 = v5092 , v5135 = false , v5136 = v5092 , v4810 = 0 , v4880 = v5134 . m2199 )
+L499 v5126 ( v4811 , v2949 = new v2948 ( v4284 = Seq . empty , v4804 = None ) , v5100 = v5134 . m2200 . m2201 . m317 , v5101 = v5134 . m2200 . m2202 . m317 )
+L506 val v5084~2 = v5137 ( spark = spark , v102 = v102 , v451 = v451 , v308 = v308 , v122 = v122 , v121~2 = v121~2 , v138 = v5129 . map ( _ . m62 ) , v365 = v5092 )
+L515 val v4811 = v4811~2 ( v91~2 = v5084~2 . m1918 . m76 , v3036 = v5084~2 . m1918 . m251 , v365 = v5092 , v5135 = false , v5136 = v5092 , v4810 = v5129 . m33 . m317 , v4880 = v5129 . m33 . m317 )
+L523 v5126 ( v4811 , v2949 = new v2948 ( v5129 , v5084~2 . m2203 ) , v5100 = 0 , v5101 = 0 )
+L532 private def v5130 ( spark : SparkSession , v451 : v149 , v308 : v91 , v5131 : v91 , v5128 : DataFrame , v122 : Metadata , v121~2 : v121 , v5127 : Int , v5132 : v5132~2 , v5133 : Boolean ) : Seq [ v4803 ] =
+L543 import org.apache.spark.sql.delta.implicits.star
+L544 val v5138 = v5128 . as [ v94 ]
+L548 val v5139 = v5140 ( )
+L555 val v5141 = v5138 . mapPartitions {
+L561 v4892 . m2204 ( v5142 , v5139 , v5143 ) . m62
+L564 val v5144 = v4896 . m2205 ( v5141 . toDF ( ) , v122 . m272 )
+L565 val v5145 = v4897 . m2205 ( v5144 , v122 , v121~2 )
+L567 val v5146 = v5145 . schema . fieldIndex ( "n2204" )
+L568 val v5147 = v5145 . schema . fieldIndex ( "n2197" )
+L569 val v5148 = v5145 . schema ( sql`n2197` ) . m211 . m212 [ StructType ]
+L570 val v5149 = v5148 . fieldIndex ( "n2211" )
+L571 val ( v3069 , v3070 ) =
+L574 val v100 = v1014 . m1460 ( spark , v3071 , Map . empty , v88 )
+L575 ( v100 , new v3072 ( v3071 . m643 ) )
+L578 val v2920 = v5145 . queryExecution
+L579 v2922 . m1392 ( v2920 , Some ( s1499[letters,space] ) )
+L580 v2920 . m1237 . execute ( ) . mapPartitions {
+L585 val v2 = v3070 . m724
+L593 v5150 + = v139 . getLong ( v5146 )
+L594 val v4817~2 = v139 . getStruct ( v5147 , v5148 . m24 )
+L595 v119 ( ! v4817~2 . isNullAt ( v5149 ) , s1500[letters,space,edge] + s1501[letters] )
+L598 v5151 = v1143 . min ( v5151 , v4817~2 . getLong ( v5149 ) )
+L602 val v3077 = v2979 . m2179 ( v2 = v2 , v3069 = v3069 , v88 = v88 , v3075 = v5152 , v2980 = v5152 , v2981 = false , v402 = TaskContext . getPartitionId ( ) , v3079 = v5127 , v138 = v5153 )
+L616 val ( v4817~2 , v5154 ) = v5155 ( v5156 = v5157 , v5158 = v5159 ( v5160 , v5150 ) , v5161 = v5157 , v5162 = v5157 , v5163 = v5157 , v5151 = v5151 , v5132 = v5132 )
+L624 v110 . m1425~2 ( v4803 ( v131 = v3023 . m2206 ( v5164 . m155 . m10 , v5152 . m10 ) , v5165 = v4795 . m2162 , v4817~2 = v4817~2 , v5083 = v5160 , v5166 = v3077 . m24 , v5167 = v5154 ) )
+L638 private def v5168 ( v3077 : Int ) : v4817 = v4817 ( v3077 = v3077 , v5169 = None , v5170 = None , v5171 = None , v5172 = None , v5173 = None , v5174 = None , v5175 = None )
+L649 private [ v3016 ] def v5176 ( ) = v5168 ( v4817 . m2111 . m2139 )
+L650 private [ v3016 ] def v5140 ( ) = v5168 ( v4817 . m2111 . m2207 )
+L651 private [ v3016 ] def v5177 ( ) = v5168 ( v4817 . m2111 . m2208 )
+L652 private [ v3016 ] def v5178 ( ) = v5168 ( v4817 . m2111 . m2209 )
+L653 private [ v3016 ] def v5179 ( ) = v5168 ( v4817 . m2111 . m2210 )
+L689 def v5180 ( v131 : String , v138 : Long , v4817~2 : v4817 ) : Unit =
+L690 if ( v4817~2 . m2211 . isEmpty )
+L694 if ( v4817 . m2111 . m2112 . contains ( v4817~2 . m2111~2 ) )
+L695 v4817~2 . m2212 . foreach {
+L699 v4817~2 . m2111~2 match
+L723 v4947 =>
+L724 val v5181 = v5182 ( v5183 . m26 ) . m2213 ( v2389 ( v4947 . schema ) ) . m2214 ( )
+L726 v4947 . m2107 . foreach {
+L727 val v429 = v5181 ( v139 )
+L728 v5180 ( v429 . m332 , v429 . m2199 , v429 . m2122 )
+L731 v429 =>
+L732 v5180 ( v429 . m332 , v429 . m2199 , v429 . m2122 )
+L753 val v4817~2 = v5168 ( v4817 . m2111 . m2139 ) . copy ( v5169 = Some ( v5132 . m262 ) , v5171 = Some ( v5132 . m2215 ) , v5172 = Some ( v5132 . m2215 ) , v5173 = Some ( v5132 . m2216 ) )
+L770 ( v4817~2 , v5154 )
+L781 val v5184 = v5185 . m2122 . copy ( v3077 = v4817 . m2111 . m2209 , v5169 = Some ( v4860 ) , v5174 = None , v5175 = None )
+L788 ( v5184 , v5185 . m2200 )
+L797 val v5184 = v5185 . m2122 . copy ( v3077 = v4817 . m2111 . m2207 , v5174 = None , v5175 = None )
+L803 ( v5184 , v5185 . m2200 )
+L846 val v3077 = if ( v5186 == 0 ) v4817 . m2111 . m2209 else v4817 . m2111 . m2208
+L847 val v5184 = v5185 . m2122 . copy ( v3077 = v3077 , v5169 = if ( v3077 == v4817 . m2111 . m2209 ) Some ( v4860 ) else v5185 . m2122 . m2217 , v5170 = Some ( v4860 ) , v5174 = v5187 ( v5188 ) , v5175 = v5187 ( v5189 ) )
+L860 ( v5184 , v5154 )
+L867 private [ v3016 ] def v5190 ( spark : SparkSession , v102 : v2168 , v451 : v149 , v308 : v91 , v5131 : v91 , v122 : Metadata , v121~2 : v121 , v5132 : v5132~2 , v4840 : Seq [ v4892 ] , v5191 : Option [ v4790 ] = None ) : v4803 =
+L879 val ( v4817~2 , v5154 ) = v5155 ( v5132 , v4840 , v5191 )
+L882 val v5064 = v5192 ( spark , v451 , v5152 , v122 , v121~2 , v4840 . map ( _ . m62 ) , v5193 = v5191 . map { v4947 => v2317 . m1158 ( spark , v3898 ( v2389 ( v4947 . schema ) , v4947 . m2107 ) ) } )
+L887 val v5194 = v5064 . m251 . m18 ( v102 . m1668 ( v5152 ) . m1464 )
+L890 v4803 ( v131 = v3023 . m2206 ( v308 . m10 , v5152 . m10 ) , v5165 = v4795 . m2162 , v4817~2 = v4817~2 , v5083 = v5154 . m2218 , v5166 = v5194 , v5167 = v5154 )
+L905 private [ v3016 ] def v5137 ( spark : SparkSession , v102 : v2168 , v451 : v149 , v308 : v91 , v122 : Metadata , v121~2 : v121 , v138 : Seq [ v4795 ] , v365 : Long , v5193 : Option [ DataFrame ] = None , v5195 : Int = 0 ) : v5084 =
+L917 val v5064 = v5192 ( spark , v451 , v4818 , v122 , v121~2 , v138 , v5193 = v5193 , v5196 = v3023 . m2142 ( spark , v138 . m33 . m317 + v5195 ) )
+L921 val v5194 = v5064 . m251 . m18 ( v102 . m1668 ( v4818 ) . m1464 )
+L922 v5084 ( v4811 = v4811~2 ( v91~2 = v3023 . m2206 ( v308 . m10 , v4818 . m10 ) , v3036 = v5194 , v365 = v365 ) , v4804 = v5064 . m2219 )
+L962 private [ v3016 ] def v5192 ( spark : SparkSession , v451 : v149 , v2980 : v91 , v122 : Metadata , v121~2 : v121 , v138 : Seq [ v4795 ] , v5193 : Option [ DataFrame ] = None , v5196 : Boolean = false ) : v5197 =
+L971 import org.apache.spark.sql.delta.implicits.star
+L972 val v4895 = v4896 . m2205 ( spark . createDataset ( v138 ) . toDF ( ) , v122 . m272 )
+L974 val v4947 = v4897 . m2205 ( v4895 , v122 , v121~2 )
+L975 val v9 = v5193 . map ( v4947 . unionByName ( _ ) ) . m18 ( v4947 )
+L977 val v5198 = spark . sessionState . conf . getConf ( v142 . m2220 )
+L979 val v5199 = if ( v5198 || v5196 ) v5200 ( v9 , v5201 = v5196 ) else None
+L981 val v5194 = v5199 match
+L982 case Some ( v5202 ) if v5198 =>
+L983 v5203 ( spark , v451 , v2980 , v4824 , ( ) => v5202 . m2145~2 . m341 )
+L986 v2979 . m2221 ( spark = spark , v9 = v5199 . map ( v2317 . m1158 ( spark , _ ) ) . m18 ( v9 ) , v2980 = v2980 , v451 = v451 , v2981 = false , v3113 = Some ( v4824 ) , v1014 = new v4819 )
+L996 v5197 ( v5204 = if ( v5196 ) { v5199 . map ( v5202 => v4790 ( v5202 . m2145~2 , v4824 ) ) } else { None } , v3036 = v5194 )
+L1009 private def v5200 ( v9 : DataFrame , v5201 : Boolean ) : Option [ v3898 ] =
+L1010 val v5205 = v3023 . m2146 ( v9 . queryExecution . m367 )
+L1011 v4289 ( v5205 . m47 [ v3898 ] , v1000 = "n2212" , v1593 = s1502[letters,space,backslash] )
+L1015 v5205 match
+L1043 private def v5203 ( spark : SparkSession , v451 : v149 , v91~2 : v91 , v88 : StructType , v138 : ( ) => v110 [ v2446 ] ) : Option [ Long ] =
+L1050 val v3069 = new v4819 ( ) . m1460 ( spark , v3071 , Map . empty , v88 )
+L1054 var v5064 = false
+L1055 while ( ! v5064 )
+L1057 val v2 = new v5206 ( v3071 . m643 )
+L1058 v2 . set ( "n2213.n2214.n183" , v5207 . m98~2 . m10 )
+L1059 v2 . set ( "n2213.n2215.n183" , v5207 . m2222 . m10 )
+L1060 v2 . set ( "n2213.n2215.n2216.n183" , v5207 . m10 )
+L1061 v2 . m2223 ( "n2213.n2215.n2217" , false )
+L1062 v2 . m2224 ( "n2213.n2215.n1657" , 0 )
+L1063 val v239 = new v5208 ( v2 , v5207 )
+L1067 val v317 = v3069 . m148 ( v91~2 . m10 , v88 , v239 )
+L1068 v3116 = Some ( v317 )
+L1069 v138 ( ) . foreach ( v317 . write )
+L1070 v317 . close ( )
+L1071 v5064 = true
+L1080 v3116 . foreach ( v317 => v5209 ( v317 . close ( ) ) )

@@ -1,0 +1,27 @@
+language scala
+L25 import org.apache.spark.internal.OTHER
+L26 import org.apache.spark.sql.SparkSession
+L27 import org.apache.spark.sql.OTHER.catalog.OTHER
+L28 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table}
+L29 import org.apache.spark.sql.delta.OTHER
+L30 import org.apache.spark.sql.delta.catalog.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.util.OTHER
+L36 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L37 import org.apache.spark.sql.util.OTHER
+L64 override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit =
+L67 if ( ! spark . sessionState . conf . getConf ( v142 . m2941 ) )
+L76 v7097 ( spark , v3391 , v84 )
+L79 private def v7097 ( spark : SparkSession , v3391 : v446~2 , v84 : v677 ) : Unit =
+L93 implicit val v7098 : v7099 = v7100 . m2936 ( spark )
+L101 val v3427 = v7100 . m2942 ( spark , v5394 )
+L102 v5391 . m2943 ( v5394 , v3427 , v7100 . m2944 ) . foreach {
+L134 private def v7101 ( spark : SparkSession ) : v7099 = v18
+L137 val v7102 = spark . sessionState . conf . getConf ( v142 . m2945 )
+L139 v7103 = v7099 . m2946 ( v4655 . m2062 ( s1649[letters] , v7102 ) )
+L168 private [ v1688 ] def v7104 ( spark : SparkSession , v5394 : String ) : v2388 =
+L171 val v3427 = spark . conf . m1 . m341 . collect {
+L174 new v2388 ( v3427 . m166 )

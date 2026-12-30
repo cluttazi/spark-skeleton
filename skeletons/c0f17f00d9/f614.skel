@@ -1,0 +1,52 @@
+language scala
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.schema.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.storage.OTHER
+L29 import org.apache.spark.sql.delta.storage.OTHER.star
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L32 import org.apache.spark.internal.{OTHER,OTHER}
+L33 import org.apache.spark.sql.SparkSession
+L34 import org.apache.spark.sql.OTHER.streaming.OTHER
+L35 import org.apache.spark.sql.types.StructType
+L138 private def v7486 ( v7487 : Option [ Metadata ] , v7488 : Option [ v121 ] , v7489 : Long ) : Boolean =
+L142 v1739 . m3067 ( v7487 , v7488 , v7489 , v7490 , v7491 , v7436 . m53 , spark )
+L160 if ( v7492 && v7486 ( v7487 , v7488 , v365 ) )
+L249 if ( v7493 . index == v1754 . m3068 && v7486 ( v7494 ( v7448 , v7493 . m946 ) , v7495 ( v7448 , v7493 . m946 ) , v7493 . m946 ) )
+L296 if ( v7486 ( Some ( v122 ) , Some ( v121~2 ) , v365 ) || v7496 )
+L347 if ( v7486 ( v7497 , v7498 , v365 ) )
+L612 private def v7499 ( spark : SparkSession , v1433 : StructType , v3469 : StructType ) : Option [ v7500 ] =
+L626 val v7501 = if ( v6475 ( spark ) && ! v7502 ( spark ) )
+L629 v7503 ( v7504 , v7505 , v7501 )
+L636 private def v7506 ( spark : SparkSession , v1938 : v7500 , v1729 : v1742 , v7507 : Int , v7508 : Long ) : Boolean =
+L644 def v7021 ( v140 : String ) : Option [ String ] = Option ( spark . sessionState . conf . m1037 ( v140 , null ) ) . map ( _ . m563 ( v1145 . m564 ) )
+L652 v7509 . exists ( v1088 => v7021 ( v1088 . m3 ) . contains ( v1088 . m4 ) )
+L659 val v7510 = v1938 . m3069 && ! v7511 ( v1729 . m3070 ) && ! v7512 ( v7513 ) && ! v7512 ( v7514 )
+L663 val v7515 = v1938 . m3071 && ! v7511 ( v1729 . m3072 ) && ! v7512 ( v7516 ) && ! v7512 ( v7514 )
+L667 val v7517 = v1938 . m3073 && ! v7511 ( v1729 . m3074 ) && ! v7512 ( v7518 )
+L671 ! v7510 && ! v7515 && ! v7517
+L683 def v6475 ( spark : SparkSession ) : Boolean =
+L684 spark . sessionState . conf . getConf ( v142 . m3075 )
+L691 def v7502 ( spark : SparkSession ) : Boolean = spark . sessionState . conf . getConf ( v142 . m3076 )
+L743 def v7486 ( v7487 : Option [ v2781 ] , v7488 : Option [ v2780 ] , v7489 : Long , v7490 : Option [ v2510 ] , v7491 : v2780 , v7519 : v2781 , spark : SparkSession ) : Boolean =
+L756 v7520 ( v604 . schema , v7519 . schema , spark ) || v604 . m272 != v7519 . m272 || v604 . m1193 . m42 ( _ . m20 ( s1668[letters] ) ) . m15 != v7519 . m1193 . m42 ( _ . m20 ( s1668[letters] ) ) . m15
+L768 private def v7520 ( v1433 : StructType , v7435 : StructType , spark : SparkSession ) : Boolean =
+L772 if ( spark . conf . get ( v142 . m3077 ) )
+L773 v1811 . m981 ( spark , v1433 ) != v1811 . m981 ( spark , v7435 )
+L787 def v7521 ( spark : SparkSession , v5594 : v693 , v1731 : Map [ String , String ] , v1740 : Option [ String ] = None , v1817 : Option [ Long => v3540 [ v3538 ] ] = None )
+L794 v1818 . m1592 ( spark , v1731 ) . map {
+L795 if ( ! spark . sessionState . conf . getConf ( v142 . m1620 ) )
+L799 v2511 . create ( spark , v131 , v5594 . m53 . m78 , v5594 . m223 . m10 , v1731 , v1740 , v7522 = v1817 . m296 && spark . sessionState . conf . getConf ( v142 . m3078 ) , v7523 = v1817 . map { v7524 => v2083 => v7525 ( spark , v2083 , v7524 ( v2083 . m1241 ) ) } )
+L821 private [ v2669 ] def v7525 ( spark : SparkSession , v3262 : v2510 , v7526 : v3540 [ v3538 ] ) : Option [ v2510 ] =
+L833 v1741 . m3025 ( spark , v3514 ) . m1649 {
+L916 protected [ v2669 ] def v7527 ( spark : SparkSession , v1731 : Map [ String , String ] , v910 : String , v1167 : v2510 , v7528 : v2510 ) : Unit =
+L922 val v1729 = new v1742 ( v1731 , spark . sessionState . conf )
+L934 v7529 ( spark , v7528 = v7528 . m939 , v1167 = v1167 . m939 , v7530 )
+L941 v7499 ( spark , v1167 . m939 , v7528 . m939 ) . foreach {
+L943 if ( ! v7506 ( spark , v1938 , v1729 , v7507 , v7530 ) )
+L962 private def v7529 ( spark : SparkSession , v7528 : StructType , v1167 : StructType , v7530 : Long ) : Unit =
+L967 if ( v7502 ( spark ) ) return
+L969 val v3528 = ! v608 . m1631 ( v2275 = v540 . m3079 ( v7528 ) , v796 = v540 . m3079 ( v1167 ) , v6603 = true , v3592 = true , v3571 = if ( v6475 ( spark ) ) v3571~2 . m3080 else v3571~2 . m3081 )
+L982 if ( v3528 )

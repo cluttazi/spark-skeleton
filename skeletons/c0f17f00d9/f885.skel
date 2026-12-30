@@ -1,0 +1,234 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.merge.{OTHER,OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.util.OTHER
+L34 import org.apache.spark.{SparkConf,SparkException}
+L35 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L36 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L38 import org.apache.spark.sql.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.functions.star
+L40 import org.apache.spark.sql.internal.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER
+L42 import org.apache.spark.sql.types.star
+L43 import org.apache.spark.storage.StorageLevel
+L44 import org.apache.spark.util.OTHER
+L56 spark . conf . set ( v142 . m2820 . m71 , "all" )
+L62 val v8895 = spark . conf . get ( v142 . m2821 )
+L70 val v5729~2 = spark . range ( INT ) . toDF ( "n183" )
+L71 v5729~2 . write . format ( "delta" ) . saveAsTable ( v1694 )
+L81 case ( v8897 , v200 ) =>
+L82 if ( v200 . m19 == "n2394" )
+L101 if ( v200 . m2829 )
+L103 val v8898 = StorageLevel . m472 ( if ( v8899 . m33 == 1 ) { spark . conf . get ( v142 . m2826 ) } else if ( v8899 . m33 == INT ) { spark . conf . get ( v142 . m2827 ) } else { spark . conf . get ( v142 . m2828 ) } )
+L113 val v8900 = v200 . m2823
+L114 if ( v8900 != v8898 )
+L123 v200 . unpersist ( v7886 = false )
+L135 val v914 = v8901 . m3441 {
+L138 spark . range ( INT , INT ) . toDF ( "n183" ) . createOrReplaceTempView ( "n18" )
+L139 val v10335 = sql`MERGE INTO TEMPLATE n17 USING n18 ON n17 . n183 = n18 . n183` + sql`WHEN MATCHED THEN DELETE WHEN NOT MATCHED THEN INSERT *`
+L146 if ( v8902 < v8895 )
+L160 v914
+L169 val v10336 = sql ( sql`SELECT * FROM n1188 ( INT )` ) . localCheckpoint ( v10337 = false )
+L171 val v200 = v10336 . queryExecution . m367 . m212 [ v6547 ] . rdd
+L173 v200 . unpersist ( )
+L191 ( v10338 , v1605 ) =>
+L202 assert ( v1605 . isEmpty )
+L220 val v1605 = v10226 . m26
+L221 assert ( v1605 . m3444 == v6719 . m3669 . m10 )
+L222 assert ( v1605 . m3445 == 1 )
+L223 val v7873 = StorageLevel . m472 ( spark . conf . get ( v142 . m2826 ) )
+L225 assert ( v1605 . m3670 == v7873 . m10 )
+L235 ( v10338 , v1605 ) =>
+L239 assert ( v1605 . isEmpty )
+L249 val v5729~2 = spark . range ( INT ) . toDF ( "n183" ) . withColumn ( "n1142" , rand ( ) )
+L250 v5729~2 . write . format ( "delta" ) . saveAsTable ( v1694 )
+L252 spark . range ( INT ) . mapPartitions {
+L258 . toDF ( "n183" ) . withColumn ( "n1142" , rand ( ) ) . createOrReplaceTempView ( "n18" )
+L262 val v914 = v8901 . m3441 {
+L265 sql ( sql`MERGE INTO TEMPLATE n17 USING n18 ON n17 . n183 = n18 . n183` + sql`WHEN MATCHED THEN DELETE WHEN NOT MATCHED THEN INSERT *` )
+L273 val v1605 = v914 . m340 . map ( v14 => v113 . fromJson [ v6717 ] ( v14 . m3295 ) )
+L275 v10339 ( v10340 , v1605 )
+L282 val v8895 = v142 . m2821 . m1333 . m26
+L287 v8903 <- 1 v101 v8895 - 1
+L291 val v8904 = v10341 ( v1694 , v8903 )
+L292 val v914 = v8904 . filter ( _ . m1296 . get ( "n3388" ) . contains ( "n1109~2.n2294.n1401.n1341" ) )
+L294 assert ( v914 . m24 == 1 , s2212[letters,backslash] )
+L295 val v66 = v113 . fromJson [ v66~2 ] ( v914 ( 0 ) . m3295 )
+L296 assert ( v66 . m3442 . m296 , s2873[letters,backslash] )
+L297 assert ( v66 . m3442 . m26 == v8903 + 1 , s2873[letters,backslash] )
+L302 val v10342 = sql ( sql`SELECT * FROM TEMPLATE ORDER BY n183` ) . collect ( ) . map ( v139 => v139 . getLong ( 0 ) ) . m2
+L314 val v8904 = v10341 ( v1694 , v8895 )
+L315 val v914 = v8904 . filter ( _ . m1296 . get ( "n3388" ) . contains ( v6717 . m3443 ) )
+L317 assert ( v914 . m24 == 1 , s2212[letters,backslash] )
+L318 val v1605 = v113 . fromJson [ v6717 ] ( v914 ( 0 ) . m3295 )
+L319 assert ( v1605 . m3444 == v6719 . m2822 . m10 )
+L320 assert ( v1605 . m3445 == v8895 )
+L330 private def v10343 ( v9 : => DataFrame ) : Seq [ ( Seq [ v10344 ] , v10345 ) ] =
+L331 val v8283 = v9614 ( spark )
+L332 v9
+L335 val v10346 = v8283 . flatMap {
+L337 case v1725 : v6547 if v1725 . rdd . m19 == "n2394" => true
+L345 val v10346 = v1088 . m367 . collect {
+L357 val v10347 = v10346 . filter ( _ . m3671 . m3672 . m23 )
+L368 Some ( ( v10347 , v10348 ) )
+L375 v10346
+L380 sql ( sql`SELECT n183 , n183 AS n1187 FROM n1188 ( INT )` ) . write . format ( "delta" ) . saveAsTable ( "n17~2" )
+L381 sql ( sql`SELECT n183 , n183 + INT AS n1187 FROM n1188 ( INT )` ) . write . format ( "csv" ) . saveAsTable ( "n186~2" )
+L382 sql ( sql`SELECT n183 , n183 * INT AS n1187 FROM n1188 ( INT )` ) . write . format ( "csv" ) . saveAsTable ( "n1099~2" )
+L388 val v10349 = v10343 ( sql ( sql`MERGE INTO n17~2 USING ( SELECT /*+ BROADCAST */ * FROM n186~2 ) n18 ON n17~2 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *` ) )
+L392 v10349 . foreach {
+L392 case ( v10346 , v10345~2 ) =>
+L393 assert ( v10346 . m24 == 1 )
+L394 assert ( v10346 . head . m3671 == v10350 ( v10351 = Some ( v10352 ) ) )
+L399 val v10353 = v10343 ( sql ( sql`MERGE INTO n17~2 USING ( SELECT /*+ MERGE */ * FROM n186~2 ) n18 ON n17~2 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *` ) )
+L403 v10353 . foreach {
+L403 case ( v10346 , v10345~2 ) =>
+L404 assert ( v10346 . m24 == 1 )
+L405 assert ( v10346 . head . m3671 == v10350 ( v10351 = Some ( v10354 ) ) )
+L410 val v10355 = v10343 ( sql ( sql`MERGE INTO n17~2 USING` + sql`( SELECT /*+ broadcast ( n510~3 ) */ * FROM ( SELECT * FROM n186~2 ) n510~3 ) n18 ON n17~2 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *` ) )
+L415 v10355 . foreach {
+L415 case ( v10346 , v10345~2 ) =>
+L416 assert ( v10346 . m24 == 1 )
+L417 assert ( v10346 . head . m3671 == v10350 ( v10351 = Some ( v10352 ) ) )
+L423 val v10356 = v10343 ( sql ( sql`MERGE INTO n17~2 USING` + sql`( SELECT /*+ broadcast ( n186~2 ) */ * FROM ( SELECT * FROM n186~2 ) n510~3 ) n18 ON n17~2 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *` ) )
+L428 v10356 . foreach {
+L428 case ( v10346 , v10345~2 ) =>
+L429 assert ( v10346 . m24 == 0 )
+L434 val v10357 = v10343 ( sql ( sql`MERGE INTO n17~2 USING` + sql`( SELECT /*+ broadcast ( n186~2 ) */ n186~2 . * FROM n186~2 JOIN n1099~2 WHERE n186~2 . n183 = n1099~2 . n183 ) n18 ON n17~2 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *` ) )
+L439 v10357 . foreach {
+L439 case ( v10346 , v10345~2 ) =>
+L440 assert ( v10346 . m24 == 0 )
+L445 val v10358 = v10343 ( sql ( sql`MERGE INTO n17~2 USING ( SELECT /*+ BROADCAST , MERGE */ * FROM n186~2 ) n18 ON n17~2 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *` ) )
+L449 v10358 . foreach {
+L449 case ( v10346 , v10345~2 ) =>
+L450 assert ( v10346 . m24 == INT )
+L451 assert ( v10346 ( 0 ) . m3671 == v10350 ( v10351 = Some ( v10352 ) ) )
+L452 assert ( v10346 ( 1 ) . m3671 == v10350 ( v10351 = Some ( v10354 ) ) )
+L468 val v1400 = Seq ( 1 , INT , INT ) . toDF ( "n183" )
+L479 def v10359 ( v6664~2 : DataFrame ) : String =
+L480 val v10360 = v6664~2 . withColumn ( "n1142" , lit ( "n3337" ) )
+L483 val v10361 = spark . sparkContext . parallelize ( v8230 )
+L484 val v5729 = spark . createDataFrame ( v10361 , v333 )
+L485 v5729 . write . format ( "delta" ) . mode ( "overwrite" ) . saveAsTable ( "n1120" )
+L486 val v2169 = v198 . m72 . m82 . DeltaTable . forName ( "n1120" )
+L488 val v914 : Seq [ v10362 ] = v8901 . m3441 {
+L489 v2169 . merge ( v10360 , col ( "n1120.n183" ) === v10360 ( "n183" ) ) . whenMatched ( col ( "n1120.n1142" ) === lit ( "n1400" ) ) . updateAll ( ) . whenMatched ( col ( "n1120.n1142" ) === lit ( "n1398" ) ) . delete ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L497 v8928 = v10363 ( v914 )
+L499 v718 ( spark . read . format ( "delta" ) . table ( "n1120" ) , v2125 )
+L511 v1400 . write . format ( v1014 ) . saveAsTable ( "n1112" )
+L512 val v6664~2 = spark . read . format ( v1014 ) . table ( "n1112" )
+L513 assert ( v10359 ( v6664~2 ) == v10364 , s2874[letters,space] )
+L517 v1400 . write . format ( v1014 ) . save ( v2697 . m10 )
+L518 val v6664~2 = spark . read . format ( v1014 ) . load ( v2697 . m10 )
+L519 assert ( v10359 ( v6664~2 ) == v10364 , s2874[letters,space] )
+L544 val v9 = spark . sql ( sql`| SELECT | CASE WHEN n183 IN | ( SELECT n183 n3981 FROM TEMPLATE WHERE n183 in ( SELECT * FROM TEMPLATE ) ) | THEN n183 ELSE - 1 END AS n183 , | FLOAT AS n1142 | FROM TEMPLATE | WHERE n183 IN | ( SELECT CASE WHEN n183 in ( SELECT * FROM TEMPLATE ) THEN n183 ELSE - 1 END n3981 | FROM TEMPLATE ) |` . m32 )
+L556 assert ( v10359 ( v9 ) == v10364 , s2875[letters,space] )
+L609 v1400 . write . format ( "delta" ) . saveAsTable ( "n2462" )
+L610 v1400 . write . format ( "parquet" ) . saveAsTable ( "n3982" )
+L615 v1400 . write . format ( "delta" ) . save ( v10365 . m10 )
+L617 v1400 . write . format ( "parquet" ) . save ( v10366 . m10 )
+L630 def v10367 ( v10368 : DataFrame , v10369 : DataFrame ) : Unit =
+L631 val v6664~2 = v10368 . union ( v10369 )
+L632 val v5947 = v10359 ( v6664~2 )
+L634 assert ( v5947 == v5988 . m3673 . m10 , s2876[letters,space] )
+L638 assert ( v5947 == v5988 . m3674 . m10 , s2877[letters,space] )
+L646 v1400 . filter ( col ( "n183" ) < INT ) . write . format ( v10370 ) . saveAsTable ( "n3485" )
+L647 val v10368 = spark . read . format ( v10370 ) . table ( "n3485" )
+L648 v1400 . filter ( col ( "n183" ) >= INT ) . write . format ( v10371 ) . saveAsTable ( "n3168" )
+L649 val v10369 = spark . read . format ( v10371 ) . table ( "n3168" )
+L650 v10367 ( v10368 , v10369 )
+L654 v1400 . filter ( col ( "n183" ) < INT ) . write . mode ( "overwrite" ) . format ( v10370 ) . save ( v9386 . m10 )
+L656 val v10368 = spark . read . format ( v10370 ) . load ( v9386 . m10 )
+L657 v1400 . filter ( col ( "n183" ) >= INT ) . write . mode ( "overwrite" ) . format ( v10371 ) . save ( v9390 . m10 )
+L659 val v10369 = spark . read . format ( v10371 ) . load ( v9390 . m10 )
+L660 v10367 ( v10368 , v10369 )
+L700 val v1400 = Seq ( 1 , INT ) . toDF ( "n183" )
+L703 val v10361 = spark . sparkContext . parallelize ( v8230 )
+L704 val v5729 = spark . createDataFrame ( v10361 , v333 )
+L705 v5729 . write . format ( "delta" ) . mode ( "overwrite" ) . saveAsTable ( "n1120" )
+L706 val v2169 = v198 . m72 . m82 . DeltaTable . forName ( "n1120" )
+L708 v1400 . write . format ( "delta" ) . mode ( "overwrite" ) . saveAsTable ( "n1112" )
+L710 val v6664~2 = spark . table ( "n1112" ) . withColumn ( "n1142" , v100 ( ) )
+L712 val v914 : Seq [ v10362 ] = v8901 . m3441 {
+L713 v2169 . merge ( v6664~2 , col ( "n1120.n183" ) === v6664~2 ( "n183" ) ) . whenMatched ( col ( "n1120.n1142" ) > v6664~2 ( "n1142" ) ) . delete ( ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L721 val v5947 = v10363 ( v914 )
+L722 assert ( v5947 == v5988 . m3675 . m10 , s2878[letters,space] )
+L738 val v1400 = Seq ( 1 , INT ) . toDF ( "n183" )
+L741 def v10359 ( v6664~2 : DataFrame ) : Unit =
+L742 val v10372 = v6664~2 . withColumn ( "n1142" , rand ( ) )
+L744 val v10361 = spark . sparkContext . parallelize ( v8230 )
+L745 val v5729 = spark . createDataFrame ( v10361 , v333 )
+L746 v5729 . write . format ( "delta" ) . mode ( "overwrite" ) . saveAsTable ( "n1120" )
+L747 val v2169 = v198 . m72 . m82 . DeltaTable . forName ( "n1120" )
+L749 val v914 : Seq [ v10362 ] = v8901 . m3441 {
+L750 v2169 . merge ( v10372 , col ( "n1120.n183" ) === v10372 ( "n183" ) ) . whenMatched ( col ( "n1120.n1142" ) > v10372 ( "n1142" ) ) . delete ( ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L758 val v5947 = v10363 ( v914 )
+L759 assert ( v5947 == v5988 . m3676 . m10 , s2879[letters,space] )
+L767 v1400 . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L768 val v6664~2 = spark . read . format ( "delta" ) . table ( "n1112" )
+L769 v10359 ( v6664~2 )
+L773 v1400 . write . format ( "delta" ) . save ( v2697 . m10 )
+L774 val v6664~2 = spark . read . format ( "delta" ) . load ( v2697 . m10 )
+L775 v10359 ( v6664~2 )
+L788 val v1400 = Seq ( 1 , INT ) . toDF ( "n183" )
+L791 def v10359 ( v6664~2 : DataFrame ) : Unit =
+L792 val v10372 = v6664~2 . withColumn ( "n1103" , current_date ( ) )
+L794 val v10361 = spark . sparkContext . parallelize ( v8230 )
+L795 val v5729 = spark . createDataFrame ( v10361 , v333 )
+L796 v5729 . write . format ( "delta" ) . mode ( "overwrite" ) . saveAsTable ( "n1120" )
+L797 val v2169 = v198 . m72 . m82 . DeltaTable . forName ( "n1120" )
+L799 val v914 : Seq [ v10362 ] = v8901 . m3441 {
+L800 v2169 . merge ( v10372 , col ( "n1120.n183" ) === v10372 ( "n183" ) ) . whenMatched ( col ( "n1120.n1103" ) < v10372 ( "n1103" ) ) . delete ( ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L808 val v5947 = v10363 ( v914 )
+L809 assert ( v5947 == v5988 . m3674 . m10 , s2880[letters,space] )
+L817 v1400 . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L818 val v6664~2 = spark . read . format ( "delta" ) . table ( "n1112" )
+L819 v10359 ( v6664~2 )
+L823 v1400 . write . format ( "delta" ) . save ( v2697 . m10 )
+L824 val v6664~2 = spark . read . format ( "delta" ) . load ( v2697 . m10 )
+L825 v10359 ( v6664~2 )
+L831 val v10373 = spark . range ( 0 , INT ) . toDF ( "n183" ) . withColumn ( "n1142" , rand ( ) )
+L835 val v10374 = spark . range ( 0 , INT ) . toDF ( "n183" ) . withColumn ( "n1142" , rand ( ) )
+L842 def v10359 ( v6664~2 : DataFrame , v9422 : String ) : Unit =
+L844 v10374 . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L847 val v2169 = v198 . m72 . m82 . DeltaTable . forName ( "n1120" )
+L849 val v914 : Seq [ v10362 ] = v8901 . m3441 {
+L850 v2169 . merge ( v6664~2 , col ( "n1120.n183" ) === v6664~2 ( "n183" ) ) . whenMatched ( col ( "n1120.n1142" ) > v6664~2 ( "n1142" ) ) . delete ( ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L857 val v5947 = v10363 ( v914 )
+L858 assert ( v5947 == v5988 . m3676 . m10 , s2881[letters,space] )
+L866 val v10375 = spark . sql ( sql`| SELECT n183 , FLOAT AS n1142 | FROM TEMPLATE WHERE n183 in ( TEMPLATE ) |` . m32 )
+L871 v10359 ( v10375 , s2882[letters,space,quote] )
+L875 val v10376 = spark . sql ( sql`| SELECT CASE WHEN n183 in ( TEMPLATE ) THEN n183 ELSE - 1 END AS n183 , FLOAT AS n1142 | FROM TEMPLATE |` . m32 )
+L880 v10359 ( v10376 , s2883[letters,space,quote] )
+L886 v10377 ( from , sql`SELECT n183 FROM TEMPLATE WHERE n183 < rand ( ) * INT` )
+L889 val v10378 = sql`SELECT n186~2 . n183 n3981 FROM TEMPLATE n186~2 JOIN TEMPLATE n1099~2 ON n186~2 . n183 = n1099~2 . n183`
+L890 assert ( spark . sql ( v10378 ) . queryExecution . m367 . m1742 , s2884[letters,space] )
+L895 val v10379 = sql`SELECT n183 AS n3981 FROM TEMPLATE WHERE n183 in ( TEMPLATE )`
+L897 val v10380 = sql`SELECT CASE WHEN n183 in ( TEMPLATE ) THEN n183 ELSE - 1 END AS n3981 FROM TEMPLATE`
+L902 val v10381 = sql`SELECT n3981 FROM ( SELECT n183 AS n3981 FROM TEMPLATE ) WHERE n3981 = n183`
+L908 v10373 . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L913 v10373 . write . format ( "delta" ) . save ( v2697 . m10 )
+L922 val v5729~2 = spark . range ( INT ) . toDF ( "n183" )
+L923 v5729~2 . write . format ( "delta" ) . saveAsTable ( v1694 )
+L924 spark . range ( INT , INT ) . toDF ( "n183" ) . createOrReplaceTempView ( "n18" )
+L925 val v10335 = sql`MERGE INTO TEMPLATE n17 USING n18 ON n17 . n183 = n18 . n183 WHEN NOT MATCHED THEN INSERT *`
+L927 val v914 : Seq [ v10362 ] = v8901 . m3441 {
+L933 assert ( v10363 ( v914 ) == v5988 . m3677 . m10 )
+L936 v718 ( spark . read . format ( "delta" ) . table ( v1694 ) , ( 0 v807 INT ) . map ( v95 => Row ( v95 . m317 ) ) )
+L946 val v5729~2 = Seq ( ( s1154[digits] , "n3983" , FLOAT , "n3984" , "n3985" , s2885[digits,space] ) , ( s2886[digits] , "n3986" , FLOAT , "n3987" , "n3988" , s2887[digits,space] ) ) . toDF ( "n3989" , "n3990" , "n3991" , "n3992" , "n3993" , "n1143" )
+L951 v5729~2 . write . format ( "delta" ) . saveAsTable ( v1694 )
+L953 Seq ( ( s1154[digits] , "n3983" , FLOAT , "n3984" , "n3994" , s2888[digits,space] ) , ( s2889[digits] , "n3995" , FLOAT , "n3984" , "n3996" , s2890[digits,space] ) ) . toDF ( "n3989" , "n3990" , "n3991" , "n3992" , "n3993" , "n1143" ) . createOrReplaceTempView ( "n18" )
+L959 val v10335 = sql`MERGE INTO TEMPLATE n17 USING n18 | ON n17 . n3989 = n18 . n3989 AND n17 . n3990 = n18 . n3990 | WHEN MATCHED THEN UPDATE SET * | WHEN NOT MATCHED THEN INSERT *` . m32
+L975 v718 ( spark . read . format ( "delta" ) . table ( v1694 ) , Seq ( Row ( s1154[digits] , "n3983" , FLOAT , "n3984" , "n3994" , s2888[digits,space] ) , Row ( s2886[digits] , "n3986" , FLOAT , "n3987" , "n3988" , s2887[digits,space] ) , Row ( s2889[digits] , "n3995" , FLOAT , "n3984" , "n3996" , s2890[digits,space] ) ) )
+L985 private def v66 ( v914 : Seq [ v10362 ] ) : v66~2 =
+L986 val v66 = v914 . filter {
+L990 assert ( v66 . m33 == 1 )
+L991 v113 . fromJson [ v66~2 ] ( v66 . head . m3295 )
+L994 private def v10363 ( v914 : Seq [ v10362 ] ) : String =
+L995 val v523 = v66 ( v914 )
+L996 assert ( v523 . m3678 . m296 )
+L997 v523 . m3678 . m26

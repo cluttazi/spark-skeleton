@@ -1,0 +1,18 @@
+language scala
+L21 import io.delta.tables.DeltaTable
+L24 import org.apache.spark.sql.SparkSession
+L29 val spark = SparkSession . builder ( ) . appName ( "n1145~2" ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "spark.sql.sources.parallelPartitionDiscovery.parallelism" , s650[digits] ) . getOrCreate ( )
+L41 val v63 = spark . range ( 0 , INT )
+L44 v63 . write . format ( "parquet" ) . save ( v91~2 )
+L48 DeltaTable . convertToDelta ( spark , s660[letters,quote] )
+L51 var v9 = spark . read . format ( "delta" ) . load ( v91~2 )
+L54 v9 = spark . read . format ( "delta" ) . option ( "versionAsOf" , 0 ) . load ( v91~2 )
+L55 v9 . show ( )
+L57 val v179 = DeltaTable . forPath ( v91~2 )
+L61 v179 . vacuum ( )
+L64 v179 . history ( ) . show ( )
+L67 v179 . detail ( ) . show ( )
+L71 v179 . generate ( "n1146" )
+L75 spark . sql ( sql`VACUUM s14[letters] RETAIN INT HOURS` )
+L78 v215 ( spark . sql ( sql`DESCRIBE HISTORY s14[letters]` ) . collect ( ) )
+L82 spark . stop ( )

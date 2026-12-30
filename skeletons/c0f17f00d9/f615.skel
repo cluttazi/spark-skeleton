@@ -1,0 +1,31 @@
+language scala
+L25 import org.apache.spark.sql.delta.streaming.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L34 import org.apache.spark.sql.SparkSession
+L35 import org.apache.spark.sql.types.{DataType,StructType}
+L36 import org.apache.spark.sql.util.OTHER
+L162 class v2511 private ( v345 : SparkSession , v7531 : String , v7532 : String , v7533 : String , v1740 : Option [ String ] = None , val v7534 : Boolean = true )
+L170 import org.apache.spark.sql.delta.streaming.OTHER.star
+L181 protected val v2546 = new v7535 [ v2510 ] ( v345 , v7531 , v7536 )
+L186 v2546 . m3082 . foreach ( _ . m3083 ( v7532 ) )
+L192 private [ v691 ] def v7537 : Option [ v2510 ] = v2546 . m1036 ( ) . map ( _ . m4 )
+L199 private [ v691 ] def v7538 ( v7539 : Long ) : Option [ v2510 ] = v2546 . m3084 ( v7539 )
+L206 def v7540 : Option [ v2510 ] = v2546 . m3082
+L212 def v7541 : Long = v2546 . m3085
+L219 v7540 . flatMap ( _ . m3086 ) match
+L221 case None => v2546 . m3085 - 1
+L230 def v7542 : Option [ v2510 ] = v2546 . m3084 ( v7543 )
+L247 v2546 . m3087 ( if ( v2555 && v7540 . m296 ) { v604 . copy ( v7544 = Some ( v7543 ) ) } else v604 )
+L283 def v2224 ( v345 : SparkSession , v7531 : String , v7532 : String , v7533 : String , v1731 : Map [ String , String ] , v1740 : Option [ String ] = None , v7522 : Boolean = false , v7523 : Option [ v2510 => Option [ v2510 ] ] = None , v7534 : Boolean = true ) : v2511 =
+L301 val v5 = new v2511 ( v345 , v7545 , v7532 , v7533 , v1740 , v7534 )
+L313 v5 . m938 . foreach {
+L315 if ( v345 . sessionState . conf . getConf ( v142 . m3088 ) )
+L331 if ( v7522 && v5 . m938 . m296 )
+L337 v7523 . m26 . apply ( v5 . m938 . m26 ) . foreach {
+L340 v5 . m1252 ( v539 , v2555 = true )
+L347 ( v5 . m3089 , v5 . m938 , v1740 ) match
+L349 v1739 . m3090 ( v345 , v1731 , v910 , v7546 , v7547 )
+L355 v5

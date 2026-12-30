@@ -1,0 +1,85 @@
+language scala
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.storage.{OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L32 import org.apache.spark.sql.delta.util.OTHER
+L33 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L39 import org.apache.spark.sql.OTHER
+L40 import org.apache.spark.sql.OTHER.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER
+L42 import org.apache.spark.util.{OTHER,OTHER}
+L61 protected def v11752 ( v4354 : v4354~2 , v90~2 : v90 , v365 : Long ) : Unit
+L71 protected def v11753 ( v4354 : v4354~2 , v613 : v91 , v365 : Long ) : Unit
+L97 protected def v11754 ( v613 : v91 , v4354 : v4354~2 , v11755 : Option [ Array [ Long ] ] = None ) : Unit =
+L102 val v4239 = v4354 . m1061 ( )
+L103 if ( v4239 . m1061 . isEmpty )
+L104 v4239 . m1062 . m35
+L106 assert ( v4239 . m1061 . m168 . last . m597 == v4239 . m1062 , s4227[letters,space,edge] + s4228[letters,space,edge] + s4229[letters,space,edge] + s1421[letters] )
+L113 val v11756 = v4239 . m1061 . m168 . head . m597
+L114 assert ( v4239 . m1062 - v11756 + 1 == v4239 . m1061 . m33 , s4230[letters,space] )
+L118 v11756 . m35 - 1
+L122 v11757 ( v365 , v613 , v11755 . map ( _ ( v365 ) ) )
+L126 protected def v11758 ( v613 : v91 ) : Unit =
+L130 v3031 . write ( v109 . m61 ( v613 , 0 ) , v86 , v2677 = false )
+L141 protected def v5623 : v149 = spark . sessionState . m197 ( )
+L144 protected def v3031 : v2393 = v3624 ( spark )
+L158 protected def v3514 ( v365 : Long , v386 : Long , v4354 : v4354~2 , v719~2 : Option [ v719 ] = None ) : v11759 =
+L170 v4354 . m48 ( v365 , v110 ( v686~2 . m608 ) , v4234 , v719~2 , v4236~2 . m1908 ) . m1903
+L178 protected def v11757 ( v365 : Long , v613 : v91 , v11760 : Option [ Long ] = None ) : Unit =
+L182 val v691 = v109 . m61 ( v613 , v365 )
+L187 assert ( v3031 . read ( v691 , v5623 ) . head == v686~2 . m608 )
+L189 assert ( v396~2 . fromJson ( v3031 . read ( v691 , v5623 ) . head ) . m47 [ v686 ] )
+L223 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L224 val v613 = v5 . m57
+L225 val v4354 = v11761 ( v5 )
+L228 v3514 ( v365 = 0 , v386 = 0 , v4354 )
+L231 v11758 ( v613 )
+L232 v11762 ( v4354 . m1061 ( ) , new v11763 ( Seq . empty . m166 , v11764 ) )
+L234 v11757 ( v365 = 0 , v613 , Some ( 0 ) )
+L238 v3514 ( v365 , v365 , v4354 )
+L239 v11753 ( v4354 , v613 , v365 )
+L240 assert ( v4354 . m1061 ( ) . m1062 == v365 )
+L245 v11752 ( v4354 , v5 , INT )
+L247 v11754 ( v613 , v4354 )
+L263 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L264 val v613 = v5 . m57
+L265 val v4354 = v11761 ( v5 )
+L266 v11758 ( v613 )
+L269 v3514 ( v365 , v365 , v4354 )
+L272 v11765 ( v4354 , None , None , v11766 )
+L273 v11765 ( v4354 , Some ( INT ) , None , v11766 )
+L274 v11765 ( v4354 , Some ( INT ) , Some ( INT ) , v11766 )
+L275 v11765 ( v4354 , Some ( INT ) , Some ( INT ) , v11766 )
+L276 v11765 ( v4354 , None , Some ( INT ) , v11766 )
+L282 val v5 = v90 . m49 ( spark , v1288 . m150 )
+L283 val v613 = v5 . m57
+L284 val v4354 = v11761 ( v5 )
+L286 v11758 ( v613 )
+L287 ( 1 v101 INT ) . foreach ( v95 => v3514 ( v95 , v95 , v4354 ) )
+L290 v11752 ( v4354 , v5 , INT )
+L291 v11752 ( v4354 , v5 , INT )
+L295 v11752 ( v4354 , v5 , INT )
+L302 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L303 val v613 = v5 . m57
+L304 val v4354 = v11761 ( v5 )
+L307 v11758 ( v613 )
+L309 ( 1 v101 INT ) . foreach ( v95 => v3514 ( v95 , v95 , v4354 ) )
+L312 v11767 ( 0 , INT , v3500 = false , v3514 ( 0 , INT , v4354 ) )
+L313 v11767 ( INT , INT , v3500 = true , v3514 ( INT , INT , v4354 ) )
+L315 v3514 ( INT , INT , v4354 )
+L316 v11768 ( v4354 . m1061 ( ) , None , None , INT )
+L317 v11767 ( INT , INT , v3500 = true , v3514 ( INT , INT , v4354 ) )
+L318 v11767 ( INT , INT , v3500 = false , v3514 ( INT , INT , v4354 ) )
+L320 v11754 ( v613 , v4354 )
+L327 val v613 = new v91 ( v92 , v90 . m3863 )
+L328 val v11769 = v11761 ( v90 . m49 ( spark , v92 ) )
+L338 v11758 ( v613 )
+L342 v2766 . m1324 ( spark )
+L345 val v11770 = math . max ( v11769 . m1061 ( ) . m1062 + 1 , 1 )
+L348 val v4239 = v3514 ( v11770 , v11771 , v11769 )
+L350 assert ( v4239 . m1955 == v11771 )
+L351 assert ( v4239 . m597 == v11770 )
+L358 v11754 ( v613 , v11769 )

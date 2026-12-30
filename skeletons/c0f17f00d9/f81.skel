@@ -1,0 +1,6 @@
+language scala
+L19 import org.apache.spark.internal.OTHER
+L20 import org.apache.spark.sql.OTHER.util.OTHER
+L21 import org.apache.spark.sql.OTHER.star
+L93 Some ( v713 . isNull ( v714 ) )
+L209 case null => v713 . isNull ( v714 )

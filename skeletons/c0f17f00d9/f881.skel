@@ -1,0 +1,36 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.catalog.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.sql.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER
+L40 private def v10316 ( v90~2 : v90 , v4467 : Boolean ) : Unit =
+L41 val v121~2 = v90~2 . update ( ) . m360
+L42 assert ( v121~2 . m361 ( v10317 ) == v4467 )
+L43 assert ( v121~2 . m421 . m18 ( Set . empty ) . contains ( "n3976" ) == v4467 )
+L45 assert ( ! v121~2 . m3495 . m18 ( Set . empty ) . contains ( "n3976" ) )
+L48 private def v10318 ( v90~2 : v90 , v10319 : Boolean , v6466 : Seq [ String ] ) : Unit =
+L50 val v532~2 = v90~2 . update ( )
+L51 val v3519 = v532~2 . m65
+L52 val v6057 = v90~2 . m663 ( v3519 ) . flatMap ( _ . m4 ) . collect {
+L55 assert ( v6057 . m23 )
+L56 val v10320 = v540 . m2781 ( v532~2 . schema )
+L58 val v8272 = v10320 ( v6466 ) . head
+L60 v6057 . foreach {
+L61 val v168 = v1998 . m1039 ( v90~2 . m223 . m10 , v93 . m76 )
+L62 val v91~2 = new v91 ( v168 . m10 )
+L63 val v10321 = v7773 . m94 ( v10322 . m3664 ( v91~2 , new v149 ( ) ) )
+L65 val v122~3 = v10321 . m3517
+L66 v122~3 . m3176 . m86
+L68 v10321 . close ( )
+L71 assert ( v2422 . contains ( v8272 ) == v10319 )
+L78 val v144 = "n545~2"
+L80 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1387 INT ) | USING DELTA | PARTITIONED BY ( n1387 ) |` . m32 )
+L88 val v90~2 = v90 . m49 ( spark , v719 ( v144 ) )
+L89 v10316 ( v90~2 , v4467 = v8394 )
+L96 val v144 = "n545~2"
+L99 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1387 INT ) | USING DELTA | PARTITIONED BY ( n1387 ) |` . m32 )
+L104 sql ( v4 " v10323 v165~3 $ v144 v209~2 v883~2 ( ' $ { v489 . m3665 . m71 } ' = ' true ' , " + sql`s14[letters] = "false" )` ) val v90~2 = v90 . m49 ( spark , v719 ( v144 ) ) v10316 ( v90~2 , v4467 = true ) sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , INT ) , ( INT , INT )` ) v10318 ( v90~2 , v10319 = true , v6466 = Seq ( "n1387" ) ) sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 n3976` ) v10316 ( v90~2 , v4467 = false ) sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT ) , ( INT , INT )` ) v10318 ( v90~2 , v10319 = false , v6466 = Seq ( "n1387" ) ) sql ( v4 " v10323 v165~3 $ v144 v209~2 v883~2 ( ' $ { v489 . m3665 . m71 } ' = ' true ' ) " ) v10316 ( v90~2 , v4467 = true ) sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT ) , ( INT , INT )` ) v10318 ( v90~2 , v10319 = true , v6466 = Seq ( "n1387" ) ) } } }

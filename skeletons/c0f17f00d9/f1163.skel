@@ -1,0 +1,11 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.SparkConf
+L30 import org.apache.spark.sql.OTHER
+L31 import org.apache.spark.sql.OTHER.OTHER
+L81 val ( v90~2 , v532~2 ) = v90 . m1045 ( spark , new v91 ( v1285 . m135 ) )
+L96 sql ( sql`DELETE FROM delta . `n9` WHERE n1142 in ( INT , INT , INT , INT )` )

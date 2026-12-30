@@ -1,0 +1,75 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.star
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER}
+L29 import org.apache.spark.SparkConf
+L30 import org.apache.spark.sql.star
+L31 import org.apache.spark.sql.functions.col
+L32 import org.apache.spark.sql.OTHER.OTHER
+L51 val v86 = v5 . m60 . read ( v168 , v5 . m56 ( ) ) . map ( v396~2 . m3268 )
+L52 assert ( v86 . head . m47 [ v686 ] )
+L53 assert ( v86 . m667 . count ( _ . m47 [ v94 ] ) === v6158 )
+L54 assert ( v86 . m667 . count ( _ . m47 [ v577~2 ] ) === v6160 )
+L55 assert ( v86 . m667 . count ( _ . m47 [ Metadata ] ) === v3132 )
+L63 val v86 = v5 . m60 . read ( v168 , v5 . m56 ( ) ) . map ( v396~2 . m3268 )
+L64 val v8962 = v8963 ( v8964 = v109 . m3450 ( v168 ) , v6158 = v86 . count ( _ . m47 [ v94 ] ) , v6160 = v86 . count ( _ . m47 [ v577~2 ] ) , v3132 = v86 . count ( _ . m47 [ Metadata ] ) )
+L70 assert ( v8965 === v8962 )
+L93 val v90~2 = v90 . m49 ( spark , v1440 )
+L94 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L98 v90~2 . m50 ( ) . m51 ( v25~2 ( 1 ) , v25~2 ( INT ) , v25~2 ( INT ) , v25~2 ( INT ) , v626~2 )
+L100 v8966 ( v90~2 , v365 = 0 , v6158 = INT , v6160 = 0 , v3132 = 1 )
+L101 if ( v2979~2 . contains ( 0 ) ) v90~2 . checkpoint ( )
+L103 v90~2 . m50 ( ) . m48 ( v25~2 ( INT ) : : v96 , v89 )
+L104 v8966 ( v90~2 , v365 = 1 , v6158 = 1 , v6160 = 0 )
+L105 if ( v2979~2 . contains ( 1 ) ) v90~2 . checkpoint ( )
+L107 v90~2 . m50 ( ) . m48 ( Seq ( v25~2 ( INT ) . m165 , v25~2 ( INT ) ) , v89 )
+L108 v8966 ( v90~2 , v365 = INT , v6158 = 1 , v6160 = 1 )
+L109 if ( v2979~2 . contains ( INT ) ) v90~2 . checkpoint ( )
+L111 v90~2 . m50 ( ) . m48 ( Seq ( ) , v89 )
+L112 v8966 ( v90~2 , v365 = INT , v6158 = 0 , v6160 = 0 )
+L113 if ( v2979~2 . contains ( INT ) ) v90~2 . checkpoint ( )
+L115 v90~2 . m50 ( ) . m48 ( Seq ( ) , v89 )
+L116 v8966 ( v90~2 , v365 = INT , v6158 = 0 , v6160 = 0 )
+L117 if ( v2979~2 . contains ( INT ) ) v90~2 . checkpoint ( )
+L119 v90~2 . m50 ( ) . m48 ( ( 1 v101 INT ) . map ( v95 => v25~2 ( v95 ) . m165 ) ++ Seq ( v25~2 ( INT ) . m165 , v25~2 ( INT ) ) , v89 )
+L122 v8966 ( v90~2 , v365 = INT , v6158 = 1 , v6160 = INT )
+L123 if ( v2979~2 . contains ( INT ) ) v90~2 . checkpoint ( )
+L125 v90~2 . m50 ( ) . m48 ( ( INT v101 INT ) . map ( v95 => v25~2 ( v95 ) ) , v89 )
+L126 v8966 ( v90~2 , v365 = INT , v6158 = INT , v6160 = 0 )
+L127 if ( v2979~2 . contains ( INT ) ) v90~2 . checkpoint ( )
+L129 v90~2 . m50 ( ) . m48 ( ( INT v101 INT ) . map ( v95 => v25~2 ( v95 ) . m165 ) ++ Seq ( v25~2 ( INT ) , v25~2 ( INT ) ) , v89 )
+L132 v8966 ( v90~2 , v365 = INT , v6158 = INT , v6160 = INT )
+L133 if ( v2979~2 . contains ( INT ) ) v90~2 . checkpoint ( )
+L135 v90~2 . m50 ( ) . m48 ( Seq ( v90~2 . m52 . m53 ) , v89 )
+L136 v8966 ( v90~2 , v365 = INT , v3132 = 1 )
+L137 if ( v2979~2 . contains ( INT ) ) v90~2 . checkpoint ( )
+L139 v90~2 . m50 ( ) . m48 ( Seq ( v25~2 ( INT ) , v25~2 ( INT ) , v25~2 ( INT ) , v25~2 ( INT ) , v25~2 ( INT ) , v25~2 ( INT ) , v25~2 ( INT ) ) . map ( v7755 => v7755 . copy ( v922 = false ) ) , v89 )
+L143 v8966 ( v90~2 , v365 = INT , v6158 = INT )
+L144 if ( v2979~2 . contains ( INT ) ) v90~2 . checkpoint ( )
+L146 v90~2 . m50 ( ) . m48 ( v25~2 ( INT ) : : v96 , v89 )
+L147 v8966 ( v90~2 , v365 = INT , v6158 = 1 , v6160 = 0 )
+L183 val ( v90~2 , v532~2 ) = v90 . m1045 ( spark , v1440 )
+L185 v4069 . m1946 ( spark , v445 = None , v532~2 = v532~2 ) . foreach {
+L193 v8967 . foreach ( _ . apply ( v90~2 ) )
+L200 v8968 . foreach ( _ . apply ( v90~2 ) )
+L205 v90 . m49 ( spark , v1440 ) . m52
+L209 val v8424 = v90 . m49 ( spark , v1440 ) . m52
+L210 val ( v8969 , v8970 ) = v8424 . m1050 . m1052 . map ( _ . m150 ) . partition ( v109 . m3451 )
+L216 v8971 ( v90~2 , v8972 , v8965 )
+L219 assert ( v8424 . m1050 . m1051 . m65 === v8973 )
+L225 val v2624 = v90 . m49 ( spark , v1440 ) . m52
+L226 val ( v8974 , _ ) = v2624 . m1050 . m1052 . map ( _ . m150 ) . partition ( v109 . m3451 )
+L231 assert ( v2624 . m1280 === v8424 . m1280 )
+L232 v718 ( v2624 . m1277 , v8424 . m1277 )
+L233 v718 ( v2624 . m328 . toDF ( ) , v8424 . m328 . toDF ( ) )
+L386 v8975 ( v8976 = Seq ( ( 0 , INT ) , ( INT , INT ) , ( INT , INT ) , ( INT , INT ) ) , v2979~2 = Set ( 0 , INT ) , v8968 = Some ( ( v90~2 : v90 ) => { val v613 = v90~2 . m57 val v8977 = v109 . m3452 ( v613 , v7439 = INT , v4694 = INT ) val v8978 = v109 . m3452 ( v613 , v7439 = INT , v4694 = INT ) v613 . m55 ( v90~2 . m56 ( ) ) . rename ( v8977 , v8978 ) } ) , v8979 = Seq ( v8963 ( ( INT , INT ) , v6158 = 1 , v6160 = INT , v3132 = 0 ) ) , v8980 = Seq ( INT , INT , INT , INT , INT ) , v8973 = INT , v8981 = Seq ( v489 . m3453 . m226 -> "false" ) )
+L410 v8975 ( v8976 = Seq ( ( 0 , INT ) , ( INT , INT ) , ( INT , INT ) ) , v2979~2 = Set ( 0 , INT ) , v8968 = Some ( ( v90~2 : v90 ) => { val v613 = v90~2 . m57 val v8982 = v109 . m61 ( v613 , v365 = INT ) v613 . m55 ( v90~2 . m56 ( ) ) . delete ( v8982 , true ) } ) , v8983 = true , v8979 = Seq ( ) , v8980 = Seq ( ) , v8973 = - 1 , v8981 = Seq ( v489 . m3453 . m226 -> "false" ) )
+L432 v8975 ( v8976 = Seq ( ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) ) , v2979~2 = Set . empty , v8967 = Some ( ( v90~2 : v90 ) => { val v451 = v90~2 . m56 ( ) ( 1 v101 INT ) . foreach { v8984 => val v93 = v109 . m61 ( v90~2 . m57 , v8984 ) val v86 = v90~2 . m60 . m3454 ( v93 , v451 ) . map ( v396~2 . m3268 ) val v8985 = v86 . map { case v11 : v577~2 if v11 . m3455 . m296 => v11 . copy ( v8986 = None ) case v1936 => v1936 } . map ( _ . m608 ) . m2 v90~2 . m60 . write ( v91~2 = v93 , v86 = v8985 . m350 , v2677 = true , v451 = v451 ) } } ) , v8979 = Seq ( v8963 ( ( 1 , INT ) , v6158 = 1 , v6160 = 1 , v3132 = 0 ) , v8963 ( ( INT , INT ) , v6158 = INT , v6160 = INT , v3132 = 0 ) , v8963 ( ( INT , INT ) , v6158 = INT , v6160 = INT , v3132 = 1 ) ) , v8980 = Seq ( 0 ) )
+L474 override protected def v82 : SparkConf = super . m45 . set ( v489 . m1239 . m226 , "false" )
+L482 override protected def v82 : SparkConf = super . m45 . set ( v489 . m1239 . m226 , "false" )
+L490 override protected def v82 : SparkConf = super . m45 . set ( v489 . m1239 . m226 , "false" )

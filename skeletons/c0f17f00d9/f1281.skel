@@ -1,0 +1,55 @@
+language scala
+L37 import org.apache.spark.sql.delta.{
+L46 import org.apache.spark.sql.delta.OTHER
+L47 import org.apache.spark.sql.delta.catalog.OTHER
+L48 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L49 import org.apache.spark.sql.delta.OTHER.{
+L53 import org.apache.spark.sql.delta.util.OTHER
+L54 import org.apache.spark.sql.delta.OTHER.exception.{
+L59 import org.apache.spark.sql.delta.OTHER.OTHER.{
+L67 import org.apache.spark.sql.delta.OTHER.read.OTHER
+L68 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L69 import org.apache.spark.sql.delta.OTHER.OTHER.{
+L73 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L74 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.{
+L79 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L80 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L81 import org.apache.spark.sql.delta.OTHER.write.{
+L85 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L95 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L96 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L97 import org.apache.spark.sql.OTHER.util.OTHER
+L98 import org.apache.spark.sql.OTHER.catalog.{
+L109 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L110 import org.apache.spark.sql.OTHER.read.{OTHER,OTHER}
+L111 import org.apache.spark.sql.OTHER.write.{
+L117 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L118 import org.apache.spark.sql.types.{DataType,DataTypes,StructField,StructType}
+L119 import org.apache.spark.sql.util.OTHER
+L120 import org.apache.spark.util.OTHER
+L157 private val spark = SparkSession . m933
+L160 private val ( v1729 , v451 , v2392~2 , v2581 ) =
+L168 val v451 = spark . sessionState . m1314 ( v12865 ( v1729 ) )
+L169 val v2581 = v2588 . m49 ( spark , v92 , v1729 , v445 )
+L171 ( v1729 , v451 , v2581 . m1265 , v2581 )
+L180 v12866 ( v2581 , v12867 . m26 )
+L185 val v12868 : v7367~2 [ v532 ] = ( ) => v2581 . m1229 ( v8427 , v4615 = true )
+L187 v12869 ( "n2158.n5188" , v12868 )
+L218 override protected val v12870 : v12871 = new v12871 ( v12872 . m65 , ( ) => v11728 . m4093 . m4094 { new v2585 ( v12873 ( v12874 ) , v12872 , v2581 ) } )
+L227 val v2510~2 = v1739 . m937 ( spark , v12872 , v12865 ( v1729 ) , v1817 = Some ( v365 => v2581 . m3023 ( v365 , None , v8427 , v3640 = false ) ) ) . flatMap ( _ . m938 )
+L237 val ( v12840 , v2805 ) = v2510~2 . map {
+L246 new v12875 ( SparkSession . m933 , v12840 , v2805 )
+L339 v12872 . m53 . m569 -> v91~2 . m55 ( v451 ) . m1315 ( v91~2 )
+L364 def v12876 ( ) : v2587 = v2581
+L372 def v12877 ( ) : v2437 = v2581 . m4095 ( v8427 . m3150 )
+L398 def v12878 ( v2368 : Long ) : v2444 = v12879 ( v12880 ( v2581 , v2368 , v8427 ) )
+L494 v12881 . m1230 ( v169 = v1000 ( ) , v2486 = v12872 , v2636 = v2636 ( ) , v446 = v12873 ( v12874 ) , v2581 = v2581 , v765 = v12875~2 . m4096 ( ) , v494 = v12875~2 . m4097 ( ) , v550 = v12875~2 . m2677 ( ) , v12882 = v12873 ( v12882 ) , v1729 = v6837 , v12883 = v12870 . m4098 , v12884 = v12870 . m4099 )
+L535 if ( ! spark . sessionState . conf . getConf ( v142 . m2064 ) )
+L542 val v1281 = v2605 . m1229 ( v8427 )
+L543 v3019 . m2060 ( spark , v4652 . m57 , new v3709 , v4651 = v1281 , v4652 = v4652 , v1281 = v1281 )
+L561 new v12885 ( v2636 ( ) , v92 , v451 , v12872 , v12874 , v2581 , v12875~2 . m4096 ( ) , v12875~2 . m4097 ( ) , v73 )
+L598 new v12886 ( this , v2636 ( ) , v451 , v12872 , v73 )
+L691 val v1370 = v2605 . m1229 ( v8427 ) . m65
+L695 else if ( v12887 . m597 == v1370 && v12887 . m185 < v12888 )
+L717 private class v12875 ( v345 : SparkSession , v12840 : StructType , v12889 : v11837 [ String ] )
+L737 v12890 = v1811 . m999 ( v345 , v1811 . m981 ( v345 , v12840 ) )

@@ -1,0 +1,32 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.delta.OTHER
+L29 import org.apache.spark.sql.delta.catalog.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.util.OTHER
+L46 spark . conf . set ( v142 . m3418 . m71 , false . m10 )
+L52 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" , | "delta.minReaderVersion" = s950[digits] , | "delta.minWriterVersion" = s1052[digits] ) | AS SELECT 1 AS n186 |` . m32 )
+L67 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "none" ) | AS SELECT 1 AS n186 |` . m32 )
+L85 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , `n9` INT , `n9` INT , | `n9` INT ) | USING DELTA | TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" ) |` . m32 )
+L101 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" , | s14[letters] = "false" , | "delta.minReaderVersion" = s950[digits] , | "delta.minWriterVersion" = s1052[digits] ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L115 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" , | s14[letters] = "false" , | "delta.minReaderVersion" = s950[digits] , | "delta.minWriterVersion" = s1052[digits] ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L129 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" , | s14[letters] = "false" , | "delta.minReaderVersion" = s950[digits] , | "delta.minWriterVersion" = s1052[digits] ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L155 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "n183" , | s14[letters] = "false" , | "delta.minReaderVersion" = s950[digits] , | "delta.minWriterVersion" = s1052[digits] ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L173 val v6608 = spark . table ( v169 = v478 ) . collect ( )
+L176 sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN TEMPLATE COMMENT s14[letters]` )
+L178 val v165 = v1797 ( spark , v719 ( v169 = v478 ) , "" )
+L179 val v9466 = v165 . m1339
+L181 assert ( v9466 . schema . head . m1147 ( ) . m26 == v1568 , s4204[letters,space] )
+L183 val v6610 = v6656 ( v9466 )
+L184 val v196 = v9466 . m65
+L199 v11665 ( v11666 = true , v165 , v6610 , v196 , v6608 = v6608 , v11667 = true )
+L214 val v11668 = v90 . m49 ( spark , v719 ( v169 = v478 ) , v481 )
+L218 v90 . m49 ( spark , v11668 . m223 , v481 )

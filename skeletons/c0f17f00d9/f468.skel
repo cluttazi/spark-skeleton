@@ -1,0 +1,20 @@
+language scala
+L40 import org.apache.spark.internal.{OTHER,OTHER}
+L41 import org.apache.spark.sql.SparkSession
+L42 import org.apache.spark.sql.OTHER.OTHER
+L43 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L44 import org.apache.spark.sql.OTHER.catalog.{
+L49 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,Table,OTHER,OTHER}
+L50 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L51 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER,OTHER}
+L52 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L53 import org.apache.spark.sql.delta.OTHER.OTHER
+L54 import org.apache.spark.sql.delta.OTHER.OTHER
+L55 import org.apache.spark.sql.delta.OTHER.OTHER
+L56 import org.apache.spark.sql.delta.OTHER
+L57 import org.apache.spark.sql.delta.OTHER.OTHER
+L58 import org.apache.spark.sql.delta.stats.OTHER
+L59 import org.apache.spark.sql.types.{DataType,StructType}
+L569 SparkSession . m348 match
+L570 case Some ( spark ) =>
+L571 spark . conf . set ( v142 . m2415 . m71 , "true" )

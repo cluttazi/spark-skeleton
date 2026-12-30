@@ -1,0 +1,80 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L29 import org.apache.spark.sql.{OTHER,Row}
+L30 import org.apache.spark.sql.OTHER.OTHER
+L31 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L32 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER
+L41 def v12254 ( v90~2 : v90 ) : Map [ String , Long ] =
+L42 val v12255 = v3144 . Map . empty [ String , Long ]
+L43 v90~2 . m663 ( v132 = 0 , v445 = None ) . foreach {
+L46 case v112 : v94 if ! v12255 . contains ( v112 . m76 ) =>
+L47 v12255 + = v112 . m76 -> v1405
+L48 case v11 : v577~2 if v12255 . contains ( v11 . m76 ) =>
+L49 assert ( v11 . m1298 . contains ( v12255 ( v11 . m76 ) ) )
+L54 v12255 . m15
+L60 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v1288 . m135 )
+L62 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L65 val v90~2 = v90 . m49 ( spark , v1288 )
+L66 v90~2 . update ( ) . m328 . collect ( ) . foreach {
+L76 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L78 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L80 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L83 val v90~2 = v90 . m49 ( spark , v1288 )
+L84 val v12255 = v12254 ( v90~2 )
+L86 v90~2 . update ( ) . m328 . collect ( ) . foreach {
+L87 assert ( v100 . m1298 . contains ( v12255 ( v100 . m76 ) ) )
+L90 v90~2 . checkpoint ( v90~2 . update ( ) )
+L92 v90~2 . update ( ) . m328 . collect ( ) . foreach {
+L93 assert ( v100 . m1298 . contains ( v12255 ( v100 . m76 ) ) )
+L105 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L107 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L109 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L112 val v90~2 = v90 . m49 ( spark , v1288 )
+L113 val v12255 = v12254 ( v90~2 )
+L114 val v532~2 = v90~2 . update ( )
+L115 val v12256 = spark . read . format ( "delta" ) . load ( v1288 . m135 ) . queryExecution . m367 . m1250 . head
+L121 val v1881 = v532~2 . m613 ( Seq ( v861 ( v12256 , v251 ( v141 ) ) ) )
+L122 val v472 = v12255 . collect {
+L125 assert ( v1881 . m615 . m33 === v2468 . m33 )
+L126 assert ( v1881 . m615 . map ( _ . m76 ) . m156 === v472 )
+L127 v1881 . m615 . foreach {
+L128 assert ( v100 . m1298 . contains ( v12255 ( v100 . m76 ) ) )
+L140 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v8790 . m135 )
+L142 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v8790 . m135 )
+L144 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v8790 . m135 )
+L148 spark . sql ( sql`CREATE TABLE n1120 SHALLOW CLONE delta . `n9`` + sql`TBLPROPERTIES ( s14[letters] = "true" )` )
+L151 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( "n1120" ) )
+L152 v532~2 . m328 . collect ( ) . foreach {
+L163 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L165 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L167 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L170 val v90~2 = v90 . m49 ( spark , v1288 )
+L171 val v12255 = v12254 ( v90~2 )
+L173 spark . sql ( sql`RESTORE n1109~2 . `n9` TO VERSION AS OF 1` )
+L175 v90~2 . update ( ) . m328 . collect ( ) . foreach {
+L176 assert ( v100 . m1298 . contains ( v12255 ( v100 . m76 ) ) )
+L184 val v90~2 = v90 . m49 ( spark , v1288 )
+L190 v90~2 . m50 ( ) . m48 ( Seq ( v121~2 , v122 ) , v89 )
+L193 val v84 = v90~2 . m50 ( )
+L196 v90~2 . m50 ( ) . m48 ( v96 , v89 )
+L197 v90~2 . m50 ( ) . m48 ( v96 , v89 )
+L204 v84 . m48 ( Seq ( v10508 , v10509 ) , v89 )
+L206 v90~2 . update ( ) . m328 . collect ( ) . foreach {
+L214 val v90~2 = v90 . m49 ( spark , v1288 )
+L220 v90~2 . m50 ( ) . m48 ( Seq ( v12257 , v122 ) , v89 )
+L223 val v84 = v90~2 . m50 ( )
+L227 v90~2 . m50 ( ) . m48 ( Seq ( v12116 ) , v89 )
+L228 v90~2 . m50 ( ) . m48 ( v96 , v89 )
+L235 v84 . m48 ( Seq ( v10508 , v10509 ) , v89 )
+L237 v90~2 . update ( ) . m328 . collect ( ) . foreach {
+L246 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L248 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L250 spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L254 v718 ( spark . read . format ( "delta" ) . load ( v1288 . m135 ) . select ( "n183" , "n10.n4641" ) , ( 0 v807 INT ) . map ( Row ( _ , 0 ) ) ++ ( INT v807 INT ) . map ( Row ( _ , 1 ) ) ++ ( INT v807 INT ) . map ( Row ( _ , INT ) ) )

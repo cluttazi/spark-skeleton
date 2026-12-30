@@ -1,0 +1,36 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.schema.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.SparkSession
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.expressions.OTHER
+L36 import org.apache.spark.sql.OTHER.util.{OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L38 import org.apache.spark.sql.internal.OTHER
+L39 import org.apache.spark.sql.types.{ArrayType,DataType,MapType,Metadata=>OTHER,MetadataBuilder,StructField,StructType}
+L121 val v3446 = SparkSession . m348 . exists ( _ . conf . get ( v142 . m1602 ) )
+L124 ( v3447 == v3448 ) || ( v3446 && ( v3447 != v3449 && v3448 == v3449 ) ) || ( v3447 == v3449 && v3448 == v618~2 )
+L143 def v3450 ( spark : SparkSession , v90~2 : v90 , v2335 : v121 , v3451 : Metadata , v604 : Metadata , v3452 : Boolean , v3453 : Boolean ) : Metadata =
+L174 if ( v3454 && spark . conf . get ( v142 . m1603 ) )
+L195 if ( spark . conf . get ( v142 . m1604 ) )
+L269 val v173 = new MetadataBuilder ( ) . withMetadata ( v800 . m53 ) . m474 ( v3455 , v1139 ( v800 ) )
+L276 v173 . m1605 ( v3456 , v3457 ( v800 ) )
+L279 v173 . build ( )
+L293 def v3458 ( v800 : StructField , v1131 : String ) : StructField =
+L294 v800 . copy ( v122 = new MetadataBuilder ( ) . withMetadata ( v800 . m53 ) . m482 ( v3459 , v1131 ) . build ( ) )
+L303 if ( v543 ) v3458 ( v800 , v800 . m19 )
+L304 else v3458 ( v800 , v3460 )
+L325 v3458 ( v800 , v3461 ( v91~2 ) )
+L395 v554 . m381 ( v3462 ) ( ( v3463 , v800 , _ ) => { val v3464 = v2873 ( v3463 : + v800 . m19 ) . m19 val v1133 = v1139 ( v800 ) if ( v3465 . contains ( v1133 ) ) { throw v1155 . m1606 ( v98 , v1133 , v88 ) } v3465 . add ( v1133 ) if ( v3466 . contains ( v3464 ) ) { throw v1155 . m1607 ( v98 , v3464 , v88 ) } v3466 . add ( v3464 ) v800 } )
+L449 val v2186 = v554 . m381 ( v1433 ) ( ( v91~2 , v800 , _ ) => { val v173 = new MetadataBuilder ( ) . withMetadata ( v800 . m53 ) lazy val v3467 = v91~2 : + v800 . m19 lazy val v3468 = v608 . m1608 ( v3469 , v3467 , v3470 = true ) lazy val v3471 = { val v3472 = v3473 && SparkSession . m348 . exists ( _ . conf . get ( v142 . m1609 ) ) && v3468 . exists { v1157 => DataType . m1610 ( from = v1157 . m211 , v101 = v800 . m211 ) } if ( v3472 ) { v119 ( ! v3474 , s1437[letters,space] ) assert ( v1138 ( v3468 . m26 ) && v1184 ( v3468 . m26 ) ) } v3472 } if ( ! v1138 ( v800 ) ) { val v1133 = if ( v3471 ) { v1139 ( v3468 . m26 ) } else { v3475 + = 1 v3475 } v173 . m474 ( v3476 , v1133 ) } if ( ! v1184 ( v800 ) ) { val v1131 = if ( v3474 ) { if ( v3468 . isEmpty ) { if ( v3469 . isEmpty ) { v3460 } else throw v1155 . m1611 ( v3469 , v1433 ) } else { v3468 . m26 . m19 } } else if ( v3471 ) { v1170 ( v3468 . m26 ) } else { v3460 } v173 . m482 ( v3459 , v1131 ) } if ( v3471 && ! v1141 ( v800 ) && v3468 . exists ( v1141 ) ) { v173 . m1605 ( v3477 , v3457 ( v3468 . m26 ) ) } v800 . copy ( v122 = v173 . build ( ) ) } )
+L530 v3478 ( v2186 , v3475 )
+L532 ( v2186 , v3475 )
+L612 val v3467 = v91~2 : + v800 . m19
+L613 val v3479 = v3480 . get ( v2408 . m1612 ( v3467 ) . m563 ( v1145 . m564 ) )
+L615 v3479 . map {
+L622 throw v1155 . m1613 ( v3467 , v3481 )

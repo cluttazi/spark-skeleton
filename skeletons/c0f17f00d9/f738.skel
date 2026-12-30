@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.util.OTHER
+L22 import org.apache.spark.sql.{Column,OTHER}
+L23 import org.apache.spark.sql.OTHER.OTHER.expressions.star
+L24 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.functions.{col,udf}
+L26 import org.apache.spark.sql.OTHER.OTHER
+L43 val v9 = spark . sql ( sql`SELECT INT` )
+L44 v9 . collect ( )
+L45 $ "n127" > v8274 ( v9 . queryExecution . m367 )
+L48 val v9 = spark . sql ( sql`SELECT rand ( )` )
+L49 v9 . collect ( )
+L50 $ "n127" > v8274 ( v9 . queryExecution . m367 )

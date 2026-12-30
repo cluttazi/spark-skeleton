@@ -1,0 +1,16 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.Dataset
+L24 import org.apache.spark.sql.functions.{col,lit,raise_error,when}
+L25 import org.apache.spark.sql.types.StructType
+L47 private def v5027 ( v90~2 : v90 , v5028 : Seq [ v2968 ] , v4830~2 : String ) : Dataset [ v116 ] =
+L51 import org.apache.spark.sql.delta.implicits.star
+L55 val v5029 = when ( col ( v1187~2 ) . isNull , raise_error ( lit ( s1497[letters,space] ) ) ) . otherwise ( col ( v1187~2 ) )
+L62 v5029 . as ( v800 . m19 )
+L64 lit ( null ) . cast ( v800 . m211 ) . as ( v800 . m19 )
+L67 v90~2 . m1396 ( v745 , StructType ( Seq ( v396~2 . m1410 ( v1187~2 ) ) ) ) . select ( v1567 : _ * ) . as [ v116 ]
+L76 def v5030 ( v90~2 : v90 , v2082 : v2082~2 ) : Option [ Dataset [ v116 ] ] =
+L85 Some ( v5027 ( v90~2 , v5031 , v4830~2 ) )
+L97 v5027 ( v90~2 , v5028 , v4830~2 ) . collect ( ) . m2

@@ -1,0 +1,197 @@
+language scala
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.star
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L38 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L39 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L43 import io.delta.tables.{DeltaTable=>OTHER}
+L49 import org.apache.spark.{SparkConf,SparkContext,OTHER,OTHER}
+L50 import org.apache.spark.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L51 import org.apache.spark.sql.{AnalysisException,DataFrame,DataFrameWriter,SparkSession}
+L52 import org.apache.spark.sql.OTHER.OTHER
+L53 import org.apache.spark.sql.OTHER.expressions.OTHER
+L54 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L55 import org.apache.spark.sql.OTHER.util.{OTHER,OTHER}
+L56 import org.apache.spark.sql.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L57 import org.apache.spark.sql.OTHER.aggregate.OTHER
+L58 import org.apache.spark.sql.types.StructType
+L59 import org.apache.spark.sql.util.OTHER
+L60 import org.apache.spark.util.{OTHER,OTHER,OTHER}
+L76 assert ( v9607 . exists ( v100 ) , s2587[letters,space,edge] + v9607 . map ( _ . m313 . m66 ) . m5 ( s1488[] , s489[edge] , s2588[] ) )
+L87 case v9608 : org . apache . spark . m379 => v9608 . m860 == v208
+L97 def v8499 ( spark : SparkSession , v169 : String , v132 : Long , v444 : Long ) : DataFrame =
+L102 spark . sql ( sql`SELECT * FROM n1824 ( s14[letters] , TEMPLATE , TEMPLATE )` )
+L105 def v9609 ( spark : SparkSession , v90~2 : v90 , v132 : Long , v444 : Long , v5898 : Seq [ v855 ] = Seq . empty ) : DataFrame =
+L111 v1820 . m3426 ( v90~2 , v132 , v444 , spark )
+L154 override protected def v82 : SparkConf = super . m45 . set ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . set ( v142 . m1204 . m71 , "true" ) . set ( v489 . m1027 . m226 , "false" )
+L159 override def v9609 ( spark : SparkSession , v90~2 : v90 , v132 : Long , v444 : Long , v5898 : Seq [ v855 ] = Seq . empty ) : DataFrame =
+L166 val v92 = v90~2 . m223 . m10
+L168 spark . sql ( sql`CREATE TABLE TEMPLATE USING DELTA LOCATION s14[letters]` )
+L170 spark . sql ( sql`SELECT * FROM TEMPLATE` + sql`n1810 FROM n1301~2 TEMPLATE TO n1301~2 TEMPLATE` + sql`WITH ( n1837 = "true" )` ) . drop ( "n10" )
+L176 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L190 def v8877 ( spark : SparkSession ) : String =
+L193 val v2347 = spark . m65 . split ( s1215[letters] )
+L194 val v2348 = v2347 ( 0 ) . m35
+L195 val v2349 = v2347 ( 1 ) . m35
+L196 if ( v2348 > INT || ( v2348 == INT && v2349 >= INT ) ) s1213[digits] else s1216[digits]
+L220 def v9610 [ v185~2 ] ( spark : SparkSession , v9611 : Boolean ) ( v3635 : => Unit ) : Seq [ v1883 ] =
+L226 spark . sparkContext . m3583 . m3584 ( INT )
+L227 spark . m3585 . register ( v9612 )
+L230 spark . sparkContext . m3583 . m3584 ( INT )
+L231 v9612 . m1386 . map {
+L235 spark . m3585 . m3586 ( v9612 )
+L242 def v9613 [ v185~2 ] ( spark : SparkSession ) ( v3635 : => Unit ) : Seq [ v2650 ] =
+L247 spark . sparkContext . m3583 . m3584 ( INT )
+L248 spark . m3585 . register ( v9612 )
+L251 spark . sparkContext . m3583 . m3584 ( INT )
+L252 v9612 . m1386 . map ( _ . m3587 )
+L254 spark . m3585 . m3586 ( v9612 )
+L262 def v9614 [ v185~2 ] ( spark : SparkSession ) ( v3635 : => Unit ) : Seq [ v8283~2 ] =
+L267 spark . sparkContext . m3583 . m3584 ( INT )
+L268 spark . m3585 . register ( v9612 )
+L271 spark . sparkContext . m3583 . m3584 ( INT )
+L274 spark . m3585 . m3586 ( v9612 )
+L278 def v9615 ( sc : SparkContext , v100 : => Unit ) : Int =
+L282 v6051 . put ( v9616 . m3588 , v9616 . m3589 . map ( _ . m3590 ) . m27 )
+L289 sc . addSparkListener ( v9617 )
+L291 sc . m3583 . m3584 ( INT )
+L293 sc . m3583 . m3584 ( INT )
+L295 sc . m3591 ( v9617 )
+L304 v11 . m1296 . get ( "n3388" ) . contains ( v652 ) || v11 . m3592 . map ( _ . m1132 ) . contains ( v652 )
+L320 val v102 = v8061 . m55 ( SparkSession . m348 . map ( _ . sessionState . m197 ( ) ) . m26 )
+L324 if ( ! v102 . exists ( v8061 ) ) return
+L325 val v183 = v102 . m94 ( v8061 )
+L326 val v1437 = new v9040 ( new v9041 ( v183 , v2087 ) )
+L327 val v8108 = v1437 . m3486 ( )
+L328 v183 . close ( )
+L331 val v2070 = v1087 . m3300 ( v8108 , v778 [ Map [ String , String ] ] )
+L332 val v9618 = v1087 . m682 ( v2070 . - ( "n1508" ) . - ( "n1249" ) ) + "\\n"
+L333 val v1925 = v102 . create ( v8061 , true )
+L334 v1925 . write ( v9618 . getBytes ( v2087 ) )
+L335 v1925 . close ( )
+L359 v8283 . map ( _ . m1237 ) . filter {
+L395 def v9619 ( spark : SparkSession , v9620 : v9621 ) : v9234 =
+L400 val v165 = v9234 . forName ( spark , v136 . m1566 )
+L401 v9622 . map ( v165 . as ( _ ) ) . m18 ( v165 )
+L403 val v165 = v9234 . forPath ( spark , v91~2 )
+L404 v9622 . map ( v165 . as ( _ ) ) . m18 ( v165 )
+L431 v9623 . map ( v9624 [ v14~2 ] ( _ ) ) . m1840 {
+L436 def v9625 ( v93 : v278 ) : Unit =
+L437 val v3648 = v93 . m150 . m66 . m493 ( v109 . m3593 . m10 )
+L438 assert ( ! v3648 , s2589[letters,space] )
+L441 def v9626 ( v93 : v278 ) : Unit =
+L442 val v3648 = v93 . m150 . m66 . m493 ( v109 . m3593 . m10 )
+L443 assert ( v3648 , s2590[letters,space] )
+L480 def v8080 ( v5 : v90 , v118 : v91 ) : DataFrame =
+L493 val v9 = v5 . m1396 ( v9627 . m3265 . m26 , v396~2 . m1410 )
+L494 val v9628 = v9 . as [ v116 ] . collect ( ) . map ( _ . m607 ) . collect {
+L496 . map ( v7238 => v7238 . m2108 ( v5 . m57 ) )
+L497 v2939 ( v2939 . m1400 , v9628 )
+L504 v9629 . m615 . map ( v278~2 => spark . read . parquet ( v278~2 . m150 . m10 ) ) . reduce ( _ . union ( _ ) )
+L514 protected def v9630 ( v92 : String , v132 : Long , v444 : Long , v169 : Option [ String ] = None ) : Unit =
+L519 val v90~2 = v90 . m49 ( spark , v92 )
+L520 val v9631 = v90~2 . update ( )
+L521 val v3192 = new v695 ( v696 = None , v697 = None , v308 = v90~2 . m223 , v698 = v699 . m349 ( v9631 . m53 , v9631 . m360 , spark ) , v9632 = v3023 . m1846 ( v9631 , v4131 = true ) )
+L528 val v451 = v90~2 . m56 ( )
+L529 val v446 = v169 . map ( v1000 => spark . sessionState . catalog . m370 ( new v719 ( v1000 ) ) )
+L531 v4069 . m1946 ( spark , v446 , v9631 ) . foreach {
+L534 v3325 . m2025 ( v365 = v444 , v90~2 = v90~2 , v4354 = v4354 , v1286 = v1286~2 ( v9631 ) , v445 = v446 )
+L543 val v93 = v109 . m61 ( v90~2 . m57 , v8984 )
+L544 val v9633 = v90~2 . m60 . m3454 ( v93 , v451 ) . map ( v396~2 . m3268 )
+L545 v3192 . append ( v8984 , v9633 )
+L547 v90~2 . m60 . write ( v91~2 = v109 . m3452 ( v90~2 . m57 , v132 , v444 ) , v86 = v3192 . m1421 . map ( _ . m608 ) . m350 , v2677 = true , v451 = v451 )
+L588 def v9634 ( v90~2 : v90 , v365 : Long , v922 : Option [ Boolean ] ) : Unit =
+L590 val v2 = v90~2 . m56 ( )
+L591 val v1502 = v109 . m61 ( v90~2 . m57 , v365 )
+L592 val v2568 = v90~2 . m60 . read ( v1502 , v2 ) . map {
+L598 v90~2 . m60 . write ( v1502 , v2568 . m350 , v2677 = true , v2 )
+L618 val v9635 = v9636 [ org . apache . spark . sql . m72 . m3594 . m429~2 ] . m3595
+L623 if v1586 . m3596 && v1586 . m3242 && v1586 . m3597 . m3598 . contains ( v9635 ) =>
+L626 if v1594 . m3242 && v1594 . m3599 . m3600 . m3597 . m3598 . contains ( v9635 ) =>
+L636 def v9637 ( v165 : String ) : ( String , Option [ String ] ) =
+L648 v165 match
+L689 def v2475 ( v90~2 : v90 , v365 : Long , v135 : Long ) : Unit =
+L690 v9638 ( v90~2 , v365 , v135 )
+L691 new v93~2 ( v1286~2 ( v90~2 . update ( ) ) . m629 ( v365 ) . m58 ) . m68 ( v135 )
+L695 def v9451 ( v90~2 : v90 , v365 : Long , v9639 : Long , v9640 : Long ) : Unit =
+L700 v9638 ( v90~2 , v365 , v9640 )
+L701 new v93~2 ( v1286~2 ( v90~2 . update ( ) ) . m629 ( v365 ) . m58 ) . m68 ( v9639 )
+L705 def v9638 ( v90~2 : v90 , v365 : Long , v135 : Long ) : Unit =
+L706 val v168 = v1286~2 ( v90~2 . update ( ) ) . m629 ( v365 )
+L707 val v93 = new v93~2 ( v168 . m58 )
+L708 v8232 . m3305 ( v90~2 , new v91 ( v93 . m150 ) , Some ( v135 ) )
+L712 if ( v109 . m3601 ( v168 ) )
+L714 val v9641 = v109 . m61 ( v90~2 . m57 , v365 )
+L715 val v102 = v9641 . m55 ( v90~2 . m56 ( ) )
+L716 if ( v102 . exists ( v9641 ) )
+L717 v8232 . m3305 ( v90~2 , v9641 , Some ( v135 ) )
+L720 val v4638 = new v93~2 ( v109 . m1304 ( v90~2 . m57 , v365 ) . m58 )
+L721 if ( v4638 . exists ( ) )
+L722 v8232 . m3602 ( v90~2 , v365 , Some ( v135 ) )
+L723 v4638 . m68 ( v135 )
+L769 sql ( sql`CREATE OR REPLACE n3095 VIEW n1187 AS SELECT * FROM TEMPLATE` )
+L771 spark . read . format ( v1014 . m18 ( "n1109~2" ) ) . table ( v169 ) . createOrReplaceTempView ( "n1187" )
+L777 sql ( sql`CREATE OR REPLACE n3095 VIEW n1187 AS TEMPLATE` )
+L779 sql ( v1090 ) . createOrReplaceTempView ( "n1187" )
+L812 import org.apache.spark.sql.delta.catalog.OTHER
+L822 v9642 . foreach ( v9643 )
+L845 v9643 ( v361 )
+L852 v9643 ( v361 )
+L860 protected def v9643 ( v169 : String ) : Unit =
+L866 if ( ! spark . sessionState . catalog . tableExists ( v656 ) )
+L870 val v446 = spark . sessionState . catalog . m370 ( v656 )
+L871 val v757 = new v93~2 ( new java . m3603 . m3604 ( v446 . m332 . m10 ) )
+L872 v9643 ( v757 )
+L875 protected def v9643 ( v757 : v93~2 ) : Unit =
+L876 v9644 ( v757 )
+L880 private def v9644 ( v757 : v93~2 ) : Unit =
+L883 if ( v757 . exists ( ) )
+L884 val v183 = v25 . m3605 ( v757 . m155 )
+L886 val v9645 = v183 . filter ( v25 . m3606 ( _ ) ) . filter ( _ . m10 . m1310 ( s746[letters] ) ) . m14 . map ( _ . m212 [ v91 ] . m10 ) . m2
+L890 if ( v9645 . m23 )
+L896 v183 . close ( )
+L938 v90~2
+L946 v481 . m220 ( v90~2 . m3369 ( v90~2 . update ( ) . m53 ) + v771 . m377 . m222 ( INT ) )
+L952 protected def v90~2 : v90 =
+L954 v90 . m49 ( spark , v719~2 , v481 )
+L956 v90 . m49 ( spark , v719~2 )
+L968 protected def v8373 ( v9 : DataFrame , v5701 : Seq [ String ] = v96 ) : Unit =
+L969 val v8862 = v9 . write . format ( v2696 ) . mode ( "append" )
+L971 v8862 . partitionBy ( v5701 : _ * )
+L973 v8374 ( v8862 , v8375 )
+L986 v8373 ( v1285 . toDF ( v9646 . m3 , v9646 . m4 ) . coalesce ( INT ) , if ( v9647 ) Seq ( v9646 . m3 ) else v96 )
+L989 v166 . toDF ( v9648 . m3 , v9648 . m4 ) . createOrReplaceTempView ( "n1112" )
+L998 protected def v8882 ( v63 : Seq [ String ] , v88 : StructType = null ) : DataFrame =
+L1000 spark . read . schema ( v88 ) . option ( "mode" , v3708 . m19 ) . json ( spark . createDataset ( v63 ) )
+L1005 spark . read . option ( "mode" , v3708 . m19 ) . json ( spark . createDataset ( v63 ) )
+L1015 protected def v8382 ( v719~2 : String = v8375 ) : DataFrame =
+L1017 spark . read . format ( "delta" ) . table ( v719~2 )
+L1020 protected def v8374 [ v185~2 ] ( v8862 : DataFrameWriter [ v185~2 ] , v169 : String ) : Unit =
+L1024 case v9621 . m304~2 ( v136 , _ ) => v8862 . saveAsTable ( v136 . m10 )
+L1029 case v9621 . m76~2 ( v91~2 , _ ) => v8862 . save ( v91~2 )
+L1043 val v9649 = sql ( sql`DESCRIBE HISTORY TEMPLATE` ) . where ( $ sql`n1515` === v940 ) . select ( $ "n1301" ) . as [ Long ] . collect ( )
+L1048 assert ( v9649 . m23 , s2591[letters,space,quote] )
+L1049 v9649 . m1452
+L1058 protected def v9650 ( v90~2 : v90 , v940 : String ) : DataFrame =
+L1059 val v9651 = v90~2 . m635 . m636 ( None ) . find ( _ . m429 == v940 )
+L1062 assert ( v9651 . m23 , s2592[letters,space,quote] )
+L1064 val v9652 = v9651 . m26 . m65
+L1065 assert ( v9652 . m23 , s2593[letters,space,quote] )
+L1068 v9609 ( spark , v90~2 , v9652 . m26 , v9652 . m26 ) . drop ( v1820 . m1240 ) . drop ( v1820 . m3379 )
+L1097 override protected def v8373 ( v9 : DataFrame , v5701 : Seq [ String ] = v96 ) : Unit =
+L1098 if ( ! spark . sessionState . catalog . tableExists ( v719~2 ) )
+L1104 spark . sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA TEMPLATE` )
+L1107 v9 . writeTo ( v8375 ) . append ( )
+L1108 v9643 ( v8375 )
+L1168 protected def v9653 ( v91~2 : String ) : DataFrame =
+L1169 spark . read . format ( "delta" ) . load ( v91~2 )
+L1196 override protected def v8373 ( v9 : DataFrame , v5701 : Seq [ String ] = v96 ) : Unit =
+L1197 super . append ( v9 , v5701 )
+L1209 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L1213 val v9654 = spark . sessionState . catalog . m1589 ( v719~2 ) . m150
+L1214 v78 . m3372 ( new v93~2 ( v9654 ) )

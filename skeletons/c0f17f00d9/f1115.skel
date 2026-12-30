@@ -1,0 +1,105 @@
+language scala
+L20 import org.apache.spark.sql.delta.star
+L21 import org.apache.spark.sql.delta.OTHER.optimize.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L25 import io.delta.tables.DeltaTable
+L28 import org.apache.spark.SparkConf
+L29 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,Row}
+L30 import org.apache.spark.sql.functions.{col,floor,lit,max,struct}
+L31 import org.apache.spark.sql.types.LongType
+L50 def v12036 ( v165 : String , v2196 : Seq [ String ] , v208 : Option [ String ] = None ) : DataFrame
+L52 def v12037 ( v91~2 : String , v2196 : Seq [ String ] , v208 : Option [ String ] = None ) : DataFrame
+L57 Seq ( 1 , INT , INT ) . toDF ( "n1142" ) . select ( ' v141 , ' v141 % INT as "n183" , ' v141 % INT as "n1317" ) . write . format ( "delta" ) . save ( v1288 . m10 )
+L63 v12037 ( v1288 . m83 , Seq ( "n183" , "n1685" ) )
+L71 Seq ( 1 , INT , INT ) . toDF ( "n1142" ) . select ( ' v141 , ' v141 % INT as "n183" , ' v141 % INT as "n1317" ) . write . format ( "delta" ) . partitionBy ( "n183" ) . save ( v1288 . m10 )
+L78 v12037 ( v1288 . m83 , Seq ( "n183" , "n1317" ) )
+L86 val v9 = spark . read . json ( Seq ( s4316[digits,letters,quote] ) . toDS ( ) )
+L87 v9 . write . format ( "delta" ) . save ( v1288 . m10 )
+L88 v12037 ( v1288 . m83 , Seq ( "n186" , "n1099.n127" ) )
+L95 Seq ( ( "n186" , 1 ) , ( "n1099" , INT ) , ( null . m212 [ String ] , INT ) , ( "" , INT ) ) . toDF ( "n1083" , "n1142" ) . write . partitionBy ( "n1083" ) . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L103 var v9 = spark . read . format ( "delta" ) . load ( v1288 . m135 )
+L104 val v90~2 = v9511 ( v1288 . m135 )
+L105 val v1536 = "n1083" . m3893 ( v90~2 )
+L106 var v12038 = v8664 ( v9 . m213 , v90~2 )
+L107 assert ( v12038 . forall ( _ . m4 . m24 > 1 ) )
+L108 assert ( v12038 . m339 . exists ( _ == ( v1536 , v11996 ) ) )
+L110 v12037 ( v1288 . m135 , Seq ( "n1142" ) )
+L112 v9 = spark . read . format ( "delta" ) . load ( v1288 . m135 )
+L113 v12038 = v8664 ( v9 . m213 , v90~2 )
+L114 assert ( v12038 . forall ( _ . m4 . m24 == 1 ) )
+L115 assert ( v12038 . m339 . exists ( _ == ( v1536 , v11996 ) ) )
+L117 v718 ( v9 . groupBy ( ' v1536 ) . count ( ) , Seq ( Row ( "n186" , INT ) , Row ( "n1099" , INT ) , Row ( null , INT ) ) )
+L126 ( 0 . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ) . toDF ( "n183" ) . withColumn ( "n4568.n186" , $ "n183" + 1 ) . write . format ( "delta" ) . save ( v1288 . m10 )
+L133 val v90~2 = v90 . m49 ( spark , v1288 )
+L134 val v12039 = v90~2 . m64 . m430
+L135 val v1262 = v12037 ( v1288 . m83 , Seq ( s4317[letters,quote] ) )
+L136 val v1688 = v1262 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L137 val v12040 = v90~2 . m64 . m430
+L138 assert ( v1688 . m916 === v12040 )
+L139 assert ( v1688 . m917 === v12039 )
+L145 ( 0 . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ++ INT . to ( INT ) . m3713 ) . toDF ( "n183" ) . withColumn ( "n1198" , struct ( struct ( ' v136 + INT as "n1099" , ' v136 + INT as "n127" ) as "n4182" ) ) . write . format ( "delta" ) . save ( v1288 . m10 )
+L152 val v90~2 = v90 . m49 ( spark , v1288 )
+L153 val v12039 = v90~2 . m64 . m430
+L154 val v1262 = v12037 ( v1288 . m83 , Seq ( "n1198.n4182.n127" ) )
+L155 val v1688 = v1262 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L156 val v12040 = v90~2 . m64 . m430
+L157 assert ( v1688 . m916 === v12040 )
+L158 assert ( v1688 . m917 === v12039 )
+L166 val v63 = Seq ( 1 , INT , INT ) . toDF ( "n183" )
+L167 v63 . withColumn ( "n1198" , struct ( struct ( ' v136 + 1 as "n1615" , ' v136 + INT as "n1616" ) as "n186" , ' v136 + INT as "n1099" ) ) . write . format ( "delta" ) . save ( v1288 . m135 )
+L173 v12036 ( s790[letters,quote] , Seq ( "n1198.n1099" ) )
+L175 assert ( v9142 . m373 == v1155 . m2567 ( Seq [ String ] ( "n1198.n1099" ) , spark ) . m373 )
+L179 v12036 ( s790[letters,quote] , Seq ( "n1198.n186.n1615" ) )
+L181 assert ( v8831 . m373 == v1155 . m2567 ( Seq [ String ] ( "n1198.n186.n1615" ) , spark ) . m373 )
+L185 v12036 ( s790[letters,quote] , Seq ( "n1198.n186.n1615" , "n1198.n1099" ) )
+L188 assert ( v8431 . m373 == v1155 . m2567 ( Seq [ String ] ( "n1198.n186.n1615" , "n1198.n1099" ) , spark ) . m373 )
+L204 spark . range ( v330 ) . select ( ' v136 , ' v136 % INT as "n1083" ) . coalesce ( 1 ) . write . partitionBy ( "n1083" ) . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L216 val v63 = spark . read . format ( "delta" ) . load ( v1288 . m135 ( ) ) . collect ( )
+L218 v12037 ( v1288 . m135 , Seq ( "n183" ) , v208 )
+L220 val v9 = spark . read . format ( "delta" ) . load ( v1288 . m135 )
+L221 v718 ( v9 , v63 )
+L223 val v90~2 = v9511 ( v1288 . m135 )
+L225 val v441 = v90~2 . m635 . m636 ( None )
+L226 assert ( v441 . filter ( _ . m429 == sql`n1486` ) . m24 == v11999 )
+L228 val v25~2 = v8664 ( v9 . m213 , v90~2 )
+L229 for ( ( v1536 , v1325 ) <- v12000 )
+L230 assert ( v25~2 ( ( "n1083" , v1536 ) ) . m24 == v1325 )
+L259 val v25~2 = v12001 ( v1511 , v11661 , Some ( s4311[digits,letters,space] ) , v12000 )
+L268 DeltaTable . create ( spark ) . location ( v1288 . m135 ( ) ) . addColumn ( "n183" , LongType ) . addColumn ( "n1083" , LongType ) . partitionedBy ( "n1083" ) . execute ( )
+L276 v12037 ( v1288 . m135 , Seq ( "n183" ) )
+L278 assert ( spark . read . format ( "delta" ) . load ( v1288 . m135 ( ) ) . count ( ) == 0 )
+L284 def v781~2 ( v90~2 : v90 ) : DataFrame =
+L285 val ( v10079 , v12041 , v12042 ) = ( "n1100" . m3893 ( v90~2 ) , "n1101" . m3893 ( v90~2 ) , "n1621" . m3893 ( v90~2 ) )
+L286 v9792 ( v90~2 , Seq ( $ "n1356" , struct ( $ s4318[digits,letters,quote] , $ s4319[digits,letters,quote] , $ s4320[digits,letters,quote] ) , struct ( $ s4321[digits,letters,quote] , $ s4322[digits,letters,quote] , $ s4323[digits,letters,quote] ) ) )
+L293 val v90~2 = v90 . m49 ( spark , new v91 ( v1288 . m83 ) )
+L296 val v9 = spark . range ( INT ) . map ( v95 => ( v95 , INT - v95 , ( v95 + INT ) % INT ) ) . toDF ( "n1100" , "n1101" , "n1621" )
+L300 v9 . repartitionByRange ( INT , $ "n1100" , $ "n1101" , $ "n1621" ) . write . format ( "delta" ) . save ( v1288 . m10 )
+L305 assert ( v90~2 . m64 . m328 . count ( ) == INT )
+L306 v718 ( v781~2 ( v90~2 ) , Seq ( Row ( INT , Row ( 0 , INT , INT ) , Row ( INT , INT , INT ) ) , Row ( INT , Row ( INT , INT , INT ) , Row ( INT , INT , INT ) ) , Row ( INT , Row ( INT , INT , 0 ) , Row ( INT , INT , INT ) ) , Row ( INT , Row ( INT , 0 , INT ) , Row ( INT , INT , INT ) ) ) )
+L315 val v1262 = v12037 ( v1288 . m83 , Seq ( "n1100" , "n1101" , "n1621" ) )
+L316 val v1688 = v1262 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L317 assert ( v1688 . m920 . m26 . m3906 . m3907 == INT )
+L318 assert ( v90~2 . m64 . m328 . count ( ) == 1 )
+L319 v718 ( v781~2 ( v90~2 ) , Row ( INT , Row ( 0 , 0 , 0 ) , Row ( INT , INT , INT ) ) )
+L324 val v6038 = v90~2 . m64 . m328 . head ( ) . m33 / INT
+L325 v2416 ( v12043 . m71 -> v6038 . m10 )
+L328 val v1262 = v12037 ( v1288 . m83 , Seq ( "n1100" , "n1101" , "n1621" ) )
+L329 val v1688 = v1262 . select ( $ "n1698.*" ) . as [ v2332 ] . head ( )
+L336 assert ( v1688 . m920 . m26 . m3906 . m3907 == 1 )
+L337 assert ( v90~2 . m64 . m328 . count ( ) == v12044 )
+L338 v718 ( v781~2 ( v90~2 ) , v732 )
+L351 def v12036 ( v165 : String , v2196 : Seq [ String ] , v208 : Option [ String ] = None ) : DataFrame =
+L355 spark . sql ( sql`OPTIMIZE TEMPLATE TEMPLATE TEMPLATE` )
+L358 def v12037 ( v91~2 : String , v2196 : Seq [ String ] , v208 : Option [ String ] = None ) : DataFrame =
+L360 v12036 ( s1292[letters,quote] , v2196 , v208 )
+L365 val v9 = spark . read . json ( Seq ( s4316[digits,letters,quote] ) . toDS ( ) )
+L366 v9 . write . format ( "delta" ) . save ( v1288 . m10 )
+L367 spark . sql ( sql`n1486 s14[letters] ZORDER BY n186 , n1099 . n127` )
+L379 def v12036 ( v165 : String , v2196 : Seq [ String ] , v208 : Option [ String ] = None ) : DataFrame =
+L382 DeltaTable . forName ( v165 ) . optimize ( ) . where ( v208 . m26 ) . executeZOrderBy ( v2196 : _ * )
+L384 DeltaTable . forName ( v165 ) . optimize ( ) . executeZOrderBy ( v2196 : _ * )
+L388 def v12037 ( v91~2 : String , v2196 : Seq [ String ] , v208 : Option [ String ] = None ) : DataFrame =
+L391 DeltaTable . forPath ( v91~2 ) . optimize ( ) . where ( v208 . m26 ) . executeZOrderBy ( v2196 : _ * )
+L393 DeltaTable . forPath ( v91~2 ) . optimize ( ) . executeZOrderBy ( v2196 : _ * )

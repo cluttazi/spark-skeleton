@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.{Dataset,SparkSession}
+L24 import org.apache.spark.sql.OTHER.catalog.OTHER
+L26 class v6514 ( override val spark : SparkSession , override val v90~2 : v90 , override val v445 : Option [ v446~2 ] , override val v6492 : String , override val v6498 : v6499 ) extends v6500
+L34 override def v6503 ( v532~2 : v532 ) : Dataset [ v94 ] =
+L35 v6514 . m2774 ( v532~2 )
+L44 def v6515 ( v532~2 : v532 ) : Dataset [ v94 ] =

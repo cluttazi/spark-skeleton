@@ -1,0 +1,8 @@
+language scala
+L23 import org.apache.spark.sql.SparkSession
+L47 def v6777 ( spark : SparkSession , v2 : Map [ String , String ] ) : v4353~2
+L55 def v6778 ( spark : SparkSession , v5394 : String ) : v4353~2
+L80 def v6779 ( v1000 : String , v2 : Map [ String , String ] , spark : SparkSession ) : v4353~2 = v18
+L84 v6780 ( v1000 , v2 , spark ) . m18 {
+L93 def v6780 ( v1000 : String , v2 : Map [ String , String ] , spark : SparkSession ) : Option [ v4353~2 ] = v18
+L97 v6781 . get ( v1000 ) . map ( _ . build ( spark , v2 ) )

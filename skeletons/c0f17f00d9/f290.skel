@@ -1,0 +1,20 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.catalog.OTHER
+L29 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L30 import org.apache.spark.sql.OTHER.streaming.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L37 import org.apache.spark.sql.OTHER.catalog.OTHER
+L38 import org.apache.spark.sql.types.StructType
+L39 import org.apache.spark.sql.util.OTHER
+L44 new v2382 ( spark ) . apply ( v1556 )
+L62 spark . range ( 1 ) . selectExpr ( sql`n183` ) . write . format ( "delta" ) . save ( v91~2 )
+L90 private val v2579 : Seq [ ( String , ( v446~2 , String ) => v1883 ) ] = Seq ( ( "n1141" , ( v446 , v91~2 ) => { val v2535 = v2535~2 ( v345 = spark , v2536 = None , v2537 = "n1109~2" , v1729 = Map ( "n1131" -> v91~2 ) , v446 = Some ( v446 ) ) v2538 ( v2535 ) } ) , ( s1327[letters] , ( v446 , _ ) => { val v656 = v657 . m91 ( v446 . m304 . m323 . m14 , v446 . m304 . m324 ) val v165 = new v2444 ( v656 , v446 , new v2580 [ String , String ] ( ) ) v2380 . create ( v165 , None , None , v2388 . empty ) } ) )
+L120 v2579 . foreach {

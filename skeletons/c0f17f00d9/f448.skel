@@ -1,0 +1,9 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.catalog.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.SparkSession
+L62 def v4963 ( spark : SparkSession , v165 : v1797 ) : Boolean =
+L64 v2899 ( v165 , Map ( v489 . m2157 . m71 -> "false" ) ) . m375 ( spark )

@@ -1,0 +1,38 @@
+language scala
+L21 import org.apache.spark.sql.delta.{
+L27 import org.apache.spark.sql.delta.OTHER.{
+L28 v2511 , v142 , v2510
+L33 import org.apache.spark.sql.{DataFrame,Row}
+L72 override protected def v2518 : Boolean = spark . conf . get ( v142 . m1215 . m71 , "n1080~2" ) == "n1818"
+L94 : v2511 = v2511 . create ( spark , v2519 , v5 . m1245 , v5 . m223 . m10 , v1731 = Map . empty )
+L164 def v9 : DataFrame = readStream ( v2507 = Some ( v2520 . m10 ) )
+L168 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L184 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( v2522 . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L202 def v9 : DataFrame = readStream ( v2507 = Some ( v2520 . m10 ) )
+L206 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L219 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L232 def v9 : DataFrame = readStream ( v2507 = Some ( v2520 . m10 ) )
+L235 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L248 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2524 )
+L260 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v1938 . m1246 ) : _ * ) )
+L273 def v9 : DataFrame = readStream ( v2507 = Some ( v2520 . m10 ) )
+L276 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L289 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2524 )
+L301 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v1938 . m1246 ) : _ * ) )
+L328 def v9 : DataFrame = readStream ( v2507 = Some ( v2520 . m10 ) )
+L332 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L345 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v2524 )
+L355 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 , v95 . m10 ) ) : _ * ) )
+L368 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v2524 )
+L379 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v1938 . m1247 ) : _ * ) )
+L414 def v9 : DataFrame = readStream ( v2507 = Some ( v2525 ) , v196 = Some ( 0 ) )
+L419 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v2523 , v2526 )
+L427 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v2523 , v2524 )
+L435 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v2523 , v2524 )
+L443 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v1938 . m1247 ) : _ * ) )
+L485 def v9 : DataFrame = readStream ( v2507 = Some ( v2525 ) , v196 = Some ( v2527 ) )
+L492 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v2523 , v2526 )
+L500 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L572 def v9 : DataFrame = readStream ( v2507 = Some ( v2525 ) , v196 = Some ( 0 ) )
+L578 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v2523 , v2524 )
+L588 v1907 ( v9 ) ( v1909 ( v1910 = v114 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v1938 . m1246 ) : _ * ) )

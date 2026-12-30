@@ -1,0 +1,65 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.stats.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER
+L25 import org.apache.spark.sql.OTHER.OTHER
+L83 spark . range ( INT ) . write . format ( "delta" ) . save ( v361 . m135 )
+L84 val v5 = v90 . m49 ( spark , v361 . m135 )
+L85 val v365 = v5 . m64 . m65
+L90 v5 . m60 . write ( v109 . m1304 ( v5 . m57 , v365 ) , v110 ( v113 . toJson ( v10785 ) ) , v2677 = true )
+L95 val v10786 = v90 . m49 ( spark , v361 . m135 ) . m64
+L96 assert ( v10786 . m1951 . m296 )
+L97 assert ( v10786 . m1951 . m26 . m1276 . m296 , s3481[letters,space] )
+L99 assert ( v10786 . m1951 . m26 . m1276 . m26 === v10787 )
+L103 val v10788 = v5 . m1303 ( v365 ) . m26
+L104 assert ( v10788 . m1276 . m296 , s3482[letters,space] )
+L105 val v10789 = v10788 . m1276 . m26
+L106 val v10790 = v113 . toJson ( v10788 ) . replace ( s3483[letters,quote,backslash] , s3484[letters,quote,backslash] )
+L108 v5 . m60 . write ( v109 . m1304 ( v5 . m57 , v365 ) , v110 ( v10790 ) , v2677 = true )
+L113 val v10791 = v90 . m49 ( spark , v361 . m135 ) . m64
+L114 assert ( v10791 . m1951 . m296 )
+L115 assert ( v10791 . m1951 . m26 . m1276 . m296 , s3485[letters,space] )
+L117 assert ( v10791 . m1951 . m26 . m1276 . m26 === v10789 )
+L142 val v2674 = v113 . m3299 . m3300 [ v2958 ] ( v10792 )
+L143 assert ( v2674 . m1276 . isEmpty , s3486[letters,space] )
+L228 spark . range ( INT ) . write . format ( "delta" ) . save ( v361 . m135 )
+L229 val v5 = v90 . m49 ( spark , v361 . m135 )
+L230 val v365 = v5 . m64 . m65
+L238 v5 . m60 . write ( v109 . m1304 ( v5 . m57 , v365 ) , v110 ( v10793 ) , v2677 = true )
+L243 val v10786 = v90 . m49 ( spark , v361 . m135 ) . m64
+L244 assert ( v10786 . m1951 . m296 )
+L245 assert ( v10786 . m1951 . m26 . m1276 . m26 . m1289 . m2 === Seq ( 1 , INT , INT ) , s3487[letters,space] )
+L251 val v10788 = v5 . m1303 ( v365 ) . m26
+L252 assert ( v10788 . m1276 . m296 , s3482[letters,space] )
+L253 val v10794 = v113 . toJson ( v10788 . m1276 . m26 )
+L254 val v10795 = v10788 . m1276 . m26 . copy ( v10796 = v10788 . m1276 . m26 . m1289 . map ( _ + 1 ) )
+L256 val v10797 = v113 . toJson ( v10795 )
+L258 val v10798 = v113 . toJson ( v10788 ) . replace ( s3488[letters,quote] , s3489[letters,quote] )
+L261 v5 . m60 . write ( v109 . m1304 ( v5 . m57 , v365 ) , v110 ( v10798 ) , v2677 = true )
+L266 val v10791 = v90 . m49 ( spark , v361 . m135 ) . m64
+L267 assert ( v10791 . m1951 . m296 )
+L268 assert ( v10791 . m1951 . m26 . m1276 . m26 === v10795 , s3490[letters,space] )
+L276 spark . range ( INT ) . write . format ( "delta" ) . save ( v361 . m135 )
+L277 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L282 val v2674 = v90~2 . m64 . m1951 . m26 . copy ( v3138 = Some ( v10799 ) )
+L284 val v10800 = spark
+L285 val v2079 = v90~2
+L287 override val v90~2 : v90 = v2079
+L288 override protected def spark : org . apache . spark . sql . SparkSession = v10800
+L289 def v7035~2 ( v365 : Long , v10801 : v2958 ) : Unit = v10802 ( v365 , v10801 )
+L294 val v10803 = v90~2 . m64 . m65 + 1
+L296 v317 . m3298~2 ( v10803 , v2674 )
+L298 val v10804 = v90~2 . m60 . read ( v109 . m1304 ( v90~2 . m57 , v10803 ) ) . head
+L300 assert ( v10804 . contains ( s3484[letters,quote,backslash] ) , s3491[letters,space] )
+L302 assert ( ! v10804 . contains ( s3483[letters,quote,backslash] ) , s3492[letters,space] )
+L306 val v10805 = v10803 + 1
+L308 v317 . m3298~2 ( v10805 , v2674 )
+L310 val v10806 = v90~2 . m60 . read ( v109 . m1304 ( v90~2 . m57 , v10805 ) ) . head
+L312 assert ( v10806 . contains ( s3483[letters,quote,backslash] ) , s3493[letters,space] )
+L314 assert ( ! v10806 . contains ( s3484[letters,quote,backslash] ) , s3494[letters,space] )
+L318 val v10807 = v113 . m3299 . m3300 [ v2958 ] ( v10804 )
+L319 val v10808 = v113 . m3299 . m3300 [ v2958 ] ( v10806 )
+L320 assert ( v10807 . m1276 . m26 === v10799 , s3495[letters,space] )
+L322 assert ( v10808 . m1276 . m26 === v10799 , s3496[letters,space] )

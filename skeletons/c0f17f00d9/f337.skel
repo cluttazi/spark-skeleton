@@ -1,0 +1,34 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import io.delta.tables.OTHER.star
+L26 import org.apache.spark.OTHER.star
+L27 import org.apache.spark.sql.SparkSession
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.OTHER.util.OTHER
+L31 import org.apache.spark.sql.OTHER.expressions.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.types.{DataType,StructField,StructType}
+L106 class v1587 private [ v811 ] ( spark : SparkSession , v2230 : v2231 )
+L115 private var v366 = if ( spark . sessionState . conf . getConf ( v142 . m1385 ) )
+L179 v2232 ( DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . build ( ) )
+L196 v2232 ( DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . build ( ) )
+L214 v2232 ( DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . nullable ( v813 ) . build ( ) )
+L232 v2232 ( DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . nullable ( v813 ) . build ( ) )
+L323 this . m284 = this . m284 + ( v140 -> v141 )
+L335 def v2179 ( ) : DeltaTable = v2856 ( spark )
+L345 val v918 : v719 = spark . sessionState . m1152 . m1153 ( v657~2 )
+L347 if ( v1811 . m1377 ( v918 ) && v131 . m23 && v918 . m324 != v131 . m26 )
+L352 val v165 = spark . sessionState . m1152 . m1379 ( v657~2 )
+L360 val v2912 = org . apache . spark . sql . m609 . m1386 . m1387 . m1388 ( v366 = v366 , v1094 = Some ( v2913 ) , v1729 = Map . empty , v131 = v131 , v1568 = v1675 , v2914 = None , v2915 = None , v2916 = false )
+L372 val v2838~2 = org . apache . spark . sql . m609 . m1365 . m1389 ( v165 )
+L373 v2917 ( v2838~2 , v1567 . map ( v2918 . m1390 ( _ , spark . sessionState . m1152 ) ) . m2 , v817 , v2912 , v1677 )
+L380 val v2838~2 = org . apache . spark . sql . m609 . m1365 . m1389 ( v165 )
+L381 v2919 ( v2838~2 , v1567 . map ( v2918 . m1390 ( _ , spark . sessionState . m1152 ) ) . m2 , v817 , v2912 , v1678 )
+L388 val v2920 = spark . sessionState . m1391 ( v2921 )
+L390 v2922 . m1392 ( v2920 , Some ( s1414[letters,space] ) ) ( v2920 . m1393 )
+L393 if ( v1811 . m1377 ( v918 ) )
+L394 DeltaTable . forPath ( spark , v131 . m26 )
+L396 DeltaTable . forName ( spark , this . m304 )

@@ -1,0 +1,115 @@
+language scala
+L22 import org.apache.spark.sql.delta.star
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.util.OTHER
+L25 import org.apache.spark.sql.util.OTHER.star
+L28 import org.apache.spark.{SparkException,OTHER}
+L29 import org.apache.spark.OTHER
+L30 import org.apache.spark.sql.{DataFrame,OTHER,Row,SaveMode}
+L31 import org.apache.spark.sql.functions.{col,count,lit}
+L32 import org.apache.spark.sql.streaming.star
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.types.star
+L75 spark . sessionState . conf . setConf ( v142 . m3108 , v12552 )
+L77 spark . udf . register ( sql`n4878` , ( v6 : Int ) => v6 + 1 )
+L89 protected def v9314 ( v91~2 : v93~2 , v1911 : v93~2 , v1729 : Map [ String , String ] = Map . empty ) : DataFrame =
+L93 val v3614 = v1729 ++ Option . when ( v12552 ) ( v1742 . m1253 -> v1911 . m10 )
+L96 v2504 ( v91~2 , v3614 )
+L100 protected def v12553 ( v91~2 : v93~2 , v1729 : Map [ String , String ] = Map . empty ) : DataFrame =
+L103 v2504 ( v91~2 , v1729 )
+L107 private def v2504 ( v91~2 : v93~2 , v1729 : Map [ String , String ] ) : DataFrame =
+L108 val v1437 = spark . readStream . options ( v1729 )
+L111 v1437 . table ( s790[letters,quote] )
+L113 v1437 . format ( "delta" ) . load ( v91~2 . m83 )
+L120 v2427 =>
+L121 assert ( v2427 . m212 [ v2497 ] . m1192 === "n1723" )
+L125 v2427 =>
+L126 assert ( v2427 . m212 [ v2346 ] . m1192 === "n2057" )
+L135 v2427 =>
+L136 assert ( v2427 . m212 [ v2497 ] . m1192 === "n3387" )
+L138 assert ( v2427 . m212 [ v2497 ] . m373 . contains ( s4939[letters,space] ) )
+L145 v2427 =>
+L146 assert ( v2427 . m212 [ v2140 ] . m1192 === "n2057" )
+L176 private def v12554 ( v1000 : String , v1913 : DataFrame => DataFrame , v5701 : Option [ String ] = None , v2125 : v2125~2 [ Seq [ Row ] ] , v2791 : OutputMode = OutputMode . Append ( ) ) : Unit =
+L185 v2491 ( sql`CREATE TABLE delta . `n9` ( n4427 BYTE , n3383 BYTE ) USING DELTA TEMPLATE` )
+L187 val v1911 = new v93~2 ( v361 , "n4879" )
+L189 v1907 ( v1913 ( v9314 ( v361 , v1911 ) ) , v2791 ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 , 1 )` ) } , v1922 ( ) , v2179~2 { _ => v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n4427 TYPE INT` ) } , v2524 ( ) )
+L199 Seq ( v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT , INT )` ) } , v1922 ( ) , v9272 ( v138 : _ * ) )
+L205 Seq ( v1912 { v44 => val v2427 = v758 [ StreamingQueryException ] { v44 . processAllAvailable ( ) } val v1928 = if ( v2427 . m1029 . m373 . contains ( s4940[letters,space,quote] ) ) { new SparkException ( v2831 = v2427 . m1029 . m373 , v1928 = v2427 , v3494 = Some ( "n4880" ) , v3495 = Map . empty ) } else { assert ( v2427 . m1029 . m47 [ v2346 ] ) v2427 . m1029 . m212 [ v2346 ] } v1927 ( v1928 ) true } )
+L231 v1907 ( v1913 ( v9314 ( v361 , v1911 ) ) , v2791 ) ( v1909 ( v1910 = v1911 . m10 ) + : v12555 : _ * )
+L240 v12554 ( "n1780" , v1913 = _ . where ( col ( "n4427" ) > INT ) , v2125 = v2125~2 . m3689 ( Seq ( Row ( INT , INT ) ) ) )
+L245 v12554 ( "n4881" , v1913 = _ . withColumn ( "n1078" , col ( "n4427" ) + col ( "n3383" ) ) , v2125 = v2125~2 . m3689 ( Seq ( Row ( INT , INT , INT ) ) ) )
+L250 v12554 ( s4941[letters,space] , v1913 = _ . withColumn ( "n1078" , col ( "n4427" ) + col ( "n3383" ) ) , v5701 = Some ( "n4427" ) , v2125 = v2125~2 . m3689 ( Seq ( Row ( INT , INT , INT ) ) ) )
+L256 v12554 ( s4942[letters,space] , v1913 = _ . selectExpr ( sql`n4878 ( n3383 )` ) , v2125 = v2125~2 . m3689 ( Seq ( Row ( INT ) ) ) )
+L261 v12554 ( s4943[letters,space] , v1913 = _ . selectExpr ( sql`n4878 ( n4427 )` ) , v2125 = v2125~2 . m3689 ( Seq ( Row ( INT ) ) ) )
+L266 v12554 ( s4944[letters,space] , v1913 = _ . groupBy ( "n4427" ) . agg ( count ( col ( "n3383" ) ) ) , v2125 = v2125~2 . m926 { v2427 => assert ( v2427 . m1192 === "n4880" ) } , v2791 = OutputMode . Complete ( ) )
+L274 v12554 ( s4945[letters,space] , v1913 = _ . groupBy ( "n3383" ) . agg ( count ( col ( "n4427" ) ) ) , v2125 = v2125~2 . m3689 ( Seq ( Row ( 1 , 1 ) , Row ( INT , 1 ) ) ) , v2791 = OutputMode . Complete ( ) )
+L280 v12554 ( s4946[letters,space] , v1913 = _ . groupBy ( "n3383" ) . agg ( count ( col ( "n4427" ) ) ) , v5701 = Some ( "n4427" ) , v2125 = v2125~2 . m3689 ( Seq ( Row ( 1 , 1 ) , Row ( INT , 1 ) ) ) , v2791 = OutputMode . Complete ( ) )
+L287 v12554 ( s4947[letters,space] , v1913 = _ . groupBy ( col ( "n4427" ) + lit ( 1 ) . cast ( ByteType ) ) . agg ( count ( col ( "n3383" ) ) ) , v2125 = v2125~2 . m926 { v2427 => assert ( v2427 . m1192 === "n4880" ) } , v2791 = OutputMode . Complete ( ) )
+L295 v12554 ( s4948[letters,space] , v1913 = _ . select ( "n4427" ) . limit ( 1 ) , v2125 = v2125~2 . m3689 ( Seq . empty ) )
+L300 v12554 ( s4949[letters,space] , v1913 = _ . select ( "n4427" ) . distinct ( ) , v2125 = v2125~2 . m926 { v2427 => assert ( v2427 . m1192 === "n4880" ) } )
+L307 v12554 ( s4950[letters,space] , v1913 = _ . select ( "n4427" ) . dropDuplicates ( ) , v2125 = v2125~2 . m926 { v2427 => assert ( v2427 . m1192 === "n4880" ) } , v2791 = OutputMode . Update ( ) )
+L315 v12554 ( s4951[letters,space] , v1913 = _ . select ( "n4427" ) . withColumn ( "n4882" , lit ( s4952[digits] ) . cast ( sql`TIMESTAMP` ) ) . withWatermark ( "n4882" , "0 seconds" ) . dropDuplicatesWithinWatermark ( ) , v2125 = v2125~2 . m926 { v2427 => assert ( v2427 . m1192 === "n4880" ) } , v2791 = OutputMode . Update ( ) )
+L326 v12554 ( s4953[letters,space] , v1913 = _ . select ( "n4427" ) . as [ Int ] . groupByKey ( v6 => v6 ) . flatMapGroupsWithState ( v2791 = OutputMode . Update , v12556 = GroupStateTimeout . NoTimeout ) ( ( v140 : Int , v704 : v110 [ Int ] , v3120 : GroupState [ Int ] ) => { v110 ( v704 . m1452 ) } ) . toDF ( ) , v2125 = v2125~2 . m3689 ( Seq ( Row ( INT ) ) ) , v2791 = OutputMode . Update ( ) )
+L342 v2491 ( sql`CREATE TABLE delta . `n9` ( n186 BYTE ) USING DELTA` )
+L343 val v1911 = new v93~2 ( v361 , "n4879" )
+L345 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` ) } , v1922 ( ) , v2179~2 { _ => v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n186 TYPE INT` ) } , v2524 ( ) )
+L356 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v12557 ( ) )
+L364 v1907 ( v9314 ( v361 , v1911 , v1729 = Map ( "n3650" -> "true" ) ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT )` ) } , v1922 ( ) , v9272 ( INT ) , v2179~2 { _ => v2491 ( sql`RESTORE n1109~2 . `n9` VERSION AS OF 1` ) } , if ( v12552 ) { v2524 ( ) } else { v12558 ( ) } )
+L383 v1907 ( v9314 ( v361 , v1911 , v1729 = Map ( "n3650" -> "true" ) ) ) ( v1909 ( v1910 = v1911 . m10 ) , v12558 ( ) )
+L397 v2491 ( sql`CREATE TABLE delta . `n9` ( n186 INT ) USING DELTA` )
+L398 val v1911 = new v93~2 ( v361 , "n4879" )
+L400 v1907 ( v9314 ( v361 , v1911 , v1729 = Map ( "n3650" -> "true" ) ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` ) } , v1922 ( ) , v2179~2 { _ => spark . createDataFrame ( v3623 . emptyRDD [ Row ] , StructType . fromDDL ( sql`n186 TEMPLATE` ) ) . write . format ( "delta" ) . mode ( SaveMode . m1558 ) . option ( "overwriteSchema" , "true" ) . save ( v361 . m83 ) } , if ( v12552 ) { v2524 ( ) } else { v12558 ( ) } )
+L426 v1907 ( v9314 ( v361 , v1911 , v1729 = Map ( "n3650" -> "true" ) ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT )` ) } , v12558 ( ) )
+L441 v2491 ( sql`CREATE TABLE delta . `n9` ( n186 BYTE ) USING DELTA` )
+L447 val v1911 = new v93~2 ( v12559 , "n4883" )
+L451 val v44 = v9314 ( v8790 , v1911 ) . writeStream . format ( "delta" ) . option ( "checkpointLocation" , v1911 . m10 ) . option ( "mergeSchema" , v7211 . m10 ) . start ( v12559 . m83 )
+L457 v44 . processAllAvailable ( )
+L458 v44 . stop ( )
+L467 v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` )
+L474 v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n186 TYPE INT` )
+L475 v2491 ( sql`ALTER TABLE delta . `n9` ADD COLUMN n1099 INT` )
+L476 v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT , INT )` )
+L492 v2491 ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( "delta.enableTypeWidening" = "true" )` )
+L494 v2491 ( sql`INSERT INTO delta . `n9` VALUES ( TEMPLATE , TEMPLATE )` )
+L496 def v12560 ( v2427 : v752 ) : v12561 = v2427 match
+L498 case v14 : v752 if v14 . m1029 != null => v12560 ( v14 . m1029 )
+L502 val v2427 = v758 [ v752 ]
+L505 assert ( v12560 ( v2427 ) . m1192 === "n4884" )
+L532 v2491 ( sql`CREATE TABLE delta . `n9` ( n4427 BYTE ) USING DELTA` )
+L533 val v1911 = new v93~2 ( v361 , "n4879" )
+L536 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` ) } , v1922 ( ) , v2179~2 { _ => v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n4427 TYPE INT` ) } , v2524 ( ) )
+L544 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT )` ) } , v1922 ( ) , v9272 ( Row ( INT ) ) )
+L573 v2491 ( sql`CREATE TABLE delta . `n9` ( n4427 BYTE ) USING DELTA` )
+L574 val v1911 = new v93~2 ( v361 , "n4879" )
+L577 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` ) } , v2179~2 { _ => v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n4427 TYPE BYTE` ) } , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT )` ) } , v1922 ( ) , v718~2 ( 1 , INT ) )
+L610 v2491 ( sql`CREATE TABLE delta . `n9` ( n4427 BYTE ) USING DELTA` )
+L611 val v1911 = new v93~2 ( v361 , "n4879" )
+L613 v1907 ( v12553 ( v361 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` ) } , v1922 ( ) , v718~2 ( 1 ) )
+L620 v1907 ( v12553 ( v361 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n4427 TYPE INT` ) } , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT )` ) } , v2496 [ v3531 ] ( ) )
+L628 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2524 ( ) )
+L633 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2524 ( ) )
+L638 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v12557 ( ) )
+L644 v1907 ( v9314 ( v361 , v1911 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v1922 ( ) , v718~2 ( INT ) )
+L660 v2491 ( sql`CREATE TABLE delta . `n9` ( n4427 BYTE , n3383 BYTE ) USING DELTA` )
+L664 val v90~2 = v90 . m49 ( spark , v361 . m10 )
+L665 val v1911 = new v93~2 ( v90~2 . m223 . m10 , "n4879" )
+L667 def v12562 ( ) : DataFrame = v9314 ( v361 , v1911 ) . groupBy ( "n3383" ) . agg ( count ( col ( "n4427" ) ) )
+L672 v1907 ( v12562 ( ) , v2791 = OutputMode . Complete ( ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 , 1 )` ) } , v2179~2 { _ => v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n4427 TYPE INT` ) } , v2524 ( ) )
+L679 v1907 ( v12562 ( ) , v2791 = OutputMode . Complete ( ) ) ( v1909 ( v1910 = v1911 . m10 ) , v12557 ( ) )
+L687 v1907 ( v12562 ( ) , v2791 = OutputMode . Complete ( ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT , 1 )` ) } , v1922 ( ) , v9272 ( Row ( 1 , INT ) ) )
+L704 v2491 ( sql`CREATE TABLE delta . `n9` ( n4427 BYTE , n3383 BYTE ) USING DELTA` )
+L705 val v1911 = new v93~2 ( v361 , "n4879" )
+L707 def v12562 ( v1729 : Map [ String , String ] = Map . empty ) : DataFrame = v9314 ( v361 , v1911 , v1729 ) . groupBy ( "n3383" ) . agg ( count ( col ( "n4427" ) ) )
+L712 v1907 ( v12562 ( ) , v2791 = OutputMode . Complete ( ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 , 1 )` ) } , v2179~2 { _ => v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n4427 TYPE INT` ) } , v2524 ( ) )
+L719 v1907 ( v12562 ( ) , v2791 = OutputMode . Complete ( ) ) ( v1909 ( v1910 = v1911 . m10 ) , v12557 ( ) )
+L724 v1907 ( v12562 ( Map ( "n3395" -> v2730 ) ) , v2791 = OutputMode . Complete ( ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT , 1 )` ) } , v1922 ( ) , v9272 ( Row ( 1 , INT ) ) )
+L738 v2491 ( sql`CREATE TABLE delta . `n9` ( n186 BYTE , n1099 INT ) USING DELTA` )
+L739 val v1911 = new v93~2 ( v361 , "n4879" )
+L741 v1907 ( v9314 ( v361 , v1911 , v1729 = Map ( "n3650" -> "true" ) ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 , 1 )` ) } , v1922 ( ) , v2179~2 { _ => spark . createDataFrame ( v3623 . emptyRDD [ Row ] , StructType . fromDDL ( sql`n186 INT` ) ) . write . format ( "delta" ) . mode ( SaveMode . m1558 ) . option ( "overwriteSchema" , "true" ) . save ( v361 . m83 ) } , v2524 ( ) )
+L760 v1907 ( v9314 ( v361 , v1911 , v1729 = Map ( "n3650" -> "true" ) ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2496 [ v2497 ] { v2427 => v8908 ( v1604 = v2427 . m212 [ v2497 ] , "n3387" , v1731 = Map ( "n3388" -> s4954[letters,space] , "n3390" -> s702[digits] , "n3391" -> s786[digits] , "n3392" -> s4955[letters,space,quote,newline] . m32 , "n3393" -> s4956[letters,backslash] , "n3396" -> s4956[letters,backslash] , "n3397" -> s4956[letters,backslash] , "n3398" -> s4956[letters,backslash] , "n3399" -> s4956[letters,backslash] ) ) } )
+L793 v1907 ( v9314 ( v361 , v1911 , v1729 = Map ( "n3650" -> "true" ) ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT )` ) } , v1922 ( ) )
+L804 v2491 ( sql`CREATE TABLE delta . `n9` ( n186 BYTE ) USING DELTA` )
+L805 val v1911 = new v93~2 ( v361 , "n4879" )
+L812 v1907 ( v12553 ( v361 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` ) } , v1922 ( ) , v2179~2 { _ => v2491 ( sql`ALTER TABLE delta . `n9` ALTER COLUMN n186 TYPE INT` ) } , v2496 [ v2140 ] { v2427 => assert ( v2427 . m212 [ v2346 ] . m1192 === "n2057" ) } )
+L823 v1907 ( v12553 ( v361 ) ) ( v1909 ( v1910 = v1911 . m10 ) , v2179~2 { _ => v2491 ( sql`INSERT INTO delta . `n9` VALUES ( INT )` ) } , v1922 ( ) , v9272 ( INT ) )

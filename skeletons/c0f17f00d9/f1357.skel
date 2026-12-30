@@ -1,0 +1,58 @@
+language java
+L40 import org.apache.spark.sql.OTHER.write.OTHER
+L41 import org.apache.spark.sql.delta.OTHER
+L42 import org.apache.spark.sql.delta.OTHER.OTHER
+L43 import org.apache.spark.sql.delta.OTHER.OTHER
+L44 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L45 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L47 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L48 import org.apache.spark.sql.types.DataTypes
+L49 import org.apache.spark.sql.types.StructType
+L50 import org.apache.spark.sql.util.OTHER
+L64 v149 v451 = spark . sessionState ( ) . m197 ( )
+L65 v2392 v2392~2 = v2391 ( v451 )
+L66 v277 v277~2 = v2392~2 . m1262 ( )
+L67 v13531 ( v91~2 , v550 , v277~2 )
+L68 v532 v532~2 = new v2545 ( v91~2 , v2392~2 ) . m1229 ( )
+L70 v13532 v239 = v13532 . create ( v277~2 , v451 , v91~2 , v532~2 , v550 , new StructType ( ) , new v13533 ( v550 ) , false )
+L81 v13065 ( v277~2 , v239 . m122 ( ) )
+L82 v13170 ( v239 . m4257 ( ) )
+L83 v13170 ( v239 . m4258 ( ) )
+L84 v13170 ( v239 . m4258 ( ) . value ( ) )
+L88 v2458 ( v550 . fieldNames ( ) , v239 . m4096 ( ) . fieldNames ( ) )
+L89 v332 ( 0 , v239 . m4097 ( ) . m120 ( ) . m24 )
+L91 String v13534 = spark . sessionState ( ) . conf ( ) . m1207 ( )
+L92 v332 ( v13534 , v239 . m4259 ( ) )
+L93 v332 ( v12816 . m91 ( v13534 ) , v239 . m4260 ( ) )
+L100 v149 v451 = spark . sessionState ( ) . m197 ( )
+L101 v2392 v2392~2 = v2391 ( v451 )
+L102 v277 v277~2 = v2392~2 . m1262 ( )
+L103 v13531 ( v91~2 , v550 , v277~2 )
+L104 v532 v532~2 = new v2545 ( v91~2 , v2392~2 ) . m1229 ( )
+L106 v13532 v239 = v13532 . create ( v277~2 , v451 , v91~2 , v532~2 , v550 , new StructType ( ) , new v13533 ( v550 ) , false )
+L117 v13482 v3069 = v239 . m4261 ( v940~2 . m422~2 )
+L118 v13170 ( v3069 )
+L126 spark . sql ( String . format ( sql`CREATE TABLE n5429 ( n1142 INT , n1083 STRING ) USING DELTA PARTITIONED BY ( n1083 )` + s5171[letters,space,quote,percent] , v91~2 ) )
+L136 v149 v451 = spark . sessionState ( ) . m197 ( )
+L137 v2392 v2392~2 = v2391 ( v451 )
+L138 v277 v277~2 = v2392~2 . m1262 ( )
+L139 v532 v532~2 = new v2545 ( v91~2 , v2392~2 ) . m1229 ( )
+L141 v13532 v239 = v13532 . create ( v277~2 , v451 , v91~2 , v532~2 , v765 , v494 , new v13533 ( v13231 ) , false )
+L152 v2458 ( v765 . fieldNames ( ) , v239 . m4096 ( ) . fieldNames ( ) )
+L153 v2458 ( v494 . fieldNames ( ) , v239 . m4097 ( ) . fieldNames ( ) )
+L163 spark . sql ( String . format ( sql`CREATE TABLE n5430 ( n1142 INT , n1083 STRING ) USING DELTA PARTITIONED BY ( n1083 )` + s5171[letters,space,quote,percent] , v91~2 ) )
+L173 v149 v451 = spark . sessionState ( ) . m197 ( )
+L174 v2392 v2392~2 = v2391 ( v451 )
+L175 v277 v277~2 = v2392~2 . m1262 ( )
+L176 v532 v532~2 = new v2545 ( v91~2 , v2392~2 ) . m1229 ( )
+L178 v13532 v239 = v13532 . create ( v277~2 , v451 , v91~2 , v532~2 , v765 , v494 , new v13533 ( v13535 ) , false )
+L189 v13170 ( v239 . m4261 ( v940~2 . m422~2 ) )
+L281 v149 v451 = spark . sessionState ( ) . m197 ( )
+L282 v2392 v2392~2 = v2391 ( v451 )
+L283 v277 v277~2 = v2392~2 . m1262 ( )
+L284 v13531 ( v91~2 , v88 , v277~2 )
+L285 v532 v532~2 = new v2545 ( v91~2 , v2392~2 ) . m1229 ( )
+L286 return v13532 . create ( v277~2 , v451 , v91~2 , v532~2 , v88 , new StructType ( ) , new v13533 ( v88 ) , false )
+L297 private static void v13531 ( String v91~2 , StructType v88 , v277 v277~2 )
+L298 v2581~2 . m4262 ( v91~2 , v608 . m4263 ( v88 ) , "n1674" ) . build ( v277~2 ) . m48 ( v277~2 , v1333 . m4264 ( ) )

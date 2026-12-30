@@ -1,0 +1,86 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.catalog.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import io.delta.tables.DeltaTable
+L31 import org.apache.spark.SparkConf
+L32 import org.apache.spark.sql.{DataFrame,OTHER}
+L33 import org.apache.spark.sql.functions.{expr,lit}
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.util.OTHER
+L42 protected override def v82 : SparkConf = super . m45 . set ( v489 . m1839 . m226 , "true" )
+L45 def v12218 ( v90~2 : v90 , v270 : Boolean ) : Unit =
+L46 val v532~2 = v90~2 . update ( )
+L47 val v149~2 = v532~2 . m53 . m1193
+L48 val v505 = v532~2 . m328 . collect ( )
+L50 assert ( v288~2 . m1778 ( v532~2 . m360 ) === v270 )
+L51 assert ( ! v149~2 . contains ( v489 . m2004 . m71 ) )
+L54 assert ( v489 . m1839 . m239 ( v532~2 . m53 ) )
+L55 assert ( v149~2 . contains ( v3323 . m1546 ) )
+L56 assert ( v149~2 . contains ( v3324 . m1546 ) )
+L57 assert ( v1376~2 . m619 ( v532~2 ) . forall ( _ . m655 > v288~2 . m295 ) )
+L60 assert ( v505 . forall ( v112 => v112 . m1297 . m296 && v112 . m1298 . m296 ) )
+L62 assert ( ! v149~2 . contains ( v489 . m1839 . m71 ) )
+L63 assert ( ! v149~2 . contains ( v489 . m2004 . m71 ) )
+L64 assert ( ! v149~2 . contains ( v3323 . m1546 ) )
+L65 assert ( ! v149~2 . contains ( v3324 . m1546 ) )
+L66 assert ( v1376~2 . m619 ( v532~2 ) . isEmpty )
+L67 assert ( v505 . forall ( v112 => v112 . m1297 . isEmpty && v112 . m1298 . isEmpty ) )
+L71 def v12239 ( v90~2 : v90 , v1575 : Boolean = false ) : Unit =
+L72 val v2350 = sql`| n1507 TABLE delta . `n9` | DROP n1182~2 TEMPLATE | TEMPLATE |` . m32
+L83 spark . range ( v2063 , v1229 , v2279 = 1 , v2284 = INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L95 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L98 assert ( v288~2 . m1778 ( v90~2 . update ( ) . m360 ) )
+L100 v12239 ( v90~2 )
+L101 v12218 ( v90~2 , v270 = false )
+L107 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L112 val v165 = DeltaTable . forPath ( spark , v361 . m135 )
+L113 v165 . update ( expr ( sql`n183 == INT` ) , Map ( "n183" -> lit ( INT ) ) )
+L116 val v149~2 = v90~2 . update ( ) . m53 . m1193
+L117 val v12240 = v149~2 ( v3323 . m1546 )
+L118 val v12241 = v149~2 ( v3324 . m1546 )
+L121 v12239 ( v90~2 )
+L123 v12218 ( v90~2 , v270 = false )
+L126 sql ( sql`ALTER TABLE delta . `n9` | SET TBLPROPERTIES ( | TEMPLATE = "true" | )` . m32 )
+L134 v12218 ( v90~2 , v270 = true )
+L137 val v2517 = v90~2 . update ( ) . m53 . m1193
+L138 val v12242 = v2517 ( v3323 . m1546 )
+L140 val v12243 = v2517 ( v3324 . m1546 )
+L142 assert ( v12242 != v12240 )
+L143 assert ( v12243 != v12241 )
+L150 import org.apache.spark.sql.delta.implicits.star
+L153 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L155 def v12244 ( v9 : DataFrame , v136 : Long ) : Long =
+L156 v9 . filter ( sql`n183 == TEMPLATE` ) . select ( v288~2 . m3794 ) . as [ Long ] . collect ( ) . head
+L165 v288~2 . m294 ( v90~2 . update ( ) ) . m18 {
+L172 val v165 = DeltaTable . forPath ( spark , v361 . m135 )
+L175 v165 . update ( expr ( sql`n183 == INT` ) , Map ( "n183" -> lit ( INT ) ) )
+L176 v165 . delete ( sql`n183 == INT` )
+L179 val v12245 = v12244 ( v165 . toDF , INT )
+L181 v2899 ( v165 = v1797 ( spark , v90~2 . m223 ) , v149~2 = Map ( v489 . m1839 . m71 -> "false" , v489 . m2004 . m71 -> "true" ) ) . m375 ( spark )
+L190 v165 . update ( expr ( sql`n183 == INT` ) , Map ( "n183" -> lit ( INT ) ) )
+L194 v2899 ( v165 = v1797 ( spark , v90~2 . m223 ) , v149~2 = Map ( v489 . m2004 . m71 -> "false" ) ) . m375 ( spark )
+L200 v2899 ( v165 = v1797 ( spark , v90~2 . m223 ) , v149~2 = Map ( v489 . m1839 . m71 -> "true" ) ) . m375 ( spark )
+L210 assert ( v12244 ( v165 . toDF , INT ) != v12245 )
+L213 assert ( v90~2 . update ( ) . m328 . where ( sql`n1478 IS NULL` ) . count ( ) === 0 )
+L220 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L223 sql ( sql`ALTER TABLE delta . `n9` | SET TBLPROPERTIES ( | TEMPLATE = "false" , | TEMPLATE = "true" , | TEMPLATE = s14[letters] | )` . m32 )
+L231 val v12246 = v90~2 . update ( ) . m328 . collect ( ) . m156
+L235 val v2169 = DeltaTable . forPath ( v361 . m135 )
+L236 v2169 . update ( expr ( sql`n183 in ( INT , INT )` ) , Map ( "n183" -> lit ( INT ) ) )
+L237 v2169 . delete ( sql`n183 == INT` )
+L239 val v505 = v90~2 . update ( ) . m328 . collect ( ) . m1439 ( v12246 . m1857 )
+L244 assert ( v505 . forall ( v112 => v112 . m1297 . isEmpty && v112 . m1298 . isEmpty ) )
+L252 sql ( sql`ALTER TABLE delta . `n9` | SET TBLPROPERTIES ( | TEMPLATE = "true" | )` . m32 )
+L259 sql ( sql`ALTER TABLE delta . `n9` | SET TBLPROPERTIES ( | TEMPLATE = "true" | )` . m32 )
+L272 sql ( sql`ALTER TABLE delta . `n9` | SET TBLPROPERTIES ( | TEMPLATE = "false" , | TEMPLATE = "true" | )` . m32 )
+L281 sql ( sql`ALTER TABLE delta . `n9` | SET TBLPROPERTIES ( | TEMPLATE = "true" | )` . m32 )
+L298 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L303 val v84 = v90~2 . m50 ( v445 = None )
+L304 val v2517 = v84 . m53 . m1193 ++ Map ( v489 . m1839 . m71 -> "true" , v489 . m2004 . m71 -> "true" )
+L308 v84 . m215 ( v84 . m53 . copy ( v149~2 = v2517 ) )
+L309 v84 . m48 ( Seq . empty , v908 . m630 )

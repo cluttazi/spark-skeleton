@@ -1,0 +1,69 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.star
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.paths.OTHER
+L28 import org.apache.spark.sql.{Column,DataFrame,Dataset,Row,SparkSession}
+L29 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L32 import org.apache.spark.sql.expressions.Window
+L33 import org.apache.spark.sql.functions.{coalesce,col,concat,element_at,lit,raise_error,struct,sum,udf,when}
+L34 import org.apache.spark.sql.types.{IntegerType,LongType,MapType,StringType,StructField,StructType}
+L64 private [ v3016 ] def v4816 ( v90~2 : v90 , v4964 : Seq [ v278 ] ) : DataFrame =
+L66 v4965 ( v4966 ( v4967 ( v90~2 , v745 ) ) )
+L76 private [ v3016 ] def v4968 ( spark : SparkSession , v90~2 : v90 , v4969 : Seq [ ( v4803 , Option [ v3743 ] ) ] )
+L80 : DataFrame = v4968 ( v90~2 , v4969 , v4970 ( spark , v4969 ) )
+L84 private def v4968 ( v90~2 : v90 , v4969 : Seq [ ( v4803 , Option [ v3743 ] ) ] , v745 : v2939 ) : DataFrame =
+L88 val v4971 = v4966 ( v4967 ( v90~2 , v745 , v4972 = true ) ) . withColumn ( v4973 , v4974 ( ) )
+L91 v4975 ( v4976 ( v4971 ) , v4969 . map { case ( v4850 , _ ) => v4850 } )
+L106 private [ v3016 ] def v4967 ( v90~2 : v90 , v745 : v2939 , v4972 : Boolean = false , v4820 : Boolean = true ) : DataFrame =
+L126 v90~2 . m1396 ( v745 , v796 ) . select ( v4824 . fieldNames . m2109 . map ( v782 ) ++ v4977 ++ v4978 : _ * )
+L132 private [ v3016 ] def v4966 ( v4840 : DataFrame ) : DataFrame = v4840 . where ( col ( "n2199" ) === lit ( v4795 . m2143 . m2144 . m2145 ) )
+L136 private [ v3016 ] def v4979 ( v4840 : DataFrame , v4980 : Set [ Int ] ) : DataFrame = v4840 . where ( col ( "n2197.n1916" ) . isin ( v4980 . m2 : _ * ) )
+L143 private [ v3016 ] def v4970 ( spark : SparkSession , v4969 : Seq [ ( v4803 , Option [ v3743 ] ) ] , v1099 : Option [ v278 ] = None )
+L170 private [ v3016 ] def v4976 ( v2065 : DataFrame ) : DataFrame = v2065 . where ( col ( v4819 . m2158 ) === lit ( v4424~2 . m1991 ) ) . drop ( v4819 . m2158 )
+L181 val v4981 = Window . partitionBy ( col ( "n2206" ) ) . orderBy ( col ( "n2207" ) ) . rowsBetween ( Window . unboundedPreceding , - 1 )
+L185 val v4982 = when ( col ( "n2197.n1916" ) === lit ( v4817 . m2111 . m2139 ) && col ( "n2197.n2198" ) . isNull , col ( "n2204" ) ) . otherwise ( lit ( 0 ) )
+L190 coalesce ( sum ( v4982 ) . over ( v4981 ) , lit ( 0 ) )
+L203 private [ v3016 ] def v4965 ( v4840 : DataFrame , v1099 : Option [ v278 ] = None ) : DataFrame =
+L212 v4840 . select ( ( Seq ( col ( "*" ) ) ++ v4977 ++ Seq ( lit ( true ) . as ( v4983 ) , lit ( null ) . cast ( StringType ) . as ( v4984 ) , lit ( null ) . cast ( LongType ) . as ( v4985 ) , lit ( null ) . cast ( LongType ) . as ( v4986 ) , lit ( null ) . cast ( LongType ) . as ( v4987 ) ) ) : _ * )
+L224 private [ v3016 ] def v4975 ( v4840 : DataFrame , v4284 : Seq [ v4803 ] ) : DataFrame =
+L228 val v239 = v4988 ( v4989 ( v4284 ) )
+L229 v4840 . select ( col ( "*" ) + : lit ( false ) . as ( v4983 ) + : v4990 . fieldNames . m2109 . map ( v1000 => v239 . getField ( v1000 ) . as ( v1000 ) ) : _ * )
+L275 private [ v3016 ] def v4991 ( v4840 : DataFrame , v4841 : Column , v4992 : Option [ Column ] = None ) ( v1567 : Column => Seq [ Column ] ) : DataFrame =
+L284 v4840 . where ( v4993 ) . select ( v1567 ( v4994 ( v4840 . sparkSession , v4841 , v4992 ) ) : _ * )
+L299 private def v4994 ( spark : SparkSession , v4841 : Column , v4992 : Option [ Column ] ) : Column =
+L303 struct ( v396~2 . m2159 . m120 . m2109 . map { v800 => val v141 = v4992 . filter ( _ => v800 . m19 == sql`n1341` ) . m18 ( v4995 ( spark , v800 , v4841 ) ) val v4996 = if ( v800 . m848 ) v4997 ( v141 . m1362 ) else v4998 ( v141 . m1362 ) Column ( v4996 ) . as ( v800 . m19 , v800 . m53 ) } : _ * )
+L329 ( v4999 && col ( s1494[letters] ) . isNull ) -> v5000 ( v800 )
+L332 Seq ( ( v4892~2 && col ( "n2208" ) . isNotNull ) -> v3662 . m2160 ( lit ( s1495[letters,space] ) ) ) ++ v5001
+L346 private [ v3016 ] def v4995 ( spark : SparkSession , v800 : StructField , v4841 : Column ) : Column =
+L348 val v141 = v800 . m19 match
+L359 v4897 . m2161 ( spark , v122 , v121~2 )
+L366 case "n1975" => v4784~2
+L374 v141 . cast ( v800 . m211 )
+L388 when ( v4881 . isNotNull || col ( v4983 ) , v4881 ) . when ( col ( "n2197.n1916" ) === lit ( v4817 . m2111 . m2139 ) , v5002 ) . otherwise ( v5000 ( v1000 ) )
+L401 coalesce ( element_at ( Column ( v251 . create ( v1074 , MapType ( IntegerType , StringType ) ) ) , col ( "n2197.n1916" ) ) , col ( "n2197.n1916" ) . cast ( StringType ) )
+L408 private def v4784~2 : Column = when ( ! col ( v4983 ) , struct ( col ( v4984 ) . as ( "n2209" ) , col ( "n2207" ) . cast ( IntegerType ) . as ( "n2207" ) ) )
+L420 when ( v1842 =!= lit ( v4795 . m2162 ) , v3662 . m2160 ( lit ( s1496[letters,space,edge] ) , v1842 , lit ( "." ) ) ) . when ( v815 . map ( v1000 => col ( v1000 ) . isNotNull ) . reduce ( _ || _ ) , struct ( v815 . map ( v1000 => col ( v1000 ) . as ( v1000 ) ) : _ * ) )
+L440 private [ v3016 ] def v5003 ( spark : SparkSession , v90~2 : v90 , v5004 : Seq [ v4869 ] ) : DataFrame =
+L445 ( v5005 ( v90~2 , v5006 ) . m2 ++ v5007 ( spark , v90~2 , v5008 . flatMap ( _ . m2163 ) ) ) . reduce ( _ v1549~2 _ )
+L452 private def v5005 ( v90~2 : v90 , v5004 : Seq [ v4869 ] ) : Option [ DataFrame ] =
+L461 Some ( v5009 ( v4979 ( v4816 ( v90~2 , v5010 . map ( _ . m1060 ) ) , v5011 ) , v4841 = col ( "n2197.n2198" ) , v1373 = v1373 ) )
+L475 Some ( v5009 ( v4979 ( v4968 ( v90~2 , v5012 , v5013 ) , v5011 ) , v4841 = v5014 , v1373 = v1373 ) )
+L489 private def v5007 ( spark : SparkSession , v90~2 : v90 , v5015 : Seq [ v4803 ] ) : Option [ DataFrame ] =
+L500 val v4840 = v4979 ( v4968 ( spark , v90~2 , v5012 ) , v4817 . m2111 . m2112 )
+L503 Some ( v5009 ( v4840 , v4841 = v5014 , v1373 = lit ( true ) ) )
+L513 private def v5009 ( v4840 : DataFrame , v4841 : Column , v1373 : Column ) : DataFrame = v4991 ( v4840 , v4841 )
+L525 private [ v3016 ] def v4863 ( v4874 : DataFrame , v922 : Boolean , v2431 : Long , v2996~2 : Boolean ) : Dataset [ v116 ] =
+L530 import org.apache.spark.sql.delta.implicits.star
+L531 ( if ( v2996~2 ) v4874 . orderBy ( col ( "n2206" ) , col ( "n2207" ) ) else v4874 ) . select ( v396~2 . m1410 . m120 . m2109 . map { v800 => ( v800 . m19 match { case "n1078" => when ( ! col ( v5016 ) , v5017 ( lit ( v922 ) ) ) case "n1338" => when ( col ( v5016 ) , v5018 ( lit ( v2431 ) , lit ( v922 ) ) ) case _ => lit ( null ) . cast ( v800 . m211 ) } ) . as ( v800 . m19 ) } : _ * ) . as [ v116 ]
+L547 private def v5017 ( v922 : Column ) : Column = col ( "n1078" ) . withField ( "n1973" , v922 ) . withField ( "n1975" , lit ( null ) . cast ( v396~2 . m2159 ( "n1975" ) . m211 ) )
+L559 struct ( v5019 . m120 . m2109 . map { v800 => v5020 ( v800 , v386 , v922 ) . cast ( v800 . m211 ) . as ( v800 . m19 ) } : _ * )
+L574 case v1000 if v396~2 . m2159 . fieldNames . contains ( v1000 ) => col ( "n1078" ) . getField ( v1000 )
+L608 v923~2 . m2164 ( v923~2 ( v131 = v312 . getAs [ String ] ( "n1148~2" ) , v1752 = v312 . getAs [ Long ] ( "n1482" ) , v5021 = v312 . getAs [ Long ] ( "n2210" ) , v5022 = v312 . getAs [ Long ] ( "n1484" ) ) , v308 )
+L655 private [ v691 ] def v5023 ( spark : SparkSession , v90~2 : v90 , v5024 : Seq [ v5025 ] ) : Option [ DataFrame ] =
+L662 v1437 . m2140 ( v1437 . m2137 ( spark , v90~2 , v1094 . m2165 ) , v5026 . m1295 , v5026 . m2166 , v2996~2 = false ) . withColumn ( v2937 , lit ( v1094 . m1402 ) )

@@ -1,0 +1,36 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.catalog.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.optimize.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.stats.OTHER
+L39 import org.apache.spark.sql.{SaveMode,SparkSession}
+L40 import org.apache.spark.sql.OTHER.OTHER
+L41 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L42 import org.apache.spark.util.OTHER
+L80 val v12538 = SparkSession . m933 . conf . getOption ( v2900 . m2841 ( v2809 ) ) . contains ( "n1184" )
+L83 if ( ! v12538 )
+L108 def v2220 ( spark : SparkSession , v757 : v93~2 ) : v90 =
+L109 v90 . m49 ( spark , new v91 ( v757 . m83 ) )
+L112 def v2220 ( spark : SparkSession , v757 : v93~2 , v481 : v481~2 ) : v90 =
+L113 v90 . m49 ( spark , new v91 ( v757 . m83 ) , v481 )
+L219 def v2188 ( spark : SparkSession , v136 : v719 ) : v1797 = v1627 . apply ( spark , v136 , "n1674" )
+L222 def v2188 ( spark : SparkSession , v1440 : v93~2 ) : v1797 = v1627 . apply ( spark , new v91 ( v1440 . m135 ) )
+L225 def v2188 ( spark : SparkSession , v1440 : v93~2 , v481 : v481~2 ) : v1797 =
+L227 v1797 . m3975 ( spark , v92 , v481 )
+L237 def v2188 ( spark : SparkSession , v90~2 : v90 ) : v1861 =
+L238 v745 . apply ( spark , v90~2 , v445 = None )
+L243 private [ v691 ] def v6984 ( spark : SparkSession , v90~2 : v90 , v5541 : Seq [ v855 ] = v96 , v652 : String = v6981 . m3443 ) : Seq [ v2332 ] =
+L248 v6981 . m2920 ( spark , v90~2 , v446 = None , v5541 , v652 )
+L254 implicit class v12539 ( sc : v1474 . type )
+L261 def v7753 ( spark : SparkSession , v90~2 : v90 , v5898 : Seq [ v855 ] = Seq ( v251 ( true ) ) , v7754 : v94 => Boolean = v7755 => true ) : Unit =
+L266 v1474 . m668 ( spark , v90~2 , v446 = None , v5898 , v7754 )
+L277 def v6523 ( v90~2 : v90 , v2063 : Long , v1229 : Long , spark : SparkSession , v6524 : Option [ v532 ] = None , v6528 : Boolean = false , v6529 : Option [ v693 ] = None ) : org . apache . spark . sql . DataFrame =
+L286 v1820~2 . m3426 ( v90~2 , v2063 , v1229 , spark , v445 = None , v6524 , v6528 , v6529 )

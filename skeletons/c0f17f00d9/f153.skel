@@ -1,0 +1,12 @@
+language scala
+L34 import org.apache.spark.sql.delta.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L227 spark . range ( 0 , INT , 1 , INT ) . write . format ( "delta" ) . save ( v92 )
+L258 spark . range ( 0 , INT , 1 , INT ) . write . format ( "delta" ) . save ( v92 )
+L261 spark . range ( INT , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L264 spark . range ( INT , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L292 spark . range ( 0 , INT , 1 , INT ) . write . format ( "delta" ) . save ( v92 )
+L295 spark . range ( INT , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L298 spark . range ( INT , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L301 spark . range ( INT , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L304 spark . range ( INT , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )

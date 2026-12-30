@@ -1,0 +1,11 @@
+language scala
+L25 import org.apache.spark.sql.SparkSession
+L26 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table}
+L28 import org.apache.spark.sql.OTHER.expressions.OTHER
+L29 import org.apache.spark.sql.delta.catalog.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.types.StructType
+L47 val v165 = v1797 ( spark = SparkSession . m933 , v91~2 = v91~2 )
+L48 v8007 = Some ( v165 )
+L50 v165

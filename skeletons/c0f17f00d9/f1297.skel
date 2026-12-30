@@ -1,0 +1,35 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.read.metadata.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L36 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.SparkSession
+L44 import org.apache.spark.sql.OTHER.expressions.{
+L49 import org.apache.spark.sql.OTHER.util.OTHER
+L50 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L51 import org.apache.spark.sql.OTHER.expressions.filter.{OTHER=>OTHER}
+L52 import org.apache.spark.sql.OTHER.read.{
+L59 import org.apache.spark.sql.OTHER.read.OTHER.OTHER
+L60 import org.apache.spark.sql.OTHER.read.streaming.OTHER
+L61 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L62 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L63 import org.apache.spark.sql.internal.OTHER
+L64 import org.apache.spark.sql.OTHER.OTHER
+L65 import org.apache.spark.sql.types.{StructField,StructType}
+L66 import org.apache.spark.sql.util.OTHER
+L125 private val v451 : v149 = SparkSession . m933 . sessionState . m1314 ( v12907 )
+L215 new v12962 ( v2486 = v2486 , v765 = v765 , v494 = v494 , v12831 = v12831 , v12905 = v12905 , v1879 = v1879 , v92 = v7988 ( ) , v12816~2 = v12816~2 , v12963 = new Array [ v12964 ] ( 0 ) , v1851 = v12965 , v12966 = v12967 , v8471 = v12907 , v451 = v451 )
+L241 val spark = SparkSession . m933
+L242 val v1745 = v1739 . m937 ( spark , v1281 , v12907 , v1740 = Option ( v1910 ) )
+L245 new v12903 ( v12968 , v1281 , v451 , spark , v1742~2 , v7988 ( ) , v765 , v494 , v12831 , v12905 , new Array [ v289~2 ] ( 0 ) , if ( v12907 != null ) v12907 else Map . empty [ String , String ] , v1745 , v1910 , v12969 )
+L427 def v12970 ( ) : v149 = v451

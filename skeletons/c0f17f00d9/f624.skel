@@ -1,0 +1,46 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.schema.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.stats.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.stats.OTHER.star
+L29 import org.apache.spark.sql.delta.stats.OTHER.star
+L30 import org.apache.spark.sql.util.OTHER.star
+L32 import org.apache.spark.sql.star
+L33 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.expressions.star
+L35 import org.apache.spark.sql.OTHER.expressions.OTHER.{OTHER,OTHER}
+L36 import org.apache.spark.sql.OTHER.util.OTHER
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.functions.star
+L39 import org.apache.spark.sql.internal.OTHER
+L40 import org.apache.spark.sql.types.star
+L41 import org.apache.spark.OTHER.types.OTHER
+L52 class v7581 ( protected val spark : SparkSession , protected val v7582 : v7583 , protected val v7584 : v4901 => Option [ Column ] , v7585 : Set [ String ] = Set . empty , v7586 : Boolean = false )
+L60 protected val v7587 : v7587~2 = new v7587~2 ( v7584 )
+L62 protected def v7588 ( v7587 : v7587~2 , v7589 : Seq [ String ] ) : Option [ v7590 ] =
+L67 v7587 . m3116 ( v7591 , v7592 )
+L331 v7587 . m3117 ( v112 , v1627 , v7593 )
+L338 case v867 ( v14 @ ( _ : v876 | _ : v7594 | _ : v878 | _ : v7595 | _ : v861 | _ : v862 | _ : v7596 ) ) if spark . conf . get ( v142 . m3118 ) =>
+L347 case v867 ( v875 ( v3818 , v3186~2 ) ) if spark . conf . get ( v142 . m3118 ) && ( v7597 <= spark . conf . get ( v142 . m3119 ) ) =>
+L364 case v867 ( v877 ( v3818 , v3186~2 ) ) if spark . conf . get ( v142 . m3118 ) && ( v7597 <= spark . conf . get ( v142 . m3119 ) ) =>
+L386 v7588 ( v7587 , v112 )
+L393 v173 . equalTo ( v7587 , v354 , v36 )
+L399 v173 . m3120 ( v7587 , v354 , v36 )
+L419 v173 . m417 ( v7587 , v354 , v36 )
+L427 v173 . m3121 ( v7587 , v354 , v36 )
+L435 v173 . m416 ( v7587 , v354 , v36 )
+L444 v173 . m3122 ( v7587 , v354 , v36 )
+L453 v7587 . m3123 ( v112 , v1627 , v7598 , v7599 )
+L617 if v1627 != TimestampType && v1627 != TimestampNTZType && ( ! spark . sessionState . conf . getConf ( v142 . m3124 ) || ( v1627 != FloatType && v1627 != DoubleType ) ) && ( ! v7586 || v7600 . exists ( v608 . m3125 ( _ , v354 . m1786 ) ) ) =>
+L629 v7601 <- v7584 ( v7602 )
+L630 v7603 <- v7584 ( v7604 )
+L631 v7605 <- v7584 ( v7606 )
+L676 private def v7607 ( v7608 : v7608~2 , v7609 : Option [ Column ] ) : v855 =
+L681 val v7610 = v7609 match
+L696 v862 ( v877 ( v7610 , v875 ( v861 ( v7608 . m3126 , v7608 . m3127 ) , v861 ( v7608 . m3128 , v251 ( 0 ) ) ) ) )
+L731 val v7609 = v7584 ( v7611 )
+L734 v7607 ( v7612 , v7609 )

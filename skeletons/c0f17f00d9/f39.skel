@@ -1,0 +1,28 @@
+language scala
+L18 import io.delta.tables.DeltaTable
+L20 import org.apache.spark.sql.SparkSession
+L27 val spark = SparkSession . builder ( ) . appName ( s661[letters] ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )
+L36 if ( spark . m65 . split ( s662[backslash] ) . head . m35 < INT )
+L44 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L45 spark . sql ( sql`CREATE TABLE TEMPLATE ( n1187 VARIANT ) USING DELTA` )
+L46 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( parse_json ( s663[digits] ) )` )
+L47 spark . sql ( sql`INSERT INTO TEMPLATE SELECT parse_json ( format_string ( s664[letters,space,quote,backslash,percent] , n183 ) ) FROM n1188 ( 0 , INT )` )
+L49 val v216 = spark . sql ( sql`SELECT variant_get ( n1187 , s665[letters] , "n1150" ) n1189` + sql`FROM TEMPLATE WHERE contains ( schema_of_variant ( n1187 ) , "n1190" ) ORDER BY n1189` ) . collect ( ) . map {
+L54 assert ( v217 == v216 )
+L56 spark . sql ( sql`DELETE FROM TEMPLATE WHERE variant_get ( n1187 , s666[letters] , "n1150" ) = 0` )
+L57 val v218 = spark . sql ( sql`SELECT variant_get ( n1187 , s665[letters] , "n1150" ) n1189` + sql`FROM TEMPLATE WHERE contains ( schema_of_variant ( n1187 ) , "n1190" ) ORDER BY n1189` ) . collect ( ) . map {
+L62 assert ( v218 == v219 )
+L64 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L70 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L71 spark . sql ( sql`CREATE TABLE TEMPLATE USING PARQUET AS ( SELECT parse_json ( format_string ( s651[letters,percent] , n183 ) ) n1187 FROM n1188 ( 0 , INT ) )` )
+L73 spark . sql ( sql`CONVERT TO DELTA TEMPLATE` )
+L74 val v220 = spark . sql ( sql`SELECT n1187 :: INT n1187 FROM TEMPLATE ORDER BY n1187` ) . collect ( ) . map {
+L79 assert ( v220 == v221 )
+L81 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L87 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L88 val v165 = v198 . m72 . m82 . DeltaTable . create ( ) . tableName ( v169 ) . addColumn ( "n1187" , "n1191" ) . execute ( )
+L93 v165 . as ( "n1192" ) . merge ( spark . sql ( sql`SELECT parse_json ( format_string ( s651[letters,percent] , n183 ) ) n1187 FROM n1188 ( 0 , INT )` ) . as ( "n1112" ) , sql`n1112 . n1187 :: INT == n1192 . n1187 :: INT` ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L104 val v222 = spark . sql ( sql`SELECT n1187 :: INT n1187 FROM TEMPLATE ORDER BY n1187` ) . collect ( ) . map {
+L109 assert ( v222 == v217 )
+L111 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L112 spark . stop ( )

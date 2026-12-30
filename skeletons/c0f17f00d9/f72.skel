@@ -1,0 +1,19 @@
+language scala
+L31 import org.apache.spark.sql.types.ArrayType
+L32 import org.apache.spark.sql.types.BinaryType
+L33 import org.apache.spark.sql.types.BooleanType
+L34 import org.apache.spark.sql.types.DataType
+L35 import org.apache.spark.sql.types.DateType
+L36 import org.apache.spark.sql.types.DecimalType
+L37 import org.apache.spark.sql.types.DoubleType
+L38 import org.apache.spark.sql.types.FloatType
+L39 import org.apache.spark.sql.types.IntegerType
+L40 import org.apache.spark.sql.types.LongType
+L41 import org.apache.spark.sql.types.MapType
+L42 import org.apache.spark.sql.types.Metadata
+L43 import org.apache.spark.sql.types.MetadataBuilder
+L44 import org.apache.spark.sql.types.StringType
+L45 import org.apache.spark.sql.types.StructField
+L46 import org.apache.spark.sql.types.StructType
+L47 import org.apache.spark.sql.types.TimestampNTZType
+L48 import org.apache.spark.sql.types.TimestampType

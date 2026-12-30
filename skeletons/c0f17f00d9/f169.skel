@@ -1,0 +1,14 @@
+language scala
+L50 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L51 import org.apache.spark.sql.delta.OTHER.OTHER
+L52 import org.apache.spark.sql.delta.OTHER.OTHER
+L53 import org.apache.spark.sql.delta.OTHER.OTHER
+L57 import org.apache.spark.sql.{types=>OTHER,SparkSession}
+L58 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L97 lazy val spark = SparkSession . builder ( ) . appName ( s999[letters,space] ) . config ( "spark.master" , "n1294" ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( v142 . m680 . m71 , "" ) . getOrCreate ( )
+L197 val v1502 = org . apache . spark . sql . m72 . m188 . m681 . m61 ( v613 , v365 )
+L199 v25 . write ( v24 . get ( v1502 . m10 ) , v1503 )
+L590 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L595 val v1504 = spark . conf . get ( "spark.sql.session.OTHER" )
+L597 spark . conf . set ( "spark.sql.session.OTHER" , v1505 )
+L600 spark . conf . set ( "spark.sql.session.OTHER" , v1504 )

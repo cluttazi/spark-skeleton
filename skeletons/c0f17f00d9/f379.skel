@@ -1,0 +1,29 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.internal.{OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.expressions.star
+L27 import org.apache.spark.sql.OTHER.OTHER.{
+L33 import org.apache.spark.sql.OTHER.OTHER.json.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L35 import org.apache.spark.sql.types.{LongType,StructField,StructType}
+L45 class v2939 private [ v691 ] ( val v1014 : v1842~2 , val v25~2 : Array [ v278 ] , val v3742 : Map [ String , v3743 ] = Map . empty )
+L53 override lazy val v3744 : Seq [ v91 ] = v25~2 . map ( _ . m150 ) . m2
+L56 v25~2 . groupBy ( v100 => v109 . m1699 ( v100 . m150 ) . m18 ( - 1 ) ) . map {
+L67 if ( v3742 . m23 )
+L70 val v122 = v3742 . get ( v91~2 ) . map ( v3745 -> _ ) . m15
+L73 v3746 ( v93 , v122 )
+L98 override val v3747 : Array [ String ] = v25~2 . map ( _ . m150 . m10 )
+L102 override val v3036 : Long = v25~2 . map ( _ . m1464 ) . m27
+L124 def v2188 ( v1014 : v1842~2 , v102 : v2168 , v24~2 : Seq [ v91 ] ) : v2939 =
+L125 new v2939 ( v1014 , v24~2 . map ( v102 . m1668 ) . m14 )
+L128 def v2188 ( v1014 : v1842~2 , v25~2 : Array [ v278 ] ) : v2939 =
+L129 new v2939 ( v1014 , v25~2 )
+L132 def v2188 ( v1014 : v1842~2 , v25~2 : Seq [ v278 ] ) : Option [ v2939 ] =
+L133 if ( v25~2 . isEmpty ) None else Some ( new v2939 ( v1014 , v25~2 . m14 ) )
+L136 def v2188 ( v1014 : v1842~2 , v3748 : Option [ Seq [ v278 ] ] ) : Option [ v2939 ] =
+L137 v3748 . flatMap ( v2939 ( v1014 , _ ) )
+L143 def v2188 ( v1014 : v1842~2 , v25~2 : Array [ v278 ] , v3742 : Map [ String , v3743 ] ) : v2939 =
+L147 new v2939 ( v1014 , v25~2 , v3742 = v3742 )

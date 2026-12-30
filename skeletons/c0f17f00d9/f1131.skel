@@ -1,0 +1,30 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.SparkConf
+L25 import org.apache.spark.sql.AnalysisException
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.functions.{col,lit,struct}
+L38 override protected def v82 : SparkConf =
+L39 super . m45 . set ( v489 . m1239 . m226 , v12247 . m10 ) . set ( v142 . m2525 . m71 , v12247 . m10 ) . set ( v142 . m2634 . m71 , v12247 . m10 ) . set ( v142 . m2551 . m71 , v12247 . m10 ) . set ( v142 . m997 . m71 , "false" )
+L56 val v9 = spark . range ( v2063 = 0 , v1229 = v12248 , v2279 = 1 , v2284 = v1659 ) . withColumn ( "n4632" , lit ( v12196 ) ) . withColumn ( "n4628" , v12188 ) . withColumn ( "n3827" , struct ( col ( "n4628" ) , col ( "n4632" ) ) ) . withColumn ( "n1657" , ( col ( "n183" ) / ( v12248 / INT ) ) . cast ( sql`INT` ) ) . write . format ( "delta" )
+L64 v9 . partitionBy ( "n1657" ) . saveAsTable ( v169 )
+L66 v9 . saveAsTable ( v169 )
+L68 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v169 ) )
+L82 val v12249 = spark . read . table ( v169 ) . select ( "n183" , v288~2 . m3794 ) . collect ( )
+L85 val v5 = v90 . m49 ( spark , v719 ( v2327 ) )
+L86 v12179 ( v5 )
+L87 v12189 ( v5 )
+L92 val v12250 = spark . read . table ( v169 ) . select ( "n183" , v288~2 . m3794 )
+L93 v718 ( v12250 , v12249 )
+L94 v11706 ( v5 )
+L96 val v12251 = spark . read . table ( v169 ) . select ( "n183" , v3233 . m3794 )
+L98 val v12252 = spark . read . table ( v169 ) . select ( "n183" , "n4632" ) . collect ( )
+L100 v718 ( v12251 , v12252 )
+L152 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v2327 ) )
+L162 val v5 = v90 . m49 ( spark , v719 ( v2327 ) )
+L163 assert ( ! v12180 ( v5 ) ( v12253 ( v2327 , v1601 = None , v3637 = - 1 ) ) )
+L203 val ( v5 , v532~2 ) = v90 . m1045 ( spark , v719 ( v2327 ) )
+L207 v12154 ( v2327 , v12248 , v5 )

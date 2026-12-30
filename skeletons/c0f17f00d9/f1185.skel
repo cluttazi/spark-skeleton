@@ -1,0 +1,39 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.SparkConf
+L23 import org.apache.spark.sql.OTHER
+L24 import org.apache.spark.sql.types.star
+L34 protected override def v82 : SparkConf =
+L35 super . m45 . set ( v142 . m3693 . m71 , "true" )
+L53 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L54 sql ( sql`CREATE TABLE n1112 ( n186 DOUBLE ) USING DELTA` )
+L55 sql ( sql`INSERT INTO n1112 VALUES ( FLOAT ) , ( - FLOAT )` )
+L74 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L75 sql ( sql`CREATE TABLE n1112 ( n186 INT ) USING DELTA` )
+L76 sql ( sql`INSERT INTO n1112 VALUES ( 1 ) , ( INT )` )
+L98 v49 . m3977 . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L110 v12541 ( v9795 = v8382 ( ) . select ( "n1142" ) , v1692~2 = v49 . m3438 . select ( $ "n1142" . cast ( v49 . m3597 ) ) , v2784 = v49 . m3597 )
+L125 v49 . m3977 . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L145 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L146 sql ( sql`CREATE TABLE n1112 ( n186 INT ) USING DELTA` )
+L147 sql ( sql`INSERT INTO n1112 VALUES ( 1 ) , ( INT )` )
+L158 v718 ( v8382 ( ) , Seq ( 1 , INT ) . toDF ( "n186" ) . select ( $ "n186" . cast ( ShortType ) ) )
+L166 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L167 sql ( sql`CREATE TABLE n1112 ( n186 INT ) USING DELTA` )
+L168 sql ( sql`INSERT INTO n1112 VALUES ( 1 ) , ( INT )` )
+L179 v718 ( v8382 ( ) , Seq ( 1 , INT ) . toDF ( "n186" ) . select ( $ "n186" . cast ( ShortType ) ) )
+L201 protected def v12546 ( v1000 : String ) ( v1285 : Seq [ String ] , v166 : Seq [ String ] , v333 : StructType , v1798 : StructType , v5830 : String = s1210[letters,space] , v2869 : Seq [ v10418 ] = Seq . empty , v51 : Seq [ String ] , v2186 : StructType ) : Unit = v12547 ( s4905[letters,space] ) ( v1285 , v166 , v333 , v1798 , v5830 , v2869 , v51 , v10427 = v51 , v2186 = v2186 )
+L222 v12546 ( s4906[letters,space] ) ( v1285 = Seq ( s4907[digits,letters,space,quote] , s4908[digits,letters,space,quote] ) , v166 = Seq ( s4907[digits,letters,space,quote] , s4909[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n186" , ShortType ) , v1798 = new StructType ( ) . add ( "n186" , IntegerType ) , v5830 = s4910[letters,space] , v2869 = v1172 ( sql`n186 = n18 . n186 + 1` ) : : v96 , v51 = Seq ( s4911[digits,letters,space,quote] , s4908[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n186" , IntegerType ) )
+L233 v12546 ( s4912[letters,space] ) ( v1285 = Seq ( s4907[digits,letters,space,quote] , s4908[digits,letters,space,quote] ) , v166 = Seq ( s4907[digits,letters,space,quote] , s4909[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n186" , ShortType ) , v1798 = new StructType ( ) . add ( "n186" , IntegerType ) , v5830 = s4910[letters,space] , v2869 = v1933 ( s4913[letters,space] ) : : v96 , v51 = Seq ( s4907[digits,letters,space,quote] , s4908[digits,letters,space,quote] , s4909[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n186" , IntegerType ) )
+L244 v12546 ( s4914[letters,space,quote] ) ( v1285 = Seq ( s4907[digits,letters,space,quote] , s4908[digits,letters,space,quote] ) , v166 = Seq ( s4907[digits,letters,space,quote] , s4909[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n186" , IntegerType ) , v1798 = new StructType ( ) . add ( "n186" , ShortType ) , v5830 = s4910[letters,space] , v2869 = v1172 ( sql`n186 = n18 . n186 + 1` ) : : v96 , v51 = Seq ( s4911[digits,letters,space,quote] , s4908[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n186" , IntegerType ) )
+L255 v12546 ( s4915[letters,space] ) ( v1285 = Seq ( s4916[digits,letters,space,quote] , s4917[digits,letters,space,quote] ) , v166 = Seq ( s4918[digits,letters,space,quote] , s4919[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n186" , ShortType ) . add ( "n1099" , ShortType ) , v1798 = new StructType ( ) . add ( "n186" , IntegerType ) . add ( "n1099" , IntegerType ) , v5830 = s4910[letters,space] , v2869 = v1172 ( sql`n186 = n18 . n186 + 1` ) : : v96 , v51 = Seq ( s4920[digits,letters,space,quote] , s4917[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n186" , IntegerType ) . add ( "n1099" , ShortType ) )
+L273 v12546 ( s4921[letters,space] ) ( v1285 = Seq ( s4922[digits,letters,space,quote] , s4923[digits,letters,space,quote] ) , v166 = Seq ( s4922[digits,letters,space,quote] , s4924[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n18" , new StructType ( ) . add ( "n186" , ShortType ) ) , v1798 = new StructType ( ) . add ( "n18" , new StructType ( ) . add ( "n186" , IntegerType ) ) , v5830 = s4925[letters,space] , v2869 = v1172 ( sql`n17 . n18 . n186 = n18 . n18 . n186 + 1` ) : : v96 , v51 = Seq ( s4926[digits,letters,space,quote] , s4923[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n18" , new StructType ( ) . add ( "n186" , IntegerType ) ) )
+L290 v12546 ( s4927[letters,space] ) ( v1285 = Seq ( s4922[digits,letters,space,quote] , s4923[digits,letters,space,quote] ) , v166 = Seq ( s4922[digits,letters,space,quote] , s4924[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n18" , new StructType ( ) . add ( "n186" , ShortType ) ) , v1798 = new StructType ( ) . add ( "n18" , new StructType ( ) . add ( "n186" , IntegerType ) ) , v5830 = s4925[letters,space] , v2869 = v1172 ( sql`n17 . n18 . n186 = n18 . n18 . n186 + 1` ) : : v96 , v51 = Seq ( s4926[digits,letters,space,quote] , s4923[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n18" , new StructType ( ) . add ( "n186" , IntegerType ) ) )
+L307 v12546 ( s4928[letters,space] ) ( v1285 = Seq ( s4929[digits,letters,space,quote] ) , v166 = Seq ( s4930[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n423~2" , MapType ( StringType , ShortType ) ) , v1798 = new StructType ( ) . add ( "n423~2" , MapType ( StringType , IntegerType ) ) , v5830 = s2496[digits,space] , v2869 = v1172 ( sql`n17 . n423~2 = n18 . n423~2` ) : : v96 , v51 = Seq ( s4930[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n423~2" , MapType ( StringType , IntegerType ) ) )
+L322 v12546 ( s4931[letters,space] ) ( v1285 = Seq ( s4932[digits,letters,space,quote] ) , v166 = Seq ( s4933[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n186" , ArrayType ( ShortType ) ) , v1798 = new StructType ( ) . add ( "n186" , ArrayType ( IntegerType ) ) , v5830 = s4934[letters,space] , v2869 = v1172 ( sql`n17 . n186 = n18 . n186` ) : : v96 , v51 = Seq ( s4933[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n186" , ArrayType ( IntegerType ) ) )
+L336 v12546 ( s4935[letters,space] ) ( v1285 = Seq ( s4936[digits,letters,space,quote] ) , v166 = Seq ( s4937[digits,letters,space,quote] , s4938[digits,letters,space,quote] ) , v333 = new StructType ( ) . add ( "n186" , ByteType ) . add ( "n1099" , ShortType ) , v1798 = new StructType ( ) . add ( "n186" , ShortType ) . add ( "n1099" , IntegerType ) , v5830 = s4910[letters,space] , v2869 = v1172 ( "*" ) : : v1933 ( "*" ) : : v96 , v51 = Seq ( s4937[digits,letters,space,quote] , s4938[digits,letters,space,quote] ) , v2186 = new StructType ( ) . add ( "n186" , ShortType ) . add ( "n1099" , IntegerType ) )
+L356 sql ( sql`CREATE TABLE TEMPLATE ( n186 SHORT ) USING DELTA` )
+L358 val v1285 = v198 . m72 . m82 . DeltaTable . forPath ( v7927 )
+L360 val v2180 = v1285 . as ( "n1120" ) . merge ( v166 = Seq ( 1 ) . toDF ( "n186" ) . as ( "n1112" ) , v208 = sql`n1120 . n186 = n1112 . n186` ) . whenNotMatched ( ) . insertAll ( )
+L370 v2180 . execute ( )

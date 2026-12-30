@@ -1,0 +1,18 @@
+language scala
+L24 import io.delta.tables.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.OTHER.OTHER
+L27 import org.apache.spark.sql.SparkSession
+L28 import org.apache.spark.sql.OTHER.OTHER.star
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.delta.OTHER.star
+L31 import org.apache.spark.sql.types.{DataType,StructField,StructType}
+L104 class v1587 private [ v811 ] ( spark : SparkSession , v2230 : v2231 )
+L169 v2232 ( DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . build ( ) )
+L186 v2232 ( DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . build ( ) )
+L204 v2232 ( DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . nullable ( v813 ) . build ( ) )
+L222 v2232 ( DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . nullable ( v813 ) . build ( ) )
+L314 def v2179 ( ) : DeltaTable =
+L317 throw DeltaTable . m1069 ( v2233 )
+L368 spark . execute ( v2217 )
+L371 DeltaTable . forPath ( spark , v131 . m26 )
+L373 DeltaTable . forName ( spark , v657~2 . m26 )

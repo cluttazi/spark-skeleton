@@ -1,0 +1,7 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L54 spark . conf . set ( v142 . m660 . m71 , false )
+L59 spark . conf . set ( v142 . m660 . m71 , true )
+L93 v90 . m49 ( spark , v91~2 ) . checkpoint ( )
+L131 spark . sql ( sql`| n1507 TABLE delta . `n9` SET TBLPROPERTIES ( | "delta.minReaderVersion" = s786[digits] , | "delta.minWriterVersion" = s961[digits] , | "delta.columnMapping.mode" = "n1104" | ) |` . m32 )

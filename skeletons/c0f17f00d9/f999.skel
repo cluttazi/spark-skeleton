@@ -1,0 +1,15 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER=>OTHER}
+L28 import org.apache.spark.SparkException
+L29 import org.apache.spark.internal.OTHER
+L30 import org.apache.spark.sql.Row
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.util.OTHER
+L37 protected def spark : SparkSession
+L45 private [ v691 ] def v11733 ( v1000 : String , v6967 : v6967~2 , v6970 : ( ) => Array [ Row ] ) : ( v11734 , v2960~2 [ Array [ Row ] ] ) =
+L55 spark . m1217 ( try { v11728 . m3858 ( v11729 ) { v11729 . m3859 . m3860 . m3861 ( ) v6970 ( ) } } catch { case v2427 : v1604~2 => v3291 ( s4222[letters,space] , v2427 ) throw v2427 } )
+L75 def v6970 ( ) : Array [ Row ] = spark . sql ( v11735 ) . collect ( )
+L76 v11733 ( v1000 , v2766 , v6970 )
+L91 case ( v6970 , v745 ) =>
+L92 v11733 ( v1000 = s4223[letters] , v11736 ( v745 ) , v6970 )

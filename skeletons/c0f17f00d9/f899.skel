@@ -1,0 +1,65 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L30 import org.apache.spark.sql.OTHER
+L31 import org.apache.spark.sql.OTHER.OTHER
+L32 import org.apache.spark.util.OTHER
+L45 protected def v2596 ( v757 : v91 ) : v85 = v90 . m49 ( spark , v757 ) . m50 ( )
+L77 protected def v3951 ( v1000 : String , v10543 : Boolean , v1718 : Seq [ v396~2 ] = Seq ( v2586 ( ) , v10548 ( ) ) , v8191 : Seq [ v85 => Unit ] , v10544 : Seq [ v396~2 ] , v86 : Seq [ v396~2 ] , v10545 : Option [ String ] = None , v10546 : Option [ Map [ String , String ] ] = None , v4724 : Option [ String ] = None ) : Unit =
+L91 def v10547 ( v5 : v90 ) : Unit =
+L94 v5 . m50 ( ) . m48 ( Seq ( v396 ) , v89 )
+L97 v3951 ( v1000 , v10543 , v10547 _ , v8191 , Seq ( v10623 ) , v86 , v940 = v1393 ( ) , v10545 = v10545 , v10546 = v10546 , v4724 = v4724 , v10550 = Seq . empty )
+L134 protected def v3951 ( v1000 : String , v10543 : Boolean , v10547 : v90 => Unit , v8191 : Seq [ v85 => Unit ] , v10549 : Seq [ v85 => Unit ] , v86 : Seq [ v396~2 ] , v940 : v908 . m429~2 , v10545 : Option [ String ] , v10546 : Option [ Map [ String , String ] ] , v4724 : Option [ String ] , v10550 : Seq [ ( String , String ) ] ) : Unit =
+L151 val v5 = v90 . m49 ( spark , new v91 ( v1288 . m83 ) )
+L154 v10547 ( v5 )
+L157 val v84 = v2596 ( v5 . m223 )
+L158 v8191 . foreach ( _ ( v84 ) )
+L161 v10549 . foreach ( v84 => v84 ( v5 . m50 ( ) ) )
+L166 v84 . m48 ( v86 , v940 )
+L181 v84 . m48 ( v86 , v940 )
+L191 val v90~2 = v90 . m49 ( spark , v91~2 )
+L192 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . write . format ( "delta" ) . save ( v91~2 )
+L194 val v25~2 = v90~2 . update ( ) . m328 . collect ( ) . sortBy ( _ . m3707 )
+L195 for ( v93 <- v25~2 )
+L198 v25~2
+L202 val v90~2 = v90 . m49 ( spark , v91~2 )
+L203 val v312 = v942 ( v90~2 , v943 ( 0 ) )
+L204 v10624 ( v93 , v312 )
+L207 protected def v10585 ( v86 : Seq [ v699 ] , v90~2 : v90 ) ( v10625 : v2497 => Unit ) : Unit =
+L212 val v84 = v90~2 . m50 ( )
+L215 v84 . m48 ( v86 , v940 )
+L221 def v10626 ( v86 : Seq [ v699 ] , v90~2 : v90 ) : Unit =
+L225 v10585 ( v86 , v90~2 )
+L239 val v90~2 = v90 . m49 ( spark , v91~2 )
+L241 v10626 ( Seq ( v10627 , v10627 ) , v90~2 )
+L248 val v90~2 = v90 . m49 ( spark , v91~2 )
+L250 v8393 ( v90~2 )
+L252 v90~2 . m50 ( ) . m51 ( v10628 , v10629 )
+L254 v10626 ( Seq ( v10630 , v10630 ) , v90~2 )
+L261 val v90~2 = v90 . m49 ( spark , v91~2 )
+L263 v8393 ( v90~2 )
+L265 v90~2 . m50 ( ) . m51 ( v10628 , v10629 )
+L269 v10626 ( Seq ( v10630 , v10629 ) , v90~2 )
+L276 val v90~2 = v90 . m49 ( spark , v91~2 )
+L278 v8393 ( v90~2 )
+L280 v90~2 . m50 ( ) . m51 ( v10628 , v10629 )
+L287 v10626 ( Seq ( v10630 , v10631 ) , v90~2 )
+L294 val v90~2 = v90 . m49 ( spark , v91~2 )
+L296 v10626 ( Seq ( v94~2 , v94~2 ) , v90~2 )
+L303 val v90~2 = v90 . m49 ( spark , v91~2 )
+L305 v8393 ( v90~2 )
+L307 v10626 ( Seq ( v10628 , v10628 ) , v90~2 )
+L314 val v90~2 = v90 . m49 ( spark , v91~2 )
+L316 v8393 ( v90~2 )
+L318 v10626 ( Seq ( v10632 , v10628 ) , v90~2 )
+L325 val v90~2 = v90 . m49 ( spark , v91~2 )
+L327 v8393 ( v90~2 )
+L331 v10626 ( Seq ( v10633 , v10634 ) , v90~2 )
+L338 val v90~2 = v90 . m49 ( spark , v91~2 )
+L340 v10626 ( Seq ( v94~2 , v94~2 . m165 ) , v90~2 )
+L346 val v90~2 = v90 . m49 ( spark , v91~2 )
+L348 v8393 ( v90~2 )
+L351 v10626 ( Seq ( v10628 , v10635 ) , v90~2 )

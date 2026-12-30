@@ -1,0 +1,14 @@
+language java
+L18 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L19 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER
+L37 import org.apache.spark.sql.delta.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.OTHER
+L39 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L41 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L45 import org.apache.spark.sql.OTHER.catalog.OTHER
+L46 import org.apache.spark.sql.OTHER.expressions.OTHER
+L47 import org.apache.spark.sql.OTHER.expressions.OTHER
+L48 import org.apache.spark.sql.OTHER.expressions.filter.OTHER
+L49 import org.apache.spark.sql.OTHER.expressions.filter.OTHER

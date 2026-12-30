@@ -1,0 +1,13 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.{DataFrame,Encoder,Row}
+L22 import org.apache.spark.sql.types.star
+L39 def v12568 : DataFrame
+L41 def v12569 : DataFrame
+L43 def v2125 : DataFrame
+L59 override def v12568 : DataFrame = v12570 . toDF ( "n1142" ) . select ( $ "n1142" . cast ( v2783 ) )
+L62 override def v12569 : DataFrame = v12571 . toDF ( "n1142" ) . select ( $ "n1142" . cast ( v2784 ) )
+L65 override def v2125 : DataFrame = v12568 . union ( v12569 ) . select ( $ "n1142" . cast ( v2784 ) )
+L79 override def v12568 : DataFrame = v12570 . toDF ( "n1142" ) . select ( $ "n1142" . cast ( v2783 ) )
+L82 override def v12569 : DataFrame = spark . createDataFrame ( v3623 . emptyRDD [ Row ] , new StructType ( ) . add ( StructField ( "n1142" , v2784 ) ) )
+L87 override def v2125 : DataFrame = v12568 . select ( $ "n1142" . cast ( v2784 ) )

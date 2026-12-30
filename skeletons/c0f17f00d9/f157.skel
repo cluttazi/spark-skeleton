@@ -1,0 +1,35 @@
+language scala
+L47 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L50 import org.apache.spark.sql.{Row=>OTHER}
+L51 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L52 import org.apache.spark.sql.types.{IntegerType=>OTHER,StructField=>OTHER,StructType=>OTHER}
+L82 val v1437 = spark . read
+L83 v1437 . schema ( v88 )
+L84 val v9 = v1437 . json ( v1438 . toDS ( ) )
+L86 val v11 = v90 . m49 ( spark , v92 )
+L87 v9 . coalesce ( 1 ) . write . format ( "delta" ) . save ( v11 . m223 . m10 )
+L767 val v9 = Seq ( v63 ) . toDF ( "n1620" ) . selectExpr ( sql`cast ( n1620 AS TEMPLATE ) AS n1156` , sql`struct ( cast ( n1620 AS TEMPLATE ) AS n1156 ) AS n1198` )
+L772 val v11 = v90 . m49 ( spark , v1288 . m83 )
+L773 v9 . coalesce ( 1 ) . write . format ( "delta" ) . save ( v11 . m223 . m10 )
+L814 spark . sql ( sql`CREATE TABLE delta . `n9` ( | n1100 LONG , n1101 STRING , n1621 FLOAT , n1622 DOUBLE , n1623 TIMESTAMP , n1624 DATE , | n1625 BINARY , n1626 BOOLEAN , n1627 decimal ( 3 , 2 ) | ) USING DELTA TEMPLATE` . m32 )
+L819 spark . sql ( sql`INSERT INTO delta . `n9` n1110~2 | ( 1 , s663[digits] , FLOAT , FLOAT , TIMESTAMP s984[digits,space] , DATE s985[digits] , s986[digits] , TRUE , FLOAT ) , | ( INT , s786[digits] , FLOAT , FLOAT , TIMESTAMP s987[digits,space] , DATE s988[digits] , s989[digits] , FALSE , FLOAT ) |` . m32 )
+L853 spark . sql ( sql`CREATE TABLE delta . `n9` ( | n1100 LONG , n1101 STRING , n1621 FLOAT , n1622 DOUBLE , n1623 TIMESTAMP , n1624 DATE , | n1625 BINARY , n1626 BOOLEAN , n1627 decimal ( 3 , 2 ) | ) USING DELTA | TBLPROPERTIES ( | "delta.dataSkippingStatsColumns" = s990[digits,letters] , | "delta.columnMapping.mode" = "n1104" , | "delta.minReaderVersion" = s786[digits] , | "delta.minWriterVersion" = s961[digits] | ) |` . m32 )
+L866 spark . sql ( sql`ALTER TABLE delta . `n9` RENAME COLUMN n127 TEMPLATE TO n1332~2 TEMPLATE` )
+L868 spark . sql ( sql`INSERT INTO delta . `n9` n1110~2 | ( 1 , s663[digits] , FLOAT , FLOAT , TIMESTAMP s984[digits,space] , DATE s985[digits] , s986[digits] , TRUE , FLOAT ) , | ( INT , s786[digits] , FLOAT , FLOAT , TIMESTAMP s987[digits,space] , DATE s988[digits] , s989[digits] , FALSE , FLOAT ) |` . m32 )
+L903 spark . sql ( sql`CREATE TABLE delta . `n9` ( | n1100 LONG , n1101 STRING , n1621 FLOAT , n1622 DOUBLE , n1623 TIMESTAMP , n1624 DATE , | n1625 BINARY , n1626 BOOLEAN , n1627 decimal ( 3 , 2 ) , n1628 TIMESTAMP_NTZ | ) USING DELTA | TBLPROPERTIES ( | "delta.dataSkippingStatsColumns" = s991[digits,letters] , | "delta.columnMapping.mode" = "n1104" | ) |` . m32 )
+L913 spark . sql ( sql`ALTER TABLE delta . `n9` DROP n1196 n1101` )
+L914 spark . sql ( sql`ALTER TABLE delta . `n9` DROP n1196 n1625` )
+L915 spark . sql ( sql`ALTER TABLE delta . `n9` DROP n1196 n1626` )
+L916 spark . sql ( sql`INSERT INTO delta . `n9` n1110~2 | ( 1 , FLOAT , FLOAT , TIMESTAMP s984[digits,space] , DATE s985[digits] , | FLOAT , TIMESTAMP_NTZ s984[digits,space] ) , | ( INT , FLOAT , FLOAT , TIMESTAMP s987[digits,space] , DATE s988[digits] , | FLOAT , TIMESTAMP_NTZ s987[digits,space] ) |` . m32 )
+L954 v1439 . toDF ( "n1171" , "n1142" ) . coalesce ( 1 ) . write . format ( "delta" ) . partitionBy ( "n1171" ) . mode ( "append" ) . save ( v1440 . m83 )
+L1178 Seq ( 0 , 1 , INT ) . toDF . repartition ( 1 ) . write . format ( "delta" ) . save ( v92 )
+L1180 Seq ( s702[digits] , s663[digits] , s786[digits] ) . toDF . repartition ( 1 ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "overwriteSchema" , true ) . save ( v92 )
+L1227 spark . range ( INT ) . repartition ( 1 ) . write . format ( "delta" ) . save ( v1288 . m83 )
+L1255 spark . createDataFrame ( spark . sparkContext . parallelize ( v63 ) , v88 ) . write . format ( "delta" ) . save ( v1288 . m83 )
+L1292 spark . createDataFrame ( spark . sparkContext . parallelize ( v63 ) , v88 ) . coalesce ( 1 ) . write . format ( "delta" ) . save ( v1288 . m83 )
+L1320 spark . createDataFrame ( spark . sparkContext . parallelize ( v63 ) , v88 ) . write . format ( "delta" ) . save ( v1288 . m83 )
+L1350 spark . createDataFrame ( spark . sparkContext . parallelize ( v63 ) , v88 ) . repartition ( 1 ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v1288 . m83 )
+L1356 spark . sql ( sql`DELETE FROM delta . `n9` WHERE TEMPLATE` )
+L1399 spark . createDataFrame ( spark . sparkContext . parallelize ( v63 ) , v88 ) . repartition ( 1 ) . write . format ( "delta" ) . save ( v1288 . m83 )
+L1406 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n1075 = 0` )
+L1581 spark . range ( INT ) . write . format ( "delta" ) . save ( v1288 . m83 )

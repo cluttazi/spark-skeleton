@@ -1,0 +1,12 @@
+language scala
+L21 import org.apache.spark.sql.SparkSession
+L22 import org.apache.spark.sql.OTHER.expressions.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L31 def v1718 ( spark : SparkSession ) : Unit = v18
+L32 if ( ! spark . m931 . m932 . contains ( v1719 ) )
+L33 spark . m931 . m932 ++ = Seq ( v1719 )
+L46 val spark = SparkSession . m933
+L47 val v1720 = v11 . copy ( v131 = v1721 . copy ( v1722 = Some ( v1584 ) ) ) ( spark )
+L48 v1723 ( v1724 , v1725 . copy ( v1558 = v1720 ) )

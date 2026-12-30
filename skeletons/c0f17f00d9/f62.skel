@@ -1,0 +1,74 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L42 import org.apache.spark.sql.OTHER
+L43 import org.apache.spark.sql.SparkSession
+L44 import org.apache.spark.sql.OTHER.OTHER
+L45 import org.apache.spark.sql.types.StructType
+L46 import org.apache.spark.util.OTHER
+L59 protected def spark : SparkSession
+L63 val v451 : v149 = spark . sessionState . m197 ( )
+L65 val v452 : v453 [ _ ] = new v454 ( v451 )
+L66 v455 . builder . setConf ( v452 ) . m198 ( v456 ) . m199 ( true ) . m200
+L77 val v451 : v149 = spark . sessionState . m197 ( )
+L79 val v452 : v453 [ _ ] = new v454 ( v451 )
+L80 val v457 : v455 = v458 ( v456 )
+L81 val v459 : v460 = new v460 ( v452 )
+L82 val v409 : v461 = new v461 ( v459 , v457 , v457 . m201 . m202 . m203 , v462 . m204 . m205 ( true ) . m200 )
+L85 val v463 = new v464 ( v456 , v452 )
+L86 val v24~2 = v465 . m206 ( v466 . m207 ( v459 , v463 , v456 , true , false ) ) . flatMap ( v402 => v465 . m206 ( v409 . m208 ( v402 ) . collect ( v272 . m118 [ v411 ] ) ) ) . map ( v413 => v413 . m150 ) . m34
+L91 val v467 = new v468 ( v457 ) . m209
+L92 val v469 = v470 . m210 ( v467 ) . m211 . m212 [ StructType ]
+L95 val v471 = spark . sql ( sql`SELECT * FROM TEMPLATE` )
+L97 val v472 = v471 . m213 . map ( v91~2 => v91~2 . substring ( 5 ) ) . m2 . m34
+L98 assert ( v24~2 . m214 ( v472 ) , s744[letters,space,backslash] )
+L101 val v473 = v471 . schema
+L103 assert ( v469 . m214 ( v473 ) , s745[letters,space,backslash] )
+L117 protected def v474 ( v5 : v90 ) : v85 =
+L118 val v84 = v5 . m50 ( )
+L121 v84 . m215 ( Metadata ( ) )
+L122 v84
+L127 val v457 : v455 = v458 ( v456 )
+L128 val v475 = v457 . m201 . m202 . m203 . m216
+L130 val v476 = v457 . m217 . m202 . m203 . m216
+L132 assert ( v475 + v476 == v330 )
+L140 spark . sql ( sql`| CREATE TABLE TEMPLATE ( n183~2 INT ) USING n1109 | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L147 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L154 v477 ( false , { spark . range ( INT ) . write . format ( "delta" ) . option ( "path" , v456 ) . saveAsTable ( v478 ) } )
+L160 v477 ( false , { spark . range ( INT , INT , 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v456 ) } )
+L172 spark . sql ( sql`CREATE TABLE TEMPLATE ( n1075 INT , n1076 STRING , n1252 STRING ) USING DELTA | TEMPLATE | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L180 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n1286" , "n186" ) , ( INT , "n1286" , "n186" )` )
+L183 spark . sql ( sql`INSERT INTO `n9` VALUES ( INT , "n1287" , "n1099" ) , ( INT , "n1287" , "n1099" )` )
+L186 spark . sql ( sql`INSERT INTO `n9` VALUES ( INT , "n1288" , "n1099" ) , ( INT , "n1288" , "n186" )` )
+L190 spark . sql ( sql`UPDATE `n9` SET n1076 = "n1289" WHERE n1076 = "n1286"` )
+L194 spark . sql ( sql`DELETE FROM `n9` WHERE n1075 = INT` )
+L203 spark . sql ( sql`CREATE TABLE `n9` ( n1075 INT , n1076 STRING ) USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" , | "delta.enableDeletionVectors" = TRUE | )` . m32 )
+L216 spark . sql ( sql`CREATE TABLE `n9` ( n1075 INT , n1076 STRING ) USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L223 spark . sql ( sql`ALTER TABLE `n9` SET TBLPROPERTIES ( | "delta.enableDeletionVectors" = TRUE | )` . m32 )
+L233 spark . sql ( sql`CREATE TABLE `n9` ( n1075 ARRAY < INT > ) USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L239 spark . sql ( sql`INSERT INTO `n9` VALUES ( array ( 1 , INT , INT ) )` )
+L246 spark . sql ( sql`CREATE TABLE `n9` | ( n1075 ARRAY < STRUCT < n1259 : INT , n1260 : STRING > > ) USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L253 spark . sql ( sql`INSERT INTO `n9`` + sql`VALUES ( array ( named_struct ( "n1259" , 1 , "n1260" , "n1185" ) ,` + sql`named_struct ( "n1259" , INT , "n1260" , "n1186" ) ) )` )
+L262 spark . sql ( sql`CREATE TABLE `n9` | ( n1075 ARRAY < ARRAY < INT > > ) USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L269 spark . sql ( sql`INSERT INTO `n9`` + sql`VALUES ( array ( array ( 1 , INT , INT ) , array ( INT , INT , INT ) ) )` )
+L277 spark . sql ( sql`CREATE TABLE `n9` ( n1075 MAP < STRING , INT > ) USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L283 spark . sql ( sql`INSERT INTO `n9` VALUES ( map ( "n186" , 1 , "n1099" , INT , "n127" , INT ) )` )
+L292 spark . sql ( sql`CREATE TABLE `n9` ( n1075 STRUCT < n1259 : INT , n1260 : STRING , | n1261 : STRUCT < n1262 : INT , n1263 : INT , n1264 : STRING > > ) | USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L300 spark . sql ( sql`INSERT INTO `n9` VALUES ( named_struct ( "n1259" , 1 , "n1260" , "n1185" ,` + sql`"n1261" , named_struct ( "n1262" , INT , "n1263" , INT , "n1264" , "n1186" ) ) )` )
+L311 v477 ( true , { val v479 = v480 . m218 ( ) - INT * INT * INT * INT * INT val v481 = new v482 ( v479 ) val v483 = v480 . m218 ( ) val v5 = v90 . m49 ( spark , new v91 ( v456 ) , v481 ) ( 1 v101 INT ) . foreach { v95 => val v84 = if ( v95 == 1 ) v474 ( v5 ) else v5 . m50 ( ) val v93 = v94 ( v95 . m10 + s746[letters] , Map . empty , 1 , 1 , true ) : : v96 val v97 : Seq [ v396~2 ] = if ( v95 > 1 ) { val v386 = v479 + ( v480 . m218 ( ) - v483 ) val v484 = v94 ( ( v95 - 1 ) . m10 + s746[letters] , Map . empty , 1 , 1 , true ) v484 . m219 ( v386 ) : : v96 } else { v96 } v84 . m48 ( v97 ++ v93 , v485 ) v481 . m220 ( INT . m221 . m222 ) v486 ( v95 , v456 ) } val v457 : v455 = v455 . builder . setConf ( new v454 ( v5 . m56 ( ) ) ) . m198 ( v5 . m223 . m10 ) . m199 ( true ) . m200 assert ( v457 . m201 . m224 . m216 ( ) == 1 , s747[digits,letters,space] ) } )
+L354 spark . sql ( sql`CREATE TABLE `n9` ( n1075 BIGINT , n1076 BOOLEAN , n1252 DATE , | n1253 DOUBLE , n1254 FLOAT , n1173 INT , n1174 STRING , n1255 TIMESTAMP , | n1256 BINARY , n1257 decimal ( 5 , 2 ) , | n1258 STRUCT < n1259 : INT , n1260 : STRING , | n1261 : STRUCT < n1262 : INT , n1263 : INT , n1264 : STRING > > ) | USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L366 spark . sql ( sql`INSERT INTO `n9` VALUES ( INT , TRUE ,` + sql`date ( from_unixtime ( TEMPLATE ) ) , FLOAT , FLOAT , INT , s736[letters,space] ,` + sql`timestamp ( from_unixtime ( TEMPLATE ) ) , n184~2 s737[digits,letters] , - FLOAT ,` + sql`struct ( 1 , "n1185" , struct ( INT , INT , "n1186" ) ) )` )
+L378 spark . sql ( sql`CREATE TABLE `n9` ( n1075 TEMPLATE ) USING DELTA | n1148 s14[letters] | TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L395 spark . sql ( sql`CREATE TABLE `n9` ( n1075 INT ) | USING DELTA | n1148 s14[letters]` . m32 )
+L400 spark . sql ( sql`INSERT INTO `n9` VALUES ( TEMPLATE )` )
+L402 spark . sql ( sql`ALTER TABLE `n9` SET TBLPROPERTIES ( | "delta.universalFormat.enabledFormats" = "hudi" | )` . m32 )
+L415 private var v487 : SparkSession = null
+L417 override def spark : SparkSession = v487
+L421 v487 = v488 ( )
+L422 v487 . conf . set ( v489 . m225 . m226 , "true" )
+L426 def v488 ( ) : SparkSession =
+L427 SparkSession . clearActiveSession ( )
+L428 SparkSession . clearDefaultSession ( )
+L429 SparkSession . builder ( ) . master ( s636[letters] ) . appName ( "n1290" ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )

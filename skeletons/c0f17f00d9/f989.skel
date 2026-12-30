@@ -1,0 +1,54 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.catalog.OTHER
+L28 import org.apache.spark.sql.delta.schema.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L33 import org.apache.spark.sql.DataFrame
+L34 import org.apache.spark.sql.OTHER
+L35 import org.apache.spark.sql.Row
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.sql.functions.col
+L47 spark . conf . set ( v11683 . m71 , "true" )
+L51 v2491 ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L65 protected def v90~2 = v90 . m49 ( spark , v719 ( v478 ) )
+L71 val v6608 = spark . table ( v169 = v478 ) . collect ( )
+L74 v2491 ( sql`ALTER TABLE TEMPLATE ALTER COLUMN TEMPLATE COMMENT s14[letters]` )
+L76 val v165 = v1797 ( spark , v719 ( v169 = v478 ) )
+L77 val v9466 = v165 . update ( )
+L79 assert ( v9466 . schema . head . m1147 ( ) . m26 == v1568 , s4204[letters,space] )
+L81 val v6610 = v6656 ( v9466 )
+L82 val v196 = v165 . update ( ) . m65
+L86 v11665 ( v11666 = v11666 , v165 , v6610 , v196 , v6608 = v6608 )
+L93 assert ( v90~2 . update ( ) . schema . head . m1147 ( ) . m26 == v1568 , s4209[letters,space] )
+L101 protected def v11665 ( v11666 : Boolean , v165 : v1797 , v6610 : Array [ v94 ] , v196 : Long , v6608 : Array [ Row ] , v11667 : Boolean = false ) : Unit =
+L108 v718 ( spark . table ( v169 = v478 ) , v6608 )
+L109 val v4612 = v165 . update ( )
+L115 assert ( v4612 . m65 - v196 == v11684 , s4210[letters,space] )
+L118 val v11685 = v4612 . m65 - v11684 + 1
+L119 val v783 = v165 . m194 . m635 . m636 ( v11685 , Some ( v11685 ) , v165 . m1212 )
+L121 v11686 ( v783 )
+L123 assert ( v4612 . schema . head . m19 == v11670 , s4211[letters,space] )
+L125 v11687 ( v4612 )
+L127 v11688 ( v4612 , v11666 || v11667 )
+L128 assert ( v6610 . map ( _ . m2817 . m26 ) . m27 == v4612 . m328 . map ( _ . m2817 . m26 ) . collect ( ) . m27 , s4212[letters,space] )
+L146 v2491 ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( s14[letters] = "n1104" , "delta.minReaderVersion" = s786[digits] , "delta.minWriterVersion" = s961[digits] )` )
+L155 v2491 ( sql`ALTER TABLE TEMPLATE RENAME COLUMN TEMPLATE TO TEMPLATE` )
+L159 v2491 ( sql`ALTER TABLE TEMPLATE DROP n1196 TEMPLATE` )
+L167 protected def v11686 ( v783 : Seq [ v8942 ] ) =
+L169 assert ( v783 . head . m429 === v907 . m19 )
+L170 assert ( v783 . head . m914 === v907 . m3855 . mapValues ( _ . m10 ) . m15 )
+L173 protected def v11687 ( v4612 : v532 ) =
+L174 v554 . explode ( v4612 . schema ) . foreach {
+L180 protected def v11688 ( v4612 : v532 , v11689 : Boolean ) =
+L185 val v11690 = v4612 . m53 . m1193 . get ( v11691 )
+L187 assert ( v11690 . isEmpty )
+L189 assert ( v11690 . contains ( "n1080" ) )
+L191 assert ( ! v4612 . m53 . m1193 . contains ( v11692 ) )

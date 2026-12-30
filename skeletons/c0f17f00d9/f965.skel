@@ -1,0 +1,5 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.{DataFrame,SaveMode}
+L42 abstract override protected def v8857 ( v169 : String , v1933 : DataFrame , v98 : SaveMode ) : Unit =
+L47 super . m3830 ( v169 , v1933 , v98 )

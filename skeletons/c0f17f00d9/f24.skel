@@ -1,0 +1,32 @@
+language PY
+L17 import SparkSession
+L18 import col
+L19 import DeltaTable
+L26 spark = SparkSession.builder.appName("n1141").master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").getOrCreate()
+L36 v63 = spark.range(INT)
+L37 v63 = v63.withColumn("n1142", (v63.m78 + v181.m79(0, INT)))
+L38 v63.write.format("delta").save(s643[letters])
+L42 v182 = spark.readStream.format("rate").load()
+L43 v183 = v182.selectExpr(sql`n1142 AS n183`).writeStream.format("delta").option("checkpointLocation", s645[letters]).start(s644[digits,letters])
+L47 v183.awaitTermination(INT)
+L48 v183.stop()
+L52 v184 = spark.readStream.format("delta").load(s644[digits,letters]).writeStream.format("console").start()
+L56 v184.awaitTermination(INT)
+L57 v184.stop()
+L64 def u5(v186, v187):
+L65   v185 = v179.alias("n17").merge(v186.alias("n18"), sql`n18 . n183 = n17 . n183`).whenMatchedUpdateAll().whenNotMatchedInsertAll().execute()
+L71 v188 = spark.readStream.format("rate").load().withColumn("n183", (col("n1142") % INT)).drop("n1143")
+L75 v179 = DeltaTable.forPath(spark, s643[letters])
+L77 v179.toDF().show()
+L78 v189 = v188.writeStream.format("delta").foreachBatch(u5).outputMode("update").start()
+L83 v189.awaitTermination(INT)
+L84 v189.stop()
+L86 v179.toDF().show()
+L94 spark.range(v191).write.mode("overwrite").format("delta").save(v190)
+L95 spark.read.format("delta").load(v190).show()
+L96 spark.range(v191, (v191 * INT)).write.mode("overwrite").format("delta").save(v192)
+L102 v193 = spark.readStream.format("delta").load(v192).writeStream.format("delta").option("checkpointLocation", s646[digits,letters]).outputMode("append").start(v190)
+L108 spark.read.format("delta").load(v192).repartition(INT).write.format("delta").mode("overwrite").option("dataChange", "false").save(v192)
+L114 v193.awaitTermination(INT)
+L115 v193.stop()
+L117 spark.read.format("delta").load(v190).show()

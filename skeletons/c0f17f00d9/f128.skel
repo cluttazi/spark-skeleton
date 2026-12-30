@@ -1,0 +1,2 @@
+language java
+L132 if ( ! v235 . isNull ( v1212 ) && ! v235 . isNull ( v1213 ) )

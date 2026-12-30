@@ -1,0 +1,39 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L27 import org.apache.spark.sql.OTHER.expressions.OTHER
+L28 import org.apache.spark.sql.functions.lit
+L29 import org.apache.spark.sql.internal.OTHER
+L30 import org.apache.spark.sql.streaming.Trigger
+L31 import org.apache.spark.sql.types.StringType
+L32 import org.apache.spark.util.OTHER
+L50 val v727 = spark . range ( INT ) . withColumn ( "n1083" , lit ( null ) . cast ( StringType ) )
+L51 val v210 = spark . range ( INT ) . withColumn ( "n1083" , lit ( s663[digits] ) )
+L52 v727 . union ( v210 ) . coalesce ( 1 ) . write . partitionBy ( "n1083" ) . format ( "delta" ) . save ( v1288 )
+L56 val v90~2 = v90 . m49 ( spark , v1288 )
+L58 val v9932 = v90~2 . m64 . m328 . collect ( ) . forall {
+L66 assert ( v9932 , s2718[digits,letters,space,quote] )
+L69 val v9933 = v90~2 . m60 . read ( v109 . m61 ( v90~2 . m57 , 0 ) , v90~2 . m56 ( ) )
+L72 assert ( v9933 . exists ( _ . contains ( s2719[letters,quote] ) ) , s2720[letters,space] )
+L101 v9934 . m3628 ( spark , v361 . m135 )
+L102 spark . sql ( sql`UPDATE delta . `n9` SET n1142 = INT` )
+L103 spark . read . format ( "delta" ) . option ( "readChangeFeed" , "true" ) . option ( "startingVersion" , 0 ) . load ( v361 . m135 ) . collect ( )
+L123 v9934 . m3628 ( spark , v361 . m135 )
+L124 spark . sql ( sql`UPDATE delta . `n9` SET n1142 = INT` )
+L125 val v1913 = spark . readStream . format ( "delta" ) . option ( "readChangeFeed" , "true" ) . option ( "startingVersion" , 0 ) . load ( v361 . m135 ) . writeStream . format ( "noop" ) . start ( )
+L131 v1913 . processAllAvailable ( )
+L133 v1913 . stop ( )
+L144 v9935 ( ( v91~2 : String ) => { spark . read . format ( "delta" ) . load ( v91~2 ) . collect ( ) } )
+L150 v9935 ( ( v91~2 : String ) => { ( INT v807 INT ) . map ( v9936 => ( v9936 , v9936 ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 ) spark . read . format ( "delta" ) . load ( v91~2 ) . collect ( ) } )
+L160 v9935 ( ( v91~2 : String ) => { val v1913 = spark . readStream . format ( "delta" ) . load ( v91~2 ) . writeStream . format ( "noop" ) . start ( ) try { v1913 . processAllAvailable ( ) } finally { v1913 . stop ( ) } } )
+L173 v9935 ( ( v91~2 : String ) => { v360 { v1288 => val v9937 = v7933 [ ( Int , Int ) ] v9937 . m3498 ( ( INT , INT ) , ( INT , INT ) ) val v183 = v9937 . toDS ( ) . toDF ( "n1171" , "n1142" ) . coalesce ( 1 ) . writeStream . format ( "delta" ) . trigger ( Trigger . Once ) . outputMode ( "append" ) . option ( "checkpointLocation" , v1288 . m83 + s2721[letters] ) . start ( v91~2 ) try { v183 . processAllAvailable ( ) } finally { v183 . stop ( ) } } } )
+L196 v9935 ( ( v91~2 : String ) => { spark . sql ( sql`DESCRIBE delta . `n9`` ) spark . sql ( sql`DESCRIBE HISTORY delta . `n9`` ) spark . sql ( sql`DESCRIBE n1149 delta . `n9`` ) } )
+L206 v9935 ( ( v91~2 : String ) => { sql ( sql`VACUUM delta . `n9`` ) } )
+L214 v9935 ( ( v91~2 : String ) => { sql ( sql`ALTER TABLE delta . `n9` ADD COLUMNS ( n1689 INT )` ) } )
+L222 v9935 ( ( v91~2 : String ) => { sql ( sql`DELETE FROM delta . `n9` WHERE n1171 = 1` ) } )
+L228 v9935 ( ( v91~2 : String ) => { sql ( sql`UPDATE delta . `n9` SET n1142 = INT WHERE n1171 = 1` ) } )
+L234 v9935 ( ( v91~2 : String ) => { v716 ( "n1112" ) { Seq ( ( 1 , INT ) , ( INT , INT ) ) . toDF ( "n1171" , "n1142" ) . write . mode ( "overwrite" ) . format ( "delta" ) . saveAsTable ( "n1112" ) sql ( sql`| MERGE INTO delta . `n9` n3911 | USING n1112 n1202 | ON n1202 . n1171 = n3911 . n1171 | WHEN MATCHED THEN | UPDATE SET n1171 = INT + n1202 . n1171 , n1142 = INT + n1202 . n1142 | WHEN NOT MATCHED THEN | INSERT ( n1171 , n1142 ) VALUES ( n1202 . n1171 + INT , n1202 . n1142 + INT )` . m32 ) } } )
+L264 assert ( spark . read . format ( "delta" ) . load ( v92 ) . where ( sql`n1075 = INT` ) . count ( ) === INT )

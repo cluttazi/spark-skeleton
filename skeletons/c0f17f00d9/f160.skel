@@ -1,0 +1,26 @@
+language scala
+L33 import org.apache.spark.sql.delta.OTHER
+L79 val v1456 = spark . read . format ( "delta" ) . load ( v1340 )
+L80 val v1457 = v1456 . m213
+L85 v1457 . m369 . foreach {
+L86 val v1458 = spark . read . parquet ( v168 )
+L88 v1458 . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v1227 )
+L90 v1458 . write . format ( "delta" ) . mode ( "append" ) . save ( v1227 )
+L140 val v1459 = v90 . m49 ( spark , new v91 ( v1340 ) )
+L153 val v1460 = v1260 ( spark , v1459 , v748 )
+L154 assert ( v1460 == v472 , s992[letters,space] )
+L175 val v1460 = v1260 ( spark , v1459 , v748 )
+L176 assert ( v1460 == v472 , s992[letters,space] )
+L194 val v1460 = v1260 ( spark , v1459 , v748 )
+L195 assert ( v1460 == v472 , s992[letters,space] )
+L201 val v1461 = v1260 ( spark , v1459 , "TRUE" )
+L202 assert ( v1461 == INT , s993[digits,letters,space] )
+L225 val v1462 = v90 . m49 ( spark , new v91 ( v1340 ) )
+L250 val v1460 = v1260 ( spark , v1462 , v748 )
+L251 assert ( v1460 == 1 , s994[letters,space] )
+L255 val v1460 = v1260 ( spark , v1462 , v748 )
+L256 assert ( v1460 == 0 , s995[letters,space] )
+L260 val v1460 = v1260 ( spark , v1462 , v748 )
+L261 assert ( v1460 == 1 , s996[letters,space] )
+L265 val v1460 = v1260 ( spark , v1462 , v748 )
+L266 assert ( v1460 == 0 , s997[letters,space] )

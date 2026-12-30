@@ -1,0 +1,93 @@
+language scala
+L26 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.{OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.schema.{OTHER,OTHER,OTHER,OTHER}
+L38 import org.apache.spark.sql.delta.OTHER.OTHER
+L39 import org.apache.spark.sql.delta.util.OTHER
+L44 import org.apache.spark.{OTHER,SparkConf,SparkEnv,SparkException,OTHER}
+L45 import org.apache.spark.internal.OTHER
+L46 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L47 import org.apache.spark.sql.OTHER.OTHER
+L48 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L49 import org.apache.spark.sql.OTHER.catalog.OTHER
+L50 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L51 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L52 import org.apache.spark.sql.OTHER.catalog.OTHER.star
+L53 import org.apache.spark.sql.OTHER.catalog.OTHER
+L54 import org.apache.spark.sql.errors.OTHER
+L55 import org.apache.spark.sql.internal.OTHER
+L56 import org.apache.spark.sql.types.{
+L124 protected def v3486 ( v2 : v3487 ) : String = s1438[letters]
+L155 v3486 ( v2 ) + v3488
+L159 def v3489 ( spark : SparkSession , v3488 : String , v3490 : Boolean = false ) : Option [ String ] = Option ( spark . sparkContext ) . map ( v239 => v3491 ( v239 . m1616 , v3488 , v3490 ) )
+L210 def v3486 ( spark : SparkSession ) : String = v3486 ( spark . sparkContext . m1616 )
+L555 def v3492 ( v82 : SparkConf , v1928 : v752 ) : v752 =
+L558 new v3493 ( v3494 = "n2055" , v3495 = Array ( v3491 ( v82 , s1439[letters] ) ) , v1928 = v1928 )
+L595 def v3496 ( v2883 : Seq [ String ] , spark : SparkSession ) : v752 =
+L1502 def v3497 ( spark : SparkSession , v3498 : Seq [ Long ] , v132 : Long , v444 : Long , v1135 : Long ) : v752 =
+L1526 def v3499 ( v796 : StructType , v765 : StructType , v3500 : Boolean , v365 : Option [ Long ] , v3501 : Boolean ) : v752 =
+L1537 v3502 ( "n2056" , Array ( v3503 ( v796 ) , v3503 ( v765 ) ) )
+L1542 v3502 ( "n2057" , Array ( v365 . m26 . m10 , v3503 ( v796 ) , v3503 ( v765 ) ) )
+L1548 v3502 ( "n2058" , Array ( v365 . m26 . m10 , v3503 ( v796 ) , v3503 ( v765 ) , v365 . m26 . m10 ) )
+L1762 def v3504 ( spark : SparkSession ) : v752 =
+L1763 new v2145 ( v3494 = "n2059" , v3495 = Array ( v3489 ( spark , s1440[letters] ) . m18 ( "-" ) ) )
+L1773 def v3505 ( spark : SparkSession ) : v752 =
+L1774 val v3506 = v3489 ( spark , s1441[letters] ) . map ( v3507 => s1442[letters,space,edge] ) . m18 ( "" )
+L1836 def v3508 ( v91~2 : v91 , v169 : String , spark : SparkSession ) : v752 =
+L1838 new v3509 ( v3494 = "n2060" , v3495 = Array ( v169 , v91~2 . m10 , new v91 ( v91~2 , "n1601" ) . m10 , v3489 ( spark , s1443[letters] ) . m18 ( "-" ) ) )
+L1847 def v3510 ( v91~2 : v91 , v169 : String , spark : SparkSession ) : v752 =
+L1849 new v3509 ( v3494 = "n2061" , v3495 = Array ( v169 , v91~2 . m10 , v3489 ( spark , s1443[letters] ) . m18 ( "-" ) ) )
+L1855 def v3511 ( v169 : String , spark : SparkSession ) : v752 =
+L1857 new v3509 ( v3494 = "n2062" , v3495 = Array ( v169 , v3489 ( spark , s1443[letters] ) . m18 ( "-" ) ) )
+L2304 def v3512 ( v82 : SparkConf , v3513 : String , v3514 : Option [ v686 ] ) : String =
+L2315 def v3515 ( spark : SparkSession ) : String =
+L2316 val v3516 = v3489 ( spark , s1444[letters] ) . map ( v3507 => s1445[letters,space,edge] ) . m18 ( "" )
+L2969 val v3517 = v1155 . m1617 ( SparkEnv . m26 . conf , s1446[letters] )
+L2972 v198 . m72 . m695 . m690 ( "n2063" , Array ( v3517 , v113 . toJson ( v3046 ) ) )
+L2975 v198 . m72 . m695 . m690 ( "n2064" , Array ( v3517 , v113 . toJson ( v3046 ) ) )
+L2978 new v198 . m72 . m695 . m690 ( Array ( v3517 ) )
+L3017 new v2343 ( v3494 = "n2065" , v3495 = Array ( v3518 . m10 , v3489 ( SparkSession . m933 , s1443[letters] ) . m18 ( "-" ) ) )
+L3028 new v2343 ( v3494 = "n2066" , v3495 = Array ( v2067 , v3519 . m10 , v3520 . m10 , v3489 ( SparkSession . m933 , s1443[letters] ) . m18 ( "-" ) ) )
+L3041 new v2343 ( v3494 = "n2067" , v3495 = Array ( v2067 , v3519 . m10 , v3520 . m10 , v3489 ( SparkSession . m933 , s1443[letters] ) . m18 ( "-" ) ) )
+L3140 val v3521 = v1155 . m1618 ( SparkEnv . m26 . conf , "" , v3522 )
+L3142 new v2343 ( v3494 = "n2068" , v3495 = Array ( v3521 ) )
+L3168 new v3509 ( v3494 = "n2069" , v3495 = Array ( sql`ALTER TABLE DROP n1182~2` ) )
+L3192 val v3517 = v1155 . m1617 ( SparkEnv . m26 . conf , s1446[letters] )
+L3200 Array ( v940 , v169 , v365 . m10 , v3523 . m18 ( "" ) , v3517 )
+L3202 Array ( v940 , v169 , v365 . m10 , v3517 )
+L3213 val v3517 = v1155 . m1617 ( SparkEnv . m26 . conf , s1446[letters] )
+L3221 Array ( v940 , v169 , v365 . m10 , v3523 . m18 ( "" ) , v3517 )
+L3223 Array ( v940 , v169 , v365 . m10 , v3517 )
+L3234 val v3517 = v1155 . m1617 ( SparkEnv . m26 . conf , s1446[letters] )
+L3242 Array ( v940 , v169 , v365 . m10 , v3523 . m18 ( "" ) , v3517 )
+L3244 Array ( v940 , v169 , v365 . m10 , v3517 )
+L3726 def v3524 ( v2063 : Long , v1229 : Long , v796 : StructType , v1244 : Long , v3525 : Long , v3526 : Boolean = true ) : v752 =
+L3733 new v2145 ( if ( v3526 ) { "n2070" } else { "n2071" } , v3495 = Array ( v2063 . m10 , v1229 . m10 , v796 . m608 , v1244 . m10 , v3525 . m10 ) ++ { if ( v3526 ) { Array ( v2063 . m10 , v3525 . m10 , v3525 . m10 , v1229 . m10 ) } else { Array ( v142 . m1619 . m71 ) } } )
+L3764 def v3527 ( spark : SparkSession , v796 : StructType , v3528 : StructType , v3529 : Boolean ) : v752 =
+L3769 val v3517 = s1447[letters]
+L3770 val v3530 = spark . sessionState . conf . getConf ( v142 . m1620 )
+L3772 new v3531 ( v796 , v3528 , v3489 ( spark , v3517 ) . m18 ( "-" ) , v3530 , v3532 = Map ( "n2072" -> v3529 . m10 ) )
+L3850 def v3533 ( v82 : SparkConf , v1928 : v752 ) : v752 =
+L3851 new v2140 ( v3494 = "n2073" , v3495 = Array ( v3491 ( v82 , s1448[letters] ) ) , v1928 = v1928 )
+L3859 def v3534 ( v82 : SparkConf , v1928 : v752 ) : v752 =
+L3860 new v2140 ( v3494 = "n2074" , v3495 = Array ( v3491 ( v82 , s1448[letters] ) ) , v1928 = v1928 )
+L4412 new v3509 ( v3494 = "n2069" , v3495 = Array ( sql`ALTER TABLE CLUSTER BY` ) )
+L4626 def v3535 : String = this . m313 . m314 . m315 ( "n2075" )
+L4635 def this ( v3522 : Option [ v686 ] ) = this ( v1155 . m1618 ( SparkEnv . m26 . conf , s1449[letters,space,edge] + s1450[letters,space] , v3522 ) )
+L4698 def this ( v3522 : Option [ v686 ] ) = this ( v1155 . m1618 ( SparkEnv . m26 . conf , s1451[letters,space,edge] + s1452[letters,space] , v3522 ) )
+L4712 def this ( v3522 : Option [ v686 ] ) = this ( v1155 . m1618 ( SparkEnv . m26 . conf , s1453[letters,space,edge] + s1452[letters,space] , v3522 ) )
+L4726 def this ( v3522 : Option [ v686 ] , v402 : String , v3536 : Option [ String ] = None ) = this ( v1155 . m1618 ( SparkEnv . m26 . conf , s1454[letters,space,edge] + v3536 . m18 ( s1452[letters,space] ) , v3522 ) )
+L4743 def this ( v3522 : Option [ v686 ] , v93 : String ) = this ( v1155 . m1618 ( SparkEnv . m26 . conf , s1455[letters,space] + s1456[letters,space,edge] , v3522 ) )
+L4757 def this ( v3522 : Option [ v686 ] , v93 : String ) = this ( v1155 . m1618 ( SparkEnv . m26 . conf , s1457[letters,space,edge] + s1458[letters,space] , v3522 ) )
+L4771 def this ( v3522 : Option [ v686 ] ) = this ( v1155 . m1618 ( SparkEnv . m26 . conf , s1459[letters,space,edge] + s1460[letters,space] + s1461[letters,space,edge] , v3522 ) )
+L5055 class v3531 ( val v796 : StructType , val v3528 : StructType , val v3517 : String , val v3530 : Boolean = false , val v3532 : Map [ String , String ] = Map . empty )
+L5061 extends v2145 ( v3494 = if ( v3530 ) { "n2076" } else { "n2077" } , v3495 = Array ( v3517 , v796 . m608 , v3528 . m608 ) )

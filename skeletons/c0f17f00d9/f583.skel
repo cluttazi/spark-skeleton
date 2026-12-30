@@ -1,0 +1,32 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.delta.OTHER.star
+L22 import org.apache.spark.sql.Column
+L23 import org.apache.spark.sql.OTHER.OTHER.expressions.star
+L24 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.util.OTHER
+L26 import org.apache.spark.sql.types.{DateType,StringType,TimestampType}
+L75 def v867~2 ( ) : Option [ v855 ] = None
+L128 override def v867~2 ( ) : Option [ v855 ] = Some ( v7108 . m2947 . m2948 )
+L175 override def v867~2 ( ) : Option [ v855 ] = Some ( v7109 . m2947 . m2948 )
+L254 override def v867~2 ( ) : Option [ v855 ] =
+L257 Some ( v7109 . m2947 . m2948 && v7110 . m2947 . m2948 )
+L323 override def v867~2 ( ) : Option [ v855 ] =
+L326 Some ( v7109 . m2947 . m2948 && v7110 . m2947 . m2948 && v7111 . m2947 . m2948 )
+L402 override def v867~2 ( ) : Option [ v855 ] =
+L405 Some ( v7109 . m2947 . m2948 && v7110 . m2947 . m2948 && v7111 . m2947 . m2948 && v7112 . m2947 . m2948 )
+L436 Some ( v7108 . m2947 . m2948 || v7108 . m2947 <= v7113 ( v7114 , v7115 , v7116 ) )
+L449 Some ( v7108 . m2947 . m2948 || v7108 . m2947 === v7113 ( v7114 , v7115 , v7116 ) )
+L466 Some ( v7108 . m2947 . m2948 || v7108 . m2947 >= v7113 ( v7114 , v7115 , v7116 ) )
+L476 override def v867~2 ( ) : Option [ v855 ] = Some ( v7108 . m2947 . m2948 )
+L546 override def v867~2 ( ) : Option [ v855 ] =
+L547 Some ( v7108 . m2947 . m2948 )
+L597 override def v867~2 ( ) : Option [ v855 ] = Some ( v7108 . m2947 . m2948 )
+L612 Some ( v7108 . m2947 . m2948 || v7108 . m2947 < v7114 )
+L616 Some ( v7108 . m2947 . m2948 || v7108 . m2947 <= v7114 )
+L620 Some ( v7108 . m2947 . m2948 || v7108 . m2947 === v7114 )
+L624 Some ( v7108 . m2947 . m2948 || v7108 . m2947 > v7114 )
+L628 Some ( v7108 . m2947 . m2948 || v7108 . m2947 >= v7114 )
+L631 override def v867~2 ( ) : Option [ v855 ] = Some ( v7108 . m2947 . m2948 )
+L678 override def v867~2 ( ) : Option [ v855 ] =
+L679 Some ( v7108 . m2947 . m2948 )

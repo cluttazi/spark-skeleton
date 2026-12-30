@@ -1,0 +1,16 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.star
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.storage.OTHER
+L26 import org.apache.spark.sql.delta.storage.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER
+L29 import org.apache.spark.internal.OTHER
+L30 import org.apache.spark.sql.DataFrame
+L31 import org.apache.spark.util.OTHER
+L179 val v7477 = v7478 && spark . sessionState . conf . getConf ( v142 . m3060 )
+L181 if ( v2708 || v7479 || v7477 )
+L190 if ( v7477 && ! v2708 && ! v7479 && ( v7480 . m3061 < 0 || v7480 . m3062 < 0 ) )
+L225 protected def v7481 ( v132 : Long , v6472 : Long , v1901 : Boolean , v1765 : v1754 ) : DataFrame =
+L235 val ( v51 , v2950~2 ) = v78 . m3063 ( v1013 . m1649 { v441 => val v7482 = v441 . map { case ( v36 , v7483 , v3656 ) => v7484 = v36 ( v36 , v7483 . filter ( _ . m3064 ) . map ( _ . m3042 ) . m2 ++ v3656 ) } try { v1820 . m3065 ( v7436 , v132 , v1765 . m946 , v7482 , spark , v445 , v3438 = true ) . m2778 } catch { case v14 : v7485 => throw v1155 . m3066 ( v14 ) } } )

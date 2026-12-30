@@ -1,0 +1,22 @@
+language scala
+L21 import org.apache.spark.OTHER
+L22 import org.apache.spark.sql.Row
+L73 for ( ( v35 , v36 ) <- v37 ) spark . conf . set ( v35 , v36 )
+L74 spark . sparkContext . setLogLevel ( "n1" )
+L75 log ( s6[letters,space,backslash] + spark . conf . m1 . m2 . sortBy ( _ . m3 ) . m5 ( s3[letters,backslash] ) )
+L76 spark . sql ( sql`USE TEMPLATE` )
+L78 val v38 = spark . read . table ( s7[letters,quote] ) . count
+L81 v39 ( _ , v38 , v40 = Some ( v40 ) )
+L83 val v41 = v42 ( ) . filter ( _ . m19 . m20 ( "n7" ) )
+L84 if ( v41 . forall ( v6 => v6 . m21 . isEmpty && v6 . m22 . m23 ) )
+L85 val v43 = v41 . groupBy ( _ . m19 ) . map {
+L85 case ( v44 , v41 ) =>
+L86 assert ( v41 . m24 == v2 . m25 )
+L87 val v45 = v33 . median ( v41 . map ( _ . m22 . m26 ) , v46 = false )
+L88 ( v44 , v45 / FLOAT )
+L90 val v47 = v43 . values . m27
+L91 v48 ( s8[letters] , v47 )
+L102 protected def v39 ( v49 : v50 , v38 : Long , v40 : Option [ Int ] = None , v12 : Boolean = false , v13 : Boolean = true ) : Seq [ Row ] = v18
+L115 v49 . m28 ( v51 , v38 )
+L127 v52 ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` , s9[letters] )
+L131 v52 ( sql`DROP TABLE IF EXISTS TEMPLATE` , s10[letters] )

@@ -1,0 +1,30 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.star
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.star
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.expressions.star
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L30 import org.apache.spark.sql.functions.star
+L50 protected def v6688 ( v6664 : DataFrame , v2869 : Seq [ v2851 ] ) : ( DataFrame , Seq [ v2851 ] ) =
+L88 v6664 . select ( col ( "*" ) + : v4182 : _ * )
+L180 val v6731 = v855~2 ( col ( v6665 ) . isNull )
+L181 val v6732 = v855~2 ( col ( v6682 ) . isNull )
+L213 val v6733 = v6733~2 ( Seq ( v6731 -> v6734 ( v95 ) , v6732 -> v6735 ( v95 ) ) , v6736 ( v95 ) )
+L219 Column ( v2197~2 ( v6733 , v1000 ) ( v3583 = Some ( v288~2 . m2830 ( v1000 , v6697 ) ) ) )
+L223 Column ( v2197~2 ( v6733 , v1000 ) ( v3583 = Some ( v3233 . m2830 ( v1000 , v6697 ) ) ) )
+L227 Column ( v2197~2 ( v6733 , v1000 ) ( ) )
+L444 protected def v6698 ( v6664~2 : DataFrame , v6359 : Seq [ Column ] , v6691 : Seq [ String ] , v6694 : Seq [ v855 ] , v6737 : Option [ String ] , v6738 : Option [ String ] , v6739 : v5980~2 , v6697 : Boolean ) : DataFrame =
+L453 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.star
+L517 v5980 ( v6739 , v6664~2 , v6740 , v6741 , v6737 , v6738 , v6691 , v6697 )
+L528 v6742 ( v6664~2 , v6740 , v6741 , v6737 , v6738 , v6691 , v6743 = v96 , v6697 )
+L561 private def v6742 ( v6664~2 : DataFrame , v6740 : Column , v6741 : Column , v6737 : Option [ String ] , v6738 : Option [ String ] , v6691 : Seq [ String ] , v6743 : Seq [ Column ] , v6697 : Boolean ) : DataFrame =
+L583 v6664~2 . select ( v6740 . as ( "n2395" ) + : v6743 : _ * ) . select ( explode ( col ( "n2395" ) ) . as ( "n2396" ) + : v6743 : _ * ) . select ( explode ( v6741 ) . as ( "n2361" ) + : v6743 : _ * ) . select ( v6744 ++ v6743 : _ * )
+L606 private def v5980 ( v6739 : v5980~2 , v9 : DataFrame , v6740 : Column , v6741 : Column , v6737 : Option [ String ] , v6738 : Option [ String ] , v6691 : Seq [ String ] , v6697 : Boolean ) : DataFrame =
+L621 val v6745 = v6742 ( v9 , v6740 , v6741 , v6737 , v6738 , v6691 , v6743 , v6697 )
+L632 val v6746 = if ( v6739 . m2831 )
+L633 v6745 . withColumn ( v6685 , coalesce ( col ( v6685 ) , col ( v6684 ) ) )
+L637 v6745
+L639 v6746 . dropDuplicates ( v6685 , v5880 ) . drop ( v6685 , v6684 )

@@ -1,0 +1,48 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.OTHER
+L27 import org.apache.spark.sql.{SaveMode,SparkSession}
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.expressions.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.internal.OTHER
+L33 import org.apache.spark.sql.streaming.OutputMode
+L34 import org.apache.spark.sql.types.{StructField,StructType}
+L108 val v1247 : Set [ String ] = Set ( )
+L111 v1688 . m42 ( v4 => v1247 . contains ( v4 ) ) . mapValues ( _ . m724 . m10 ) . m15
+L229 val v3749 = SparkSession . m933 . conf . get ( v142 . m1700 )
+L232 val v3750 = SparkSession . m933 . conf . get ( v142 . m1701 )
+L238 if ( v3751 )
+L266 override val v1247 : Set [ String ] = if ( ! v3751 )
+L270 val v3752 = if ( v98 == SaveMode . m1558 && v3750 )
+L276 v3753 . m422~2 ++ v3752
+L294 def v3751 : Boolean = ( v748 . m23 && v3749 ) || v3754 . m23 || v3755 . m23
+L309 override val v1247 : Set [ String ] = v3753 . m1702
+L338 override val v1247 : Set [ String ] = v3753 . m1703
+L358 override val v1247 : Set [ String ] = v3753 . m1704
+L388 override val v1247 : Set [ String ] = v3753 . m1705
+L423 override val v1247 : Set [ String ] = v3753 . m1706
+L488 override val v1247 : Set [ String ] = v3753 . m1707
+L551 override val v1247 : Set [ String ] = v3753 . m1708
+L569 object v3756 extends v3757 ( sql`CREATE TABLE` , sql`CREATE TABLE AS SELECT` )
+L578 case class v2917 ( v122 : Metadata , v3758 : Boolean , v3759 : Boolean = false , v2274 : Option [ Seq [ String ] ] = None ) extends v940~2 ( sql`CREATE TABLE` + sql`$ { if ( n2090 )` v3760 v3761 s757[letters,edge] s758[] )
+L592 override val v1247 : Set [ String ] = if ( ! v3759 )
+L608 object v3762 extends v3757 ( s838[letters,space] , sql`REPLACE TABLE AS SELECT` , sql`CREATE OR REPLACE TABLE` , sql`CREATE OR REPLACE TABLE AS SELECT` )
+L657 private val v3750 = SparkSession . m933 . conf . get ( v142 . m1701 )
+L660 override val v1247 : Set [ String ] = if ( ! v3759 )
+L663 val v3752 = if ( v3750 ) v3753 . m1709
+L666 v3753 . m422~2 ++ v3752
+L1099 override val v1247 : Set [ String ] = v3753 . m1710
+L1163 override val v1247 : Set [ String ] = v3753 . m1711
+L1175 object v3763 extends v3757 ( sql`OPTIMIZE n1504~2` )
+L1184 extends v940~2 ( sql`OPTIMIZE n1504~2` )
+L1216 override val v1247 : Set [ String ] = v3753 . m1712
+L1250 override val v1247 : Set [ String ] = v3753 . m1713
+L1263 val v3764 = sql`VACUUM n1208~2`
+L1278 override val v1247 : Set [ String ] = v3753 . m1714
+L1291 val v3764 = sql`VACUUM END`
+L1308 override val v1247 : Set [ String ] = v3753 . m1711
+L1461 private val v3765 = sql`REORG TABLE n1159 n1160`

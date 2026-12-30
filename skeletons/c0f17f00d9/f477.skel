@@ -1,0 +1,120 @@
+language scala
+L23 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.star
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.stats.OTHER
+L33 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER,OTHER=>OTHER}
+L35 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L39 import org.apache.spark.paths.OTHER
+L40 import org.apache.spark.sql.star
+L41 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L43 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L44 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L45 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L46 import org.apache.spark.sql.functions.{col,lit}
+L47 import org.apache.spark.sql.types.StructType
+L48 import org.apache.spark.util.{OTHER,OTHER=>OTHER}
+L61 def v5717 ( spark : SparkSession , v1285 : v1883 , v1837 : v3688 ) : DataFrame =
+L65 v2317 . m1158 ( spark , v5718 ( spark , v1285 , v1837 ) )
+L84 private def v5718 ( spark : SparkSession , v1285 : v1883 , v1837 : v3688 ) : v1883 =
+L88 val v3766 = spark . sessionState . conf . getConf ( v142 . m1716 )
+L95 val v3373 = v1285 . m1575 {
+L100 if ( v3766 )
+L101 v1725 . copy ( v1558 = v5719 . copy ( v131 = v1837 ) ( v5719 . sparkSession ) , v1925 = v1725 . m1250 : + v5720 )
+L110 val v5721 = v5719 . copy ( v131 = v1837 , v765 = v4434 , v1842 = v5722 ) ( v5719 . sparkSession )
+L115 v1725 . copy ( v1558 = v5721 , v1925 = v5723 )
+L121 val v5724 = if ( v3766 ) None else Some ( v5725 )
+L122 val v5726 = Seq ( v5720 ) ++ v5724
+L123 v1088 . copy ( v3933 = v3933 ++ v5726 )
+L125 v3373
+L132 def v5727 ( v345 : SparkSession , v84 : v85 , v5728 : Boolean , v90~2 : v90 , v5729 : DataFrame , v1837 : v3688 , v208 : v855 , v869 : String ) : Seq [ v5730 ] =
+L152 val v5731 = v5732 . m2492 ( v345 , v84 , v5728 , v5729 , v5733 , v208 )
+L162 v5734 ( v84 , v5735 , v5731 )
+L192 def v5736 ( spark : SparkSession , v5737 : Seq [ v5730 ] , v532~2 : v532 , v5738 : Int ) : ( Seq [ v699 ] , Map [ String , Long ] ) =
+L212 val v5739 = spark . conf . get ( v142 . m2493 )
+L213 val v5740 = v5741 ( spark , v5742 , v532~2 , v5738 , if ( v5739 ) Some ( v5743 ) else None )
+L218 case ( ( v5077 , v1373 , v5744 ) , ( v94~2 , v577 ) ) =>
+L220 case ( Some ( _ ) , Some ( _ ) ) => ( v5077 , v1373 , v5744 + 1 )
+L221 case ( None , Some ( _ ) ) => ( v5077 , v1373 + 1 , v5744 )
+L222 case ( Some ( _ ) , None ) => ( v5077 + 1 , v1373 , v5744 )
+L223 case _ => ( v5077 , v1373 , v5744 )
+L233 val v4713 = if ( v5739 ) v5740 else v5740 ++ v5743
+L234 ( v5745 ++ v4713 , v5746 )
+L238 private def v5741 ( spark : SparkSession , v5747 : Seq [ v94 ] , v532~2 : v532 , v5738 : Int , v5748 : Option [ Array [ v577~2 ] ] ) : Seq [ v699 ] =
+L244 import org.apache.spark.sql.delta.implicits.star
+L249 lazy val v5749 = v5747 . toDF ( spark )
+L253 lazy val v5750 = spark . createDataset ( v5751 . m673 . map ( v95 => ( v5751 ( v95 ) . m76 , v95 ) ) ) ( Encoders . tuple ( Encoders . m158 , Encoders . m2494 ) ) . toDF ( "n1131" , "n2272" )
+L256 val v24~2 = if ( v5748 . m296 ) v5750 . select ( "n1131" )
+L257 else v5749 . select ( "n1131" )
+L267 val v5752 = v532~2 . m368 . join ( v24~2 , "n1131" )
+L275 val v5753 = v532~2 . m2495 ( v5752 , v5754 )
+L281 v5753 . as [ v94 ] . collect ( ) . m2 . partition ( _ . m2496 . isEmpty )
+L290 v4899 . m2433 ( spark , v2 = v532~2 . m194 . m56 ( ) , v90~2 = v532~2 . m194 , v532~2 = v532~2 , v318 = v5755 . toDS ( spark ) , v5756 = Some ( v5755 . m33 ) , v5738 = v5738 , v5757 = true ) . collect ( ) . m2
+L304 val v5758 = ( v5759 ++ v5760 ) . m2 . toDF ( spark )
+L311 val v523 = v5750 . join ( v5758 . select ( v5761 : _ * ) , "n1131" ) . select ( "n2272" , "n1341" ) . as ( Encoders . tuple ( Encoders . m2494 , Encoders . m158 ) )
+L314 val v5744 = v523 . collect ( )
+L316 v5744 . foreach {
+L322 v86 + = v5751 ( v745 ) . copy ( v523 = v5762 )
+L326 return v86 . m1068 ( )
+L331 v5749 . drop ( "n1341" ) . join ( v5758 . select ( v5761 : _ * ) , "n1131" ) . as [ v94 ] . collect ( ) . m2
+L349 private class v5763 ( spark : SparkSession , v1285 : DataFrame , v5591 : v90 , v5764 : Int )
+L362 val v5765 = v1285 . groupBy ( col ( v5766 ) , col ( v5767 ) ) . agg ( v5768 . head , v5768 . m667 : _ * ) . select ( v5769 : _ * )
+L368 val v5770 = v5765 . as [ v5771 ]
+L369 val v5772 = v5770 . mapPartitions ( v5773 ( ) )
+L370 v5772 . as [ v5774 ] . collect ( )
+L393 v5775 . m2497 ( spark , v5591 . m56 ( ) , v5591 . m223 , v5764 )
+L409 def v5776 ( spark : SparkSession , v1285 : DataFrame , v5591 : v90 , v5764 : Int ) : Seq [ v5774 ] =
+L414 val v5777 = new v5763 ( spark , v1285 , v5591 , v5764 )
+L415 v5777 . m2498 ( )
+L432 def v5778 ( v345 : SparkSession , v92 : String , v5779 : Boolean , v5729 : DataFrame , v5733 : Seq [ v94 ] , v208 : v855 , v5780 : Option [ Column ] , v3791 : Option [ Column ] ) : DataFrame =
+L442 val v3766 = v345 . sessionState . conf . getConf ( v5781 )
+L444 val v3780 = if ( v3766 )
+L449 val v5782 = v5729 . withColumn ( v5766 , v5783 ) . filter ( Column ( v208 ) ) . withColumn ( v5784 , v3780 )
+L466 val v5785 = v345 . createDataset ( v5786 ) . withColumnRenamed ( "n1131" , v5787 )
+L469 val v5788 = v5785 ( v5787 ) === v5782 ( v5766 )
+L473 val v5789 = v5782 . join ( v5785 , v5788 , "n2273" ) . drop ( v5766 ) . withColumnRenamed ( v5787 , v5766 )
+L476 v5789
+L479 v5782 . withColumn ( v5767 , lit ( null ) )
+L484 def v5778 ( v345 : SparkSession , v84 : v85 , v5779 : Boolean , v5729 : DataFrame , v5733 : Seq [ v94 ] , v208 : v855 , v5780 : Option [ Column ] = None , v3791 : Option [ Column ] = None ) : Seq [ v5774 ] =
+L494 val v9 = v5778 ( v345 , v84 . m194 . m223 . m10 , v5779 , v5729 , v5733 , v208 , v5780 , v3791 )
+L505 v5732 . m2499 ( v345 , v9 , v84 . m194 , v3008 . m2500 ( v84 . m53 ) )
+L566 def v2188 ( v168 : String , v5777 : Array [ v1200 ] , v5790 : Long ) : v5771 =
+L567 v5771 ( v168 = v168 , v5791 = None , v5792 = v5777 , v5793 = v5790 )
+L645 case class v5794 ( v5795 : v5796 , v317 : v5796 . m1791~2 , v92 : v91 , v1999 : v2313 , v4900 : String )
+L661 def v5797 [ v5798 < : v5799 , v5800 ] ( v345 : SparkSession , v451 : v149 , v165 : v91 , v5801 : Int )
+L668 val v3689 = v345 . sparkContext . broadcast ( new v3072 ( v451 ) )
+L672 val v5802 = v345 . conf . get ( v142 . m2501 )
+L674 val v5803 = v345 . conf . get ( v142 . m2502 )
+L679 val v5795 = v5796 . m2503 ( v3689 . m724 . m724 )
+L681 val v5804 = v5795 . m2504 ( v92 )
+L685 val ( v317 , v1999 ) = v5805 ( v5795 , v5804 , v4900 )
+L686 val v2839 = v5794 ( v5795 , v317 , v92 , v1999 , v4900 )
+L694 val v51 = if ( v5803 )
+L695 v33 . m2505 ( v138 . map ( v11 => v5806 ( v2839 , v11 ) ) ) ( v317 . close ( ) )
+L697 v33 . m2506 ( v317 ) ( v3566 => v138 . map ( v11 => v5806 ( v2839 , v11 ) ) )
+L699 v51
+L702 val v5807 = new v5808 ( v5809 , v5802 )
+L703 v5807 . flatMap ( v5810 )
+L712 def v5805 ( v5795 : v5796 , v92 : v3679 , v4900 : String = "" ) : ( v5796 . m1791~2 , v2313 ) =
+L717 val v317 = v5795 . m2507 ( v5795 . m2508 ( v92 , v1999 , v4900 ) )
+L718 ( v317 , v1999 )
+L722 def v5811 ( v2839 : v5794 , v5812 : Array [ v1200 ] , v5022 : Long ) : v301 =
+L729 val v5813 = v2839 . m1791 . write ( v5812 )
+L730 v301 . m2509 ( v136 = v2839 . m2510 , v5814 = v2839 . m2511 , v3036 = v5812 . m24 , v5022 = v5022 , v1752 = Some ( v5813 . m943~2 ) )
+L744 def v5815 ( v345 : SparkSession , v451 : v149 , v165 : v91 , v5801 : Int ) : v110 [ v5771 ] => v110 [ v5774 ] = v5797 ( v345 , v451 , v165 , v5801 )
+L750 ( v2839 , v139 ) => v5816 ( v2839 , v139 )
+L757 def v5816 ( v2839 : v5794 , v139 : v5771 )
+L771 val v5817 = v5818 . create ( v5819 , v2839 . m2512 ) . load ( v2839 . m2513 )
+L773 val v5820 = v3962 . deserialize ( v139 . m2514 , Some ( v2839 . m2512 ) )
+L776 v5817 . merge ( v5820 )
+L778 val v5821 = v3962 . serialize ( v5817 , v2101 . m2515 , Some ( v2839 . m2512 ) , v5822 = Map ( "n2274" -> v5819 ) )
+L783 v5811 ( v2839 , v5821 , v5817 . m434 )
+L791 v5811 ( v2839 , v139 . m2514 , v139 . m2516 )

@@ -1,0 +1,93 @@
+language scala
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.State
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.{SparkConf,SparkException}
+L35 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.sql.functions.col
+L38 import org.apache.spark.sql.OTHER.OTHER
+L39 import org.apache.spark.util.OTHER
+L78 override def v82 : SparkConf = super . m45 . set ( v142 . m2772 . m71 , "true" ) . set ( v142 . m1506 . m71 , "true" )
+L88 protected def v11697 : DataFrame = v11698 ( spark . range ( v1229 = v191 ) . toDF ( v946 ) )
+L92 protected def v11699 : DataFrame =
+L94 spark . createDataFrame ( v11700 )
+L97 protected def v11695 ( ) : Dataset [ Row ] =
+L98 v11697 . union ( v11699 )
+L101 protected def v11698 ( v2065 : DataFrame ) : DataFrame =
+L102 v2065 . withColumn ( v11701 , ( col ( v946 ) % v2284 ) . cast ( sql`INT` ) )
+L111 protected def v90~2 : v90 = v90 . m49 ( spark , v719 ( v478 ) )
+L113 protected def v1281 : v532 = v90~2 . update ( )
+L116 sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( s14[letters] = "true" )` . m32 ) . collect ( )
+L211 v11702 ( v3261 . m1778 ( v1281 . m360 ) , v1915 )
+L247 spark . range ( 0 ) . write . format ( "delta" ) . saveAsTable ( v478 )
+L261 val v5 = v90~2
+L262 val v532~2 = v5 . update ( )
+L263 val v505 = v532~2 . m328 . collect ( )
+L269 val v11703 = v505 . map {
+L278 v5 . m50 ( None ) . m48 ( v11703 , v89 )
+L287 v11697 . repartitionByRange ( v7771 , col ( v946 ) ) . write . format ( "delta" ) . partitionBy ( v11701 ) . saveAsTable ( v478 )
+L297 val v6177~2 = spark . table ( v478 )
+L298 val v11704 : Array [ v94 ] = v1281 . m328 . collect ( )
+L299 assert ( v2284 === v6177~2 . select ( v11701 ) . distinct ( ) . count ( ) )
+L300 v11704 . groupBy ( _ . m114 . get ( v11701 ) ) . foreach {
+L303 assert ( v11704 . forall ( _ . m2817 . m26 == v8934 ) )
+L304 assert ( v1659 === v11704 . m24 )
+L305 assert ( v191 === v6177~2 . count ( ) )
+L312 protected def v11705 ( v2125 : ( ) => DataFrame ) : Unit =
+L313 assert ( v288~2 . m934 ( v1281 . m360 , v1281 . m53 ) )
+L314 v11706 ( v90~2 )
+L315 v718 ( spark . table ( v478 ) , v2125 ( ) )
+L352 protected def v11707 ( v11708 : ( ) => Array [ Row ] , v2125 : DataFrame ) : Unit =
+L362 v11699 . write . insertInto ( v478 )
+L363 assert ( v1281 . m65 > 1 )
+L389 v718 ( spark . table ( v478 ) , v2125 )
+L410 v11699 . write . insertInto ( v478 )
+L411 assert ( v1281 . m65 > 1 )
+L435 v11705 ( v11695 )
+L444 private def v11709 ( v11710 : String ) ( v11708 : ( ) => Array [ Row ] ) ( v2125 : ( ) => DataFrame ) : Unit =
+L482 v11705 ( v2125 )
+L514 v11705 ( v2125 )
+L557 v11705 ( v2125 )
+L575 v11705 ( v2125 )
+L610 v11705 ( v2125 )
+L655 v11705 ( v2125 )
+L689 v11705 ( v2125 )
+L696 v11709 ( "n1717~2" )
+L697 sql ( sql`INSERT INTO TEMPLATE ( TEMPLATE , TEMPLATE ) VALUES ( INT , 1 )` ) . collect ( )
+L700 v11697 . union ( spark . createDataFrame ( v11700 ) )
+L704 v11709 ( "n1398~2" )
+L705 sql ( sql`DELETE FROM TEMPLATE WHERE TEMPLATE in ( 1 , INT )` ) . collect ( )
+L707 assert ( ! v11711 || ! v3962 . m3856 ( v1281 ) )
+L709 v11697 . where ( sql`TEMPLATE NOT in ( 1 , INT )` )
+L713 v11709 ( "n1400~2" )
+L714 sql ( sql`UPDATE TEMPLATE SET TEMPLATE = TEMPLATE + INT WHERE TEMPLATE in ( 1 , INT )` ) . collect ( )
+L716 assert ( ! v11711 || ! v3962 . m3856 ( v1281 ) )
+L720 val v11712 = Seq ( ( INT , 1 ) , ( INT , INT ) )
+L721 v11697 . where ( sql`n183 NOT in ( 1 , INT )` ) . union ( spark . createDataFrame ( v11712 ) )
+L727 private lazy val v11713 : DataFrame = v11698 ( v11697 . select ( col ( v946 ) + ( v191 / INT ) as v946 ) )
+L733 v11713 . createTempView ( v8896 )
+L737 sql ( sql`DROP VIEW TEMPLATE` )
+L742 v11709 ( s4213[letters,space] )
+L744 val v11714 = sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n18 . TEMPLATE = n17 . TEMPLATE | WHEN NOT MATCHED AND n18 . TEMPLATE in ( 1 , INT ) THEN INSERT * | WHEN NOT MATCHED BY SOURCE AND n17 . TEMPLATE in ( 1 , INT ) THEN DELETE |` . m32
+L763 val v11715 = v11697 . where ( sql`TEMPLATE NOT in ( 1 , INT ) OR TEMPLATE >= TEMPLATE` )
+L765 val v11716 = v11713 . where ( sql`TEMPLATE in ( 1 , INT ) AND TEMPLATE >= TEMPLATE` )
+L767 v11715 . union ( v11716 )
+L771 v11709 ( s4214[letters,space] )
+L773 val v11714 = sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n18 . TEMPLATE = n17 . TEMPLATE | WHEN MATCHED AND n17 . TEMPLATE in ( 1 , INT ) THEN UPDATE SET * | WHEN NOT MATCHED AND n18 . TEMPLATE in ( 1 , INT ) THEN INSERT * |` . m32
+L790 val v11717 = v11697 . where ( sql`TEMPLATE NOT in ( 1 , INT ) OR TEMPLATE < TEMPLATE` )
+L792 val v11712 = v11713 . where ( sql`TEMPLATE in ( 1 , INT ) AND TEMPLATE < TEMPLATE` )
+L794 val v11718 = v11713 . where ( sql`TEMPLATE in ( 1 , INT ) AND TEMPLATE >= TEMPLATE` )
+L796 v11717 . union ( v11712 ) . union ( v11718 )
+L800 v11709 ( "n1486" )
+L801 sql ( sql`OPTIMIZE TEMPLATE WHERE TEMPLATE in ( 1 , INT )` ) . collect ( )
+L803 v11697
+L814 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 1` ) . collect ( )
+L817 v11707 ( v11708 , v11697 )
+L823 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 1` ) . collect ( )

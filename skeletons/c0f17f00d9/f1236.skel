@@ -1,0 +1,27 @@
+language java
+L3 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L4 import org.apache.spark.sql.SparkSession
+L20 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.paths.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.expressions.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.OTHER
+L37 import org.apache.spark.sql.OTHER.expressions.OTHER$
+L38 import org.apache.spark.sql.OTHER.expressions.OTHER
+L39 import org.apache.spark.sql.OTHER.read.OTHER
+L40 import org.apache.spark.sql.OTHER.read.OTHER
+L41 import org.apache.spark.sql.OTHER.read.OTHER
+L42 import org.apache.spark.sql.OTHER.read.OTHER
+L43 import org.apache.spark.sql.delta.OTHER$
+L44 import org.apache.spark.sql.delta.OTHER
+L45 import org.apache.spark.sql.delta.OTHER$
+L46 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L48 import org.apache.spark.sql.internal.OTHER
+L49 import org.apache.spark.sql.OTHER.OTHER
+L50 import org.apache.spark.sql.types.StructType
+L51 import org.apache.spark.OTHER.types.OTHER
+L279 return v4775 . m4057 ( SparkSession . active ( ) , v3413 , v6549 , v451 , v777~2 )

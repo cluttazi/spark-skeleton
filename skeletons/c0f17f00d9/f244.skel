@@ -1,0 +1,7 @@
+language scala
+L46 import org.apache.spark.SparkConf
+L47 import org.apache.spark.sql.SparkSession
+L48 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L62 val v2 = new SparkConf ( ) . set ( "spark.plugins" , "n1162.n1163.n1165.n1277.n1781.n1782" ) . set ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . set ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" )
+L66 val v345 = SparkSession . builder ( ) . config ( v2 ) . getOrCreate ( )
+L78 v345 . close ( )

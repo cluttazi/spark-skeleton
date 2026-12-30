@@ -1,0 +1,12 @@
+language java
+L89 v321 ( sql`CREATE n8` )
+L95 v321 ( sql`DROP n8` )
+L101 v321 ( sql`ALTER n8` )
+L157 v321 ( sql`DROP TABLE` )
+L169 v321 ( sql`CREATE TABLE` )
+L175 v321 ( sql`ALTER TABLE` )
+L268 v321 ( sql`CREATE n1194` )
+L275 v321 ( sql`ALTER n1194` )
+L281 v321 ( sql`DROP n1194` )
+L316 v321 ( sql`ALTER TABLE n1195` )
+L323 v321 ( sql`ALTER TABLE n1196 n1195` )

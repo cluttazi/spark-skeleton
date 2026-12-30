@@ -1,0 +1,7 @@
+language java
+L32 import org.apache.spark.sql.SparkSession
+L41 public v359 ( SparkSession spark , v323 v324 , String v325 )
+L42 super ( spark , v324 , v325 )
+L62 spark . sql ( String . format ( sql`DROP TABLE IF EXISTS % n18` , v326 ) )
+L63 spark . sql ( String . format ( sql`DROP TABLE IF EXISTS % n18` , v327 ) )
+L64 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( % n18 ) USING DELTA TBLPROPERTIES ( "n1109~2.n1182.n1183" = "n1184" )` , v326 , v328 ( v329 ) ) )

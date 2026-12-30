@@ -1,0 +1,47 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.util.OTHER
+L30 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L31 import org.apache.spark.sql.functions.column
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.types.{ArrayType,MapType,StringType,StructType}
+L39 spark . range ( INT ) . write . format ( "delta" ) . save ( v361 . m83 )
+L41 val v5 = v90 . m49 ( spark , v361 . m83 )
+L43 val v4495~2 = spark . createDataFrame ( spark . sparkContext . emptyRDD [ Row ] , v88 )
+L44 assert ( v5 . m50 ( ) . m2557 ( v4495~2 ) . isEmpty )
+L51 val ( _ , v532~2 ) = v90 . m1045 ( spark , v92 )
+L52 v532~2 . m328 . collect ( ) . foreach {
+L58 spark . range ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L63 spark . range ( INT ) . toDF ( "n183" ) . withColumn ( "n1686" , v1187~2 ( "n183" ) ) . write . format ( "delta" ) . partitionBy ( "n183" ) . save ( v361 . m83 )
+L71 spark . range ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L72 val ( _ , v532~2 ) = v90 . m1045 ( spark , v361 . m83 )
+L73 v532~2 . m328 . collect ( ) . foreach {
+L82 spark . range ( INT ) . toDF ( "n183" ) . withColumn ( "n1387" , v1187~2 ( "n183" ) % INT ) . write . format ( "delta" ) . partitionBy ( "n1387" ) . save ( v361 . m83 )
+L88 val v90~2 = v90 . m49 ( spark , v361 . m83 )
+L89 val v532~2 = v90~2 . update ( )
+L90 val v25~2 = v532~2 . m328 . collect ( )
+L91 assert ( v25~2 . m23 )
+L93 val v10320 = v540 . m2781 ( v532~2 . schema )
+L95 val v8272 = v10320 ( Seq ( "n1387" ) ) . head
+L97 v25~2 . foreach {
+L98 val v168 = v1998 . m1039 ( v90~2 . m223 . m10 , v93 . m76 )
+L99 val v10321 = v7773 . m94 ( v10322 . m3664 ( new v91 ( v168 . m10 ) , new v149 ( ) ) )
+L102 v10321 . m3517 . m3176 . m86
+L104 v10321 . close ( )
+L107 assert ( v2422 . contains ( v8272 ) , s4271[letters,space,edge,quote] + s4272[letters,space] )
+L121 val v1913 : String = sql`SELECT n183 , | lag ( map ( "n1190" , n1187 ) , 1 , map ( "n1190" , n132 ) ) OVER ( ORDER BY n183 ) AS n423~2 , | lag ( array ( array ( n1187 ) ) , 1 , array ( array ( n132 ) ) ) OVER ( ORDER BY n183 ) AS n186 , | lead ( map ( "n1190" , array ( n1187 ) ) , 1 , map ( "n1190" , array ( n132 ) ) ) OVER ( ORDER BY n183 DESC ) AS n1039~2 , | lead ( map ( "n1190" , map ( "n197" , n1187 ) ) , 1 , map ( "n1190" , map ( "n197" , n132 ) ) ) OVER ( ORDER BY n183 DESC ) AS n3119 | FROM ( | SELECT cast ( n183 AS INT ) AS n183 , cast ( n183 AS INT ) AS n1187 , | if ( n183 = 0 , NULL , cast ( n183 AS INT ) ) AS n132 | FROM n1188 ( INT ) ) |` . m32
+L140 def v11914 ( v91~2 : String ) : DataFrame = spark . read . format ( "delta" ) . load ( v91~2 ) . selectExpr ( sql`n183` , sql`n423~2 [ "n1190" ]` , sql`n186 [ 0 ] [ 0 ]` , sql`n1039~2 [ "n1190" ] [ 0 ]` , sql`n3119 [ "n1190" ] [ "n197" ]` )
+L147 private def v1276 ( v91~2 : String ) : Unit = sql ( sql`CREATE TABLE delta . `n9` ( TEMPLATE ) USING DELTA` )
+L153 sql ( sql`INSERT INTO delta . `n9` SELECT n183 , map ( "n1190" , - 1 ) , array ( array ( - 1 ) ) ,` + sql`map ( "n1190" , array ( - 1 ) ) , map ( "n1190" , map ( "n197" , - 1 ) ) FROM n1188 ( INT )` )
+L158 val v11915 : Seq [ v11916 ] = Seq ( v11916 ( sql`CREATE TABLE AS SELECT` , v91~2 => sql ( sql`CREATE TABLE delta . `n9` USING DELTA AS TEMPLATE` ) ) , v11916 ( sql`REPLACE TABLE AS SELECT` , { v91~2 => v1276 ( v91~2 ) sql ( sql`REPLACE TABLE delta . `n9` USING n1109~2 AS TEMPLATE` ) } ) , v11916 ( sql`CREATE OR REPLACE TABLE AS SELECT` , { v91~2 => v1276 ( v91~2 ) sql ( sql`CREATE OR REPLACE TABLE delta . `n9` USING DELTA AS TEMPLATE` ) } ) , v11916 ( sql`INSERT INTO` , { v91~2 => v1276 ( v91~2 ) sql ( sql`INSERT INTO delta . `n9` TEMPLATE` ) } ) , v11916 ( sql`INSERT OVERWRITE` , { v91~2 => v11917 ( v91~2 ) sql ( sql`INSERT OVERWRITE delta . `n9` TEMPLATE` ) } ) , v11916 ( s4273[letters,space] , v91~2 => sql ( v1913 ) . write . format ( "delta" ) . save ( v91~2 ) ) , v11916 ( s4274[letters,space] , { v91~2 => v1276 ( v91~2 ) sql ( v1913 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 ) } ) , v11916 ( s4275[letters,space] , { v91~2 => v11917 ( v91~2 ) sql ( v1913 ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v91~2 ) } ) , v11916 ( s4276[digits,letters,space] , { v91~2 => v1276 ( v91~2 ) sql ( v1913 ) . writeTo ( s790[letters,quote] ) . append ( ) } ) , v11916 ( s4277[letters,space] , { v91~2 => v1276 ( v91~2 ) sql ( sql`MERGE INTO delta . `n9` n17 USING ( TEMPLATE ) n18 ON n17 . n183 = n18 . n183` + sql`WHEN NOT MATCHED THEN INSERT *` ) } ) , v11916 ( sql`INSERT INTO BY n1104~2` , { v91~2 => v1276 ( v91~2 ) sql ( sql`INSERT INTO delta . `n9` BY n1104~2 TEMPLATE` ) } ) , v11916 ( sql`MERGE UPDATE SET *` , { v91~2 => v11917 ( v91~2 ) sql ( sql`MERGE INTO delta . `n9` n17 USING ( TEMPLATE ) n18 ON n17 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET *` ) } ) , v11916 ( sql`MERGE UPDATE SET n1552` , { v91~2 => v11917 ( v91~2 ) sql ( sql`MERGE INTO delta . `n9` n17 USING ( TEMPLATE ) n18 ON n17 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET n423~2 = n18 . n423~2 , n186 = n18 . n186 , n1039~2 = n18 . n1039~2 , n3119 = n18 . n3119` ) } ) , v11916 ( s4278[letters,space] , { v91~2 => v11917 ( v91~2 ) for ( v136 <- 0 v807 INT ) { val v139 = sql`FROM ( TEMPLATE ) WHERE n183 = TEMPLATE` sql ( sql`UPDATE delta . `n9` SET n423~2 = ( SELECT n423~2 TEMPLATE ) , n186 = ( SELECT n186 TEMPLATE ) ,` + sql`n1039~2 = ( SELECT n1039~2 TEMPLATE ) , n3119 = ( SELECT n3119 TEMPLATE ) WHERE n183 = TEMPLATE` ) } } ) )
+L225 val v9 = sql ( v11916 . m1539 )
+L226 val v2410 = v9 . schema ( sql`n423~2` ) . m211 . m212 [ MapType ]
+L227 val v112 = v9 . schema ( sql`n186` ) . m211 . m212 [ ArrayType ]
+L228 val v11918 = v9 . schema ( sql`n1039~2` ) . m211 . m212 [ MapType ]
+L229 val v11919 = v9 . schema ( sql`n3119` ) . m211 . m212 [ MapType ]
+L230 if ( v2410 . m1633 || v112 . m674 . m212 [ ArrayType ] . m2739 || v11918 . m1633 || v11918 . m676 . m212 [ ArrayType ] . m2739 || v11919 . m1633 || v11919 . m676 . m212 [ MapType ] . m1633 )
+L253 v718 ( v9 . selectExpr ( sql`n183` , sql`to_json ( n423~2 )` , sql`to_json ( n186 )` , sql`to_json ( n1039~2 )` , sql`to_json ( n3119 )` ) , Seq ( Row ( 0 , s4279[letters,quote] , s4280[letters] , s4281[letters,quote] , s4282[letters,quote] ) , Row ( 1 , s4283[digits,letters,quote] , s4284[digits] , s4285[digits,letters,quote] , s4286[digits,letters,quote] ) , Row ( INT , s4287[digits,letters,quote] , s4288[digits] , s4289[digits,letters,quote] , s4290[digits,letters,quote] ) ) )
+L261 for ( v882 <- v11916 . m2124 )
+L267 v718 ( v11916 . m3882 ( v91~2 ) , v11916 . m3768 )

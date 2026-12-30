@@ -1,0 +1,84 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L29 import org.apache.spark.SparkException
+L30 import org.apache.spark.sql.Row
+L61 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L101 import org.apache.spark.sql.delta.implicits.star
+L107 spark . createDataset ( v138 ) . coalesce ( 1 ) . write . parquet ( v803 . m135 )
+L237 val v11295 = new v4796 ( spark , v90~2 , v1094 )
+L239 override def v4793 ( ) : v4792 = v11296 ( v11295 . m3807 ( ) )
+L241 override def v4789 ( ) : v4790 = v11295 . m2104 ( )
+L244 new v5217 ( spark , v90~2 ) . m2227 ( v5218 = v11297 , v5220 = v532~2 . m1050 . m1052 . filter ( v100 => v109 . m3565 ( v100 ) > v4610 ) , v3178 = v532~2 . m65 + 1 , v667 = v667 , v4860 = 1 , v2022 = v5257 . m2244 . m19 , v697 = v697 )
+L321 assert ( spark . read . parquet ( v93 . m135 ) . schema . fieldNames . m2 == Seq ( v4831 . m3808 ( v4830~2 ) ) , v8081 . m76 )
+L359 v10875 ( s3823[letters,space] , "n4327" , v4543 = v11298 ) ( v1718 = v1000 => sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) , v10881 = Some { _ => v3818~2 ( ( ( 1 v101 v11299 ) . map ( v84 ( _ ) ) ++ v11300 , v908 . m630 ) ) } )
+L423 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L425 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L520 v1957 =>
+L521 v1957 . copy ( v11301 = v96 , v11302 = v11303 )
+L549 v1957 =>
+L550 v1957 . copy ( v11302 = v11304 ++ v11305 ( v7040 ) )
+L563 v1957 =>
+L564 v1957 . copy ( v11301 = Seq ( v84 ( 1 ) ) , v11306 = v1957 . m2175 : + v2632 ( 1 ) , v11302 = v11307 ++ v11308 )
+L588 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L597 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L609 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L636 v1957 =>
+L637 v1957 . copy ( v11302 = v11309 ( v7040 ) : + v11310 )
+L679 v1957 =>
+L680 v1957 . copy ( v11302 = v11311 ++ v11312 )
+L771 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L849 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L852 assert ( spark . sessionState . conf . getConf ( v142 . m2167 ) )
+L871 v11005 ( sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) )
+L923 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L989 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L1001 v1957 =>
+L1002 v1957 . copy ( v11302 = v11304 ++ v11305 ( v7040 ) )
+L1017 v1957 =>
+L1018 v1957 . copy ( v11302 = v11309 ( v7040 ) ++ v11313 )
+L1082 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L1140 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L1144 assert ( spark . sessionState . conf . getConf ( v142 . m2167 ) )
+L1149 def v882 ( v5052 : v5039 ) : v5112 = v5109 . m2194 ( spark = spark , v90~2 = v90~2 , v121~2 = v121~2 , v5057 = 1 , v3145 = v3145 , v906 = v3146 , v5052 = v5052 )
+L1158 assert ( v882 ( v5039 . m2171 ) == v5112 . m3809 ( v3145 , v3146 ) )
+L1161 assert ( ! v5109 . m2196 ( spark , v121~2 , v3145 , v3146 , v5039 . m2171 ) )
+L1165 v882 ( v5039 ( v5045 = Some ( Seq . empty ) , v5048 = None ) )
+L1182 def v882 ( v11314 : Int ) : v5112 = v5109 . m2194 ( spark = spark , v90~2 = v90~2 , v121~2 = v90~2 . update ( ) . m360 , v5057 = 1 , v3145 = ( 1 v101 v11314 ) . map ( v95 => v3136 ( s3824[digits,letters,percent] , 1 , None ) ) , v906 = v96 )
+L1190 val v11315 = v882 ( v11316 )
+L1191 assert ( v11315 . m2186 . isEmpty )
+L1192 assert ( v11315 . m2187 . flatMap ( v4831 . m3784 ) == Seq ( v11316 . m317 ) )
+L1193 assert ( v11315 . m2190 == v11316 )
+L1194 val v11317 = v882 ( v11316 + 1 )
+L1195 assert ( v11317 . m2187 . flatMap ( v4831 . m3784 ) == Seq ( v11316 . m317 , 1 ) )
+L1197 assert ( v11317 . m2190 == v11316 + 1 )
+L1199 val v11318 = v4835 . m2279 ( v90~2 , v11317 . m2187 . take ( 1 ) ) . map ( _ . m664 )
+L1201 assert ( v11318 . m1452 < s3825[digits,letters] )
+L1212 def v882 ( v11319 : Int , v11320 : Int ) : v5112 = v5109 . m2194 ( spark = spark , v90~2 = v90~2 , v121~2 = v90~2 . update ( ) . m360 , v5057 = 1 , v3145 = v96 , v906 = ( 1 v101 v11319 ) . map ( v11321 ) ++ ( 1 v101 v11320 ) . map ( v2632 ( _ ) ) )
+L1226 val v51 = v882 ( v11319 , v11320 )
+L1228 assert ( v51 . m2191 == v11319 + v11320 , v9422 )
+L1230 assert ( v51 . m2185 . map ( _ . m650 ) . m156 == ( 1 v101 v11319 ) . map ( v11321 ( _ ) . m650 ) . m156 , v9422 )
+L1232 assert ( v51 . m2187 . flatMap ( v4831 . m3784 ) == Seq ( v11320 . m317 ) , v9422 )
+L1234 assert ( v4835 . m2280 ( v90~2 , v51 . m2187 ) . m156 == v5061 . m156 , v9422 )
+L1237 assert ( v51 . m2187 . isEmpty , v9422 )
+L1238 assert ( v51 . m2185 . m33 == v11319 + v11320 , v9422 )
+L1388 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L1410 sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 s14[letters]` )
+L1417 v718 ( sql ( sql`SELECT * FROM TEMPLATE` ) , Seq ( Row ( 1 ) ) )
+L1646 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L1648 v1957 =>
+L1649 v1957 . copy ( v11301 = v11322 . m2128 , v11306 = v11322 . m649 , v11302 = v11322 . m2187 )
+L1669 val v1957 = new v4796 ( spark , v90~2 , v11323 ) . load ( )
+L1670 assert ( v1957 . m2173 . isEmpty )
+L1671 assert ( v1957 . m2267 == v11323 . m1403 . m2187 )
+L1673 assert ( v4831 . m2125 ( v1957 . m2267 , v4830 . m2144 . m330~2 ) . m33 == INT )
+L1690 v1957 =>
+L1691 v1957 . copy ( v11301 = Seq ( v84 ( 1 , v365 = INT ) ) , v11306 = v11322 . m649 , v11302 = v11322 . m2187 )
+L1703 v1957 =>
+L1704 v1957 . copy ( v11301 = v96 , v11306 = v11322 . m649 : + v2632 ( 1 ) , v11302 = v11322 . m2187 )
+L1713 v1957 =>
+L1714 v1957 . copy ( v11301 = v96 , v11306 = v11322 . m649 , v11302 = v11322 . m2187 )
+L1747 private def v11324 ( v1000 : String ) : Unit = sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( "delta.setTransactionRetentionDuration" = s14[letters] )` )
+L1811 v1957 => v1957 . copy ( v11301 = v96 , v11302 = v5028 )

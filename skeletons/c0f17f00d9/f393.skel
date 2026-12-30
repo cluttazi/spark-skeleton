@@ -1,0 +1,26 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.stats.OTHER
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.expressions.{OTHER,UserDefinedFunction}
+L26 import org.apache.spark.sql.functions.udf
+L27 import org.apache.spark.OTHER.types.VariantVal
+L36 def v3844 ( v100 : String => String ) : UserDefinedFunction = v3845 ( v3846 , v100 , udf ( v100 ) )
+L39 def v3847 ( v100 : String => Int ) : UserDefinedFunction = v3845 ( v3848 , v100 , udf ( v100 ) )
+L42 def v3849 ( v100 : ( String , Boolean ) => Int ) : UserDefinedFunction = v3845 ( v3850 , v100 , udf ( v100 ) )
+L45 def boolean ( v100 : ( ) => Boolean ) : UserDefinedFunction = v3845 ( v3851 , v100 , udf ( v100 ) )
+L48 def v3852 ( v100 : Map [ String , String ] => String ) : UserDefinedFunction = v3845 ( v3853 , v100 , udf ( v100 ) )
+L51 def v3854 ( v100 : Array [ Long ] => v3140 ) : UserDefinedFunction = v3845 ( v3855 , v100 , udf ( v100 ) )
+L55 def v3856 ( v100 : v301 => String ) : UserDefinedFunction = v3845 ( v3857 , v100 , udf ( v100 ) )
+L59 def v3858 ( v100 : v301 => Option [ String ] ) : UserDefinedFunction = v3845 ( v3859 , v100 , udf ( v100 ) )
+L63 def v3860 ( v100 : v301 => Boolean ) : UserDefinedFunction = v3845 ( v3861 , v100 , udf ( v100 ) )
+L67 def v3862 ( v4 : String => Boolean ) : UserDefinedFunction = v3845 ( v3863 , v4 , udf ( v4 ) )
+L70 def v3864 ( v100 : v121 => Boolean ) : UserDefinedFunction = v3845 ( v3864 , v100 , udf ( v100 ) )
+L73 def v3865 ( v100 : Map [ String , String ] => Boolean ) : UserDefinedFunction = v3845 ( v3866 , v100 , udf ( v100 ) )
+L76 def v3867 ( v6 : v1200 => Boolean ) : UserDefinedFunction = v3845 ( v3868 , v6 , udf ( v6 ) )
+L79 def v3869 ( v100 : VariantVal => VariantVal ) : UserDefinedFunction = v3845 ( v3870 , v100 , udf ( v100 ) )
+L112 private lazy val v3864 = udf ( ( _ : v121 ) => true ) . m212 [ v3871 ]
+L130 private def v3845 ( v3872 : v3871 , v100 : v3700 , v3873 : => UserDefinedFunction ) : UserDefinedFunction =
+L137 if ( SparkSession . m348 . exists ( _ . sessionState . conf . getConf ( v142 . m1733 ) ) )

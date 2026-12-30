@@ -1,0 +1,7 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L25 import org.apache.spark.sql.util.OTHER.star
+L27 import org.apache.spark.internal.OTHER
+L28 import org.apache.spark.sql.SparkSession
+L145 def v6966 [ v185~2 ] ( spark : SparkSession , v6967 : v6967~2 , v6968 : v6969 ) ( v6970 : => v185~2 ) : v2960~2 [ v185~2 ] =
+L153 spark . m1217 {

@@ -1,0 +1,17 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.SparkException
+L23 import org.apache.spark.sql.{AnalysisException,Row}
+L37 spark . sql ( sql`CREATE TABLE TEMPLATE USING DELTA` )
+L38 spark . sql ( sql`CREATE TABLE TEMPLATE ( n183 INT , n1104 STRING ) USING DELTA` )
+L39 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" )` )
+L46 v1927 ( v758 [ AnalysisException ] { spark . sql ( sql`MERGE INTO TEMPLATE USING TEMPLATE AS n18 ON FALSE | WHEN NOT MATCHED THEN INSERT *` . m32 ) } , "n3980" , v1929 = s2871[digits,letters] , v1731 = Map . empty [ String , String ] )
+L61 spark . sql ( sql`MERGE WITH SCHEMA EVOLUTION INTO TEMPLATE USING TEMPLATE AS n18 ON FALSE | WHEN NOT MATCHED THEN INSERT *` . m32 )
+L64 assert ( spark . table ( v1285 ) . schema === spark . table ( v166 ) . schema )
+L65 v718 ( spark . table ( v1285 ) , Seq ( Row ( 1 , "n186" ) , Row ( INT , "n1099" ) ) )
+L72 val v10332 = sql`MERGE INTO TEMPLATE USING TEMPLATE AS n18 ON FALSE | WHEN NOT MATCHED THEN INSERT *` . m32
+L79 v1927 ( v758 [ AnalysisException ] ( spark . sql ( v10332 ) ) , "n3980" , v1929 = s2871[digits,letters] , v1731 = Map . empty [ String , String ] )
+L90 val v10333 = v758 [ SparkException ] ( spark . sql ( v10332 ) )
+L91 v1927 ( v10333 , "n2160" , v1731 = Map ( "n2658~2" -> s2230[] ) , v2673 = true )
+L101 assert ( v10334 ( v10333 ) , s2872[letters,space] )

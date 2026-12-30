@@ -1,0 +1,29 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.SparkException
+L23 import org.apache.spark.sql.{Column,DataFrame,OTHER,Row}
+L24 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.functions.star
+L26 import org.apache.spark.sql.OTHER.OTHER
+L39 private def v10036 ( v9 : => DataFrame , v2298 : v2298~2 , v1473 : Long ) : Unit =
+L45 v718 ( v9 . select ( count ( col ( v946 ) ) ) , Row ( v1473 ) )
+L48 v718 ( v9 . select ( count_distinct ( Column ( v946 ) ) ) , Row ( v1473 ) )
+L51 val v10037 = sql`( TEMPLATE - TEMPLATE ) % TEMPLATE != 0`
+L52 v718 ( v9 . where ( v10037 ) , Seq . empty )
+L56 val v10038 = sql`( ( TEMPLATE - TEMPLATE ) / TEMPLATE ) <= 0`
+L57 v718 ( v9 . where ( v10038 ) , Seq . empty )
+L62 v718 ( v9 . select ( v10039 ) , Row ( v2298 . m850 ) )
+L73 val v9 = spark . range ( 1 , v1250 + 1 , 1 , v10040 ) . toDF ( v946 )
+L75 v10036 ( v9 . select ( Column ( v10041 ( v2063 , v2279 , v10042 ) ) . alias ( v946 ) ) , v2298~2 ( v2063 , v2279 , v10042 ) , v1250 )
+L90 val v9 = spark . range ( 1 , v1250 + 1 , 1 , v10040 ) . toDF ( v946 )
+L96 v10036 ( v9 . select ( Column ( v5881 ( v876 ( col ( v946 ) . m1362 , v3186~2 = v251 ( INT ) ) , v10043 , v10044 ) ) . alias ( v946 ) ) , v2298~2 ( v2063 , v2279 , v10042 ) , v1250 )
+L111 val v9 = spark . range ( 1 , v1250 + 1 , 1 , v10040 ) . toDF ( v946 )
+L112 v10036 ( v9 . select ( Column ( v10041 ( v2063 , v2279 , Some ( v10042 ) ) ) . alias ( v946 ) ) , v2298~2 ( v2063 , v2279 , Some ( v10042 ) ) , v1250 )
+L122 val v9 = spark . range ( 1 , INT , 1 , INT ) . toDF ( v946 ) . select ( Column ( v10041 ( v2063 = INT , v2279 = Long . m1044 , v10045 = Some ( INT - Long . m1044 ) ) ) )
+L128 v9 . collect ( )
+L140 val v9 = spark . range ( 1 , INT , 1 , INT ) . toDF ( v946 ) . select ( Column ( v10041 ( v2063 = Long . m1044 - 1 , v2279 = INT , v10045 = Some ( Long . m1044 - INT ) ) ) )
+L146 v9 . collect ( )
+L157 val v9 = spark . range ( 1 , INT , 1 , INT ) . toDF ( v946 )
+L159 v9 . select ( Column ( v10041 ( v2063 = 1 , v2279 = INT , v10045 = Some ( INT ) ) ) ) . collect ( )
+L168 val v9 = spark . range ( 1 , INT , 1 , INT ) . toDF ( v946 )
+L170 v9 . select ( Column ( v10041 ( v2063 = 1 , v2279 = 0 , v10045 = Some ( INT ) ) ) ) . collect ( )

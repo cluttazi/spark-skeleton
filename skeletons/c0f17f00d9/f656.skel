@@ -1,0 +1,18 @@
+language scala
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.{AnalysisException,Dataset,Row,SparkSession}
+L23 import org.apache.spark.sql.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L31 protected def v7829 ( v345 : SparkSession ) ( v1591 : v855 , v7830 : v1883 ) : v855 = v2860 ( v345 ) ( Seq ( v1591 ) , v7830 . m1328 ) . head
+L37 protected def v2860 ( v345 : SparkSession , v2871 : Seq [ v855 ] , v7830 : v1883 ) : Seq [ v855 ] = v2860 ( v345 ) ( v2871 , v7830 . m1328 )
+L47 protected def v3924 ( v345 : SparkSession , v2871 : Seq [ v855 ] , v7831 : v1883 ) : Seq [ v855 ] =
+L51 val v7832 = v2860 ( v345 ) ( v2871 , Seq ( v7831 ) )
+L53 v7832 . foreach {
+L64 v7832
+L70 protected def v2860 ( v345 : SparkSession ) ( v2871 : Seq [ v855 ] , v6392 : Seq [ v1883 ] ) : Seq [ v855 ] =
+L75 v345 . sessionState . m1156 . execute ( v2876 ) match
+L76 case v7833 ( v7832 , _ ) =>
+L78 v7832
+L91 protected def v2866 ( v345 : SparkSession , v1883~2 : v1883 ) : Dataset [ Row ] =
+L92 v2317 . m1158 ( v345 , v1883~2 )

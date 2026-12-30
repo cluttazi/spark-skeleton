@@ -1,0 +1,26 @@
+language scala
+L21 import org.apache.spark.sql.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.sql.util.OTHER.star
+L32 import org.apache.spark.sql.{functions,Column,DataFrame}
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.catalog.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L38 import org.apache.spark.sql.OTHER.catalog.OTHER
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L44 v1542 : v198 . m72 . m82 . DeltaTable =>
+L55 protected def v2200 ( v90~2 : v90 , v1584 : Option [ Int ] = None , v446 : Option [ v446~2 ] = None ) : DataFrame = v2856 ( v345 )
+L63 protected def v2895 ( v91~2 : String , v719~2 : Option [ v719 ] ) : DataFrame = v2856 ( v345 )
+L91 protected def v2198 ( v165 : v1797 , v1566 : Option [ Double ] ) : DataFrame = v2856 ( v345 )
+L109 protected def v2209 ( v165 : v1797 , v1825 : Option [ Long ] , v1826 : Option [ String ] ) : DataFrame = v2856 ( v345 )
+L127 protected def v2205 ( v165 : v1797 , v1285 : String , v1578 : Boolean , v1579 : Boolean , v366 : Map [ String , String ] , v1825 : Option [ Long ] = None , v1826 : Option [ String ] = None ) : v198 . m72 . m82 . DeltaTable = v2856 ( v345 )
+L172 v198 . m72 . m82 . DeltaTable . forPath ( v345 , v1285 )
+L174 v198 . m72 . m82 . DeltaTable . forName ( v345 , v1285 )

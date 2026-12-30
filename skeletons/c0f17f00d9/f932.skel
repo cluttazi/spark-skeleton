@@ -1,0 +1,135 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.stats.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L38 import org.apache.spark.SparkConf
+L39 import org.apache.spark.sql.{DataFrame,OTHER}
+L40 import org.apache.spark.sql.OTHER.OTHER
+L41 import org.apache.spark.sql.OTHER.catalog.OTHER
+L42 import org.apache.spark.sql.functions.col
+L43 import org.apache.spark.sql.types.{ArrayType,BinaryType,BooleanType,ByteType,DataType,DateType,DecimalType,DoubleType,FloatType,IntegerType,LongType,ShortType,StringType,StructField,StructType,TimestampNTZType,TimestampType}
+L63 override protected def v82 : SparkConf = super . m45 . set ( v142 . m2027 . m71 , "false" ) . set ( v142 . m3740 . m71 , ( v10968 == v4115 ) . m10 )
+L73 protected def v10969 [ v185~2 ] ( v2417 : => v185~2 ) : v185~2 =
+L74 v2417
+L78 protected def v5216 ( v532~2 : v532 ) : Option [ v2951 ] = v532~2 . m1051 match
+L86 protected def v10870 ( v1094 : v2951 , v90~2 : v90 ) : Seq [ v94 ] =
+L89 val v2082 = v1094 . m1403
+L90 v2951 . m2285 ( spark , v1094 . m2104 ( spark , v90~2 ) , v2082 . m53~2 , v2082 . m360 ) . map ( _ . m3741 ( v90~2 . m223 ) )
+L105 val v2082 = v2082~2 ( v365 = v10970 , v4811 = v4811~2 ( v91~2 = s3618[letters] , v3036 = 0 , v365 = v10970 ) , v121~2 = v121~2 , v122~3 = v122 , v906 = v96 , v3145 = v96 , v5028 = v96 )
+L113 v2951 ( v2952 = v10970 , v2953 = v2082 , v4284 = v96 , v308 = new v91 ( s3619[letters] ) )
+L121 protected def v10971 ( v2082 : v2082~2 ) ( v1172 : v7708 [ v10972 , v10972 ] ) : v2082~2 =
+L125 v2082 . copy ( v86 = v2082 . m1505 . map { v10973 => v10974 ( v10973 . m607 ) . map ( _ . m3742 ) . m18 ( v10973 ) } )
+L138 protected def v10975 [ v185~2 ] ( v24~2 : Seq [ String ] ) ( v2417 : DataFrame => v185~2 ) : v185~2 = v10969
+L140 v2417 ( spark . read . parquet ( v24~2 : _ * ) . where ( col ( "n2199" ) === v4795 . m2143 . m2144 . m2145 ) )
+L146 protected def v10886 ( v169 : String ) : v90 = v90 . m49 ( spark , new v719 ( v169 ) )
+L150 protected def v10976 ( v169 : String ) : v446~2 = spark . sessionState . catalog . m370 ( new v719 ( v169 ) )
+L154 protected def v92 ( v169 : String ) : String = new v93~2 ( v10886 ( v169 ) . m223 . m58 ) . m83
+L174 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA | TEMPLATE | TEMPLATE | TBLPROPERTIES ( | s14[letters] = s14[letters] , | "delta.columnMapping.mode" = "n183" , | "delta.enableDeletionVectors" = "true" , | "delta.checkpointInterval" = s14[letters] )` . m32 )
+L208 sql ( sql`INSERT INTO TEMPLATE | SELECT TEMPLATE | FROM n1188 ( TEMPLATE , TEMPLATE , 1 , 1 )` . m32 )
+L216 protected def v10894 ( v532~2 : v532 ) : Seq [ v94 ] = v532~2 . m328 . collect ( ) . m2
+L303 protected def v10977 ( v169 : String , v10978 : Int = v5088 ) ( v2417 : v90 => Unit ) : Unit =
+L317 v2417 ( v10886 ( v169 ) )
+L351 protected def v10979 ( v4284 : Seq [ v4803 ] , v1659 : Int = v10884 ) : Unit =
+L353 val v217 = v10980 ( v1659 )
+L354 assert ( v4284 . m33 == v217 , s3620[letters,space,edge] + s3542[letters,space] )
+L360 protected def v10958 ( v2656 : Seq [ v4803 ] , v217 : Seq [ v4803 ] ) : Unit = v10269 . m3654 ( v2656 , v217 )
+L405 protected case class v10981 ( v10982 : v10983 , v169 : String , v10984 : v532 , v10985 : v532 , v2952 : Long , v2082 : v2082~2 , v1094 : v2951 , v10986 : v532 )
+L435 protected def v10875 ( v2264 : String , v169 : String , v10987 : Seq [ v10983 ] = Seq ( v10983 . m3743 , v10983 . m3744 ) , v4543 : Seq [ ( String , String ) ] = Seq . empty , v550 : String = s3621[letters,space] , v2260 : Seq [ String ] = Seq . empty , v4118 : v886~2 = v10968 ) ( v10988 : ( ) => Unit = ( ) => ( ) , v1718 : String => Unit = _ => ( ) , v10881 : Option [ v10989 ] = None ) ( v2417 : v10981 => Unit ) : Unit =
+L472 v10885 ( v10886 ( v10990 ) , v5098 = false )
+L477 v2417 ( v239 )
+L491 val v90~2 = v10886 ( v169 )
+L492 val v10984 = v90~2 . update ( )
+L497 val v84 = v90~2 . m50 ( )
+L498 v84 . m48 ( v86 , v940 )
+L499 case v3186 ( v2350 ) => spark . sql ( v2350 )
+L516 v10984
+L519 val v10991 = v90~2 . update ( )
+L520 v10885 ( v90~2 , v5098 = v10982 . m1919 )
+L521 v10991
+L524 val v10992 = v10984 . m65 + ( if ( v10881 . m296 ) 1 else 0 )
+L526 val v2952 = v10992 + ( if ( v10982 . m1847 ) 0 else 1 )
+L527 val v10986 = v90~2 . update ( )
+L528 val v2082 = v10993 ( v90~2 , v2952 ) . m18 ( v1918 ( s3622[letters,space] ) )
+L530 val v1094 = v5216 ( v10986 ) . m18 ( v1918 ( s3623[letters,space] ) )
+L532 v10981 ( v10982 = v10982 , v169 = v169 , v10984 = v10984 , v10985 = v10985 , v2952 = v2952 , v2082 = v2082 , v1094 = v1094 , v10986 = v10986 )
+L547 protected def v10885 ( v90~2 : v90 , v5098 : Boolean ) : Unit =
+L553 v90~2 . m50 ( ) . m48 ( Seq . empty , v908 . m2235 ( v5098 = v5098 , v5213 = v5213 ) )
+L566 protected def v10994 ( v90~2 : v90 ) : Option [ v5300 ] =
+L568 val v3178 = v90~2 . update ( ) . m65 + 1
+L569 v10995 ( v3178 )
+L570 v10885 ( v90~2 , v5098 = true )
+L612 val v2082 = v239 . m1421
+L613 assert ( v2082 . m1918 . m1919 . contains ( v10982 . m1919 ) , s3624[letters,space] )
+L618 val v10996 = v5216 ( v239 . m3745 ) . m18 ( v1918 ( s3625[letters,space] ) )
+L620 v10996 . m1403 . m1918 . m2243 . m26
+L621 case v10983 . m3744 => v2082 . m65
+L623 assert ( v2082 . m1918 . m2243 . contains ( v10997 ) , s3626[letters,space,edge] + v2082 . m1918 . m2243 )
+L626 assert ( v2082 . m1918 . m65 == v2082 . m65 , s3627[letters,space,edge] + s3628[letters,space] )
+L629 assert ( v239 . m1544 . m600 == v2082 . m65 )
+L630 assert ( v239 . m1544 . m1403 == v2082 )
+L631 assert ( v239 . m3737 . m65 == v239 . m1402 )
+L632 val v10998 = v10999 ( v239 . m3737 . m194 , v2082 . m65 )
+L635 assert ( v10998 . count ( _ . m47 [ v2082~2 ] ) == 1 , s3629[letters,space] )
+L638 assert ( ! v10998 . exists ( _ . m47 [ v2082~2 ] ) , s3630[letters,space] )
+L640 val v11000 = v10999 ( v239 . m3737 . m194 , v239 . m1402 )
+L642 assert ( ! v11000 . exists { case _ : v94 | _ : v577~2 => true case _ => false } , s3631[letters,space] )
+L694 val v532~2 = v239 . m3737
+L695 val v90~2 = v532~2 . m194
+L696 v10969
+L697 val v11001 = v239 . m1544 . m2019 ( spark , v90~2 ) . m18 ( v1918 ( s3632[letters,space] ) ) . where ( col ( "n1078" ) . isNotNull ) . select ( "n1078.n1131" ) . collect ( ) . map ( _ . getString ( 0 ) )
+L704 assert ( v11001 . m24 == v11001 . m156 . m33 , s3633[letters,space,edge] + s14[letters] )
+L713 val v11002 = v11003 ( v90~2 . m223 ) _
+L714 val v217 = v239 . m3746 . m328 . collect ( ) . map ( v11002 ) . m156
+L715 val v11004 = v532~2 . m328 . collect ( ) . map ( v11002 ) . m156
+L716 assert ( v11004 == v217 , s3634[letters,space,backslash] + s3635[letters,space,edge,backslash] )
+L723 protected def v11005 [ v185~2 ] ( v2417 : => v185~2 ) : v185~2 = v11006 ( 1 ) ( v2417 )
+L726 protected def v11006 [ v185~2 ] ( v1086 : Int ) ( v2417 : => v185~2 ) : v185~2 = v2416 ( v142 . m2230 . m71 -> v1086 . m10 ) ( v2417 )
+L735 protected def v11007 ( v2264 : String ) ( v2417 : => Unit ) : Unit =
+L737 v11005
+L737 v2417
+L765 protected def v11008 ( v90~2 : v90 , v132 : Long ) : v110 [ ( Long , Seq [ v396~2 ] ) ] = v90~2 . m3490 ( v132 ) . map {
+L769 ( v365 , v90~2 . m60 . read ( v11009 , v90~2 . m56 ( ) ) . map ( v396~2 . m3268 ) )
+L773 protected def v10999 ( v90~2 : v90 , v365 : Long ) : Seq [ v396~2 ] = v11008 ( v90~2 , v365 ) . find ( _ . m3 == v365 ) . map ( _ . m4 ) . m18 ( Seq . empty )
+L781 protected def v11010 ( v90~2 : v90 ) : Seq [ v94 ] =
+L783 v11008 ( v90~2 , 0 ) . foreach {
+L786 v11011 ( v112 . m2132 ( v90~2 . m223 , v4843 = true ) ) = v112
+L788 v11011 . remove ( v11 . m2132 ( v90~2 . m223 , v4843 = true ) )
+L800 protected def v11012 ( v90~2 : v90 , v365 : Long ) : Seq [ v396~2 ] =
+L803 val v451 = v90~2 . m56 ( )
+L804 val v102 = v90~2 . m57 . m55 ( v451 )
+L805 val v11013 = v109 . m1672 ( v90~2 . m57 )
+L806 val v2111 = v102 . m1053 ( v90~2 . m57 ) ++ ( if ( v102 . exists ( v11013 ) ) v102 . m1053 ( v11013 ) else Array . empty [ v278 ] )
+L808 val v3643 = v2111 . map ( _ . m150 ) . filter {
+L812 assert ( v3643 . m23 , s3636[letters,space] )
+L813 v3643 . map {
+L814 val v11014 = v90~2 . m60 . read ( v91~2 , v451 ) . filter {
+L820 v90~2 . m60 . write ( v91~2 , v11014 . m341 , v2677 = true , v451 )
+L821 v11014 . map ( v396~2 . m3268 )
+L826 protected def v10993 ( v90~2 : v90 , v365 : Long ) : Option [ v2082~2 ] =
+L827 val v2979~2 = v10999 ( v90~2 , v365 ) . collect {
+L828 assert ( v2979~2 . m33 <= 1 , s3637[letters,space] )
+L830 v2979~2 . m340
+L844 protected def v11015 ( v532~2 : v532 ) : Long = v11015 ( v5216 ( v532~2 ) . m18 ( v1918 ( s3638[letters,space] ) ) )
+L853 protected def v11015 ( v1094 : v2951 ) : Long =
+L854 val v4284 = v1094 . m3736 . map ( _ . m10 )
+L855 if ( v4284 . isEmpty ) 0 else v10975 ( v4284 ) ( _ . count ( ) )
+L870 protected def v11016 ( v532~2 : v532 ) : Long =
+L871 val v1094 = v5216 ( v532~2 ) . m18 ( v1918 ( s3638[letters,space] ) )
+L873 v1094 . m2019 ( spark , v532~2 . m194 ) . m18 ( v1918 ( s3639[letters,space] ) ) . where ( col ( "n1078" ) . isNotNull ) . count ( )
+L897 def v11017 ( v2656 : v4803 , v217 : v4803 ) : Unit =
+L904 assert ( v11018 ( v2656 ) == v11018 ( v217 ) , s3640[letters,space] )
+L906 assert ( v11019 ( v2656 . m2122 . m3747 , v217 . m2122 . m3747 ) , s3641[letters,space] )
+L908 assert ( v11019 ( v2656 . m2122 . m3748 , v217 . m2122 . m3748 ) , s3642[letters,space] )
+L910 assert ( v11019 ( v2656 . m2200 . m3749 , v217 . m2200 . m3749 ) , s3643[letters,space] )
+L911 assert ( v11019 ( v2656 . m3750 , v217 . m3750 ) , s3644[letters,space] )
+L912 assert ( v2656 . m3751 == v217 . m3751 , s3645[letters,space] )
+L916 def v10958 ( v2656 : Seq [ v4803 ] , v217 : Seq [ v4803 ] ) : Unit =
+L918 assert ( v2656 . m33 == v217 . m33 , s3646[letters,space] )
+L919 v2656 . zip ( v217 ) . foreach {
+L919 case ( v112 , v14 ) => v11017 ( v112 , v14 )

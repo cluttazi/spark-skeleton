@@ -1,0 +1,213 @@
+language scala
+L29 import org.apache.spark.sql.delta.star
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.catalog.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER,OTHER,OTHER=>OTHER}
+L36 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.util.OTHER.star
+L42 import org.apache.spark.broadcast.Broadcast
+L43 import org.apache.spark.internal.OTHER
+L44 import org.apache.spark.paths.OTHER
+L45 import org.apache.spark.sql.{Column,DataFrame,Dataset,Encoder,SparkSession}
+L46 import org.apache.spark.sql.OTHER.util.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L48 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L49 import org.apache.spark.sql.functions.{col,count,lit,replace,startswith,substr,sum}
+L50 import org.apache.spark.sql.types.{BooleanType,CharType,LongType,StringType,StructField,StructType}
+L51 import org.apache.spark.util.{OTHER,OTHER,OTHER,OTHER}
+L87 def v6221 ( v534 : String , v2260 : Seq [ String ] , v2924 : DataFrame , v6222 : Boolean ) : Dataset [ v517 ] =
+L92 implicit val v6223 : Encoder [ v517 ] = org . apache . spark . sql . Encoders . product [ v517 ]
+L99 v2924 . schema . m120 . exists {
+L109 v2924 . filter ( startswith ( col ( "n1131" ) , lit ( s1618[letters] ) ) ) . select ( substr ( col ( "n1131" ) , lit ( v534 . m24 + INT ) ) . as ( "n1131" ) , col ( "n1224" ) , col ( "n2362" ) , col ( "n1644" ) ) . flatMap {
+L157 def v6224 ( spark : SparkSession , v165 : v1797 , v2928 : Boolean = true , v1566 : Option [ Double ] = None , v2924 : Option [ DataFrame ] = None , v6225 : Option [ String ] = None , v5579 : Map [ String , v5580 ] = Map . empty , v481 : v481~2 = new v3709 ) : DataFrame =
+L173 val v102 = v91~2 . m55 ( v6226 )
+L175 import org.apache.spark.sql.delta.implicits.star
+L186 val v6227 = spark . sessionState . conf . getConf ( v142 . m2637 )
+L187 val v6228 = if ( v6227 ) v2930~2 . m2638 else v2930~2 . m2639
+L188 val v2930 = v6225 . map ( v2930~2 . m1257 ) . m18 ( v6228 )
+L194 if ( spark . sessionState . conf . getConf ( v142 . m2640 ) && v6229 != 0 )
+L209 v5615 ( s1619[letters,space,edge] + s1620[letters,space,edge] + v5 " v25~2 v6230 v6231 $ { v3272 ( v3273 . m378~2 , new v1060~2 ( v6232 ) . m2641 ) } in " + s1621[letters,space] )
+L214 val v451 = spark . sparkContext . broadcast ( new v3072 ( v6226 ) )
+L216 val v534 = v102 . m1315 ( v91~2 ) . m10
+L217 val v6233 = spark . sessionState . conf . getConf ( v142 . m2642 )
+L219 val v6234 = spark . sessionState . conf . getConf ( v142 . m2643 ) . m18 ( spark . sessionState . conf . m2644 )
+L224 val v6235 = spark . sessionState . conf . getConf ( v142 . m2645 )
+L228 val v6236 = v6237 ( spark , v534 , v532~2 , v6238 , v451 , v481 , v6239 ( v6240 = false , v6241 = true , v6242 = None , v6243 = None , v6235 = v6235 ) )
+L245 val v6244 = v6236 . m2646
+L248 val v6245 = spark . sessionState . conf . m2647
+L253 val v6246 : Option [ Long ] = if ( v2930 == v2930~2 . m2638 )
+L263 Some ( math . min ( v3514 . m65 , v532~2 . m65 ) )
+L275 ( v6247 , v6248 , v6249 ) = v2924 match
+L278 val v25~2 = v6221 ( v534 , v2260 , v6250 , v6222 )
+L280 ( v25~2 , None , None )
+L281 case _ if v2930 == v2930~2 . m2638 =>
+L282 v6251 ( spark , v532~2 , v534 , v451 , v6246 )
+L285 val v25~2 = v6252 ( spark , v90~2 , v532~2 , v451 , v6222 , v6253 = true , v6245 = Option ( v6245 ) )
+L294 ( v25~2 , None , None )
+L296 val v6254 = v6247 . groupByKey ( _ . m76 ) . mapGroups {
+L305 v6254 . cache ( )
+L307 implicit val v6223 = org . apache . spark . sql . Encoders . product [ v6255 ]
+L310 val v6256 = v6254 . where ( col ( "n2362" ) ) . count ( ) + 1
+L311 val v6257 = v6254 . count ( )
+L321 val v6133 = v6258 ( v6254 , v534 , Some ( v6232 ) , v451 ) . groupBy ( col ( "n1131" ) ) . agg ( count ( new Column ( "*" ) ) . as ( "n14" ) , sum ( "n1224" ) . as ( "n1224" ) ) . join ( v6244 , Seq ( "n1131" ) , "leftanti" ) . where ( col ( "n14" ) === 1 )
+L329 val v6259 = v6133 . agg ( sum ( "n1224" ) . cast ( sql`LONG` ) ) . first ( )
+L330 val v6260 = if ( v6259 . isNullAt ( 0 ) )
+L333 v6259 . getLong ( 0 )
+L336 val v6261 = v6133 . select ( col ( "n1131" ) ) . as [ String ] . map {
+L342 v6262 ( v1998 . m1039 ( v534 , v3488 ) )
+L348 val v1659 = v6261 . count ( )
+L350 val v523 = v6263 ( v6264 = true , v6265 = v6238 , v6266 = v6267 , v6268 = v6232 , v6269 = v6256 , v6257 = v6257 , v6270 = v1659 , v6260 = v6260 , v6271 = v6271 , v6272 = 0 , v6273 = v6273 , v6274 = v480 . m218 , v6275 = v2260 . m33 , v6276 = v532~2 . m65 , v6277 = v6248 , v6278 = v6249 , v6279 = v2930 . m10 )
+L370 v447 ( v90~2 , "n1109~2.n2363.n1341" , v63 = v523 )
+L376 return v6261 . map ( v100 => v6280 ( v100 ) . m10 ) . toDF ( "n1131" )
+L378 v6281 ( spark , v165 , v6261 , v6260 , v6238 , v6267 )
+L388 v97 ( v6261 , spark , v534 , v451 , v6233 , v6234 )
+L392 v6282 ( spark , v165 , v5579 = v5579 )
+L396 val v523 = v6263 ( v6264 = false , v6265 = v6238 , v6266 = v6267 , v6268 = v6232 , v6269 = v6256 , v6257 = v6257 , v6270 = v6283 , v6260 = v6260 , v6271 = v6271 , v6272 = v6272 , v6273 = v6273 , v6274 = v480 . m218 , v6275 = v2260 . m33 , v6276 = v532~2 . m65 , v6277 = v6248 , v6278 = v6249 , v6279 = v2930 . m10 )
+L414 v447 ( v90~2 , "n1109~2.n2363.n1341" , v63 = v523 )
+L415 v6282 ( spark , v165 , v5579 = v5579 , Some ( v6283 ) , Some ( v6256 ) )
+L422 v6284 . m2648 ( v6284 ( v6246 ) , v90~2 )
+L431 spark . createDataset ( Seq ( v534 ) ) . toDF ( "n1131" )
+L433 v6254 . unpersist ( )
+L444 protected def v6251 ( spark : SparkSession , v532~2 : v532 , v534 : String , v451 : Broadcast [ v3072 ] , v6246 : Option [ Long ] )
+L450 : ( Dataset [ v517 ] , Option [ Long ] , Option [ Long ] ) =
+L451 import org.apache.spark.sql.delta.implicits.star
+L454 val v6285 = v6284 . m2649 ( v90~2 ) . flatMap ( _ . m2650 )
+L460 val v6286 = v6246 . m18 {
+L462 return ( spark . emptyDataset [ v517 ] , None , None )
+L470 if ( v6287 != 0 && v6285 . forall ( _ < v6287 ) )
+L478 val v6277 = math . min ( v532~2 . m65 , v6285 . map ( _ + 1 ) . m18 ( v6287 ) )
+L485 val v6278 = math . min ( v6286 , v532~2 . m65 )
+L490 if ( v6277 > v6278 )
+L491 return ( spark . emptyDataset [ v517 ] , None , None )
+L494 ( v6251 ( spark , v532~2 , v534 , v451 , v6277 , v6278 , v6242 = None ) , Some ( v6277 ) , Some ( v6278 ) )
+L501 case class v6236~2 ( v6244 : DataFrame )
+L515 private def v6288 ( spark : SparkSession , v165 : v1797 , v451 : v149 , v91~2 : v91 ) : Boolean =
+L520 val v6289 = spark . sessionState . conf . getConf ( v142 . m2651 )
+L522 if ( v6289 . m23 )
+L523 return v6289 . m26
+L530 val v6290 : v323 = v2393~2 . m2652 ( v91~2 , v451 ) . m58
+L531 val v6291 = v6290 . m1316
+L532 v6292 . contains ( v6291 )
+L552 protected def v6281 ( spark : SparkSession , v165 : v1797 , v6133 : Dataset [ String ] , v6260 : Long , v6265 : Option [ Long ] , v6266 : Long ) : Unit =
+L567 if ( v6288 ( spark , v165 , v90~2 . m56 ( ) , v90~2 . m223 ) )
+L568 val v6293 = spark . sessionState . conf . getConf ( v142 . m2653 )
+L573 val v6294 = v6133 . count ( )
+L574 val v1688 = Map [ String , v5580 ] ( "n2364" -> v5640 ( spark . sparkContext , s1622[letters,space] ) , "n2365" -> v5640 ( spark . sparkContext , s1623[letters,space] ) )
+L579 v1688 ( "n2364" ) . set ( v6294 )
+L580 v1688 ( "n2365" ) . set ( v6260 )
+L581 val v365 = v6295 ( spark , v165 , v1688 , v908 . m2654 ( v6293 , v6265 , v6266 ) )
+L586 v6296 ( v90~2 , v365 )
+L600 protected def v6282 ( spark : SparkSession , v165 : v1797 , v5579 : Map [ String , v5580 ] , v6283 : Option [ Long ] = None , v6256 : Option [ Long ] = None ) : Unit =
+L607 if ( v6288 ( spark , v165 , v90~2 . m56 ( ) , v90~2 . m223 ) )
+L608 val v3077 = if ( v6283 . isEmpty && v6256 . isEmpty )
+L609 val v6297 = if ( v6283 . m23 && v6256 . m23 )
+L612 v5579 . get ( "n2366" ) . foreach ( _ . set ( v6256 . m26 ) )
+L614 val v1688 = Map [ String , v5580 ] ( "n2367" -> v5640 ( spark . sparkContext , s1624[letters,space] ) , "n2366" -> v5640 ( spark . sparkContext , s1625[letters,space] ) , "n1916" -> v5640 ( spark . sparkContext , s1626[letters,space] ) )
+L620 v1688 ( "n2367" ) . set ( v6283 . m26 )
+L621 v1688 ( "n2366" ) . set ( v6256 . m26 )
+L622 v1688
+L626 val v365 = v6295 ( spark , v165 , v6297 , v908 . m2655 ( v3077 ) )
+L629 v6296 ( v90~2 , v365 )
+L646 private def v6295 ( spark : SparkSession , v165 : v1797 , v1688 : Map [ String , v5580 ] , v940 : v908 . m429~2 ) : Long =
+L653 v84 . m2524 ( spark , v1688 )
+L664 v3514 ( spark . sessionState . conf . getConf ( v142 . m2656 ) )
+L667 protected def v6296 ( v90~2 : v90 , v365 : Long ) =
+L671 val v102 = v90~2 . m57 . m55 ( v90~2 . m56 ( ) )
+L672 val v168 = v1286~2 ( v90~2 . update ( ) ) . m629 ( v365 )
+L673 if ( v102 . exists ( v168 ) )
+L674 v102 . m2657 ( v168 , v90~2 . m1982 . m1686 ( ) , v90~2 . m1982 . m1686 ( ) )
+L683 protected def v6298 ( v91~2 : v91 , v102 : v2168 , v6299 : v91 , v520 : Boolean ) : String =
+L688 v6262 ( v1998 . m2658 ( v102 , v6299 , v91~2 ) )
+L695 protected def v6300 ( v1957 : String , v93 : String , v102 : v2168 ) : v110 [ String ] =
+L702 protected def v97 ( v6133 : Dataset [ String ] , spark : SparkSession , v534 : String , v451 : Broadcast [ v3072 ] , v6301 : Boolean , v6302 : Int ) : Long =
+L709 import org.apache.spark.sql.delta.implicits.star
+L712 v6133 . repartition ( v6302 ) . mapPartitions {
+L712 v25~2 =>
+L713 val v102 = new v91 ( v534 ) . m55 ( v451 . m724 . m724 )
+L714 val v6303 = v25~2 . map ( v1088 => v6280 ( v1088 ) ) . count ( v100 => v6304 ( v102 , v100 ) )
+L716 v110 ( v6303 )
+L719 val v102 = new v91 ( v534 ) . m55 ( v451 . m724 . m724 )
+L720 val v6305 = v6133 . toLocalIterator ( ) . m168
+L721 v6305 . map ( v1088 => v6280 ( v1088 ) ) . count ( v100 => v6304 ( v102 , v100 ) )
+L732 protected def v6306 ( v396 : v699 , v102 : v2168 , v534 : v91 , v6242 : Boolean ) : Option [ String ] =
+L737 v6307 ( v396 . m76 , v102 , v534 , v6242 = v6242 )
+L741 protected def v6307 ( v91~2 : String , v102 : v2168 , v534 : v91 , v6242 : Boolean ) : Option [ String ] =
+L746 val v168 = v6280 ( v91~2 )
+L747 if ( v168 . m1309 )
+L748 val v6308 = v1998 . m2658 ( v102 , v534 , v168 , v6242 )
+L750 if ( v6308 . m1309 )
+L754 Some ( v6262 ( v6308 ) )
+L757 Some ( v6262 ( v168 ) )
+L766 protected def v6309 ( v396 : v699 , v102 : v2168 , v534 : v91 , v6242 : Boolean , v6243 : Boolean ) : Seq [ String ] =
+L773 val v24~2 = v6306 ( v396 , v102 , v534 , v6242 = v6242 ) . map {
+L777 Seq ( v3488 ) ++ v6300 ( "/" , v3488 , v102 )
+L783 v24~2 ++ v4393 . m2
+L818 protected def v6310 ( spark : SparkSession , v6311 : Option [ Long ] , v6312 : Long ) : Unit =
+L825 val v6293 = spark . sessionState . conf . getConf ( v142 . m2653 )
+L832 if ( v6293 && ! v6313 )
+L850 case class v6239 ( v6240 : Boolean , v6241 : Boolean , v6242 : Option [ Boolean ] , v6243 : Option [ Boolean ] , v6235 : Boolean )
+L863 protected def v6251 ( spark : SparkSession , v532~2 : v532 , v534 : String , v451 : Broadcast [ v3072 ] , v6277 : Long , v6278 : Long , v6242 : Option [ Boolean ] ) : Dataset [ v517 ] =
+L871 import org.apache.spark.sql.delta.implicits.star
+L875 val v4223 = v532~2 . m194 . m2072 ( v6277 , v6278 , v532~2 , v3640 = false , v3641 = false , v3642 = v3642 )
+L882 val v6314 = v4223 . where ( sql`n1338 IS NOT NULL` ) . select ( col ( "n1338" ) . as [ v577~2 ] ) . mapPartitions {
+L897 val v6315 = v4223 . where ( sql`n1971 IS NOT NULL` ) . select ( col ( "n1971" ) . as [ v2495 ] ) . map ( v6316 => v517 ( v6316 . m76 , v6316 . m33 , v520 = false , v521 = 0 ) )
+L903 val v6317 = v6242 . m18 ( spark . sessionState . conf . getConf ( v142 . m2659 ) )
+L906 v6314 . union ( v6315 ) . mapPartitions {
+L907 val v6318 = new v91 ( v534 )
+L908 val v102 = v6318 . m55 ( v451 . m724 . m724 )
+L912 v6307 ( v100 . m76 , v102 , v6318 , v6242 = v6317 ) . map ( v517 ( _ , v100 . m24 , v100 . m2660 , v100 . m1294 ) )
+L931 protected def v6252 ( spark : SparkSession , v90~2 : v90 , v532~2 : v532 , v451 : Broadcast [ v3072 ] , v6222 : Boolean , v6253 : Boolean , v6245 : Option [ Int ] ) : Dataset [ v517 ] =
+L939 import org.apache.spark.sql.delta.implicits.star
+L941 val v534 = v90~2 . m223 . m10
+L955 val v25~2 = v1998 . m2661 ( spark , Seq ( v534 ) , v451 , v6319 = v6320 , v6321 = v6322 , v6323 = v6245 ) . map {
+L969 v25~2
+L980 protected def v6237 ( spark : SparkSession , v534 : String , v532~2 : v532 , v6238 : Option [ Long ] , v451 : Broadcast [ v3072 ] , v481 : v481~2 , v347 : v6239 ) : v2927 . m2662 =
+L988 import org.apache.spark.sql.delta.implicits.star
+L989 v119 ( v532~2 . m65 >= 0 , s1627[letters,space,edge] + s1628[letters,space] )
+L996 v6310 ( spark , v6238 , v6267 )
+L1005 val v6317 = v347 . m2663 . m18 ( spark . sessionState . conf . getConf ( v142 . m2659 ) )
+L1008 val v6324 = v347 . m2664 . m18 ( v3008 . m1432 && spark . sessionState . conf . getConf ( v142 . m2665 ) )
+L1013 val v6325 = v1341~2 . m2666 ( v534 ) . m2667
+L1023 val v6235 = v347 . m2668 || v3023 . m2011 ( v532~2 . m360 , v4131 = true )
+L1026 val v25~2 = v532~2 . m1278 . mapPartitions {
+L1027 val v6299 = new v91 ( v534 )
+L1028 val v102 = v6299 . m55 ( v451 . m724 . m724 )
+L1033 case _ : v577~2 if v6235 => v96
+L1036 case v6326 : v699 if v347 . m2669 && ! v6326 . m76 . contains ( v534 ) && ! v6326 . m76 . contains ( v6325 ) => v96
+L1040 v6309 ( v6326 , v102 , v6299 , v6317 , v6324 )
+L1052 val v6327 = v25~2 . toDF ( "n1131" )
+L1063 val v6244 = if ( v6235 )
+L1072 v3514 . m65 + 1
+L1077 v6327 . union ( v6328 ( v532~2 , v534 , v451 , v132 = v6329 , v444 = v532~2 . m65 , v6232 = v6232 , v6317 = v6317 , v6324 = v6324 , v6240 = v347 . m2669 ) )
+L1087 v6327
+L1089 v2927 . m2662 ( v6244 )
+L1106 protected def v6328 ( v532~2 : v532 , v534 : String , v451 : Broadcast [ v3072 ] , v132 : Long , v444 : Long , v6232 : Long , v6317 : Boolean , v6324 : Boolean , v6240 : Boolean ) : DataFrame =
+L1117 import org.apache.spark.sql.delta.implicits.star
+L1121 return SparkSession . m933 . emptyDataset [ String ] . toDF ( "n1131" )
+L1128 val v6325 = v1341~2 . m2666 ( v534 ) . m2667
+L1133 val v4491 = v532~2 . m194 . m2072 ( v132 , v444 , v532~2 , v3640 = false , v3641 = false , v3642 = v3642 ) . where ( sql`n1338 IS NOT NULL` ) . select ( col ( "n1338" ) . as [ v577~2 ] ) . filter ( _ . m2670 >= v6232 )
+L1144 v4491 . mapPartitions {
+L1145 val v6299 = new v91 ( v534 )
+L1146 val v102 = v6299 . m55 ( v451 . m724 . m724 )
+L1148 if ( v6240 && ! v146 . m76 . contains ( v534 ) && ! v146 . m76 . contains ( v6325 ) )
+L1152 v6309 ( v146 , v102 , v6299 , v6317 , v6324 )
+L1185 protected def v6258 ( v25~2 : Dataset [ v517 ] , v534 : String , v6232 : Option [ Long ] , v451 : Broadcast [ v3072 ] ) : DataFrame =
+L1191 import org.apache.spark.sql.functions.col
+L1193 implicit val v6330 = org . apache . spark . sql . Encoders . product [ v517 ]
+L1196 val v6325 = v1341~2 . m2666 ( v534 ) . m2667
+L1200 v25~2 . where ( col ( "n1644" ) < v386 || col ( "n2362" ) )
+L1202 v25~2
+L1205 v4150 . mapPartitions {
+L1207 val v6299 = new v91 ( v534 )
+L1208 val v102 = v6299 . m55 ( v451 . m724 . m724 )
+L1211 v110 . m1425~2 ( v517 ( v6298 ( v6280 ( v278~2 . m76 ) , v102 , v6299 , v520 = true ) , 0 , v520 = true , v278~2 . m1294 ) )
+L1215 val v6331 = v6300 ( v6325 , v278~2 . m76 , v102 )
+L1216 val v6332 = v6331 . map {
+L1217 val v6333 = v6298 ( v6280 ( v1088 ) , v102 , v6299 , v520 = true )
+L1219 v517 ( v6333 , 0 , v520 = true , v278~2 . m1294 )
+L1221 v6332 ++ v110 ( v517 ( v6298 ( v6280 ( v278~2 . m76 ) , v102 , v6299 , v520 = false ) , v278~2 . m24 , v520 = false , v278~2 . m1294 ) )
+L1231 case class v6263 ( v6264 : Boolean , @ v3128 ( v3129 = v778 [ java . m187 . Long ] ) v6265 : Option [ Long ] , v6266 : Long , v6268 : Long , v6269 : Long , v6257 : Long , v6270 : Long , v6260 : Long , v6271 : Long , v6272 : Long , v6273 : Long , v6274 : Long , v6275 : Long , v6276 : Long , @ v3128 ( v3129 = v778 [ java . m187 . Long ] ) v6277 : Option [ Long ] , @ v3128 ( v3129 = v778 [ java . m187 . Long ] ) v6278 : Option [ Long ] , v6279 : String )
+L1254 case class v6284 ( @ v3128 ( v3129 = v778 [ java . m187 . Long ] ) v6286 : Option [ Long ] = None )

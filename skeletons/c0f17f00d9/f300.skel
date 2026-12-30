@@ -1,0 +1,64 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.{DataFrame,Row}
+L25 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.internal.OTHER
+L27 import org.apache.spark.sql.types.StructType
+L40 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1104 STRING ) USING TEMPLATE` + sql`TBLPROPERTIES ( "delta.enableRowTracking" = s14[letters] )` )
+L44 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n1420~2" ) , ( INT , "n1342~2" ) , ( INT , "n1802" )` )
+L48 sql ( sql`DESCRIBE n1149 TEMPLATE` ) . select ( "n1148~2" ) . head ( ) . getString ( 0 )
+L98 private def v2684 ( v9 : DataFrame , v2685 : Int , v1009 : String , v634 : String ) : Unit =
+L103 val v138 = v9 . collect ( ) . m2
+L104 assert ( v138 . m24 == INT , s1366[letters,space] )
+L105 v138 . foreach {
+L108 val v704 = v138 . map ( _ . get ( v2685 ) )
+L109 assert ( v704 . distinct . m33 == 1 , s1367[letters,space] )
+L125 val v9 = sql ( sql`SELECT n183 , n10 . n11 FROM TEMPLATE ORDER BY n183` )
+L127 assert ( v9 . schema . fieldNames . m2 == Seq ( "n183" , "n11" ) )
+L128 assert ( v9 . collect ( ) . map ( _ . getLong ( 0 ) ) . m2 == Seq ( 1 , INT , INT ) )
+L129 v2684 ( v9 , v2685 = 1 , v1009 = "n11" , v634 = v634 )
+L134 v2686 ( v9 , s1368[letters,space] )
+L143 val v1913 = sql`SELECT n183 , n10 . TEMPLATE AS n1929 FROM TEMPLATE ORDER BY n183`
+L145 val v9 = sql ( v1913 )
+L146 assert ( v9 . schema . fieldNames . m2 == Seq ( "n183" , "n1929" ) )
+L147 v2684 ( v9 , v2685 = 1 , v1009 = v1009 , v634 = v634 )
+L156 v718 ( v9 , v2687 )
+L158 v2686 ( v9 , s1369[letters,space] )
+L166 val v9 = sql ( sql`SELECT n10 FROM TEMPLATE` )
+L167 assert ( v9 . schema . fieldNames . m2 == Seq ( "n10" ) )
+L168 val v2688 = v9 . schema ( sql`n10` ) . m211 . m212 [ StructType ]
+L169 assert ( v2688 . fieldNames . m2 == v2689 )
+L170 val v138 = v9 . collect ( ) . m2
+L171 assert ( v138 . m24 == INT , s1366[letters,space] )
+L172 v138 . foreach ( v139 => v2690 ( v139 . getStruct ( 0 ) , v634 ) )
+L173 v2686 ( v9 , s1370[letters,space] )
+L180 val v9 = sql ( sql`SELECT n10 , * FROM TEMPLATE ORDER BY n183` )
+L181 assert ( v9 . schema . fieldNames . m2 == Seq ( "n10" , "n183" , "n1104" ) )
+L182 val v138 = v9 . collect ( ) . m2
+L183 assert ( v138 . map ( _ . getLong ( 1 ) ) == Seq ( 1 , INT , INT ) )
+L184 assert ( v138 . map ( _ . getString ( INT ) ) == Seq ( "n1420~2" , "n1342~2" , "n1802" ) )
+L185 v138 . foreach ( v139 => v2690 ( v139 . getStruct ( 0 ) , v634 ) )
+L186 v2686 ( v9 , s1371[letters,space] )
+L201 val v704 = v2691 . map ( v1000 => v2692 . format ( s1372[letters] ) ) . m5 ( s489[edge] )
+L209 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , TEMPLATE ) USING TEMPLATE` + sql`TBLPROPERTIES ( "delta.enableRowTracking" = s14[letters] ,` + sql`"delta.columnMapping.mode" = s14[letters] )` )
+L212 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , TEMPLATE ) , ( INT , TEMPLATE )` )
+L214 val v2693 = sql`SELECT n183 , TEMPLATE FROM TEMPLATE`
+L215 val v1913 = sql`SELECT n183 , $ { n1930 . n1344 (` , sql`) } , $ n1931 FROM $ TABLE`
+L217 ( sql ( v1913 ) . collect ( ) . m2 , sql ( v2693 ) . collect ( ) . m2 , sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( ) . m2 )
+L227 val v9 = sql ( v1913 )
+L228 v718 ( v9 , v217 )
+L229 v2686 ( v9 , s1373[letters,space] )
+L230 val v2694 = sql ( sql`SELECT * FROM TEMPLATE` )
+L252 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1104 STRING ) USING TEMPLATE` + sql`TBLPROPERTIES ( "delta.enableRowTracking" = "true" ,` + sql`"delta.enableDeletionVectors" = "false" ,` + sql`"delta.columnMapping.mode" = s14[letters] )` )
+L257 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n1420~2" ) , ( INT , "n1342~2" ) , ( INT , "n1802" )` )
+L261 sql ( sql`SELECT n183 , n10 . n1814 FROM TEMPLATE` ) . collect ( ) . map ( v139 => v139 . getLong ( 0 ) -> v139 . getLong ( 1 ) ) . m15
+L265 sql ( sql`UPDATE TEMPLATE SET n1104 = "n1718~2" WHERE n183 = 1` )
+L266 sql ( sql`DESCRIBE HISTORY TEMPLATE LIMIT 1` ) . select ( "n1301" ) . head ( ) . getLong ( 0 )
+L280 val v1913 = sql`SELECT n183 , n1104 , n10 . n1814 , n10 . n1815 FROM TEMPLATE`
+L285 val v9 = sql ( v1913 )
+L286 v718 ( v9 , v217 )
+L287 v2686 ( v9 , s1374[letters,space] )
+L291 val v138 = v9 . collect ( ) . map ( v139 => v139 . getLong ( 0 ) -> v139 ) . m15
+L292 assert ( v138 . m285 == Set ( 1 , INT , INT ) )
+L293 v138 . foreach {
+L298 assert ( v138 ( 1 ) . getString ( 1 ) == "n1718~2" )

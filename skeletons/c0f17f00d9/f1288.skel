@@ -1,0 +1,11 @@
+language scala
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER=>OTHER}
+L29 import org.apache.spark.sql.delta.implicits.star
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.{Dataset,SparkSession}
+L33 import org.apache.spark.util.OTHER
+L51 def v12897 ( v2603~2 : v1220~2 , spark : SparkSession , v277~2 : v277 ) : Dataset [ v94 ] =
+L57 def v12898 ( ) : Dataset [ v94 ] =
+L58 spark . createDataset ( v12899 ( v2603~2 , v277~2 ) )
+L60 v12898 ( )

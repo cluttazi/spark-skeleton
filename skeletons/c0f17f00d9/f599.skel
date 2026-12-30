@@ -1,0 +1,35 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.SparkException
+L25 import org.apache.spark.internal.OTHER
+L26 import org.apache.spark.sql.star
+L27 import org.apache.spark.sql.functions.star
+L28 import org.apache.spark.sql.types.star
+L33 def v7371 ( v9 : DataFrame , v2883 : Seq [ String ] , v7372 : Int , v7373 : Option [ Column ] ) : DataFrame
+L46 def v7371 ( v9 : DataFrame , v7372 : Int , v2883 : Seq [ String ] , v7374 : String ) : DataFrame =
+L60 v7375 . m2595 ( v9 , v2883 , v7372 , v7373 = None )
+L67 protected def v7376 ( v1600 : Seq [ Column ] , v7377 : Int ) : Column
+L69 override def v7371 ( v9 : DataFrame , v2883 : Seq [ String ] , v7372 : Int , v7373 : Option [ Column ] ) : DataFrame =
+L74 val v2 = v9 . sparkSession . sessionState . conf
+L75 val v7377 = v2 . getConf ( v142 . m3011 )
+L76 val v7378 = v2 . getConf ( v142 . m3012 )
+L77 val v7379 = v2 . getConf ( v142 . m3013 )
+L79 val v1600 = v2883 . map ( v9 ( _ ) )
+L80 val v7380 = v7376 ( v1600 , v7377 )
+L83 var v7381 = if ( v7378 )
+L85 val v7382 = v7373 . m18 ( ( rand ( ) * INT - INT ) . cast ( ByteType ) )
+L86 v9 . withColumn ( v7383 , v7380 ) . withColumn ( v7384 , v7382 ) . repartitionByRange ( v7372 , col ( v7383 ) , col ( v7384 ) ) . drop ( v7384 )
+L90 v9 . withColumn ( v7383 , v7380 ) . repartitionByRange ( v7372 , col ( v7383 ) )
+L94 if ( v7379 )
+L95 v7381 = v7381 . sortWithinPartitions ( v7383 )
+L98 v7381 . drop ( v7383 )
+L104 override protected [ v7385 ] def v7376 ( v1600 : Seq [ Column ] , v7377 : Int ) : Column =
+L106 assert ( v1600 . m33 >= 1 , s1666[letters,space] )
+L107 val v7386 = v1600 . map ( v7387 ( _ , v7377 ) )
+L108 v7388 ( v7386 : _ * ) . cast ( StringType )
+L113 override protected def v7376 ( v1600 : Seq [ Column ] , v7377 : Int ) : Column =
+L114 assert ( v1600 . m33 > 1 , s1667[letters,space] )
+L115 val v7386 = v1600 . map ( v7387 ( _ , v7377 ) )
+L116 val v7389 = v264 . m3014 ( v264 . m3015 ( v7377 ) ) + 1
+L117 v7390 ( v7389 , v7386 : _ * )

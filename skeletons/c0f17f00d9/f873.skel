@@ -1,0 +1,14 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.SparkConf
+L25 import org.apache.spark.sql.Row
+L26 import org.apache.spark.sql.types.star
+L31 protected override def v82 : SparkConf =
+L32 super . m45 . set ( v142 . m1806 . m71 , "true" )
+L96 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( TEMPLATE )` )
+L99 v718 ( sql ( sql`SELECT * FROM TEMPLATE ORDER BY n1142 ASC` ) , v1224 )
+L138 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( v8526 ) )
+L143 v718 ( sql ( sql`SELECT count ( DISTINCT n183 ) FROM TEMPLATE` ) , Row ( v8526 ) )
+L148 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE WHERE ( n183 - TEMPLATE ) % TEMPLATE != 0` ) , Row ( 0 ) )
+L164 sql ( sql`SELECT TEMPLATE ( n183 ) FROM TEMPLATE` ) . collect ( ) . head . getLong ( 0 )

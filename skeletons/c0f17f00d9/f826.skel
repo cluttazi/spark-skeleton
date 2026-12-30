@@ -1,0 +1,53 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.{AnalysisException,Dataset,OTHER}
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.catalog.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.streaming.star
+L31 import org.apache.spark.sql.streaming.{StreamingQuery,OTHER}
+L32 import org.apache.spark.util.OTHER
+L51 spark . range ( INT ) . write . format ( "delta" ) . option ( "path" , v361 ) . saveAsTable ( v1694 )
+L54 v1907 ( spark . readStream . table ( v1694 ) ) ( v1922 ( ) , v718~2 ( 0 , 1 , INT ) )
+L68 spark . sql ( sql`USE TEMPLATE` )
+L70 spark . range ( INT ) . write . format ( "delta" ) . option ( "path" , v361 ) . saveAsTable ( v1694 )
+L72 spark . sql ( sql`USE TEMPLATE` )
+L74 v1907 ( spark . readStream . table ( s1429[letters] ) ) ( v1922 ( ) , v718~2 ( 0 , 1 , INT ) )
+L83 private def v9504 ( v2240 : Dataset [ _ ] , v169 : String , v5598 : Option [ v93~2 ] = None , v2260 : Seq [ String ] = v96 , v1014 : String = "n1109~2" ) : StreamingQuery =
+L91 val v9505 = v2240 . writeStream . format ( v1014 ) . partitionBy ( v2260 : _ * )
+L93 v9505 . option ( "path" , v1925 . m83 )
+L95 v9505 . option ( "checkpointLocation" , v2082 . m83 ) . toTable ( v169 )
+L103 val v9431 = v9504 ( v9506 . toDS ( ) , v169 , Some ( v361 ) )
+L105 v9431 . processAllAvailable ( )
+L107 v2241 ( spark . table ( v169 ) . as [ Int ] , 1 , INT , INT )
+L111 v2241 ( spark . read . format ( "delta" ) . load ( v361 . m83 ) . as [ Int ] , 1 , INT , INT )
+L122 val v9431 = v9504 ( v9506 . toDS ( ) , v169 , None )
+L124 v9431 . processAllAvailable ( )
+L126 v2241 ( spark . table ( v169 ) . as [ Int ] , 1 , INT , INT )
+L130 val v91~2 = spark . sessionState . catalog . m3567 ( v719 ( v169 ) ) . m332
+L131 v2241 ( spark . read . format ( "delta" ) . load ( new v93~2 ( v91~2 ) . m83 ) . as [ Int ] , 1 , INT , INT )
+L142 sql ( sql`CREATE n8~2 TEMPLATE` )
+L144 val v9431 = v9504 ( v9506 . toDS ( ) , v169 , None )
+L146 v9431 . processAllAvailable ( )
+L148 v2241 ( spark . table ( v169 ) . as [ Int ] , 1 , INT , INT )
+L152 val v91~2 = spark . sessionState . catalog . m3567 ( spark . sessionState . m1152 . m1153 ( v169 ) ) . m332
+L154 v2241 ( spark . read . format ( "delta" ) . load ( new v93~2 ( v91~2 ) . m83 ) . as [ Int ] , 1 , INT , INT )
+L163 Seq ( INT , INT , INT ) . toDF ( "n1142" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L167 val v9431 = v9504 ( v9506 . toDS ( ) , v169 , Some ( v361 ) )
+L169 v9431 . processAllAvailable ( )
+L171 v2241 ( spark . table ( v169 ) . as [ Int ] , 1 , INT , INT , INT , INT , INT )
+L175 v2241 ( spark . read . format ( "delta" ) . load ( v361 . m83 ) . as [ Int ] , 1 , INT , INT , INT , INT , INT )
+L188 Seq ( INT , INT , INT ) . toDF ( "n1142" ) . write . saveAsTable ( v169 )
+L189 sql ( sql`CREATE VIEW TEMPLATE AS SELECT * FROM TEMPLATE` )
+L191 v9504 ( v9506 . toDS ( ) , v8876 , None )
+L200 Seq ( INT , INT , INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L205 val v9431 = v9504 ( v9506 . toDS ( ) , v169 , Some ( v361 ) )
+L207 v9431 . processAllAvailable ( )
+L216 Seq ( INT -> "n186" ) . toDF ( "n183" , "n1171" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L221 val v9431 = v9504 ( v9506 . toDS ( ) . toDF ( "n183" , "n1171" ) , v169 , Some ( v361 ) , Seq ( "n1171" ) )
+L224 v9431 . processAllAvailable ( )
+L237 Seq ( 1 ) . toDF ( "n1142" ) . write . format ( "parquet" ) . option ( "path" , v361 . m83 ) . saveAsTable ( v169 )
+L240 v9504 ( v9506 . toDS ( ) , v169 , Some ( v361 ) )
+L252 Seq ( 1 ) . toDF ( "n1142" ) . write . mode ( "append" ) . parquet ( v361 . m83 )
+L254 v9504 ( v9506 . toDS ( ) , v169 , Some ( v361 ) )

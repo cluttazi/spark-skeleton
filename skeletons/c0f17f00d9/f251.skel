@@ -1,0 +1,20 @@
+language java
+L19 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.exception.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.exception.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.exception.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER$
+L25 import org.apache.spark.sql.delta.OTHER
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.util.OTHER$
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L32 import org.apache.spark.sql.SparkSession
+L33 import org.apache.spark.sql.OTHER.catalog.OTHER
+L34 import org.apache.spark.sql.OTHER.catalog.OTHER
+L35 import org.apache.spark.sql.OTHER.catalog.Table
+L128 scala . m1197 < String , scala . Option < v2364 > > v2365 = v1811 $ . m1198 $ . m1199 ( spark ( ) , v656 . name ( ) , v2366 . m1200 ( new v2367 < > ( ) ) )
+L142 long v2368 = v2369 $ . m1198 $ . m1201 ( v1713 . getTimestamp ( spark ( ) . sessionState ( ) . conf ( ) ) )
+L144 return v165 . m1202 ( v2368 )
+L232 v2370 v2371 = new v2370 ( spark ( ) . sessionState ( ) . conf ( ) )
+L233 if ( v2371 . m1203 ( ) )

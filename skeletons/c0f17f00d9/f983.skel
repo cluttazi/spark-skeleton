@@ -1,0 +1,33 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.util.OTHER
+L26 import org.apache.spark.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.internal.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L37 v1117 ( sql`CREATE TABLE n1577 CLUSTER BY n4515 n3956 SET n3046 TABLE n1558` )
+L40 sql ( sql`CREATE TABLE n545~2 ( n186 INT , n1099 STRING ) USING DELTA` + sql`TBLPROPERTIES ( "n1109~2.n1182.n3046" = "n1184" )` )
+L52 sql ( sql`CREATE TABLE n545~2 ( n186 INT , n1099 STRING ) USING DELTA` )
+L54 sql ( sql`ALTER TABLE n545~2 SET TBLPROPERTIES ( "n1109~2.n1182.n3046" = "n1184" )` )
+L63 v1117 ( sql`ALTER TABLE CLUSTER BY n1574 TABLES IS NOT n4516 .` )
+L65 sql ( sql`CREATE TABLE n545~2 ( n186 INT , n1099 STRING ) USING DELTA PARTITIONED BY ( n186 )` )
+L67 sql ( sql`ALTER TABLE n545~2 CLUSTER BY ( n186 )` )
+L75 sql ( sql`ALTER TABLE n545~2 CLUSTER BY n1080~2` )
+L84 v1117 ( sql`ALTER TABLE CLUSTER BY n4517 TABLES IS n1184 .` )
+L87 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 STRING ) USING DELTA` )
+L88 val ( _ , v2106 ) = v90 . m1045 ( spark , v719 ( v165 ) )
+L91 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n186 )` )
+L99 val ( _ , v10172 ) = v90 . m1045 ( spark , v719 ( v165 ) )
+L107 val v9 = ( 1 v101 INT ) . map ( v95 => ( v95 , v95 . m10 ) ) . toDF ( "n186" , "n1099" )
+L109 v9 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v165 )
+L118 val v90~2 = v90 . m49 ( spark , v719 ( v165 ) )
+L119 val v9193 = v90~2 . update ( ) . m328 . collect ( ) . m156
+L120 assert ( v9193 . m33 == INT )
+L121 assert ( v9193 . forall ( _ . m3852 . contains ( v5455 . m3852 ) ) )
+L124 val v11662 = v9193 . map {
+L129 val v11663 = v11662 . m3853 ( INT ) . forall {
+L134 val v11664 = v11662 . m3853 ( INT ) . forall {
+L139 assert ( v11663 || v11664 , s4203[letters,space,quote] )

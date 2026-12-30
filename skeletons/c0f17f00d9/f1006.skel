@@ -1,0 +1,13 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.SparkConf
+L30 import org.apache.spark.sql.OTHER.catalog.OTHER
+L37 override protected def v82 : SparkConf = super . m45 . set ( v142 . m660 . m71 , "true" ) . set ( v142 . m2842 . m71 , "true" )
+L75 def v11781 ( ) : Unit = sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA n1487` + sql`( "delta.checkpointInterval" = s14[letters] )` )
+L90 sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` )
+L102 sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` )
+L124 v4069 . m1946 ( spark , Some ( v446 ) , v532~2 ) . m26 . m1065 ( Some ( v446 . m304 ) , v365 )

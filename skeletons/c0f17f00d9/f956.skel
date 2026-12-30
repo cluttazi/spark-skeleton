@@ -1,0 +1,16 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.implicits.OTHER
+L23 import org.apache.spark.sql.delta.util.OTHER
+L26 import org.apache.spark.sql.Column
+L27 import org.apache.spark.sql.functions.col
+L28 import org.apache.spark.sql.types.DataType
+L66 v5215 . m3760 ( spark , v451 , v93 , v1957 . m53~2 , v1957 . m360 , v138 )
+L81 spark . read . parquet ( v5152 . m10 ) . orderBy ( col ( "n10.n3979" ) ) . select ( col ( "n1148~2" ) ) . as [ String ] . collect ( ) . m2
+L102 spark . read . schema ( v88 ) . parquet ( v5152 . m10 ) . select ( v88 . m120 . m2109 . map { v800 => if ( v800 . m19 == v1187~2 ) { v141 ( v800 . m211 ) . cast ( v800 . m211 ) . as ( v800 . m19 , v800 . m53 ) } else { col ( v800 . m19 ) } } : _ * ) . coalesce ( 1 ) . write . parquet ( v2568 . m10 )
+L136 v2951 . m1446 ( spark , v90~2 , v5287 , v2952 = v5287 . m65 )
+L144 def v11540 ( v4816 : Seq [ v4795 ] ) : Map [ String , v11541 ] = v1094 ( v4816 ) . m2019 ( spark , v90~2 ) . m18 ( v1918 ( s3519[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` ) . select ( col ( "n1078.n1131" ) , col ( "n1078.n1478" ) , col ( "n1078.n1479" ) , col ( "n1078.n2156" ) , col ( "n1078.n2157" ) ) . as [ ( String , Option [ Long ] , Option [ Long ] , Option [ Long ] , Option [ Long ] ) ] . collect ( ) . map {
+L177 sql ( sql`INSERT INTO TEMPLATE ( n183 ) VALUES ( 1 )` )
+L179 sql ( sql`INSERT INTO TEMPLATE ( n183 ) VALUES ( INT )` )

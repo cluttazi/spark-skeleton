@@ -1,0 +1,10 @@
+language scala
+L24 import org.apache.spark.SparkConf
+L25 import org.apache.spark.sql.SparkSession
+L77 protected def v950 ( in : SparkConf ) : SparkConf =
+L84 protected def v12611 : SparkSession =
+L86 val v345 = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( "n1408" ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "spark.sql.warehouse.dir" , v2 . get ( v12612 . m3991 ) ) . config ( "n1153.n1154.n1155" , v2 . get ( v12613 . m3991 ) ) . config ( "spark.sql.catalogImplementation" , "hive" ) . getOrCreate ( )
+L95 v345
+L98 protected def v955 : SparkSession =
+L100 val v345 = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( "n1409" ) . config ( "spark.sql.extensions" , "n1162.n1163.n1164.n1165.n1166.n1167" ) . config ( "spark.sql.catalog.spark_catalog" , "n1162.n1163.n1164.n1165.n1168" ) . config ( s4988[letters] , "false" ) . config ( "spark.sql.warehouse.dir" , v2 . get ( v12612 . m3991 ) ) . config ( "n1153.n1154.n1155" , v2 . get ( v12613 . m3991 ) ) . config ( "spark.sql.catalogImplementation" , "hive" ) . getOrCreate ( )
+L111 v345

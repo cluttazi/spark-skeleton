@@ -1,0 +1,77 @@
+language scala
+L29 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.storage.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L39 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L63 import org.apache.spark.{SparkConf,SparkException}
+L64 import org.apache.spark.sql.OTHER.OTHER
+L65 import org.apache.spark.sql.internal.OTHER
+L66 import org.apache.spark.util.OTHER
+L77 override protected def v3514 ( v365 : Long , v386 : Long , v4354 : v4354~2 , v719~2 : Option [ v719 ] = None ) : v11759 =
+L82 val v1312 = super . m48 ( v365 , v386 , v4354 , v719~2 )
+L86 v11830 ( v365 , v4354 )
+L87 v1312
+L97 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L100 override def v11831 ( v918 : String , v11603 : java . m3603 . m3604 , v719~2 : v11832 , v132 : v261 [ v11833 ] , v444 : v261 [ v11833 ] ) : v11763 =
+L110 val v4354 = v4354~2 ( new v3326 ( Map . empty [ String , String ] . m166 , v11834 ) , v5 , Map ( v3326 . m1549 -> v11835 . m10 ) )
+L117 v4354 . m1061 ( Some ( v719~2 ) )
+L127 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L128 val v613 = v5 . m57
+L132 override def v3514 ( v918 : String , v11603 : java . m3603 . m3604 , v719~2 : v11832 , v3514 : v261 [ v11759 ] , v4480 : v261 [ v11833 ] , v3451 : v261 [ v2781 ] , v604 : v261 [ v2781 ] , v2335 : v261 [ v2780 ] , v2338 : v261 [ v2780 ] , v11836 : v11837 [ v4356 ] , v11599 : v261 [ v5711~2 ] ) : Unit =
+L150 v11758 ( v613 )
+L151 val v4348 = new v4349 ( v613 , v261 . empty ( ) , Map ( v3326 . m1549 -> v11835 . m10 ) . m166 )
+L167 v4353 . m48 ( v7824 ( v5 . m60 , v5 . m56 ( ) ) , v5 . m56 ( ) , v4348 , 1 , v110 ( v686~2 . m608 ) . m166 , v4236 , v4234 )
+L184 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L185 val v613 = v5 . m57
+L186 val v4354 = v11761 ( v5 )
+L187 v4354 . m3877 . m1063 ( v613 , v261 . empty ( ) , - 1 , v11798 , v121 ( 1 , 1 ) )
+L190 v11758 ( v613 )
+L191 ( 1 v101 INT ) . foreach ( v95 => v3514 ( v95 , v95 , v4354 ) )
+L193 val v102 = v613 . m55 ( v5 . m56 ( ) )
+L194 v102 . delete ( v109 . m61 ( v613 , INT ) , false )
+L195 v102 . delete ( v109 . m61 ( v613 , INT ) , false )
+L196 v102 . delete ( v109 . m61 ( v613 , INT ) , false )
+L199 v4354 . m1065 ( INT , Some ( INT ) )
+L203 v4354 . m1065 ( INT , Some ( INT ) )
+L205 v11753 ( v4354 , v613 , INT )
+L212 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L213 val v613 = v5 . m57
+L215 val v4354 = v11761 ( v5 )
+L216 v4354 . m3877 . m1063 ( v613 , v261 . empty ( ) , - 1 , v11798 , v121 ( 1 , 1 ) )
+L218 val v451 = v5 . m56 ( )
+L219 val v102 = v613 . m55 ( v451 )
+L221 v11758 ( v613 )
+L225 v3514 ( v1405 , v1405 , v4354 )
+L231 v102 . delete ( v109 . m61 ( v613 , v2499 ) , false )
+L233 val v4348 = new v4349 ( v613 , v261 . empty ( ) , v4354 . m3878 . m166 )
+L236 val v3326~2 = v4354 . m3877 . m212 [ v3326 ]
+L238 assert ( v3326~2 . m3868 ( v1405 , v451 , v7824 ( v5 . m60 , v451 ) , v4348 ) == v11838 )
+L253 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L254 val v613 = v5 . m57
+L260 override def v11839 ( v2393~2 : v2393 , v451 : v149 , v4348 : v4349 , v365 : Long , v4480 : v11833 ) : Unit =
+L277 val v11840 = v11761 ( v5 )
+L279 val v11841 = v11840 . copy ( v4353 = v11842 )
+L283 v11758 ( v613 )
+L287 ( 1 v101 INT ) . foreach ( v95 => super . m48 ( v365 = v95 , v386 = v95 , v4354 = v11841 ) )
+L295 super . m48 ( v365 = INT , v386 = INT , v4354 = v11841 )
+L297 val v918 = v11841 . m3878 ( v3326 . m1549 )
+L310 v3514 ( v365 = INT , v386 = INT , v4354 = v11840 )
+L313 v11753 ( v11840 , v613 , v365 = INT )
+L323 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L324 val v613 = v5 . m57
+L325 val v4354 = v11761 ( v5 )
+L326 v11758 ( v613 )
+L337 v4354 . m48 ( 1 , v110 ( v686~2 . m608 ) , v4234 , v11843 = None , v4236 )
+L343 v11830 ( 1 , v4354 )
+L359 val v5 = v90 . m49 ( spark , v1288 . m10 )
+L370 val v613 = v5 . m57
+L371 val v4354 = v11761 ( v5 ) . copy ( v4353 = v11844 )
+L373 v11758 ( v613 )
+L376 v3514 ( v365 = 1 , v386 = 1 , v4354 )

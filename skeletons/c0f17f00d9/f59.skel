@@ -1,0 +1,22 @@
+language scala
+L26 import org.apache.spark.sql.delta.star
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.delta.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L41 import org.apache.spark.internal.OTHER
+L42 import org.apache.spark.sql.SparkSession
+L43 import org.apache.spark.sql.OTHER.catalog.OTHER
+L226 val v438 = spark . sessionState . conf . getConf ( v142 . m192 )
+L240 case ( Some ( v365 ) , _ ) if v439 . m65 - v365 <= v438 =>
+L259 val v440 = spark . sessionState . conf . getConf ( v142 . m192 )
+L265 val v441 = v442 . m193 ( spark = spark , v90~2 = v5 , v132 = v443 . m65 + 1 , v444 = v439 . m65 , v445 = v446 )
+L272 v447 ( v439 . m194 , "n1109~2.n1278.n1281.n1282" , v63 = Map ( "n1283" -> ( v443 . m65 + 1 ) , "n1284" -> v439 . m65 , "n1285" -> v441 . m24 ) )
+L282 val v448 = v442 . m195 ( spark , v441 )
+L284 v448 . foreach {
+L286 v449 . m196 ( v440 ) . foreach {
+L308 v450 . m196 ( v440 ) . foreach {

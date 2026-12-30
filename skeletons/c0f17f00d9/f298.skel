@@ -1,0 +1,73 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.storage.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.streaming.{StreamingQueryException,OTHER,Trigger}
+L65 spark . range ( 0 , v1659 * v2665 , 1 , v1659 ) . write . format ( "delta" ) . save ( v91~2 )
+L67 assert ( v90 . m49 ( spark , v91~2 ) . update ( ) . m328 . count ( ) == v1659 )
+L69 sql ( sql`ALTER TABLE delta . `n9`` + sql`SET TBLPROPERTIES ( "delta.enableDeletionVectors" = "true" )` )
+L73 sql ( sql`DELETE FROM delta . `n9` WHERE n183 < INT AND n183 % INT = 0` )
+L76 sql ( sql`DELETE FROM delta . `n9` WHERE n183 >= TEMPLATE` )
+L77 val v25~2 = v90 . m49 ( spark , v91~2 ) . update ( ) . m328 . collect ( )
+L78 assert ( v25~2 . m24 == v1659 - INT )
+L79 assert ( v25~2 . count ( _ . m433 != null ) == INT )
+L90 val ( v2603~2 , _ ) = v2602 ( v91~2 )
+L91 assert ( v2603~2 . m1285 . m653 == v2666 )
+L106 val v1437 = spark . readStream . options ( v1729 )
+L109 v1437 . table ( s790[letters,quote] )
+L111 v1437 . format ( "delta" ) . load ( v91~2 )
+L113 val v317 = v166 . writeStream . option ( "checkpointLocation" , new v93~2 ( v361 , s1361[letters] ) . m10 )
+L115 val v1913 = v2667 match
+L116 case Some ( v803 ) => v317 . format ( "parquet" ) . start ( v803 . m83 )
+L117 case None => v317 . format ( "memory" ) . queryName ( v2414 ) . start ( )
+L120 v1913 . processAllAvailable ( )
+L122 val v2664 = v1913 . m212 [ v2668 ] . m1300
+L123 val v2669 = v2664 . m1301 . m1302 . map ( _ . m313 . m314 ) . m118
+L124 assert ( v2669 == Seq ( v2670 ) )
+L125 val v138 = v2667 . map ( v803 => spark . read . parquet ( v803 . m83 ) ) . m18 ( spark . table ( v2414 ) )
+L127 assert ( v138 . count ( ) == v138 . select ( "n183" ) . distinct ( ) . count ( ) )
+L128 v138 . count ( )
+L130 v1913 . stop ( )
+L134 private def v2671 ( v1605 : v2145 , v2672 : Int , v1748 : Long ) : Unit = v1927 ( v1604 = v1605 , v208 = "n1921" , v1929 = Some ( s1362[digits] ) , v1731 = Map ( "n1922" -> s1363[letters] , "n1923" -> v1748 . m10 , "n1924" -> v2672 . m10 ) , v2673 = true )
+L149 private def v1370 ( v91~2 : String ) : Long = v90 . m49 ( spark , v91~2 ) . update ( ) . m65
+L153 val v5 = v90 . m49 ( spark , v91~2 )
+L154 val v365 = v5 . update ( ) . m65
+L155 val v2674 = v5 . m1303 ( v365 ) . m18 ( v1918 ( s1364[letters,space] ) )
+L157 val v2675 = v113 . toJson ( v2674 . copy ( v1659 = v2676 , v505 = None ) )
+L158 v5 . m60 . write ( v109 . m1304 ( v5 . m57 , v365 ) , v110 ( v2675 ) , v2677 = true , v5 . m56 ( ) )
+L166 val v2392~2 = new v2392 ( Map . empty , v2393 ( spark ) )
+L167 val v2603~2 = v2581~2 . m1263 ( v91~2 ) . build ( v2392~2 . m1262 ( ) ) . m212 [ v1220~2 ]
+L169 ( v2603~2 , v2392~2 )
+L180 val v1748 = v1370 ( v91~2 )
+L186 v2671 ( v1928 , v2672 , v1748 )
+L218 assert ( spark . read . table ( s790[letters,quote] ) . count ( ) == v1659 )
+L228 val ( v2603~2 , v2392~2 ) = v2602 ( v91~2 )
+L229 val v532~2 = new v2584 ( v2603~2 , v2392~2 )
+L231 assert ( v532~2 . m328 . count ( ) == v1659 )
+L233 v532~2 . m1305 ( v2672 = INT )
+L235 v2671 ( v1605 , v2672 = INT , v2603~2 . m597 )
+L270 val v1913 = spark . readStream . option ( "maxFilesPerTrigger" , s961[digits] ) . table ( s790[letters,quote] ) . writeStream . format ( "parquet" ) . option ( "checkpointLocation" , new v93~2 ( v361 , s1365[digits,letters] ) . m10 ) . trigger ( Trigger . ProcessingTime ( "1 hour" ) ) . start ( v1925 . m83 )
+L278 assert ( v1913 . recentProgress . exists ( _ . m1306 == 0 ) )
+L281 v1913 . stop ( )
+L283 assert ( spark . read . parquet ( v1925 . m83 ) . count ( ) == INT )
+L296 val v5 = v90 . m49 ( spark , v91~2 )
+L297 val v2678 = v5 . update ( )
+L299 def v2679 : v2511 = v2511 . create ( spark , v2507 , v5 . m1245 , v5 . m223 . m10 , Map . empty )
+L305 v2679 . m1252 ( v2510 ( v5 . m1245 , v2678 . m65 , v2678 . schema . m608 , v2678 . m53 . m272 . m608 , v2554 = "" ) )
+L311 val v2680 = v2679 . m938
+L312 assert ( v2680 . map ( _ . m1241 ) . contains ( v2678 . m65 ) )
+L315 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMNS ( n1668 STRING )` )
+L324 assert ( v2679 . m938 == v2680 )
+L333 assert ( v1370 ( v91~2 ) == INT )
+L334 val v138 = spark . read . format ( "delta" ) . load ( v91~2 ) . count ( )
+L337 assert ( v2681 ( v361 , v91~2 , "n568" ) == v138 )
+L351 val ( v2603~2 , v2392~2 ) = v2602 ( v91~2 )
+L352 assert ( v2603~2 . m1285 . m26 . m1307 == 1 )
+L353 new v2584 ( v2603~2 , v2392~2 ) . m1305 ( v2672 = INT )
+L362 v2671 ( v1605 , v2672 = INT , v2682 . m597 )
+L372 spark . range ( v1659 , v1659 + 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )

@@ -1,0 +1,59 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.OTHER
+L28 import org.apache.spark.SparkException
+L29 import org.apache.spark.internal.OTHER
+L30 import org.apache.spark.rdd.RDD
+L31 import org.apache.spark.sql.{DataFrame,Dataset,Row,SparkSession}
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.optimizer.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L41 import org.apache.spark.sql.internal.OTHER.star
+L42 import org.apache.spark.sql.OTHER.OTHER
+L43 import org.apache.spark.storage.StorageLevel
+L81 protected def v5973 ( spark : SparkSession ) : String = spark . conf . get ( v142 . m2820 )
+L93 protected var v6712 : Option [ RDD [ v2446 ] ] = None
+L118 protected def v5951 ( spark : SparkSession , v90~2 : v90 , v1688 : Map [ String , v5580 ] , v5950 : SparkSession => Seq [ Row ] ) : Seq [ Row ] =
+L130 v5918 = v5950 ( spark )
+L133 val v6713 = v4601 == spark . conf . get ( v142 . m2821 )
+L135 v6714 ( v2427 , v6713 , v90~2 ) match
+L155 v6712 . foreach {
+L155 v200 =>
+L156 v200 . unpersist ( )
+L158 v6712 = None
+L183 private def v6714 ( v2427 : v752 , v6713 : Boolean , v90~2 : v90 ) : v6715 . m1068~2 = v2427 match
+L192 if v6712 . m23 && v4 . m1192 == "n2392" && Option ( v4 . m863 . get ( "n2393" ) ) . exists ( _ . contains ( s1639[letters] ) ) =>
+L199 if ( ! v6713 )
+L203 v447 ( v90~2 , v6716 , v63 = v6717 ( v6718 = v6719 . m2822 . m10 , v4601 = v4601 , v6720 = v6712 . m26 . m2823 . m10 ) )
+L236 v6714 ( v2427 . m1029 ( ) , v6713 , v90~2 )
+L258 private def v6721 ( v1556 : v1883 , spark : SparkSession )
+L260 spark . conf . get ( v6140 ) || spark . conf . get ( v6722 ) || v6723 ( v1556 )
+L268 protected def v5948 ( spark : SparkSession , v166 : v1883 , v5943 : Boolean ) : ( Boolean , v5988 . m2547 ) =
+L271 val v6724 = v5973 ( spark )
+L272 val v6725 = spark . conf . get ( v142 . m2824 )
+L277 val v6726 = spark . conf . get ( v142 . m2825 )
+L279 v6724 match
+L285 if ( v5943 && spark . conf . get ( v142 . m2545 ) )
+L295 else if ( v6725 && v6721 ( v166 , spark ) )
+L303 else if ( v6726 && v6016 ( v2317 . m1158 ( spark , v166 ) ) )
+L322 protected def v5940 ( spark : SparkSession , v166 : v1883 , v208 : v855 , v5941 : Seq [ v6017 ] , v5942 : Seq [ v6018 ] , v5943 : Boolean ) : Unit =
+L329 val ( v5211 , v5947 ) = v5948 ( spark , v166 , v5943 )
+L334 v6706 = Some ( v6706~2 ( v9 = v2317 . m1158 ( spark , v166 ) , v6727 = false , v5947 = v5947 ) )
+L358 v2317 . m1158 ( spark , v6728 )
+L360 v2317 . m1158 ( spark , v166 )
+L364 v6729 = StorageLevel . m472 ( if ( v4601 == 1 ) { spark . conf . get ( v142 . m2826 ) } else if ( v4601 == INT ) { spark . conf . get ( v142 . m2827 ) } else { spark . conf . get ( v142 . m2828 ) } )
+L392 val v200 = v6730 . m212 [ v6547 ] . rdd
+L393 assert ( v200 . m2829 )
+L394 v6712 = Some ( v200 )
+L395 v200 . setName ( "n2394" )
+L400 v6706 = Some ( v6706~2 ( v9 = v2317 . m1158 ( spark , v6730 ) , v6727 = true , v5947 = v5947 ) )
+L438 case class v6706~2 ( v9 : DataFrame , v6727 : Boolean , v5947 : v5988 . m2547 )

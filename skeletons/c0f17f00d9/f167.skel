@@ -1,0 +1,8 @@
+language scala
+L242 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L394 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L396 v1475 ( v1476 = ( v1477 , v277~2 ) => { spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 ) v1478 ( v1479 ) ( v1477 , v277~2 ) } , v91~2 , v1480 = false , v1481 = 0 , v1482 = 1 , v1483 = INT , v1484 = ( v14 ) => v1303 ( v14 , v91~2 ) , v1485 = Some ( INT ) , v1486 = INT , v1487 = INT , v1488 = None )
+L419 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L421 v1475 ( v1476 = ( v1477 , v277~2 ) => { spark . sql ( sql`ALTER TABLE n1109~2 . `` + v91~2 + sql`` n1078~2 n1196 n1529 INT` ) v1478 ( v1479 ) ( v1477 , v277~2 ) } , v91~2 , v1480 = true , v1481 = 0 , v1484 = ( v14 ) => v1303 ( v14 , v91~2 ) )
+L437 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L450 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )

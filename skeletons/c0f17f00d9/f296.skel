@@ -1,0 +1,39 @@
+language scala
+L19 import org.apache.spark.sql.DataFrame
+L20 import org.apache.spark.sql.OTHER.expressions.OTHER
+L21 import org.apache.spark.sql.OTHER.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L28 private def v2649 ( v1556 : v2650 ) : Seq [ v2651 ] = v2652 ( v1556 )
+L33 protected final def v2653 ( v9 : DataFrame , v239 : String ) : Unit =
+L34 val v1556 = v9 . queryExecution . m1237
+L35 assert ( v2649 ( v1556 ) . m23 , s1351[digits,letters,space,backslash] )
+L38 assert ( v2652 ( v1556 ) { case _ : v2654 => true } . isEmpty , s1352[letters,space,backslash] )
+L43 protected final def v2655 ( v9 : DataFrame , v217 : Int , v239 : String ) : Unit =
+L47 val v1556 = v9 . queryExecution . m1237
+L48 val v2656 = v2649 ( v1556 ) . m33
+L49 assert ( v2656 == v217 , s1353[digits,letters,space,backslash] )
+L52 assert ( v2652 ( v1556 ) { case _ : v2654 => true } . isEmpty , s1352[letters,space,backslash] )
+L57 protected final def v2657 ( v9 : DataFrame , v2658 : Int , v239 : String ) : Seq [ Seq [ String ] ] =
+L61 v2655 ( v9 , v2658 , v239 )
+L62 v2649 ( v9 . queryExecution . m1237 ) . map ( _ . m1299 . fieldNames . m2 )
+L66 protected final def v2659 ( v9 : DataFrame , v217 : Int , v239 : String ) : Unit =
+L70 v2653 ( v9 , v239 )
+L71 val v1556 = v9 . queryExecution . m1237
+L72 val v2660 = v2649 ( v1556 )
+L74 assert ( v2660 . m23 && v2660 . forall ( _ . description ( ) . contains ( v2617 ) ) , s1354[digits,letters,space,edge] + s1355[letters,space] [ s489[edge] , s489[edge] ] s1356[letters,backslash] )
+L80 protected final def v2661 ( v9 : DataFrame , v239 : String ) : Unit =
+L83 v2653 ( v9 , v239 )
+L84 val v1556 = v9 . queryExecution . m1237
+L85 val v2660 = v2649 ( v1556 )
+L86 assert ( v2660 . m23 && v2660 . forall ( v1881 => ! v1881 . description ( ) . contains ( "n1913" ) ) , s1357[digits,letters,space,edge] + s1355[letters,space] [ s489[edge] , s489[edge] ] s1356[letters,backslash] )
+L92 protected final def v2662 ( v9 : DataFrame , v239 : String ) : Unit =
+L95 v2653 ( v9 , v239 )
+L96 val v1556 = v9 . queryExecution . m1237
+L97 val v2663 = v2652 ( v1556 )
+L100 assert ( v2663 , s1358[digits,letters,space,backslash] )
+L108 val v1556 = v2664 . m1237
+L109 val v2660 = v2652 ( v1556 )
+L112 assert ( v2660 . m23 , s1359[digits,letters,space,backslash] )
+L113 assert ( v2652 ( v1556 ) { case _ : v2654 => true } . isEmpty , s1352[letters,space,backslash] )
+L116 assert ( v2660 . forall ( v1881 => ! v1881 . description ( ) . contains ( "n1913" ) ) , s1360[letters,space,edge] + s1355[letters,space] [ s489[edge] , s489[edge] ] s942[] )

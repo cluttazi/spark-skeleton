@@ -1,0 +1,31 @@
+language scala
+L19 import org.apache.spark.sql.delta.storage.{OTHER,OTHER,OTHER}
+L21 import org.apache.spark.{SparkConf,SparkContext,OTHER}
+L22 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L23 import org.apache.spark.sql.OTHER.star
+L32 private def v8335 ( v3955 : Seq [ ( String , String ) ] ) : SparkConf =
+L33 val v82 = new SparkConf ( v8336 = false ) . setMaster ( "n1294" )
+L34 case ( v140 , v141 ) => v82 . set ( v140 , v141 )
+L35 v82
+L51 val v82 = v8335 ( v10302 . map ( ( _ , v8345 ) ) )
+L52 v826 ( SparkSession . builder . config ( v82 ) . getOrCreate ( ) )
+L52 spark =>
+L53 assert ( v2393 ( spark ) . m47 [ v8342 ] )
+L54 assert ( v2393 ( spark ) . m212 [ v8342 ] . m3354 . m313 . m66 == v8345 )
+L74 val v82 = v8335 ( Seq ( ( v10303 , v7820 ) , ( v10304 , v7812 ) ) )
+L75 val v14 = v758 [ AnalysisException ] ( v826 ( SparkSession . builder . config ( v82 ) . getOrCreate ( ) ) { spark => v2393 ( spark ) } )
+L80 assert ( v14 . m373 . contains ( s2860[letters,space,quote] ) )
+L119 val v82 = v8335 ( v3955 )
+L120 v826 ( SparkSession . builder . config ( v82 ) . getOrCreate ( ) )
+L120 spark =>
+L122 v2393 ( spark )
+L127 val v82 = v8335 ( Seq ( ( v10305 ( v10306 ) , v8345 ) , ( v10306 , v8050 . m3663 ) ) )
+L130 val v14 = v758 [ v966 ] ( v826 ( SparkSession . builder . config ( v82 ) . getOrCreate ( ) ) { spark => v2393 ( spark ) } )
+L135 assert ( v14 . m373 . contains ( s2861[letters,space,edge] + s2862[letters,space,edge] + s2863[letters,space] ) )
+L154 val v82 = v8335 ( v3955 )
+L155 v826 ( SparkSession . builder . config ( v82 ) . getOrCreate ( ) )
+L155 spark =>
+L157 v2393 ( spark )
+L162 val v82 = v8335 ( Seq ( ( v10305 ( v10307 ) , v8345 ) , ( v10307 , v8050 . m3663 ) ) )
+L165 val v14 = v758 [ v966 ] ( v826 ( SparkSession . builder . config ( v82 ) . getOrCreate ( ) ) { spark => v2393 ( spark ) } )
+L170 assert ( v14 . m373 . contains ( s2861[letters,space,edge] + s2864[letters,space] + s2865[letters,space,edge] + s2866[letters,space] ) )

@@ -1,0 +1,63 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L27 import org.apache.spark.sql.{AnalysisException,DataFrame}
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.util.OTHER.star
+L30 import org.apache.spark.sql.functions.star
+L31 import org.apache.spark.sql.types.LongType
+L36 def v8457 ( v7965 : v7965~2 , v2063 : v8472 , v1229 : v8472 , v6574 : Option [ v6575 ] = Some ( v6597 ) , v8471 : Map [ String , String ] = Map . empty ) : DataFrame =
+L46 var v51 : DataFrame = null
+L49 v51 = v8457 ( v7965 , v2063 , v1229 , None , v8471 )
+L51 return v51
+L84 sql ( sql`SELECT * FROM TEMPLATE ( s14[letters] , TEMPLATE )` )
+L86 sql ( sql`SELECT * FROM TEMPLATE ( s14[letters] , TEMPLATE , TEMPLATE )` )
+L95 val v4900 = sql`CREATE TABLE TEMPLATE USING DELTA`
+L96 val v2415 = sql`AS SELECT * FROM n1824 ( s14[letters] , 0 , 1 )`
+L111 v1927 ( v758 [ v7740 ] { v8457 ( new v169~2 ( v1694 ) , v2063 , v1229 ) } , "n3209" )
+L138 val v8283 = v2529 . m1248 ( spark )
+L139 val v1262 = sql ( sql`SELECT n183 , n1117 FROM n1824 ( s14[letters] , 0 , 1 )` ) . where ( col ( "n183" ) < lit ( INT ) )
+L142 assert ( v1262 . columns === Seq ( "n183" , "n1117" ) )
+L143 v718 ( v1262 , spark . range ( INT ) . withColumn ( "n1117" , lit ( "n1717" ) ) )
+L148 assert ( v8283 . map ( _ . m1237 ) . m10 . contains ( s1939[digits,letters,space] ) )
+L158 val v1262 = sql ( sql`SELECT * FROM n1188~2 ( INT ) WHERE n183 > ( SELECT count ( * ) FROM n1824 ( s14[letters] , 0 , 1 ) )` )
+L162 v718 ( v1262 , spark . range ( INT , INT ) . toDF ( ) )
+L174 v718 ( spark . sql ( sql`SELECT * FROM n1824~2 ( s14[letters] , 0 , 1 )` ) , spark . sql ( sql`SELECT * FROM n1824~3 ( s14[letters] , 0 , 1 )` ) )
+L186 v718 ( spark . sql ( sql`SELECT * FROM n3017~2 ( s14[letters] , 0 , 1 )` ) , spark . sql ( sql`SELECT * FROM n3017~3 ( s14[letters] , 0 , 1 )` ) )
+L199 v718 ( spark . sql ( sql`SELECT * FROM n1824 ( s14[letters] , 0 , 1 )` ) , spark . sql ( sql`SELECT * FROM n1824 ( s1940[letters,quote] , 0 , 1 )` ) )
+L209 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v144 )
+L211 val v8473 = Seq ( sql`SELECT * FROM n1824 ( )` , sql`SELECT * FROM n1824 ( "n545~2" , 1 , INT , INT )` , sql`SELECT * FROM n1824 ( "n545~2" )` , sql`SELECT * FROM n3017 ( )` , sql`SELECT * FROM n3017 ( "n545~2" , 1 , INT , INT )` , sql`SELECT * FROM n3017 ( "n545~2" )` )
+L232 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v144 )
+L234 val v8473 = Seq ( sql`SELECT * FROM n1824 ( 1 , 1 )` , sql`SELECT * FROM n1824 ( s14[letters] , FLOAT )` , sql`SELECT * FROM n3017 ( 1 , 1 )` , sql`SELECT * FROM n3017 ( s14[letters] , FLOAT )` )
+L255 spark . range ( INT ) . write . format ( "delta" ) . option ( "path" , v361 . m135 ) . saveAsTable ( v144 )
+L256 spark . range ( INT ) . toDF ( "n1301" ) . write . format ( "delta" ) . saveAsTable ( v8474 )
+L259 val v8475 = Seq ( ( sql`SELECT * FROM n1824 ( s14[letters] , ( SELECT max ( n1301 ) FROM TEMPLATE ) )` , "n1824" , "n3210" , INT , "n3211.*" ) , ( sql`SELECT * FROM n1824 ( s14[letters] , 0 , ( SELECT max ( n1301 ) FROM TEMPLATE ) )` , "n1824" , "n3212" , INT , "n3211.*" ) , ( sql`SELECT * FROM n3017 ( s14[letters] ,` + sql`( SELECT max ( n1301 ) FROM TEMPLATE ) )` , "n3017" , "n3210" , INT , "n3211.*" ) , ( sql`SELECT * FROM n1824 ( s14[letters] , max ( 1 ) )` , "n1824" , "n3210" , INT , s1941[letters] ) , ( sql`SELECT * FROM n1824 ( s14[letters] , 0 , max ( 1 ) )` , "n1824" , "n3212" , INT , s1941[letters] ) , ( sql`SELECT * FROM n3017 ( s14[letters] , max ( 1 ) )` , "n3017" , "n3210" , INT , s1941[letters] ) )
+L306 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v144 )
+L307 spark . range ( INT ) . toDF ( "n1301" ) . write . format ( "delta" ) . saveAsTable ( v8474 )
+L309 val v44 = sql`SELECT * FROM TEMPLATE n1603 WHERE exists ( SELECT 1 FROM n1824 ( s14[letters] , n1603 . n1301 + 0 ) )`
+L333 val v90~2 = v90 . m49 ( spark , v719 ( v144 ) )
+L336 v2475 ( v90~2 , 0 , v8058 - INT )
+L337 v2475 ( v90~2 , 1 , v8058 )
+L338 v2475 ( v90~2 , INT , v8058 + INT )
+L346 val v8476 = sql ( sql`SELECT * FROM n1824 ( s14[letters] , 0 , now ( ) )` )
+L347 v8051 ( v90 . m49 ( spark , v719 ( "n545~2" ) ) , v8476 , spark . range ( INT ) . withColumn ( "n1117" , lit ( "n1717" ) ) . withColumn ( "n1715" , ( col ( "n183" ) / INT ) . cast ( LongType ) ) )
+L356 val v8477 = sql ( sql`SELECT * FROM n1824 ( s14[letters] , 0 , now ( ) + INTERVAL INT SECONDS )` )
+L357 v8051 ( v90 . m49 ( spark , v719 ( "n545~2" ) ) , v8477 , spark . range ( INT ) . withColumn ( "n1117" , lit ( "n1717" ) ) . withColumn ( "n1715" , ( col ( "n183" ) / INT ) . cast ( LongType ) ) )
+L365 val v8478 = sql ( sql`SELECT * FROM n1824` + sql`( s14[letters] , string ( date_sub ( current_date ( ) , 1 ) ) , string ( now ( ) ) )` )
+L367 v8051 ( v90 . m49 ( spark , v719 ( "n545~2" ) ) , v8478 , spark . range ( INT ) . withColumn ( "n1117" , lit ( "n1717" ) ) . withColumn ( "n1715" , ( col ( "n183" ) / INT ) . cast ( LongType ) ) )
+L380 sql ( sql`SELECT * FROM n1824 ( now ( ) , 1 , 1 )` )
+L386 sql ( sql`SELECT * FROM n1824 ( "n3213" , 1 , 1 )` )
+L391 spark . range ( 1 ) . write . format ( "delta" ) . saveAsTable ( "n545~2" )
+L393 sql ( sql`SELECT * FROM n1824 ( concat ( "n3214" , "n1437" ) , 1 , 1 )` )
+L403 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v144 )
+L404 v1927 ( v758 [ AnalysisException ] { sql ( sql`SELECT * FROM n1824 ( s14[letters] , 0 , n183 )` ) } , "n3159.n3215" , v1731 = Map ( "n3216" -> s1942[letters,quote] ) , v8427 = Array ( v8428 ( v7400 = "n183" , v2063 = INT , v8429 = INT ) ) )
+L425 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( "n545~2" )
+L426 val v5 = v90 . m49 ( spark , v719 ( v169 = "n545~2" ) )
+L430 assert ( v5 . update ( ) . m360 == v121 ( INT , INT ) . m2086 ( Seq ( v8004 , v8005 , v2073 , v730 ) ) )
+L436 assert ( v5 . update ( ) . m360 == v121 ( 1 , INT ) . m2086 ( Seq ( v8004 , v8005 , v2073 ) ) )
+L447 spark . range ( INT ) . write . format ( "parquet" ) . option ( "path" , v361 . m135 ) . saveAsTable ( "n545~2" )
+L452 spark . sql ( sql`SELECT * FROM n1824 ( "n545~2" , 0 , 1 )` )
+L458 spark . sql ( sql`SELECT * FROM n3017 ( s14[letters] , 0 , 1 )` )

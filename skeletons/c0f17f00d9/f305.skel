@@ -1,0 +1,4 @@
+language scala
+L94 def v2774 ( v2775 : List [ v2776 ] , v2777 : v2777~2 ) : Unit =
+L95 v2775 . groupBy ( v1530 => v1530 . m1327 . m1328 . last . m1328 . head . m1329 ) . foreach {
+L98 case ( v2778 , v2775 ) =>

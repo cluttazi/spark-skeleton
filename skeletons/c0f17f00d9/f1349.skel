@@ -1,0 +1,12 @@
+language java
+L32 import org.apache.spark.sql.OTHER.expressions.OTHER
+L33 import org.apache.spark.sql.delta.OTHER
+L34 import org.apache.spark.sql.delta.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.types.DataTypes
+L37 import org.apache.spark.sql.types.MetadataBuilder
+L38 import org.apache.spark.sql.types.StructField
+L152 v12516 . add ( new StructField ( "n1814" , DataTypes . LongType , v13463 , new MetadataBuilder ( ) . withMetadata ( org . apache . spark . sql . m609 . m359 . m4242 . metadata ( "n1814" , "n5392" ) ) . m479 ( "n5393" , true ) . build ( ) ) )
+L185 v12516 . add ( new StructField ( "n1815" , DataTypes . LongType , v13463 , new MetadataBuilder ( ) . withMetadata ( org . apache . spark . sql . m609 . m359 . m4242 . metadata ( "n1815" , "n5394" ) ) . m479 ( "n5395" , true ) . build ( ) ) )
+L199 org . apache . spark . sql . m72 . m1505 . m360~2 v13464 = v396~2 . fromJson ( v9404 ) . wrap ( ) . m360 ( )
+L203 org . apache . spark . sql . m72 . m1505 . m53~3 v13465 = v396~2 . fromJson ( v13466 ) . wrap ( ) . m53~2 ( )

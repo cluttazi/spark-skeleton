@@ -1,0 +1,11 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L24 import org.apache.spark.sql.{Dataset,Row,SparkSession}
+L25 import org.apache.spark.sql.OTHER.catalog.OTHER
+L47 override def v6496 ( spark : SparkSession , v90~2 : v90 , v445 : Option [ v446~2 ] , v6497 : String , v6498 : v6499 ) : v6500 = new v6512 ( spark , v90~2 , v445 , v6497 , v6498 )
+L73 override def v1526 ( spark : SparkSession ) : Seq [ Row ] =
+L74 if ( ! spark . sessionState . conf . getConf ( v142 . m2772 ) )
+L84 super . m375 ( spark )

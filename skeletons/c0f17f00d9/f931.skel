@@ -1,0 +1,30 @@
+language scala
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.OTHER
+L27 import org.apache.spark.sql.Row
+L28 import org.apache.spark.sql.OTHER.OTHER
+L76 val v446 = spark . sessionState . catalog . m370 ( v719 ( v169 ) )
+L77 v90~2 . m50 ( Some ( v446 ) , Some ( v90~2 . update ( ) ) ) . m48 ( Seq . empty , v908 . m2235 ( v5098 = false , v5213 = v5257 . m2242 . m19 ) )
+L131 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L145 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L146 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L160 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA | TBLPROPERTIES ( | s14[letters] = s14[letters] , | "delta.columnMapping.mode" = "n183" , | "delta.enableDeletionVectors" = "true" , | "delta.checkpointInterval" = s786[digits] , | "delta.checkpointPolicy" = "n568~2" )` . m32 )
+L168 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L169 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L177 v718 ( sql ( sql`SELECT * FROM TEMPLATE` ) , Seq ( Row ( 1 ) , Row ( INT ) ) )
+L186 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L187 val v10964 = v10965 ( sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) )
+L226 ( 1 v101 INT ) . foreach ( v95 => sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) )
+L269 ( 1 v101 INT ) . foreach ( v95 => sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) )
+L294 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L301 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L308 val v10966 = v10967 ( sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) )
+L332 ( 1 v101 INT ) . foreach ( v95 => sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) )
+L391 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L399 ( 1 v101 INT ) . foreach ( _ => sql ( sql`INSERT INTO TEMPLATE SELECT * FROM n1188 ( INT )` ) )
+L405 sql ( sql`INSERT INTO TEMPLATE SELECT * FROM n1188 ( INT )` )
+L407 sql ( sql`INSERT INTO TEMPLATE VALUES ( 0 )` )

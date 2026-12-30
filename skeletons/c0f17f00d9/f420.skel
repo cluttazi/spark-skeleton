@@ -1,0 +1,8 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.SparkSession
+L23 import org.apache.spark.sql.types.{StructField,StructType}
+L49 override def v4448 ( v345 : SparkSession ) : Unit =
+L50 v2355~2 . m1994 ( v345 . sessionState . conf , v121~2 , v122 )
+L51 v3958 . m1994 ( v345 . sessionState . conf , v121~2 , v122 )

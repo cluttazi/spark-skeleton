@@ -1,0 +1,20 @@
+language PY
+L18 import SparkSession
+L21 def u167(v1636: SparkSession.Builder, v1643):
+L60   if (type(v1636) is not SparkSession.Builder):
+L61     v1593 = fstring(s1040[letters,space,edge,newline], str(type(v1636)))
+L66     raise TypeError(v1593)
+L68   try:
+L71     v1593 = s1041[letters,space,edge,newline]
+L75     raise Exception(v1593), v14
+L78   import pyspark
+L79   v1540 = pyspark.m686
+L86   if v1540:
+L87     v1637 = ".".join(v1540.split(".")[slice(None, INT, None)])
+L88     v1638 = fstring(s1042[letters], v1637, v1639)
+L91   else:
+L91     v1638 = fstring(s1043[letters], v1639)
+L93   v1640 = fstring(s1044[letters], v1638, v1641)
+L96   v1642 = ([v1640] + v1643)
+L97   v1644 = ",".join(v1642)
+L99   return v1636.config("spark.jars.packages", v1644)

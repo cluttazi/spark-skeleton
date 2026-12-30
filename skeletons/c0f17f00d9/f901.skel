@@ -1,0 +1,20 @@
+language scala
+L20 import org.apache.spark.sql.{AnalysisException,DataFrame}
+L25 override def v10638 ( v7965 : String , v365 : Int , v8201 : Boolean , v10639 : Boolean = false ) : DataFrame =
+L35 spark . sql ( sql`RESTORE TABLE TEMPLATE VERSION AS OF TEMPLATE` )
+L38 override def v10640 ( v7965 : String , v386 : String , v8201 : Boolean , v10639 : Boolean = false ) : DataFrame =
+L48 spark . sql ( sql`RESTORE TEMPLATE TO TIMESTAMP AS OF s14[letters]` )
+L53 sql ( sql`RESTORE TABLE n3094 VERSION AS OF 0` )
+L60 sql ( sql`CREATE OR REPLACE n3095 VIEW n827 AS SELECT * FROM n1188 ( INT )` )
+L71 sql ( sql`CREATE TABLE n3096 USING DELTA AS SELECT * FROM n1188 ( INT )` )
+L72 sql ( sql`CREATE VIEW n827 AS SELECT * FROM n3096` )
+L74 sql ( sql`RESTORE TABLE n827 VERSION AS OF 0` )
+L108 val v727 = Seq ( 1 , INT , INT ) . toDF ( "n183" )
+L109 val v210 = Seq ( INT , INT , INT ) . toDF ( "n183" )
+L111 def v90~2 : v90 = v90 . m49 ( spark , v1288 . m135 )
+L114 v727 . write . format ( "delta" ) . save ( v1288 . m135 )
+L115 v119 ( v90~2 . update ( ) . m65 == 0 )
+L117 v210 . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L118 assert ( v90~2 . update ( ) . m65 == 1 )
+L132 assert ( v90~2 . update ( ) . m65 == INT )
+L136 v10638 ( v1288 . m135 , v365 = 1 , v8201 = false )

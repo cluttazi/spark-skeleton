@@ -1,0 +1,48 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.catalog.{OTHER,OTHER}
+L29 import org.apache.spark.sql.{Row,SparkSession}
+L30 import org.apache.spark.sql.OTHER.OTHER
+L31 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L32 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L33 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER,OTHER,Table,OTHER,OTHER,OTHER}
+L34 import org.apache.spark.sql.OTHER.expressions.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.types.StructType
+L37 import org.apache.spark.sql.util.OTHER
+L38 import org.apache.spark.util.OTHER
+L45 private val spark : SparkSession = SparkSession . m933
+L48 protected lazy val v102 : v2168 = v1288 . m55 ( spark . sessionState . m197 ( ) )
+L60 val v3077 = v102 . m1053 ( v1288 )
+L61 v3077 . filter ( _ . m1669 ) . map {
+L68 v102 . exists ( v92 )
+L76 v1797 ( spark = spark , v91~2 = v92 , v446 = Some ( v5437 ( v656 ) ) )
+L87 spark . createDataFrame ( List . empty [ Row ] . m166 , v88 ) . write . format ( "delta" ) . partitionBy ( v1536 : _ * ) . save ( v92 . m10 )
+L89 v1797 ( spark = spark , v91~2 = v92 , v446 = Some ( v5437 ( v656 ) ) )
+L100 v102 . delete ( v92 , true )
+L113 if ( ! v102 . exists ( v1288 ) )
+L114 v102 . m59 ( v1288 )
+L120 v446~2 ( v657~2 = v719 ( v656 . name ( ) , v12520 . m340 , Some ( v1000 ) ) , v2625 = v2626 . m2328 , v912 = v2627 ( Some ( v92 . m58 ) , None , None , None , false , Map . empty ) , v88 = spark . range ( 0 ) . schema )
+L136 private val spark : SparkSession = SparkSession . m933
+L139 protected lazy val v102 : v2168 = v1288 . m55 ( spark . sessionState . m197 ( ) )
+L151 val v3077 = v102 . m1053 ( v1288 )
+L152 v3077 . filter ( _ . m1669 ) . map {
+L159 v102 . exists ( v92 )
+L177 spark . createDataFrame ( List . empty [ Row ] . m166 , v88 ) . write . format ( "delta" ) . partitionBy ( v1536 : _ * ) . save ( v92 . m10 )
+L190 v102 . delete ( v92 , true )
+L203 if ( ! v102 . exists ( v1288 ) )
+L204 v102 . m59 ( v1288 )
+L213 val v532~2 = v90 . m49 ( spark , v92 ) . update ( )
+L214 v446~2 ( v657~2 = v719 ( v656 . name ( ) , v12520 . m340 , Some ( v1000 ) ) , v2625 = v2626 . m2328 , v912 = v2627 ( Some ( v92 . m58 ) , None , None , None , false , Map . empty ) , v88 = v532~2 . schema , v1094 = Some ( "n1109~2" ) , v2805 = v532~2 . m53 . m281 )
+L245 v12521 . m3833 ( new v5611~2 ( SparkSession . m933 . sessionState . m321 . m3972 ) )
+L289 private val spark : SparkSession = SparkSession . m933
+L295 override lazy val v102 : v2168 = v1288 . m55 ( spark . sessionState . m197 ( ) )
+L314 v102 . exists ( v92 )
+L322 v1797 ( spark = spark , v91~2 = v92 , v446 = Some ( v5437 ( v656 ) ) )
+L333 spark . createDataFrame ( List . empty [ Row ] . m166 , v88 ) . write . format ( "delta" ) . partitionBy ( v1536 : _ * ) . save ( v92 . m10 )
+L338 v1797 ( spark = spark , v91~2 = v92 , v446 = Some ( v5437 ( v656 ) ) )
+L344 v102 . delete ( v92 , true )
+L353 if ( ! v102 . exists ( v1288 ) )
+L354 v102 . m59 ( v1288 )
+L356 v102 . m3973 ( v1288 )
+L361 v446~2 ( v657~2 = v719 ( v656 . m10 , v12520 . m340 , Some ( v1000 ) ) , v2625 = v2626 . m2328 , v912 = v2627 ( Some ( v92 . m58 ) , None , None , None , false , v12522 . Map . empty ) , v88 = spark . range ( 0 ) . schema )

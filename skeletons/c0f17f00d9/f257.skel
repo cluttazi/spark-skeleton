@@ -1,0 +1,19 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L21 import org.apache.spark.sql.SparkSession
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.catalog.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L31 import org.apache.spark.sql.util.OTHER
+L42 class v2372 ( v776 : SparkSession ) extends v2373 [ v1883 ]
+L46 if ( ! v776 . sessionState . conf . getConf ( v142 . m1204 ) ) return v1556
+L81 val v2376 = v2377 . m1206 ( v1729 , v776 . sessionState . conf . m1207 )
+L84 val v239 = new v2378 ( v2376 . range ( ) , v2378 . m1208 . m1209 , true )
+L88 val v2379 = v655 . m1210 ( v656 , v239 , v1729 )
+L89 v2380 . create ( v2381 ( v2379 , v239 ) , Some ( v655 ) , Some ( v656 ) , v1729 )

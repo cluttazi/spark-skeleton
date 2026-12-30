@@ -1,0 +1,54 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.OTHER
+L27 import org.apache.spark.sql.{DataFrame,Encoder,OTHER,Row}
+L28 import org.apache.spark.sql.functions.{coalesce,col,count,lit,sum}
+L29 import org.apache.spark.sql.OTHER.OTHER
+L31 case class v4922~2 ( v4778 : Long , v8156 : Long , v3139 : Option [ v3140 ] )
+L44 v8157 ( spark . conf )
+L69 Some ( lit ( null ) . cast ( v3140 . schema ) . as ( "n2187" ) )
+L79 val v523 = v532~2 . m366 . select ( v4669 : _ * ) . as [ v4922~2 ] . first ( )
+L84 val v4778 = v523 . m3290
+L85 val v8156 = v523 . m3291
+L86 val v8158 = v523 . m1479
+L88 assert ( v2674 . m1478 === Some ( v4778 ) )
+L89 assert ( v2674 . m1477 === Some ( v8156 ) )
+L90 assert ( v2674 . m1479 === v8158 )
+L98 protected def v39 ( v1285 : v198 . m72 . m82 . DeltaTable , v166 : DataFrame , v8159 : Int ) : Unit =
+L102 v1285 . as ( "n17" ) . merge ( v166 . as ( "n18" ) , sql`n17 . n183 = n18 . n183` ) . whenMatched ( sql`n18 . n183 >= TEMPLATE` ) . delete ( ) . execute ( )
+L107 protected def v8160 ( v1285 : v198 . m72 . m82 . DeltaTable , v166 : DataFrame = null , v8159 : Int ) : Unit =
+L114 protected def v8161 ( v1285 : v198 . m72 . m82 . DeltaTable , v166 : DataFrame = null , v8159 : Int ) : Unit =
+L134 val v1664 : Seq [ ( v198 . m72 . m82 . DeltaTable , DataFrame , Int ) => Unit ] = Seq ( v39 , v8160 , v8161 )
+L138 for ( v8162 <- v1664 )
+L170 v8160 ( v2169 ( ) , v8159 = INT )
+L187 v8160 ( v2169 ( ) , v8159 = INT )
+L193 v8160 ( v2169 ( ) , v8159 = INT )
+L219 v8160 ( v2169 ( ) , v8159 = INT )
+L224 v8160 ( v2169 ( ) , v8159 = INT )
+L237 v8160 ( v2169 ( ) , v8159 = INT )
+L253 v8160 ( v2169 ( ) , v8159 = INT )
+L260 v8160 ( v2169 ( ) , v8159 = INT )
+L276 assert ( v8163 . m1480 === Seq ( INT , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ) )
+L284 assert ( v8163 . m1480 === Seq ( INT , INT , 0 , 0 , INT , 0 , 0 , 0 , 0 , 0 ) )
+L288 assert ( v8163 . m1480 === Seq ( INT , INT , 0 , 0 , INT , 0 , INT , 0 , 0 , 0 ) )
+L293 assert ( v8163 . m1480 === Seq ( INT , INT , 0 , 0 , INT , 0 , INT , 0 , 0 , 0 ) )
+L300 assert ( v8163 . m1480 === Seq ( INT , INT , 0 , 0 , INT , 0 , INT , 0 , INT , 0 ) )
+L304 assert ( v8163 . m1480 === Seq ( INT , INT , 0 , 0 , INT , 0 , INT , 0 , INT , 1 ) )
+L310 assert ( v8164 . m1480 === Seq ( 1 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ) )
+L314 assert ( v8164 . m1480 === Seq ( 1 , INT , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ) )
+L318 assert ( v8164 . m1480 === Seq ( 1 , INT , INT , 0 , 0 , 0 , 0 , 0 , 0 , 0 ) )
+L322 assert ( v8164 . m1480 === Seq ( 1 , INT , INT , INT , 0 , 0 , 0 , 0 , 0 , 0 ) )
+L326 assert ( v8164 . m1480 === Seq ( 1 , INT , INT , INT , INT , 0 , 0 , 0 , 0 , 0 ) )
+L330 assert ( v8164 . m1480 === Seq ( 1 , INT , INT , INT , INT , INT , 0 , 0 , 0 , 0 ) )
+L334 assert ( v8164 . m1480 === Seq ( 1 , INT , INT , INT , INT , INT , INT , 0 , 0 , 0 ) )
+L338 assert ( v8164 . m1480 === Seq ( 1 , INT , INT , INT , INT , INT , INT , INT , 0 , 0 ) )
+L344 assert ( v8164 . m1480 === Seq ( 1 , INT , INT , INT , INT , INT , INT , INT , INT , 0 ) )
+L348 assert ( v8164 . m1480 === Seq ( 1 , INT , INT , INT , INT , INT , INT , INT , INT , INT ) )
+L352 import org.apache.spark.sql.delta.implicits.star
+L357 val v9 = spark . createDataset ( v63 ) . toDF ( "n3087" )
+L358 val v6168 = v9 . select ( v4673 . m2065 ( col ( "n3087" ) ) ) . first ( )
+L362 val v8165 = v6168 . getAs [ Row ] ( 0 ) . getAs [ v3144 . m3292 [ Long ] ] ( "n2018" )
+L366 assert ( v8165 === Seq ( 1 , INT , INT , INT , INT , INT , INT , INT , INT , INT ) )

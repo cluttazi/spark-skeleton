@@ -1,0 +1,61 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L27 import org.apache.spark.sql.delta.stats.OTHER
+L29 import org.apache.spark.internal.config.OTHER
+L30 import org.apache.spark.sql.SparkSession
+L31 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L33 import org.apache.spark.sql.functions.collect_list
+L42 case class v6980~2 ( v6987 : Boolean , v6988 : v6977 . m2927 , v6989 : Seq [ v855 ] = v96 )
+L50 def v6990 : v6980~2 = v6980~2 ( v6987 = false , v6988 = Set . empty )
+L89 def v6991 ( spark : SparkSession ) : Boolean = spark . sessionState . conf . getConf ( v6992 )
+L92 def v6993 ( spark : SparkSession ) : Boolean = spark . sessionState . conf . getConf ( v6994 )
+L95 def v6995 ( spark : SparkSession ) : Boolean = spark . sessionState . conf . getConf ( v6996 )
+L101 def v6997 ( spark : SparkSession ) : Int =
+L102 spark . sessionState . conf . getConf ( v6998 )
+L113 private def v6999 ( spark : SparkSession , v90~2 : v90 , v556 : v532 , v4237 : Option [ v7000 ] , v652 : String , v6039 : Option [ Double ] ) : ( Boolean , v7000 ) =
+L135 val v7001 = v6991 ( spark ) && v6995 ( spark )
+L137 val v7002 = if ( v7001 )
+L145 if ( v7002 . isEmpty )
+L152 val v7003 ( v7004 , v7005 , v7006 ) = v7007 ( spark , v90~2 , v556 , v7002 )
+L170 val ( v7008 , v7009 ) = v7010 ( v7002 , v556 , v6039 )
+L174 if ( v6991 ( spark ) )
+L175 val v7011 = spark . conf . get ( v7012 )
+L176 v7013 = if ( v7013 . m33 > v7011 )
+L178 scala . m188 . m2928 . shuffle ( v7013 . m2109 ) . take ( v7011 ) . m156
+L185 if ( v7001 )
+L196 val v6987 = v7004 || v7008
+L197 val v7014 = if ( ! v6987 )
+L207 val v7015 = scala . m1122 . m2929 . Map ( v7016 -> v7014 )
+L209 v7015 + = ( "n1225" -> v7013 . m33 . m10 )
+L211 v447 ( v90~2 , v652 , v63 = v7015 )
+L216 private case class v7003 ( v7017 : Boolean , v7018 : v7000 , v7019 : String )
+L221 private def v7007 ( spark : SparkSession , v90~2 : v90 , v556 : v532 , v7020 : v7000 ) : v7003 =
+L226 def v7021 [ v185~2 ] ( v429 : v7022 [ v185~2 ] ) : v185~2 = spark . sessionState . conf . getConf ( v429 )
+L228 val v7023 = v6997 ( spark )
+L229 val v7024 = v7021 ( v7025 )
+L231 val v7026 = v4154 . m955~2 ( spark )
+L232 if ( v6991 ( spark ) )
+L237 val v7027 = if ( v7024 ) v7023 else 0
+L238 val v7028 = v7026 . m2930 ( v90~2 . m1245 , v7020 , v7027 )
+L242 if ( v7028 . isEmpty )
+L243 v7003 ( v7017 = false , v7018 = v7028 , v7019 = "n2412" )
+L247 v7003 ( v7017 = true , v7018 = v7028 , v7019 = "n2413" )
+L251 else if ( v7024 )
+L254 val v7029 = v7026 . m2931 ( v90~2 . m1245 )
+L255 val v6987 = v7029 >= v7023
+L256 if ( v6987 )
+L257 v7003 ( v7017 = true , v7018 = Set . empty [ v7030 ] , v7019 = "n2414" )
+L261 v7003 ( v7017 = false , v7018 = Set . empty [ v7030 ] , v7019 = "n2415" )
+L268 v7003 ( v7017 = true , v7018 = Set . empty [ v7030 ] , v7019 = "n2414" )
+L280 v556 . m328 . where ( sql`n1475 IS NOT NULL` ) . where ( sql`| ( n1475 . n1484 / n1341 : `n1356` ) > TEMPLATE |` . m32 ) . selectExpr ( sql`cast ( n1477 AS STRING ) AS n2416` , sql`n1477` ) . groupBy ( "n2416" ) . agg ( collect_list ( "n1477" ) . as ( "n1477" ) ) . selectExpr ( sql`n1477 [ 0 ] AS n1477` ) . collect ( ) . map ( _ . getAs [ Map [ String , String ] ] ( "n1477" ) ) . m156
+L312 def v7031 ( spark : SparkSession , v84 : v677 , v652 : String , v6039 : Option [ Double ] ) : v6980~2 =
+L318 val ( v7032 , v7033 ) = v6999 ( spark , v84 . m194 , v84 . m2917 , v4237 , v652 , v6039 )
+L337 def v7034 ( spark : SparkSession , v84 : v677 ) : Boolean =
+L341 if ( ! v6991 ( spark ) ) return true
+L343 ! ( v6993 ( spark ) && v84 . m637 )
+L353 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER

@@ -1,0 +1,16 @@
+language PY
+L21 import SparkSession
+L22 import m80
+L24 v173 = SparkSession.builder.appName(s648[letters]).master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").config("spark.jars.repositories", s647[digits,letters])
+L35 if COND:
+L36   v173 = v173.config("spark.jars.repositories", v171.m75("n1125"))
+L42 spark = v194(v173).getOrCreate()
+L49 v63 = spark.range(0, INT)
+L50 v63.write.format("parquet").save(s642[letters])
+L53 DeltaTable.convertToDelta(spark, s649[letters,quote])
+L56 v9 = spark.read.format("delta").load(s642[letters])
+L57 v9.show()
+L60 v179 = DeltaTable.forPath(spark, s642[letters])
+L61 v179.toDF().show()
+L65 import m81
+L67 spark.stop()

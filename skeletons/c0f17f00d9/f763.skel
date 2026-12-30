@@ -1,0 +1,61 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.schema.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L28 import io.delta.tables.{DeltaTable=>OTHER}
+L31 import org.apache.spark.SparkConf
+L32 import org.apache.spark.sql.{Column,DataFrame,DataFrameWriter,Dataset,OTHER,Row,SparkSession}
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.catalog.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.OTHER
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.types.{AtomicType,StructField,StructType}
+L51 v8657 . m3401 ( v4 ) . m18 ( v1170 ( v4 , v90~2 ) )
+L62 spark . conf . getOption ( v489 . m245 . m226 ) . m18 ( "n1080" )
+L91 assert ( v8658 ( v8659 ) == v8658 ( v8660 ) )
+L117 protected def v8661 ( v6466 : String , v90~2 : v90 , v3747 : Array [ String ] ) : Unit =
+L124 val v8662 = v3747 . map {
+L129 assert ( v8662 . forall ( v1088 => v1088 . count ( _ == v1131 ) > 0 ) )
+L132 assert ( v3747 . forall ( v91~2 => v91~2 . contains ( s1977[letters] ) ) , s1978[letters] \ s1979[letters,space,quote,backslash] )
+L145 v90 . m49 ( spark , v719 ( v8663 ) )
+L147 v90 . m49 ( spark , v8663 )
+L196 v90~2 . update ( ) . m328 . collect ( ) . groupBy ( _ . m114 ( v946 ) ) . mapValues ( _ . map ( v90~2 . m223 . m58 . m150 + "/" + _ . m76 ) ) . m15
+L202 v757 . listFiles ( ) . filter ( _ . m66 . m20 ( s1977[letters] ) ) . groupBy ( _ . m66 . split ( s1980[] ) . last ) . mapValues ( _ . map ( _ . m150 ) ) . m15
+L213 protected def v8664 ( v3747 : Array [ String ] , v90~2 : v90 ) : Map [ ( String , String ) , Array [ String ] ] =
+L218 val v5470 = v3747 . flatMap {
+L222 . groupBy ( _ . m4 )
+L223 v5470 . mapValues ( _ . map ( _ . m3 ) ) . m15
+L225 v3747 . groupBy ( v1088 => { val v3902 = new v91 ( v1088 ) . m605 . m66 . split ( s1980[] ) ( v3902 ( 0 ) , v3902 ( 1 ) ) } )
+L237 protected def v8658 ( v149~2 : Map [ String , String ] ) : Map [ String , String ] =
+L247 protected def v8658 ( v7959 : Dataset [ ( String , String ) ] ) : Dataset [ ( String , String ) ] =
+L249 spark . createDataset ( v7959 . collect ( ) . filter ( v1088 => ! Seq ( v489 . m432 . m71 , v489 . m245 . m71 ) . contains ( v1088 . m3 ) ) )
+L259 val v8665 = v489 . m1802 ( spark . sessionState . conf , v532~2 . m53 . m1193 )
+L261 val v122 = v532~2 . m53 . copy ( v149~2 = v8665 )
+L262 var v1690 = Seq ( ( v121 . m2036 , v121 . m1812 ( spark , Some ( v122 ) ) . m419 . m10 ) , ( v121 . m2037 , v121 . m1812 ( spark , Some ( v122 ) ) . m420 . m10 ) )
+L268 v1690 ++ = v121 . m3402 ( spark , v122 , v532~2 . m360 ) . m2579 . map ( v100 => ( s1483[letters] , v2900 . m1375 ) )
+L276 v1690
+L286 protected def v1170 ( v782 : String , v90~2 : v90 ) : String =
+L287 val v3902 = v2873 . m3403 ( v782 )
+L289 v1170 ( v3902 , v8666 )
+L292 protected def v1170 ( v782 : String , v88 : StructType ) : String =
+L293 val v3902 = v2873 . m3403 ( v782 )
+L294 v1170 ( v3902 , v88 )
+L297 protected def v1170 ( v3902 : Seq [ String ] , v88 : StructType ) : String =
+L298 v608 . m1608 ( v88 , v3902 , v3470 = true ) . map ( v540 . m556 ) . m26
+L324 if ( v91~2 . m33 == 1 ) Some ( Seq ( v540 . m556 ( v100 ) ) ) else None
+L327 v8667 . map ( v540 . m556 ( v100 ) + : _ )
+L389 sql ( sql`CONVERT TO DELTA TEMPLATE` )
+L420 protected override def v82 : SparkConf = super . m45 . set ( v489 . m245 . m226 , "n183" )
+L441 protected override def v82 : SparkConf = super . m45 . set ( v489 . m245 . m226 , v7311 )
+L456 ( s790[letters,quote] , v90 . m49 ( spark , v8668 ) )
+L458 ( v8669 , v90 . m49 ( spark , v719 ( v8669 ) ) )
+L471 val v1572 = spark . conf . get ( v142 . m2084 ) . max ( v8670 )
+L473 val v1573 = spark . conf . get ( v142 . m2085 ) . max ( v730 . m420 )
+L477 if ( v8671 < v1572 )
+L478 v366 + = v489 . m1190 . m71 -> v1572 . m10
+L480 if ( v8672 < v1573 )
+L481 v366 + = v489 . m1191 . m71 -> v1573 . m10
+L484 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( TEMPLATE )` )

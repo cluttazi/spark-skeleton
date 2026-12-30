@@ -1,0 +1,13 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L24 import org.apache.spark.sql.types.{DataType,StructType,TimestampNTZType}
+L98 private def v11547 ( v1938 : v1004 , v11548 : String ) ( v2417 : v10981 => Unit ) : Unit = v10875 ( sql`ALTER COLUMN n1211~2 TEMPLATE -> TEMPLATE : TEMPLATE` , s4022[letters] , v4543 = v4543 , v550 = s4023[letters,space] , v2260 = Seq ( "n3348" ) ) ( v1718 = v1000 => { sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES (` + sql`s14[letters] = "true" ,` + sql`s14[letters] = s14[letters] )` ) v10878 ( v1000 , v1659 = v10884 , v10899 = 0 , v10879 = Seq ( sql`cast ( n183 AS INT )` , v1938 . m3828 , v1938 . m3828 ) ) v10885 ( v10886 ( v1000 ) , v5098 = false ) Seq ( "n4435" , "n3348" ) . foreach { v1187~2 => sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN TEMPLATE TYPE TEMPLATE` ) } } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE , TEMPLATE ,` + sql`TEMPLATE )` ) ) ) ( v2417 )
+L135 val v2625 = v239 . m3737 . m53 . schema ( v1187~2 ) . m211
+L136 assert ( v2625 == v2784 , s4024[letters,space] )
+L137 val v11549 = v239 . m1421 . m53~2 . schema ( v1187~2 ) . m211
+L138 assert ( v11549 == v2784 , s4025[letters,space,quote] )
+L147 v718 ( spark . table ( v239 . m1533 ) , sql ( sql`SELECT cast ( n183 AS INT ) , TEMPLATE , TEMPLATE | FROM n1188 ( 0 , TEMPLATE ) | UNION ALL SELECT TEMPLATE , TEMPLATE , TEMPLATE` . m32 ) )
+L160 val v88 = spark . read . parquet ( v91~2 ) . schema
+L161 val v11550 = v88 ( sql`n4204` ) . m211 . m212 [ StructType ] ( v11551 ) . m211 . m212 [ StructType ]
+L163 ( v11550 . find ( _ . m19 == "n4261" ) . map ( _ . m211 ) , v88 ( sql`PARTITION` ) . m211 . m212 [ StructType ] ( "n3348" ) . m211 )

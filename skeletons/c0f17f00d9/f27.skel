@@ -1,0 +1,16 @@
+language PY
+L17 import SparkSession
+L18 import DeltaTable
+L21 spark = SparkSession.builder.appName("n1145").master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").config("spark.sql.sources.parallelPartitionDiscovery.parallelism", s650[digits]).getOrCreate()
+L34 v63 = spark.range(0, INT)
+L35 v63.write.format("parquet").save(s642[letters])
+L39 DeltaTable.convertToDelta(spark, s649[letters,quote])
+L42 v9 = spark.read.format("delta").load(s642[letters])
+L43 v9.show()
+L45 v179 = DeltaTable.forPath(spark, s642[letters])
+L47 v179.vacuum()
+L50 v179.history().show()
+L53 v179.detail().show()
+L57 v179.generate("n1146")
+L61 spark.sql((sql`VACUUM s651[letters,percent] RETAIN INT HOURS` % sql`/ n827 / n1109~2 - TABLE`)).collect()
+L65 print(spark.sql((sql`DESCRIBE HISTORY delta . `n1114`` % sql`/ n827 / n1109~2 - TABLE`)).collect())

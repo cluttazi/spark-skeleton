@@ -1,0 +1,42 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,DeltaTable,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.sql.{DataFrame,OTHER}
+L25 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L26 import org.apache.spark.sql.functions.star
+L27 import org.apache.spark.sql.OTHER.OTHER
+L39 private def v12463 ( v9 : DataFrame ) : v1879~2 =
+L40 val v2660 = v9 . queryExecution . m612 . collect {
+L41 case DeltaTable ( v4314 : v1877 ) => v4314 . m1308
+L43 assert ( v2660 . m33 == 1 , s4838[digits,letters,space] )
+L44 v2660 . head
+L59 private def v12464 ( v12465 : Boolean , v12466 : DataFrame => DataFrame , v12467 : Boolean , v8526 : Option [ Long ] = None , v12468 : Option [ Boolean ] = None , v12469 : Option [ Long ] = None ) : Unit =
+L68 spark . range ( INT ) . toDF ( "n183" ) . withColumn ( "n1083" , $ "n183" % INT ) . repartition ( INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v361 . m135 )
+L77 val v9 = spark . read . format ( "delta" ) . load ( v361 . m135 )
+L78 val v1881 = v12463 ( v12466 ( v9 ) )
+L81 assert ( v1881 . m617 . m2107 . m296 , s4839[letters,space] )
+L83 assert ( v1881 . m617 . m2107 . m26 == v217 , s4840[letters,space] )
+L87 assert ( v1881 . m617 . m2107 . isEmpty , s4841[letters,space] )
+L93 assert ( v1881 . m617 . m3449 . m296 , s4842[letters,space] )
+L95 assert ( v1881 . m617 . m3449 . m26 == v217 , s4843[letters,space] )
+L99 assert ( v1881 . m617 . m3449 . isEmpty , s4844[letters,space] )
+L106 private val v12470 : Seq [ ( String , DataFrame => DataFrame , Boolean ) ] = Seq ( ( s4845[letters,space] , v2711 [ DataFrame ] , false ) , ( s4846[letters,space] , _ . where ( lit ( true ) ) , false ) , ( s4847[letters,space] , _ . where ( $ sql`n1083` === 1 ) , false ) , ( s4848[letters,space] , _ . where ( $ sql`n183` === INT ) , true ) , ( s4849[letters,space] , _ . where ( $ sql`n1083` === 1 ) . where ( $ sql`n183` === INT ) , true ) )
+L116 ( v12471 , v12466 , v12472 ) <- v12470
+L124 v12464 ( v12465 = v12465 , v12466 = v12466 , v12467 = v12467 )
+L136 spark . range ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v361 . m135 )
+L143 val v9 = spark . read . format ( "delta" ) . load ( v361 . m135 )
+L144 val v1881 = v12463 ( v9 )
+L145 assert ( v1881 . m617 . m2107 . isEmpty , s4850[letters,space] )
+L146 assert ( v1881 . m617 . m3449 . isEmpty , s4851[letters,space] )
+L155 spark . range ( INT ) . selectExpr ( sql`n183 AS n186` , sql`n183 % INT AS n1099` , sql`n183 % INT AS n1485` ) . write . format ( "delta" ) . partitionBy ( "n1485" ) . save ( v361 . m135 )
+L161 val v9 = spark . read . format ( "delta" ) . load ( v361 . m135 ) . where ( sql`n186 >= INT AND n1099 <= n186 + 1 AND n1485 <= n186 + 1` )
+L163 val v745 = v9 . queryExecution . m612 . m1840 {
+L164 case DeltaTable ( v4314 : v1877 ) => v4314
+L166 val v4314 = v745 . m1308
+L167 val ( v12473 , v12474 ) = v4314 . m618 . m2 . partition ( _ . m1748 . exists ( _ . m19 == "n1485" ) )
+L174 v745 . m3963 ( v4314 . m2001 . m2 , v1851 )
+L182 val v12475 = v4314 . m3881 . m2 ++ v12474
+L183 assert ( v12476 ( v12475 ) )
+L185 assert ( ! v12476 ( v12475 . m1439 ( _ . m47 [ v7594 ] ) ) )

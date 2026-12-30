@@ -1,0 +1,13 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.SparkConf
+L28 import org.apache.spark.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.util.OTHER.{
+L36 import org.apache.spark.sql.internal.OTHER
+L37 import org.apache.spark.OTHER.types.OTHER
+L70 sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT , n1101 STRING , n1621 DATE , n1622 TIMESTAMP ) | USING DELTA PARTITIONED BY ( n1101 ) |` . m32 )
+L97 sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT , n1101 STRING ) | USING DELTA PARTITIONED BY ( n1101 ) | TEMPLATE |` . m32 )
+L104 sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT , n1101 STRING ) USING DELTA PARTITIONED BY ( n1101 ) | TBLPROPERTIES ( "delta.columnMapping.mode" = "n183" , | "delta.enableChangeDataFeed" = TRUE ) |` . m32 )
+L111 sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT , PARTITION n1150 ) USING DELTA PARTITIONED BY ( PARTITION ) | TBLPROPERTIES ( "delta.enableDeletionVectors" = TRUE , | "delta.enableChangeDataFeed" = TRUE ) |` . m32 )
+L133 def v2147 ( v82 : SparkConf ) : v149 =
+L134 new v2148 ( ) . m1066 ( v82 )

@@ -1,0 +1,60 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.storage.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L35 private lazy val v2392~2 = new v2392 ( Map . empty , v2393 ( spark ) )
+L38 private def v277~2 : v277 = v2392~2 . m1262 ( )
+L40 private def v2635 ( v91~2 : String , v277~2 : v277 ) : v1220~2 = v2581~2 . m1263 ( v91~2 ) . build ( v277~2 ) . m212 [ v1220~2 ]
+L58 val v2636 = v277~2
+L59 val v2603~2 = v2635 ( v91~2 , v2636 )
+L60 val v1457 = v2637 . m1293 ( v2603~2 , spark , v2636 ) . collect ( )
+L63 val v2638 = v90 . m49 ( spark , v91~2 ) . m64 . m328 . collect ( )
+L64 ( v1457 , v2638 )
+L67 private def v2639 ( v1457 : Array [ v94 ] , v2638 : Array [ v94 ] ) : Unit =
+L70 val v2640 = v1457 . map ( v93 => v93 . m76 -> v93 ) . m15
+L71 val v2641 = v2638 . map ( v93 => v93 . m76 -> v93 ) . m15
+L73 assert ( v2640 . m33 === v1457 . m24 )
+L74 assert ( v2641 . m33 === v2638 . m24 )
+L75 assert ( v2640 . m285 === v2641 . m285 )
+L77 v2641 . foreach {
+L78 val v2642 = v2640 ( v91~2 )
+L80 assert ( v2642 . m114 === v2643 . m114 )
+L81 assert ( v2642 . m33 === v2643 . m33 )
+L82 assert ( v2642 . m1294 === v2643 . m1294 )
+L83 assert ( v2642 . m1295 === v2643 . m1295 )
+L84 assert ( v2642 . m362 === v2643 . m362 )
+L85 assert ( v2642 . m1296 === v2643 . m1296 )
+L86 assert ( v2642 . m433 === v2643 . m433 )
+L87 assert ( v2642 . m1297 === v2643 . m1297 )
+L88 assert ( v2642 . m1298 === v2643 . m1298 )
+L96 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L97 val ( v1457 , v2638 ) = v2644 ( v91~2 )
+L99 v2639 ( v1457 , v2638 )
+L100 assert ( v1457 . forall ( v93 => ! v93 . m1295 ) )
+L101 assert ( v1457 . map ( _ . m362 ) . forall ( v2645 => v2645 != null && v2645 . m23 ) )
+L108 spark . range ( INT ) . selectExpr ( sql`n183` , sql`cast ( n183 % INT AS INT ) AS n1083` ) . write . partitionBy ( "n1083" ) . format ( "delta" ) . save ( v91~2 )
+L114 val ( v1457 , v2638 ) = v2644 ( v91~2 )
+L116 assert ( v2638 . map ( _ . m114 ) . m156 === Set ( Map ( "n1083" -> s702[digits] ) , Map ( "n1083" -> s663[digits] ) ) )
+L119 v2639 ( v1457 , v2638 )
+L126 spark . range ( INT ) . selectExpr ( sql`n183` , sql`if ( n183 = 0 , cast ( NULL AS INT ) , cast ( n183 AS INT ) ) AS n1083` ) . write . partitionBy ( "n1083" ) . format ( "delta" ) . save ( v91~2 )
+L134 val ( v1457 , v2638 ) = v2644 ( v91~2 )
+L136 assert ( v2638 . map ( _ . m114 ) . m156 === Set ( Map ( "n1083" -> null ) , Map ( "n1083" -> s663[digits] ) ) )
+L139 v2639 ( v1457 , v2638 )
+L150 spark . range ( INT ) . repartition ( 1 ) . write . format ( "delta" ) . save ( v91~2 )
+L151 sql ( sql`DELETE FROM delta . `n9` WHERE n183 = 0` )
+L152 val ( v1457 , v2638 ) = v2644 ( v91~2 )
+L154 assert ( v2638 . exists ( _ . m433 != null ) )
+L155 assert ( v2638 . exists ( _ . m1297 . m23 ) )
+L156 assert ( v2638 . exists ( _ . m1298 . m23 ) )
+L157 v2639 ( v1457 , v2638 )
+L165 spark . range ( 1 ) . coalesce ( 1 ) . write . format ( "delta" ) . save ( v91~2 )
+L169 val v2636 = v277~2
+L170 val v2603~2 = v2635 ( v91~2 , v2636 )
+L171 val v1457 = v2637 . m1293 ( v2603~2 , spark , v2636 ) . collect ( )
+L173 assert ( v1457 . find ( _ . m76 == v2646 ) . map ( _ . m1296 ) . contains ( v2647 ) )
+L175 val v532~2 = new v2584 ( v2603~2 , v2392~2 )
+L176 val v2648 = v532~2 . m613 ( v96 ) . m615
+L177 assert ( v2648 . find ( _ . m76 == v2646 ) . map ( _ . m1296 ) . contains ( v2647 ) )

@@ -1,0 +1,42 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.rdd.RDD
+L27 import org.apache.spark.sql.{DataFrame,Dataset,SparkSession}
+L28 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.storage.StorageLevel
+L38 protected def spark : SparkSession
+L43 private val v4808 = v4064 [ RDD [ _ ] ] ( )
+L49 private val v7873 = StorageLevel . m472 ( spark . sessionState . conf . getConf ( v142 . m3196 ) )
+L52 class v7874 [ v112~2 ] private [ v7875 ] ( v2240 : Dataset [ v112~2 ] , v1000 : String )
+L63 private val v7876 = v2240 . m2147
+L64 private val v7877 = v2240 . queryExecution . m1387
+L66 private val v7874~2 = v4808 . m3197 {
+L68 val v2920 = v2240 . queryExecution
+L69 val v200 = v2922 . m1392 ( v2920 , Some ( s1686[letters,space] ) )
+L70 val v200 = v3054 ( "n1109~3" , "n2473.n2474" )
+L72 v2920 . m1393 . map ( _ . copy ( ) )
+L74 v200 . setName ( v1000 )
+L75 v200 . persist ( v7873 )
+L77 v4808 + = v200
+L81 val v7878 = v2920 . m367 . m1250
+L82 val v7879 = v7834~2
+L84 val v7880 = SparkSession . m933
+L85 val v6547~2 = v6547 ( v7878 , v200 ) ( v7880 )
+L86 v2317 . m1158 ( v7880 , v6547~2 )
+L88 Some ( v7879 )
+L108 def v7881 : DataFrame =
+L109 if ( v4808 . m3197 ( v7882 ) && v7874~2 . m296 )
+L110 v7874~2 . m26 . m26
+L112 v2317 . m1158 ( spark , v7877 )
+L119 def v7883 : Dataset [ v112~2 ] = v7881 . as ( v7876 )
+L125 def v4481 [ v112~2 ] ( v2240 : Dataset [ v112~2 ] , v1000 : String ) : v7874 [ v112~2 ] = v3054 ( "n1109~3" , "n2473.n2475" )
+L128 new v7874 [ v112~2 ] ( v2240 , v1000 )
+L131 def v7834~2 [ v112~2 ] ( v7835 : ( ) => Dataset [ v112~2 ] ) : v7834 [ v112~2 ] =
+L132 val v7879 = new v7834 ( v7835 )
+L133 v7884 + = v7879
+L134 v7879
+L138 def v7885 ( ) : Unit = v4808 . m3197 {
+L141 v4808 . foreach ( _ . unpersist ( v7886 = false ) )

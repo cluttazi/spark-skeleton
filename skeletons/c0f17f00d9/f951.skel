@@ -1,0 +1,40 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.DataFrame
+L25 import org.apache.spark.sql.functions.col
+L26 import org.apache.spark.sql.internal.OTHER
+L27 import org.apache.spark.sql.types.{BinaryType,BooleanType,ByteType,DataType,DateType,DecimalType,DoubleType,FloatType,IntegerType,LongType,MapType,ShortType,StringType,StructField,StructType,TimestampNTZType,TimestampType}
+L69 private def v11325 ( v4881 : DataFrame , v1000 : String , v217 : ( DataType , String ) ) : Unit =
+L73 val v800 = v4881 . schema ( sql`PARTITION` ) . m211 . m212 [ StructType ] ( v1000 )
+L74 val v139 = v4881 . select ( s3826[letters] ) . head ( )
+L75 val v2656 = ( v800 . m211 , String . m92 ( v139 . get ( 0 ) ) )
+L76 assert ( v2656 == v217 , s3827[letters,space,backslash] )
+L89 val v4881 = v4896 . m2205 ( v1212 , v494 )
+L93 val v402 = v4881 . schema ( sql`PARTITION` ) . m211 . m212 [ StructType ]
+L94 assert ( v402 . fieldNames . m2 == v10877 . map ( "n4207" + _ . m19 ) )
+L96 v11325 ( v4881 , "n1946" , ( IntegerType , s702[digits] ) )
+L97 v11325 ( v4881 , "n4328" , ( LongType , s702[digits] ) )
+L98 v11325 ( v4881 , "n4329" , ( ShortType , s702[digits] ) )
+L99 v11325 ( v4881 , "n1947" , ( ByteType , s702[digits] ) )
+L100 v11325 ( v4881 , "n4330" , ( StringType , "n4281" ) )
+L101 v11325 ( v4881 , "n1949" , ( DateType , s3746[digits] ) )
+L102 v11325 ( v4881 , "n4257" , ( TimestampType , s3694[digits,space] ) )
+L103 v11325 ( v4881 , "n4320" , ( TimestampNTZType , s3828[digits,letters] ) )
+L104 v11325 ( v4881 , "n1950" , ( DecimalType ( 9 , 3 ) , s3747[digits] ) )
+L105 v11325 ( v4881 , "n1948" , ( BooleanType , "false" ) )
+L106 v11325 ( v4881 , "n4331" , ( FloatType , s963[digits] ) )
+L107 v11325 ( v4881 , "n4332" , ( DoubleType , s963[digits] ) )
+L109 assert ( v402 ( "n4333" ) . m211 == BinaryType , s3829[letters,space] v11326 s942[] )
+L131 val v11175 = spark . read . schema ( v11176 ) . json ( new v91 ( v90~2 . m57 , s3749[letters] ) . m10 ) . where ( col ( "n1078" ) . isNotNull ) . select ( col ( "n1078.n1477" ) ) . collect ( ) . map ( _ . getMap [ String , String ] ( 0 ) . m15 ) . m156
+L139 assert ( v11175 . m33 == v10884 , s3830[letters,space] )
+L144 v4896 . m2150 ( v4840 , v494 ) . select ( col ( "n1657" ) ) . collect ( ) . map ( _ . getMap [ String , String ] ( 0 ) . m15 ) . m156
+L150 assert ( v11004 == v11175 , s3831[letters,space,backslash] + s3832[letters,space,edge,backslash] )
+L171 def v138 ( v9 : DataFrame ) : Set [ Seq [ Option [ String ] ] ] = v9 . collect ( ) . map ( _ . m2 . map ( v36 => Option ( v36 ) . map ( _ . m10 ) ) ) . m156
+L173 ( v138 ( sql ( sql`SELECT DISTINCT n1485 , n7 FROM TEMPLATE` ) ) , v138 ( sql ( sql`SHOW PARTITIONS TEMPLATE` ) ) )
+L181 v10875 ( s3833[letters,space] , "n4334" , v4543 = v10883 , v550 = s3834[letters,space] , v2260 = Seq ( "n1485" , "n7" ) ) ( v1718 = { v1000 => v10878 ( v1000 , v1659 = v10884 , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`CASE n183 % INT WHEN 0 THEN "n184" WHEN 1 THEN NULL ELSE "n84" END` , sql`cast ( n183 % INT + 1 AS INT )` ) ) val v90~2 = v10886 ( v1000 ) v10885 ( v90~2 , v5098 = false ) assert ( v5216 ( v90~2 . update ( ) ) . m26 . m3736 . m23 ) sql ( sql`DELETE FROM TEMPLATE WHERE n1485 = "n84"` ) assert ( v11327 ( v1000 ) == ( v9568 , v9568 ) ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n184" , 1 )` ) ) )
+L208 v10875 ( sql`n1143 PARTITION n1110~2 n1597 IN n1081 n1773 n4335 n1896 n1594 IN n2449` , "n4336" , v4543 = Seq ( v777 . m3383 . m71 -> s3835[letters] , v777 . m3810 . m71 -> "n4337" , v142 . m3811 . m71 -> "true" ) ++ v10883 , v550 = s3836[letters,space] , v2260 = Seq ( "n1156" ) ) ( v1718 = { v1000 => v8390 ( v777 . m3383 . m71 -> s3518[letters] ) { v10878 ( v1000 , v1659 = v10884 , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`make_timestamp ( INT , INT , INT , cast ( n183 % INT AS INT ) + 1 , 0 , 0 )` ) ) } } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT , TIMESTAMP s3837[digits,letters] )` ) ) )
+L237 val v11328 = sql ( sql`SELECT n183 , unix_seconds ( n1156 ) FROM TEMPLATE` ) . collect ( ) . map ( v139 => ( v139 . getInt ( 0 ) , v139 . getLong ( 1 ) ) ) . m2 . m34
+L239 assert ( v11328 == v1315 , s3838[letters,backslash] )
+L241 val v1258 = sql ( sql`SELECT n183 FROM TEMPLATE WHERE n1156 = TIMESTAMP s3837[digits,letters]` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156

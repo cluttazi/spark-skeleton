@@ -1,0 +1,275 @@
+language scala
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.catalog.{OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.catalog.OTHER
+L32 import org.apache.spark.sql.delta.catalog.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.star
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.convert.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L37 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L38 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L39 import org.apache.spark.sql.delta.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.schema.OTHER
+L41 import org.apache.spark.sql.delta.OTHER.star
+L42 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.delta.util.OTHER
+L47 import org.apache.spark.sql.{AnalysisException,Dataset,SaveMode,SparkSession}
+L48 import org.apache.spark.sql.Row
+L49 import org.apache.spark.sql.OTHER.OTHER
+L50 import org.apache.spark.sql.OTHER.OTHER.star
+L51 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER,OTHER}
+L52 import org.apache.spark.sql.OTHER.expressions.star
+L53 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L54 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L55 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L56 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L57 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L58 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L59 import org.apache.spark.sql.OTHER.streaming.{OTHER,OTHER}
+L60 import org.apache.spark.sql.OTHER.trees.OTHER
+L61 import org.apache.spark.sql.delta.OTHER.OTHER
+L62 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L63 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L64 import org.apache.spark.sql.OTHER.util.OTHER
+L65 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L66 import org.apache.spark.sql.OTHER.catalog.OTHER.star
+L67 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L68 import org.apache.spark.sql.errors.OTHER
+L69 import org.apache.spark.sql.OTHER.command.OTHER
+L70 import org.apache.spark.sql.OTHER.command.OTHER
+L71 import org.apache.spark.sql.OTHER.command.OTHER
+L72 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L73 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L74 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L75 import org.apache.spark.sql.internal.OTHER
+L76 import org.apache.spark.sql.types.star
+L77 import org.apache.spark.sql.util.OTHER
+L84 class v3307 ( protected val v776 : SparkSession )
+L109 if v1811 . isDeltaTable ( v185 . m1212 ) =>
+L125 val v169 = v4 . m1533 . copy ( v655 = v4 . m1533 . catalog . m562 ( Some ( v3308 . m1534 ) ) )
+L127 val v2321~2 = v776 . sessionState . m1156 . m1535 ( v2838 ( v169 . m1536 , sql`SHOW PARTITIONS` ) )
+L129 v1797 . m1537 ( v2321~2 ) match
+L130 case Some ( _ ) => v3309 ( v2321~2 , v4 . m253 . m18 ( Map . empty ) )
+L135 case v112 @ v3310 ( v11 , v1546 ) if ! v112 . m1538 && v3311 ( v1546 , v112 . m1539 , v11 . schema , v112 . m1350 ) =>
+L137 val v3312 = v3313 ( v112 . m1539 , v11 . m1250 , v1546 , v112 . m1350 )
+L138 if ( v3312 != v112 . m1539 )
+L139 v112 . copy ( v1913 = v3312 )
+L148 case v112 @ v3310 ( v11 , v1546 ) if v112 . m1538 && v112 . m1540 . m1541 . m23 && v3314 ( v112 . m1539 , v11 . m1250 , v1546 , v112 . m1350 ) =>
+L150 val v3312 = v3315 ( v1913 = v112 . m1539 , v3316 = v11 . m1250 , v179 = v1546 , v2827 = v112 . m1350 , v3317 = true , v3318 = true )
+L157 if ( v3312 != v112 . m1539 )
+L158 v112 . copy ( v1913 = v3312 )
+L167 case v3319 ( v3320 , v1631 ) =>
+L168 val v2907~2 = v2907 ( v776 , v3320 . m1070 )
+L171 val v2819 = v2907 . m1542 ( v776 , v3320 . m1070 )
+L174 val v2810 = if ( v2819 )
+L176 v719 ( v2907~2 . m10 )
+L184 else if ( v2819 )
+L185 v1631 . m73 . copy ( v2628 = Some ( v2907~2 . m26 . m150 ( v776 ) . m58 ) )
+L188 v1631 . m73 . copy ( v2628 = v3320 . m1000 . m1543 )
+L194 val v3321 = if ( v2811 . m1543 . isEmpty && ! v2819 )
+L205 val v3322 = if ( v1631 . m1544 . exists ( v2386 . m1545 ) )
+L208 val v2806 = v1797 ( v776 , new v91 ( v1631 . m332 ) )
+L219 val v2803 = v2806 . m1339 . m53
+L238 val v347 = v2803 . m1193 . - ( "delta.columnMapping.maxColumnId" ) . - ( v3323 . m1546 ) . - ( v3324 . m1546 ) . m42 ( ! v3325 . m1547 . contains ( _ ) ) . m15 . m42 ( ! v3264 . m1548 . contains ( _ ) ) . m15 . m42 ( _ != v3326 . m1549 ) . m15
+L248 new v446~2 ( v657~2 = v2810 , v2625 = v3321 , v912 = v2811 , v88 = v2803 . schema , v366 = v347 ++ v3320 . m284 , v2805 = v2803 . m281 , v1094 = Some ( "n1109~2" ) , v1568 = Option ( v2803 . m638 ) )
+L259 new v446~2 ( v657~2 = v2810 , v2625 = v3321 , v912 = v2811 , v88 = v1631 . schema , v366 = v1631 . m284 ++ v3320 . m284 , v2805 = v1631 . m1550 , v1094 = Some ( "n1109~2" ) , v1568 = v1631 . m766 )
+L277 val v121~2 = if ( v1631 . m1544 . exists ( v2386 . m1545 ) )
+L279 Some ( v1797 ( v776 , new v91 ( v1631 . m332 ) ) . m1339 . m360 )
+L285 val v3327 = v121~2 match
+L300 v121~2
+L303 val v2816 = v3328 . m1551 ( v3322 . m304 , v3329 = None , v940 = v2817 . m400~2 )
+L307 val v2815 = v3328 . m1552 ( v3322 , None )
+L312 v2814 ( v165 = v2815 , v2816 = v2816 , v98 = v3330 , v1913 = None , v1925 = v3320 . m1250 , v121~2 = v3327 , v2818 = v2819 )
+L325 case v2828 @ v3331 ( v11 , v1546 ) if ! v2828 . m1538 && v2828 . m1540 . m1541 . isEmpty && v3332 ( v2828 . m1350 ) =>
+L327 val v3333 = new v1742 ( v2828 . m1350 , v776 . sessionState . conf )
+L328 if ( v3333 . m1553 . m296 && ! v776 . sessionState . conf . getConf ( v142 . m1554 ) )
+L331 else if ( v3333 . m1555 . m296 && ! v776 . sessionState . conf . getConf ( v142 . m1556 ) )
+L336 val v1797~2 = v1546
+L337 val v3334 = v3311 ( v179 = v1797~2 , v1913 = v2828 . m1539 , v88 = v3335 . schema , v2827 = v2828 . m1350 , v3336 = v2 . getConf ( v142 . m1557 ) )
+L344 val v3337 = if ( v3334 )
+L345 v3313 ( v1913 = v2828 . m1539 , v3316 = v3335 . m1250 , v179 = v1797~2 , v2827 = v2828 . m1350 , v3338 = v3339 )
+L355 val v1742~2 = new v1742 ( v3223 ( v1797~2 . m1006 ++ v2828 . m1350 ) , v776 . sessionState . conf )
+L358 val v3340 = v3341 ( v90~2 = v1797~2 . m194 , v98 = SaveMode . m1558 , v1729 = v1742~2 , v2260 = v96 , v149~2 = Map . empty , v63 = v2317 . m1158 ( v776 , v3337 ) , v445 = v1797~2 . m1212 )
+L366 v3342 ( v179 = v1797~2 , v1913 = v3337 , v3340 = v3340 , v3343 = None , v3344 = false , v3345 = v3346 . m1559 )
+L375 case v2828 @ v3331 ( v11 , v1546 ) if ! v2828 . m1538 && ! v3332 ( v2828 . m1350 ) && v3311 ( v1546 , v2828 . m1539 , v11 . schema , v2828 . m1350 ) =>
+L378 val v3312 = v3313 ( v2828 . m1539 , v11 . m1250 , v1546 , v2828 . m1350 )
+L379 if ( v3312 != v2828 . m1539 )
+L380 val v3347 = v3348 ( v2828 . m1539 . m1250 . zip ( v3312 . m1250 ) . collect { case ( v1725 : v2872 , v11 : v2872 ) if ! v1725 . m1560 ( v11 ) => ( v1725 , v11 ) } )
+L384 case v112 : v2872 => v3347 . m18 ( v112 , v112 )
+L386 v2828 . copy ( v3349 = v3350 , v1913 = v3312 )
+L394 case v2828 @ v3331 ( v11 , v1546 ) if v2828 . m1538 && v2828 . m1540 . m1541 . m23 && v3314 ( v2828 . m1539 , v11 . m1250 , v1546 , v2828 . m1350 ) =>
+L396 val v3312 = v3315 ( v1913 = v2828 . m1539 , v3316 = v11 . m1250 , v179 = v1546 , v2827 = v2828 . m1350 , v3317 = true , v3318 = true )
+L403 if ( v3312 != v2828 . m1539 )
+L404 val v3347 = v3348 ( v2828 . m1539 . m1250 . zip ( v3312 . m1250 ) . collect { case ( v1725 : v2872 , v11 : v2872 ) if ! v1725 . m1560 ( v11 ) => ( v1725 , v11 ) } )
+L408 case v112 : v2872 => v3347 . m18 ( v112 , v112 )
+L410 v2828 . copy ( v3349 = v3350 , v1913 = v3312 )
+L417 case v2828 @ v3351 ( v11 , v1546 ) if v2828 . m1561
+L419 val v3352 = if ( ! v2828 . m1538 && v3311 ( v1546 , v2828 . m1539 , v11 . schema , v2828 . m1350 ) )
+L422 v3313 ( v2828 . m1539 , v11 . m1250 , v1546 , v2828 . m1350 )
+L423 else if ( v2828 . m1538 && v2828 . m1540 . m1541 . m23 && v3314 ( v2828 . m1539 , v11 . m1250 , v1546 , v2828 . m1350 ) )
+L428 v3315 ( v1913 = v2828 . m1539 , v3316 = v11 . m1250 , v179 = v1546 , v2827 = v2828 . m1350 , v3317 = true , v3318 = true )
+L438 v3353 ( v11 , v1546 , v3352 , v2828 . m1350 , v2828 . m1538 )
+L444 v2921 . m1562 ( v776 )
+L458 case v3354 ( v165 : v1797 , _ , _ , _ , _ ) =>
+L459 v3355 ( v3356 . m717 , new v3357 ( v165 ) , v3356 )
+L469 case v3354 ( v165 : v3358 , _ , _ , _ , _ ) =>
+L470 v3355 ( v3356 . m717 , v3359 ( v960 = v165 . m1563 . m324 , v3360 = None , v3361 = None , v3362 = None , v776 ) , v3356 )
+L480 case v3354 ( v165 , _ , _ , _ , _ )
+L481 if v165 . m313 . m66 . m1310 ( "n1162.n1163.n1164.n1165.n1112.n2053" ) =>
+L482 val v960 = v3363 . m1564 ( v165 )
+L483 v3355 ( v3356 . m717 , v3359 ( v960 , v3360 = Some ( v165 . name ( ) ) , v3361 = None , v3362 = None , v776 ) , v3356 )
+L501 case v3364 ( v1840 ( v131 , _ , _ , _ , _ : v3114 , _ ) , v446 ) =>
+L503 val v3365 = v446 . map ( _ . m304 ) . m18 ( v719 ( v131 . m1043 . head . m10 , Some ( "n1315~2" ) ) )
+L505 val v1094 = if ( v446 . m296 )
+L506 v446 . m26 . m1544 . m18 ( "n268" )
+L512 if ( ! v1094 . m560 ( "n1315~2" ) )
+L513 throw v1155 . m1565 ( v3365 . m1566 , v1094 )
+L518 v3355 ( v3356 . m717 , v3366 ( v3365 , v446 , v776 ) , v3356 )
+L522 case v3367 ( v446 , _ , _ , _ , _ ) =>
+L523 if ( ! v759 . m1567 ( v446 ) )
+L524 throw v1155 . m1565 ( v446 . m304 . m1566 , v446 . m73 . m1568 . m18 ( "n268" ) )
+L528 v3355 ( v3356 . m717 , v3366 ( v446 . m304 , Some ( v446 ) , v776 ) , v3356 )
+L588 val v165 = v3368 ( v3369 . m76 , v3369 . m1006 )
+L589 if ( v721 ( v165 . m1384 ) . m18 ( false ) )
+L591 val v655 = v776 . sessionState . m321 . m1221 . m1569
+L592 v2321 . create ( v655 , v657 . m91 ( Array ( v2386 . m1570 ) , v3369 . m76 ) , v165 )
+L596 v3370 ( v3369 . m76 , v3369 . m1006 , v3369 . m1571 )
+L600 val v165 = v3368 ( v3369 . m76 , v3369 . m1006 )
+L601 if ( ! v165 . m1384 )
+L602 throw v1155 . m1378 ( v3369 . m1571 , v3369 . m1572 )
+L604 val v655 = v776 . sessionState . m321 . m1221 . m1569
+L605 v2321 . create ( v655 , v3369 . m304 , v165 )
+L608 val v165 = v3368 ( v3369 . m76 , v3369 . m1006 . m168 . m15 )
+L609 if ( ! v165 . m1384 )
+L610 throw v1155 . m1378 ( v3369 . m1572 )
+L612 v2380 . create ( v165 , None , Some ( v3369 . m304 ) , v3369 . m1006 )
+L614 case v1546 : v3371 if v1546 . m1573 => v1546 . m1574
+L618 case v2321 ( _ , _ , v1546 : v1797 , _ ) if v1546 . m1212 . isEmpty && ! v1546 . m1384 =>
+L621 throw v1155 . m1378 ( v2907 ( v91~2 = Some ( v1546 . m76 . m10 ) ) )
+L625 case v1546 @ v3372 ( v165 , v208 ) if v1546 . m1573 =>
+L627 val v3373 = v3374 ( v165 ) . m1575 {
+L628 val v3375 = v3373 . collect {
+L631 if ( v3375 . isEmpty )
+L633 v1546
+L634 else if ( v3375 . m33 == 1 && v3375 ( 0 ) . m194 . m1384 )
+L636 v3376 ( v3373 , Some ( v208 ) )
+L639 throw v1155 . m1576 ( "n1398~2" , Some ( v1546 ) )
+L642 case v3369 @ v3377 ( v165 , v1561 , v208 ) if v3369 . m1573 =>
+L645 val v2815 = v3374 ( v165 ) . m1575 {
+L646 v2815 . m1577 ( ) . m340 match
+L648 v3378 ( v2815 , v1600 , v713~2 , v208 )
+L696 val v3373 = v3379 ( v2180 . m1070 ) . m1575 {
+L705 val v3380 = v2877 ( v3373 , v2180 . m1578 , v2180 . m1579 , v3381 ++ v3382 ++ v3383 , v2180 . m1349 )
+L713 v2858 . m1359 ( v3380 , v2 ) ( v2860 ( v776 ) )
+L748 case v1676 @ v3384 ( v1554 @ v2321 ( _ , _ , v165 : v1797 , _ ) , v3385 , _ ) =>
+L751 val v3386 = v776 . sessionState . m1156 . m376
+L754 if ( v3387 . m323 . exists ( ! v3386 ( _ , v3388 . head ) ) )
+L760 case v3380 : v2877 =>
+L761 val v1546 = if ( v3380 . m1573 && ! v3380 . m1561 )
+L762 v2858 . m1359 ( v3380 , v2 ) ( v2860 ( v776 ) )
+L764 else v3380
+L765 v1546 . copy ( v1285 = v3379 ( v1546 . m717 ) )
+L771 val v3389 = ( v3390 . m1580 , v3390 . m1212 ) match
+L776 v3390 . copy ( v1908 = v1908 . copy ( v446 = Some ( v3391 ) ) )
+L781 v3392 ( v3389 . m1581 , v3389 . m1582 )
+L783 v3389
+L798 private def v3393 ( v3394 : v91 , v3395 : Boolean , v3365 : v719 , v3396 : Option [ String ] , v3397 : Option [ v446~2 ] , v2282 : v3398 , v3399 : Map [ String , String ] ) : v446~2 =
+L823 new v446~2 ( v657~2 = v3365 , v2625 = v2625 , v912 = v912 , v88 = v2282 . schema , v366 = v366 , v1094 = Some ( "n1109~2" ) , v523 = v3397 . flatMap ( _ . m362 ) )
+L834 private def v3368 ( v91~2 : String , v1729 : Map [ String , String ] ) : v1797 =
+L835 v1797 ( v776 , new v91 ( v91~2 ) , v1729 = v1729 )
+L876 val v3400 = v776 . sessionState . m1156
+L881 val v3401 = if ( v3402 . m1583 . m296 ) None else v3402 . m1212
+L887 val v91~2 = v3403 . m76
+L888 val v3404 = v719 ( v91~2 . m10 , Some ( "n1109~2" ) )
+L890 throw v1155 . m1584 ( v657 . m91 ( Array ( "n1109~2" ) , v91~2 . m10 ) )
+L898 if ( v2399 . m1585 . exists ( v3405 => new v91 ( v3405 ) . m10 != v91~2 . m10 ) )
+L899 throw v1155 . m1586 ( v2399 . m1585 . m26 , v3404 )
+L902 val v655 = v3393 ( v91~2 , v3395 = true , v3404 , v3396 , v3401 , v3402 , v2399 . m1587 )
+L904 v2814 ( v655 , None , v3330 , Some ( v3406 ( v3402 , v3404 , v2399 . m1587 , v91~2 ) ) , v2818 = true , v1925 = v3406 . m1250 )
+L917 case v3407 ( v3408 ( v655 , v656 ) , _ , _ ) =>
+L921 val v3404 = v656 . m1588
+L923 val v3409 = new v91 ( v2399 . m1585 . m18 ( v776 . sessionState . catalog . m1589 ( v3404 ) . m10 ) )
+L925 val v446 = v3393 ( v3409 , v3395 = false , v3404 , v3396 , v3401 , v3402 , v2399 . m1587 )
+L928 v446 . copy ( v912 = v2627 . empty . copy ( v2628 = Some ( v3409 . m58 ) ) )
+L931 v446
+L933 v2814 ( v3410 , None , v3330 , Some ( v3406 ( v3402 , v3404 , v2399 . m1587 , v3409 ) ) , v940 = v3411 , v1925 = v3406 . m1250 )
+L945 case v3407 ( v3412 ( v655 : v2405 , v656 ) , _ , _ ) =>
+L956 val v2815 = v655 . createTable ( v656 , v658 . m1590 ( v3402 . schema ) , v3413 , v3414 )
+L963 v2815 match
+L965 val v91~2 = v2169 . m76
+L966 val v3404 = v719 ( v91~2 . m10 , Some ( "n1109~2" ) )
+L967 val v446 = v3393 ( v91~2 , v3395 = true , v3404 , v3396 , v3401 , v3402 , v2399 . m1587 )
+L969 v2814 ( v165 = v446 , v2816 = None , v98 = SaveMode . m1558 , v1913 = Some ( v3406 ( v2804 = v3402 , v3415 = v3404 , v3416 = v2399 . m1587 , v3394 = v91~2 ) ) , v2818 = true , v940 = v2817 . m794~2 , v1925 = v3406 . m1250 )
+L983 throw v1155 . m1576 ( sql`CREATE TABLE n2054` , Some ( v2399 ) )
+L987 v655 . dropTable ( v656 )
+L991 case v3354 ( v1797~2 : v1797 , _ , _ , _ , _ ) =>
+L992 val v91~2 = v1797~2 . m76
+L993 val v3397 = v1797~2 . m1212
+L994 val v3404 = v3397 match
+L996 case None => v719 ( v91~2 . m10 , Some ( "n1109~2" ) )
+L998 val v446 = v3393 ( v91~2 , v3395 = v3397 . isEmpty , v3404 , v3396 , v3401 , v3402 , v2399 . m1587 )
+L1007 v2814 ( v446 , v3397 , v3330 , Some ( v3406 ( v3402 , v3404 , v2399 . m1587 , v91~2 ) ) , v2818 = v3397 . isEmpty , v940 = v3411 , v1925 = v3406 . m1250 )
+L1021 case v3364 ( _ , v3417 @ Some ( v446 ) ) =>
+L1022 val v3404 = v446 . m304
+L1023 val v91~2 = new v91 ( v446 . m332 )
+L1024 val v3418 = v3393 ( v91~2 , v3395 = false , v3404 , v3396 , v3401 , v3402 , v2399 . m1587 )
+L1026 v2814 ( v3418 , v3417 , v3330 , Some ( v3406 ( v3402 , v3404 , v2399 . m1587 , v91~2 ) ) , v940 = v3411 , v1925 = v3406 . m1250 )
+L1062 val v3419 = v776 . sessionState . conf . getConf ( v142 . m1591 )
+L1067 v1818 . m1592 ( v776 , v3420 . m1006 ) . foreach {
+L1071 val v918 = v3420 . options ( "path" ) . replace ( ":" , "" ) . replace ( "/" , "_" )
+L1074 val v3421 = v2511 . m1593 ( v3422 , v918 , v3423 )
+L1078 if ( ! v3419 )
+L1079 v3424 ( v1910 , v3421 )
+L1085 v3425 . put ( v2538~2 , v3421 . m315 ( "/" ) )
+L1087 case v2384~2 @ v3426 ( _ , _ , v165 , v2387 , _ , _ , _ , _ ) =>
+L1089 v1818 . m1592 ( v776 , v3427 ) . foreach {
+L1093 val v918 = v165 . m19 . replace ( ":" , "" ) . replace ( "/" , "_" )
+L1095 val v3421 = v2511 . m1593 ( v3422 , v918 , v3423 )
+L1098 if ( ! v3419 )
+L1099 v3424 ( v1910 , v3421 )
+L1104 v3425 . put ( v2384~2 , v3421 . m315 ( "/" ) )
+L1110 val v3428 = v3425 . m339 . groupBy {
+L1114 v3428 . foreach {
+L1119 v2240 . m1212 . map ( _ . m304 . m10 ) . m18 {
+L1126 v2384~2 . m304 . map ( _ . m10 ) . m18 ( v2384~2 . m324 . m19 )
+L1140 private [ v691 ] def v3424 ( v1910 : String , v3421 : String ) : Unit =
+L1145 val v3429 = v114 . m55 ( v776 . sessionState . m197 ( ) )
+L1147 val v3430 = v3429 . m1315 ( v114 )
+L1149 v3429 . m1315 ( new v91 ( v3421 ) )
+L1155 throw v1155 . m1594 ( v3421 , v1910 )
+L1160 if ( v3430 . m58 . m1595 ( v3431 . m58 ) . m1309 )
+L1162 throw v1155 . m1594 ( v3421 , v1910 )
+L1170 val v1631 = v776 . sessionState . catalog . m1596 ( v354 . m1578 )
+L1171 if ( v1631 . m1544 . contains ( "n1109~2" ) || v354 . m1544 . exists ( v2386 . m1545 ) )
+L1173 Some ( v354 , v1631 )
+L1188 case v3432 @ v3354 ( v1546 : v1797 , _ , _ , _ , v1729 ) =>
+L1189 Some ( v3433 ( v1546 , v3432 . m212 [ v2380 ] , v1729 ) )
+L1190 case v3434 @ DeltaTable ( _ ) => Some ( v3434 )
+L1194 def v3433 ( v1546 : v1797 , v3435 : v2380 , v1729 : v2388 ) : v3436 =
+L1199 val v1558 = v1546 . m1597 ( v1729 . m168 . m15 ) . m967
+L1203 val v3437 = v2389 ( v1558 . schema )
+L1204 v3437 . map {
+L1214 v3436 ( v1558 , v1925 , v1546 . m1598 , v3438 = false , v183 = None )
+L1222 v112 . m324 match
+L1223 case v11 : v2380 if v11 . m324 . m47 [ v1797 ] =>
+L1224 Some ( ( v11 , v11 . m324 . m212 [ v1797 ] ) )
+L1236 v2828 . m324 match
+L1237 case v11 : v2380 if v11 . m324 . m47 [ v1797 ] =>
+L1238 Some ( ( v11 , v11 . m324 . m212 [ v1797 ] ) )
+L1250 v2828 . m324 match
+L1251 case v11 : v2380 if v11 . m324 . m47 [ v1797 ] =>
+L1252 Some ( ( v11 , v11 . m324 . m212 [ v1797 ] ) )
+L1270 case class v3353 ( v165 : v3439 , v179 : v1797 , v1913 : v1883 , v2827 : Map [ String , String ] , v3440 : Boolean , v3441 : Option [ v1883 ] = None ) extends v3442 with v3443
+L1290 override def v3444 ( v2815 : v3439 ) : v3353 =
+L1291 v3445 ( v165 = v2815 )
+L1299 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L1300 val v1742~2 = new v1742 ( v3223 [ String ] ( v179 . m1006 ++ v2827 ++ Seq ( v1742 . m1599 -> v1742 . m1600 ) ) , v345 . sessionState . conf )
+L1310 if ( v1742~2 . m1601 )
+L1311 if ( v1742~2 . m1553 . m296 && ! v345 . sessionState . conf . getConf ( v142 . m1554 ) )
+L1314 else if ( v1742~2 . m1555 . m296 && ! v345 . sessionState . conf . getConf ( v142 . m1556 ) )
+L1322 v3341 ( v179 . m194 , SaveMode . m1558 , v1742~2 , v2260 = v96 , v179 . m194 . m52 . m53 . m1193 , v2317 . m1158 ( v345 , v1913 ) , v179 . m1212 ) . m375 ( v345 )

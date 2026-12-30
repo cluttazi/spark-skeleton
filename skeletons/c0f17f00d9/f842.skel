@@ -1,0 +1,92 @@
+language scala
+L26 import org.apache.spark.SparkException
+L27 import org.apache.spark.sql.{OTHER,Row,SparkSession}
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L32 import org.apache.spark.sql.delta.util.OTHER
+L33 import org.apache.spark.sql.internal.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER.parquet.{OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.OTHER
+L36 import org.apache.spark.sql.types.star
+L54 val v90~2 = v90 . m49 ( spark , v361 )
+L55 val v25~2 = v90~2 . m64 . m328
+L56 v25~2 . collect ( ) . map {
+L57 v93 . m1039 ( v90~2 ) . m10
+L98 sql ( sql`CREATE TABLE n545~2 ( n18 STRING , n192 INTEGER ) USING DELTA` )
+L99 val ( v90~2 , v532~2 ) = v90 . m1045 ( spark , v719 ( "n545~2" ) )
+L104 sql ( sql`ALTER TABLE n545~2` + sql`SET TBLPROPERTIES ( s14[letters] = "true" )` )
+L110 sql ( sql`CREATE TABLE n545~2 ( n18 STRING , n192 INTEGER ) USING DELTA` + sql`TBLPROPERTIES ( s14[letters] = "true" )` )
+L122 val v9 = spark . sql ( sql`| SELECT n183 n192 , CASE | WHEN n183 = 0 THEN parse_json ( s2650[digits,letters,space,quote] ) | WHEN n183 = 1 THEN parse_json ( s2651[digits,letters,space,quote] ) | WHEN n183 = INT THEN parse_json ( s2652[digits,letters,space,quote] ) | END n1187 FROM n1188 ( 0 , INT , 1 , 1 ) |` . m32 )
+L131 sql ( sql`CREATE TABLE n545~2 ( n192 LONG , n1187 VARIANT ) USING DELTA` + sql`TBLPROPERTIES ( s14[letters] = "true" )` + sql`n1148 s14[letters]` )
+L140 v9 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n545~2" )
+L149 v718 ( spark . read . format ( "delta" ) . load ( v361 . m135 ) . selectExpr ( sql`n192` , sql`to_json ( n1187 )` ) , v9 . selectExpr ( sql`n192` , sql`to_json ( n1187 )` ) . collect ( ) )
+L160 val v9 = spark . sql ( sql`| SELECT n183 n192 , CASE | WHEN n183 = 0 THEN parse_json ( s2650[digits,letters,space,quote] ) | WHEN n183 = 1 THEN parse_json ( s2651[digits,letters,space,quote] ) | WHEN n183 = INT THEN parse_json ( s2652[digits,letters,space,quote] ) | END n1187 FROM n1188 ( 0 , INT , 1 , 1 ) |` . m32 )
+L173 sql ( sql`CREATE TABLE n545~2 ( n192 LONG , n1187 VARIANT ) USING DELTA` + v883 + sql`n1148 s14[letters]` )
+L180 v9 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n545~2" )
+L193 v718 ( spark . read . format ( "delta" ) . load ( v361 . m135 ) . selectExpr ( sql`n192` , sql`to_json ( n1187 )` ) , Seq ( ) )
+L205 sql ( sql`CREATE TABLE n545~2 ( n18 STRING , n192 INTEGER ) USING DELTA` )
+L206 val ( v90~2 , v532~2 ) = v90 . m1045 ( spark , v719 ( "n545~2" ) )
+L211 v9778 ( v758 [ SparkException ] { sql ( sql`ALTER TABLE n545~2` + sql`SET TBLPROPERTIES ( s14[letters] = "n3860" )` ) } , v9779 = "n3860" )
+L232 val v1913 = sql`SELECT parse_json ( s2653[letters,edge,quote] || n183 || s2654[letters,space,quote] || n183 || s2655[quote] ) AS n1187 | FROM n1188 ( 0 , INT , 1 , 1 )` . m32
+L240 spark . sql ( sql`| CREATE TABLE TEMPLATE USING n1109~2 | TEMPLATE | n1148~2 s14[letters] | AS | TEMPLATE |` . m32 )
+L260 v718 ( spark . table ( v144 ) , spark . sql ( v1913 ) . collect ( ) )
+L271 sql ( sql`CREATE TABLE n545~2 ( n192 INT ) USING DELTA TBLPROPERTIES ( "delta.enableVariantShredding" = "true" , s2656[letters] = "n1184" )` )
+L277 v9780 . m3622 ( spark , "n545~2" , v9781 = v9782 . m23 , v9783 = v9782 . isEmpty )
+L290 sql ( sql`CREATE TABLE n545~2 ( n192 INT ) USING DELTA TBLPROPERTIES ( "n1109~2.n1182.n1532" = "n1184" , s936[letters] = "n1184" )` )
+L296 v9780 . m3622 ( spark , "n545~2" , v9781 = true , v9783 = true )
+L301 sql ( sql`ALTER TABLE n545~2 SET TBLPROPERTIES ( "delta.enableVariantShredding" = "true" )` )
+L302 v9780 . m3622 ( spark , "n545~2" , v9781 = true , v9783 = true )
+L316 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA n1487` + sql`( "delta.enableVariantShredding" = "true" )` )
+L318 v9780 . m3622 ( spark , "n545~2" , v9781 = v9784 , v9783 = ! v9784 )
+L333 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA` )
+L334 v9780 . m3622 ( spark , "n545~2" , v9781 = false , v9783 = false )
+L340 sql ( sql`ALTER TABLE n545~2 SET TBLPROPERTIES ( "delta.enableVariantShredding" = "true" )` )
+L342 v9780 . m3622 ( spark , "n545~2" , v9781 = v9784 , v9783 = ! v9784 )
+L358 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA` )
+L359 sql ( sql`ALTER TABLE n545~2 SET n1487` + sql`( s14[letters] = "true" )` )
+L361 v9780 . m3622 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L363 v9780 . m3623 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L375 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA` )
+L376 sql ( sql`ALTER TABLE n545~2 SET n1487` + sql`( "n1109~2.n1182.n1532" = "n1184" )` )
+L378 v9780 . m3622 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L380 v9780 . m3623 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L391 sql ( sql`CREATE TABLE n545~2 ( n1187 VARIANT ) USING DELTA` )
+L392 v9780 . m3623 ( spark , "n545~2" , v9781 = true , v9783 = false )
+L394 sql ( sql`ALTER TABLE n545~2 SET n1487` + sql`( s14[letters] = "true" )` )
+L396 v9780 . m3622 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L398 v9780 . m3623 ( spark , "n545~2" , v9781 = true , v9783 = true )
+L410 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA n1487` + sql`( s14[letters] = "true" )` )
+L412 v9780 . m3622 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L414 v9780 . m3623 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L427 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA n1487` + sql`( "n1109~2.n1182.n1532" = "n1184" )` )
+L429 v9780 . m3622 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L431 v9780 . m3623 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L443 sql ( sql`CREATE TABLE n545~2 ( n1187 VARIANT ) USING DELTA n1487` + sql`( s14[letters] = "true" )` )
+L445 v9780 . m3622 ( spark , "n545~2" , v9781 = false , v9783 = true )
+L447 v9780 . m3623 ( spark , "n545~2" , v9781 = true , v9783 = true )
+L458 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA n1487` + sql`( s14[letters] = "true" )` )
+L460 v9780 . m3622 ( spark , "n545~2" , v9781 = true , v9783 = false )
+L462 v9780 . m3623 ( spark , "n545~2" , v9781 = false , v9783 = false )
+L473 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA n1487` + sql`( s936[letters] = "n1184" )` )
+L475 v9780 . m3622 ( spark , "n545~2" , v9781 = true , v9783 = false )
+L477 v9780 . m3623 ( spark , "n545~2" , v9781 = false , v9783 = false )
+L481 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA` )
+L482 sql ( sql`ALTER TABLE n545~2 SET n1487` + sql`( s936[letters] = "n1184" )` )
+L484 v9780 . m3622 ( spark , "n545~2" , v9781 = true , v9783 = false )
+L486 v9780 . m3623 ( spark , "n545~2" , v9781 = false , v9783 = false )
+L497 sql ( sql`CREATE TABLE n545~2 ( n18 STRING ) USING DELTA n1487` + sql`( "delta.enableVariantShredding" = "true" )` )
+L499 v9780 . m3622 ( spark , "n545~2" , v9781 = v9784 , v9783 = ! v9784 )
+L508 sql ( sql`ALTER TABLE n545~2 SET` + sql`TBLPROPERTIES ( "delta.enableVariantShredding" = "false" )` )
+L510 v9780 . m3622 ( spark , "n545~2" , v9781 = v9784 , v9783 = ! v9784 )
+L515 sql ( sql`ALTER TABLE n545~2 SET` + sql`TBLPROPERTIES ( "delta.enableVariantShredding" = "true" )` )
+L517 v9780 . m3622 ( spark , "n545~2" , v9781 = v9784 , v9783 = ! v9784 )
+L530 def v9785 ( spark : SparkSession , v169 : String , v9781 : Boolean , v9783 : Boolean ) : Unit =
+L535 val v1872 = v90 . m49 ( spark , v719 ( v169 ) ) . update ( ) . m360 . m1046
+L537 assert ( v9781 == v1872 . contains ( v4702 ) )
+L538 assert ( v9783 == v1872 . contains ( v4701 ) )
+L541 def v9786 ( spark : SparkSession , v169 : String , v9781 : Boolean , v9783 : Boolean ) : Unit =
+L546 val v1872 = v90 . m49 ( spark , v719 ( v169 ) ) . update ( ) . m360 . m1046
+L548 assert ( v9781 == v1872 . contains ( v9787 ) )
+L549 assert ( v9783 == v1872 . contains ( v9788 ) )

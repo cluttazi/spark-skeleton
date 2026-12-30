@@ -1,0 +1,16 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.{Dataset,SparkSession}
+L27 import org.apache.spark.sql.OTHER.catalog.OTHER
+L30 def spark : SparkSession
+L37 def v6503 ( v532~2 : v532 ) : Dataset [ v94 ]
+L60 val v6504 = spark . conf . get ( v142 . m2771 )
+L61 val v6505 = v6506 * v6504
+L76 v6507 . m24 == v6501 && v6508 < v6505
+L82 v6507 = v6503 ( v532~2 ) . limit ( v6501 ) . collect ( )
+L92 v6502 = Some ( v285 . execute ( spark , v6492 , v187 , v84 , v6493 , v6495 ) )
+L100 if ( v6508 >= v6505 )
+L101 v447 ( v90~2 , v652 = "n1109~2.n2381" , v63 = Map ( "n2382" -> v6505 ) )

@@ -1,0 +1,9 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.SparkConf
+L23 import org.apache.spark.sql.{OTHER,OTHER,Row}
+L24 import org.apache.spark.sql.OTHER.OTHER
+L35 override protected def v82 : SparkConf = super . m45 . set ( v142 . m1556 . m71 , "true" ) . set ( v142 . m1554 . m71 , "true" )
+L42 sql ( sql`CREATE TABLE TEMPLATE $ { n3505 . n1344 (` ( s489[edge] , s489[edge] ) sql`) } USING n1109~2` )
+L51 v1927 ( v1604 = v758 [ v3509 ] { v907 ( spark . range ( INT ) . toDF ( "n183" ) . writeTo ( v169 ) . using ( "delta" ) . option ( v2729 , v2730 ) ) } , v208 = v3494 , v1929 = s2041[digits] , v1731 = Map . empty [ String , String ] )

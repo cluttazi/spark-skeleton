@@ -1,0 +1,20 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L33 def v1257 ( spark : SparkSession , v90~2 : v90 , v748 : String ) : Seq [ v855 ] =
+L35 Seq ( org . apache . spark . sql . m609 . m359 . m610 . m611 )
+L37 val v1258 = spark . read . format ( "delta" ) . load ( v90~2 . m223 . m10 ) . where ( v748 )
+L38 v1258 . queryExecution . m612 . m359 . flatMap ( v1259 ) . m118
+L51 def v1260 ( spark : SparkSession , v90~2 : v90 , v748 : String ) : Int =
+L55 v747 ( spark , v90~2 , v748 , v749 = false ) . m33
+L68 def v747 ( spark : SparkSession , v90~2 : v90 , v748 : String , v749 : Boolean ) : Seq [ v94 ] =
+L73 val v1261 : Seq [ v855 ] = v1257 ( spark , v90~2 , v748 )
+L74 val v1262 = v90~2 . m64 . m613 ( v1261 )
+L75 assert ( v1262 . m614 . m615 . m26 == v90~2 . m64 . m430 )
+L76 assert ( v1262 . m614 . m616 . m26 == v90~2 . m64 . m251 )
+L77 assert ( v1262 . m617 . m615 . m26 == v1262 . m615 . m33 )
+L78 assert ( v1262 . m617 . m616 . m26 == v1262 . m615 . map ( _ . m33 ) . m27 )
+L79 assert ( ! v749 || v1262 . m618 . isEmpty )
+L80 v1262 . m615 . m118

@@ -1,0 +1,35 @@
+language java
+L47 import org.apache.spark.sql.Row
+L48 import org.apache.spark.sql.OTHER.expressions.OTHER
+L49 import org.apache.spark.sql.OTHER.expressions.OTHER$
+L50 import org.apache.spark.sql.OTHER.read.OTHER
+L51 import org.apache.spark.sql.OTHER.read.streaming.OTHER
+L52 import org.apache.spark.sql.delta.OTHER
+L53 import org.apache.spark.sql.delta.OTHER.OTHER
+L54 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L55 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L56 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L57 import org.apache.spark.sql.OTHER.OTHER
+L58 import org.apache.spark.sql.OTHER.OTHER
+L59 import org.apache.spark.sql.OTHER.OTHER
+L60 import org.apache.spark.sql.OTHER.OTHER
+L61 import org.apache.spark.sql.OTHER.OTHER
+L62 import org.apache.spark.sql.OTHER.OTHER
+L63 import org.apache.spark.sql.OTHER.OTHER
+L64 import org.apache.spark.sql.OTHER.OTHER
+L65 import org.apache.spark.sql.types.DataTypes
+L66 import org.apache.spark.sql.types.StructField
+L67 import org.apache.spark.sql.types.StructType
+L68 import org.apache.spark.sql.util.OTHER
+L89 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING , n5357 INT ) USING DELTA PARTITIONED BY ( n5357 ) LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L317 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( % n18 ) USING DELTA LOCATION s651[letters,percent]` , v169 , v765 . toDDL ( ) , v91~2 ) )
+L348 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n10 STRING , n5243~2 INT )` + sql`USING n1109~2 PARTITIONED BY ( n5243~2 ) n1148 s651[letters,percent]` , v169 , v91~2 ) )
+L384 String v5428 = String . format ( s1687[letters,quote,percent] , v91~2 )
+L385 String v13338 = sql`SELECT n183 , n10~2 , n10 . n11 FROM`
+L386 v2416 ( "spark.sql.caseSensitive" , "true" , ( ) -> v2416 ( "spark.databricks.delta.v2.enableMode" , "n1080~2" , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n10~2 INT )` + sql`USING n1109~2 PARTITIONED BY ( n10~2 )` , v5428 ) ) ; spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , INT )` , v5428 ) ) ; List < Row > v1315 = spark . sql ( v13338 + v5428 ) . collectAsList ( ) ; v332 ( 1 , v1315 . size ( ) ) ; v332 ( 1 , v1315 . get ( 0 ) . getInt ( 0 ) ) ; v332 ( INT , v1315 . get ( 0 ) . getInt ( 1 ) ) ; v13170 ( v1315 . get ( 0 ) . getString ( INT ) ) ; v2416 ( "spark.databricks.delta.v2.enableMode" , "n1818" , ( ) -> v332 ( v1315 , spark . sql ( v13338 + v13339 ( v91~2 ) ) . collectAsList ( ) ) ) ; } ) )
+L420 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING , n5357 INT ) USING DELTA PARTITIONED BY ( n5357 ) LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L463 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING , n5357 INT ) USING DELTA PARTITIONED BY ( n5357 ) LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L820 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING , n5357 INT , n5358 STRING ) USING DELTA` + sql`PARTITIONED BY ( n5357 , n5358 ) n1148 s651[letters,percent]` , v169 , v91~2 ) )
+L879 v277 v277~2 = v1374~2 . create ( spark . sessionState ( ) . m197 ( ) )
+L880 v2587 v2581 = v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) )
+L884 v12881 . m1230 ( v169 , v532~2 , v277~2 , Option . empty ( ) , v2581 , v765 , v494 , v550 , Option . empty ( ) , v1729 , v3773 -> scala . m38 . m4209 . m4042 , v25~2 -> scala . m38 . m4209 . m4042 )

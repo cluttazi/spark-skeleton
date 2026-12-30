@@ -1,0 +1,20 @@
+language java
+L5 import org.apache.spark.sql.delta.OTHER
+L8 import org.apache.spark.sql.delta.OTHER$
+L9 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L10 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L11 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L12 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L13 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER$
+L14 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L15 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L18 import org.apache.spark.sql.SparkSession
+L19 import org.apache.spark.sql.OTHER.read.OTHER
+L20 import org.apache.spark.sql.OTHER.read.OTHER
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.types.StructType
+L23 import org.apache.spark.sql.util.OTHER
+L50 v149 v451 = v235 . m93 ( SparkSession . active ( ) . sparkContext ( ) . hadoopConfiguration ( ) , s5130[letters,space] )
+L53 v277 v277~2 = v12796 . m4058 ( v451 )
+L56 v12797 v12797~2 = v2581 . m4059 ( v277~2 , v12798 $ . m1198 $ . apply ( v132 , Option . apply ( v444 ) ) , v8427 )
+L83 return new v12799 ( v12800 , v12797~2 , v277~2 , v12801 , v12802 , v132 , v444 , v451 )

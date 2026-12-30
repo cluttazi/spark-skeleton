@@ -1,0 +1,20 @@
+language scala
+L27 import org.apache.spark.sql.{DataFrame,SparkSession}
+L28 import org.apache.spark.sql.OTHER.catalog.OTHER
+L29 import org.apache.spark.sql.OTHER.util.OTHER
+L30 import org.apache.spark.sql.OTHER.catalog.{
+L38 import org.apache.spark.sql.OTHER.expressions.OTHER
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.write.{
+L45 import org.apache.spark.sql.internal.OTHER
+L46 import org.apache.spark.sql.OTHER.OTHER
+L47 import org.apache.spark.sql.types.StructType
+L60 override def v11612 ( v656 : v657 , v446 : v446~2 ) : v165~2 = v8715 . m3844 ( v656 , v446 , spark )
+L91 private var v5461 : Option [ DataFrame ] = None
+L105 v5461 . foreach ( _ . writeTo ( v2408 . m3845 ( v656 ) ) . append ( ) )
+L120 override def v1933 ( v63 : DataFrame , v2677 : Boolean ) : Unit =
+L121 v5461 = Option ( v63 )
+L167 def v11613 ( v656 : v657 , v446 : v446~2 , spark : SparkSession ) : v10784 =
+L172 v811 . m2845 ( v169 , _ => { val v179 = v1797 ( spark , new v91 ( v446 . m332 ) , v446 = Some ( v446 ) ) val v1690 = new java . m188 . m302 [ String , String ] ( v446 . m284 . m166 ) new v10784 ( v169 , v179 . schema ( ) , Array . empty [ v5402 ] , v1690 ) } )
+L188 val v1433 = v658 . m3846 ( v165 . schema ( ) , v1013 , v8723 = None , v11614 = sql`ALTER TABLE` )
+L197 v11615 . m3847 ( v2815 , v185 . m2145~2 , v1433 )

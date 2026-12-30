@@ -1,0 +1,25 @@
+language scala
+L19 import org.apache.spark.sql.delta.storage.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.{SparkConf,OTHER}
+L24 import org.apache.spark.sql.OTHER.star
+L25 import org.apache.spark.sql.SparkSession
+L34 private def v8335 ( v3955 : Seq [ ( String , String ) ] ) : SparkConf =
+L35 val v82 = new SparkConf ( v8336 = false ) . setMaster ( "n1294" )
+L39 v82 . set ( s1875[letters] , v778 [ v8337 ] . m66 )
+L40 v82 . set ( s1876[letters] , "true" )
+L42 case ( v140 , v141 ) => v82 . set ( v140 , v141 )
+L43 v82
+L57 private def v8338 ( v6291 : String , v82 : SparkConf , v8339 : String , v8340 : Boolean ) : Unit =
+L62 v826 ( SparkSession . builder . config ( v82 ) . getOrCreate ( ) )
+L62 spark =>
+L63 val sc = spark . sparkContext
+L64 val v8050~2 = new v8050 ( sc . m69 )
+L65 val v8341 = v8050~2 . m3260 ( new v91 ( s1877[letters] ) )
+L68 assert ( v8341 . m47 [ v8342 ] )
+L69 assert ( v8341 . m212 [ v8342 ] . m3354 . m313 . m66 == v8339 )
+L72 assert ( v8341 . m313 . m66 == v8339 )
+L79 v8338 ( v6291 , v8335 ( Seq . empty ) , v8339 , v8340 = true )
+L93 v8338 ( v6291 , v8335 ( Seq ( ( v8343 , v2537 ) ) ) , v2537 , v8340 )
+L100 v8338 ( v6291 , v8335 ( Seq ( ( v8344 , v2537 ) ) ) , v2537 , v8340 )
+L107 v8338 ( v6291 , v8335 ( Seq ( ( v8344 , v2537 ) , ( v8343 , v2537 ) ) ) , v2537 , v8340 )
+L152 for ( v3031 <- Seq ( "n1176.n1109~2.n3149.n3150" , "n1176.n1109~2.n3149.n3151" , "n1176.n1109~2.n3149.n3152" , v778 [ org . apache . spark . sql . m72 . m73 . m3355 ] . m66 , v778 [ org . apache . spark . sql . m72 . m73 . m3356 ] . m66 , v778 [ org . apache . spark . sql . m72 . m73 . m3357 ] . m66 , v8345 ) )

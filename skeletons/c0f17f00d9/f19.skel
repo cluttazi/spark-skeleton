@@ -1,0 +1,19 @@
+language PY
+L23 import pyspark.sql.functions
+L24 import SparkSession
+L25 import configure_spark_with_delta_pip
+L33 v173 = SparkSession.builder.appName("n1124").config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
+L41 if COND:
+L42   v173 = v173.config("spark.jars.repositories", v171.m75("n1125"))
+L44 spark = configure_spark_with_delta_pip(v173).getOrCreate()
+L62 v174 = spark.read.format("binaryFile").option("n1127", "true").option("n1126", s640[letters]).load(v175)
+L69 v174 = v174.withColumn("n1128", pyspark.sql.functions.substring_index(v174.m76, "/", -INT))
+L70 v174 = v174.withColumn("n1129", pyspark.sql.functions.substring_index(v174.m77, "/", 1))
+L71 v174 = v174.withColumn("n1130", pyspark.sql.functions.substring_index(v174.m77, "/", -1))
+L72 v174 = v174.drop("n1128")
+L73 v174.show()
+L76 v9 = v174.select("n1131", "n1132", "n1129", "n1130").repartition(INT)
+L77 v9.show()
+L80 v9.write.format("delta").mode("overwrite").save(v176)
+L83 v177 = spark.read.format("delta").load(v176)
+L84 v177.show()

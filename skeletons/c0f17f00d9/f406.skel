@@ -1,0 +1,16 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.util.OTHER
+L37 import org.apache.spark.sql.SparkSession
+L38 import org.apache.spark.sql.types.StructType
+L222 def v4000 ( spark : SparkSession ) : Boolean = spark . sessionState . conf . getConf ( v142 . m1790 )
+L231 def v4001 ( spark : SparkSession , v2997 : v2997~2 , v3028 : Boolean , v3029 : Boolean = false ) : String =
+L236 val v4002 = v4003 . m1791 ( ) . m1792 ( v778 [ v4004 ] , v4005 . m1793 ( spark ) )
+L240 return v4002 . m682 ( v2997~2 ( v2997 . m65 , v2997 . m33 , v2997 . m1428 , v3036 = None , v3037 = None , v4006 = None , v4007 = None , v3049~2 = None , v2970 = None ) )
+L255 v4002 . m682 ( v4008 )
+L264 v4002 . m682 ( v4009 )

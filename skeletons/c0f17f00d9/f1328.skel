@@ -1,0 +1,20 @@
+language java
+L18 import org.apache.spark.sql.delta.OTHER.read.metadata.OTHER.OTHER
+L28 import org.apache.spark.sql.Row
+L29 import org.apache.spark.sql.RowFactory
+L30 import org.apache.spark.sql.OTHER.OTHER
+L31 import org.apache.spark.sql.OTHER.catalog.OTHER
+L32 import org.apache.spark.sql.OTHER.read.OTHER
+L33 import org.apache.spark.sql.OTHER.read.OTHER
+L34 import org.apache.spark.sql.OTHER.read.OTHER
+L35 import org.apache.spark.sql.OTHER.read.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER
+L39 import org.apache.spark.sql.OTHER.OTHER
+L40 import org.apache.spark.sql.types.DataTypes
+L41 import org.apache.spark.sql.types.StructType
+L114 v716 ( new String [ ] { v13079 } , ( ) -> v2416 ( "spark.databricks.delta.v2.enableMode" , "n1080~2" , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 LONG , n10 STRING ) USING DELTA LOCATION s651[letters,percent]` , v13079 , v91~2 ) ) ; spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n5241" ) , ( INT , "n5242" )` , v13079 ) ) ; List < Row > v217 = spark . sql ( String . format ( sql`SELECT n183 , n10 , n5243 . n11 FROM % n18 ORDER BY n183` , v13079 ) ) . collectAsList ( ) ; v332 ( INT , v217 . size ( ) ) ; v2444 v13080 = new v2444 ( v657 . m91 ( new String [ ] { "n3021" , "n1180" } , v13079 ) , v91~2 , v1729 ) ; v13081 v173 = ( v13081 ) v13080 . m1230 ( v1729 ) ; v173 . m4153 ( new StructType ( ) . add ( "n183" , DataTypes . LongType ) . add ( "n10" , DataTypes . StringType ) . add ( v13082 ( "n5243" , new StructType ( ) . add ( "n11" , DataTypes . StringType ) ) ) ) ; v285~2 v285 = v13083 ( v173 . build ( ) ) . m1232 ( ) ; v13084 v13085 = v285 . m4154 ( ) ; List < Row > v2656 = new v368 < > ( ) ; for ( v12814 v402 : v285 . m4057 ( ) ) { v1107 ( v13085 . m4155 ( v402 ) ) ; try ( v13086 < v2446 > v1437 = v13085 . m4156 ( v402 ) ) { while ( v1437 . m462 ( ) ) { v2446 v139 = v1437 . get ( ) ; v1107 ( v139 . isNullAt ( INT ) , s5184[letters,space] ) ; v2446 v122 = v139 . getStruct ( INT , 1 ) ; v1107 ( v122 . isNullAt ( 0 ) , s5185[letters,space] ) ; v2656 . add ( RowFactory . create ( v139 . getLong ( 0 ) , v139 . m4157 ( 1 ) . m10 ( ) , v122 . m4157 ( 0 ) . m10 ( ) ) ) ; } } } v2656 . sort ( v13087 . m4158 ( v139 -> v139 . getLong ( 0 ) ) ) ; v332 ( v217 , v2656 ) ; } ) )
+L184 spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 LONG , n1485 STRING ) USING DELTA PARTITIONED BY ( n1485 )` , v91~2 ) )
+L193 spark . sql ( String . format ( sql`INSERT INTO delta . `n1114` VALUES ( 1 , s5186[digits,percent] ) , ( INT , s5187[digits,percent] ) , ( INT , s5188[digits,letters,percent] )` , v91~2 ) )
+L197 List < Row > v138 = spark . sql ( String . format ( sql`SELECT n183 , n1485 FROM n3157~2 . n1109~2 . `n1114` ORDER BY n183` , v91~2 ) ) . collectAsList ( )

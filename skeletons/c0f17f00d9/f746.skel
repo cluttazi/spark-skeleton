@@ -1,0 +1,24 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L21 import org.apache.spark.sql.{OTHER,SparkSession}
+L22 import org.apache.spark.sql.OTHER.OTHER
+L23 import org.apache.spark.sql.types.{DataType,LongType,StructField}
+L42 def v978 ( spark : SparkSession ) : StructField
+L54 override def v978 ( spark : SparkSession ) : StructField =
+L55 v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . generatedAlwaysAs ( v8331 ) . build ( )
+L71 override def v978 ( spark : SparkSession ) : StructField =
+L72 v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . build ( )
+L109 override def v978 ( spark : SparkSession ) : StructField =
+L110 var v782 = v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , v946 ) . dataType ( v973 ) . nullable ( v813 )
+L115 v782 = v8332 match
+L117 v782 . generatedAlwaysAsIdentity ( v2063 , v2279 )
+L119 v782 . generatedByDefaultAsIdentity ( v2063 , v2279 )
+L123 v782 = v782 . comment ( v354 )
+L126 v782 . build ( )
+L191 sql`CREATE TABLE`
+L195 sql`CREATE OR REPLACE TABLE`
+L226 v198 . m72 . m82 . DeltaTable . create ( spark )
+L228 v198 . m72 . m82 . DeltaTable . replace ( spark )
+L230 v198 . m72 . m82 . DeltaTable . createOrReplace ( spark )
+L236 val v8333 = v8334 . m3353 ( spark )
+L237 v173 . addColumn ( v8333 )

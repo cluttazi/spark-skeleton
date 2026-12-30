@@ -1,0 +1,37 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.SparkConf
+L24 import org.apache.spark.sql.{AnalysisException,OTHER,Row}
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.functions.{col,lit,struct}
+L45 val v8817 = if ( v5996 )
+L50 val v12186 = ( col ( "n183" ) / v12187 ) . cast ( sql`INT` )
+L54 val v9 = spark . range ( 0 , v12145 , 1 , v8817 ) . withColumn ( "n4628" , v12188 ) . withColumn ( "n3827" , struct ( col ( "n4628" ) , col ( "n183" ) ) ) . withColumn ( "n1083" , v12186 )
+L59 v9 . repartition ( v7771 ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . saveAsTable ( v169 )
+L65 v9 . write . format ( "delta" ) . saveAsTable ( v169 )
+L70 val ( v5 , v532~2 ) = v90 . m1045 ( spark , v719 ( v169 ) )
+L71 assert ( v532~2 . m328 . count ( ) === v8817 )
+L89 val v1315 : Array [ Row ] = spark . table ( v478 ) . select ( "n183" , v288~2 . m3794 , v3233 . m3794 ) . where ( sql`not ( $ { n4629 . n4630 (` sql`) } )` ) . collect ( )
+L94 val v5 = v90 . m49 ( spark , v719 ( v478 ) )
+L95 v12179 ( v5 )
+L96 v12189 ( v5 )
+L97 v12190 ( v5 )
+L103 val v9795~2 = spark . table ( v478 ) . select ( "n183" , v288~2 . m3794 , v3233 . m3794 )
+L105 v718 ( v9795~2 , v1315 )
+L110 spark . sql ( sql`DELETE FROM TEMPLATE TEMPLATE` )
+L113 override protected def v82 : SparkConf =
+L114 super . m45 . set ( v489 . m1027 . m226 , "false" ) . set ( v142 . m997 . m71 , "false" )
+L143 sql ( sql`CREATE TABLE TEMPLATE USING DELTA` + sql`AS SELECT n183 AS n4511 FROM TEMPLATE` )
+L172 spark . sql ( sql`INSERT INTO TEMPLATE n1110` + sql`( 1 , NULL , ( NULL , 1 ) , 0 ) , ( INT , NULL , ( NULL , INT ) , 0 ) ,` + sql`( INT , NULL , ( NULL , INT ) , 0 ) , ( INT , NULL , ( NULL , INT ) , 0 )` )
+L177 val v9795~2 = spark . table ( v478 ) . select ( "n183" , v288~2 . m3794 )
+L179 assert ( v9795~2 . filter ( sql`n1814 < TEMPLATE` ) . count ( ) <= 0 )
+L197 val ( v5 , v532~2 ) = v90 . m1045 ( spark , v719 ( v478 ) )
+L201 val v12191 = spark . conf . getOption ( v489 . m1239 . m226 ) . contains ( "true" )
+L204 val v8817 = if ( v12191 )
+L211 assert ( v12192 === v8817 , s4436[letters,space] )
+L223 val v5 = v90 . m49 ( spark , v719 ( v478 ) )
+L224 assert ( ! v12180 ( v5 ) ( v12193 ( v12194 = Some ( s2217[digits,letters,space] ) ) ) )
+L240 val ( v5 , v532~2 ) = v90 . m1045 ( spark , v719 ( v478 ) )
+L244 v12154 ( v478 , v12145 , v5 )

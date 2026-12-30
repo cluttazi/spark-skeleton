@@ -1,0 +1,13 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.schema.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.expressions.OTHER.star
+L26 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER.star
+L27 import org.apache.spark.sql.types.{DataType,NullType}
+L74 | if ( $ { v4723 . isNull } )
+L75 | throw org . apache . spark . sql . m72 . schema . m2832 . apply ( | $ v6747 )
+L105 | if ( $ { v6748 . isNull } )
+L121 | if ( $ { v6749 . isNull } || $ { v6749 . m724 } == false )
+L123 | throw org . apache . spark . sql . m72 . schema . m2832 . apply ( | $ v6747 , $ v6750 , $ v6751 )

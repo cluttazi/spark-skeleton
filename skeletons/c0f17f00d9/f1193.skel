@@ -1,0 +1,27 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.{OTHER,SaveMode}
+L25 import org.apache.spark.sql.functions.col
+L26 import org.apache.spark.sql.types.{DataType,DateType,DecimalType}
+L85 sql ( sql`CREATE TABLE TEMPLATE ( n186 TEMPLATE ) USING DELTA` )
+L86 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE TEMPLATE` )
+L97 sql ( sql`CREATE TABLE TEMPLATE ( n186 TEMPLATE ) USING DELTA` )
+L98 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE TEMPLATE` )
+L114 sql ( sql`CREATE TABLE TEMPLATE ( n186 TEMPLATE ) USING DELTA` )
+L116 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE TEMPLATE` )
+L126 sql ( sql`CREATE TABLE TEMPLATE ( n186 TEMPLATE ) USING DELTA` )
+L129 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE TEMPLATE` )
+L140 v49 . m3976 . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L141 v49 . m3977 . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L152 val v51 = sql ( sql`SELECT * FROM n1120` )
+L163 v49 . m3976 . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L169 v49 . m3976 . select ( col ( "n1142" ) . cast ( v49 . m3597 ) ) . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L184 val v51 = sql ( sql`SELECT * FROM n1120` )
+L204 v49 . m3976 . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L205 v49 . m3977 . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L212 val v51 = sql ( sql`SELECT * FROM n1120` )
+L223 v49 . m3976 . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L229 v49 . m3976 . select ( col ( "n1142" ) . cast ( v49 . m3597 ) ) . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L240 val v51 = sql ( sql`SELECT * FROM n1120` )

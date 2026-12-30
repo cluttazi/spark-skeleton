@@ -1,0 +1,66 @@
+language scala
+L24 import org.apache.spark.sql.delta.star
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.storage.OTHER
+L31 import org.apache.spark.sql.delta.util.OTHER
+L34 import org.apache.spark.SparkEnv
+L35 import org.apache.spark.internal.OTHER
+L36 import org.apache.spark.sql.star
+L37 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L41 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L42 import org.apache.spark.sql.functions.col
+L43 import org.apache.spark.sql.types.StringType
+L44 import org.apache.spark.util.OTHER
+L74 override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit =
+L84 v7037 ( spark , v84 , v84 . m2917 )
+L87 override def v7038 ( spark : SparkSession , v1605 : v752 , v365 : Long ) : Unit =
+L100 protected def v7037 ( spark : SparkSession , v84 : v677 , v4256 : v532 ) : Unit = v7039 ( v84 . m194 , v7040 = false )
+L105 import org.apache.spark.sql.delta.implicits.star
+L115 v7041 ( spark , v90~2 , v84 . m1212 )
+L129 val v7042 = spark . createDataset ( v6083 . collect { case v11 : v577~2 => v11 . m76 } . m2 ) . toDF ( "n1131" )
+L131 val v7043 = v84 . m318 . m328 . join ( v7042 , "n1131" ) . select ( "n1477" ) . persist ( )
+L134 val v7044 = v7043 . as [ Map [ String , String ] ] ( v7045 . m2932 ) . collect ( ) . m156
+L138 val v7046 : Set [ Map [ String , String ] ] = v7047 ++ v7044
+L141 v7046 . contains ( v112 . m114 )
+L145 val v7048 = v7049 ( spark , v1514 , v4256 . m328 ) . select ( "n2417" ) . distinct ( )
+L150 val v7050 = v7049 ( spark , v1514 , v7043 ) . select ( "n2417" ) . distinct ( )
+L154 val v7051 = v7050 . join ( v7048 , Seq ( "n2417" ) , "leftanti" ) . as [ String ] . collect ( )
+L159 ( v7052 , v7051 )
+L161 v7043 . unpersist ( )
+L167 val v7053 = v7054 ( v90~2 . m223 , v7055 . m10 , v7056 , v1514 , v451 )
+L179 val v523 = v7057 ( v7058 = v7053 . m33 , v6283 = v7059 . m24 , v7060 = v1514 . m23 )
+L183 v447 ( v90~2 , s1647[letters] , v63 = v523 )
+L190 def v7041 ( spark : SparkSession , v90~2 : v90 , v445 : Option [ v446~2 ] ) : Unit =
+L199 v7061 ( spark , v532~2 )
+L200 v7062 ( spark , v90~2 , v532~2 )
+L204 protected def v7062 ( spark : SparkSession , v90~2 : v90 , v532~2 : v532 ) : Unit = v7039 ( v90~2 , v7040 = true )
+L215 val v7063 = v7054 ( v90~2 . m223 , v7055 , v532~2 . m328 , v1514 , v451 )
+L228 val v745 = new v7064 ( spark , Seq ( v7065 ) , v90~2 . m1006 , None )
+L234 v745 . m213 . map {
+L251 val v7066 = v7067 . diff ( v7063 )
+L253 v7068 ( v7055 , v7066 , v451 )
+L256 val v523 = v7057 ( v7058 = v7063 . m33 , v6283 = v7066 . m33 , v7060 = v1514 . m23 )
+L260 v447 ( v90~2 , s1647[letters] , v63 = v523 )
+L263 protected def v7061 ( spark : SparkSession , v532~2 : v532 ) : Unit =
+L280 private def v7054 ( v7069 : v91 , v7055 : String , v7070 : Dataset [ v94 ] , v1514 : Seq [ String ] , v451 : v3072 ) : Set [ String ] =
+L287 val spark = v7070 . sparkSession
+L288 import org.apache.spark.sql.delta.implicits.star
+L290 val v7071 = v2393 ( spark ) . m2652 ( v7069 , v451 . m724 ) . m10
+L303 v1998 . m1039 ( v7071 , v3488 ) . m10
+L309 val v7063 = if ( v7070 . isEmpty && v1514 . isEmpty )
+L314 v7049 ( spark , v1514 , v7070 ) . select ( "n2417" , "n1131" ) . as [ ( String , String ) ] . groupByKey ( _ . m3 ) . mapGroups {
+L331 v7063
+L363 private def v7049 ( spark : SparkSession , v1514 : Seq [ String ] , v7072 : Dataset [ _ ] ) =
+L368 v119 ( v7072 . schema . fieldNames . contains ( "n1477" ) )
+L375 val v9 = v7073 . m2156 ( v7072 . toDF ( ) )
+L376 case ( v7074 , ( v1187~2 , v7075 ) ) =>
+L377 v7074 . withColumn ( v7075 , col ( s1648[letters,quote] ) )
+L389 val v7076 = v7077 ( v7078 , spark . sessionState . conf . m1207 )
+L393 v9 . withColumn ( "n2417" , Column ( v7076 ) ) . drop ( v7073 . map ( _ . m4 ) : _ * )

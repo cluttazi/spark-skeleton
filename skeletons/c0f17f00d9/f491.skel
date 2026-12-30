@@ -1,0 +1,27 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.optimize.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.SparkSession
+L30 import org.apache.spark.sql.OTHER.expressions.OTHER
+L42 def v345 : SparkSession
+L106 def v2188 ( v345 : SparkSession , v532~2 : v532 , v6036 : v2893 , v2196 : Seq [ String ] ) : v6043 = v6093 ( v532~2 , v2196 ) match
+L112 v6045 ( v345 , v5551 . m2399 ( v532~2 ) , v6036 )
+L116 case v6094 . m2604 => v6046 ( v345 , v2196 )
+L118 v6095 ( v345 , v6036 )
+L138 case class v6095 ( override val v345 : SparkSession , v6036 : v2893 ) extends v6043
+L146 v6036 . m2570 . m18 ( v345 . sessionState . conf . getConf ( v142 . m2571 ) )
+L161 case class v6046 ( override val v345 : SparkSession , v6096 : Seq [ String ] ) extends v6043
+L192 case class v6045 ( override val v345 : SparkSession , v1571 : Seq [ String ] , v6036 : v2893 ) extends v6043
+L206 v1143 . max ( v345 . sessionState . conf . getConf ( v6097 ) , v345 . sessionState . conf . getConf ( v6098 ) )
+L254 val v6099 = v345 . sessionState . conf . getConf ( v6098 )
+L276 val v6100 = v6101 . m2605 ( v5733 . map { v93 => assert ( v93 . m114 . isEmpty , s1607[letters,space] ) v6102 . m2606 ( v93 , Map . empty [ String , v251 ] ) } , v6099 )
+L287 val v6103 = ( v6100 . map ( _ . m2607 ) ++ v6104 ) . m2
+L288 v6103 . map {
+L294 v6101 . m2608 ( v6100 ) . map {

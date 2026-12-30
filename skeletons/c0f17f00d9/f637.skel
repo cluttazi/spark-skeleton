@@ -1,0 +1,98 @@
+language scala
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.expressions.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.star
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER
+L33 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L34 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L35 import org.apache.spark.sql.delta.catalog.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.OTHER
+L39 import org.apache.spark.sql.delta.schema.{OTHER,OTHER}
+L40 import org.apache.spark.sql.delta.schema.OTHER.transformSchema
+L41 import org.apache.spark.sql.delta.OTHER.OTHER
+L42 import org.apache.spark.sql.delta.stats.OTHER.star
+L43 import org.apache.spark.sql.delta.stats.OTHER.OTHER
+L44 import org.apache.spark.sql.delta.util.OTHER
+L45 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L46 import org.apache.spark.sql.util.OTHER.star
+L48 import org.apache.spark.sql.star
+L49 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L50 import org.apache.spark.sql.OTHER.catalog.OTHER
+L51 import org.apache.spark.sql.OTHER.expressions.star
+L52 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L53 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L54 import org.apache.spark.sql.OTHER.util.OTHER
+L55 import org.apache.spark.sql.functions.star
+L56 import org.apache.spark.sql.functions.lit
+L57 import org.apache.spark.sql.internal.OTHER
+L58 import org.apache.spark.sql.types.star
+L115 protected def spark : SparkSession
+L146 private def v7701 : Option [ String ] = if ( spark . sessionState . conf . getConf ( v142 . m3159 ) )
+L159 private def v7702 ( v800 : String , v7703 : Option [ String ] ) : Option [ Column ] = Option . when ( v7704 . contains ( v800 ) )
+L161 if ( v7703 . contains ( v800 ) ) lit ( true ) . as ( v800 )
+L162 else lit ( null ) . cast ( BooleanType ) . as ( v800 )
+L211 def v7705 ( v7706 : StructType , v7707 : Column ) ( v1025~2 : v7708 [ ( Column , StructField ) , Option [ Column ] ] ) : Seq [ Column ] =
+L217 val v1187~2 = v7707 . getItem ( v1000 )
+L218 v7705 ( v4 , v1187~2 ) ( v1025~2 ) match
+L224 val v1187~2 = v7707 . getItem ( v1000 )
+L225 v1025~2 . m3160 ( v1187~2 , v978 ) . m18 ( Some ( v1187~2 ) ) . map ( _ . as ( v1000 ) )
+L250 def v7709 ( v7622 : DataFrame , v5754 : String ) : DataFrame =
+L256 val v4922 = v7622 . schema . apply ( v5754 ) . m211 . m212 [ StructType ]
+L258 val v7710 = v4922 . m1853 . contains ( v7638 )
+L261 val v7711 = if ( v7710 )
+L270 case v7635 if v7710 =>
+L271 Some ( when ( v7712 . isNotNull || v7713 . isNull , lit ( false ) ) . as ( v7635 ) )
+L273 case v7638 if v7710 =>
+L274 Some ( when ( v7713 . isNotNull , lit ( false ) ) . as ( v7638 ) )
+L275 case v7593 if v4922 . m1853 . contains ( v7593 ) =>
+L279 val v7714 = v4922 . apply ( v7593 ) . m211 . m212 [ StructType ]
+L284 val v7715 = v7705 ( v7714 , v7591 )
+L286 val v7716 = v7711 && ( v354 === v7717 )
+L287 Some ( when ( v7716 , v7718 ) . otherwise ( v354 ) )
+L289 Some ( struct ( v7715 : _ * ) . as ( v7593 ) )
+L290 case v100 if v4922 . m1853 . contains ( v100 ) => Some ( col ( s1429[letters] ) )
+L301 val v7719 = if ( v608 . m1758 ( v4922 ) )
+L307 v7622 . withColumn ( "n1341" , when ( col ( v5754 ) . isNotNull , v4948 ( v7719 , v4922 ) ) ) . drop ( col ( v2979 . m3161 ) )
+L329 val v7720 = spark . sessionState . conf . getConf ( v142 . m3162 )
+L333 val v7703 = v7701
+L334 val v7721 = v7702 ( v7635 , v7703 )
+L335 val v7722 = v7702 ( v7638 , v7703 )
+L337 val v7723 = Seq ( count ( new Column ( "*" ) ) as v7640 , v760 ( v7598 , v4903 ) { case ( v354 , v7724 ( StringType ) , true ) => substring ( min ( v354 ) , 0 , v7725 ) case ( v354 , v7724 ( _ : VariantType ) , true ) => val v7726 = v4146 . m3163 ( v7727 . m3164 ( v7720 ) ) v7726 ( Column ( v7728 ( v354 . m1362 ) ) ) case ( v354 , v7724 ( _ ) , true ) => min ( v354 ) } , v760 ( v7599 , v4903 ) { case ( v354 , v7724 ( StringType ) , true ) => val v7729 = v4146 . m3165 ( v1474 . m3166 ( v7725 ) _ ) v7729 ( max ( v354 ) ) case ( v354 , v7724 ( _ : VariantType ) , true ) => val v7726 = v4146 . m3163 ( v7727 . m3164 ( v7720 ) ) v7726 ( Column ( v7730 ( v354 . m1362 ) ) ) case ( v354 , v7724 ( _ ) , true ) => max ( v354 ) } , v760 ( v7593 , v4903 ) { case ( v354 , _ , true ) => sum ( when ( v354 . isNull , 1 ) . otherwise ( 0 ) ) case ( _ , _ , false ) => count ( new Column ( "*" ) ) } ) ++ v7721 ++ v7722
+L374 struct ( v7723 : _ * ) . as ( "n1341" )
+L379 lazy val v4922 : StructType =
+L504 val v1187~2 = v1071 . map ( _ . getItem ( v1000 ) ) . m18 ( Column ( v2873 . m3167 ( v1000 ) ) )
+L506 val v523 = v760 ( v4 , Some ( v1187~2 ) , v7731 : + v1000 , v1025~2 )
+L507 if ( v523 . m23 )
+L508 Some ( struct ( v523 : _ * ) as v540 . m556 ( v100 ) )
+L514 val v1187~2 = v1071 . map ( _ . getItem ( v1000 ) ) . m18 ( Column ( v2873 . m3167 ( v1000 ) ) )
+L523 v1025~2 . m3160 ( ( v1187~2 , v100 , v7732 . contains ( v3965 ) ) ) . map ( _ . as ( v540 . m556 ( v100 ) ) )
+L528 val v523 = v760 ( v88 , None , v96 , v1025~2 )
+L529 if ( v523 . m23 )
+L530 struct ( v523 : _ * ) . as ( v1000 )
+L620 val v7733 = v4064 . empty [ String ]
+L641 v7734 ( v7735 . m19 , v7736 . m211 , v7733 , v7737 = v7738 )
+L651 val v7739 = v7733 . groupBy ( v2711 ) . collect {
+L655 if ( v7739 . m33 > 0 )
+L656 throw new v7740 ( v3494 = "n2471" , v3495 = Array ( v7739 . m5 ( "," ) ) )
+L763 private def v7741 ( v88 : StructType , v7742 : Seq [ Seq [ String ] ] , v7743 : v7312 ) : StructType =
+L768 val v7744 = v7742 . groupBy ( _ . head )
+L769 val v1600 = v7744 . mapValues ( _ . map ( _ . m667 ) )
+L770 val v1433 = v88 . flatMap {
+L772 v1600 . get ( v7745 ) . flatMap {
+L783 val v1433 = v7741 ( v7746 , v24~2 . m1439 ( _ . isEmpty ) , v7743 )
+L784 Some ( v800 . copy ( v1000 = v1131 , v973 = v1433 ) )
+L791 StructType ( v1433 . m14 )
+L809 v7741 ( v88 , v7747 , v7743 )
+L886 val v7748 = v90~2 . createDataFrame ( v84 . m64 , v318 = v25~2 , v3438 = false )
+L888 val v7749 = v7750 ( v7748 . schema )
+L889 val v7751 = v7748 . withColumn ( v7749 , col ( "n10.n11" ) )
+L890 val v7752 = v7751 . groupBy ( col ( v7749 ) ) . agg ( v4948 ( v84 . m2439 , v84 . m64 . m274 ) )
+L892 v7752 . collect ( ) . map {
+L894 v103 . copy ( v922 = false , v523 = v11 . getString ( 1 ) )
+L906 def v7753 ( spark : SparkSession , v90~2 : v90 , v446 : Option [ v446~2 ] , v5898 : Seq [ v855 ] = Seq ( v251 ( true ) ) , v7754 : v94 => Boolean = v7755 => true ) : Unit =
+L913 v5897 ( spark , v84 . m53 . m281 , v5898 )

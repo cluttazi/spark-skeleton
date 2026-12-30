@@ -1,0 +1,27 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.catalog.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.util.OTHER
+L26 import org.apache.spark.OTHER.star
+L27 import org.apache.spark.sql.AnalysisException
+L28 import org.apache.spark.sql.DataFrame
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L66 def v2194 ( ) : DataFrame =
+L67 v2179 ( Seq . empty )
+L78 def v2195 ( v1567 : String * ) : DataFrame =
+L80 v2179 ( v2890 )
+L83 private def v2179 ( v2196 : Seq [ v2873 ] ) : DataFrame =
+L84 val v345 = v165 . spark
+L85 v2856 ( v345 )
+L86 val v918 : v719 = v345 . sessionState . m1152 . m1153 ( v719~2 )
+L90 val v136 = v657 . m91 ( v918 . m323 . m14 , v918 . m304 )
+L91 val v2891 = v345 . sessionState . m321 . m1221
+L92 val v655 = v2891 match
+L97 val v2321~2 = v2321 . create ( v655 , v136 , v165 )
+L98 val v1588 = v2892 ( v2321~2 , v1657 , v2893 ( ) ) ( v2196 = v2196 )
+L100 v2866 ( v345 , v1588 )

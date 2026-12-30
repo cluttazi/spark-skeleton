@@ -1,0 +1,27 @@
+language java
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.sql.OTHER.write.OTHER
+L33 import org.apache.spark.sql.delta.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L36 import org.apache.spark.sql.delta.OTHER.read.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L39 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L41 import org.apache.spark.sql.internal.OTHER
+L42 import org.apache.spark.sql.types.StructField
+L43 import org.apache.spark.sql.types.StructType
+L44 import org.apache.spark.util.OTHER
+L61 return s5131[letters] + org . apache . spark . package $ . m1198 $ . m2852 ( ) + s5132[letters,edge] + v198 . m72 . package $ . m1198 $ . m65~2 ( )
+L114 org . apache . spark . sql . m1342 . m1343 . m4086 . class . m352 ( "n5187" , org . apache . spark . sql . m1342 . m1343 . m1000~2 . class , StructType . class , boolean . class ) . m353 ( null , v1014 , v765 , false )
+L133 org . apache . spark . sql . m1342 . m1343 . m4086 . class . m352 ( "n5187" , org . apache . spark . sql . m1342 . m1343 . m1000~2 . class , StructType . class ) . m353 ( null , v1014 , v765 )
+L170 SparkSession v776 = SparkSession . getActiveSession ( ) . m18 ( ( ) -> { throw new v276 ( s5133[letters,space] ) ; } )
+L177 this . m4087 = v776 . sessionState ( ) . conf ( ) . m1207 ( )
+L197 org . apache . spark . sql . m1342 . m1343 . m4086 . m1825 ( v1014 , this . m939 )
+L204 this . m4088 = v1014 . m1460 ( v776 , v3071 , v12859 , this . m939 )
+L206 this . m4089 = v12860 ( v776 , this . m939 )
+L250 private static boolean v12860 ( SparkSession v776 , StructType v765 )
+L254 boolean v12861 = ( boolean ) v776 . sessionState ( ) . conf ( ) . getConf ( v777 . m4090 ( ) )
+L256 return v12862 && v12861 && v12863 ( v765 )
+L268 if ( v800 . dataType ( ) instanceof org . apache . spark . sql . types . VariantType )

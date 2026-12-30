@@ -1,0 +1,41 @@
+language scala
+L23 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,Row}
+L24 import org.apache.spark.sql.functions.star
+L25 import org.apache.spark.sql.types.{ArrayType,IntegerType,MapType,StringType,StructType}
+L59 protected def v8441 = spark . createDataFrame ( Seq ( Row ( "n1386" , Row ( s1930[digits,letters] , 1 ) , Map ( "n3063" -> "n227~2" ) , Array ( 1 , INT ) ) , Row ( "n1385" , Row ( s1931[digits,letters] , INT ) , Map ( "n3064" -> "n568~2" ) , Array ( INT , INT ) ) ) . m166 , v8442 )
+L66 protected def v8443 = spark . createDataFrame ( Seq ( Row ( Row ( "n1386" , 1 ) , Row ( s1930[digits,letters] , 1 ) , Map ( "n3063" -> "n227~2" ) , Array ( 1 , INT ) ) , Row ( Row ( "n1385" , INT ) , Row ( s1931[digits,letters] , INT ) , Map ( "n3064" -> "n568~2" ) , Array ( INT , INT ) ) ) . m166 , v8444 )
+L73 protected def v8445 = spark . createDataFrame ( Seq ( Row ( "n1386" , Row ( s1930[digits,letters] , 1 ) , Map ( "n3063" -> "n227~2" ) , Array ( 1 , INT ) ) , Row ( "n1385" , Row ( s1931[digits,letters] , INT ) , Map ( "n3064" -> "n568~2" ) , Array ( INT , INT ) ) ) . m166 , v8446 )
+L82 protected def v8447 ( v169 : String , v63 : DataFrame , v1690 : Map [ String , String ] = Map . empty , v1292 : Seq [ String ] = v96 ) : Unit =
+L88 v8448 ( "n1112" , v63 , Map ( v489 . m245 . m71 -> mode ( v1690 ) ) )
+L93 spark . sql ( sql`| CREATE OR REPLACE TABLE TEMPLATE | USING n1109 | TEMPLATE | TEMPLATE | AS SELECT * FROM n1112 |` . m32 )
+L104 protected def v8449 ( v169 : String , v63 : DataFrame , v1690 : Map [ String , String ] = Map . empty , v1292 : Seq [ String ] = v96 ) : Unit =
+L110 spark . sql ( sql`| CREATE TABLE TEMPLATE ( TEMPLATE ) | USING n1109 | TEMPLATE | TEMPLATE |` . m32 )
+L117 v63 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 )
+L121 protected def v8450 ( v169 : String , v63 : DataFrame , v1690 : Map [ String , String ] = Map . empty , v1292 : Seq [ String ] = v96 ) : Unit =
+L127 v8448 ( "n1112" , v63 , Map ( v489 . m245 . m71 -> mode ( v1690 ) ) )
+L132 spark . sql ( sql`| CREATE TABLE TEMPLATE | USING n1109 | TEMPLATE | TEMPLATE | AS SELECT * FROM n1112 |` . m32 )
+L143 protected def v8451 ( v169 : String , v63 : DataFrame , v1690 : Map [ String , String ] = Map . empty , v1292 : Seq [ String ] ) : Unit =
+L153 v63 . write . format ( "delta" ) . partitionBy ( v1292 . map ( v1000 => s1932[letters,quote] ) : _ * ) . saveAsTable ( v169 )
+L156 v63 . write . format ( "delta" ) . saveAsTable ( v169 )
+L161 protected def v8448 ( v169 : String , v63 : DataFrame , v1690 : Map [ String , String ] = Map . empty , v1292 : Seq [ String ] = Seq . empty ) : Unit =
+L167 val v317 = v63 . writeTo ( v169 ) . using ( "delta" )
+L168 v1690 . foreach ( v5493 => v317 . tableProperty ( v5493 . m3 , v5493 . m4 ) )
+L170 if ( v1292 . m23 ) v317 . partitionedBy ( v8452 . head , v8452 . m667 : _ * )
+L171 v317 . create ( )
+L200 v718 ( spark . table ( "n1919" ) , v8445 )
+L213 v8449 ( "n1919" , v8445 , v1690 , v1292 = Seq ( v946 ( "n186" ) ) )
+L221 v8450 ( "n1919" , v8445 , v1690 , v1292 = Seq ( v946 ( "n186" ) ) )
+L230 v8447 ( "n1919" , v8445 , v1690 , v1292 = Seq ( v946 ( "n186" ) ) )
+L238 v8451 ( "n1919" , v8445 , v1690 , v1292 = Seq ( v946 ( "n186" ) ) )
+L246 v8448 ( "n1919" , v8445 , v1690 , v1292 = Seq . empty )
+L255 v1117 ( sql`CREATE TABLE` )
+L261 v8449 ( "n1919" , v8445 , Map ( v489 . m245 . m71 -> v98 ) , v1292 = Seq ( v946 ( "n186" ) ) )
+L266 val v8453 = spark . createDataFrame ( Seq ( Row ( "n3203" , Row ( s1933[digits,letters] , INT ) , Map ( "n3065" -> "n1538" ) , Array ( INT , INT ) , s1934[letters,space] ) ) . m166 , v8446 . add ( v946 ( "n1382" ) , StringType ) )
+L270 v8453 . write . format ( "delta" ) . option ( "mergeSchema" , "true" ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L273 v718 ( spark . table ( "n1919" ) , Seq ( Row ( "n1386" , Row ( s1930[digits,letters] , 1 ) , Map ( "n3063" -> "n227~2" ) , Array ( 1 , INT ) , null ) , Row ( "n1385" , Row ( s1931[digits,letters] , INT ) , Map ( "n3064" -> "n568~2" ) , Array ( INT , INT ) , null ) , Row ( "n3203" , Row ( s1933[digits,letters] , INT ) , Map ( "n3065" -> "n1538" ) , Array ( INT , INT ) , s1934[letters,space] ) ) )
+L284 v718 ( spark . table ( "n1919" ) . where ( sql``n9` > "n1386"` ) . where ( sql``n9` . `n9` < INT` ) . select ( s1935[letters,quote] ) , Row ( s1931[digits,letters] ) )
+L293 v8454 ( sql`ALTER TABLE n1078 AND REPLACE n1552` )
+L295 v8449 ( "n1919" , v8445 , Map ( v489 . m245 . m71 -> v98 ) , v1292 = Seq ( v946 ( "n186" ) ) )
+L300 spark . sql ( sql`ALTER TABLE n1919 ADD COLUMNS ( ` $ { n3204 (` sql`) } ` n1151~2 )` )
+L301 spark . sql ( sql`INSERT INTO n1919` + sql`VALUES ( "n3203" , struct ( s1933[digits,letters] , INT ) , map ( "n3065" , "n1538" ) , array ( INT , INT ) , s1934[letters,space] )` )
+L304 v718 ( spark . table ( "n1919" ) , Seq ( Row ( "n1386" , Row ( s1930[digits,letters] , 1 ) , Map ( "n3063" -> "n227~2" ) , Array ( 1 , INT ) , null ) , Row ( "n1385" , Row ( s1931[digits,letters] , INT ) , Map ( "n3064" -> "n568~2" ) , Array ( INT , INT ) , null ) , Row ( "n3203" , Row ( s1933[digits,letters] , INT ) , Map ( "n3065" -> "n1538" ) , Array ( INT , INT ) , s1934[letters,space] ) ) )

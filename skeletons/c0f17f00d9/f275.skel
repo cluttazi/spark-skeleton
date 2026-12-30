@@ -1,0 +1,12 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L23 import org.apache.spark.sql.AnalysisException
+L24 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L41 override protected def v2484 : Set [ String ] = Set ( s1295[letters,space] , sql`DESCRIBE HISTORY n1895 n1896 n1897 n1898 TO n1886 TIMESTAMP` , sql`n1523 n1780 n1442 n1109~2 n1412 WHEN n1899 n1900 n1301` , s1296[letters,space] , s1297[letters,space] , s1298[letters,space] , s1299[letters,space] , s1300[letters,space] , s1301[digits,letters,space] , sql`n1593 ' n17 n1549 n1901 n1301 AND n1143 IN n1820` , s1302[letters,space,quote] , s1303[digits,letters,space] , sql`TIMESTAMP AS OF n1902 FOR TABLE IN n8~2` , s1304[letters,space] , s1305[letters,space] , s1306[digits,letters,space] , s1307[digits,letters,space] )
+L93 sql ( sql`DESCRIBE HISTORY TEMPLATE` ) . selectExpr ( sql`max ( n1301 )` ) . head ( ) . getLong ( 0 )
+L97 val v655 = spark . sessionState . m321 . m1221 . m212 [ v2405 ]
+L98 v655 . m309 ( v657 . m91 ( Array ( spark . catalog . m1216 ) , v144 ) ) . m212 [ v2444 ]
+L114 v2485 ( sql`ALTER TABLE TEMPLATE` + sql`SET TBLPROPERTIES ( "delta.deletedFileRetentionDuration" = s1308[digits,letters,space] )` )
+L123 v2485 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )

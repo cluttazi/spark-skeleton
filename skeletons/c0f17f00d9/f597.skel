@@ -1,0 +1,20 @@
+language scala
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table}
+L30 case class v7363 ( v5394 : String , v7364 : String , override val v7365 : Option [ ( ) => String ] , v1338 : Map [ String , String ] ) extends v711
+L37 val v1957 = if ( v7364 . m1310 ( "/" ) ) v7364 . m1030 ( 1 ) else v7364
+L45 def v7362 ( v165 : Table , spark : SparkSession , v656 : v657 ) : v7363 =
+L55 spark . sessionState . m321 . m1221 . name ( )
+L59 val v7364 = spark . conf . get ( s1035[letters] , "" )
+L60 val v6845 = v7366 ( spark , v5394 )
+L62 val v7367 : Option [ ( ) => String ] = if ( v6845 . m23 )
+L63 val v7103 = v6838~2 . create ( v6845 . m166 )
+L64 Some ( ( ) => v7103 . m3010 ( ) )
+L70 v7363 ( v5394 , v7364 , v7367 , v1338 )
+L83 private [ v7339 ] def v7366 ( spark : SparkSession , v5394 : String ) : Map [ String , String ] =
+L90 val v7368 = spark . conf . m1 . m42 ( _ . m20 ( v7369 ) ) . map {
+L96 val v7370 = spark . conf . get ( s1662[letters] , "" )
+L98 if ( v7370 . m23 )
+L100 v119 ( ! v7368 . contains ( "n1213" ) , s1663[letters,space,edge] + s1664[letters,space,edge,quote] + s1665[letters,space,quote] )
+L106 Map ( "n1211" -> "n2433" , "n1213" -> v7370 )
+L108 v7368

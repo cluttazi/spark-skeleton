@@ -1,0 +1,37 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.schema.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L33 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L35 import org.apache.spark.internal.OTHER
+L36 import org.apache.spark.sql.{Column,DataFrame}
+L37 import org.apache.spark.sql.OTHER.expressions.OTHER
+L38 import org.apache.spark.sql.OTHER.util.OTHER
+L39 import org.apache.spark.sql.OTHER.util.OTHER.star
+L40 import org.apache.spark.sql.OTHER.OTHER
+L41 import org.apache.spark.sql.types.{MetadataBuilder,StructField,StructType}
+L113 def v3219 ( v90~2 : v90 , v121~2 : v121 , v2718~2 : v2718 , v88 : StructType , v63 : DataFrame , v3220 : Boolean ) : ( DataFrame , Seq [ v3221 ] , Set [ String ] ) =
+L120 val v3222 = v3223 ( v63 . schema . map ( v100 => v100 . m19 -> v100 ) . m15 )
+L125 val v3224 = v3225 . m1491 ( v63 . sparkSession . sessionState . conf )
+L127 v3224 match
+L132 v3226 . m1492 ( v63 . sparkSession , v88 )
+L146 v447 ( v90~2 , "n1109~2.n2034.n2035" , v63 = Map ( "n2036" -> v3227 , "n2037" -> v14 . m373 ) )
+L154 if ( v3224 == v3225 . m1493 )
+L163 if ( v3222 . contains ( v100 . m19 ) )
+L170 Some ( Column ( v1591 ) . alias ( v100 . m19 ) )
+L174 if ( v3222 . contains ( v100 . m19 ) )
+L182 if ( v3222 . contains ( v100 . m19 ) || ! v63 . sparkSession . conf . get ( v142 . m1494 ) )
+L195 v3222 . get ( v3228 ) . flatMap {
+L203 Some ( v608 . m1495 ( v3229 ) . alias ( v3229 . m19 ) )
+L209 val v3230 = v63 . queryExecution . m367 . m1250 . filter ( v288~2 . m1496 . m1497 ) . map ( Column ( _ ) )
+L212 v3231 = v3231 ++ v3230
+L214 val v3232 = v63 . queryExecution . m367 . m1250 . filter ( v3233 . m1498 . m1499 ) . map ( Column ( _ ) )
+L217 v3231 = v3231 ++ v3232
+L221 v3234 . m1500 ( v2799~2 , v63 , v3231 : _ * )
+L222 case _ => v63 . select ( v3231 : _ * )

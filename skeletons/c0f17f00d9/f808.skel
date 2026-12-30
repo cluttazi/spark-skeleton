@@ -1,0 +1,50 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L31 import org.apache.spark.sql.{DataFrame,Dataset,OTHER}
+L32 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L33 import org.apache.spark.sql.OTHER.OTHER
+L73 val v9 = Seq . range ( 0 , INT ) . toDF ( ) . repartition ( 1 )
+L74 v9 . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L93 spark . sparkContext . m69
+L106 spark . conf . set ( v142 . m1716 . m71 , "false" )
+L129 val v90~2 = v90 . m49 ( spark , v1288 )
+L130 val v122 = v90~2 . m64 . m53
+L133 var v9061 = v122 . schema
+L135 v9061 = v9061 . add ( v4428 . m3491 )
+L138 v9061 = v9061 . add ( v4428 . m3492 )
+L142 val v94~2 = v90~2 . m64 . m328 . collect ( ) ( 0 )
+L145 v8395 ( v90~2 , v94~2 , Seq ( 0 , INT , INT , INT , INT , INT ) )
+L148 val v9062 = v94~2 . m1039 ( v90~2 )
+L149 v9063 ( v9062 )
+L151 val v9064 = new v4428 ( v90~2 . m64 . m360 , v122 , v3797 = false , v3798 = false , v3767 = false , if ( v2436~2 ) Some ( v92 ) else None )
+L159 val v1837 = v1861 ( spark , v90~2 )
+L161 val v1558 = v1840 ( v1837 , v1837 . m272 , v9061 , v1841 = None , v9064 , v1729 = Map . empty ) ( spark )
+L168 val v1556 = v3436 ( v1558 )
+L176 v2241 ( v2317 . m1158 ( spark , v1556 ) . filter ( sql`n1142 in ( 0 , INT , INT , INT , INT , INT , INT , INT )` ) . select ( "n1142" , v4428 . m2158 ) . as [ ( Int , Int ) ] , ( 0 , v9065 ) , ( INT , v9066 ) , ( INT , v9065 ) , ( INT , v9065 ) , ( INT , v9065 ) , ( INT , v9066 ) , ( INT , v9065 ) , ( INT , v9065 ) )
+L190 v2241 ( v2317 . m1158 ( spark , v1556 ) . filter ( sql`n1142 in ( 0 , INT , INT , INT , INT , INT , INT , INT )` ) . select ( "n1142" , v4428 . m2158 ) . as [ ( Int , Int ) ] , ( 0 , v9066 ) , ( INT , v9066 ) , ( INT , v9066 ) , ( INT , v9066 ) , ( INT , v9066 ) , ( INT , v9066 ) , ( INT , v9066 ) , ( INT , v9066 ) )
+L207 def v9067 ( v9 : DataFrame ) : Set [ Long ] =
+L209 v9 . collect ( ) . map ( _ . getLong ( v9068 ) ) . m156
+L212 val v9 = v2317 . m1158 ( spark , v1556 )
+L213 assert ( v9067 ( v9 ) === Seq . range ( 0 , INT ) . m156 )
+L215 assert ( v9067 ( v9 . filter ( sql`n1142 in ( 0 , INT , INT , INT , INT , INT , INT , INT )` ) ) === Seq ( 0 , INT , INT , INT , INT , INT , INT , INT ) . m156 )
+L231 v8384 ( spark )
+L232 spark . conf . set ( v142 . m1716 . m71 , "true" )
+L245 val v90~2 = v90 . m49 ( spark , v1288 )
+L246 val v122 = v90~2 . update ( ) . m53
+L249 val v9061 = v122 . schema . add ( v4428 . m3491 )
+L252 val v94~2 = v90~2 . update ( ) . m328 . collect ( ) ( 0 )
+L253 v8395 ( v90~2 , v94~2 , Seq ( 0 , INT , INT , INT , INT , INT ) )
+L255 val v9062 = v94~2 . m1039 ( v90~2 )
+L256 v9063 ( v9062 )
+L258 val v9064 = new v4428 ( v90~2 . update ( ) . m360 , v122 , v3797 = false , v3798 = false , v3767 = true , Some ( v92 ) )
+L266 val v1837 = v1861 ( spark , v90~2 )
+L268 val v1558 = v1840 ( v1837 , v1837 . m272 , v9061 , v1841 = None , v9064 , v1729 = Map . empty ) ( spark )
+L276 val v1556 = v3436 ( v1558 )
+L277 val v9069 = v1556 . copy ( v1925 = v1556 . m1250 : + v9064 . m3493 ( ) )
+L284 v2241 ( v2317 . m1158 ( spark , v9069 ) . filter ( sql`n1142 in ( 0 , INT , INT , INT , INT , INT , INT , INT )` ) . select ( "n1142" , v4428 . m2158 ) . as [ ( Int , Int ) ] , ( 0 , v9065 ) , ( INT , v9066 ) , ( INT , v9065 ) , ( INT , v9065 ) , ( INT , v9065 ) , ( INT , v9066 ) , ( INT , v9065 ) , ( INT , v9065 ) )

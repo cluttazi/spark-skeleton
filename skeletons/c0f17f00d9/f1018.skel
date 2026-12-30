@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L23 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.storage.OTHER.OTHER.star
+L25 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.sql.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.OTHER
+L32 import org.apache.spark.sql.types.ByteType
+L33 import org.apache.spark.util.OTHER
+L138 spark . sessionState . m197 ( )

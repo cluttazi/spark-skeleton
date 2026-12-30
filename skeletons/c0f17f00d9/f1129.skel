@@ -1,0 +1,192 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.catalog.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.backfill.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER=>OTHER}
+L30 import org.apache.spark.sql.delta.implicits.star
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.{SparkConf,OTHER}
+L35 import org.apache.spark.sql.Row
+L36 import org.apache.spark.util.OTHER
+L48 protected override def v82 : SparkConf = super . m45 . set ( v489 . m1239 . m226 , v12212 . m10 )
+L53 sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 TEMPLATE` ) . collect ( )
+L57 sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( s14[letters] = "true" ) |` . m32 ) . collect ( )
+L63 protected def v12213 ( v90~2 : v90 ) : Seq [ Row ] =
+L64 v4704 ( v90~2 , v4417 = "n1674~2" , v445 = None ) . m375 ( spark )
+L70 protected def v12214 ( v90~2 : v90 ) : Seq [ Row ] =
+L71 v4416 ( v90~2 , v4417 = "n1674~2" , v445 = None ) . m375 ( spark )
+L86 override def v8275 ( v169 : String ) : String = sql`DELETE FROM TEMPLATE WHERE TEMPLATE`
+L99 override def v8275 ( v169 : String ) : String = sql`UPDATE TEMPLATE SET TEMPLATE WHERE TEMPLATE`
+L118 override def v12215 ( v2839 : v12216 ) : Unit =
+L121 spark . range ( v2063 , v1229 , v2279 = 1 , v2284 ) . write . format ( "delta" ) . mode ( "append" ) . insertInto ( s790[letters,quote] )
+L144 override def v12215 ( v2839 : v12216 ) : Unit =
+L145 val v90~2 = v2839 . m194
+L146 val v165 = v1797 ( spark , v90~2 . m223 )
+L147 val v84 = v90~2 . m50 ( v445 = None )
+L149 if ( ! v2067 . m2708 ( v165 , v84 . m64 ) )
+L153 v84 . m2457 ( v84 . m360 . m1340 ( v2067 ) )
+L154 val v6429 = v6430 . m2714 ( v2067 , v84 . m53 )
+L156 v84 . m215 ( v6429 )
+L157 val v6431 = v2067 . m2715 ( v84 . m64 )
+L158 v84 . m48 ( v6431 , v908 . m2718 ( v2067 . m19 , false ) )
+L163 private def v12217 ( v90~2 : v90 , v2766 : v6500 ) : Unit =
+L167 val v84 = v90~2 . m50 ( v445 = None )
+L168 val v6507 = v2766 . m3937 ( v84 . m64 ) . collect ( )
+L171 if ( v6507 . isEmpty )
+L175 val v285 = v2766 . m3938 ( v6507 )
+L176 v84 . m2592 ( v6507 )
+L177 v285 . execute ( spark , v6492 = v2766 . m3939 , v187 = 0 , v84 = v84 , v6493 = new v6494 ( 0 ) , v6495 = new v6494 ( 0 ) )
+L199 override def v12215 ( v2839 : v12216 ) : Unit =
+L200 val v90~2 = v2839 . m194
+L207 v12217 ( v90~2 , new v6514 ( spark , v90~2 , v445 = None , v6492 = v6498 . m3930 , v6498 = v6498 ) )
+L234 override def v12215 ( v2839 : v12216 ) : Unit =
+L235 val v90~2 = v2839 . m194
+L241 v12217 ( v90~2 , new v6512 ( spark , v90~2 , v445 = None , v6492 = v6498 . m3930 , v6498 = v6498 ) )
+L258 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) | USING DELTA | TBLPROPERTIES ( | s14[letters] = s14[letters] | )` . m32 )
+L265 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 . m135 )
+L271 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L273 v12218 ( v90~2 , v270 = true )
+L276 v12219 ( v90~2 , v12220 )
+L277 v90~2
+L280 private def v12219 ( v90~2 : v90 , v12220 : Int ) : Unit =
+L283 val v532~2 = v90~2 . update ( )
+L284 val v12221 = v532~2 . m328 . filter ( sql`n1478 IS NOT NULL OR n1479 IS NOT NULL` ) . count ( )
+L288 assert ( v12221 === v12220 )
+L296 val v165 = v1797 ( spark , new v91 ( v92 ) )
+L297 v2899 ( v165 , v4414 ) . m375 ( spark )
+L321 for ( v907 <- Seq ( "n1717" , "n1400" , "n1398" ) )
+L324 val v90~2 = v9954 ( v361 )
+L325 val v2839 = new v12216 ( v90~2 )
+L326 val v165 = s790[letters,quote]
+L327 val v12222 = ( ) => v12223 ( v165 )
+L329 val Seq ( v12224 ) = v11108 ( Seq ( v12222 ) )
+L352 v12225 . execute ( v2839 )
+L359 v12219 ( v90~2 , v12220 )
+L364 v12219 ( v90~2 , v12220 = 0 )
+L365 v12218 ( v90~2 , v270 = false )
+L367 val v2169 = v198 . m72 . m82 . DeltaTable . forPath ( v361 . m135 )
+L373 v718 ( v2169 . toDF , v11748 . map ( Row ( _ ) ) )
+L393 val v90~2 = v9954 ( v361 , v2284 = INT )
+L394 val v2839 = new v12216 ( v90~2 )
+L395 val v165 = s790[letters,quote]
+L396 val v12222 = ( ) => v12223 ( v165 )
+L399 val Seq ( v12224 ) = v11108 ( Seq ( v12222 ) )
+L425 v12219 ( v90~2 , v12220 = 1 )
+L427 v12226 ( v2063 = INT , v1229 = INT , v2284 = 1 ) . execute ( v2839 )
+L429 v12219 ( v90~2 , v12220 = INT )
+L436 v12219 ( v90~2 , v12220 = 0 )
+L441 v12219 ( v90~2 , v12220 = 0 )
+L442 v12218 ( v90~2 , v270 = false )
+L444 val v2169 = v198 . m72 . m82 . DeltaTable . forPath ( v361 . m135 )
+L446 v718 ( v2169 . toDF , v11748 . map ( Row ( _ ) ) )
+L470 val v90~2 = v9954 ( v361 , v2284 = INT )
+L471 val v165 = s790[letters,quote]
+L472 val v12222 = ( ) => v12223 ( v165 )
+L475 val Seq ( v12224 ) = v11108 ( Seq ( v12222 ) )
+L500 val v14 = v758 [ v2140 ]
+L501 v12227 ( v165 )
+L503 assert ( v14 . m1192 === "n4637" )
+L506 val v14 = v758 [ v2140 ]
+L507 v12213 ( v90~2 )
+L509 v1927 ( v14 , "n4637" , v1731 = Map ( "n4638" -> v489 . m1839 . m71 , "n4639" -> v489 . m2004 . m71 ) )
+L525 v12219 ( v90~2 , v12220 = 0 )
+L526 v12218 ( v90~2 , v270 = false )
+L544 for ( v907 <- Seq ( "n1717" , "n1400" , "n1398" ) )
+L547 val v90~2 = v9954 ( v361 )
+L548 val v165 = s790[letters,quote]
+L549 val v2839 = new v12216 ( v90~2 )
+L550 val v12222 = ( ) => v12223 ( v165 )
+L552 val Seq ( v12224 ) = v11108 ( Seq ( v12222 ) )
+L573 v12225 . execute ( v2839 )
+L577 val Seq ( v12228 ) = v11108 ( Seq ( v12229 ) )
+L586 val v14 = v758 [ org . apache . spark . SparkException ]
+L589 assert ( v14 . m1029 . m47 [ v1614 ] )
+L590 v12219 ( v90~2 , v12220 = 0 )
+L593 v12219 ( v90~2 , v12220 = 0 )
+L594 v12218 ( v90~2 , v270 = false )
+L606 for ( v907 <- Seq ( "n1717" , "n1400" , "n1398" ) )
+L609 val v90~2 = v9954 ( v361 )
+L610 val v2839 = new v12216 ( v90~2 )
+L622 v12230 . start ( v2839 )
+L625 v12231 . execute ( v2839 )
+L632 v12219 ( v90~2 , v12220 )
+L633 v12230 . m48 ( v2839 )
+L635 v12219 ( v90~2 , v12220 = 0 )
+L638 v12232 ( v6414 ) . execute ( v2839 )
+L639 v12218 ( v90~2 , v270 = false )
+L651 for ( v907 <- Seq ( "n1717" , "n1400" , "n1398" ) )
+L654 val v90~2 = v9954 ( v361 , v2284 = INT )
+L655 val v2839 = new v12216 ( v90~2 )
+L664 v12225 . start ( v2839 )
+L665 v12233 ( ) . execute ( v2839 )
+L666 v12225 . m48 ( v2839 )
+L673 v12219 ( v90~2 , v12220 )
+L675 val v2169 = v198 . m72 . m82 . DeltaTable . forPath ( v361 . m135 )
+L681 v718 ( v2169 . toDF , v11748 . map ( Row ( _ ) ) )
+L698 for ( v907 <- Seq ( "n1717" , "n1400" , "n1398" ) )
+L701 val v90~2 = v9954 ( v361 )
+L702 val v165 = s790[letters,quote]
+L703 val v2839 = new v12216 ( v90~2 )
+L704 val v12222 = ( ) => v12223 ( v165 )
+L706 val Seq ( v12224 ) = v11108 ( Seq ( v12222 ) )
+L720 v12219 ( v90~2 , v12220 = 0 )
+L730 v12225 . execute ( v2839 )
+L737 v12219 ( v90~2 , v12220 )
+L743 v12218 ( v90~2 , v270 = false )
+L744 v12219 ( v90~2 , v12220 = 0 )
+L758 val v90~2 = v9954 ( v361 )
+L759 val v2839 = new v12216 ( v90~2 )
+L770 v12230 . start ( v2839 )
+L771 v12231 . execute ( v2839 )
+L772 val v14 = v758 [ org . apache . spark . SparkException ]
+L773 v12230 . m48 ( v2839 )
+L775 v1927 ( v14 . m1029 . m212 [ v2346 ] , "n4640" , v1731 = Map . empty )
+L792 val v90~2 = v9954 ( v361 )
+L793 val v2839 = new v12216 ( v90~2 )
+L797 v12219 ( v90~2 , v12220 = INT )
+L801 v12219 ( v90~2 , v12220 = INT )
+L806 v12230 . start ( v2839 )
+L807 v12231 . execute ( v2839 )
+L808 v12230 . m48 ( v2839 )
+L812 v12219 ( v90~2 , v12220 = INT )
+L815 val v14 = v758 [ v2343 ]
+L816 v12232 ( v6414 ) . execute ( v2839 )
+L818 assert ( v14 . m1192 === "n2068" )
+L838 val v90~2 = v9954 ( v361 , v2284 = INT )
+L839 val v2839 = new v12216 ( v90~2 )
+L842 v12214 ( v90~2 )
+L847 val Seq ( v12234 ) = v11108 ( Seq ( v12235 ) )
+L861 v12219 ( v90~2 , v12220 = 1 )
+L864 v12226 ( v2063 = INT , v1229 = INT , v2284 = 1 ) . execute ( v2839 )
+L865 v12219 ( v90~2 , v12220 = INT )
+L871 v12219 ( v90~2 , v12220 = 0 )
+L874 v12226 ( v2063 = INT , v1229 = INT , v2284 = 1 ) . execute ( v2839 )
+L875 v12219 ( v90~2 , v12220 = 1 )
+L878 v12219 ( v90~2 , v12220 = 1 )
+L900 val v90~2 = v9954 ( v361 , v2284 = INT )
+L901 val v2839 = new v12216 ( v90~2 )
+L904 v12214 ( v90~2 )
+L911 val Seq ( v12234 ) = v11108 ( Seq ( v12235 ) )
+L929 v12219 ( v90~2 , v12220 = 1 )
+L932 v12226 ( v2063 = INT , v1229 = INT , v2284 = INT ) . execute ( v2839 )
+L933 v12219 ( v90~2 , v12220 = INT )
+L942 v12219 ( v90~2 , v12220 = INT )
+L945 v12226 ( v2063 = INT , v1229 = INT , v2284 = INT ) . execute ( v2839 )
+L946 v12219 ( v90~2 , v12220 = INT )
+L953 v12219 ( v90~2 , v12220 = INT )
+L956 v12226 ( v2063 = INT , v1229 = INT , v2284 = INT ) . execute ( v2839 )
+L959 v12219 ( v90~2 , v12220 = INT )
+L979 val v90~2 = v9954 ( v361 , v12100 = false )
+L985 val Seq ( v12236 ) = v11108 ( Seq ( v12237 ) )
+L1002 v12219 ( v90~2 , v12220 = INT )
+L1005 val v165 = v1797 ( spark , new v91 ( v361 . m135 ) )
+L1007 v2899 ( v165 , v4414 ) . m375 ( spark )
+L1010 v2899 ( v165 , v12238 ) . m375 ( spark )
+L1013 v12219 ( v90~2 , v12220 = INT )
+L1019 val v14 = v758 [ org . apache . spark . SparkException ]
+L1022 assert ( v14 . m1029 . m47 [ v1614 ] )
+L1023 v12219 ( v90~2 , v12220 = INT )

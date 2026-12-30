@@ -1,0 +1,46 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.storage.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L28 import org.apache.spark.sql.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L63 spark . range ( 1 , INT ) . write . format ( "delta" ) . options ( v7991 ) . save ( v91~2 )
+L69 spark . read . format ( "delta" ) . options ( v7991 ) . load ( v91~2 ) . foreach ( _ => { } )
+L72 spark . read . format ( "delta" ) . options ( v7991 ) . load ( v91~2 + s2010[digits,letters] ) . foreach ( _ => { } )
+L74 spark . read . format ( "delta" ) . options ( v7991 ) . option ( "versionAsOf" , 0 ) . load ( v91~2 ) . foreach ( _ => { } )
+L85 spark . read . format ( "delta" ) . options ( v7991 ) . load ( v91~2 )
+L95 spark . range ( 1 , INT ) . write . format ( "delta" ) . options ( v7991 ) . mode ( "append" ) . save ( v91~2 )
+L99 spark . range ( 1 , INT ) . write . format ( "delta" ) . options ( v7991 ) . mode ( "append" ) . save ( v91~2 )
+L104 val v90~2 = v90 . m49 ( spark , new v91 ( v91~2 ) , v7991 )
+L105 assert ( v90~2 . m3269 ( ) . m26 . m65 == 1 )
+L114 spark . range ( 1 , INT ) . write . format ( "delta" ) . options ( v7991 ) . mode ( "append" ) . save ( v8716 )
+L118 val v90~2 = v90 . m49 ( spark , v91~2 , v7991 )
+L119 spark . range ( 1 , INT ) . write . format ( "delta" ) . options ( v7991 ) . mode ( "append" ) . save ( v8716 )
+L123 val v8717 = v90 . m49 ( spark , v91~2 , v7991 )
+L124 assert ( v90~2 v2542 v8717 )
+L126 v90 . m1049 ( spark , v91~2 )
+L128 spark . range ( 1 , INT ) . write . format ( "delta" ) . options ( v7991 ) . mode ( "append" ) . save ( v8716 )
+L132 val v1856 = v90 . m49 ( spark , v91~2 , v7991 )
+L133 assert ( v90~2 v2559 v1856 )
+L141 spark . range ( 1 , INT ) . write . format ( "delta" ) . options ( v7991 ) . mode ( "append" ) . save ( v91~2 )
+L148 spark . read . format ( "delta" ) . options ( v7991 ) . load ( v91~2 ) . foreach ( _ => { } )
+L152 spark . read . format ( "delta" ) . options ( v7991 ++ Map ( "n1664.n510" -> "n510" ) ) . load ( v91~2 ) . foreach ( _ => { } )
+L158 spark . read . format ( "delta" ) . load ( v91~2 ) . foreach ( _ => { } )
+L165 spark . read . format ( "delta" ) . load ( v91~2 ) . foreach ( _ => { } )
+L166 spark . read . format ( "delta" ) . load ( v91~2 ) . foreach ( _ => { } )
+L180 val v90~2 = v90 . m49 ( spark , new v91 ( v91~2 ) , v7991 )
+L181 assert ( v90~2 . options ( "n1664.n3327.n3078" ) == v778 [ v8718 ] . m66 , s2011[letters,space] )
+L184 assert ( v90~2 . m56 ( ) . get ( "n1664.n3327.n3078" ) == v778 [ v8718 ] . m66 , s2012[letters,space] )
+L195 spark . range ( INT ) . write . format ( "delta" ) . options ( v7991 ) . save ( v91~2 )
+L199 spark . range ( INT ) . write . format ( "delta" ) . options ( v7991 ) . mode ( "overwrite" ) . save ( v91~2 )
+L204 assert ( spark . read . format ( "delta" ) . options ( v7991 ) . load ( v91~2 ) . count ( ) == INT )
+L209 spark . range ( 1 ) . write . format ( "delta" ) . options ( v7991 ) . mode ( "append" ) . save ( v91~2 )
+L214 val v1913 = spark . readStream . format ( "delta" ) . options ( v7991 ) . load ( v91~2 ) . writeStream . format ( "memory" ) . queryName ( "n3328" ) . option ( "checkpointLocation" , v1911 . m83 ) . start ( )
+L223 v1913 . processAllAvailable ( )
+L224 assert ( spark . table ( "n3328" ) . count ( ) == INT )
+L226 v1913 . stop ( )
+L237 spark . range ( INT ) . write . format ( "delta" ) . options ( v7991 ) . save ( v91~2 )
+L243 spark . read . format ( "delta" ) . load ( v91~2 ) . foreach ( _ => { } )
+L251 spark . readStream . format ( "delta" ) . load ( v91~2 ) . writeStream . format ( "memory" ) . queryName ( "n3329" ) . option ( "checkpointLocation" , v1911 . m83 ) . start ( ) . processAllAvailable ( )

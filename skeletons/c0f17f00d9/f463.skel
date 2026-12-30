@@ -1,0 +1,9 @@
+language scala
+L24 import org.apache.spark.internal.OTHER
+L25 import org.apache.spark.sql.OTHER.catalog.OTHER
+L26 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table}
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L28 import org.apache.spark.sql.delta.stats.OTHER
+L29 import org.apache.spark.sql.util.OTHER
+L197 val v1586 = v353 . forName ( v5522 + s759[] )
+L199 v1586 . getField ( s762[letters] ) . get ( null ) . m212 [ v5523 ]

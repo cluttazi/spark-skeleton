@@ -1,0 +1,9 @@
+language java
+L19 import org.apache.spark.sql.SparkSession
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.util.OTHER
+L30 SparkSession spark = v7916 ( )
+L32 String v1212 = v78 . m3220 ( v480 . m1213 ( "n1800.n1176.n1801" ) , "n2477" ) . m83 ( )
+L34 spark . range ( 1 , INT ) . write ( ) . format ( "delta" ) . save ( v1212 )
+L35 spark . sql ( sql`VACUUM n1109~2 . `` + v1212 + sql``` )
+L37 spark . stop ( )

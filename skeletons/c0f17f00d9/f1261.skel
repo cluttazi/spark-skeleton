@@ -1,0 +1,63 @@
+language java
+L44 import org.apache.spark.paths.OTHER
+L45 import org.apache.spark.sql.SparkSession
+L46 import org.apache.spark.sql.OTHER.OTHER
+L47 import org.apache.spark.sql.OTHER.expressions.OTHER
+L48 import org.apache.spark.sql.OTHER.read.OTHER
+L49 import org.apache.spark.sql.OTHER.read.OTHER
+L50 import org.apache.spark.sql.delta.OTHER$
+L51 import org.apache.spark.sql.delta.OTHER
+L52 import org.apache.spark.sql.delta.OTHER
+L53 import org.apache.spark.sql.delta.OTHER$
+L54 import org.apache.spark.sql.delta.OTHER
+L55 import org.apache.spark.sql.delta.OTHER
+L56 import org.apache.spark.sql.delta.stats.OTHER
+L57 import org.apache.spark.sql.delta.OTHER.read.OTHER
+L58 import org.apache.spark.sql.delta.OTHER.read.OTHER
+L59 import org.apache.spark.sql.delta.OTHER.read.OTHER
+L60 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L61 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L62 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L63 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L64 import org.apache.spark.sql.delta.OTHER.read.metadata.OTHER
+L65 import org.apache.spark.sql.delta.OTHER.read.metadata.OTHER
+L66 import org.apache.spark.sql.OTHER.OTHER.OTHER$
+L67 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L68 import org.apache.spark.sql.OTHER.OTHER.OTHER$
+L69 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L70 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L71 import org.apache.spark.sql.internal.OTHER
+L72 import org.apache.spark.sql.OTHER.OTHER
+L73 import org.apache.spark.sql.types.BinaryType
+L74 import org.apache.spark.sql.types.BooleanType
+L75 import org.apache.spark.sql.types.ByteType
+L76 import org.apache.spark.sql.types.DateType
+L77 import org.apache.spark.sql.types.Decimal
+L78 import org.apache.spark.sql.types.DecimalType
+L79 import org.apache.spark.sql.types.DoubleType
+L80 import org.apache.spark.sql.types.FloatType
+L81 import org.apache.spark.sql.types.IntegerType
+L82 import org.apache.spark.sql.types.LongType
+L83 import org.apache.spark.sql.types.ShortType
+L84 import org.apache.spark.sql.types.StringType
+L85 import org.apache.spark.sql.types.StructField
+L86 import org.apache.spark.sql.types.StructType
+L87 import org.apache.spark.sql.types.TimestampNTZType
+L88 import org.apache.spark.sql.types.TimestampType
+L121 public static long v12813 ( SparkSession v345 , long v6549 , int v1325 , v777 v777~2 )
+L130 : v777~2 . getConf ( v777 . m4072 ( ) ) . m18 ( ( ) -> v345 . sparkContext ( ) . defaultParallelism ( ) )
+L148 public static v12814 [ ] v12815 ( SparkSession v345 , v1879~2 v1879 , StructType v494 , String v92 , v12816 v12816~2 , v149 v451 , v777 v777~2 )
+L156 List < org . apache . spark . sql . m72 . m1505 . m2607~2 > v2648 = v12817 . m166 ( v1879 . m615 ( ) )
+L161 for ( org . apache . spark . sql . m72 . m1505 . m2607~2 v94~2 : v2648 )
+L165 return v12815 ( v345 , v12818 , v6549 , v451 , v777~2 )
+L172 public static v12814 [ ] v12815 ( SparkSession v345 , List < v3774 > v12818 , long v6549 , v149 v451 , v777 v777~2 )
+L178 long v12819 = v12813 ( v345 , v6549 , v12818 . size ( ) , v777~2 )
+L180 scala . m1122 . Seq < v7360~2 > v9241 = v7360~2 $ . m1198 $ . m4073 ( v345 , v465 . m206 ( v12818 ) . m2 ( ) , v12819 )
+L245 v704 [ v745 ] = v12820 . cast ( v745 , v6628 . apply ( v12820 . m4074 ( v745 ) ) )
+L331 private static v251 v12821 ( v2446 v139 , int v12804 , org . apache . spark . sql . types . DataType type )
+L422 public static v3774 v12822 ( org . apache . spark . sql . m72 . m1505 . m2607~2 v12823 , v12824 v12820 , String v92 )
+L426 final org . apache . spark . sql . m72 . m1505 . m4075 v312 = v12823 . m433 ( )
+L478 public static v3774 v12825 ( org . apache . spark . sql . m72 . m1424~2 . read . m4076 v2116 , long v1405 , v12824 v12820 , String v92 )
+L605 org . apache . spark . sql . m72 . m1505 . m53~3 v12826 = v532~2 . metadata ( )
+L624 org . apache . spark . sql . m72 . m1505 . m360~2 v12827 = v532~2 . m360 ( )
+L728 v12828 < v3774 , v110 < v2446 > > v12829 = v12830 . m1717 ( SparkSession . active ( ) , v765 , v494 , v12831 , v12817 . m168 ( v1123 . m553 ( v1851 ) ) . m2 ( ) , v12832 , v451 )

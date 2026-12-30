@@ -1,0 +1,32 @@
+language scala
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.storage.OTHER
+L33 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER,OTHER}
+L34 import org.apache.spark.sql.delta.util.OTHER.star
+L35 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L36 import org.apache.spark.sql.util.OTHER.star
+L40 import org.apache.spark.SparkEnv
+L41 import org.apache.spark.internal.OTHER
+L42 import org.apache.spark.sql.Dataset
+L43 import org.apache.spark.sql.SparkSession
+L44 import org.apache.spark.sql.OTHER.catalog.OTHER
+L45 import org.apache.spark.sql.internal.OTHER
+L46 import org.apache.spark.util.{OTHER,OTHER}
+L61 private def spark : SparkSession = SparkSession . m933
+L108 import org.apache.spark.sql.delta.implicits.star
+L112 val v73 = spark . range ( v2063 , v1229 + 1 ) . mapPartitions {
+L139 v73 . collect ( )
+L141 v3548 ( v73 . collect ( ) )
+L276 v3549 ( v1204 , v3550 , v1370 + 1 , v90~2 . m56 ( ) , v90~2 . m57 , v90~2 . m60 , v3551 = INT , spark , v3552 )
+L366 v3553 ( spark , v3554 , v90~2 . m57 . m10 , v1204 , v2063 , v1229 , v3555 )
+L593 private [ v691 ] def v3549 ( v3556 : Long , v3557 : v3514~2 , v1229 : Long , v2 : v149 , v534 : v91 , v2393~2 : v2393 , v3551 : Long , spark : SparkSession , v3552 : v1286~2 ) : Option [ v3514~2 ] =
+L619 v3558 . m1324 ( spark )
+L740 private def v3553 ( spark : SparkSession , v2 : v3072 , v613 : String , v1204 : Long , v2063 : Long , v1229 : Long , v2279 : Long ) : v3514~2 =
+L748 import org.apache.spark.sql.delta.implicits.star
+L749 val v3559 = spark . range ( v2063 , v1229 , v2279 ) . mapPartitions {
+L768 val v3560 = v3548 ( v3559 . m414 )
+L769 if ( v3560 . isEmpty )
+L772 v3561 ( v3560 , v1204 ) . m18 ( v3560 . head )

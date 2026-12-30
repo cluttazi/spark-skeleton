@@ -1,0 +1,121 @@
+language java
+L3 import org.apache.spark.sql.delta.OTHER.read.metadata.OTHER.OTHER
+L4 import org.apache.spark.sql.delta.OTHER.read.metadata.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.catalog.OTHER
+L29 import org.apache.spark.sql.OTHER.catalog.OTHER
+L30 import org.apache.spark.sql.OTHER.catalog.OTHER
+L31 import org.apache.spark.sql.OTHER.catalog.OTHER
+L32 import org.apache.spark.sql.OTHER.expressions.OTHER
+L33 import org.apache.spark.sql.OTHER.expressions.OTHER
+L34 import org.apache.spark.sql.OTHER.expressions.OTHER
+L35 import org.apache.spark.sql.OTHER.expressions.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.filter.OTHER
+L37 import org.apache.spark.sql.OTHER.read.OTHER
+L38 import org.apache.spark.sql.OTHER.read.OTHER
+L39 import org.apache.spark.sql.OTHER.read.OTHER
+L40 import org.apache.spark.sql.OTHER.read.OTHER.OTHER
+L41 import org.apache.spark.sql.OTHER.read.streaming.OTHER
+L42 import org.apache.spark.sql.OTHER.read.streaming.OTHER
+L43 import org.apache.spark.sql.delta.OTHER
+L44 import org.apache.spark.sql.delta.OTHER.OTHER
+L45 import org.apache.spark.sql.delta.OTHER.OTHER
+L46 import org.apache.spark.sql.delta.stats.OTHER
+L47 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L48 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L49 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L50 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L51 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L52 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L53 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L54 import org.apache.spark.sql.types.DataTypes
+L55 import org.apache.spark.sql.types.StructType
+L56 import org.apache.spark.sql.util.OTHER
+L71 protected static final v748~2 v13340 = new v748~2 ( sql`=` , new v855 [ ] { v6490 . apply ( "n1102" ) , v13341 . apply ( "n1804" , DataTypes . StringType ) } )
+L78 protected static final v748~2 v13342 = new v748~2 ( sql`=` , new v855 [ ] { v6490 . apply ( "n1103" ) , v13341 . apply ( s1219[digits] , DataTypes . StringType ) } )
+L92 protected static final v748~2 v13343 = new v748~2 ( sql`>` , new v855 [ ] { v6490 . apply ( "n189" ) , v13341 . apply ( INT , DataTypes . IntegerType ) } )
+L99 protected static final v748~2 v13344 = new v748~2 ( sql`=` , new v855 [ ] { v6490 . apply ( "n1102" ) , v13341 . apply ( "n5359" , DataTypes . StringType ) } )
+L158 v716 ( new String [ ] { v13345 } , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1429 MAP < STRING , STRING > ) USING DELTA LOCATION s651[letters,percent]` , v13345 , v91~2 ) ) ; spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , map ( "n1190" , "n1187" ) )` , v13345 ) ) ; v2416 ( "spark.sql.parquet.enableNestedColumnVectorizedReader" , "false" , ( ) -> { v2444 v13346 = new v2444 ( v657 . m91 ( new String [ ] { "n3021" , "n1180" } , v13345 ) , v91~2 , v1729 ) ; v13081 v173 = ( v13081 ) v13346 . m1230 ( v1729 ) ; v2651 v1881 = v13083 ( v173 . build ( ) ) ; v332 ( v1881~2 . m4210 . m3496~2 , v1881 . m4210~2 ( ) , s5311[letters,space] + sql`WHEN n1198 n1196~2 n5360 n1954 IS n3877` ) ; } ) ; } )
+L297 v716 ( new String [ ] { v13347 } , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1142 STRING ) USING DELTA` + sql`TBLPROPERTIES ( "delta.enableDeletionVectors" = "true" )` + s5171[letters,space,quote,percent] , v13347 , v8391 ) ) ; spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" ) , ( INT , "n1099" )` , v13347 ) ) ; v2444 v13348 = new v2444 ( v657 . m91 ( new String [ ] { "n3021" , "n1180" } , v13347 ) , v8391 , v1729 ) ; v13081 v173 = ( v13081 ) v13348 . m1230 ( v1729 ) ; v2651 v1881 = v13083 ( v173 . build ( ) ) ; v332 ( v1881~2 . m4210 . m4211 , v1881 . m4210~2 ( ) , s5312[letters,space] + s5313[letters,space,edge] ) ; } )
+L369 v149 v13349 = spark . sessionState ( ) . m1314 ( v2366 . m1200 ( v1729 ) )
+L371 v332 ( v13349 . get ( "n1664.n3076" ) , v149~2 . get ( "n1664.n3076" ) , s5314[letters,space] )
+L375 v332 ( v13349 . get ( "n1664.n1180.n1104" ) , v149~2 . get ( "n1664.n1180.n1104" ) , s5315[letters,space] )
+L564 protected static void v13350 ( v2444 v165 , v2388 v13351 , org . apache . spark . sql . m1235 . m359 . m3880 . m4067 [ ] v13352 , List < String > v13353 )
+L692 private static org . apache . spark . sql . m609 . m359 . m1752~2 [ ] v13354 ( v2651 v1881 ) throws v1604~2
+L696 return ( org . apache . spark . sql . m609 . m359 . m1752~2 [ ] ) v800 . get ( v1881 )
+L818 String v1694 = "n5361"
+L822 spark . sql ( sql`CREATE TABLE` + v1694 + sql`( n183 INT , n1102 STRING ) USING n1109~2 n1148 '` + v91~2 + sql`'` )
+L824 spark . sql ( sql`INSERT INTO` + v1694 + sql`VALUES ( 1 , "n1804" )` )
+L827 v2416 ( "spark.databricks.delta.stats.collect" , "false" , ( ) -> spark . sql ( sql`INSERT INTO` + v1694 + sql`VALUES ( INT , "n1436" )` ) )
+L852 spark . sql ( sql`DROP TABLE IF EXISTS` + v1694 )
+L1045 v446~2 v446 = spark . sessionState ( ) . catalog ( ) . m370 ( new v719 ( v169 ) )
+L1049 v13355 . set ( v8953 , v2583 $ . m1198 $ . apply ( v261 . m91 ( v446 ) ) )
+L1059 String v1694 = "n5362"
+L1060 v716 ( new String [ ] { v1694 } , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) ) ; spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 )` , v1694 ) ) ; v2444 v9151 = new v2444 ( v657 . m91 ( new String [ ] { "n1180" } , v1694 ) , v91~2 ) ; v2651 v1881 = v13083 ( v9151 . m1230 ( v1729 ) . build ( ) ) ; v13074 ( v1288 , ( ) -> v1881 . m4212 ( v91~2 + s5219[letters] ) ) ; } )
+L1080 String v1694 = "n5363"
+L1081 v716 ( new String [ ] { v1694 } , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) ) ; spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 )` , v1694 ) ) ; v2444 v9151 = new v2444 ( v657 . m91 ( new String [ ] { "n1180" } , v1694 ) , v91~2 ) ; v2651 v1881 = v13083 ( v9151 . m1230 ( v1729 ) . build ( ) ) ; v13356 ( v1288 , ( ) -> v1881 . m4212 ( v91~2 + s5219[letters] ) ) ; } )
+L1109 v446~2 v446 = spark . sessionState ( ) . catalog ( ) . m370 ( new v719 ( v169 ) )
+L1111 v2444 v13357 = new v2444 ( v657 . m91 ( new String [ ] { "n3021" , "n1180" } , v169 ) , v446 , v422 . m178 ( ) )
+L1116 v2651 v13358 = v13083 ( ( ( v13081 ) v13357 . m1230 ( v13359 ) ) . build ( ) )
+L1119 v13360 ( v13358 , v92 + s5316[letters] , true )
+L1163 v13361 ( v11800 , new org . apache . spark . sql . m3376 . m4069 ( "n1102" , "n1804" ) )
+L1167 v13361 ( v11801 , new org . apache . spark . sql . m3376 . m4069 ( "n1102" , "n1804" ) )
+L1183 v13361 ( v11801 , new org . apache . spark . sql . m3376 . m4069 ( "n1102" , "n1804" ) )
+L1193 org . apache . spark . sql . m3376 . m3880~2 v13362 = new org . apache . spark . sql . m3376 . m4069 ( "n1102" , "n1804" )
+L1195 org . apache . spark . sql . m3376 . m3880~2 v13363 = new org . apache . spark . sql . m3376 . m4069 ( "n1103" , s1219[digits] )
+L1199 v13361 ( v11800 , new org . apache . spark . sql . m3376 . m3880~2 [ ] { v13362 , v13363 } )
+L1203 v13361 ( v11801 , new org . apache . spark . sql . m3376 . m3880~2 [ ] { v13363 , v13362 } )
+L1216 org . apache . spark . sql . m3376 . m3880~2 v13364 = new org . apache . spark . sql . m3376 . m4069 ( "n1104" , "n184" )
+L1218 org . apache . spark . sql . m3376 . m3880~2 v13365 = new org . apache . spark . sql . m3376 . m416~2 ( "n189" , INT )
+L1222 v13361 ( v11800 , new org . apache . spark . sql . m3376 . m3880~2 [ ] { v13364 , v13365 } )
+L1226 v13361 ( v11801 , new org . apache . spark . sql . m3376 . m3880~2 [ ] { v13365 , v13364 } )
+L1280 v13361 ( v173 , new org . apache . spark . sql . m3376 . m4069 ( "n1102" , "n1804" ) )
+L1297 String v1694 = "n5364"
+L1298 v716 ( new String [ ] { v1694 } , ( ) -> { v2416 ( v142 . m660 ( ) . key ( ) , "false" , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) ) ; spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 )` , v1694 ) ) ; } ) ; v657 v136 = v657 . m91 ( new String [ ] { "n1180" } , v1694 ) ; v2444 v13366 = new v2444 ( v136 , v91~2 ) ; v13081 v173 = ( v13081 ) v13366 . m1230 ( v1729 ) ; v2651 v1881 = v13083 ( v173 . build ( ) ) ; int [ ] v13367 = v13368 ( v1881 ) ; v13369 v13370 = v1881 . m4213 ( ) ; v1105 ( v13370 . m653 ( ) , s5317[letters,space] ) ; v1105 ( v13371 ( v1881 ) , s5318[letters,space] ) ; v332 ( 1 , v13367 [ 0 ] , s5319[letters,space] ) ; v332 ( v13370 , v1881 . m4214 ( ) . m251 ( ) ) ; v332 ( 1 , v13367 [ 0 ] , s5320[letters,space] ) ; } )
+L1439 v748~2 v13372 = new v748~2 ( sql`=` , new v855 [ ] { v6490 . apply ( "n1102" ) , v13341 . apply ( "n1804" , DataTypes . StringType ) } )
+L1571 spark . sessionState ( ) . catalog ( ) . m4215 ( v918 , scala . Option . apply ( v523 ) )
+L1572 return spark . sessionState ( ) . catalog ( ) . m370 ( v918 )
+L1578 String v1694 = "n5365"
+L1579 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING , n1142 DOUBLE ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) )
+L1583 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" , FLOAT ) , ( INT , "n1099" , FLOAT )` , v1694 ) )
+L1603 v446~2 v446 = v13373 ( v1694 , v12882 )
+L1606 v2444 v13374 = new v2444 ( v136 , v446 , v422 . m178 ( ) )
+L1610 v13374 . m1230 ( new v2388 ( new v2367 < > ( ) ) )
+L1637 String v1694 = "n5366"
+L1638 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) )
+L1641 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" ) , ( INT , "n1099" )` , v1694 ) )
+L1649 v446~2 v446 = v13373 ( v1694 , v12882 )
+L1652 v2444 v13374 = new v2444 ( v136 , v446 , v422 . m178 ( ) )
+L1655 v13374 . m1230 ( new v2388 ( new v2367 < > ( ) ) )
+L1668 String v1694 = "n5367"
+L1669 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) )
+L1672 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" )` , v1694 ) )
+L1676 v2444 v13374 = new v2444 ( v136 , v91~2 )
+L1680 v13374 . m1230 ( new v2388 ( new v2367 < > ( ) ) )
+L1695 String v1694 = "n5368"
+L1696 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING , n1083 INT ) USING DELTA` + sql`PARTITIONED BY ( n1083 ) n1148 s651[letters,percent]` , v1694 , v91~2 ) )
+L1701 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" , 1 ) , ( INT , "n1099" , 1 ) , ( INT , "n127" , INT )` , v1694 ) )
+L1734 v446~2 v446 = v13373 ( v1694 , v12882 )
+L1737 v2444 v13374 = new v2444 ( v136 , v446 , v422 . m178 ( ) )
+L1741 v13374 . m1230 ( new v2388 ( new v2367 < > ( ) ) )
+L1766 String v1694 = "n5369"
+L1767 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) )
+L1770 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" ) , ( INT , "n1329~2" ) , ( INT , "n3250" )` , v1694 ) )
+L1790 v446~2 v446 = v13373 ( v1694 , v12882 )
+L1793 v2444 v13374 = new v2444 ( v136 , v446 , v422 . m178 ( ) )
+L1796 v13374 . m1230 ( new v2388 ( new v2367 < > ( ) ) )
+L1823 String v1694 = "n5370"
+L1824 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) )
+L1827 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" ) , ( INT , "n1099" )` , v1694 ) )
+L1836 v446~2 v446 = v13373 ( v1694 , v12882 )
+L1839 v2444 v13374 = new v2444 ( v136 , v446 , v422 . m178 ( ) )
+L1843 v13374 . m1230 ( new v2388 ( new v2367 < > ( ) ) )
+L1970 String v1694 = "n5371"
+L1971 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) )
+L1974 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n186" ) , ( INT , "n1099" ) , ( INT , "n127" )` , v1694 ) )
+L1982 v446~2 v446 = v13373 ( v1694 , v12882 )
+L1984 v2416 ( "spark.sql.cbo.enabled" , "true" , ( ) -> { v657 v136 = v657 . m91 ( new String [ ] { "n1180" } , v1694 ) ; v2444 v13374 = new v2444 ( v136 , v446 , v422 . m178 ( ) ) ; v13081 v173 = ( v13081 ) v13374 . m1230 ( new v2388 ( new v2367 < > ( ) ) ) ; v173 . m4216 ( 0 ) ; v2651 v1881 = v13083 ( v173 . build ( ) ) ; v1107 ( v13371 ( v1881 ) , s5321[digits,letters,space] ) ; v6548 v523 = v1881 . m4214 ( ) ; v1105 ( v523 . numRows ( ) . m653 ( ) , s5322[letters,space] ) ; v332 ( 0 , v523 . numRows ( ) . m1267 ( ) , s5323[digits,letters,space] ) ; v332 ( 0 , v13375 ( v1881 ) , s5324[digits,letters,space] ) ; v1107 ( v13371 ( v1881 ) , s5325[digits,letters,space] ) ; } )
+L2088 String v1694 = "n5372"
+L2090 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT ) USING DELTA LOCATION s651[letters,percent]` , v1694 , v91~2 ) )
+L2091 v2416 ( "spark.databricks.delta.stats.collect" , "false" , ( ) -> { spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 )` , v1694 ) ) ; spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( INT )` , v1694 ) ) ; } )
+L2112 spark . sql ( sql`DROP TABLE IF EXISTS` + v1694 )

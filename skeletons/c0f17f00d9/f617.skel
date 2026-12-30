@@ -1,0 +1,36 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.storage.OTHER
+L32 import org.apache.spark.sql.delta.storage.OTHER.star
+L33 import org.apache.spark.sql.util.OTHER.star
+L35 import org.apache.spark.internal.OTHER
+L36 import org.apache.spark.sql.SparkSession
+L37 import org.apache.spark.sql.OTHER.read.streaming.OTHER
+L38 import org.apache.spark.sql.types.StructType
+L39 import org.apache.spark.util.OTHER
+L53 protected def spark : SparkSession
+L236 protected lazy val v7452 : Option [ Long ] = v1741 . m3091 ( spark , v1729 , v7448 , v1744 )
+L245 v7548 ( v1155 . m3092 ( spark ) )
+L333 throw v1155 . m3093 ( spark , v3451 . schema , v604 . schema , v3529 = ! v7549 )
+L575 protected def v7550 ( v1211 : v3540 [ v6904 ] , v7439 : Long , v7440 : Long ) : v3540 [ v6904 ] =
+L579 v1211 . m3026 {
+L594 var v1211 = v25~2
+L602 v1211 = v1211 . m3026 {
+L609 v1211
+L635 val v1211 = v1741 . m3025 ( spark , v3514 )
+L636 val ( v7551 , v3152 , v3153 ) = v1211 . m1649 {
+L646 v1211 . m3094 ( )
+L648 v1211 . m3026 {
+L681 val v2 = spark . sessionState . conf
+L682 if ( v7484 < v7552 && v2 . getConf ( v142 . m3095 ) )
+L720 var v1211 = if ( v1901 )
+L730 v1211 = v7550 ( v1211 , v7439 , v7440 )
+L732 v1211 = v7553 ( v1211 , v1765 )
+L733 v1211
+L890 val ( v365 , v1901 ) = v7452 match

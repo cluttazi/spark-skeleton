@@ -1,0 +1,20 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.{DataFrame,OTHER}
+L23 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.types.StructType
+L39 spark . range ( v2063 = 0 , v1229 = INT ) . toDF ( "n183" ) . write . format ( "delta" ) . saveAsTable ( v10751 )
+L48 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L61 protected def v12099 ( v2264 : String , v9 : => DataFrame , v12100 : Boolean = true ) ( v3951 : v7708 [ v1883 , Unit ] ) : Unit =
+L125 v12099 ( s4421[letters,space] , sql ( sql`SELECT n183 FROM TEMPLATE` ) , v12100 )
+L133 v12099 ( s4422[letters,space] , sql ( sql`SELECT n10 . n11 FROM TEMPLATE` ) , v12100 )
+L143 v12099 ( s4423[letters,space] , sql ( sql`SELECT n10 . n1814 FROM TEMPLATE` ) )
+L152 v12099 ( s4424[letters,space] , sql ( sql`SELECT * FROM TEMPLATE WHERE n10 . n1814 = INT` ) )
+L162 v12099 ( s4425[letters,space] , sql ( sql`SELECT * FROM TEMPLATE WHERE n10 . n1814 in ( SELECT n183 FROM TEMPLATE )` ) )
+L180 v12099 ( s4426[letters,space] , sql ( sql`SELECT n10 . n1815 FROM TEMPLATE` ) )
+L190 v12099 ( s4427[letters,space] , sql ( sql`SELECT * FROM TEMPLATE WHERE n10 . n1815 = INT` ) )
+L201 v12099 ( s4428[letters,space] , sql ( sql`SELECT * FROM TEMPLATE WHERE n10 . n1815 in ( SELECT n183 FROM` + sql`TEMPLATE )` ) )
+L221 v12099 ( s4429[letters,space] , sql ( sql`SELECT n4621 FROM ( SELECT n10 AS n4621 FROM TEMPLATE )` ) )

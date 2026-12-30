@@ -1,0 +1,11 @@
+language scala
+L27 import org.apache.spark.sql.delta.storage.{OTHER,OTHER,OTHER}
+L35 import org.apache.spark.{SparkConf,SparkEnv}
+L36 import org.apache.spark.sql.OTHER
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.util.OTHER
+L188 val v8048 = v2393 . m3259 ( new SparkConf ( false ) . set ( v140 , v8049 ) , v2 )
+L191 assert ( ! v8048 . m47 [ v8050 ] )
+L192 v8048
+L194 v8048 . m212 [ v8050 ] . m3260 ( v91~2 , v2 )
+L317 spark . m1217 {

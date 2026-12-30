@@ -1,0 +1,25 @@
+language java
+L19 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.SparkSession
+L25 import org.apache.spark.sql.delta.storage.OTHER
+L31 protected static SparkSession spark
+L37 spark = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( "n1796" ) . config ( "spark.sql.extensions" , "n1176.n1109~2.n1277.n1797" ) . config ( "spark.sql.catalog.spark_catalog" , "n1162.n1163.n1165.n1277.n1109~2.n301.n1798" ) . config ( "spark.sql.catalog.OTHER" , "n1162.n1163.n1165.n1277.n1109~2.n568~2.n301.n1799" ) . config ( "spark.sql.catalog.OTHER.OTHER" , v480 . m1213 ( "n1800.n1176.n1801" ) ) . getOrCreate ( )
+L53 return v2391 ( spark . sessionState ( ) . m197 ( ) )
+L59 return new v2392 ( v2366 . m1200 ( v1729 ) , v2393 . apply ( spark ) )
+L64 if ( spark != null )
+L65 spark . stop ( )
+L66 spark = null
+L71 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING , n1142 DOUBLE ) USING DELTA LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L75 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n1420~2" , FLOAT ) , ( INT , "n1342~2" , FLOAT ) , ( INT , "n1802" , FLOAT )` , v169 ) )
+L82 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L88 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA PARTITIONED BY ( n1104 ) LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L95 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT NOT NULL ,` + s1218[letters,space,edge] + sql`n1370 STRUCT < n1075 : INT , n1076 : STRING > ) USING n1109~2 n1148 s651[letters,percent]` + sql`TBLPROPERTIES (` + sql`"delta.columnMapping.mode" = "n1104" ,` + sql`"delta.enableTypeWidening" = "true" )` , v169 , v91~2 ) )
+L104 spark . sql ( String . format ( sql`INSERT INTO % n18 n1110` + sql`( 1 , "n1420~2" , FLOAT , named_struct ( "n1075" , INT , "n1076" , "n372" ) ) ,` + sql`( INT , "n1342~2" , NULL , named_struct ( "n1075" , INT , "n1076" , "n1803" ) )` , v169 ) )
+L123 scala . Option < String > v2394 = spark . conf ( ) . getOption ( v140 )
+L124 spark . conf ( ) . set ( v140 , v141 )
+L129 spark . conf ( ) . set ( v140 , v2394 . get ( ) )
+L131 spark . conf ( ) . unset ( v140 )
+L145 spark . sql ( String . format ( sql`DROP TABLE IF EXISTS % n18` , v169 ) )
+L164 spark . sql ( String . format ( sql`CREATE TABLE `n1114` ( n1083 INT , n1103 STRING , n1102 STRING , n1104 STRING , n189 INT ) USING DELTA LOCATION s651[letters,percent] PARTITIONED BY ( n1103 , n1102 , n1083 )` , v169 , v91~2 ) )
+L168 spark . sql ( String . format ( sql`INSERT INTO % n18 n1110` + sql`( s663[digits] , s1219[digits] , "n1804" , "n1420~2" , s1056[digits] ) ,` + sql`( s663[digits] , s1220[digits] , "n1804" , "n1342~2" , s1221[digits] ) ,` + sql`( s663[digits] , s1222[digits] , "n1436" , "n1802" , s1223[digits] ) ,` + sql`( s786[digits] , s1219[digits] , "n1805" , "n1806" , s1224[digits] ) ,` + sql`( s786[digits] , s1225[digits] , "n1807" , "n1808" , s1226[digits] )` , v169 ) )

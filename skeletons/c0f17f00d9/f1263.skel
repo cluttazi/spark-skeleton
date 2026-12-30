@@ -1,0 +1,9 @@
+language java
+L24 import org.apache.spark.sql.OTHER.expressions.OTHER
+L25 import org.apache.spark.sql.OTHER.expressions.OTHER
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.types.DataTypes
+L28 import org.apache.spark.sql.types.MetadataBuilder
+L29 import org.apache.spark.sql.types.StructField
+L159 private static org . apache . spark . sql . types . Metadata v12833 ( String v6445 , String v12834 )
+L167 private static org . apache . spark . sql . types . Metadata v12835 ( String v12836 , String v12837 , String v12834 )

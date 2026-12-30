@@ -1,0 +1,29 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.star
+L21 import org.apache.spark.sql.delta.OTHER.star
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.star
+L26 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L53 protected def v5977 ( spark : SparkSession , v4782 : v85 , v5978 : Boolean , v5979 : String ) : Seq [ v699 ] =
+L76 val v6664 = v6705 ( v6706 . m2542 . filter ( Column ( v6666 ) ) )
+L79 val v6707 = if ( v5978 )
+L89 val v2867 = v6006 ( spark , v4782 , v6663 . m26 , v3822 = v96 )
+L94 val v5729~2 = v2317 . m1158 ( spark , v2867 )
+L95 v6664 . join ( v5729~2 , Column ( v208 ) , "leftanti" )
+L97 v6664
+L100 val v6004 = v6708 ( spark , v6707 , v4782 )
+L101 v2879 ( s1638[letters,space,backslash] + v6004 . queryExecution )
+L103 val v4142 = v6003 ( spark , v4782 , v6004 )
+L120 v1688 ( "n2317" ) + = v4142 . count ( _ . m47 [ v94 ] )
+L121 val ( v6159 , v6699 ) = v5838 ( v4142 )
+L124 v4142
+L128 private def v6705 ( v166 : DataFrame ) : DataFrame =
+L132 v166 . filter ( Column ( v5942 . head . m719 . m26 ) )
+L134 v166
+L145 private def v6708 ( spark : SparkSession , v6707 : DataFrame , v4782 : v85 ) : DataFrame =
+L156 return v6707 . filter ( Column ( v6709 ( "n2307" , v6008 = true ) ) ) . select ( v6359 : _ * )
+L163 val ( v6710 , v6711 ) = v6688 ( v6707 , v5942 )
+L172 v6710 . select ( v6359 : _ * ) . filter ( sql`TEMPLATE = FALSE` ) . drop ( v6693 )

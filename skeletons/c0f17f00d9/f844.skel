@@ -1,0 +1,55 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.{DataFrame,Dataset,OTHER}
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.util.{OTHER,OTHER}
+L47 protected def v9798 ( v1000 : String , v9799 : Seq [ Int ] , v9800 : v90 => Unit = null , v9801 : DataFrame => Unit , v9802 : String => Unit , v9803 : v85 => Unit , v8620 : Boolean , v3955 : Map [ String , String ] = Map . empty , v9804 : String = v78 . m3220 ( ) . m135 ) : Unit =
+L65 sql ( sql`CREATE TABLE n3868 ( n1171 INT , n1142 INT )` + sql`USING n1109~2 PARTITIONED BY ( n1171 ) n1148 s14[letters]` )
+L67 v9799 . toDS . select ( ' v141 as "n1171" , ' v141 ) . write . mode ( "append" ) . partitionBy ( "n1171" ) . format ( "delta" ) . saveAsTable ( v169 )
+L70 val v5 = v90 . m49 ( spark , v9804 )
+L73 if ( v9800 != null ) v9800 ( v5 )
+L75 v5 . m2671 {
+L75 v84 =>
+L78 v9801 ( spark . table ( v169 ) )
+L85 v9803 ( v84 )
+L87 v9803 ( v84 )
+L95 v9798 ( v1000 = sql`n3869 n3870 ON n1509 TABLE WITH n2039 n3871 ( n192 . n1382 . n3040 n3872 )` , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . count ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = 1` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = true )
+L109 v9798 ( v1000 = s2669[letters,space] , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . filter ( sql`n1171 == 1` ) . count ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = 1` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = true )
+L124 v9798 ( v1000 = s2670[letters,space] , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . count ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = 1` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = true )
+L138 v9798 ( v1000 = s2671[letters,space,edge] + s2672[letters,space] , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . filter ( sql`n1171 == 1` ) . count ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = 1` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = true )
+L154 v9798 ( v1000 = s2673[letters,space] , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . filter ( sql`n1142 == 1` ) . count ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = 1` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = true )
+L168 v9798 ( v1000 = s2674[letters,space] , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . filter ( sql`n1171 == 1` ) . count ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = INT` ) sql ( sql`INSERT INTO TEMPLATE SELECT INT , INT` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = false )
+L184 v9798 ( v1000 = s2675[letters,space] + s2676[letters,space,edge] , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . filter ( sql`n1171 == 1` ) . count ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = INT` ) sql ( sql`INSERT INTO TEMPLATE SELECT INT , INT` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = false )
+L201 v9798 ( v1000 = sql`n3869 n3870 ON n1509 TABLE WITH n1780 + n3873 AND n3874 n1544 n3875` , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . filter ( sql`n1171 == 1` ) . limit ( 1 ) . collect ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = 1` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = true )
+L216 v9798 ( v1000 = sql`n3869 n3870 ON n1509 TABLE WITH n1780 + n3873 AND n1598 - n3874 n1544 n3875` , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . filter ( sql`n1171 == 1` ) . limit ( 1 ) . collect ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE n1171 = INT` ) sql ( sql`INSERT INTO TEMPLATE SELECT INT , INT` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = false )
+L232 v9798 ( v1000 = sql`n3869 n3870 ON n1509 TABLE WITH n3873 + n3874 n1544 n3875` , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . limit ( 1 ) . collect ( ) } , v9802 = v9806 => { sql ( sql`DELETE FROM TEMPLATE WHERE TRUE` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = true )
+L246 v9798 ( v1000 = sql`n3869 n3870 ON n1509 TABLE n3331 WHEN n3873 n3876 IS n3877` , v3955 = Map ( v142 . m1012 . m71 -> "false" ) , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . limit ( 1 ) . collect ( ) } , v9802 = v9806 => { sql ( sql`UPDATE TEMPLATE SET n1171 = INT WHERE n1171 = INT` ) } , v9803 = v84 => { v84 . m48 ( Seq . empty , v908 . m630 ) } , v8620 = true )
+L265 val v5 = v90 . m49 ( spark , v361 . m83 )
+L266 v5 . m2671 {
+L266 v84 =>
+L267 assert ( v85 . m395 ( ) === Some ( v84 ) )
+L269 v5 . m2671 {
+L269 v125 =>
+L271 assert ( v85 . m395 ( ) === Some ( v84 ) )
+L279 val v5 = v90 . m49 ( spark , v361 . m83 )
+L280 val v84 = v5 . m50 ( )
+L282 v85 . m1217 ( v84 )
+L283 assert ( v85 . m395 ( ) === Some ( v84 ) )
+L284 v85 . m1217 ( v84 )
+L285 assert ( v85 . m395 ( ) === Some ( v84 ) )
+L287 assert ( v85 . m395 ( ) === Some ( v84 ) )
+L289 val v125 = v5 . m50 ( )
+L291 v85 . m1217 ( v125 )
+L294 v85 . m1640 ( v125 )
+L296 assert ( v85 . m395 ( ) === Some ( v84 ) )
+L302 v9798 ( v1000 = sql`n3869 n3870 ON n1509 TABLE n3331 WHEN n1140 n3878 IS n3877` , v3955 = Map ( v142 . m3129 . m71 -> "false" ) , v9799 = Seq ( 1 , INT , INT ) , v9801 = v9805 => { v9805 . filter ( sql`n1171 == 1` ) . count ( ) } , v9802 = v9806 => { sql ( sql`UPDATE TEMPLATE SET n1171 = INT WHERE n1171 = INT` ) } , v9803 = v84 => { val v140 = v1170 ( "n1171" , v84 . m53 . schema ) v84 . m48 ( Seq ( v8169 ( v1845 = "n186" , v252 = Map ( v140 -> s786[digits] ) ) ) , v908 . m630 ) } , v8620 = true )
+L329 def v9805 : DataFrame = spark . read . format ( "delta" ) . load ( v9807 )
+L330 def v9808 : DataFrame = spark . read . format ( "delta" ) . load ( v9809 )
+L332 def v9810 ( v2240 : Dataset [ java . m187 . Long ] ) : Unit =
+L334 v2240 . toDF ( "n1171" ) . select ( ' v140 , ' v140 as "n1142" ) . write . format ( "delta" ) . mode ( "append" ) . partitionBy ( "n1171" ) . save ( v9809 )
+L336 v90 . m49 ( spark , v9809 ) . update ( v4615 = false )
+L339 v9798 ( v1000 = sql`n2158 n3879 n3880 n1267 - n1958 n3881 WHEN n1527` , v9804 = v9807 , v9799 = Seq ( 1 , INT , INT , INT , INT ) , v9800 = _ => { v9810 ( spark . range ( INT ) ) } , v9801 = v9805 => { v119 ( v9805 . count ( ) == INT ) v119 ( v9808 . count ( ) === INT ) } , v9802 = v9806 => { sql ( sql`INSERT INTO TEMPLATE SELECT INT , INT` ) v90 . m49 ( spark , v9807 ) . update ( v4615 = false ) v119 ( v9805 . count ( ) == INT ) v9810 ( spark . range ( INT , INT ) ) v119 ( v9808 . count ( ) == INT ) } , v9803 = _ => { assert ( v9805 . count ( ) == INT , s2677[letters,space] ) assert ( v9808 . count ( ) == INT , s2678[letters,space] ) } , v8620 = false )

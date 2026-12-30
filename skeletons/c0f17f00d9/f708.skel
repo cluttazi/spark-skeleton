@@ -1,0 +1,6 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.catalog.OTHER
+L22 import org.apache.spark.sql.DataFrame
+L27 def v2917~2 ( v9 : DataFrame , v90~2 : v90 ) : DeltaTable =
+L28 new DeltaTable ( v9 , v1797 ( v9 . sparkSession , v90~2 . m223 ) )

@@ -1,0 +1,28 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.schema.OTHER
+L26 import org.apache.spark.sql.delta.schema.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L35 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.types.StructType
+L79 class v530 ( spark : SparkSession , v530~2 : v493 , v531 : Option [ v532 ] , v495 : Boolean ) extends v533
+L85 def this ( spark : SparkSession , v534 : String , v179 : Option [ v532 ] , v495 : Boolean = true ) = this ( spark , v535 ( new v536 ( spark . sessionState . m197 ) . load ( v534 ) ) , v179 , v495 )
+L97 private val v499 = spark . sessionState . conf . getConf ( v142 . m227 )
+L100 private val v537 = spark . sessionState . conf . getConf ( v142 . m237 ) || v531 . exists ( v4 => v489 . m238 . m239 ( v4 . m53 ) )
+L108 private val v538 = spark . sessionState . conf . getConf ( v142 . m240 ) || v531 . exists ( v4 => v489 . m241 . m239 ( v4 . m53 ) )
+L122 val v539 = v540 . m242 ( v541 . m243 ( v530~2 . schema ( ) , v538 ) , v542 )
+L127 v540 . m244 ( v539 , v543 = true )
+L135 val v544 = if ( v538 )
+L140 val v545 = if ( v537 )
+L148 v530~2 . properties ( ) . m168 . m15 + ( v489 . m245 . m71 -> "n183" ) + ( v489 . m246 . m71 -> s753[letters,space] ) ++ v544 ++ v546 ++ v545
+L164 if ( v530~2 . m236 ( ) . size ( ) == 1 || v499 || ! v537 )
+L179 val v547 = v540 . m242 ( StructType ( v548 . m247 ( v549 , v530~2 . schema ( ) , v538 ) ) , v542 )
+L188 v540 . m244 ( v547 , v543 = true )
+L191 val v550 : StructType = v551 . m248 ( v552 , v494 , spark . sessionState . conf . m249 ) . m3
+L198 val v553 = new v492 ( spark , v530~2 , v494 , v495 )
+L209 . m18 ( v553 . m250 )
+L216 . m18 ( v553 . m251 )
+L226 if ( ! v537 && v548 . m252 ( v530~2 . m253 ( ) ) )
+L248 v554 . m254 ( v550 , "n1299" )

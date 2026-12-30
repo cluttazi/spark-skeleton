@@ -1,0 +1,22 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.SaveMode
+L26 import org.apache.spark.sql.functions.col
+L51 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA | TBLPROPERTIES ( | "delta.columnMapping.mode" = "n183" , | "delta.enableDeletionVectors" = "true" , | "delta.checkpointInterval" = s3815[digits] )` . m32 )
+L99 v1094 . m2019 ( spark , v90~2 ) . m18 ( v1918 ( s3639[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` ) . select ( "n1078.n1131" ) . as [ String ] . collect ( ) . m156
+L111 v4840 =>
+L112 v4840 . groupBy ( col ( "n2197.n1916" ) . as ( "n1916" ) ) . count ( ) . as [ ( Int , Long ) ] . collect ( ) . m15
+L121 v4840 =>
+L122 v4840 . select ( col ( "n2197.n1916" ) . as ( "n1916" ) , col ( "n1148~2" ) ) . as [ ( Int , String ) ] . collect ( ) . groupBy ( _ . m3 ) . map {
+L150 protected def v11278 ( v11246 : v90 ) : Map [ String , Seq [ v94 ] ] = v11279 ( v11246 ) . flatMap ( v103 => v103 . m2133 . map ( v5353 => v5353 . m2287 -> v103 ) ) . groupBy ( _ . m3 ) . map {
+L386 val v11280 = v5216 ( v11246 . update ( ) ) . m18 ( v1918 ( s3816[letters,space] ) ) . m1437
+L388 val v11281 = v11280 . groupBy ( _ . m2122 . m2111~2 ) . map {
+L390 val v11282 = v11280 . map ( v11283 ) . m27
+L391 val v11284 = v11280 . map ( v11285 ) . m27
+L393 val v11286 = v1688 . copy ( v5290 = v5744 , v5302 = v11287 , v5303 = v11288 , v5305 = v11289 . m18 ( v4817 . m2111 . m2139 , 0 ) . m35 , v5306 = v11289 . m18 ( v4817 . m2111 . m2207 , 0 ) . m35 , v5307 = v11289 . m18 ( v4817 . m2111 . m2208 , 0 ) . m35 , v5308 = v11289 . m18 ( v4817 . m2111 . m2210 , 0 ) . m35 , v5309 = v11289 . m18 ( v4817 . m2111 . m2209 , 0 ) . m35 , v5310 = v11290 . m35 , v5312 = v11282 . m35 , v5313 = v11284 . m35 , v5314 = v11281 . m18 ( v4817 . m2111 . m2139 , 0 ) , v5315 = v11281 . m18 ( v4817 . m2111 . m2207 , 0 ) , v5316 = v11281 . m18 ( v4817 . m2111 . m2208 , 0 ) , v5317 = v11281 . m18 ( v4817 . m2111 . m2209 , 0 ) , v5294 = v11291 )
+L415 assert ( v1688 == v11286 , s3817[letters,space,backslash] + s3818[letters,space,edge,backslash] + s3819[letters,space,edge,backslash] )
+L482 val v11004 = v1094 . m2019 ( spark , v11246 ) . m18 ( v1918 ( s3639[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` ) . select ( "n1078.n1131" ) . as [ String ] . collect ( ) . m2
+L485 assert ( v11004 . distinct . m33 == v11004 . m33 , s3820[letters,space,edge] + s14[letters] )
+L488 assert ( v11004 . m33 . m317 == v11292 + v11293 , s3821[letters,space,edge] + s3822[letters,space] )

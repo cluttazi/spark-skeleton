@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.SparkContext
+L22 import org.apache.spark.internal.{OTHER,OTHER}
+L23 import org.apache.spark.sql.SparkSession
+L45 val sc = SparkSession . m933 . sparkContext
+L48 val v7853 = sc . getLocalProperty ( SparkContext . m2559 )
+L49 val v2415 = if ( v7853 == null )
+L55 sc . setJobDescription ( s1679[letters,space] )
+L58 sc . setJobDescription ( v7853 )

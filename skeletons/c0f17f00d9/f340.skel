@@ -1,0 +1,17 @@
+language scala
+L19 import org.apache.spark.sql.{Row,SparkSession}
+L20 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L21 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.catalog.OTHER
+L26 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.command.{OTHER,OTHER}
+L31 import org.apache.spark.sql.types.StringType
+L59 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L68 val v2924 = v2925 . map ( v1556 => v2317 . m1158 ( v345 , v1556 ) ) . m562 ( v2926 . map ( v345 . sql ) )
+L70 v2927 . m1394 ( v345 , v179 , v2928 , v2929 , v2924 , v2930 ) . collect ( )

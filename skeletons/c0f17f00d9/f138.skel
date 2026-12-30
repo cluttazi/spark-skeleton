@@ -1,0 +1,3 @@
+language scala
+L275 val v139 = spark . sql ( sql`DESCRIBE HISTORY delta . `n9`` ) . filter ( sql`n1301 = TEMPLATE` ) . select ( "n1515" ) . collect ( ) . last
+L279 assert ( v139 . getAs [ String ] ( "n1515" ) == s838[letters,space] )

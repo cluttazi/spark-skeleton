@@ -1,0 +1,21 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.convert.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.SparkConf
+L25 import org.apache.spark.sql.functions.star
+L26 import org.apache.spark.sql.types.{LongType,StructType}
+L46 override protected def v82 : SparkConf = super . m45 . set ( "spark.default.parallelism" , s1051[digits] )
+L55 case Some ( v8280 ) => spark . sql ( sql`CONVERT TO DELTA TEMPLATE PARTITIONED BY ( TEMPLATE ) TEMPLATE` )
+L56 case None => spark . sql ( sql`CONVERT TO DELTA TEMPLATE TEMPLATE` )
+L63 spark . range ( INT ) . withColumn ( "n648" , when ( col ( "n183" ) < INT , lit ( "n3118" ) ) . otherwise ( lit ( "n250~2" ) ) ) . withColumn ( "yyyy" , lit ( s1842[digits] ) ) . withColumn ( "n3119" , lit ( s1843[digits] ) ) . repartition ( INT ) . write . mode ( "overwrite" ) . partitionBy ( "n648" , "yyyy" , "n3119" ) . parquet ( v361 )
+L79 val v4852 = new v6619 ( spark , v361 , v446 = None , v6654 = None ) . m2420
+L82 v4852 . m328 . rdd . mapPartitions ( v4276 => v110 ( v4276 . m33 ) ) . collect ( ) . m2 . filter ( _ > 0 )
+L86 v4852 . close ( )
+L114 spark . range ( INT ) . select ( col ( "n183" ) . as ( "n186~2" ) , ( col ( "n183" ) * INT ) . as ( "n1099" ) ) . write . mode ( "append" ) . parquet ( new v93~2 ( v361 , s1844[digits,letters] ) . m83 )
+L116 spark . range ( INT ) . select ( ( col ( "n183" ) * INT ) . as ( "n1099" ) , ( col ( "n183" ) * INT ) . as ( "n127" ) ) . write . mode ( "append" ) . parquet ( new v93~2 ( v361 , s1845[digits,letters] ) . m83 )
+L118 spark . range ( INT ) . select ( col ( "n183" ) . as ( "n186" ) , ( col ( "n183" ) * INT ) . as ( "n127" ) ) . write . mode ( "append" ) . parquet ( new v93~2 ( v361 , s1846[digits,letters] ) . m83 )
+L125 val v4852 = new v6619 ( spark , v361 , v446 = None , v6654 = None ) . m2420
+L127 try v4852 . m3313 . m26 finally v4852 . close ( )
+L145 v1117 ( sql`CONVERT TO DELTA n1557 n1439 EXACT PATH - n3120 n1319` )
+L154 val v90~2 = v90 . m49 ( spark , v361 )
+L155 assert ( v90~2 . update ( ) . m53 . schema === v8281 )

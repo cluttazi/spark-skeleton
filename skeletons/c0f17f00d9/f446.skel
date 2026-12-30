@@ -1,0 +1,172 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L37 import org.apache.spark.paths.OTHER
+L38 import org.apache.spark.sql.{Column,DataFrame,Dataset,SparkSession}
+L39 import org.apache.spark.sql.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.catalog.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L42 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L43 import org.apache.spark.sql.functions.{col,lit}
+L44 import org.apache.spark.sql.types.StructType
+L51 private [ v691 ] class v2948 ( val v4284 : Seq [ v4803 ] , private val v4804 : Option [ v4790 ] )
+L54 def v4805 : Boolean = v4804 . m296
+L56 def v4806 : Option [ v4790 ] = v4804 . map {
+L61 val v4807 = v4808 . m2107 . filter {
+L70 v4808 . copy ( v138 = v4807 )
+L74 def toDF ( spark : SparkSession ) : Option [ DataFrame ] = v4804 . map {
+L75 v2317 . m1158 ( spark , v3898 ( v2389 ( v4809 . schema ) , v4809 . m2107 ) )
+L84 def v2952 : Long
+L87 def v2953 : v2082~2
+L90 def v3022 : v3022~2 = v3022~2 ( v2952 , v2953 . m1918 . m65 )
+L94 def v308 : v91
+L96 override def v365 : Long = v2953 . m65
+L99 private [ v691 ] def v4810 : Long
+L102 val v4811 = v2953 . m1918
+L103 Seq ( v4811 . m2108 ( v308 ) )
+L108 override def v2934 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ] =
+L110 import org.apache.spark.sql.delta.implicits.star
+L111 val v138 = Seq ( v116 ( v121~2 = v2953 . m360 ) , v116 ( v122~3 = v2953 . m53~2 ) )
+L114 val v9 = spark . createDataset ( v138 ) . toDF ( ) . select ( v532 . m1397 . fieldNames . m2109 . map ( v782 ) : _ * ) . withColumn ( v2937 , lit ( v365 ) )
+L117 Some ( v9 )
+L134 final class v2951 ( override val v2952 : Long , override val v2953 : v2082~2 , override val v308 : v91 , private val v2949 : v2948 )
+L147 val v4284 : Seq [ v4803 ] = v2949 . m1437
+L149 override private [ v691 ] def v4810 : Long = v2953 . m1918 . m1430 . m18 ( v4284 . m33 . m317 )
+L152 override protected def v4812 ( spark : SparkSession , v90~2 : v90 ) : Dataset [ v116 ] = v4813 ( spark , v90~2 ) ( v4814 )
+L156 private [ v3016 ] def v4813 [ v185~2 ] ( spark : SparkSession , v90~2 : v90 ) ( v3891~2 : ( DataFrame , Column ) => Dataset [ v185~2 ] ) : Dataset [ v185~2 ] = v3891~2 ( v4815 . m2110 ( v4816 ( spark , v90~2 ) , v4817 . m2111 . m2112 ) , col ( "n2197.n2198" ) )
+L168 private [ v3016 ] def v4816 ( spark : SparkSession , v90~2 : v90 ) : DataFrame = v2949 . toDF ( spark ) . map {
+L170 v4815 . m2113 ( v4815 . m2114 ( v1099 ) , Some ( v4818 ) )
+L175 val v745 = v2939 ( new v4819 , Array ( v4818 ) )
+L176 v4815 . m2113 ( v4815 . m2114 ( v4815 . m2115 ( v90~2 , v745 , v4820 = false ) ) , Some ( v4818 ) )
+L182 override protected def v4821 ( spark : SparkSession , v90~2 : v90 ) : Dataset [ v116 ] = v4822 ( spark , v90~2 ) ( v4814 )
+L187 private [ v3016 ] def v4822 [ v185~2 ] ( spark : SparkSession , v90~2 : v90 ) ( v3891~2 : ( DataFrame , Column ) => Dataset [ v185~2 ] ) : Dataset [ v185~2 ] = v3891~2 ( v4815 . m2110 ( v4815 . m2116 ( spark , v90~2 , v4823 ) , v4817 . m2111 . m2112 ) , v4815 . m2117 )
+L198 private [ v3016 ] def v4789 ( spark : SparkSession , v90~2 : v90 ) : v4790 =
+L200 v2949 . m2118 . m18 {
+L201 val v4824 = v4795 . m2103 ( v2953 . m53~2 , v2953 . m360 )
+L203 val v4806 = v4815 . m2110 ( v4816 ( spark , v90~2 ) , v4817 . m2111 . m2112 ) . select ( v4824 . fieldNames . m2109 . map ( v782 ) : _ * )
+L206 val v138 = v4806 . queryExecution . m1237 . m2119 ( ) . m2
+L208 v4790 ( v138 , v4824 )
+L216 final class v2945 ( val v90~2 : v90 , override val v2953 : v2082~2 , override val v2952 : Long )
+L222 override val v308 : v91 = v90~2 . m223
+L226 spark : SparkSession =>
+L227 v2951 . m2120 ( spark , v90~2 , v2953 , v2952 )
+L231 override private [ v691 ] def v4810 : Long = v2953 . m1918 . m1430 . m18 {
+L235 v4825 . get ( v2950 . m1401 ) . m1437 . m33 . m317
+L248 override val v2952 : Long = v2959 . m1402
+L250 override val v2953 : v2082~2 = v2959 . m1403
+L251 override val v308 : v91 = v2959 . m1404
+L257 override private [ v691 ] def v4810 : Long = v2959 . m1430
+L259 override def v4826 ( ) : Long = v2976 . m2121 ( )
+L265 override def v2935 ( spark : SparkSession , v90~2 : v90 , v613 : v91 , v451 : v149 ) : Unit = v2976 . m1413 ( spark , v90~2 , v613 , v451 )
+L273 override def v2936 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ] = v2976 . m2019 ( spark , v90~2 )
+L285 def v1255 : Long = v2953 . m65
+L288 private def v4811 : v4811~2 = v2953 . m1918
+L291 protected lazy val v4827 : Seq [ v4803 ] = v4284 . filter ( v1725 => v4817 . m2111 . m2112 . contains ( v1725 . m2122 . m2111~2 ) )
+L295 lazy val v4828 : Seq [ v91 ] = v4827 . map ( _ . m135 ( v308 ) )
+L298 protected lazy val v4818 : v278 = v4811 . m2108 ( v308 )
+L301 private [ v3016 ] lazy val v4815 : v3662 = new v3662 ( v308 , v2953 . m53~2 , v2953 . m360 )
+L308 override def v4826 ( ) : Long = v4811 . m251 + v4827 . map ( _ . m2123 ) . m27 + v4829
+L313 private def v4829 : Long = v4830 . m2124 . m2 . flatMap ( v4831 . m2125 ( v2953 , _ ) ) . map ( _ . m251 ) . m27
+L321 override def v2936 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ] =
+L323 val v9 = v4223 ( spark , v90~2 ) . toDF ( ) . withColumn ( v2937 , lit ( v365 ) ) . withColumn ( v532 . m1398 , col ( "n1078.n1341" ) )
+L326 Some ( v9 )
+L334 private def v4223 ( spark : SparkSession , v90~2 : v90 ) : Dataset [ v116 ] =
+L335 import org.apache.spark.sql.delta.implicits.star
+L336 val v3110 = spark . createDataset ( v4832 )
+L337 val v4833 = v4834 ( spark , v90~2 ) . union ( v3110 )
+L339 v4835 . m2126 ( v90~2 , v2953 ) . map ( v4833 . m2127 ) . m18 ( v4833 )
+L345 protected def v4832 : Seq [ v116 ] = Seq ( v116 ( v121~2 = v2953 . m360 ) , v116 ( v122~3 = v2953 . m53~2 ) ) ++ v2953 . m649 . map ( v4355 => v116 ( v906 = v4355 ) ) ++ v2953 . m2128 . map ( v84 => v116 ( v84 = v84 ) )
+L355 private def v4834 ( spark : SparkSession , v90~2 : v90 ) : Dataset [ v116 ] = v4836 ( v4812 ( spark , v90~2 ) , v4821 ( spark , v90~2 ) )
+L362 protected def v4836 [ v185~2 ] ( v4837 : Dataset [ v185~2 ] , v4838 : => Dataset [ v185~2 ] ) : Dataset [ v185~2 ] = if ( v4827 . isEmpty ) v4837 else v4837 . union ( v4838 )
+L370 protected def v4812 ( spark : SparkSession , v90~2 : v90 ) : Dataset [ v116 ]
+L374 protected def v4821 ( spark : SparkSession , v90~2 : v90 ) : Dataset [ v116 ]
+L382 : Seq [ ( v4803 , Option [ v3743 ] ) ] = v4827 . map {
+L385 v3023 . m2129 ( v4839 ) . m2130 ( v308 )
+L395 protected def v4814 ( v4840 : DataFrame , v4841 : Column ) : Dataset [ v116 ] =
+L396 import org.apache.spark.sql.delta.implicits.star
+L397 v4815 . m2131 ( v4840 , v4841 )
+L404 ( if ( v800 . m19 == "n1078" ) v94~2 else lit ( null ) . cast ( v800 . m211 ) ) . as ( v800 . m19 )
+L427 private [ v691 ] def v4842 ( spark : SparkSession , v90~2 : v90 , v445 : Option [ v446~2 ] , v4369 : Seq [ v396~2 ] ) : Unit =
+L436 v112 . m2132 ( v308 , v4843 = true ) -> v112 . m2133
+L438 v11 . m2132 ( v308 , v4843 = true ) -> v11 . m2133
+L442 val v4844 = v4834 ( spark , v90~2 ) . collect ( ) . map {
+L445 v116~2 . m2134 . m2132 ( v308 , v4843 = true ) -> v116~2 . m2134 . m2133
+L452 val v4845 = v90~2 . m663 ( v1255 + 1 , v445 ) . flatMap ( _ . m4 ) . collect {
+L454 case v112 : v94 => v112 . m2132 ( v308 , v4843 = true )
+L455 case v11 : v577~2 => v11 . m2132 ( v308 , v4843 = true )
+L459 v4844 . get ( v140 ) match
+L461 if v2656 != v217 && ! ( v4845 . contains ( v140 ) && v2656 . isEmpty ) =>
+L475 private def v4846 ( spark : SparkSession , v90~2 : v90 , v4847 : Set [ String ] ) : Seq [ v94 ] = v4834 ( spark , v90~2 ) . where ( col ( "n1078.n1131" ) . isin ( v4847 . m2 : _ * ) ) . collect ( ) . map ( _ . m2134 ) . m2
+L491 private [ v691 ] def v4848 ( spark : SparkSession , v90~2 : v90 , v86 : Seq [ v396~2 ] ) : v2951 . m2135 =
+L509 val v4849 : Map [ String , Int => Boolean ] = v4827 . m341 . filter ( v4850 => v4851 . contains ( v4850 . m332 ) ) . map {
+L525 v4849 . get ( v4852 ) . exists ( v4853 => ! v4853 ( v702 ) )
+L542 val v4854 = v4846 ( spark , v90~2 , v4855 )
+L543 val v4856 : Map [ v4857 , Option [ v4784 ] ] = v4854 . map {
+L544 v103 . m2132 ( v308 , v4843 = true ) -> v103 . m2133
+L546 val v4858 : Map [ String , v94 ] = v4854 . map ( v103 => v103 . m76 -> v103 ) . m15
+L547 def v4859 ( v396 : v699 ) : Option [ v4784 ] = v4856 . m18 ( v396 . m2132 ( v308 , v4843 = true ) , None )
+L556 v112 . copy ( v4784~2 = v4859 ( v112 ) , v4860 = v112 . m262 . m562 ( v4858 . get ( v112 . m76 ) . flatMap ( _ . m262 ) ) )
+L560 v11 . copy ( v4784~2 = v4859 ( v11 ) , v4861 = v11 . m2136 . m562 ( v4858 . get ( v11 . m76 ) . flatMap ( _ . m2136 ) ) )
+L586 private [ v691 ] def v4862 ( spark : SparkSession , v90~2 : v90 , v922 : Boolean , v2431 : Long , v2996~2 : Boolean = true ) : Seq [ v699 ] = v4863 ( v4815 . m2137 ( spark , v90~2 , v4864 ) , v922 , v2431 , v2996~2 ) . collect ( ) . m2 . map ( _ . m607 . m212 [ v699 ] )
+L604 private [ v691 ] def v4865 ( spark : SparkSession , v90~2 : v90 , v922 : Boolean , v2431 : Long ) : v110 [ v699 ] = v4863 ( v4815 . m2137 ( spark , v90~2 , v4864 ) , v922 , v2431 , v2996~2 = true ) . toLocalIterator ( ) . m168 . map ( _ . m607 . m212 [ v699 ] )
+L624 val v4866 = v4284 . filter {
+L628 val v4867 = v4284 . filter ( _ . m2138 . m23 )
+L629 assert ( v4867 . forall ( _ . m2122 . m2111~2 != v4817 . m2111 . m2139 ) )
+L631 val v4868 = v4869 ( v2952 , v4818 , v4870 = None , v4871 = false )
+L633 val v4872 = v4866 . map {
+L634 v4869 ( v2952 , v4850 . m2108 ( v308 ) , Some ( v4850 ) , v4871 = false )
+L637 val v4873 = v4867 . map {
+L638 v4869 ( v2952 , v4850 . m2108 ( v308 ) , Some ( v4850 ) , v4871 = true )
+L641 v4868 + : ( v4872 ++ v4873 )
+L648 private def v4863 ( v4874 : DataFrame , v922 : Boolean , v2431 : Long , v2996~2 : Boolean ) : Dataset [ v116 ] = v4815 . m2140 ( v4874 , v922 , v2431 , v2996~2 )
+L700 def v2188 ( v396 : v699 , v308 : v91 ) : v4875 = v4875 ( v396 . m2132 ( v308 , v4843 = true ) , v4876 = v396 . m47 [ v94 ] )
+L707 def v2188 ( v2952 : Long , v2953 : v2082~2 , v4284 : Seq [ v4803 ] , v308 : v91 ) : v2951 = v2188 ( v2952 , v2953 , new v2948 ( v4284 , v4804 = None ) , v308 )
+L718 def v2188 ( v2952 : Long , v2953 : v2082~2 , v2949 : v2948 , v308 : v91 ) : v2951 = new v2951 ( v2952 , v2953 , v308 , v2949 )
+L734 def v4877 ( spark : SparkSession , v90~2 : v90 , v2082 : v2082~2 , v2952 : Long ) : v2951 =
+L739 val v2949 = v4878 ( spark , v90~2 , v2082 , v2952 )
+L740 v2951 ( v2952 = v2952 , v2953 = v2082 , v2949 = v2949 , v308 = v90~2 . m223 )
+L747 private [ v691 ] def v4878 ( spark : SparkSession , v90~2 : v90 , v2082 : v2082~2 , v2952 : Long ) : v2948 =
+L753 val v308 = v90~2 . m223
+L754 val v4818 = v2082 . m1918 . m2108 ( v308 )
+L756 val v4824 = v4795 . m2103 ( v2082 . m53~2 , v2082 . m360 )
+L759 val v796 = StructType ( v4824 . map { v800 => if ( v800 . m19 == "n2199" ) v800 . copy ( v813 = true ) else v800 } )
+L762 val v4879 = v2082 . m1918 . m2141 . exists {
+L763 v3023 . m2142 ( spark , v4880 )
+L765 val v745 = v2939 ( v2939 . m1400 , Array ( v4818 ) )
+L767 val v4881 = v90~2 . m1396 ( v745 , v796 ) . select ( v4824 . fieldNames . m2109 . map ( v782 ) : _ * )
+L769 val v4882 = if ( v4879 )
+L770 Some ( v4881 . queryExecution . m1237 . m2119 ( ) . m2 )
+L774 val v4816 = v4882 . map {
+L774 v138 =>
+L775 v2317 . m1158 ( spark , v3898 ( v2389 ( v4881 . schema ) , v138 ) )
+L776 . m18 ( v4881 )
+L778 val v4883 = v4816 . where ( col ( "n2199" ) . isNull || col ( "n2199" ) =!= lit ( v4795 . m2143 . m2144 . m2145 ) )
+L781 val v4884 = v4885 ( v4883 , v2082 . m53~2 , v2082 . m360 )
+L782 val v4886 = if ( v4879 )
+L784 val v4887 = v3023 . m2146 ( v4884 . queryExecution . m367 )
+L786 v2317 . m1158 ( spark , v4887 ) . as [ v4795 ] ( v4884 . m2147 )
+L788 v4884
+L790 val v4284 = v4886 . collect ( ) . m2 . map ( _ . m607 . m212 [ v4803 ] )
+L792 val v4804 = v4882 . map ( v138 => v4790 ( v138 , v4824 ) )
+L793 new v2948 ( v4284 , v4804 )
+L795 v447 ( v90~2 , v652 = v3025 . m2148 , v63 = Map ( "n2200" -> v771 . m1979 . m222 ( v480 . m1226 ( ) - v4888 ) , "n2134" -> v2952 , "n2201" -> v2082 . m1918 . m65 , "n2105" -> v2082 . m65 , "n2202" -> v1099 . m1437 . m33 . m317 , "n2203" -> v2082 . m1918 . m251 ) )
+L812 def v4889 ( v90~2 : v90 , v3012 : v4021 , v2952 : Long ) : v2951 =
+L816 v2951 ( v2952 = v2952 , v2953 = v3012 . m1421 , v2949 = v3012 . m2149 , v308 = v90~2 . m223 )
+L823 private [ v3016 ] def v4890 ( spark : SparkSession , v4891 : v4790 , v122 : Metadata , v121~2 : v121 ) : Seq [ v4892 ] =
+L828 if ( v4891 . m2107 . isEmpty ) return Seq . empty
+L829 val v4881 = v2317 . m1158 ( spark , v3898 ( v2389 ( v4891 . schema ) , v4891 . m2107 ) )
+L831 val v4893 = v4885 ( v4881 , v122 , v121~2 )
+L832 val v4894 = v2317 . m1158 ( spark , v3023 . m2146 ( v4893 . queryExecution . m367 ) ) . as [ v4795 ] ( v4893 . m2147 )
+L835 v4894 . collect ( ) . m2 . map ( _ . m607 . m212 [ v4892 ] )
+L839 private def v4885 ( v4881 : DataFrame , v122 : Metadata , v121~2 : v121 ) : Dataset [ v4795 ] =
+L843 import org.apache.spark.sql.delta.implicits.star
+L844 val v4895 = v4896 . m2150 ( v4881 , v122 . m272 )
+L845 v4897 . m2150 ( v4895 , v122 , v121~2 ) . as [ v4795 ]

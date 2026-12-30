@@ -1,0 +1,6 @@
+language scala
+L62 v52 ( sql`SHOW DATABASES` , s621[letters] )
+L63 v52 ( sql`CREATE n8 IF NOT EXISTS TEMPLATE LOCATION s14[letters]` , s622[letters] )
+L68 v52 ( sql`DROP TABLE IF EXISTS TEMPLATE` , s623[letters] )
+L69 v52 ( sql`CREATE TABLE TEMPLATE USING DELTA SELECT 1 AS n184` , s624[letters] )
+L70 v52 ( sql`SELECT * FROM TEMPLATE` , s625[letters] )

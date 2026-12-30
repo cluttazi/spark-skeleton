@@ -1,0 +1,31 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.SparkConf
+L23 import org.apache.spark.sql.OTHER
+L24 import org.apache.spark.sql.OTHER.OTHER
+L25 import org.apache.spark.sql.OTHER.OTHER
+L34 def v8769 ( v90~2 : v90 , v2063 : Long , v1229 : Long ) : Unit =
+L35 spark . range ( v2063 , v1229 , v2279 = 1 , v2284 = INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v90~2 . m223 . m10 )
+L43 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L44 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG ) | USING DELTA | TBLPROPERTIES ( | s1170[letters] = "n1184" | )` . m32 )
+L51 val v90~2 = v90 . m49 ( spark , v719 ( v478 ) )
+L52 assert ( v90~2 . update ( ) . m360 . m361 ( v9371 ) )
+L53 v8769 ( v90~2 , 0 , INT )
+L54 v90~2
+L60 val v2350 = sql`| n1507 TABLE TEMPLATE | DROP n1182~2 TEMPLATE | TEMPLATE |` . m32
+L69 def v9919 ( v90~2 : v90 ) : Unit =
+L70 val v532~2 = v90~2 . update ( )
+L71 assert ( ! v532~2 . m360 . m361 ( v9371 ) )
+L72 assert ( v532~2 . m649 . isEmpty )
+L76 val v90~2 = v9920 ( )
+L78 v9919 ( v90~2 )
+L86 val v90~2 = v9920 ( )
+L89 v90~2 . m50 ( v445 = None ) . m48 ( Seq ( v9921 ( ) . m651 ) , v908 . m630 )
+L94 v9919 ( v90~2 )
+L101 sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( | TEMPLATE = "true" | )` . m32 )
+L119 val v90~2 = v9920 ( )
+L120 v8769 ( v90~2 , 0 , INT )
+L123 sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( | TEMPLATE = "true" | )` . m32 )
+L129 assert ( v90~2 . update ( ) . m360 . m361 ( v9371 ) )
+L133 v9919 ( v90~2 )

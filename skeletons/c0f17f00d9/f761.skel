@@ -1,0 +1,138 @@
+language scala
+L21 import org.apache.spark.sql.delta.schema.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L25 import org.apache.spark.sql.delta.util.OTHER
+L27 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L28 import org.apache.spark.sql.functions.{col,lit,struct}
+L29 import org.apache.spark.sql.internal.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER
+L31 import org.apache.spark.sql.types.star
+L41 protected val v8535 : Seq [ v90 => Long ] = Seq ( v8536 ( v8537 = Some ( true ) ) , v8536 ( v8537 = None ) )
+L45 protected val v8538 : Seq [ v90 => Long ] = Seq ( v8536 ( v8537 = Some ( false ) ) )
+L48 protected val v8539 : Seq [ v90 => Long ] = Seq ( v8536 ( v8537 = Some ( true ) , v8540 = false ) , v8536 ( v8537 = None , v8540 = false ) )
+L56 protected def v8541 ( v9 : DataFrame , v5701 : String * ) ( v8542 : Seq [ v90 => Long ] , v1343 : Seq [ ( String , DataType ) ] , v8543 : Set [ String ] => Unit = _ => ( ) ) : Unit =
+L62 val v90~2 = v90 . m49 ( spark , v361 )
+L63 v9 . write . format ( "delta" ) . partitionBy ( v5701 : _ * ) . save ( v361 . m83 )
+L64 val v365 = v8544 ( v90~2 )
+L66 val v100 = spark . read . parquet ( v109 . m63 ( v90~2 . m57 , v365 ) . m10 )
+L68 assert ( v100 . schema . m3384 ( "n1970" ) . isEmpty , s1958[letters,space] )
+L72 assert ( v100 . schema . m3384 ( v1000 ) . m23 , s1959[letters,space,edge,quote] + s1960[letters,space] [ s489[edge] , s489[edge] ] s942[] )
+L76 val v609~2 = v100 . schema ( sql`n1078` ) . m211 . m212 [ StructType ]
+L77 val v8545 = v554 . m2995 ( v609~2 ) . m156
+L88 val v88 = v90~2 . update ( ) . schema
+L91 val v8546 = v8547 ( v8548 , v88 ) . m19
+L93 assert ( v8545 . contains ( v8546 ) )
+L95 assert ( v100 . select ( col ( s1961[letters] ) ) . schema . head . m211 === v973 )
+L98 v8543 ( v8545 )
+L101 v718 ( spark . read . format ( "delta" ) . load ( v361 . m83 ) , v9 )
+L110 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ( ' v136 / INT ) . cast ( sql`INT` ) )
+L111 v8541 ( v9 ) ( v8542 = v8535 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8551 = Seq ( v2979 . m3385 ) ) } )
+L122 v8541 ( v9 ) ( v8542 = v8538 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v8551 = Seq ( v2979 . m3385 ) ) } )
+L133 v8541 ( v9 ) ( v8542 = v8539 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8551 = Seq ( v2979 . m3385 ) ) } )
+L144 v8541 ( v9 ) ( v8542 = Seq ( v8552 ) , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , Seq ( v2979 . m3385 ) ) } )
+L155 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ( ' v136 / INT ) . cast ( sql`INT` ) )
+L157 v8541 ( v9 , "n1083" ) ( v8542 = v8535 , v1343 = Seq ( "n3232.n1083" -> IntegerType ) , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v96 ) } )
+L168 v8541 ( v9 , "n1083" ) ( v8542 = v8538 , v1343 = Seq ( "n3232.n1083" -> IntegerType ) , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v96 ) } )
+L179 v8541 ( v9 , "n1083" ) ( v8542 = v8539 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , Seq ( v2979 . m3385 ) ) } )
+L190 v8541 ( v9 , "n1083" ) ( v8542 = Seq ( v8552 ) , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , Seq ( v2979 . m3385 ) ) } )
+L203 val v9 = spark . range ( INT ) . withColumn ( v8553 , ( ' v136 / INT ) . cast ( sql`INT` ) ) . withColumn ( v8554 , ( ' v136 / INT ) . cast ( sql`INT` ) ) . withColumn ( "n1785" , struct ( $ "n183" , col ( v8553 ) , $ "n183" . as ( v8554 ) ) )
+L213 v8541 ( v9 , v8553 , v8554 ) ( v8542 = v8535 , v1343 = v8555 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v96 ) } )
+L224 v8541 ( v9 , v8553 , v8554 ) ( v8542 = v8538 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v96 ) } )
+L235 v8541 ( v9 , v8553 , v8554 ) ( v8542 = v8539 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8555 . map ( _ . m3 ) ) } )
+L249 val v9 = Seq ( ( java . sql . m289~2 . m92 ( s1962[digits,space] ) , INT ) , ( java . sql . m289~2 . m92 ( s1963[digits,space] ) , INT ) ) . toDF ( "n1171" , "n1142" )
+L253 v9 . write . format ( "delta" ) . partitionBy ( "n1171" ) . save ( v361 . m83 )
+L254 val v90~2 = v90 . m49 ( spark , v361 )
+L255 val v365 = v8536 ( v8537 = Some ( true ) , v8540 = true ) ( v90~2 )
+L257 val v100 = spark . read . parquet ( v109 . m63 ( v90~2 . m57 , v365 ) . m10 )
+L261 val v140 = v1170 ( "n1171" , v90~2 . m64 . schema )
+L262 v718 ( v100 . select ( s1964[letters,quote] ) , Seq ( Row ( null ) , Row ( null ) ) ++ v9 . select ( "n1171" ) . collect ( ) )
+L267 sql ( sql`DELETE FROM delta . `n9` WHERE CURRENT_TIMESTAMP > n1171` )
+L268 v718 ( spark . read . format ( "delta" ) . load ( v361 . m83 ) , Row ( java . sql . m289~2 . m92 ( s1963[digits,space] ) , INT ) )
+L273 sql ( sql`DELETE FROM delta . `n9` WHERE CURRENT_TIMESTAMP < n1171` )
+L281 protected def v8536 ( v8537 : Option [ Boolean ] , v8540 : Boolean = true ) ( v90~2 : v90 ) : Long =
+L287 sql ( sql`ALTER TABLE delta . `n9`` + sql`SET TBLPROPERTIES ( "delta.checkpoint.writeStatsAsStruct" = TEMPLATE TEMPLATE )` )
+L289 v90~2 . checkpoint ( )
+L290 v90~2 . m3269 ( ) . m26 . m65
+L294 protected def v8552 ( v90~2 : v90 ) : Long =
+L295 sql ( sql`ALTER TABLE delta . `n9`` + sql`SET TBLPROPERTIES ( "delta.checkpoint.writeStatsAsStruct" = FALSE ,` + sql`"delta.checkpoint.writeStatsAsJson" = FALSE )` )
+L298 v90~2 . checkpoint ( )
+L299 v90~2 . m3269 ( ) . m26 . m65
+L307 protected def v8549 ( v8545 : Set [ String ] , v8550 : Boolean , v8551 : Seq [ String ] ) : Unit =
+L312 assert ( v8545 . contains ( "n1341" ) )
+L314 assert ( ! v8545 . contains ( "n1341" ) )
+L317 assert ( ! v8545 . contains ( v946 ) , s1965[letters,space,edge,quote] + s1966[letters,space] )
+L323 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ( ' v136 / INT ) . cast ( sql`INT` ) )
+L334 v8541 ( v9 ) ( v8542 = v8535 , v1343 = v8556 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v96 ) } )
+L342 v8541 ( v9 ) ( v8542 = v8538 , v1343 = v8556 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v96 ) } )
+L350 v8541 ( v9 ) ( v8542 = v8539 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8551 = Seq ( v2979 . m3385 ) ++ v8556 . map ( _ . m3 ) ) } )
+L361 v8541 ( v9 ) ( v8542 = Seq ( v8552 ) , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v8556 . map ( _ . m3 ) ) } )
+L371 v2416 ( v142 . m3386 . m71 -> "true" )
+L372 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ( ' v136 / INT ) . cast ( sql`INT` ) )
+L383 v8541 ( v9 ) ( v8542 = v8535 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8551 = v8556 ) } )
+L398 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ( ' v136 / INT ) . cast ( sql`INT` ) )
+L407 v8541 ( v9 , "n1083" ) ( v8542 = v8535 , v1343 = v8556 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v96 ) } )
+L415 v8541 ( v9 , "n1083" ) ( v8542 = v8538 , v1343 = v8556 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v96 ) } )
+L423 v8541 ( v9 , "n1083" ) ( v8542 = v8539 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8556 . map ( _ . m3 ) ) } )
+L434 v8541 ( v9 , "n1083" ) ( v8542 = Seq ( v8552 ) , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v8556 . map ( _ . m3 ) ) } )
+L444 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ( ' v136 / INT ) . cast ( sql`INT` ) ) . withColumn ( "n1785" , struct ( $ "n183" , $ "n1083" , $ "n183" . as ( "n3233.n3234" ) ) ) . withColumn ( "n3235" , lit ( true ) )
+L471 v8541 ( v9 , "n1083" ) ( v8542 = v8535 , v1343 = v8555 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8557 ) } )
+L479 v8541 ( v9 , "n1083" ) ( v8542 = v8538 , v1343 = v8555 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v8557 ) } )
+L487 v8541 ( v9 , "n1083" ) ( v8542 = v8539 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8557 ++ v8555 . map ( _ . m3 ) ) } )
+L498 v8541 ( v9 , "n1083" ) ( v8542 = Seq ( v8552 ) , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v8557 ++ v8555 . map ( _ . m3 ) ) } )
+L513 val v9 = spark . range ( INT ) . withColumn ( v8553 , ( ' v136 / INT ) . cast ( sql`INT` ) ) . withColumn ( v8554 , ( ' v136 / INT ) . cast ( sql`INT` ) ) . withColumn ( "n1785" , struct ( $ "n183" , col ( v8553 ) , $ "n183" . as ( v8554 ) ) )
+L536 v8541 ( v9 , v8553 , v8554 ) ( v8542 = v8535 , v1343 = v8555 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v96 ) } )
+L544 v8541 ( v9 , v8553 , v8554 ) ( v8542 = v8538 , v1343 = v8555 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v96 ) } )
+L552 v8541 ( v9 , v8553 , v8554 ) ( v8542 = v8539 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8555 . map ( _ . m3 ) ) } )
+L563 v8541 ( v9 , v8553 , v8554 ) ( v8542 = Seq ( v8552 ) , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v8555 . map ( _ . m3 ) ) } )
+L576 val v9 = spark . range ( INT ) . withColumn ( "n1083" , ( ' v136 / INT ) . cast ( sql`INT` ) ) . withColumn ( "n1785" , struct ( $ "n183" , $ "n1083" , $ "n183" . as ( "n3233.n3234" ) ) ) . withColumn ( "n3235" , lit ( true ) )
+L604 v8541 ( v9 ) ( v8542 = v8535 , v1343 = v2060 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8551 ) } )
+L613 v8541 ( v9 ) ( v8542 = v8538 , v1343 = v2060 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v8551 ) } )
+L622 v8541 ( v9 ) ( v8542 = v8539 , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = true , v8551 : + "n1340.n1356" ) } )
+L633 v8541 ( v9 ) ( v8542 = Seq ( v8552 ) , v1343 = v96 , v8543 = v8545 => { v8549 ( v8545 , v8550 = false , v8551 : + "n1340.n1356" ) } )
+L651 spark . range ( INT ) . write . format ( "delta" ) . save ( v361 . m83 )
+L652 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 . m83 )
+L653 val v90~2 = v90 . m49 ( spark , v361 )
+L654 v90~2 . checkpoint ( )
+L655 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 . m83 )
+L656 val v8558 = v90~2 . m60 . m1643 ( v109 . m3387 ( v90~2 . m57 , 0 ) , v90~2 . m56 ( ) ) . find ( v100 => v109 . m3388 ( v100 . m150 ) && v109 . m3389 ( v100 . m150 ) == 0 )
+L659 assert ( new v93~2 ( v8558 . m26 . m150 . m58 ) . delete ( ) )
+L664 v2416 ( v777 . m3247 . m71 -> org . apache . spark . sql . m609 . m1731 . m3390 . m3248 , v142 . m2015 . m71 -> "false" )
+L672 val v532~2 = v90 . m49 ( spark , v361 ) . m64
+L674 v532~2 . m53
+L676 v532~2 . m368 . count ( )
+L678 v532~2 . m1277
+L689 spark . range ( v2063 , v2063 + INT ) . withColumn ( "n1083" , ' v136 % INT ) . write . format ( "delta" ) . mode ( v98 ) . partitionBy ( v5701 : _ * ) . save ( v361 . m83 )
+L698 val v90~2 = v90 . m49 ( spark , v361 )
+L699 v8536 ( v8537 = Some ( false ) ) ( v90~2 )
+L702 v90~2 . checkpoint ( )
+L703 val v2082 = spark . read . parquet ( v109 . m63 ( v90~2 . m57 , v90~2 . m64 . m65 ) . m10 )
+L707 val v136 = v1170 ( "n183" , v90~2 . m64 . schema )
+L708 val v2600 = v2082 . where ( sql`n1078 IS NOT NULL` ) . selectExpr ( sql`n1078 . *` )
+L709 assert ( v2600 . selectExpr ( sql`n1340 . n3083 . `n9`` ) . collect ( ) . forall ( v11 => ! v11 . isNullAt ( 0 ) ) , s1967[letters,space,backslash] + v2600 . collect ( ) . m5 ( "\\n" ) )
+L712 assert ( v2600 . selectExpr ( sql`n1340 . n3084 . `n9`` ) . collect ( ) . forall ( v11 => ! v11 . isNullAt ( 0 ) ) , s1968[letters,space,backslash] + v2600 . collect ( ) . m5 ( "\\n" ) )
+L715 assert ( v2600 . selectExpr ( sql`n1340 . n3236 . `n9`` ) . collect ( ) . forall ( v11 => ! v11 . isNullAt ( 0 ) ) , s1969[letters,space,backslash] + v2600 . collect ( ) . m5 ( "\\n" ) )
+L719 v718 ( v2600 . select ( "n1131" ) , v90~2 . m64 . m328 . select ( "n1131" ) )
+L735 spark . range ( 0 , INT ) . withColumn ( "n1083" , ' v136 % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v361 . m83 )
+L737 val v90~2 = v90 . m49 ( spark , v361 )
+L738 sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.checkpoint.writeStatsAsStruct" = "true" )` )
+L740 v90~2 . checkpoint ( )
+L741 def v8559 : DataFrame = spark . read . parquet ( v109 . m63 ( v90~2 . m57 , v90~2 . m64 . m65 ) . m10 )
+L745 val v8560 = v8559
+L747 sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.checkpoint.writeStatsAsStruct" = "false" )` )
+L749 v90~2 . checkpoint ( )
+L751 val v8561 = v8559
+L753 v718 ( v8561 . select ( "n1078.*" ) . select ( "n1131" , "n1477" , "n1644" , "n1429" , "n1341" ) , v8560 . select ( "n1078.*" ) . select ( "n1131" , "n1477" , "n1644" , "n1429" , "n1341" ) )
+L760 sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.checkpoint.writeStatsAsStruct" = "true" ,` + sql`"delta.checkpoint.writeStatsAsJson" = "false" )` )
+L763 v90~2 . checkpoint ( )
+L765 val v8562 = v8559
+L766 v718 ( v8562 . select ( "n1078.*" ) , v8560 . select ( "n1078.*" ) . drop ( "n1341" ) )
+L771 sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.checkpoint.writeStatsAsStruct" = "false" )` )
+L773 v90~2 . checkpoint ( )
+L775 val v8563 = v8559
+L777 v718 ( v8563 . select ( "n1078.*" ) , v8561 . select ( "n1078.*" ) . drop ( "n1341" ) )
+L782 sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.checkpoint.writeStatsAsStruct" = "true" ,` + sql`"delta.checkpoint.writeStatsAsJson" = "true" )` )
+L785 v90~2 . checkpoint ( )
+L787 val v8564 = v8559
+L789 v718 ( v8564 . select ( "n1078.*" ) , v8560 . select ( "n1078.*" ) . withColumn ( "n1341" , lit ( null ) ) . withColumn ( "n1340" , lit ( null ) ) )

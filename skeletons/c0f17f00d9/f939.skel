@@ -1,0 +1,48 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata}
+L26 import org.apache.spark.sql.delta.util.OTHER
+L34 import org.apache.spark.OTHER
+L35 import org.apache.spark.sql.{DataFrame,Row}
+L36 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L37 import org.apache.spark.sql.internal.OTHER
+L38 import org.apache.spark.sql.types.{StructField,StructType}
+L80 spark . read . parquet ( v1094 . m3270 . map ( _ . m150 . m10 ) : _ * ) . schema ( v1187~2 ) . m211 . m212 [ StructType ]
+L89 private def v11221 ( v1094 : v2951 , v90~2 : v90 , v122 : Metadata ) : DataFrame = v2951 ( v2952 = v1094 . m1402 , v2953 = v10971 ( v1094 . m1403 ) { case _ : Metadata => v122 } , v4284 = v1094 . m1437 , v308 = v1094 . m1404 ) . m2019 ( spark , v90~2 ) . m18 ( v1918 ( s3787[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` )
+L220 v10875 ( sql`n1542 n4299 n1333 n3246 ON n4205 n4210 AND n4300 n1333` , "n4301" , v4543 = v10883 ) ( v1718 = v1000 => v10878 ( v1000 , v1659 = v10884 - 1 ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) ) )
+L270 sql ( sql`ALTER TABLE n4302 RENAME COLUMN n127 TO n4303` )
+L280 v10875 ( sql`n1132 n1341 n4304 n186 n1196~2 n1316~2 ( n1333 - n183 - n4151 n1594 )` , "n4305" , v550 = s3788[letters,space] ) ( v1718 = v1000 => v10878 ( v1000 , v1659 = INT , v10879 = Seq ( sql`concat ( "n4306" , cast ( n183 AS STRING ) )` , sql`concat ( "n4307" , cast ( n183 AS STRING ) )` ) ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE SELECT concat ( "n4306" , cast ( n183 AS STRING ) ) , | concat ( "n4307" , cast ( n183 AS STRING ) ) FROM n1188 ( INT , INT )` . m32 ) ) )
+L298 def v11222 ( v1522~2 : Metadata ) : Seq [ String ] = v11221 ( v1094 , v90~2 , v1522~2 ) . select ( "n1078.n1341" ) . collect ( ) . map ( v11 => if ( v11 . isNullAt ( 0 ) ) "null" else v11 . getString ( 0 ) ) . m2
+L313 val v8687 = v11222 ( v90~2 . update ( ) . m53 )
+L314 assert ( v8687 . m23 && v8687 . forall ( _ . contains ( "n3083" ) ) )
+L315 assert ( v8687 . exists ( _ . contains ( "n4306" ) ) && v8687 . exists ( _ . contains ( "n4307" ) ) , s3789[letters,space,quote] )
+L323 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n4308 TO n4309` )
+L324 val v8688 = v11222 ( v90~2 . update ( ) . m53 )
+L325 assert ( v8688 . m34 == v8687 . m34 , s3790[letters,space] )
+L333 v11222 ( v90~2 . update ( ) . m53 )
+L341 v10875 ( sql`PARTITION n1110~2 n4304 n186 n1196~2 n1316~2 ( n1333 - n183 - n4151 n1594 )` , "n4310" , v550 = s3791[letters,space] , v2260 = Seq ( "n1485" , "n4311" ) ) ( v1718 = v1000 => v10878 ( v1000 , v1659 = INT , v10879 = Seq ( sql`cast ( n183 AS LONG )` , sql`concat ( "n4312" , cast ( n183 AS STRING ) )` , sql`concat ( "n4313" , cast ( n183 AS STRING ) )` ) ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE SELECT cast ( n183 AS LONG ) , | concat ( "n4312" , cast ( n183 AS STRING ) ) , | concat ( "n4313" , cast ( n183 AS STRING ) ) FROM n1188 ( INT , INT )` . m32 ) ) )
+L362 def v11223 ( v1522~2 : Metadata ) : Seq [ Map [ String , String ] ] = v11221 ( v1094 , v90~2 , v1522~2 ) . select ( "n1078.n1477" ) . collect ( ) . m2 . map ( v11 => if ( v11 . isNullAt ( 0 ) ) Map . empty [ String , String ] else v11 . getMap [ String , String ] ( 0 ) . m15 )
+L374 val v9020 = v11223 ( v90~2 . update ( ) . m53 )
+L375 assert ( v9020 . m23 && v9020 . forall ( v2410 => v2410 . m33 == INT && v2410 . values . forall ( _ != null ) ) )
+L376 val v11224 = v9020 . flatMap ( _ . values ) . m156
+L377 assert ( v11224 . exists ( _ . m20 ( "n4312" ) ) && v11224 . exists ( _ . m20 ( "n4313" ) ) , s3792[letters,space,quote] )
+L384 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n1485 TO n4314` )
+L385 val v6437 = v11223 ( v90~2 . update ( ) . m53 )
+L386 assert ( v6437 . sortBy ( _ . m10 ) == v9020 . sortBy ( _ . m10 ) , s3793[letters,space] )
+L394 v11223 ( v90~2 . update ( ) . m53 )
+L405 v10875 ( s3794[letters,space] , "n4315" , v4543 = v10883 , v550 = s3795[letters,space] ) ( v1718 = v1000 => { v10878 ( v1000 , v1659 = v10884 , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`cast ( INT + n183 AS INT )` ) ) v10885 ( v10886 ( v1000 ) , v5098 = false ) sql ( sql`ALTER TABLE TEMPLATE DROP n1196 n127` ) sql ( sql`ALTER TABLE TEMPLATE ADD COLUMN n127 INT` ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE , INT )` ) ) )
+L423 def v11222 ( v1094 : v2951 , v1522~2 : Metadata ) : Seq [ v983 ] = v11221 ( v1094 , v90~2 , v1522~2 ) . select ( "n1078.n1341" ) . collect ( ) . m2 . map ( v139 => v113 . m3299 . m544 ( Option ( v139 . getString ( 0 ) ) . m18 ( v1918 ( s3796[letters,space] ) ) ) )
+L435 val v11225 = v11222 ( v11226 , v11227 )
+L436 assert ( v11225 . m33 == v10884 , s3797[letters,space] )
+L437 v11225 . foreach {
+L452 val v5762 = v11222 ( v239 . m1544 , v122 )
+L453 val ( v11228 , v11229 ) = v5762 . partition ( _ . path ( "n3083" ) . path ( v11230 ) . m511 ( ) == v10884 )
+L469 v718 ( spark . table ( v239 . m1533 ) . where ( sql`n127 IS NULL` ) . select ( "n183" ) , ( 0 v807 v10884 ) . map ( Row ( _ ) ) )
+L472 v718 ( spark . table ( v239 . m1533 ) . where ( sql`n127 = INT` ) , Row ( v10884 , INT ) )
+L475 v10875 ( sql`n2209 n1542 n1895 AS n4316 n4317 , NOT n4318` , "n4319" , v550 = s3798[letters,space] , v2260 = Seq ( "n4257" , "n4320" ) ) ( v1718 = v1000 => v10878 ( v1000 , v1659 = INT , v10879 = Seq ( v11231 , v11232 , v11231 , v11232 ) ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE SELECT TEMPLATE , TEMPLATE , TEMPLATE , TEMPLATE | FROM n1188 ( INT , INT )` . m32 ) ) )
+L554 spark . read . schema ( v4824 ) . parquet ( v3714 ) . collect ( ) . m2
+L562 spark . createDataFrame ( v4809 . m166 , v11233 ) . coalesce ( 1 ) . write . parquet ( v11234 . m135 )
+L584 val v11235 = v2951 . m1446 ( spark , v90~2 , v11236 , v1094 . m1402 )
+L586 v10958 ( v11235 . m1437 , v1094 . m1437 )
+L595 v2951 . m1446 ( spark , v90~2 , v11236 , v1094 . m1402 )

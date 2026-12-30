@@ -1,0 +1,9 @@
+language scala
+L89 v52 ( sql`DROP n8 IF EXISTS TEMPLATE CASCADE` , s11[letters] )
+L90 v52 ( sql`CREATE n8 IF NOT EXISTS TEMPLATE` , s12[letters] )
+L108 v52 ( sql`DROP TABLE IF EXISTS TEMPLATE` , s13[letters] )
+L110 v52 ( sql`CREATE TABLE TEMPLATE USING TEMPLATE TEMPLATE TEMPLATE LOCATION s14[letters] SELECT * FROM `n9` . `n9` TEMPLATE` , s15[letters] , v13 = true )
+L117 val v69 = spark . sql ( sql`SELECT * FROM `n9` . `n9` TEMPLATE` ) . count ( )
+L119 val v70 = spark . table ( v65 ) . count ( )
+L120 assert ( v70 == v69 , s620[letters,space] )
+L126 v52 ( sql`SHOW TABLES` , v12 = true )

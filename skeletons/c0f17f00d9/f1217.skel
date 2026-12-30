@@ -1,0 +1,30 @@
+language java
+L46 import org.apache.spark.sql.OTHER.catalog.OTHER
+L60 private static final String v8707 = "n1176.n1177.n4473"
+L61 private static final String v12686 = "n1109~2.n1182.n1183"
+L62 private static final String v12687 = "n1184"
+L63 private static final String v12688 = sql`TBLPROPERTIES ( "n510~2" = "n1687~2" )`
+L67 private static final String v12689 = sql`TBLPROPERTIES ( "n5004" = "n5005" )`
+L117 sql ( sql`DROP TABLE IF EXISTS % n18` , v65 )
+L375 String v169 = "n5006" + v330
+L405 String v12690 = v12691 ? sql`PARTITIONED BY ( n1075 )` : ""
+L406 String v12692 = v12693 ? sql`CLUSTER BY ( n1075 )` : ""
+L407 sql ( sql`CREATE TABLE % n18 ( n1075 STRING , n1076 STRING ) USING DELTA % n18 % n18 % n18` , v65 , v12689 , v12690 , v12692 )
+L410 sql ( sql`INSERT INTO % n18 VALUES ( "n5007" , "n5008" )` , v65 )
+L429 sql ( sql`INSERT INTO % n18 SELECT INT , "n1099"` , v65 )
+L454 String v169 = "n5009"
+L456 String v65 = v12694 . catalogName ( ) + "." + v12694 . m4009 ( ) + "." + v169
+L459 v12635 ( ( ) -> sql ( sql`CREATE TABLE % n18 ( n1104 STRING ) USING PARQUET % n18` , v65 , v12688 ) ) . m3999 ( s5065[letters,space] )
+L467 v12635 ( ( ) -> sql ( sql`CREATE TABLE % n18 ( n1104 STRING ) USING DELTA TBLPROPERTIES ( s651[letters,percent] = "n3877" )` , v65 , v12686 ) ) . m3999 ( String . format ( s5066[letters,space,quote,percent] , v12686 ) )
+L476 v12635 ( ( ) -> sql ( sql`CREATE TABLE % n18 ( n1104 STRING ) USING DELTA` + sql`TBLPROPERTIES ( s651[letters,percent] = s651[letters,percent] , s651[letters,percent] = "n5010" )` , v65 , v12686 , v12687 , v8707 ) ) . m3999 ( v8707 )
+L485 v12635 ( ( ) -> sql ( sql`CREATE TABLE % n18 ( n1104 STRING ) USING DELTA TBLPROPERTIES ( s651[letters,percent] = "false" )` , v65 , v2405 . m2389 ) ) . m3999 ( "n3459~2" )
+L530 String v169 = "n5011" + v330
+L556 sql ( sql`INSERT INTO % n18 SELECT INT , "n1099"` , v65 )
+L583 sql ( sql`INSERT INTO % n18 VALUES ( INT , "n127" )` , v65 )
+L615 v12631 ( sql ( sql`SELECT count ( * ) FROM % n18` , v65 ) ) . m3997 ( v139 ( v12695 ? s663[digits] : s702[digits] ) )
+L632 v3444 ( "n5012" , v88 , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES (` + sql`cast ( 1 AS TINYINT ) , cast ( INT AS SMALLINT ) , INT , INT ,` + sql`FLOAT , FLOAT , FLOAT ,` + sql`"n1674" , "n5013" , "n5014" , n184~2 "n5015" ,` + sql`TRUE ,` + sql`DATE s5067[digits] , TIMESTAMP s5068[digits,space] ,` + sql`TIMESTAMP_NTZ s5068[digits,space] )` , v169 ) ; v12696 ( v2625 , v169 , List . m91 ( "n5016" , "n5017" , "n5018" , "n5019" , "n5020" , "n5021" , "n5022" , "n5023" , "n5024" , "n5025" , "n5026" , "n5027" , "n5028" , "n5029" , "n5030" ) , Map . m91 ( "n1109~2.n1182.n1526" , "n1184" ) , null , null ) ; List < List < String > > v41 = sql ( sql`SELECT * FROM % n18` , v169 ) ; v12631 ( v41 ) . m4010 ( 1 ) ; List < String > v139 = v41 . get ( 0 ) ; v12631 ( v139 . get ( 0 ) ) . m3995 ( s663[digits] ) ; v12631 ( v139 . get ( 1 ) ) . m3995 ( s690[digits] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s677[digits] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s703[digits] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s5069[digits] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s5070[digits] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s2108[digits] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( "n1674" ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s5071[letters,edge] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( "n5014" ) ; v12631 ( v139 . get ( INT ) ) . m20 ( s5072[letters] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( "true" ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s5067[digits] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s5073[digits,space] ) ; v12631 ( v139 . get ( INT ) ) . m3995 ( s5074[digits,letters] ) ; } )
+L709 v3444 ( "n5031" , v88 , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 , array ( 1 , INT , INT ) ,` + sql`map ( "n1269" , INT , "n1270" , INT ) ,` + sql`struct ( INT , "n1674" ) )` , v169 ) ; v12696 ( v2625 , v169 , List . m91 ( "n183" , "n3271" , "n3826" , "n3827" ) , Map . m91 ( ) , null , null ) ; v3951 ( v169 , List . m91 ( List . m91 ( s663[digits] , sql`n5032 ( 1 , INT , INT )` , sql`map ( n1269 -> INT , n1270 -> INT )` , s5075[digits,letters] ) ) ) ; } )
+L740 v3444 ( "n5033" , s5076[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 , "n1420~2" , "n1668" )` , v169 ) ; sql ( sql`INSERT INTO % n18 VALUES ( INT , "n1342~2" , NULL )` , v169 ) ; v3951 ( v169 , List . m91 ( List . m91 ( s663[digits] , "n1420~2" , "n1668" ) , List . m91 ( s786[digits] , "n1342~2" , "null" ) ) ) ; v12696 ( v2625 , v169 , List . m91 ( "n183" , "n1104" , "n5034" ) , Map . m91 ( ) , null , null ) ; v2721~2 . m4011 ( ( ) -> sql ( sql`INSERT INTO % n18 VALUES ( NULL , "n1802" , "n1140" )` , v169 ) ) . m47 ( v1604~2 . class ) ; } )
+L813 v12631 ( v1567 ) . isNotNull ( )
+L919 List < List < String > > v138 = sql ( sql`DESC n3178 % n18` , v65 )
+L954 List < String > v12697 = sql ( sql`DESCRIBE n1149 % n18` , v65 ) . get ( 0 )

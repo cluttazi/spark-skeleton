@@ -1,0 +1,61 @@
+language PY
+L26 import DataFrame
+L28 import m908
+L31 class u269(m908):
+L33   def u107(v1542):
+L36     v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L37     v9.write.format("delta").save(v1542.m909)
+L38     v9.write.mode("overwrite").format("delta").save(v1542.m909)
+L40   def u158(v1542):
+L41     v1542.m890.sql(sql`SET "spark.databricks.delta.retentionDurationCheck.enabled" = "false"`)
+L42     try:
+L43       v1699 = v1542.m890.sql((sql`VACUUM s651[letters,percent] RETAIN 0 HOURS` % v1542.m909)).collect()
+L47     finally:
+L47       v1542.m890.sql(sql`SET "spark.databricks.delta.retentionDurationCheck.enabled" = "true"`)
+L49   def u265(v1542):
+L50     v1542.m929(len(v1542.m890.sql((sql`DESC HISTORY delta . `n1114`` % v1542.m909)).collect()), 0)
+L53   def u188(v1542):
+L56     v1700 = v171.m76.join(v1701, "n1703")
+L58     v1542.m890.range(INT).repartition(v1659).write.format("delta").save(v1700)
+L61     v1542.m890.sql(sql`GENERATE n1146 FOR TABLE delta . `n1297``.format(v1700))
+L76   def u266(v1542):
+L77     v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L80     v1702 = v171.m76.join(v1703, "n1704")
+L81     v1704 = v171.m76.join(v1705, "n1705")
+L83     v9.write.format("parquet").save(v1702)
+L84     v1542.m890.sql(((sql`CONVERT TO DELTA n1315~2 . `` + v1702) + sql```))
+L90     v9.write.partitionBy("n1142").format("parquet").save(v1704)
+L91     v1542.m890.sql(((sql`CONVERT TO DELTA n1315~2 . `` + v1704) + sql`` PARTITIONED BY ( n1142 INT )`))
+L99   def u268(v1542):
+L100     v165 = "n1676~2"
+L101     v1706 = "n1706"
+L102     with COND:
+L103       def u267():
+L104         return v1542.m890.sql(fstring(sql`SELECT * FROM TEMPLATE`, v165))
+L106       v1542.m890.sql(fstring(sql`DROP TABLE IF EXISTS TEMPLATE`, v165))
+L107       v1542.m890.sql(fstring(sql`DROP TABLE IF EXISTS TEMPLATE n1707`, v165))
+L108       v1542.m890.sql(fstring(sql`DROP TABLE IF EXISTS TEMPLATE`, v1706))
+L110       v1542.m890.sql(fstring(sql`CREATE TABLE TEMPLATE ( n186 LONG , n1099 STRING NOT NULL ) USING DELTA`, v165))
+L112       v1542.m890.sql(fstring(sql`CREATE TABLE TEMPLATE n1707 ( n186 LONG , n1099 STRING NOT NULL ) USING DELTA PARTITIONED BY ( n186 )`, v165))
+L117       v1542.u183(v1542.m890.sql(fstring(sql`DESCRIBE TABLE TEMPLATE`, v165)).select("n852", "n1653"), v1707, k10=[sql`n852`, sql`n1653`])
+L124       v1542.u183(v1542.m890.sql(fstring(sql`DESCRIBE TABLE TEMPLATE n1707`, v165)).select("n852", "n1653"), v1708, k10=[sql`n852`, sql`n1653`])
+L129       v1542.m890.sql(fstring(sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 n186 LONG AFTER n1099`, v165))
+L132       v1542.m890.sql(fstring(sql`ALTER TABLE TEMPLATE ALTER COLUMN n1099 DROP NOT NULL`, v165))
+L135       v1542.m890.sql(fstring(sql`ALTER TABLE TEMPLATE ADD COLUMNS ( n184 LONG )`, v165))
+L138       v1542.m890.sql(fstring(sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "n1190" = "n1187" )`, v165))
+L139       v1542.u183(v1542.m890.sql(fstring(sql`SHOW TBLPROPERTIES TEMPLATE`, v165)), [("n1190", "n1187"), ("delta.minReaderVersion", s663[digits]), ("delta.minWriterVersion", s786[digits])])
+L144       v1542.m890.sql(fstring(sql`ALTER TABLE TEMPLATE UNSET TBLPROPERTIES ( "n1190" )`, v165))
+L145       v1542.u183(v1542.m890.sql(fstring(sql`SHOW TBLPROPERTIES TEMPLATE`, v165)), [("delta.minReaderVersion", s663[digits]), ("delta.minWriterVersion", s786[digits])])
+L149       v1542.m890.sql(fstring(sql`ALTER TABLE TEMPLATE RENAME TO TEMPLATE`, v165, v1706))
+L150       v1542.m861(v1542.m890.sql(fstring(sql`SELECT * FROM TEMPLATE`, v1706)).count(), 0)
+L152       v1709 = v171.m76.join(v1710.m930(), v1706)
+L153       v1542.m890.createDataFrame([("", 0, 0)], [sql`n1099`, sql`n186`, sql`n184`]).write.format("delta").save(v1709)
+L156       v1542.m890.sql(fstring(sql`ALTER TABLE TEMPLATE SET n1148 s14[letters]`, v1706, v1709))
+L157       v1542.m861(v1542.m890.sql(fstring(sql`SELECT * FROM TEMPLATE`, v1706)).count(), 1)
+L159   def u183(v1542, v9: DataFrame, v1224, v88):
+L162     if COND:
+L163       v1542.m861(v9.count(), 0)
+L166     v1542.m861(v9.count(), v1692.count())
+L167     v1542.m861(len(v9.columns), len(v1692.columns))
+L168     v1542.m861([], v9.subtract(v1692).take(1))
+L169     v1542.m861([], v1692.subtract(v9).take(1))

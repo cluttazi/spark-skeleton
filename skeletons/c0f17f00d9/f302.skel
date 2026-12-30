@@ -1,0 +1,52 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.stats.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.SparkConf
+L25 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L41 protected def v2704 ( v2 : SparkConf ) : SparkConf = v2
+L43 abstract override protected def v82 : SparkConf = v2704 ( super . m45 . set ( v142 . m1215 . m71 , "STRICT" ) )
+L55 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1142 STRING ) USING TEMPLATE TEMPLATE` )
+L56 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" ) , ( INT , "n127" )` )
+L67 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1083 LONG , n1252 INT ) USING TEMPLATE` + sql`PARTITIONED BY ( n1083 ) TEMPLATE` )
+L70 sql ( sql`INSERT INTO TEMPLATE n1110` + sql`( 1 , INT , INT ) , ( INT , INT , INT ) , ( INT , INT , INT )` )
+L80 sql ( sql`DESCRIBE n1149 TEMPLATE` ) . selectExpr ( sql`cast ( n1951 AS BIGINT )` ) . head ( ) . getLong ( 0 )
+L95 protected def v2705 [ v185~2 ] ( v1913 : => DataFrame , v239 : String ) ( v2417 : v1879~2 => v185~2 ) : v185~2 =
+L98 val v9 = v1913
+L99 val v1556 = v9 . queryExecution . m612
+L100 val v2660 = v1556 . collect {
+L105 assert ( v2660 . m24 == 1 , s1380[digits,letters,space,edge] + s1381[letters,backslash] )
+L109 v2417 ( v2660 . head . m1308 ( ) )
+L112 private def v2706 ( v1913 : => DataFrame , v239 : String ) : Seq [ Boolean ] =
+L115 v2705 ( v1913 , v239 )
+L120 protected def v2707 ( v1913 : => DataFrame , v239 : String ) : Unit =
+L123 val v2708 = v2706 ( v1913 , v239 )
+L124 assert ( v2708 . contains ( true ) , s1382[letters,space] )
+L129 protected def v2709 ( v1913 : => DataFrame , v239 : String ) : Unit =
+L132 val v2708 = v2706 ( v1913 , v239 )
+L133 assert ( v2708 . contains ( true ) && v2708 . contains ( false ) , s1383[letters,space] )
+L138 protected def v2710 ( v1913 : => DataFrame , v239 : String ) : Unit =
+L141 val v2708 = v2706 ( v1913 , v239 )
+L142 assert ( v2708 . m23 && v2708 . forall ( v2711 ) , s1384[letters,space] )
+L147 protected def v2686 ( v9 : DataFrame , v239 : String ) : Unit = v2653 ( v9 , v239 )
+L150 protected def v2712 ( v9 : DataFrame , v217 : Int , v239 : String ) : Unit = v2655 ( v9 , v217 , v239 )
+L156 protected def v2713 ( v9 : DataFrame , v2658 : Int , v239 : String ) : Seq [ Seq [ String ] ] = v2657 ( v9 , v2658 , v239 )
+L162 protected def v2714 ( v9 : DataFrame , v217 : Int , v239 : String ) : Unit = v2659 ( v9 , v217 , v239 )
+L168 protected def v2715 ( v9 : DataFrame , v239 : String ) : Unit = v2661 ( v9 , v239 )
+L171 protected def v2716 ( v9 : DataFrame , v239 : String ) : Unit = v2662 ( v9 , v239 )
+L177 protected def v2717 ( v9 : DataFrame , v217 : Int , v239 : String ) : Unit =
+L185 protected def v2413 ( v183 : DataFrame , v2414 : String ) : ( Seq [ Row ] , v2718 ) =
+L188 val v1913 = v183 . writeStream . format ( "memory" ) . queryName ( v2414 ) . outputMode ( "append" ) . start ( )
+L194 v1913 . processAllAvailable ( )
+L196 val v2719 = v1913 . m313 . m352 ( "n1952" ) . m353 ( v1913 )
+L197 val v2720 = v2719 . m313 . m352 ( "n1953" ) . m353 ( v2719 ) . m212 [ v2718 ]
+L201 ( spark . table ( v2414 ) . collect ( ) . m2 , v2720 )
+L203 v1913 . stop ( )
+L207 protected def v2695 ( v239 : String ) ( v1913 : => DataFrame ) ( v2721 : DataFrame => Unit ) : Unit =
+L210 val v9 = v1913
+L211 v2721 ( v9 )
+L212 v2686 ( v9 , v239 )

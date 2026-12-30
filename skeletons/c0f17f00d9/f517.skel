@@ -1,0 +1,85 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L26 import org.apache.spark.sql.{Dataset,SparkSession}
+L27 import org.apache.spark.sql.OTHER.catalog.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.parquet.{OTHER,OTHER}
+L29 import org.apache.spark.sql.functions.col
+L30 import org.apache.spark.sql.types.StructType
+L31 import org.apache.spark.util.OTHER
+L34 class v6636 ( spark : SparkSession , override val v534 : String , v494 : StructType , v6637 : v6637~2 , v5597 : v3072 )
+L42 protected def v6638 ( ) : Dataset [ v517 ] =
+L43 val v2 = spark . sparkContext . broadcast ( v5597 )
+L44 v1998 . m2661 ( spark , Seq ( v534 ) , v2 , v3363 . m2797 ) . where ( sql`! n2362` )
+L50 private var v6639 : Option [ Dataset [ v517 ] ] = None
+L52 override lazy val v505 : Dataset [ v498 ] =
+L53 import org.apache.spark.sql.delta.implicits.star
+L55 val v2 = spark . sparkContext . broadcast ( v5597 )
+L61 val v6640 = v6638 ( )
+L62 val v6641 = if ( spark . sessionState . conf . getConf ( v142 . m2798 ) )
+L66 val v6642 = v6640 . cache ( )
+L67 v6639 = Some ( v6642 )
+L68 v6642 . repartitionByRange ( spark . sparkContext . defaultParallelism , col ( "n1131" ) ) . sortWithinPartitions ( col ( "n1131" ) )
+L72 v6640
+L74 val v25~2 = v6641 . mapPartitions {
+L79 val v6643 = v1998 . m2614 ( v2 . m724 . m724 , v4365 . map ( _ . m2108 ) , v6644 . m2799 )
+L81 val v6645 = new v4541 ( v2 . m724 . m724 )
+L82 v6643 . map {
+L84 val v88 = v3114 . m2040 ( v4542 , v6645 )
+L85 v498 ( v278~2 , None , Some ( v88 . m2800 ) )
+L88 v25~2 . cache ( )
+L89 v25~2
+L93 v6646 ( v534 , "n1109~2.n2252.n2385" )
+L96 Some ( v3363 . m2801 ( spark , v494 , v505 ) )
+L100 override def v5595 ( ) : Unit =
+L102 v505 . unpersist ( )
+L104 v6639 . foreach ( _ . unpersist ( ) )
+L110 class v6647 ( spark : SparkSession , override val v534 : String , v446 : v446~2 , v494 : StructType , v6637 : v6637~2 , v5597 : v3072 )
+L119 private val v6648 = spark . sessionState . conf . getConf ( v142 . m2802 )
+L126 Seq ( v534 -> Map . empty [ String , String ] )
+L128 val v3413 = spark . sessionState . catalog . listPartitions ( v446 . m304 )
+L129 v3413 . map {
+L135 v534 . m315 ( "/" ) + "/" + v6649
+L142 protected def v6638 ( ) : Dataset [ v517 ] =
+L147 v3363 . m2803 ( spark , v534 , v6650 . map ( _ . m3 ) , v5597 )
+L150 override lazy val v505 : Dataset [ v498 ] =
+L151 import org.apache.spark.sql.delta.implicits.star
+L154 val v2 = spark . sparkContext . broadcast ( v5597 )
+L155 val v6651 = ! v6648
+L159 val v25~2 = v6638 ( ) . mapPartitions {
+L161 if ( v6651 )
+L163 val v6643 = v1998 . m2614 ( v2 . m724 . m724 , v4365 . map ( _ . m2108 ) , v6644 . m2799 )
+L167 val v6645 = new v4541 ( v2 . m724 . m724 )
+L168 v6643 . map {
+L169 val v88 = v3114 . m2040 ( v4542 , v6645 )
+L171 v498 ( v278~2 , v6652 . get ( v4542 . m2615 . m605 . m10 ) , Some ( v88 . m2800 ) )
+L187 v25~2 . cache ( )
+L188 v25~2
+L192 if ( v6648 )
+L193 Some ( v446 . schema )
+L195 v6646 ( v534 , "n1109~2.n2252.n2385" )
+L196 Some ( v3363 . m2801 ( spark , v494 , v505 ) )
+L201 override def v5595 ( ) : Unit = v505 . unpersist ( )
+L205 class v6653 ( spark : SparkSession , override val v534 : String , v494 : StructType , v6637 : v6637~2 , v5597 : v3072 )
+L213 val v745 = v2800 ( spark , new v91 ( v534 ) , Map . empty , None )
+L215 protected def v6638 ( ) : Dataset [ v517 ] =
+L216 import org.apache.spark.sql.delta.implicits.star
+L218 val v200 = spark . sparkContext . parallelize ( v745 . m328 ( ) ) . mapPartitions {
+L221 spark . createDataset ( v200 )
+L224 override lazy val v505 : Dataset [ v498 ] =
+L225 import org.apache.spark.sql.delta.implicits.star
+L227 val v2 = spark . sparkContext . broadcast ( v5597 )
+L230 val v25~2 = v6638 ( ) . mapPartitions {
+L235 val v6643 = v1998 . m2614 ( v2 . m724 . m724 , v4365 . map ( _ . m2108 ) , v6644 . m2799 )
+L237 val v6645 = new v4541 ( v2 . m724 . m724 )
+L238 v6643 . map {
+L240 val v88 = v3114 . m2040 ( v4542 , v6645 )
+L241 v498 ( v278~2 , None , Some ( v88 . m2800 ) )
+L244 v25~2 . cache ( )
+L245 v25~2
+L249 v6646 ( v534 , "n1109~2.n2252.n2385" )
+L250 Some ( v3363 . m2801 ( spark , v494 , v505 ) )
+L254 override def v5595 ( ) : Unit = v505 . unpersist ( )

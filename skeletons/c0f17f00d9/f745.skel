@@ -1,0 +1,104 @@
+language scala
+L21 import org.apache.spark.sql.delta.catalog.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.SparkConf
+L27 import org.apache.spark.sql.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER
+L37 override def v82 : SparkConf = super . m45 . set ( "spark.sql.catalog.OTHER" , v778 [ v8324 ] . m66 )
+L57 val v1556 = spark . sql ( v10 ) . queryExecution . m367
+L58 val v446 = v1556 match
+L60 v1676 . m3352 ( v1676 . m1176 , "n3144" ) . m1212
+L62 v165 . m1212
+L64 v1676 . m1212
+L66 v1676 . m324 . m1212
+L68 v1676 . m1212
+L70 v1676 . m1578 . m1212
+L72 v165 . m1212
+L74 v165 . m1212
+L76 v1676 . m1212
+L80 assert ( v446 . m23 )
+L87 sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT , n1101 INT ) USING DELTA PARTITIONED BY ( n1100 )` )
+L89 v8325 ( sql`DESCRIBE n1149 TEMPLATE` )
+L90 v8325 ( sql`DESCRIBE HISTORY TEMPLATE` )
+L93 v8325 ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "n186" = "n1099" )` )
+L94 v8325 ( sql`ALTER TABLE TEMPLATE UNSET TBLPROPERTIES ( "n186" )` )
+L97 v8325 ( sql`INSERT INTO TEMPLATE VALUES ( 1 , 1 )` )
+L100 sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT , n1101 INT ) USING DELTA PARTITIONED BY ( n1100 )` )
+L101 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , 1 )` )
+L102 v8325 ( sql`MERGE INTO TEMPLATE USING TEMPLATE` + sql`ON TEMPLATE . n1100 = TEMPLATE . n1100 WHEN MATCHED THEN DELETE` )
+L106 v8325 ( sql`UPDATE TEMPLATE SET n1100 = INT WHERE TRUE` )
+L109 v8325 ( sql`DELETE FROM TEMPLATE WHERE TRUE` )
+L112 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , 1 )` )
+L113 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , 1 )` )
+L114 v8325 ( sql`OPTIMIZE TEMPLATE` )
+L117 v8325 ( sql`VACUUM TEMPLATE` )
+L121 v1117 ( sql`DESC n1149 n186 DELTA TABLE FROM n3145` )
+L124 val v8324~2 = spark . sessionState . m321 . catalog ( "n3144" ) . m212 [ v8324 ]
+L126 val v92 = v8324~2 . m131 ( v169 )
+L128 sql ( sql`CREATE TABLE TEMPLATE ( n183 BIGINT ) USING DELTA` )
+L132 sql ( sql`INSERT INTO delta . `n9` VALUES ( 0 )` )
+L135 v8326 ( sql ( sql`DESC n1149 TEMPLATE` ) , Seq ( "n1109~2" , 1 ) , Seq ( "n1314" , "n1951" ) )
+L140 v8326 ( sql ( sql`DESC n1149 n3144 . n1180 . TEMPLATE` ) , Seq ( "n1109~2" , 1 ) , Seq ( "n1314" , "n1951" ) )
+L145 v8326 ( sql ( sql`DESC n1149 delta . `n9`` ) , Seq ( "n1109~2" , 1 ) , Seq ( "n1314" , "n1951" ) )
+L151 v8326 ( sql ( sql`DESC n1149 n3144 . n1180 . TEMPLATE` ) , Seq ( "n1109~2" , 1 ) , Seq ( "n1314" , "n1951" ) )
+L159 val v8324~2 = spark . sessionState . m321 . catalog ( "n3144" ) . m212 [ v8324 ]
+L162 val v92 = v8324~2 . m131 ( v169 )
+L165 sql ( sql`CREATE TABLE TEMPLATE ( n183 BIGINT ) USING DELTA` )
+L169 sql ( sql`INSERT INTO delta . `n9` VALUES ( 0 )` )
+L170 sql ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` )
+L172 sql ( sql`RESTORE TABLE n3144 . n1180 . TEMPLATE VERSION AS OF 1` )
+L173 v718 ( spark . table ( s1874[letters] ) , spark . range ( 1 ) . toDF ( ) )
+L176 sql ( sql`RESTORE TABLE TEMPLATE VERSION AS OF 0` )
+L177 v718 ( spark . table ( v169 ) , v96 )
+L178 sql ( sql`RESTORE TABLE TEMPLATE VERSION AS OF 1` )
+L179 v718 ( spark . table ( v169 ) , spark . range ( 1 ) . toDF ( ) )
+L181 sql ( sql`RESTORE TABLE n3144 . n1180 . TEMPLATE VERSION AS OF INT` )
+L182 v718 ( spark . table ( v169 ) , spark . range ( INT ) . toDF ( ) )
+L184 sql ( sql`RESTORE TABLE delta . `n9` VERSION AS OF 1` )
+L185 v718 ( spark . table ( v169 ) , spark . range ( 1 ) . toDF ( ) )
+L195 val v8324~2 = spark . sessionState . m321 . catalog ( "n3144" ) . m212 [ v8324 ]
+L197 val v92 = v8324~2 . m131 ( v2282 )
+L200 sql ( sql`CREATE TABLE TEMPLATE ( n183 BIGINT ) USING DELTA` )
+L204 sql ( sql`INSERT INTO delta . `n9` VALUES ( 0 )` )
+L205 sql ( sql`INSERT INTO delta . `n9` VALUES ( 1 )` )
+L208 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE n3144 . n1180 . TEMPLATE VERSION AS OF 1` )
+L209 v718 ( spark . table ( v8327 ) , spark . range ( 1 ) . toDF ( ) )
+L222 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L223 v718 ( spark . table ( v8328 ) , spark . range ( INT ) . toDF ( ) )
+L225 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE n3144 . n1180 . TEMPLATE VERSION AS OF 1` )
+L226 v718 ( spark . table ( v8329 ) , spark . range ( 1 ) . toDF ( ) )
+L228 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE delta . `n9` VERSION AS OF 1` )
+L229 v718 ( spark . table ( v8330 ) , spark . range ( 1 ) . toDF ( ) )
+L235 v1117 ( sql`DESCRIBE HISTORY n186 DELTA TABLE FROM n3145` )
+L239 val v8324~2 = spark . sessionState . m321 . catalog ( "n3144" ) . m212 [ v8324 ]
+L241 val v92 = v8324~2 . m131 ( v169 )
+L242 sql ( sql`CREATE TABLE TEMPLATE ( n3146 BIGINT ) USING DELTA` )
+L245 sql ( sql`INSERT INTO delta . `n9` VALUES ( 0 )` )
+L249 var v51 = sql ( sql`DESCRIBE HISTORY TEMPLATE` ) . collect ( )
+L251 assert ( v51 ( 0 ) . getAs [ Long ] ( "n1301" ) == 1 )
+L253 v51 = sql ( sql`DESCRIBE HISTORY n3144 . n1180 . TEMPLATE` ) . collect ( )
+L255 assert ( v51 ( 0 ) . getAs [ Long ] ( "n1301" ) == 1 )
+L257 sql ( sql`DESC n1149 delta . `n9`` ) . collect ( )
+L259 assert ( v51 ( 0 ) . getAs [ Long ] ( "n1301" ) == 1 )
+L262 v51 = sql ( sql`DESCRIBE HISTORY n3144 . n1180 . TEMPLATE` ) . collect ( )
+L264 assert ( v51 ( 0 ) . getAs [ Long ] ( "n1301" ) == 1 )
+L268 v1117 ( sql`SELECT TABLE n1810~3 FROM n3145` )
+L273 sql ( sql`CREATE TABLE TEMPLATE ( n183 BIGINT , n18 STRING ) USING DELTA` + sql`TBLPROPERTIES ( "delta.enableChangeDataFeed" = TRUE )` )
+L275 sql ( sql`INSERT INTO TEMPLATE VALUES ( 0 , "n186" )` )
+L276 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n1099" )` )
+L280 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L283 val v138 = sql ( sql`SELECT * FROM n1824 ( s14[letters] , 1 )` ) . collect ( )
+L291 spark . sessionState . m321 . m3255 ( )
+L295 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 . m83 )
+L296 sql ( sql`CREATE TABLE n17 ( n183 LONG ) USING DELTA LOCATION s14[letters]` )
+L297 val v185 = spark . sessionState . m321 . m322 . m212 [ v2405 ] . m309 ( v657 . m91 ( Array ( "n1180" ) , "n17" ) ) . m212 [ v1797 ]
+L299 assert ( v185 . m194 . options ( "n1664.n3147" ) == "n1684" )
+L307 spark . sessionState . m321 . m3255 ( )
+L311 sql ( sql`CREATE TABLE n17 ( n183 LONG ) USING DELTA TBLPROPERTIES ( n3148 = s14[letters] )` )
+L312 val v185 = spark . sessionState . m321 . m322 . m212 [ v2405 ] . m309 ( v657 . m91 ( Array ( "n1180" ) , "n17" ) )
+L315 assert ( ! v185 . properties ( ) . containsKey ( v2405 . m2344 ) )

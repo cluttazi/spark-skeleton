@@ -1,0 +1,9 @@
+language scala
+L23 import org.apache.spark.sql.SparkSession
+L52 val v199 = SparkSession . builder ( ) . appName ( s654[letters] ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "n1153.n1154.n1155" , s655[letters] ) . config ( "spark.sql.catalogImplementation" , "hive" ) . getOrCreate ( )
+L62 v199 . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L63 v199 . sql ( sql`CREATE TABLE `n9` | ( n183 INT , n1156 TIMESTAMP , n1157 ARRAY < INT > , n1158 MAP < INT , INT > ) | USING DELTA` . m32 )
+L67 v199 . sql ( sql`| INSERT INTO `n9` ( n183 , n1156 , n1157 , n1158 ) | VALUES ( INT , s656[digits,space] , array ( INT , INT , INT , INT ) , map ( INT , INT , INT , INT ) )` . m32 )
+L71 v199 . sql ( sql`REORG TABLE `n9` APPLY ( n1159 n1160 | ( n1161 = INT ) )` . m32 )
+L75 val v207 = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( s657[letters] ) . config ( "spark.sql.extensions" , "n1162.n1163.n1164.n1165.n1166.n1167" ) . config ( "spark.sql.catalog.spark_catalog" , "n1162.n1163.n1164.n1165.n1168" ) . config ( "n1153.n1154.n1155" , s655[letters] ) . config ( "spark.sql.catalogImplementation" , "hive" ) . getOrCreate ( )
+L85 v207 . sql ( sql`SELECT * FROM TEMPLATE` ) . show ( )

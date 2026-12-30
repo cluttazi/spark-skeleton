@@ -1,0 +1,25 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.util.OTHER
+L26 import org.apache.spark.sql.OTHER
+L27 import org.apache.spark.sql.OTHER.expressions.OTHER
+L28 import org.apache.spark.sql.OTHER.util.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.sql.types.{StringType,StructField,StructType}
+L92 assert ( spark . emptyDataset [ v4795 ] . schema . fieldNames . m2 == Seq ( "n2199" , "n1148~2" , "n4338" , "n2197" , "n2205" , "n4339" , "n1657" , "n4340" , "n2204" , "n1411" , "n4204" , "n4264" , "n2208" , "n4341" , "n4342" , "n1429" ) )
+L311 spark . createDataset ( v4840 ) . write . parquet ( v91~2 )
+L312 val v2474 = spark . read . parquet ( v91~2 ) . as [ v4795 ] . collect ( )
+L313 assert ( v2474 . m156 == v4840 . m156 )
+L337 spark . createDataset ( Seq ( v429 ) ) . write . parquet ( v91~2 )
+L338 val v2474 = spark . read . parquet ( v91~2 ) . as [ v4795 ] . collect ( )
+L339 assert ( v2474 . m24 == 1 )
+L340 val v11 = v2474 . head
+L341 assert ( v11 . m3750 . exists ( _ . m3351 ( v11329 ) ) , s3839[letters,space] )
+L342 assert ( v11 . m2122 . m3747 . exists ( _ . m3351 ( v11330 ) ) , s3840[letters,space] )
+L344 assert ( v11 . m2122 . m3748 . exists ( _ . m3351 ( v11331 ) ) , s3841[letters,space] )
+L346 assert ( v11 . m2200 . flatMap ( _ . m3749 ) . exists ( _ . m3351 ( v11332 ) ) , s3842[letters,space] )
+L590 spark . createDataset ( Seq ( v429 ) ) . write . parquet ( v91~2 )
+L591 val v2474 = spark . read . parquet ( v91~2 ) . as [ v4795 ] . collect ( )
+L592 assert ( v2474 . m24 == 1 )
+L593 assert ( v2474 . head . m1296 . contains ( v11333 ) , s3843[letters,space] )

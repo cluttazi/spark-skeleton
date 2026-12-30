@@ -1,0 +1,15 @@
+language scala
+L45 import org.apache.spark.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L48 import org.apache.spark.util.OTHER
+L64 protected def v718 ( v9 : => DataFrame , v1224 : Seq [ Row ] ) : Unit =
+L66 val v739~2 = try v9 catch
+L81 v2244 ( v739~2 , v1224 ) match
+L91 protected def v8008 ( v9 : DataFrame ) : Boolean =
+L92 v9 match
+L93 case v9 : v8009 . DataFrame =>
+L94 v9 . m699~2 . m1840 {
+L112 private def v2244 ( v9 : DataFrame , v1224 : Seq [ Row ] ) : Option [ String ] =
+L115 val v2245 = try v9 . collect ( ) . m2 catch
+L128 v8010 . m3243 ( v1224 , v2245 , v8008 ( v9 ) ) . map {

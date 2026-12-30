@@ -1,0 +1,28 @@
+language scala
+L25 import org.apache.spark.sql.delta.{
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.Metadata
+L38 import org.apache.spark.sql.delta.catalog.OTHER
+L39 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.util.OTHER
+L48 import org.apache.spark.sql.SparkSession
+L49 import org.apache.spark.sql.OTHER.catalog.OTHER
+L50 import org.apache.spark.sql.OTHER.catalog.OTHER
+L51 import org.apache.spark.sql.OTHER.catalog.OTHER.star
+L256 private def v7198 ( spark : SparkSession ) : Boolean =
+L259 v2373~2 . m1881 . forall ( _ . m560 ( spark . conf . get ( "spark.app.name" ) ) )
+L264 def v7199 ( spark : SparkSession , v613 : v91 ) : Boolean =
+L265 ! v7198 ( spark ) && v7200 == v7201 && v1713 . m2974 ( v613 . m58 . m150 )
+L273 def v7202 ( v90~2 : v90 , spark : SparkSession ) : v91 =
+L454 private def v7203 ( spark : SparkSession , v90~2 : v90 , v3615 : Option [ v446~2 ] ) : Option [ v7204 ] =
+L468 def v7205 ( spark : SparkSession , v90~2 : v90 , v3723 : v7204 ) : ( v91 , Option [ v446~2 ] ) =
+L477 val v3400 = spark . sessionState . m1156
+L484 val v7206 = v3723 . m2975 ( v90~2 , spark )
+L485 ( v7206 , v445 )
+L574 def v7207 ( spark : SparkSession , v90~2 : v90 , v3615 : Option [ v446~2 ] ) : Option [ v7204 ] =
+L583 val v7208 = ! spark . conf . get ( v5554 ) || v5474 . m724 || ! v90~2 . m1384
+L586 if ( v7208 ) return None
+L588 val v3720 = v7203 ( spark , v90~2 , v3615 )
+L593 val v7209 = v3720 . exists {
+L596 v3723 . m2976 ( spark , v90~2 . m223 )
+L598 if ( v7209 ) v3720 else None

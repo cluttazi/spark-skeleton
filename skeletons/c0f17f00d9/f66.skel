@@ -1,0 +1,35 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER=>OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.OTHER
+L32 import org.apache.spark.sql.{Dataset,SparkSession}
+L33 import org.apache.spark.sql.types.StructType
+L36 class v492 ( spark : SparkSession , v165 : v493 , v494 : StructType , v495 : Boolean = true ) extends v496
+L46 private var v497 : Option [ Dataset [ v498 ] ] = None
+L57 private val v499 = spark . sessionState . conf . getConf ( v142 . m227 )
+L60 private val v500 : Set [ v501 ] = v502 . m228 ( spark )
+L61 private val v503 : Boolean = spark . sessionState . conf . getConf ( v142 . m229 )
+L69 if ( v504 . isEmpty ) v504 = Some ( v505 . count ( ) )
+L75 v506 = Some ( if ( v505 . isEmpty ) 0 else v505 . map ( _ . m230 . m24 ) . reduce ( _ + _ ) )
+L81 def v505 : Dataset [ v498 ] =
+L82 if ( v497 . isEmpty ) v497 = Some ( v507 ( ) )
+L83 v497 . m26
+L86 private def v507 ( ) : Dataset [ v498 ] =
+L98 return spark . emptyDataset [ v498 ]
+L119 val v508 = spark . sessionState . conf . getConf ( v142 . m231 )
+L121 val v509 = if ( v508 )
+L122 new v510 ( v511 , v494 , v499 )
+L128 val v512 = v503
+L129 val v513 = v500
+L131 val v514 = ! v499
+L135 val v515 = v516 ( )
+L137 v515 . map {
+L138 if ( v514 )
+L145 v498 ( v517 ( v91~2 = v518 . m76 , v519 = v518 . m232 , v520 = false , v521 = v522 ) , v252 = if ( v508 ) { Some ( v509 . m233 ( v518 . partition ( ) ) ) } else None , v523 = if ( v524 ) { v502 . m234 ( v511 . schema , v518 , v513 , v525 = ( v9 : v518~2 ) => { ! v512 && v502 . m235 ( v9 ) } ) } else None )
+L170 private def v516 ( ) : ( Dataset [ v526 ] ) =
+L181 val v515 = spark . createDataset ( v527 ) . flatMap ( v527~2 . read ( _ , v511 . io ( ) , v511 . m236 ( ) ) . m168 . map ( new v526 ( _ ) ) )
+L189 v515
+L194 v497 . map ( _ . unpersist ( ) )
+L195 v497 = None

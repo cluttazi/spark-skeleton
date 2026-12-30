@@ -1,0 +1,69 @@
+language scala
+L21 import org.apache.spark.sql.delta.{
+L43 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L44 import org.apache.spark.sql.delta.OTHER.OTHER
+L45 import org.apache.spark.sql.delta.OTHER.OTHER
+L46 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L48 import org.apache.spark.SparkConf
+L49 import org.apache.spark.sql.{OTHER,Row}
+L50 import org.apache.spark.sql.OTHER.OTHER
+L61 override protected def v82 : SparkConf = super . m45 . set ( v142 . m3829 . m71 , "false" )
+L72 private def v11552 ( v169 : String , v1398 : Map [ String , String ] = Map . empty , v2067 : v886~2 = v4479 , v1557 : String = sql`CREATE TABLE` ) : Unit =
+L82 private def v11553 ( v169 : String ) = v90 . m1045 ( spark , new v719 ( v169 ) ) . m4 . m53
+L85 private def v11554 ( v169 : String ) = v90 . m1045 ( spark , new v719 ( v169 ) ) . m4 . m360
+L88 private def v11555 ( v169 : String ) = v90 . m1045 ( spark , new v719 ( v169 ) ) . m4
+L119 val v121~2 = v11554 ( "n4436" )
+L120 assert ( v121~2 . m361 ( v4479 ) , s4026[letters,space] )
+L122 assert ( v3023 . m1846 ( v11553 ( "n4436" ) , v121~2 , v4131 = true ) , s4027[letters,space] )
+L127 assert ( v121~2 . m2009 . contains ( v100 . m19 ) , s4028[letters,space] )
+L136 val v121~2 = v11554 ( "n4437" )
+L137 assert ( ! v121~2 . m361 ( v9166 ) , s4029[digits,letters,space] )
+L144 val v121~2 = v11554 ( v169 )
+L145 val v122 = v11553 ( v169 )
+L146 assert ( ! v121~2 . m361 ( v9166 ) , s4029[digits,letters,space] )
+L148 assert ( ! v489 . m3267 . m239 ( v122 ) . m3271 , s4030[digits,letters,space] )
+L200 sql ( sql`ALTER TABLE n4438 SET n1487` + sql`( s14[letters] = "n568~2" )` )
+L211 sql ( sql`ALTER TABLE n4439 SET n1487` + sql`( s14[letters] = s14[letters] )` )
+L222 v11552 ( "n4440" , Map ( v489 . m3267 . m71 -> "n568~2" ) , v1557 = sql`CREATE OR REPLACE TABLE` )
+L236 assert ( v11554 ( "n4441" ) . m361 ( v9166 ) )
+L239 assert ( ! v11554 ( "n4442" ) . m361 ( v9166 ) )
+L240 sql ( sql`ALTER TABLE n4442 SET n1487` + sql`( s14[letters] = "n568~2" )` )
+L242 assert ( v11554 ( "n4442" ) . m361 ( v9166 ) )
+L252 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING TEMPLATE` + sql`TBLPROPERTIES ( s14[letters] = s14[letters] ,` + sql`s14[letters] = "n183" ,` + sql`s14[letters] = s14[letters] )` )
+L264 assert ( ! v11554 ( v169 ) . m361 ( v4479 ) )
+L273 Seq ( s838[letters,space] , sql`CREATE OR REPLACE TABLE` ) . foreach {
+L286 val v446 = spark . sessionState . catalog . m370 ( v719 ( "n4443" ) )
+L288 val ( v90~2 , v532~2 ) = v90 . m1045 ( spark , v719 ( "n4443" ) )
+L292 val v11556 = v532~2 . m360 . m1048 ( v9166 )
+L294 v90~2 . m50 ( Some ( v446 ) , Some ( v532~2 ) ) . m48 ( Seq ( v11556 ) , v908 . m603~2 ( v11556 ) )
+L306 val v122 = v11553 ( "n4444" )
+L308 assert ( ! v122 . m1193 . contains ( v11557 ) , s4031[letters,space,edge,quote] + s803[letters,space] )
+L312 assert ( v11554 ( "n4444" ) . m361 ( v4479 ) )
+L320 val v122 = v11553 ( "n4445" )
+L321 assert ( v122 . m1274 . m19 === "n183" , s4032[letters,space] )
+L323 assert ( v489 . m1839 . m239 ( v122 ) , s4033[letters,space] )
+L325 assert ( v489 . m1239 . m239 ( v122 ) , s4034[letters,space] )
+L328 assert ( v489 . m225 . m239 ( v122 ) , s4035[letters,space] )
+L337 assert ( v11553 ( "n4446" ) . m1274 . m19 === "n183" )
+L373 sql ( sql`CREATE TABLE n4447 ( n183 INT ) USING TEMPLATE` )
+L375 sql ( sql`ALTER TABLE n4447 SET n1487` + sql`( s14[letters] = s14[letters] )` )
+L417 val v532~2 = v11555 ( v169 )
+L418 val v121~2 = v532~2 . m360
+L419 assert ( v121~2 . m361 ( v2067 ) , s803[letters,space] )
+L420 assert ( v3023 . m1846 ( v532~2 , v4131 = true ) , s803[letters,space] )
+L422 assert ( v3023 . m1846 ( v532~2 , v4131 = false ) == ( v2067 == v4115 ) , s803[letters,space] )
+L449 sql ( sql`INSERT INTO n4448 VALUES ( 1 )` )
+L450 v718 ( sql ( sql`SELECT * FROM n4448` ) , Row ( 1 ) )
+L492 sql ( sql`ALTER TABLE n4449 SET n1487` + sql`( s14[letters] = s14[letters] )` )
+L496 assert ( ! v11554 ( "n4449" ) . m361 ( v11558 ) )
+L507 sql ( sql`ALTER TABLE n4450 DROP n1182~2 s14[letters]` )
+L521 val v9598 = v11554 ( "n4451" )
+L535 v1927 ( v758 [ v2343 ] { sql ( sql`ALTER TABLE n4451 DROP n1182~2 s14[letters]` ) } , v208 = "n3632" , v1929 = Some ( s1310[digits] ) , v1731 = Map ( "n1182" -> v4753 . m19 , "n3633" -> v11559 ) , v2673 = true )
+L544 assert ( v11554 ( "n4451" ) == v9598 )
+L557 sql ( sql`ALTER TABLE n4452 SET n1487` + sql`( s14[letters] = s14[letters] )` )
+L561 assert ( ! v11554 ( "n4452" ) . m361 ( v4115 ) )
+L571 v1927 ( v758 [ v3509 ] { sql ( sql`CREATE TABLE n4453 ( n183 INT ) USING TEMPLATE` ) } , v208 = "n4454" , v1731 = Map ( "n1182" -> v4115 . m19 ) )
+L587 val v84 = v90 . m49 ( spark , v361 . m83 ) . m50 ( )
+L588 v1927 ( v758 [ v2140 ] { v84 . m48 ( v96 , v908 . m630 ) } , v208 = "n4455" , v1731 = Map . empty )
+L598 v1117 ( sql`CREATE TABLE LIKE n3310 n576~2 TABLE n4456 n1439 n1182 ' n18 SQL n4457` )
+L604 v1927 ( v758 [ v3509 ] { sql ( sql`CREATE TABLE n4458 LIKE n4459` ) } , v208 = "n4454" , v1731 = Map ( "n1182" -> v4115 . m19 ) )

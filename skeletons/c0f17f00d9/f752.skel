@@ -1,0 +1,84 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.catalog.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L31 import org.apache.spark.sql.delta.util.OTHER
+L35 import org.apache.spark.SparkConf
+L36 import org.apache.spark.internal.config.OTHER
+L37 import org.apache.spark.sql.{DataFrame,OTHER,RuntimeConfig,SparkSession}
+L38 import org.apache.spark.sql.OTHER.OTHER
+L39 import org.apache.spark.sql.functions.{col,lit}
+L42 override protected def v82 : SparkConf = super . m45 . set ( v142 . m2551 . m71 , "false" )
+L47 override protected def v82 : SparkConf = super . m45 . set ( v489 . m1239 . m226 , "false" )
+L54 v8383 ( spark . conf )
+L61 spark . conf . set ( v142 . m1716 . m71 , "false" )
+L68 spark . conf . set ( v142 . m1716 . m71 , "true" )
+L75 def v8157 ( spark : SparkSession , v97 : Boolean = false , v1172 : Boolean = false , v2180 : Boolean = false ) : Unit =
+L81 spark . conf . set ( v489 . m1239 . m226 , global . m10 )
+L83 spark . conf . set ( v142 . m2525 . m71 , v97 . m10 )
+L84 spark . conf . set ( v142 . m2634 . m71 , v1172 . m10 )
+L85 spark . conf . set ( v142 . m2551 . m71 , v2180 . m10 )
+L89 def v8207 ( v2 : RuntimeConfig ) : Unit =
+L90 v2 . set ( v489 . m1239 . m226 , false . m10 )
+L91 v2 . set ( v142 . m2525 . m71 , false . m10 )
+L92 v2 . set ( v142 . m2634 . m71 , false . m10 )
+L95 def v8384 ( spark : SparkSession ) : Unit = v8157 ( spark , v97 = true , v1172 = true )
+L98 def v8385 ( v345 : SparkSession , v90~2 : v90 , v8386 : v7022 [ Boolean ] ) : Boolean = v3962 . m1774 ( v90~2 . update ( ) ) && v345 . sessionState . conf . getConf ( v8386 )
+L106 def v8279 ( spark : SparkSession , v90~2 : v90 ) : Boolean =
+L107 v8385 ( spark , v90~2 , v142 . m2551 )
+L112 def v8278 ( spark : SparkSession , v90~2 : v90 ) : Boolean = v8385 ( spark , v90~2 , v142 . m2634 )
+L117 def v8277 ( spark : SparkSession , v90~2 : v90 ) : Boolean =
+L118 v8385 ( spark , v90~2 , v142 . m2525 )
+L142 def v8387 ( spark : SparkSession , v5 : v90 , v1575 : Boolean ) : Unit = v2901 ( v1797 ( spark , v5 . m223 ) , v2487 . m19 , v1575 = v1575 ) . m375 ( spark )
+L152 def v8388 ( v7919 : DataFrame , v5701 : Seq [ String ] = Seq . empty , v2436~2 : Boolean = true , v2 : Seq [ ( String , String ) ] = v96 , v8389 : Boolean = false )
+L158 ( v6970 : ( ( ) => v198 . m72 . m82 . DeltaTable , v90 ) => Unit ) : Unit =
+L162 v8390 ( v2 : _ * )
+L163 val v9 = v7919 . write . option ( v489 . m1239 . m71 , v2436~2 . m10 ) . partitionBy ( v5701 : _ * ) . format ( "delta" )
+L168 case ( Some ( v169 ) , None ) => v9 . saveAsTable ( v169 )
+L169 case ( None , Some ( v92 ) ) => v9 . save ( v92 . m10 )
+L178 case ( Some ( v169 ) , None ) => ( ) => v198 . m72 . m82 . DeltaTable . forName ( v169 )
+L179 case ( None , Some ( v92 ) ) => ( ) => v198 . m72 . m82 . DeltaTable . forPath ( v92 . m10 )
+L183 case ( Some ( v169 ) , None ) => v90 . m49 ( spark , v719 ( v169 ) )
+L184 case ( None , Some ( v92 ) ) => v90 . m49 ( spark , v92 )
+L238 val v8391 = v312 . m1039 ( v92 )
+L239 assert ( new v93~2 ( v8391 . m10 ) . exists ( ) , s1894[letters,space] )
+L242 val v304 = v8392 . read ( v8391 , v312 . m943~2 . m26 , v312 . m251 )
+L243 assert ( v312 . m434 === v304 . m434 )
+L248 def v8383 ( v2 : RuntimeConfig ) : Unit = v2 . set ( v489 . m1239 . m226 , "true" )
+L252 def v8393 ( v92 : v91 , v8394 : Boolean ) : Unit = v8393 ( v169 = s790[letters,quote] , v8394 )
+L256 def v8393 ( v169 : String , v8394 : Boolean ) : Unit = spark . sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( s14[letters] = s14[letters] ) |` . m32 )
+L263 def v8393 ( v90~2 : v90 , v8394 : Boolean = true ) : Unit = v8393 ( v90~2 . m223 , v8394 )
+L267 def v8157 ( v2 : RuntimeConfig ) : Unit =
+L268 v8383 ( v2 )
+L269 v2 . set ( v142 . m2525 . m71 , "true" )
+L287 v8395 ( v5 , v93 , Seq . range ( 0 , v8396 ) )
+L330 def v8397 ( v2063 : Long , v1229 : Long , v1659 : Int , v7108 : Option [ Int ] = None ) : DataFrame =
+L335 val v9 = spark . range ( v2063 , v1229 , 1 , v1659 ) . withColumn ( "n1187" , col ( "n183" ) )
+L337 v9
+L339 v9 . withColumn ( v8398 , lit ( v7108 . m26 ) )
+L358 val v2 = spark . sessionState . m197 ( )
+L360 val v8399 = v3679 . m105 ( v5 . m223 , v2 )
+L361 val v8391 = v5796 . m3367 ( v8399 , v2089~2 )
+L363 val v317 = v5795 . m2507 ( v8391 )
+L365 v6970 ( v317 )
+L367 v317 . close ( )
+L381 v317 =>
+L383 val v8214 = v317 . write ( v8400 ( v312 ) )
+L384 val v8401 = v301 . m2509 ( v136 = v2089 , v3036 = v8214 . m24 , v5022 = v312 . m434 , v1752 = Some ( v8214 . m943~2 ) )
+L389 val ( v103 , v146 ) = v8402 . m270 ( v8401 , v8403 = true )
+L412 val v304 = v943 ( 0 v807 v8404 : _ * )
+L418 v8405 ( v5 , v93 , v304 )
+L427 v5796 . m2503 ( spark . sessionState . m197 ( ) )
+L446 val v8391 = v94~2 . m433 . m1039 ( new v91 ( v92 ) )
+L447 v2001 . delete ( new v93~2 ( v8391 . m10 ) )
+L457 v317 =>
+L458 val v8214 = v317 . write ( v8400 ( v8406 ) )
+L459 v301 . m2509 ( v136 = v2089 , v3036 = v8214 . m24 , v5022 = v8406 . m434 , v1752 = Some ( v8214 . m943~2 ) )
+L522 v90 . m49 ( spark , v169 . m645 ( s1711[letters,quote] ) . m315 ( s1463[quote] ) )
+L524 v90 . m49 ( spark , v719 ( v169 ) )

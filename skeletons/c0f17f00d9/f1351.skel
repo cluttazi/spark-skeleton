@@ -1,0 +1,27 @@
+language java
+L49 import org.apache.spark.sql.AnalysisException
+L50 import org.apache.spark.sql.types.DataTypes
+L51 import org.apache.spark.sql.types.Metadata
+L52 import org.apache.spark.sql.types.MetadataBuilder
+L53 import org.apache.spark.sql.types.StringType$
+L54 import org.apache.spark.sql.types.StructField
+L104 org . apache . spark . sql . types . StringType v12849 = StringType $ . m1198 $ . apply ( v13467 )
+L109 org . apache . spark . sql . types . StructType v12846 = new org . apache . spark . sql . types . StructType ( ) . add ( "n1142" , v12849 , false , v13468 ) . add ( "n1503" , DataTypes . createArrayType ( v12849 , false ) , true ) . add ( "n1353" , DataTypes . createMapType ( DataTypes . StringType , v12849 , false ) , false )
+L121 v332 ( new v228 ( ) . add ( "n1198" , v13469 , false ) , v608 . m4243 ( new org . apache . spark . sql . types . StructType ( ) . add ( "n1198" , v12846 , false ) ) )
+L130 org . apache . spark . sql . types . DataType v12852 = DataTypes . createMapType ( StringType $ . m1198 $ . apply ( v13467 ) , DataTypes . IntegerType )
+L167 org . apache . spark . sql . types . StructType v13470 = DataTypes . createStructType ( new StructField [ ] { DataTypes . createStructField ( "n186" , DataTypes . IntegerType , true ) , DataTypes . createStructField ( "n1099" , DataTypes . StringType , false ) } )
+L183 org . apache . spark . sql . types . StructType v13470 = DataTypes . createStructType ( new StructField [ ] { DataTypes . createStructField ( "n186" , DataTypes . createArrayType ( DataTypes . IntegerType , true ) , true ) , DataTypes . createStructField ( "n1099" , DataTypes . createMapType ( DataTypes . StringType , DataTypes . BooleanType , false ) , false ) } )
+L212 org . apache . spark . sql . types . StructType v12846 = DataTypes . createStructType ( new org . apache . spark . sql . types . StructField [ ] { DataTypes . createStructField ( "n186" , DataTypes . IntegerType , true ) , DataTypes . createStructField ( "n1099" , DataTypes . StringType , false ) } )
+L231 org . apache . spark . sql . types . StructType v13471 = DataTypes . createStructType ( new org . apache . spark . sql . types . StructField [ ] { DataTypes . createStructField ( "n186" , DataTypes . IntegerType , true ) , DataTypes . createStructField ( "n1099" , DataTypes . StringType , false ) } )
+L254 org . apache . spark . sql . types . StructType v12846 = new org . apache . spark . sql . types . StructType ( ) . add ( "n3993" , DataTypes . IntegerType , true , new MetadataBuilder ( ) . m474 ( "n1109~2.n3261.n183" , INT ) . m482 ( "n1109~2.n3261.n3262" , s5356[digits,letters] ) . build ( ) )
+L284 private void v13472 ( org . apache . spark . sql . types . DataType v12848 , v973~2 v13473 )
+L288 v332 ( new org . apache . spark . sql . types . StructType ( ) . add ( "n127" , v12848 ) , v13474 ( new v228 ( ) . add ( "n127" , v13473 ) ) )
+L294 private static org . apache . spark . sql . types . StructType v13474 ( v228 v13469 )
+L440 org . apache . spark . sql . types . StructType v7263 = new org . apache . spark . sql . types . StructType ( ) . add ( "n183" , DataTypes . LongType )
+L442 org . apache . spark . sql . types . StructType v1229 = new org . apache . spark . sql . types . StructType ( ) . add ( "n183" , DataTypes . LongType ) . add ( "n1104" , DataTypes . StringType )
+L451 org . apache . spark . sql . types . StructType v7263 = new org . apache . spark . sql . types . StructType ( ) . add ( "n183" , DataTypes . LongType ) . add ( "n1104" , DataTypes . StringType )
+L455 org . apache . spark . sql . types . StructType v1229 = new org . apache . spark . sql . types . StructType ( ) . add ( "n183" , DataTypes . LongType )
+L462 org . apache . spark . sql . types . StructType v7263 = new org . apache . spark . sql . types . StructType ( ) . add ( "n183" , DataTypes . LongType , true )
+L465 org . apache . spark . sql . types . StructType v1229 = new org . apache . spark . sql . types . StructType ( ) . add ( "n183" , DataTypes . LongType , false )
+L473 org . apache . spark . sql . types . StructType v7263 = new org . apache . spark . sql . types . StructType ( ) . add ( "n183" , DataTypes . LongType , false )
+L476 org . apache . spark . sql . types . StructType v1229 = new org . apache . spark . sql . types . StructType ( ) . add ( "n183" , DataTypes . LongType , true )

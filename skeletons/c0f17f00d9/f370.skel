@@ -1,0 +1,18 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.sql.OTHER.util.{OTHER,OTHER}
+L33 import org.apache.spark.sql.internal.OTHER
+L34 import org.apache.spark.OTHER.types.{OTHER,OTHER}
+L35 import org.apache.spark.util.OTHER
+L187 val v3482 = SparkSession . m933 . sessionState . conf . getConf ( v142 . m1614 )
+L191 v3483 ( v140 , v141 , v3482 , v3484 )
+L202 def v3483 ( v140 : String , v141 : String , v3482 : Boolean , v3485 : Map [ String , String ] ) : ( String , String ) =
+L240 case None if v3482 =>
+L365 if ( ! SparkSession . m933 . sessionState . conf . getConf ( v142 . m1615 ) )

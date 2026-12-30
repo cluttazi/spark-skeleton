@@ -1,0 +1,65 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.{AnalysisException,Column,DataFrame,Row}
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L30 import org.apache.spark.sql.functions.{col,lit,when}
+L31 import org.apache.spark.sql.internal.OTHER
+L32 import org.apache.spark.sql.types.{LongType,StructType}
+L45 v12282 ( spark . range ( INT ) . toDF ( v12258 ) , v4462 = lit ( 1 ) , v4454 = lit ( INT ) )
+L51 val v9 = sql ( sql`SELECT * FROM TEMPLATE` )
+L52 assert ( v9 . schema . m33 === 1 )
+L53 assert ( v9 . schema . head . m19 === v12258 )
+L63 spark . range ( v191 ) . toDF ( v12258 ) . write . format ( v2696 ) . saveAsTable ( v478 )
+L68 val v90~2 = v90 . m49 ( spark , v719 ( v478 ) )
+L69 val v12283 = spark . read . parquet ( v90~2 . m223 . m10 )
+L70 v718 ( v12283 , ( 0 v807 v191 ) . map ( Row ( _ ) ) )
+L76 val v9 = spark . read . table ( v478 ) . select ( v12258 , v288~2 . m3794 , v3233 . m3794 )
+L81 v718 ( v9 , ( 0 v807 v191 ) . map ( v95 => Row ( v95 , v95 , 0 ) ) )
+L90 v12282 ( spark . range ( v191 ) . toDF ( v12258 ) , v4462 = lit ( null ) . cast ( sql`LONG` ) , v4454 = lit ( null ) . cast ( sql`LONG` ) )
+L116 val v90~2 = v90 . m49 ( spark , v719 ( v478 ) )
+L117 val v12283 = spark . read . parquet ( v90~2 . m223 . m10 )
+L118 v718 ( v12283 , ( 0 v807 v191 ) . map ( Row ( _ , null , null ) ) )
+L122 val v9 = spark . read . table ( v478 ) . select ( v12258 , v288~2 . m3794 , v3233 . m3794 )
+L127 v718 ( v9 , ( 0 v807 INT ) . map ( v95 => Row ( v95 , v95 , 1 ) ) )
+L135 v12282 ( spark . range ( v191 ) . toDF ( v12258 ) , v4462 = col ( v12258 ) + INT , v4454 = col ( v12258 ) + INT )
+L141 val v9 = spark . table ( v478 ) . select ( v12258 , v288~2 . m3794 , v3233 . m3794 )
+L147 v718 ( v9 , v1224 )
+L155 v12282 ( spark . range ( v191 ) . toDF ( v12258 ) , v4462 = when ( col ( v12258 ) % INT === 0 , col ( v12258 ) + INT ) . otherwise ( null ) , v4454 = when ( col ( v12258 ) % INT === 0 , col ( v12258 ) + INT ) . otherwise ( null ) )
+L165 val v9 = spark . table ( v478 ) . select ( v12258 , v288~2 . m3794 , v3233 . m3794 )
+L173 v718 ( v9 , v1224 )
+L181 v12282 ( spark . range ( v191 ) . toDF ( v12258 ) , v4462 = when ( col ( v12258 ) % INT === 0 , lit ( INT ) ) . otherwise ( null ) , v4454 = when ( col ( v12258 ) % INT === 0 , lit ( INT ) ) . otherwise ( null ) )
+L193 val v9 = spark . table ( v478 ) . select ( v12258 , v288~2 . m3794 , v3233 . m3794 ) . filter ( col ( v288~2 . m3794 ) <= INT && col ( v3233 . m3794 ) <= INT )
+L203 v718 ( v9 , v1224 )
+L210 v12282 ( spark . range ( INT ) . toDF ( "n183" ) , v4462 = lit ( null ) , v4454 = lit ( null ) )
+L215 val v90~2 = v90 . m49 ( spark , v719 ( v478 ) )
+L216 val v12284 = v12119 ( v90~2 ) . m26
+L218 val v12285 = v12286 ( v90~2 ) . m26
+L221 val v12287 = sql`INSERT INTO TEMPLATE ( n183 , `n9` )`
+L229 val v12288 = sql`INSERT INTO TEMPLATE ( n183 , `n9` )`
+L243 v12282 ( spark . range ( 1 ) . toDF ( v12258 ) , v4462 = lit ( 1 ) , v4454 = lit ( INT ) )
+L255 v12282 ( spark . range ( 1 ) . toDF ( v12258 ) , v4462 = lit ( 1 ) , v4454 = lit ( INT ) )
+L260 spark . sql ( sql`ALTER TABLE TEMPLATE` + sql`SET TBLPROPERTIES ( s14[letters] = "false" )` )
+L279 spark . range ( v1229 = 1 ) . toDF ( v12258 ) . m3935 ( v6445 , lit ( 1 ) ) . write . format ( v2696 ) . mode ( "append" ) . saveAsTable ( v478 )
+L297 spark . range ( v1229 = 1 ) . toDF ( v12258 ) . m3936 ( v6445 , lit ( INT ) ) . write . format ( v2696 ) . mode ( "append" ) . saveAsTable ( v478 )
+L320 v12282 ( spark . range ( v191 ) . toDF ( v6445 ) , v4462 = lit ( 1 ) , v4454 = lit ( INT ) )
+L326 val v9 = spark . read . table ( v478 ) . select ( s1932[letters,quote] , v288~2 . m3794 , v3233 . m3794 )
+L331 v718 ( v9 , v1224 )
+L345 v12282 ( spark . createDataFrame ( Seq ( Row ( 1 , ( INT , INT ) ) , Row ( INT , ( INT , INT ) ) , Row ( INT , ( INT , INT ) ) ) . m166 , v550 ) , v4462 = lit ( - 1 ) , v4454 = lit ( - INT ) )
+L353 val v165 = spark . read . table ( v478 )
+L354 val v12289 = v165 . metadataColumn ( v1842~2 . m1723 )
+L355 val v12290 = v165 . col ( v1842~2 . m1723 )
+L356 val v9 = v165 . select ( col ( "n183" ) , v12289 . getField ( v288~2 . m3917 ) , v12289 . getField ( v3233 . m2884 ) , v12290 . getField ( v288~2 . m3917 ) , v12290 . getField ( v3233 . m2884 ) )
+L364 v718 ( v9 , v1224 )
+L375 spark . createDataFrame ( Seq ( Row ( 1 , "n186" ) , Row ( INT , "n1099" ) ) . m166 , v550 ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v478 )
+L383 v718 ( spark . table ( v478 ) . selectExpr ( sql`n183` , v1842~2 . m1723 , sql`n1354 TEMPLATE . TEMPLATE AS n1814` ) , Seq ( Row ( 1 , "n186" , 0 ) , Row ( INT , "n1099" , 1 ) ) )
+L396 private def v12282 ( v9 : DataFrame , v4462 : Column , v4454 : Column ) : Unit =
+L402 v9 . limit ( v1086 = 0 ) . write . format ( v2696 ) . mode ( "append" ) . saveAsTable ( v478 )
+L405 val v90~2 = v90 . m49 ( spark , v719 ( v478 ) )
+L406 val v12284 = v12119 ( v90~2 ) . m26
+L408 val v12291 = v12286 ( v90~2 ) . m26
+L411 v9 . m3935 ( v12284 , v4462 ) . m3936 ( v12291 , v4454 ) . write . mode ( "append" ) . format ( v2696 ) . saveAsTable ( v478 )

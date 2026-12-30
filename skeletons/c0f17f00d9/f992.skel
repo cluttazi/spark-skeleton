@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER=>OTHER}
+L22 import org.apache.spark.SparkException
+L23 import org.apache.spark.util.OTHER
+L59 v11695 ( ) . write . format ( "delta" ) . saveAsTable ( v2328 )
+L73 val v11696 = ( ) => sql ( sql`CREATE OR REPLACE TABLE` + sql`TEMPLATE SHALLOW CLONE TEMPLATE` ) . collect ( )
+L115 v718 ( spark . table ( v478 ) , spark . table ( v2328 ) )
+L130 val v11696 = ( ) => sql ( sql`CREATE OR REPLACE TABLE` + sql`TEMPLATE SHALLOW CLONE TEMPLATE` ) . collect ( )
+L174 v718 ( spark . table ( v478 ) , Seq . empty )

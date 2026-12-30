@@ -1,0 +1,74 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.Row
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.internal.OTHER
+L34 v2695 ( s1375[letters,space] ) ( sql ( sql`SELECT n183 , n1142 FROM n1932` ) )
+L44 sql ( sql`CREATE TABLE n1933 ( n183 LONG , n1083 STRING )` + sql`USING TEMPLATE PARTITIONED BY ( n1083 )` )
+L47 sql ( sql`INSERT INTO n1933 VALUES ( 1 , "n184" ) , ( INT , "n84" ) , ( INT , "n184" )` )
+L50 sql ( sql`SELECT n183 , n1083 FROM n1933 WHERE n1083 = "n184"` )
+L66 sql ( sql`SELECT n183 , timestamp_micros ( n183 * INT ) AS n1083 FROM n1188 ( 1 , INT )` ) . write . format ( v2696 ) . partitionBy ( "n1083" ) . save ( v2697 )
+L80 sql ( sql`SELECT n183 , n1083 FROM TEMPLATE . `n9`` )
+L95 sql ( sql`SELECT n1142 FROM n1934 WHERE n183 > 1` )
+L107 sql ( sql`SELECT n183 , n1142 FROM n1935` )
+L118 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = INT` )
+L120 val v1913 = sql`SELECT n183 , n1142 FROM TEMPLATE`
+L134 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n191" ) , ( INT , "n1382" )` )
+L135 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = INT` )
+L137 val v1913 = sql`SELECT n183 , n1142 FROM TEMPLATE`
+L151 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1083 STRING ) USING TEMPLATE` + sql`PARTITIONED BY ( n1083 )` + sql`TBLPROPERTIES ( "delta.enableDeletionVectors" = "true" )` )
+L155 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n184" ) , ( INT , "n184" ) , ( INT , "n84" ) , ( INT , "n84" )` )
+L156 sql ( sql`DELETE FROM TEMPLATE WHERE n183 in ( INT , INT )` )
+L160 val v1913 = sql`SELECT n183 , n1083 FROM TEMPLATE`
+L168 val v2698 = sql ( sql`SELECT n183 , n1083 FROM TEMPLATE WHERE n1083 = "n84"` )
+L178 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` )
+L179 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = INT` )
+L181 val v1913 = sql`SELECT n183 , n1142 FROM TEMPLATE`
+L198 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = INT` )
+L200 val v1913 = sql`SELECT n183 , n1142 FROM TEMPLATE`
+L215 sql ( sql`SELECT n183 , n1142 FROM n1936` )
+L225 sql ( sql`SELECT * FROM n1937 ORDER BY n183` )
+L239 sql ( sql`SELECT n1083 , n183 FROM TEMPLATE ORDER BY n183` )
+L246 sql ( sql`SELECT n1083 FROM TEMPLATE ORDER BY n1083` )
+L253 sql ( sql`SELECT n1252 FROM TEMPLATE ORDER BY n1252` )
+L265 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1252 INT , n1083 LONG ) USING TEMPLATE` + sql`PARTITIONED BY ( n1083 )` )
+L268 sql ( sql`INSERT INTO TEMPLATE n1110` + sql`( 1 , INT , INT ) , ( INT , INT , INT ) , ( INT , INT , INT )` )
+L273 sql ( sql`SELECT * FROM TEMPLATE ORDER BY n183` )
+L287 sql ( sql`CREATE TABLE TEMPLATE ( n186 LONG , n1615 STRING , n1099 INT , n1616 STRING , n127 DOUBLE )` + sql`USING TEMPLATE PARTITIONED BY ( n1616 , n1615 )` )
+L290 sql ( sql`INSERT INTO TEMPLATE n1110` + sql`( 1 , "n184" , INT , "n84" , FLOAT ) ,` + sql`( INT , "n184" , INT , "n86" , FLOAT ) ,` + sql`( INT , "n132" , INT , "n84" , FLOAT )` )
+L297 sql ( sql`SELECT * FROM TEMPLATE ORDER BY n186` )
+L314 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , `n1938` STRING , `n1939` STRING )` + sql`USING TEMPLATE PARTITIONED BY ( `n1938` , `n1939` )` + sql`TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` )
+L319 sql ( sql`INSERT INTO TEMPLATE n1110 TEMPLATE` )
+L322 v2699 ( sql`SELECT n183 , `n1938` , `n1939` FROM TEMPLATE` + sql`WHERE `n1938` = "n286" AND `n1939` = "n84"` , v1315 = Seq ( Row ( INT , "n286" , "n84" ) ) , v2700 = 1 , v239 = sql`n1940 AND n1941 PARTITION - n1196~2 n1780` )
+L335 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1083 LONG , n1684 INT ) USING TEMPLATE` + sql`PARTITIONED BY ( n1083 )` + sql`TBLPROPERTIES ( "delta.enableDeletionVectors" = "true" )` )
+L339 spark . range ( INT ) . selectExpr ( sql`n183` , sql`n183 % INT AS n1083` , sql`cast ( n183 * INT AS INT ) AS n1684` ) . write . mode ( "append" ) . insertInto ( v165 )
+L345 sql ( sql`DELETE FROM TEMPLATE WHERE n183 < INT` )
+L348 val v1913 = sql`SELECT * FROM TEMPLATE ORDER BY n183`
+L369 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1142 STRING ) USING TEMPLATE` + sql`n1148 s14[letters]` + sql`TBLPROPERTIES ( "delta.enableDeletionVectors" = "true" )` )
+L373 spark . range ( INT ) . selectExpr ( sql`n183` , sql`cast ( n183 AS STRING ) AS n1142` ) . write . mode ( "append" ) . insertInto ( v165 )
+L379 sql ( sql`DELETE FROM TEMPLATE WHERE n183 % INT = 0` )
+L382 val v1913 = sql`SELECT n183 FROM TEMPLATE`
+L397 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT , n1104 STRING , n1142 DOUBLE ) USING TEMPLATE` )
+L400 v2695 ( s1376[letters,space] ) ( sql ( sql`SELECT * FROM TEMPLATE` ) )
+L411 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT , n1942 STRING , n1915 DOUBLE )` + sql`USING TEMPLATE` + sql`TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` )
+L415 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n1420~2" , FLOAT ) , ( INT , "n1342~2" , FLOAT )` )
+L418 v2695 ( s1377[letters,space] ) ( sql ( sql`SELECT * FROM TEMPLATE ORDER BY n183` ) )
+L431 v2695 ( s1378[letters,space] ) ( sql ( sql`SELECT * FROM TEMPLATE ORDER BY n183` ) )
+L440 sql ( sql`SELECT n1083 , n183 FROM TEMPLATE ORDER BY n183` )
+L452 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1083 LONG , n1943 INT )` + sql`USING TEMPLATE` + sql`PARTITIONED BY ( n1083 )` + sql`TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` )
+L457 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , INT , INT )` )
+L458 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n1943 TO n1944` )
+L459 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT , INT )` )
+L460 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n1083 TO n1945` )
+L461 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT , INT )` )
+L465 sql ( sql`SELECT * FROM TEMPLATE ORDER BY n183` )
+L474 sql ( sql`SELECT n1945 , n183 FROM TEMPLATE ORDER BY n183` )
+L481 sql ( sql`SELECT n183 , n1944 FROM TEMPLATE WHERE n1945 = INT` )
+L494 sql ( sql`CREATE TABLE TEMPLATE` + sql`( n183 INT , n1946 INT , n1947 TINYINT , n1948 BOOLEAN , n1949 DATE ,` + sql`n1950 decimal ( 10 , 1 ) ) USING TEMPLATE` + sql`PARTITIONED BY ( n1946 , n1947 , n1948 , n1949 , n1950 )` )
+L499 sql ( sql`INSERT INTO TEMPLATE n1110` + sql`( 1 , 1 , 1 , TRUE , DATE s805[digits] , FLOAT ) , ( INT , INT , INT , FALSE , DATE s1379[digits] , FLOAT )` )
+L504 val v90~2 = v90 . m49 ( spark , v719 ( v165 ) )
+L505 val v93 = v90~2 . update ( ) . m328 . collect ( ) . find ( _ . m114 ( "n1946" ) == s663[digits] ) . m26
+L512 v90~2 . m50 ( ) . m48 ( Seq ( v93 . copy ( v252 = v2701 ) ) , v908 . m630 )
+L518 val v2702 = Seq ( sql`SELECT n183 , n1946 FROM TEMPLATE WHERE n1946 IS NULL` , sql`SELECT n183 FROM TEMPLATE WHERE n1946 = INT` , sql`SELECT n183 , n1950 FROM TEMPLATE WHERE n1948` )
+L525 val v2703 = sql`SELECT * FROM TEMPLATE` + :

@@ -1,0 +1,9 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L261 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA | TBLPROPERTIES ( | s14[letters] = s14[letters] , | "delta.columnMapping.mode" = "n183" , | "delta.enableDeletionVectors" = "true" , | s14[letters] = s14[letters] , | "delta.checkpointInterval" = s14[letters] )` . m32 )
+L431 case v1933~2 => sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` )
+L433 sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( s14[letters] =` + sql`s14[letters] )` )

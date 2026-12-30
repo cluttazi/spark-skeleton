@@ -1,0 +1,23 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.stats.OTHER
+L26 import org.apache.spark.sql.delta.util.OTHER
+L28 import org.apache.spark.internal.OTHER
+L29 import org.apache.spark.sql.{Dataset,SparkSession}
+L30 import org.apache.spark.sql.OTHER.expressions.OTHER
+L31 import org.apache.spark.sql.functions.star
+L41 class v6903 ( val spark : SparkSession , val v532~2 : v532 , val v3773 : Seq [ v855 ] )
+L47 protected val v365 = v532~2 . m65
+L48 protected val v91~2 = v532~2 . m76
+L51 val v1514 = v532~2 . m53 . m281
+L52 val ( v1536 , v63 ) = v3773 . partition {
+L53 v1811 . m1010 ( v14 , v1514 , spark )
+L60 private [ v691 ] def v4150 : Dataset [ v6904 ] =
+L62 import org.apache.spark.sql.delta.implicits.star
+L64 val v6905 = v532~2 . m328 . repartitionByRange ( v532~2 . m2880 , col ( "n1644" ) , col ( "n1131" ) ) . sort ( "n1644" , "n1131" ) . rdd . zipWithIndex ( ) . toDF ( "n1078" , "n2409" ) . withColumn ( "n1078" , col ( "n1078" ) . withField ( "n1341" , v4147 . m1855 ) ) . withColumn ( "n1338" , v116 . m2881 ) . withColumn ( "n1971" , v116 . m2882 ) . withColumn ( "n1301" , lit ( v365 ) ) . withColumn ( "n2410" , lit ( false ) ) . withColumn ( "n2411" , lit ( false ) )
+L80 v3731 . m1510 ( v532~2 . m53 . m272 , v6905 , v1576 , Seq ( "n1078" ) ) . as [ v6904 ]
+L88 v4481 ( v4150 , s1644[letters,space] )
+L98 v532~2 . m1268 ( )

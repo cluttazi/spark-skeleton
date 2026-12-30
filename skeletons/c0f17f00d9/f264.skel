@@ -1,0 +1,13 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.Row
+L23 import org.apache.spark.sql.OTHER.OTHER
+L49 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1104 STRING ) USING TEMPLATE` + sql`TBLPROPERTIES ( "delta.enableRowTracking" = "true" ,` + sql`"delta.enableDeletionVectors" = "false" ,` + sql`"delta.columnMapping.mode" = s14[letters] )` )
+L54 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n1420~2" ) , ( INT , "n1342~2" ) , ( INT , "n1802" )` )
+L58 sql ( sql`SELECT n183 , n10 . n1814 FROM TEMPLATE` ) . collect ( ) . map ( v139 => v139 . getLong ( 0 ) -> v139 . getLong ( 1 ) ) . m15
+L62 sql ( sql`UPDATE TEMPLATE SET n1104 = "n1718~2" WHERE n183 = 1` )
+L63 sql ( sql`DESCRIBE HISTORY TEMPLATE LIMIT 1` ) . select ( "n1301" ) . head ( ) . getLong ( 0 )
+L79 val v9 = sql ( sql`SELECT n183 , n1104 , n1117 , n1715` + sql`FROM TEMPLATE n1810 FROM n1301~2 INT TO n1301~2 INT` )
+L102 val v183 = spark . readStream . option ( "startingVersion" , v2412 . m10 ) . option ( "ignoreChanges" , "true" ) . table ( v165 ) . selectExpr ( sql`n183` , sql`n1104` , sql`n10 . n1814` , sql`n10 . n1815` )
+L107 v51 = v2413 ( v183 , v2414 )

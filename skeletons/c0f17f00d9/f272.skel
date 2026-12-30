@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L48 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT , n1104 STRING ) USING DELTA LOCATION s14[letters]` )
+L50 val v655 = spark . sessionState . m321 . m322 . m212 [ v779 ]
+L52 val v656 = org . apache . spark . sql . m1235 . catalog . m304~2 . m91 ( Array ( "n1180" ) , v169 )
+L54 val v165 = v655 . m309 ( v656 )
+L56 assert ( v165 . m313 == v2472 , s1290[letters,space] )
+L69 sql ( sql`CREATE TABLE delta . `n9` ( n183 INT , n1104 STRING ) USING DELTA` )
+L71 val v655 = spark . sessionState . m321 . m322 . m212 [ v779 ]
+L73 val v656 = org . apache . spark . sql . m1235 . catalog . m304~2 . m91 ( Array ( "n1109~2" ) , v91~2 )
+L75 val v165 = v655 . m309 ( v656 )
+L77 assert ( v165 . m313 == v2472 , s1291[letters,space] )

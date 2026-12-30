@@ -1,0 +1,28 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.SparkException
+L28 import org.apache.spark.sql.SparkSession
+L29 import org.apache.spark.util.OTHER
+L30 import org.apache.spark.util.OTHER.OTHER
+L38 def v7907 [ v185~2 ] ( spark : SparkSession ) ( v2417 : => v185~2 ) : v2960~2 [ v185~2 ] =
+L39 v4656 . m1324 {
+L39 ( ) => spark . m1217 ( v2417 )
+L46 def v7774 [ v185~2 , v11~2 ] ( spark : SparkSession , v7775 : v1007~2 [ v185~2 ] ) ( v100 : v185~2 => v11~2 ) : v1007~2 [ v11~2 ] =
+L51 val v7908 = v7775 . map ( v95 => v7907 ( spark ) ( v100 ( v95 ) ) ) . m118
+L52 v7908 . map ( v100 => v4657 . m2960 ( v100 , v2950 . m1401 ) ) . m2
+L55 def v7909 [ v185~2 ] ( v100 : SparkSession => v185~2 ) : v2947 [ v185~2 ] = new v2947 ( this ) ( v100 )
+L98 class v2947 [ v185~2 ] ( v1663 : v4655 ) ( v100 : SparkSession => v185~2 )
+L102 @ v4551 private var v7910 = SparkSession . m348 . map {
+L102 spark =>
+L103 spark -> v1663 . m1324 ( spark )
+L103 v100 ( spark )
+L108 val v7911 = v7910 . flatMap {
+L112 v7910 = Some ( null , v2960 )
+L124 v7910 = None
+L129 v7910 = None
+L133 if ( v7912 v2542 SparkSession . m933 )
+L134 v7910 = None
+L149 v7911 . m18 {
+L151 SparkSession . m348 match
+L152 case Some ( spark ) => v100 ( spark )

@@ -1,0 +1,42 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.Metadata
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.schema.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L32 import org.apache.spark.OTHER
+L33 import org.apache.spark.internal.OTHER
+L34 import org.apache.spark.sql.SparkSession
+L35 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.expressions.aggregate.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L39 import org.apache.spark.sql.OTHER.types.OTHER
+L40 import org.apache.spark.sql.OTHER.util.OTHER
+L41 import org.apache.spark.sql.types.{BooleanType,StructType}
+L66 case class v3951~2 ( v1000 : String , v855~2 : v855 ) extends v3221
+L80 def v6752 ( v122 : Metadata , spark : SparkSession ) : Seq [ v3221 ] =
+L84 val v855~2 = spark . sessionState . m1152 . m1336 ( v6753 )
+L85 v3951~2 ( v1000 , v855~2 )
+L90 def v6754 ( v122 : Metadata , spark : SparkSession ) : Seq [ v3221 ] =
+L91 val v5687 = v6752 ( v122 , spark )
+L92 val v6755 = v4164 . m1868 ( v122 . schema , spark )
+L93 val v6756 = if ( spark . sessionState . conf . m2833 )
+L99 ( v5687 ++ v6755 ++ v6756 ) . m2
+L103 def v6757 ( v1000 : String , v122 : Metadata , spark : SparkSession ) : Option [ String ] =
+L118 def v6758 ( v345 : SparkSession , v6445 : Seq [ String ] , v122 : v2781 ) : Map [ String , String ] =
+L124 v608 . m2834 ( v345 , v6445 , v3221~2 , v122 . schema , v345 . sessionState . conf . m376 )
+L138 def v6759 ( spark : SparkSession , v2788~2 : Seq [ v3221 ] , v90~2 : v90 , v88 : StructType ) : Unit =
+L143 val v6759 = v6760 . m1491 ( spark . sessionState . conf )
+L144 if ( v6759 == v6760 . m1525 ) return
+L149 v6761 ( spark , v2788~2 , v88 )
+L171 if ( v6759 == v6760 . m1493 )
+L180 private def v6761 ( spark : SparkSession , v2788~2 : Seq [ v3221 ] , v88 : StructType ) : Unit =
+L187 case v3951~2 ( v1000 , v855~2 ) =>
+L188 v2197~2 ( v855~2 , v1000 ) ( )
+L199 val v3400 = spark . sessionState . m1156
+L203 val v1556 = v3400 . execute ( v3891 ( v3231 , v1558 ) )
+L204 v3400 . m1361 ( v1556 )
+L205 v1556

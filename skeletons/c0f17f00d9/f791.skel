@@ -1,0 +1,16 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.SparkConf
+L22 import org.apache.spark.sql.{DataFrame,Row}
+L23 import org.apache.spark.sql.internal.OTHER
+L32 override protected def v82 : SparkConf = super . m45 . set ( v142 . m1554 . m71 , "true" )
+L35 override protected def v8889 ( v6664 : DataFrame , v1285 : String , v3754 : String , v6349 : Option [ String ] = None , v7211 : Boolean = false ) : Unit =
+L41 var v317 = v6664 . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "replaceOn" , v3754 )
+L46 v317 = v317 . option ( "targetAlias" , v2197 )
+L49 v317 = v317 . option ( "mergeSchema" , "true" )
+L51 v317 . save ( v1285 )
+L69 val v3394 = sql ( sql`DESCRIBE n1149 n1120` ) . select ( "n1148~2" ) . as [ String ] . head ( )
+L70 v8889 ( sql ( v5404 ) . as ( "n18" ) , v3394 , s2216[letters,space] , v6349 = Some ( "n17" ) )
+L86 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1140" ) . write . format ( "delta" ) . save ( v91~2 )
+L94 v8889 ( v6664 = Seq ( ( "n1112" , 1 ) , ( "n1112" , INT ) ) . toDF ( "n1140" , "n183" ) . as ( "n18" ) , v1285 = v91~2 , v3754 = s2184[letters,space] , v6349 = Some ( "n17" ) )
+L103 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n1112" ) , Row ( INT , "n1120" ) , Row ( INT , "n1120" ) , Row ( INT , "n1112" ) ) )

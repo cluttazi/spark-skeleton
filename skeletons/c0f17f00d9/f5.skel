@@ -1,0 +1,14 @@
+language scala
+L85 for ( ( v35 , v36 ) <- v37 ) spark . conf . set ( v35 , v36 )
+L86 spark . sparkContext . setLogLevel ( "n1" )
+L87 log ( s6[letters,space,backslash] + spark . conf . m1 . m2 . sortBy ( _ . m3 ) . m5 ( s3[letters,backslash] ) )
+L88 spark . sql ( sql`USE TEMPLATE` )
+L94 val v41 = v42 ( ) . filter ( _ . m19 . m20 ( "n7" ) )
+L95 if ( v41 . forall ( v6 => v6 . m21 . isEmpty && v6 . m22 . m23 ) )
+L96 val v43 = v41 . groupBy ( _ . m19 ) . map {
+L96 case ( v44 , v41 ) =>
+L97 assert ( v41 . m33 == v2 . m25 )
+L98 val v45 = v41 . map ( _ . m22 . m26 ) . m34 . drop ( math . floor ( v2 . m25 / FLOAT ) . m35 ) . head
+L100 ( v44 , v45 / FLOAT )
+L102 val v47 = v43 . map ( _ . m4 ) . m27
+L103 v48 ( s19[letters] , v47 )

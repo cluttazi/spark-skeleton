@@ -1,0 +1,9 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.types.{MetadataBuilder,StructField,StructType}
+L59 def v3236 ( v345 : SparkSession , v122 : Metadata , v3237 : Int ) : Unit =
+L63 val v3238 = v345 . conf . get ( v142 . m1502 )
+L65 if ( v3237 > v3238 )
+L66 throw v3239 . m1503 ( v122 . m78 , v3237 , v3238 )

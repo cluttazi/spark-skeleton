@@ -1,0 +1,3 @@
+language PY
+L18 import delta
+L19 import DeltaTable

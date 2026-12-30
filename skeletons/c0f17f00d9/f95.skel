@@ -1,0 +1,15 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.uniform.OTHER
+L25 import org.apache.spark.sql.DataFrame
+L26 import org.apache.spark.sql.OTHER.OTHER
+L42 override def v880 ( v881 : String ) : DataFrame = v882 ( v881 )
+L45 val v532~2 = v90 . m49 ( spark , new v719 ( v136 ) ) . update ( )
+L46 val v121~2 = v532~2 . m360
+L47 val v883 = v532~2 . m418
+L60 assert ( v121~2 . m419 >= v884 )
+L61 assert ( v121~2 . m420 >= v885 )
+L62 assert ( v121~2 . m421 . m26 . contains ( v886 . m19 ) )
+L63 assert ( v883 ( "n1109~2.n1175" ) === "true" )
+L64 assert ( Seq ( "n1104" , "n183" ) . contains ( v883 ( "delta.columnMapping.mode" ) ) )
+L65 assert ( v679 . m336 ( v532~2 . m53 ) )

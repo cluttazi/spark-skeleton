@@ -1,0 +1,38 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import io.delta.tables.star
+L22 import org.apache.spark.sql.DataFrame
+L23 import org.apache.spark.sql.internal.OTHER
+L24 import org.apache.spark.sql.OTHER.OTHER
+L33 protected def v10359 ( v1285 : String , v166 : String , v208 : String , v1172 : String , v1933 : String ) : Unit
+L40 protected def v10359 ( v10073 : String , v1631 : String , v5830 : String , v2869 : v10418 * ) : Unit
+L94 override protected def v10359 ( v1285 : String , v166 : String , v208 : String , v1172 : String , v1933 : String ) : Unit = spark . sql ( v10403 ( v10404 = None , v1285 , v166 , v208 , v1172 , v1933 ) )
+L102 override protected def v10359 ( v10073 : String , v1631 : String , v5830 : String , v2869 : v10418 * ) : Unit =
+L107 spark . sql ( v10403 ( v10404 = None , v10073 , v1631 , v5830 , v2878 = false , v2869 : _ * ) )
+L122 override protected def v10359 ( v1285 : String , v166 : String , v208 : String , v1172 : String , v1933 : String ) : Unit =
+L128 v10359 ( v10073 = v1285 , v1631 = v166 , v5830 = v208 , this . m1708~2 ( v209 = v1172 ) , this . m3695 ( v704 = v1933 ) )
+L136 override protected def v10359 ( v10073 : String , v1631 : String , v5830 : String , v2869 : v10418 * ) : Unit = v10489 ( v10073 , v1631 , v5830 , v2869 : _ * ) . execute ( )
+L155 def v10490 ( v2187 : v10418 , v2189 : DeltaMergeBuilder )
+L158 val v10491 : DeltaMergeMatchedActionBuilder = if ( v2187 . m719 != null ) v2189 . whenMatched ( v2187 . m719 )
+L160 else v2189 . whenMatched ( )
+L162 v10491 . delete ( )
+L166 v10491 . updateAll ( )
+L169 v10491 . updateExpr ( v10492 )
+L172 v10491 . updateExpr ( v10492 )
+L176 val v10491 : DeltaMergeNotMatchedActionBuilder = if ( v2187 . m719 != null ) v2189 . whenNotMatched ( v2187 . m719 )
+L178 else v2189 . whenNotMatched ( )
+L181 v10491 . insertAll ( )
+L184 v10491 . insertExpr ( v10493 )
+L187 val v10491 : DeltaMergeNotMatchedBySourceActionBuilder = if ( v2187 . m719 != null ) v2189 . whenNotMatchedBySource ( v2187 . m719 )
+L189 else v2189 . whenNotMatchedBySource ( )
+L191 v10491 . delete ( )
+L196 v10491 . updateExpr ( v10492 )
+L199 v10491 . updateExpr ( v10492 )
+L204 val v179 = v2529 . m3365 ( spark , v2529 . m3366 ( v10073 ) )
+L208 val v10373 : DataFrame =
+L210 var v9 = if ( v10494 . m20 ( s3373[] ) ) spark . sql ( v10494 ) else spark . table ( v10494 )
+L212 v2197 => v9 = v9 . as ( v2197 )
+L213 v9
+L216 var v2189 = v179 . merge ( v10373 , v5830 )
+L218 v2189 = v10490 ( v2187 , v2189 )
+L220 v2189

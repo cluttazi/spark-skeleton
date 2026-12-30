@@ -1,0 +1,7 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.SparkSession
+L31 override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit =
+L41 if ( spark . sessionState . conf . getConf ( v7079 ) )

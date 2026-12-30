@@ -1,0 +1,349 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L30 import io.delta.tables.{DeltaTable=>OTHER}
+L35 import org.apache.spark.SparkConf
+L36 import org.apache.spark.sql.star
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.expressions.OTHER
+L39 import org.apache.spark.sql.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.OTHER.star
+L41 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L42 import org.apache.spark.sql.OTHER.streaming.OTHER.OTHER
+L43 import org.apache.spark.sql.functions.star
+L44 import org.apache.spark.sql.streaming.star
+L45 import org.apache.spark.sql.types.star
+L46 import org.apache.spark.util.OTHER
+L61 v9226
+L61 ( v1924 , v1911 ) =>
+L63 val v1913 = v6614 . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) . start ( v1924 . m83 )
+L68 v1913 . stop ( )
+L72 protected def v9226 ( v100 : ( v93~2 , v93~2 ) => Unit ) : Unit =
+L75 v100 ( v9227 , v9228 )
+L112 protected def v9229 ( v100 : ( String , v93~2 ) => Unit ) : Unit =
+L117 val v165 = "n3641" + v1911 . m66 . m1058 ( s2408[digits,letters] , "" )
+L118 v716 ( v165 )
+L119 v100 ( v165 , v1911 )
+L122 v1924 =>
+L123 v100 ( v1924 . m83 , v1911 )
+L130 protected def v1909~2 ( v317 : DataStreamWriter [ _ ] , v1285 : String ) : StreamingQuery = if ( v9230 ) v317 . toTable ( v1285 ) else v317 . start ( v1285 )
+L134 protected def v9231 ( v1285 : String ) : DataFrame = if ( v9230 ) spark . read . table ( v1285 ) else spark . read . format ( "delta" ) . load ( v1285 )
+L138 protected def v9232 ( v1285 : String ) : v90 = if ( v9230 ) v90 . m49 ( spark , v719 ( v1285 ) )
+L140 else v90 . m49 ( spark , v1285 )
+L143 protected def v9233 ( v1285 : String ) : v9234 = if ( v9230 ) v9234 . forName ( spark , v1285 )
+L145 else v9234 . forPath ( spark , v1285 )
+L149 v9229
+L151 val v9 = v6614 . toDF ( )
+L152 def v9235 ( ) : StreamingQuery = v1909~2 ( v9 . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) , v1285 )
+L159 var v1913 = v9235 ( )
+L160 val v5 = v9232 ( v1285 )
+L162 v6614 . m3498 ( 1 )
+L163 v1913 . processAllAvailable ( )
+L165 def v6004~2 : DataFrame = v9231 ( v1285 )
+L166 v2241 ( v6004~2 . as [ Int ] , 1 )
+L167 assert ( v5 . update ( ) . m2254 . head == ( v1913 . m78 . m10 -> 0 ) )
+L169 v6614 . m3498 ( INT )
+L170 v1913 . processAllAvailable ( )
+L172 v2241 ( v6004~2 . as [ Int ] , 1 , INT )
+L173 assert ( v5 . update ( ) . m2254 . head == ( v1913 . m78 . m10 -> 1 ) )
+L175 v6614 . m3498 ( INT )
+L176 v1913 . processAllAvailable ( )
+L178 v2241 ( v6004~2 . as [ Int ] , 1 , INT , INT )
+L179 assert ( v5 . update ( ) . m2254 . head == ( v1913 . m78 . m10 -> INT ) )
+L185 val v2792 = v1913 . m78
+L186 v1913 . stop ( )
+L187 v1913 = v9235 ( )
+L188 v1913 . processAllAvailable ( )
+L192 v2241 ( v6004~2 . as [ Int ] , 1 , INT , INT )
+L193 assert ( v1913 . m78 == v2792 )
+L194 assert ( v5 . update ( ) . m2254 . head == ( v2792 . m10 -> INT ) )
+L197 v6614 . m3498 ( INT )
+L198 v1913 . processAllAvailable ( )
+L200 v2241 ( v6004~2 . as [ Int ] , 1 , INT , INT , INT )
+L201 assert ( v5 . update ( ) . m2254 . head == ( v2792 . m10 -> INT ) )
+L203 v1913 . stop ( )
+L211 v9229
+L213 val v9 = v6614 . toDF ( )
+L214 val v1913 = v1909~2 ( v9 . groupBy ( ) . count ( ) . writeStream . outputMode ( "complete" ) . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) , v1285 )
+L222 val v5 = v9232 ( v1285 )
+L224 v6614 . m3498 ( 1 )
+L225 v1913 . processAllAvailable ( )
+L227 val v6004~2 = v9231 ( v1285 )
+L228 v2241 ( v6004~2 . as [ Long ] , 1 )
+L229 assert ( v5 . update ( ) . m2254 . head == ( v1913 . m78 . m10 -> 0 ) )
+L231 v6614 . m3498 ( INT )
+L232 v1913 . processAllAvailable ( )
+L234 v2241 ( v6004~2 . as [ Long ] , INT )
+L235 assert ( v5 . update ( ) . m2254 . head == ( v1913 . m78 . m10 -> 1 ) )
+L237 v6614 . m3498 ( INT )
+L238 v1913 . processAllAvailable ( )
+L240 v2241 ( v6004~2 . as [ Long ] , INT )
+L241 assert ( v5 . update ( ) . m2254 . head == ( v1913 . m78 . m10 -> INT ) )
+L243 v1913 . stop ( )
+L251 v9229
+L253 val v9 = v6614 . toDF ( )
+L255 v1909~2 ( v9 . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . outputMode ( "update" ) . format ( "delta" ) , v1285 )
+L273 val v9 = v6614 . toDF ( )
+L275 v9 . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) . start ( )
+L288 v9229
+L290 val v1913 = v1909~2 ( v6614 . toDS ( ) . map ( v4 => ( v4 , v4 . m24 ) ) . toDF ( "n1142" , "n3642" ) . writeStream . partitionBy ( "n1142" ) . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) , v1285 )
+L303 v6614 . m3498 ( s736[letters,space] )
+L305 v1913 . processAllAvailable ( )
+L307 val v6004~2 = v9231 ( v1285 )
+L308 v2241 ( v6004~2 . as [ ( String , Int ) ] , ( s736[letters,space] , s736[letters,space] . m24 ) )
+L310 v1913 . stop ( )
+L316 v9229
+L319 def v9236 ( ) : StreamingQuery = v1909~2 ( v2240 . map ( v95 => ( v95 , v95 * INT ) ) . toDF ( "n183" , "n1142" ) . writeStream . partitionBy ( "n183" ) . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) , v1285 )
+L329 var v1913 = v9236 ( )
+L332 v6614 . m3498 ( 1 , INT , INT )
+L334 v1913 . processAllAvailable ( )
+L337 def v6004~2 : DataFrame = v9231 ( v1285 )
+L341 assert ( v6004~2 . schema === v473 )
+L348 val v9237 = v6004~2 . queryExecution . m367 . collect {
+L351 assert ( v9237 . m33 === 1 )
+L352 val v165 = v9237 . head . m324
+L353 val v1514 = v165 . m2333 ( ) . collect {
+L356 val v9238 = v165 . columns ( ) . map ( _ . m19 ) . m156 - - v1514
+L357 assert ( v1514 . contains ( "n183" ) )
+L358 assert ( v9238 . contains ( "n1142" ) )
+L360 val v9239 = v6004~2 . queryExecution . m367 . collect {
+L365 assert ( v9239 . m33 === 1 )
+L366 assert ( v9239 . head . m272 . exists ( _ . m19 == "n183" ) )
+L367 assert ( v9239 . head . m939 . exists ( _ . m19 == "n1142" ) )
+L371 v2241 ( v6004~2 . as [ ( Int , Int ) ] , ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) )
+L376 def v9240 ( v9 : DataFrame ) ( v3904 : Seq [ v7360~2 ] => Unit ) : Unit =
+L377 val v9241 = v9 . queryExecution . m1237 . collect {
+L379 v1881 . m3515 ( ) . head . m212 [ v9242 ] . m3516
+L385 if ( v9241 . isEmpty )
+L388 v3904 ( v9241 )
+L392 v9240 ( v6004~2 )
+L394 assert ( v3413 . flatMap ( _ . m615 . map ( _ . m114 ) ) . distinct . m33 === INT )
+L398 v9240 ( v6004~2 . filter ( sql`n183 = 1` ) )
+L400 val v9243 = v3413 . flatMap ( _ . m615 )
+L401 assert ( v9243 . forall ( _ . m114 . getInt ( 0 ) == 1 ) )
+L402 assert ( v9243 . map ( _ . m114 ) . distinct . m33 === 1 )
+L406 v9240 ( v6004~2 . filter ( sql`n183 in ( 1 , INT )` ) )
+L407 val v9243 = v3413 . flatMap ( _ . m615 )
+L408 assert ( v9243 . forall ( _ . m114 . getInt ( 0 ) != INT ) )
+L409 assert ( v9243 . map ( _ . m114 ) . distinct . m33 === INT )
+L415 v1913 . stop ( )
+L416 v1913 = v9236 ( )
+L417 v1913 . processAllAvailable ( )
+L418 v2241 ( v6004~2 . as [ ( Int , Int ) ] , ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) )
+L420 v6614 . m3498 ( INT )
+L422 v1913 . processAllAvailable ( )
+L424 v2241 ( v6004~2 . as [ ( Int , Int ) ] , ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) , ( INT , INT ) )
+L427 if ( v1913 != null )
+L428 v1913 . stop ( )
+L435 private def v9244 ( v308 : v93~2 , v252 : Seq [ String ] ) : Unit =
+L437 val v9245 = Option ( v308 . listFiles ( ) ) . m18 ( Array . empty [ v93~2 ] ) . filter ( _ . m1669 ) . map ( _ . m66 )
+L440 assert ( v9245 . count ( v1086 => v1086 . m20 ( s1334[letters] ) && v1086 . m1310 ( s1980[] + v141 ) ) == 1 , s2409[letters,space,edge] + s2410[letters,space] , s942[] )
+L444 assert ( ! v9245 . exists ( v1086 => ! v1086 . m20 ( s1334[letters] ) && v1086 . m1310 ( s1980[] + v141 ) ) , s2411[letters,space,quote] )
+L455 v9229
+L458 val v1913 = v1909~2 ( v2240 . map ( v95 => ( v95 , v95 * INT ) ) . toDF ( "n183" , "n1142" ) . writeStream . partitionBy ( "n183" ) . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) , v1285 )
+L467 v6614 . m3498 ( 1 , INT , INT )
+L469 v1913 . processAllAvailable ( )
+L473 v2241 ( v9231 ( v1285 ) . as [ ( Int , Int ) ] , ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) )
+L478 assert ( v9232 ( v1285 ) . update ( ) . m53 . m1274 . m19 == v98 )
+L481 v2241 ( v9231 ( v1285 ) . filter ( sql`n183 = 1` ) . as [ ( Int , Int ) ] , ( 1 , INT ) )
+L483 v2241 ( v9231 ( v1285 ) . filter ( sql`n183 in ( 1 , INT )` ) . as [ ( Int , Int ) ] , ( 1 , INT ) , ( INT , INT ) )
+L486 val v308 = new v93~2 ( v9232 ( v1285 ) . m223 . m58 )
+L490 v9244 ( v308 , Seq ( s663[digits] , s786[digits] , s950[digits] ) )
+L492 val v9246 = Option ( v308 . listFiles ( ) ) . m18 ( Array . empty [ v93~2 ] ) . filter ( _ . m1669 ) . map ( _ . m66 ) . m1439 ( _ == "n1601" )
+L494 assert ( v9246 . m23 && ! v9246 . exists ( _ . contains ( s1980[] ) ) , s2412[digits,letters,space,edge,quote] + s2413[letters,space] , s942[] )
+L500 v1913 . stop ( )
+L513 v9229
+L514 v9247 ( v1285 , Seq ( v9234 . columnBuilder ( spark , "n183" ) . dataType ( "n1150~2" ) . build ( ) , v9234 . columnBuilder ( spark , "n1187" ) . dataType ( "n1191~2" ) . build ( ) ) , Map ( v489 . m1844 . m71 -> v9248 . m10 ) )
+L521 val v1913 = v1909~2 ( v6614 . toDF ( ) . toDF ( "n183" , "n3" ) . selectExpr ( sql`n183` , sql`parse_json ( n3 ) AS n1187` ) . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) , v1285 )
+L530 v6614 . m3498 ( ( 1 , s2414[digits,letters,quote] ) )
+L532 v1913 . processAllAvailable ( )
+L535 v1913 . stop ( )
+L541 v718 ( v9231 ( v1285 ) . selectExpr ( sql`n183` , sql`variant_get ( n1187 , s2415[letters] , "n1150~2" )` , sql`variant_get ( n1187 , s2416[letters] , "n1151~2" )` ) , Row ( 1 , 1 , "n3643" ) )
+L553 val v90~2 = v9232 ( v1285 )
+L554 val v532~2 = v90~2 . update ( )
+L556 val v1131 = v540 . m556 ( v532~2 . schema ( sql`n1187` ) )
+L557 val v25~2 = v532~2 . m328 . collect ( ) . map ( _ . m1039 ( v90~2 ) . m10 )
+L558 assert ( v25~2 . m23 , s2417[letters,space] )
+L559 v25~2 . exists {
+L560 val v1437 = v7773 . m94 ( v90~2 . m56 ( ) , new org . apache . m626 . m627 . m76~2 ( v93 ) )
+L563 val v88 = v1437 . m3517 . m3176 . m86
+L564 v88 . m3518 ( v88 . m3384 ( v1131 ) ) . m3519 ( ) . m3520 ( "n3644" )
+L567 v1437 . close ( )
+L573 v9229
+L575 val v9249 = v6614 . toDF . toDF ( "n3645" )
+L576 val v6004~2 = v9249 . selectExpr ( sql`cast ( n3645 AS TIMESTAMP ) AS n1143` ) . withWatermark ( "n1143" , "INT seconds" ) . groupBy ( window ( $ "n1143" , "INT seconds" ) ) . count ( ) . select ( "n3164~2.n1208" , "n3164~2.n1209" , "n14" )
+L583 val v1913 = v1909~2 ( v6004~2 . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) , v1285 )
+L591 v6614 . m3498 ( v9250 . map ( _ * 1 ) : _ * )
+L593 v1913 . processAllAvailable ( )
+L598 val v6004~2 = v9231 ( v1285 ) . selectExpr ( sql`cast ( n1208 AS BIGINT ) AS n1208` , sql`cast ( END AS BIGINT ) AS END` , sql`n14` )
+L603 v2241 ( v6004~2 . as [ ( Long , Long , Long ) ] , v2125 . map ( v6 => ( v6 . m3 . m3 , v6 . m3 . m4 , v6 . m4 ) ) : _ * )
+L615 if ( v1913 != null )
+L616 v1913 . stop ( )
+L623 v9229
+L626 val v1913 = v1909~2 ( v2240 . map ( v95 => ( v95 , v95 * INT ) ) . toDF ( "n183" , "n1142" ) . writeStream . partitionBy ( "n183" ) . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) , v1285 )
+L637 v6614 . m3498 ( 1 , INT , INT )
+L639 v1913 . processAllAvailable ( )
+L642 val v9251 = spark . range ( INT ) . select ( ' v136 . cast ( sql`INTEGER` ) , ' v136 % INT as "n3646" , ' v136 . cast ( sql`INTEGER` ) * INT as "n1142" ) . write . format ( "delta" ) . partitionBy ( "n183" , "n3646" ) . mode ( "append" )
+L652 v9251 . saveAsTable ( v1285 )
+L659 v9251 . save ( v1285 )
+L665 v1913 . stop ( )
+L671 v9226
+L671 ( v1924 , v1911 ) =>
+L674 val v1913 = v2240 . map ( v95 => ( v95 , v95 * INT ) ) . toDF ( "n183" , "n1142" ) . writeStream . partitionBy ( "n183" ) . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) . start ( v1924 . m83 )
+L684 v6614 . m3498 ( 1 , INT , INT )
+L686 v1913 . processAllAvailable ( )
+L690 spark . range ( INT ) . select ( ' v136 , ( ' v136 * INT ) . cast ( sql`STRING` ) as "n1142" ) . write . partitionBy ( "n183" ) . format ( "delta" ) . mode ( "append" ) . save ( v1924 . m83 )
+L702 v1913 . stop ( )
+L707 private def v9252 ( v100 : DataStreamWriter [ _ ] => StreamingQuery ) : Unit =
+L710 val v9253 = v1212 . toDF . writeStream . format ( "delta" ) . option ( "checkpointLocation" , v78 . m3220 ( v9254 = s2418[letters] ) . m83 )
+L716 val v44 = v100 ( v9253 ) . m212 [ v2668 ]
+L722 v1212 . m3498 ( 1 , INT , INT )
+L723 v44 . processAllAvailable ( )
+L725 v44 . stop ( )
+L728 val v1556 = v44 . m1300 . m699~2
+L729 val v9255 ( v446 , v1908 : v236 , _ , _ , _ , _ , _ ) = v1556
+L735 v9252 ( _ . toTable ( "n3158" ) )
+L744 v9252 ( _ . start ( v1288 . m83 ) )
+L749 v9229
+L752 val v317 = v2240 . map ( v95 => ( v95 , v95 * INT ) ) . toDF ( "n183" , "n1142" ) . writeStream . partitionBy ( "n183" , "n1142" ) . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" )
+L763 v317 . toTable ( v1285 )
+L767 val v1913 = v317 . start ( v1285 )
+L769 v6614 . m3498 ( 1 )
+L770 v1913 . awaitTermination ( INT )
+L778 v9229
+L783 def v743 : DataFrame = v9231 ( v1285 )
+L785 def v9256 ( v9 : DataFrame ) : Unit = v9257 ( v1916 )
+L786 var v44 : StreamingQuery = null
+L788 v1212 . m3498 ( 0 )
+L789 v44 = v1909~2 ( v9 . writeStream . format ( "delta" ) . option ( "checkpointLocation" , v1911 . m10 ) , v1285 )
+L794 v44 . processAllAvailable ( )
+L796 if ( v44 != null ) v44 . stop ( )
+L802 val v5 = v9232 ( v1285 )
+L803 val v9258 = v5 . update ( ) . m65
+L804 assert ( v9258 > v9259 , s2419[letters,space] )
+L805 v9259 = v9258
+L806 val v9260 = v5 . m663 ( v9258 ) . m2 . head . m4
+L807 v9260 . m1840 {
+L811 v9256 ( v240 )
+L817 v9256 ( v240 . join ( v743 , "n1142" ) )
+L826 val v88 = new StructType ( ) . add ( "n18" , StringType ) . add ( "n1099" , new StructType ( ) . add ( "n18" , StringType ) . add ( "n192" , IntegerType , v813 = false ) ) . add ( "n127" , IntegerType , v813 = false )
+L833 v9229
+L837 val v44 = v1909~2 ( spark . readStream . format ( "json" ) . schema ( v88 ) . load ( v8790 . m83 ) . withColumn ( "n1886" , input_file_name ( ) ) . writeStream . format ( "delta" ) . trigger ( org . apache . spark . sql . m3222 . m3398 . m3521 ) . option ( "checkpointLocation" , v1911 . m83 ) , v1285 )
+L849 v44 . awaitTermination ( )
+L851 v718 ( v9231 ( v1285 ) . drop ( "n1886" ) , Seq ( Row ( "n465" , Row ( "n465" , null ) , null ) ) )
+L860 v9229
+L862 val v9 = v6614 . toDF ( )
+L863 val v1913 = v1909~2 ( v9 . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . option ( "userMetadata" , s2420[letters] ) . format ( "delta" ) , v1285 )
+L869 val v5 = v9232 ( v1285 )
+L871 v6614 . m3498 ( 1 )
+L872 v1913 . processAllAvailable ( )
+L874 val v9261 = v9233 ( v1285 ) . history ( 1 ) . as [ v8942 ] . head
+L877 assert ( v9261 . m2477 === Some ( s2420[letters] ) )
+L878 v1913 . stop ( )
+L887 val v1924 = v90 . m49 ( spark , v719 ( v169 ) ) . m223
+L890 val v236~2 = new v236 ( spark . sqlContext , v1924 , v2260 = Seq . empty [ String ] , v2791 = OutputMode . Append , v1729 = new v1742 ( Map ( "n3647" -> v1924 . m10 , "n1131" -> v1924 . m10 ) , spark . sessionState . conf ) )
+L903 val v2262 = v778 [ v236 ] . m3522 . find ( v100 => v100 . m66 . contains ( "n2162" ) && v100 . m3518 == v778 [ v90 ] )
+L905 assert ( v2262 . m296 , s2421[letters,space] )
+L906 v2262 . exists {
+L913 assert ( ! v9262 ( v236~2 ) , s2422[letters,space] )
+L924 private def v9247 ( v1285 : String , v1567 : Seq [ StructField ] , v366 : Map [ String , String ] = Map . empty ) : Unit =
+L929 val v173 = v9234 . create ( spark )
+L930 if ( v9230 ) v173 . tableName ( v1285 ) else v173 . location ( v1285 )
+L931 v1567 . foreach ( v173 . m3523 )
+L932 case ( v140 , v141 ) => v173 . property ( v140 , v141 )
+L933 v173 . execute ( )
+L938 v9229
+L939 val v1567 = Seq ( v9234 . columnBuilder ( spark , "n183" ) . dataType ( "n1150~2" ) . build ( ) , v9234 . columnBuilder ( spark , "n1187" ) . dataType ( "n1493" ) . nullable ( true ) . generatedAlwaysAs ( "null" ) . build ( ) )
+L947 v9247 ( v1285 , v1567 )
+L950 val v9263 = v6614 . toDF ( ) . toDF ( "n183" ) . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" )
+L958 val v44 = v1909~2 ( v9263 , v1285 )
+L959 v6614 . m3498 ( 1 )
+L960 v44 . processAllAvailable ( )
+L973 v9229
+L974 val v1567 = Seq ( v9234 . columnBuilder ( spark , "n183" ) . dataType ( "n1150~2" ) . build ( ) , v9234 . columnBuilder ( spark , "n1187" ) . dataType ( "n1493" ) . nullable ( true ) . build ( ) )
+L981 v9247 ( v1285 , v1567 )
+L984 val v9263 = v6614 . toDF ( ) . toDF ( "n183" ) . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" )
+L991 val v44 = v1909~2 ( v9263 , v1285 )
+L993 v6614 . m3498 ( 1 )
+L994 v44 . processAllAvailable ( )
+L995 v718 ( v9231 ( v1285 ) , Row ( 1 , null ) )
+L997 v44 . stop ( )
+L1005 v9229
+L1006 val v1567 = Seq ( v9234 . columnBuilder ( spark , "n183" ) . dataType ( "n1150~2" ) . build ( ) , v9234 . columnBuilder ( spark , "n1142" ) . dataType ( "n1150~2" ) . nullable ( true ) . build ( ) )
+L1013 v9247 ( v1285 , v1567 )
+L1016 val v9263 = v6614 . toDF ( ) . toDF ( "n183" ) . withColumn ( "n1142" , lit ( null ) . cast ( NullType ) ) . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" )
+L1025 val v44 = v1909~2 ( v9263 , v1285 )
+L1026 v6614 . m3498 ( 1 )
+L1027 v44 . processAllAvailable ( )
+L1040 v9229
+L1043 val v9263 = v2240 . map ( v95 => ( v95 , new v9056 ( ) ) ) . toDF ( "n183" , "n1142" ) . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" )
+L1051 val v44 = v1909~2 ( v9263 , v1285 )
+L1052 v6614 . m3498 ( INT )
+L1053 v44 . processAllAvailable ( )
+L1108 v9226
+L1108 ( v1924 , v1911 ) =>
+L1110 def v8769 ( v9 : DataFrame ) : Unit = v9 . coalesce ( 1 ) . write . mode ( "append" ) . save ( v8790 . m83 )
+L1114 Seq ( INT ) . toDF ( "n1142" ) . write . format ( "delta" ) . save ( v1924 . m83 )
+L1116 val v9 = spark . readStream . schema ( new StructType ( ) . add ( "n1142" , IntegerType , true ) ) . parquet ( v8790 . m83 )
+L1120 def v9264 ( v9 : DataFrame ) : StreamingQuery = v9 . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) . start ( v1924 . m83 )
+L1125 val v1913 = v9264 ( v9 )
+L1126 val v5 = v90 . m49 ( spark , v1924 . m83 )
+L1129 v8769 ( Seq ( 1 ) . toDF ( "n1142" ) )
+L1130 v1913 . processAllAvailable ( )
+L1132 def v6004~2 : DataFrame = spark . read . format ( "delta" ) . load ( v1924 . m83 )
+L1134 v2241 ( v6004~2 . as [ Int ] , INT , 1 )
+L1135 v119 ( v5 . update ( ) . m2254 . head == ( v1913 . m78 . m10 -> 0 ) )
+L1137 sql ( sql`ALTER TABLE delta . `n9`` + sql`n1316 n1196 n1142 TO n3648` )
+L1143 v8769 ( Seq ( INT ) . toDF ( "n1142" ) )
+L1144 v1913 . processAllAvailable ( )
+L1150 val v9265 = v9264 ( v9 )
+L1152 v8769 ( Seq ( INT ) . toDF ( "n1142" ) )
+L1153 v9265 . processAllAvailable ( )
+L1159 val v210 = spark . readStream . schema ( new StructType ( ) . add ( "n1142" , IntegerType , true ) ) . parquet ( v8790 . m83 ) . withColumnRenamed ( "n1142" , "n3648" )
+L1163 val v9266 = v9264 ( v210 )
+L1165 v8769 ( Seq ( INT ) . toDF ( "n1142" ) )
+L1166 v9266 . processAllAvailable ( )
+L1167 v718 ( v6004~2 , Row ( INT ) : : Row ( 1 ) : : Row ( INT ) : : Row ( INT ) : : Row ( INT ) : : v96 )
+L1169 assert ( v6004~2 . schema == new StructType ( ) . add ( "n3648" , IntegerType , true ) )
+L1170 v9266 . stop ( )
+L1173 v8769 ( Seq ( INT ) . toDF ( "n1142" ) )
+L1174 v1913 . processAllAvailable ( )
+L1177 v718 ( v6004~2 , Row ( INT , null ) : : Row ( 1 , null ) : : Row ( null , INT ) : : v96 )
+L1178 assert ( v6004~2 . schema == new StructType ( ) . add ( "n3648" , IntegerType , true ) . add ( "n1142" , IntegerType , true ) )
+L1181 v1913 . stop ( )
+L1195 v9226
+L1195 ( v1924 , v1911 ) =>
+L1197 def v8769 ( v9 : DataFrame ) : Unit = v9 . coalesce ( 1 ) . write . mode ( "append" ) . save ( v8790 . m83 )
+L1201 Seq ( ( 1 , INT ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v1924 . m83 )
+L1205 val v9 = spark . readStream . schema ( new StructType ( ) . add ( "n183" , IntegerType , true ) . add ( "n1142" , IntegerType , true ) ) . parquet ( v8790 . m83 )
+L1211 def v9264 ( v9 : DataFrame ) : StreamingQuery = v9 . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) . start ( v1924 . m83 )
+L1216 val v1913 = v9264 ( v9 )
+L1217 val v5 = v90 . m49 ( spark , v1924 . m83 )
+L1219 v8769 ( Seq ( ( INT , INT ) ) . toDF ( "n183" , "n1142" ) )
+L1220 v1913 . processAllAvailable ( )
+L1222 def v6004~2 : DataFrame = spark . read . format ( "delta" ) . load ( v1924 . m83 )
+L1225 v2241 ( v6004~2 . as [ ( Int , Int ) ] , ( 1 , INT ) , ( INT , INT ) )
+L1226 assert ( v5 . update ( ) . m2254 . head == ( v1913 . m78 . m10 -> 0 ) )
+L1229 sql ( sql`ALTER TABLE delta . `n9` DROP n1196 n1142` )
+L1235 v8769 ( Seq ( ( INT , INT ) ) . toDF ( "n183" , "n1142" ) )
+L1236 v1913 . processAllAvailable ( )
+L1242 val v9265 = v9264 ( v9 )
+L1244 v8769 ( Seq ( ( INT , INT ) ) . toDF ( "n183" , "n1142" ) )
+L1245 v9265 . processAllAvailable ( )
+L1251 val v210 = spark . readStream . schema ( new StructType ( ) . add ( "n183" , IntegerType , true ) ) . parquet ( v8790 . m83 )
+L1254 val v9266 = v9264 ( v210 )
+L1257 v8769 ( Seq ( ( INT , INT ) ) . toDF ( "n183" , "n1142" ) )
+L1258 v9266 . processAllAvailable ( )
+L1259 v718 ( v6004~2 , Row ( 1 ) : : Row ( INT ) : : Row ( INT ) : : Row ( INT ) : : Row ( INT ) : : v96 )
+L1261 assert ( v6004~2 . schema == new StructType ( ) . add ( "n183" , IntegerType , true ) )
+L1262 v9266 . stop ( )
+L1264 v8769 ( Seq ( ( INT , INT ) ) . toDF ( "n183" , "n1142" ) )
+L1265 v1913 . processAllAvailable ( )
+L1269 v718 ( v6004~2 , Row ( 1 , null ) : : Row ( INT , null ) : : Row ( INT , INT ) : : v96 )
+L1270 assert ( v6004~2 . schema == new StructType ( ) . add ( "n183" , IntegerType , true ) . add ( "n1142" , IntegerType , true ) )
+L1272 v1913 . stop ( )

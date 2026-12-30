@@ -1,0 +1,82 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.catalog.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L31 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L34 import org.apache.spark.sql.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER
+L67 ( 1 v101 INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v165 )
+L69 var v179 = v1797 ( spark , v719 ( v165 ) )
+L70 def v90~2 = v179 . m194
+L71 assert ( v179 . m64 . m649 . isEmpty )
+L75 v179 . m3257 ( ) . m48 ( v906 , v1393 ( ) )
+L76 v332 ( v9922 ( v906 ) , v9922 ( v90~2 . update ( ) . m649 ) )
+L77 assert ( v90~2 . update ( ) . m1050 . m1051 . m65 === - 1 )
+L80 v90~2 . checkpoint ( v90~2 . m52 )
+L84 v179 = v1797 ( spark , v719 ( v165 ) )
+L85 assert ( ! v179 . m64 . m1050 . m1051 . isEmpty )
+L87 v332 ( v9922 ( v906 ) , v9922 ( v179 . m64 . m649 ) )
+L93 v179 = v1797 ( spark , v719 ( v165 ) )
+L94 val v2957 = v179 . m64 . m1951
+L96 v332 ( v9922 ( v2957 . m26 . m649 . m26 ) , v9922 ( v906 ) )
+L99 assert ( v2957 . isEmpty )
+L101 assert ( v90~2 . update ( ) . m1798 ( ) )
+L119 ( 1 v101 INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v165 )
+L122 val v179 = v1797 ( spark , v719 ( v165 ) )
+L123 val v90~2 = v179 . m194
+L124 assert ( v179 . m64 . m649 . isEmpty )
+L129 v179 . m3257 ( ) . m48 ( v906 , v1393 ( ) )
+L130 v332 ( v9922 ( v906 ) , v9922 ( v90~2 . update ( ) . m649 ) )
+L131 assert ( v90~2 . update ( ) . m1050 . m1051 . m65 === - 1 )
+L134 v179 . m50 ( ) . m48 ( v906~2 ( "n1609" , "" , true ) : : v96 , v1393 ( ) )
+L139 v332 ( v9922 ( v9923 ) , v9922 ( v90~2 . update ( ) . m649 ) )
+L145 v179 . m50 ( ) . m48 ( v96 , v89 )
+L146 var v532~2 = v90~2 . update ( )
+L147 v332 ( v9922 ( v9923 ) , v532~2 . m649 )
+L149 v90~2 . checkpoint ( v532~2 )
+L150 v332 ( v9922 ( v9923 ) , v90~2 . update ( ) . m649 )
+L157 v532~2 = v90 . m1045 ( spark , v719 ( v165 ) ) . m4
+L158 v332 ( v9922 ( v9923 ) , v532~2 . m649 )
+L164 def v9924 ( v90~2 : v90 , v9925 : Seq [ v906~2 ] , v9926 : Boolean ) : Unit =
+L168 val v532~2 = v90~2 . update ( )
+L169 assert ( v532~2 . m1798 ( ) )
+L170 v332 ( v9922 ( v9925 ) , v9922 ( v532~2 . m649 ) )
+L171 assert ( v532~2 . m1951 . m23 )
+L173 assert ( v532~2 . m1951 . m26 . m649 . m23 )
+L174 v332 ( v9922 ( v9925 ) , v9922 ( v532~2 . m1951 . m26 . m649 . m26 ) )
+L178 assert ( v532~2 . m1951 . m26 . m649 . isEmpty )
+L192 val v90~2 = v90 . m49 ( spark , v719 ( v165 ) )
+L193 v9924 ( v90~2 , Seq . empty , true )
+L195 v90~2 . m50 ( ) . m48 ( v906~2 ( "n1609" , "" , false ) : : v96 , v1393 ( ) )
+L198 v9924 ( v90~2 , v906~2 ( "n1609" , "" , false ) : : v96 , true )
+L201 v90~2 . m50 ( ) . m48 ( v906~2 ( "n1610" , "" , false ) : : v96 , v1393 ( ) )
+L204 v9924 ( v90~2 , v906~2 ( "n1609" , "" , false ) : : v906~2 ( "n1610" , "" , false ) : : v96 , true )
+L210 v90~2 . m50 ( ) . m48 ( v906~2 ( "n1611" , "" , false ) : : v96 , v1393 ( ) )
+L213 v9924 ( v90~2 , v906~2 ( "n1609" , "" , false ) : : v906~2 ( "n1610" , "" , false ) : : v906~2 ( "n1611" , "" , false ) : : v96 , false )
+L232 val v179 = v1797 ( spark , v719 ( v165 ) )
+L233 val v90~2 = v179 . m194
+L234 val v365 = v179 . m3257 ( ) . m48 ( v906~2 ( "n1609" , "" , false ) : : v96 , v1393 ( ) )
+L238 val v532~2 = v90~2 . update ( )
+L239 assert ( v532~2 . m1951 . m23 )
+L240 assert ( v532~2 . m1951 . m26 . m649 . m23 )
+L241 val v9927 = v532~2 . m1951 . m26
+L244 val v9928 = v9927 . copy ( v906 = None )
+L245 val v317 = v1885 . create ( v90~2 . m57 , v90~2 . m56 ( ) )
+L246 val v3149 = v113 . toJson ( v9928 ) + "\\n"
+L247 val v183 = v317 . m1018 ( v109 . m1304 ( v90~2 . m57 , v365 + 1 ) , v1893 = false )
+L250 v183 . write ( v3149 . getBytes ( v2087 ) )
+L251 v183 . close ( )
+L254 val v8108 = v90~2 . m60 . read ( v109 . m1304 ( v90~2 . m57 , v365 + 1 ) , v90~2 . m56 ( ) )
+L260 val v9929 = v113 . m3299 . m3300 [ v2958 ] ( v8108 . head )
+L261 assert ( v9928 == v9929 )
+L307 ( 1 v101 INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v165 )
+L308 val v179 = v1797 ( spark , v719 ( v165 ) )
+L313 v179 . m3257 ( ) . m48 ( v906 , v1393 ( ) )
+L322 ( 1 v101 INT ) . toDF ( ) . write . format ( "delta" ) . save ( v361 . m135 )
+L323 val v90~2 = v90 . m49 ( spark , v361 )
+L326 v90~2 . m50 ( ) . m48 ( v906 , v1393 ( ) )

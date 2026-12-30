@@ -1,0 +1,45 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.catalog.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import io.delta.tables.DeltaTable
+L28 import org.apache.spark.OTHER
+L29 import org.apache.spark.OTHER.util.OTHER
+L30 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L31 import org.apache.spark.sql.functions.star
+L32 import org.apache.spark.sql.internal.OTHER
+L42 private def v7957 ( spark : SparkSession ) : Unit =
+L45 spark . range ( 1 , INT ) . write . format ( "delta" ) . save ( v1212 . m83 )
+L46 spark . sql ( sql`VACUUM delta . `n9`` )
+L53 val spark = SparkSession . builder ( ) . appName ( "n3024" ) . master ( s659[digits,letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )
+L60 v7957 ( spark )
+L62 spark . close ( )
+L67 val spark = SparkSession . builder ( ) . appName ( "n3025" ) . master ( s659[digits,letters] ) . m3232 ( new v198 . m72 . sql . m1136 ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )
+L74 v7957 ( spark )
+L76 spark . close ( )
+L81 v826 ( v777 . m380 . m71 -> v778 [ org . apache . spark . sql . m72 . catalog . m1138 ] . m66 )
+L84 spark =>
+L85 val v7958 = spark . sessionState . m1156 . m321 . catalog ( "n3021" )
+L86 assert ( v7958 . m47 [ org . apache . spark . sql . m72 . catalog . m1138 ] )
+L92 v826 ( v777 . m380 . m71 -> v778 [ org . apache . spark . sql . m72 . catalog . m1138 ] . m66 )
+L95 spark =>
+L97 assert ( v90 . m49 ( spark , v91~2 ) . m1384 == false )
+L105 v826 ( "" -> "" )
+L105 spark =>
+L107 val v14 = v758 [ v3509 ]
+L108 v90 . m49 ( spark , v91~2 )
+L110 assert ( v14 . m47 [ v3509 ] )
+L111 assert ( v14 . m1192 ( ) == "n3026" )
+L119 v826 ( v142 . m1675 . m71 -> "false" )
+L119 spark =>
+L121 v90 . m49 ( spark , v91~2 )
+L122 assert ( v90 . m49 ( spark , v91~2 ) . m1384 == false )
+L127 private def v826 ( v7959 : ( String , String ) * ) ( v100 : SparkSession => Unit ) : Unit =
+L128 var v173 = SparkSession . builder ( ) . appName ( "n3027" ) . master ( s659[digits,letters] ) . config ( "spark.sql.warehouse.dir" , v7960 ( ) )
+L133 v354 => v173 = v173 . config ( v354 . m3 , v354 . m4 )
+L134 val spark = v173 . getOrCreate ( )
+L136 v100 ( spark )
+L138 spark . close ( )
+L142 private def v7961 ( v100 : => Unit ) : Unit =
+L143 val v14 = v758 [ AnalysisException ] ( v100 )
+L151 v2410 => assert ( v14 . m373 ( ) . contains ( v2410 ) , s1701[letters,space,edge] + v14 )

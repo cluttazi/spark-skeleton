@@ -1,0 +1,74 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.catalog.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.SparkConf
+L28 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,Row}
+L29 import org.apache.spark.sql.OTHER.util.OTHER
+L30 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.catalog.OTHER.{OTHER,OTHER}
+L32 import org.apache.spark.sql.OTHER.write.OTHER
+L33 import org.apache.spark.sql.internal.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.types.StructType
+L36 import org.apache.spark.sql.util.OTHER
+L50 override protected def v82 : SparkConf =
+L51 val v2 = super . m45 . set ( v142 . m1214 . m71 , "true" )
+L54 v2 . set ( v142 . m1215 . m71 , "STRICT" )
+L55 v2395 . foreach ( v2396 => v2 . set ( v777 . m380 . m71 , v2396 ) )
+L57 v2
+L74 protected def v2397 ( v882 : => DataFrame ) : Unit =
+L92 val v776 = spark . newSession ( )
+L93 v776 . conf . set ( v777 . m380 . m71 , v778 [ v779 ] . m66 )
+L96 v776 . conf . set ( v142 . m1215 . m71 , "n1080~2" )
+L97 v776 . conf . set ( v142 . m1214 . m71 , "false" )
+L98 val v2398 = spark . catalog . m1216
+L99 v776 . m1217 {
+L100 v776 . catalog . setCurrentDatabase ( v2398 )
+L101 v776 . sql ( v2399 )
+L107 sql ( sql`DESCRIBE HISTORY TEMPLATE LIMIT 1` ) . select ( "n1301" ) . head ( ) . getLong ( 0 )
+L111 val v2400 = spark . sessionState . m321 . m322
+L112 assert ( v2400 . m47 [ v2401 ] )
+L117 sql ( sql`CREATE TABLE n17 ( n183 INT ) USING TEMPLATE` )
+L119 v2397
+L119 v2402 ( sql ( sql`INSERT INTO n17 VALUES ( 1 ) , ( INT )` ) )
+L121 v718 ( sql ( sql`SELECT n183 FROM n17 ORDER BY n183` ) , v217 )
+L129 sql ( sql`CREATE TABLE n17 ( n183 INT ) USING TEMPLATE` )
+L130 v2403 ( sql`INSERT INTO n17 VALUES ( 1 ) , ( INT )` )
+L132 v2397
+L132 v2402 ( sql ( sql`INSERT INTO n17 SELECT n183 + INT FROM n17` ) )
+L138 v718 ( sql ( sql`SELECT n183 FROM n17 ORDER BY n183` ) , v217 )
+L147 sql ( sql`CREATE TABLE delta . `n9` ( n183 INT ) USING TEMPLATE` )
+L150 v2397
+L150 v2402 ( sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 ) , ( INT )` ) )
+L152 v718 ( sql ( sql`SELECT n183 FROM TEMPLATE ORDER BY n183` ) , v217 )
+L161 sql ( sql`CREATE TABLE n1202 ( n183 BIGINT ) USING TEMPLATE TBLPROPERTIES ( | "delta.enableChangeDataFeed" = "false" , | "delta.enableRowTracking" = "true" , | "delta.enableDeletionVectors" = "false" | )` . m32 )
+L167 v2403 ( sql`INSERT INTO n1202 VALUES ( 1 )` )
+L168 v2403 ( sql`INSERT INTO n1202 VALUES ( INT )` )
+L169 v2403 ( sql`INSERT INTO n1202 VALUES ( INT )` )
+L170 sql ( sql`CREATE TABLE n1809 ( n183 BIGINT ) USING TEMPLATE` )
+L175 v2397
+L177 sql ( sql`INSERT INTO n1809 SELECT n183 FROM n1202 n1810 FROM n1301~2 INT TO n1301~2 INT` )
+L182 v718 ( sql ( sql`SELECT n183 FROM n1809` ) , v217 )
+L192 sql ( sql`CREATE TABLE n17 ( n183 INT , n1083 INT ) USING TEMPLATE PARTITIONED BY ( n1083 )` )
+L193 v2403 ( sql`INSERT INTO n17 VALUES ( 1 , 1 ) , ( INT , INT )` )
+L197 v2402 ( sql ( sql`DELETE FROM n17 TEMPLATE` ) )
+L212 v718 ( sql ( sql`SELECT * FROM n17` ) , Seq ( Row ( 1 , 1 ) , Row ( INT , INT ) ) )
+L219 sql ( sql`CREATE TABLE n17 ( n183 INT ) USING TEMPLATE` )
+L220 v2403 ( sql`INSERT INTO n17 VALUES ( 1 )` )
+L222 val v655 = spark . sessionState . m321 . catalog ( spark . catalog . currentCatalog ( ) ) . m212 [ v2401 ]
+L224 val v1332~2 = v655 . m1218 ( new v2404 { override def v136 ( ) : String = s1227[letters] } )
+L228 val v656 = v657 . m91 ( Array ( spark . catalog . m1216 ) , "n17" )
+L229 val v165 = v1332~2 . catalog ( ) . m212 [ v2405 ] . m309 ( v656 ) . m212 [ v2406 ]
+L233 override def v88 ( ) : StructType = v165 . schema ( )
+L239 v165 . m1219 ( v73 ) . build ( ) . m1220 ( )
+L242 v1927 ( v1604 = v758 [ AnalysisException ] ( v2407 ( ) ) , v208 = "n1811.n1812" , v1929 = s1228[digits,letters] , v1731 = Map ( "n1813" -> Seq ( spark . catalog . m1221 , spark . catalog . m1216 , "n17" ) . map ( v2408 . m1222 ) . m5 ( "." ) , "n1515" -> s1229[letters,space] ) )
+L258 try v1332~2 . m1223 ( )
+L259 finally v1332~2 . close ( )
+L262 v718 ( sql ( sql`SELECT * FROM n17` ) , Seq ( Row ( 1 ) ) )
+L273 def v2409 ( v2410 : v1696~2 ) : Boolean = ! v2410 . m1224 && ! v2410 . m1225 && ! v2410 . m66 . contains ( s759[] )
+L317 override protected def v82 : SparkConf =
+L318 val v2 = super . m45 . set ( v777 . m380 . m71 , v778 [ v2411 ] . m66 )
+L320 case ( v140 , v141 ) => v2 . set ( v140 , v141 )
+L321 v2

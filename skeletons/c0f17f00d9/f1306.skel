@@ -1,0 +1,11 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.sql.SparkSession
+L30 import org.apache.spark.sql.OTHER.catalog.OTHER
+L50 def v12977 ( v446 : v446~2 , spark : SparkSession ) : Option [ v12974~2 ] =
+L52 v12978 ( spark , s5137[letters,space] )
+L71 val v12979 = v6788 . m4119 ( spark )
+L72 val v12980 = v12979 . get ( v12981 . m26 )
+L74 if ( v12980 . isEmpty )
+L80 Some ( new v12974~2 ( v918 = v918 , v92 = v92 , v7364 = v12980 . m26 . m3604~2 , v12982 = v12983 ( v446 ) , v6845 = v12980 . m26 . m4120 , v12984 = v12985 ( v12980 . m26 . m4121 ) . m166 ) )

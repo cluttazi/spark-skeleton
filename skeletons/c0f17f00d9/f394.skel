@@ -1,0 +1,14 @@
+language scala
+L22 import org.apache.spark.sql.delta.catalog.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.star
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.catalog.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L31 import org.apache.spark.sql.OTHER.command.star
+L32 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L39 case class v3874 ( spark : SparkSession )
+L44 val v122 = try Some ( spark . sessionState . catalog . m370 ( v3365 ) ) catch
+L47 if ( v122 . exists ( v1811 . m815~2 ) )

@@ -1,0 +1,31 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.SparkConf
+L23 import org.apache.spark.sql.{AnalysisException,DataFrame,Row}
+L24 import org.apache.spark.sql.internal.OTHER
+L25 import org.apache.spark.sql.types.{IntegerType,StringType,StructField,StructType}
+L36 override protected def v82 : SparkConf = super . m45 . set ( v142 . m1554 . m71 , "true" )
+L39 override protected def v8889 ( v6664 : DataFrame , v1285 : String , v3754 : String , v6349 : Option [ String ] = None , v7211 : Boolean = false ) : Unit =
+L45 var v317 = v6664 . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "replaceOn" , v3754 )
+L50 v317 = v317 . option ( "targetAlias" , v2197 )
+L53 v317 = v317 . option ( "mergeSchema" , "true" )
+L55 v317 . insertInto ( s790[letters,quote] )
+L78 Seq . empty [ ( Int , String ) ] . toDF ( "n183" , "n1140" ) . write . format ( "delta" ) . save ( v91~2 )
+L81 v8889 ( v6664 = Seq ( ( 1 , "n3480" ) , ( INT , "n3481" ) ) . toDF ( "n183" , "n1140" ) , v1285 = v91~2 , v3754 = "true" )
+L89 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n3480" ) , Row ( INT , "n3481" ) ) )
+L99 sql ( sql`CREATE TABLE n1120 ( n183 INT , n1140 STRING ) USING DELTA` )
+L101 Seq ( ( 1 , "n3480" ) , ( INT , "n3481" ) ) . toDF ( "n183" , "n1140" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "replaceOn" , "true" ) . insertInto ( "n1120" )
+L107 v718 ( spark . table ( "n1120" ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n3480" ) , Row ( INT , "n3481" ) ) )
+L117 Seq ( ( 1 , "n3478" ) , ( INT , "n3479" ) , ( INT , "n3489" ) ) . toDF ( "n183" , "n1140" ) . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L124 Seq ( ( 1 , "n3499" ) , ( INT , "n3500" ) ) . toDF ( "n183" , "n1140" ) . as ( "n18" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "replaceOn" , s2184[letters,space] ) . option ( "targetAlias" , "n17" ) . insertInto ( "n1120" )
+L131 v718 ( spark . table ( "n1120" ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n3499" ) , Row ( INT , "n3479" ) , Row ( INT , "n3489" ) , Row ( INT , "n3500" ) ) )
+L142 v8908 ( v1604 = v758 [ AnalysisException ] { Seq ( ( 1 , "n1140" ) ) . toDF ( "n183" , "n1140" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "replaceOn" , "true" ) . insertInto ( "n3501" ) } , v208 = "n1663" , v1731 = Map ( "n3502" -> s2214[letters,quote] ) )
+L158 Seq ( ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) ) . toDF ( "n1075" , "n1076" ) . write . format ( "delta" ) . save ( v91~2 )
+L161 v8889 ( v6664 = Seq ( ( INT , 1 ) , ( INT , INT ) ) . toDF ( "n1076" , "n1075" ) . as ( "n18" ) , v1285 = v91~2 , v3754 = s2176[digits,letters,space] , v6349 = Some ( "n17" ) )
+L168 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n1075" ) , Seq ( Row ( INT , INT ) , Row ( INT , INT ) , Row ( INT , 1 ) , Row ( INT , INT ) ) )
+L181 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1140" ) . write . format ( "delta" ) . save ( v91~2 )
+L185 v8889 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n1140" , "n183" ) , v1285 = v91~2 , v3754 = s2215[digits,letters,space] , v6349 = Some ( "n17" ) )
+L192 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n1112" ) , Row ( INT , "n1112" ) ) )
+L203 Seq ( ( 1 , "n1120" ) ) . toDF ( "n183" , "n1140" ) . write . format ( "delta" ) . save ( v91~2 )
+L205 v8889 ( v6664 = Seq ( ( s663[digits] , "n1112" ) ) . toDF ( "n183" , "n1140" ) . as ( "n18" ) , v1285 = v91~2 , v3754 = s2184[letters,space] , v6349 = Some ( "n17" ) )
+L213 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n1112" ) ) )

@@ -1,0 +1,4 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.schema.OTHER
+L24 import org.apache.spark.sql.types.{MetadataBuilder,StructType}

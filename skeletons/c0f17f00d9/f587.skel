@@ -1,0 +1,41 @@
+language scala
+L19 import org.apache.spark.internal.OTHER
+L20 import org.apache.spark.sql.OTHER.OTHER
+L21 import org.apache.spark.sql.OTHER.expressions.star
+L22 import org.apache.spark.sql.OTHER.expressions.aggregate.star
+L23 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L25 import org.apache.spark.sql.OTHER.util.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.{OTHER,DeltaTable,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.stats.OTHER
+L30 import org.apache.spark.sql.functions.star
+L31 import org.apache.spark.sql.types.star
+L150 val v4133 = v7177 . m1848 ( v96 )
+L152 val v7178 = v4133 . select ( sum ( v4781 ) . as ( "n2421" ) , count ( when ( col ( "n1341.n1356" ) . isNull , 1 ) ) . as ( "n2422" ) , count ( when ( col ( "n1341.n1356" ) > 0 , 1 ) ) . as ( "n2423" ) ) . head
+L158 val v7179 = v7178 . getAs [ Long ] ( "n2422" ) == 0
+L159 if ( ! v7179 )
+L163 val v340 = if ( v7178 . isNullAt ( 0 ) ) 0 else v7178 . getLong ( 0 )
+L164 lazy val v1659 : Long = v7178 . getAs [ Long ] ( "n2423" )
+L171 lazy val v25~2 = v4133 . filter ( col ( "n1341.n1356" ) > 0 )
+L172 lazy val v7180 = v25~2 . select ( col ( "n1341.*" ) )
+L178 if ( v2541 . isEmpty || v2541 . m33 != v7181 . m33 || ! v7182 ( v532~2 ) || v1659 == 0 || ! v7180 . columns . contains ( v7183 ) || ! v7180 . columns . contains ( v7184 ) || ! v7180 . columns . contains ( v7185 ) )
+L185 return ( Some ( v340 ) , Map . empty )
+L190 val v7186 = v25~2 . select ( col ( s1653[letters] ) , col ( s1653[letters] ) , col ( s1653[letters] ) ) . columns . groupBy ( v2711 ) . mapValues ( _ . m33 ) . filter ( v6 => v6 . m4 == INT ) . map ( v6 => v6 . m3 ) . m156
+L199 val v7187 = v2541 . map ( v6 => ( v6 , v540 . m556 ( v6 ) ) ) . filter ( v6 => v7186 . contains ( v6 . m4 ) )
+L202 val v7188 = v7187 . flatMap {
+L204 val v1131 = v7189 . m4
+L206 Seq ( col ( s1654[letters,quote] ) . cast ( v973 ) . as ( s1655[letters] ) , col ( s1654[letters,quote] ) . cast ( v973 ) . as ( s1656[letters] ) , col ( s1654[letters,quote] ) . as ( s1657[letters] ) )
+L211 val v7190 = v7187 . flatMap {
+L212 val v1131 = v7189 . m4
+L235 val v7191 = v25~2 . select ( v7188 : _ * ) . selectExpr ( v7190 : _ * ) . head
+L237 ( Some ( v340 ) , v7187 . filter ( v6 => v7191 . getAs [ Boolean ] ( s1658[letters] ) ) . map { v7189 => val v1187~2 = v7189 . m3 val v1131 = v7189 . m4 v1187~2 . m19 -> v7192 ( v7191 . getAs ( s1659[letters] ) , v7191 . getAs ( s1660[letters] ) ) } . m15 )
+L261 val v1131 = v7193 . m4
+L262 col ( s1648[letters,quote] ) . cast ( v7193 . m3 . m211 ) . as ( v1131 )
+L267 val v1131 = v7193 . m4
+L273 val v7194 = v532~2 . m328 . select ( v7195 : _ * ) . agg ( v7196 . head , v7196 . m667 : _ * ) . head ( )
+L279 val v1131 = v7193 . m4
+L281 v7193 . m3 . m19 -> v7192 ( v7194 . getAs ( s1659[letters] ) , v7194 . getAs ( s1660[letters] ) )
+L363 case v7197 ( v815 , v96 , DeltaTable ( v1837 : v1861 ) )
+L366 case DeltaTable ( v1837 : v1861 ) if v1837 . m2001 . isEmpty =>

@@ -1,0 +1,21 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.util.OTHER.try_element_at
+L31 import org.apache.spark.internal.OTHER
+L32 import org.apache.spark.sql.{Row,SparkSession}
+L33 import org.apache.spark.sql.functions.col
+L54 def v5964 ( v345 : SparkSession ) : Seq [ Row ]
+L103 val v6105 = v532~2 . m328 . select ( "n1429" ) . where ( try_element_at ( col ( "n1429" ) , v94 . m1296~2 . m2609 . m19 ) === v5966 . m10 ) . count ( )
+L114 ( v3037 , v6105 )
+L138 private def v6106 ( v1285 : v1797 , v345 : SparkSession , v6107 : Int ) : Seq [ Row ] =
+L172 v5615 ( sql`REORG TABLE TEMPLATE TO` + sql`n1164 n2344 n1301 = TEMPLATE` + s1608[letters,space] )
+L176 v5964 ( v345 )
+L205 v2899 ( v1285 , v6108 ) . m375 ( v345 )
+L230 protected def v5965 ( v1285 : v1797 , v345 : SparkSession , v6107 : Int ) : Seq [ Row ] =
+L235 v6106 ( v1285 , v345 , v6107 )

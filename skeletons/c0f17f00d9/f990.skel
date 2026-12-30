@@ -1,0 +1,11 @@
+language scala
+L23 import org.apache.spark.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.util.OTHER
+L40 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L41 val v90~2 = v90 . m49 ( spark , v91~2 )
+L50 v5888 ( v5889 = ( ) => v11693 , v853 = "n4519" , v907 = v11694 , v90~2 = v90~2 , v1731 = Map ( "n1764" -> INT ) , v5892 = Map ( "n4519" -> v11693 . m10 ) )

@@ -1,0 +1,18 @@
+language scala
+L19 import org.apache.spark.sql.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.catalog.OTHER
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L26 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.internal.OTHER
+L37 case class v4439 ( v345 : SparkSession ) extends v2373 [ v1883 ]
+L39 override def v2 : v777 = v345 . sessionState . conf
+L43 val v4440 = v4441 ( v345 , v4442 , "n2150" )
+L44 return v4443 ( v4444 ( v4440 , v2932 . m289 , v2932 . m65 , v2932 . m1992 ) )
+L54 val v4440 = v4441 ( v345 , v4442 , s1481[letters,space] )
+L55 v3391 . copy ( v166 = v4444 ( v4440 , v2932 . m289 , v2932 . m65 , v2932 . m1992 ) )
+L65 private def v4441 ( v345 : SparkSession , v4442 : v3407 , v4445 : String ) : v1883 =
+L72 v4446 ( v345 . sessionState . m1156 . m1535 ( v4442 ) ) match
+L80 v4447 . m1993 ( v345 , v4442 ) . m18 {

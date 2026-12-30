@@ -1,0 +1,15 @@
+language scala
+L19 import org.apache.spark.sql.{DataFrame,DataFrameReader,DataFrameWriter}
+L20 import org.apache.spark.sql.streaming.{DataStreamReader,DataStreamWriter,StreamingQuery}
+L31 implicit class v2832 ( val v1437 : DataFrameReader ) extends v2833
+L32 def v691 ( v91~2 : String ) : DataFrame =
+L33 v1437 . format ( "delta" ) . load ( v91~2 )
+L44 implicit class v2834 ( val v2019 : DataStreamReader ) extends v2833
+L45 def v691 ( v91~2 : String ) : DataFrame =
+L46 v2019 . format ( "delta" ) . load ( v91~2 )
+L57 implicit class v2835 [ v185~2 ] ( val v2836 : DataFrameWriter [ v185~2 ] ) extends v2833
+L58 def v691 ( v1925 : String ) : Unit =
+L59 v2836 . format ( "delta" ) . save ( v1925 )
+L71 ( val v2021 : DataStreamWriter [ v185~2 ] ) extends v2833
+L72 def v691 ( v91~2 : String ) : StreamingQuery =
+L73 v2021 . format ( "delta" ) . start ( v91~2 )

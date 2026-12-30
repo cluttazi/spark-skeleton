@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.{Row,SaveMode}
+L22 import org.apache.spark.sql.functions.lit
+L23 import org.apache.spark.sql.internal.OTHER
+L24 import org.apache.spark.sql.types.star
+L38 spark . conf . set ( v777 . m3433 . m71 , "true" )
+L189 spark . createDataFrame ( spark . sparkContext . emptyRDD [ Row ] , v550 ) . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L193 val v1400 = spark . createDataFrame ( java . m188 . m3434 . m553 ( Row ( 1 , Seq ( Row ( INT , INT ) ) ) ) , v8855 )
+L195 assert ( v1400 . schema ( sql`n186` ) . m211 . m212 [ ArrayType ] . m2739 == v8856 , s2092[letters,space] )
+L198 v1400 . writeTo ( "n1120" ) . append ( )
+L201 v718 ( spark . read . table ( "n1120" ) , spark . createDataFrame ( java . m188 . m3434 . m553 ( Row ( 1 , Seq ( Row ( INT , INT ) ) ) ) , v550 ) )
+L268 v2280~2 ( s2093[letters,space] , Seq ( s2094[digits,letters,space,quote] ) ) . toDF . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L273 v718 ( spark . table ( "n1120" ) , v2280~2 ( s2093[letters,space] , Seq ( s2095[digits,letters,space,quote] ) ) . toDF )

@@ -1,0 +1,8 @@
+language scala
+L23 import org.apache.spark.sql.SparkSession
+L53 val v199 = SparkSession . builder ( ) . appName ( s654[letters] ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "n1153.n1154.n1155" , s655[letters] ) . config ( "spark.sql.catalogImplementation" , "hive" ) . getOrCreate ( )
+L84 v199 . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L85 v199 . sql ( sql`CREATE TABLE `n9` ( TEMPLATE ) USING DELTA | PARTITIONED BY ( n1172 , n1173 , n1174 ) | TBLPROPERTIES ( | "delta.columnMapping.mode" = "n1104" , | "n1109~2.n1175" = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" | )` . m32 )
+L93 v199 . sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` )
+L98 val v207 = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( s657[letters] ) . config ( "spark.sql.extensions" , "n1162.n1163.n1164.n1165.n1166.n1167" ) . config ( "spark.sql.catalog.spark_catalog" , "n1162.n1163.n1164.n1165.n1168" ) . config ( "n1153.n1154.n1155" , s655[letters] ) . config ( "spark.sql.catalogImplementation" , "hive" ) . getOrCreate ( )
+L108 v207 . sql ( sql`SELECT * FROM TEMPLATE` ) . show ( )

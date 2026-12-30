@@ -1,0 +1,27 @@
+language scala
+L28 import org.apache.spark.sql.delta.OTHER.star
+L29 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.storage.OTHER
+L45 import org.apache.spark.{SparkEnv,SparkException,TaskContext}
+L46 import org.apache.spark.broadcast.Broadcast
+L47 import org.apache.spark.internal.OTHER
+L48 import org.apache.spark.sql.{Dataset,SparkSession}
+L49 import org.apache.spark.util.{OTHER,OTHER,OTHER,OTHER=>OTHER}
+L240 def v7839 ( spark : SparkSession , v7840 : Seq [ String ] , v451 : Broadcast [ v3072 ] , v6319 : String => Boolean = v7841 , v6321 : String => Boolean = v7841 , v6323 : Option [ Int ] = None , v7842 : Boolean = true ) : Dataset [ v517 ] =
+L248 import org.apache.spark.sql.delta.implicits.star
+L249 if ( v7840 . isEmpty ) return spark . emptyDataset [ v517 ]
+L250 val v7843 = v6323 . m18 ( spark . sparkContext . defaultParallelism )
+L251 val v7844 = v7840 . m24 . min ( spark . sparkContext . defaultParallelism )
+L252 val v7845 = spark . sparkContext . parallelize ( v7840 , v7844 ) . mapPartitions {
+L262 . repartition ( v7843 )
+L264 val v7846 = v7845 . mapPartitions {
+L273 spark . createDataset ( v7846 )
+L294 def v7847 ( spark : SparkSession , v7848 : String , v7849 : String , v451 : Broadcast [ v3072 ] , v6319 : String => Boolean = v7841 , v6321 : String => Boolean = v7841 , v6323 : Option [ Int ] = None ) : Dataset [ v517 ] =
+L308 v7839 ( spark , v7840 , v451 , v6319 , v6321 , v6323 , v7842 = false )
+L694 def v7850 ( v7851 : String , v25~2 : Dataset [ v94 ] ) : Dataset [ v94 ] =
+L697 import org.apache.spark.sql.delta.implicits.star
+L698 v25~2 . mapPartitions {

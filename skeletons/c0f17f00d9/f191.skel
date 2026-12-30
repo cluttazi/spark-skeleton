@@ -1,0 +1,209 @@
+language PY
+L22 import DeltaTable
+L23 import AnalysisException, m893
+L24 import SparkSession, DataFrame
+L25 import lit
+L26 import IntegerType, StructType, StructField
+L27 import m164
+L52 spark = SparkSession.builder.appName("n1667").master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").config(fstring(s1037[letters], v1621), "n1176.n1177.n1165.n1178").config(fstring(s1036[letters], v1621), v1623).config(fstring(s1035[letters], v1621), v1622).config("spark.databricks.delta.replaceWhere.constraintCheck.enabled", True).config("spark.hadoop.fs.OTHER.OTHER", "n1162.n1163.n1292.n1664.n1665.n1666").getOrCreate()
+L65 v1624 = fstring(s1038[letters], v1621, v88~3, v1625)
+L69 class u115():
+L73   v1626 = spark.createDataFrame([(1), (INT), (INT)], schema=StructType([StructField("n183", IntegerType(), True)]))
+L76   def u107(v1542):
+L77     v1542.m894.write.mode("overwrite").insertInto(v1624)
+L80   def u108(v1542, v378: str):
+L81     return spark.read.table(v378)
+L83   def u109(v1542, v378: str):
+L85     v1627 = DeltaTable.forName(spark, v378)
+L86     return v1627.history().selectExpr(sql`max ( n1301 )`).collect()[0][0]
+L88   def u110(v1542, v386: str, v378: str):
+L89     return spark.read.option("readChangeFeed", "true").option("startingTimestamp", v386).table(v378)
+L92   def u111(v1542, v365: int, v378: str):
+L93     return spark.read.option("readChangeFeed", "true").option("startingVersion", v365).table(v378)
+L96   def u112(v1542, v1628: list):
+L97     return spark.createDataFrame(v1628, schema=StructType([StructField("n183", IntegerType(), True)]))
+L100   def u113(v1542, v378: str):
+L101     return spark.sql(fstring(sql`DESCRIBE HISTORY TEMPLATE`, v378))
+L103   def u114(v1542, v378: str):
+L104     v1629 = spark.createDataFrame([(INT), (INT)], schema=StructType([StructField("n183", IntegerType(), True)]))
+L106     v1629.writeTo(v378).append()
+L109 class u120():
+L117   def u116(v1542):
+L120     m164(v1630, v1542.u112([(1), (INT), (INT), (INT), (INT)]))
+L123   def u117(v1542):
+L126     m164(v1630, v1542.m894)
+L135   def u118(v1542):
+L136     try:
+L137       spark.sql(fstring(sql`ALTER TABLE TEMPLATE UNSET TBLPROPERTIES ( "n1109~2.n1182.n1183" )`, v1624))
+L142   def u119(v1542):
+L143     try:
+L144       spark.sql(fstring(sql`ALTER TABLE TEMPLATE DROP n1182~2 "n1183"`, v1624))
+L150 class u142():
+L155   def u121(v1542):
+L156     v1627 = DeltaTable.forName(spark, v1624)
+L157     v1627.update(condition=sql`n183 = 1`, set={"n183": s650[digits]})
+L159     m164(v1630, v1542.u112([(INT), (INT), (INT)]))
+L161   def u122(v1542):
+L162     spark.sql(fstring(sql`UPDATE TEMPLATE SET n183 = INT WHERE n183 = 1`, v1624))
+L164     m164(v1630, v1542.u112([(INT), (INT), (INT)]))
+L166   def u123(v1542):
+L167     v1627 = DeltaTable.forName(spark, v1624)
+L168     v1627.delete(condition=sql`n183 = 1`)
+L170     m164(v1630, v1542.u112([(INT), (INT)]))
+L172   def u124(v1542):
+L173     spark.sql(fstring(sql`DELETE FROM TEMPLATE WHERE n183 = 1`, v1624))
+L175     m164(v1630, v1542.u112([(INT), (INT)]))
+L177   def u125(v1542):
+L178     v1627 = DeltaTable.forName(spark, v1624)
+L179     v1631 = v1542.u112([(1), (INT), (INT), (INT), (INT)])
+L180     v1627.alias("n1120").merge(source=v1631.alias("n1202"), condition=sql`n1202 . n183 = n1120 . n183`).whenNotMatchedInsertAll().execute()
+L188     m164(v1630, v1542.u112([(1), (INT), (INT), (INT), (INT)]))
+L191   def u126(v1542):
+L192     spark.sql(fstring(sql`MERGE INTO TEMPLATE AS n1120 USING ( n1110 INT , INT , INT , INT AS n1202 ( n183 ) ) AS n1202 ON n1202 . n183 = n1120 . n183 WHEN NOT MATCHED THEN INSERT *`, v1624))
+L196     m164(v1630, v1542.u112([(1), (INT), (INT), (INT), (INT)]))
+L199   def u127(v1542):
+L200     spark.conf.set("spark.databricks.delta.schema.autoMerge.enabled", "true")
+L201     try:
+L202       spark.sql(fstring(sql`MERGE INTO TEMPLATE AS n1120 USING ( VALUES ( INT , INT ) , ( INT , INT ) , ( INT , INT ) , ( INT , INT ) AS n1202 ( n183 , n1668 ) ) AS n1202 ON n1202 . n183 = n1120 . n183 WHEN NOT MATCHED THEN INSERT *`, v1624))
+L211     finally:
+L211       spark.conf.unset("spark.databricks.delta.schema.autoMerge.enabled")
+L214     m164(v1630, v1542.m894)
+L216   def u128(v1542):
+L217     v1632 = spark.createDataFrame([(INT, INT), (INT, INT)], schema=[sql`n183 , n1668`])
+L218     try:
+L219       v1632.write.mode("append").option("mergeSchema", "true").insertInto(v1624)
+L229     m164(v1630, v1542.m894)
+L231   def u129(v1542):
+L232     spark.sql(fstring(sql`INSERT INTO TEMPLATE VALUES ( INT ) , ( INT )`, v1624))
+L235     m164(v1630, v1542.u112([(1), (INT), (INT), (INT), (INT)]))
+L238   def u130(v1542):
+L239     spark.sql(fstring(sql`INSERT OVERWRITE TEMPLATE VALUES ( INT ) , ( INT ) , ( INT ) , ( INT )`, v1624))
+L242     m164(v1630, v1542.u112([(INT), (INT), (INT), (INT)]))
+L245   def u131(v1542):
+L246     spark.sql(fstring(sql`INSERT INTO TEMPLATE REPLACE WHERE n183 = 1 VALUES ( 1 )`, v1624))
+L250     m164(v1630, v1542.u112([(1), (INT), (INT)]))
+L253   def u132(v1542):
+L254     spark.conf.set("spark.databricks.delta.dynamicPartitionOverwrite.enabled", "true")
+L255     try:
+L256       spark.sql(fstring(sql`INSERT INTO TEMPLATE VALUES ( INT )`, v1624))
+L258       m164(v1630, v1542.u112([(1), (INT), (INT), (INT)]))
+L261     finally:
+L261       spark.conf.unset("spark.databricks.delta.dynamicPartitionOverwrite.enabled")
+L264   def u133(v1542):
+L265     v1629 = spark.createDataFrame([(INT), (INT)], schema=[sql`n183`])
+L266     v1629.write.mode("append").insertInto(v1624)
+L268     m164(v1630, v1542.u112([(1), (INT), (INT), (INT), (INT)]))
+L271   def u134(v1542):
+L272     v1629 = spark.createDataFrame([(INT)], schema=[sql`n183`])
+L273     v1629.write.mode("overwrite").insertInto(v1624, True)
+L276     m164(v1630, v1542.u112([(INT)]))
+L278   def u135(v1542):
+L279     v1629 = spark.createDataFrame([(INT)], schema=[sql`n183`])
+L280     v1629.write.mode("overwrite").option("replaceWhere", sql`n183 > 1`).insertInto(fstring(s14[letters], v1624), True)
+L283     m164(v1630, v1542.u112([(1), (INT)]))
+L285   def u136(v1542):
+L286     v1629 = spark.createDataFrame([(INT)], schema=[sql`n183`])
+L287     v1629.write.mode("overwrite").option("partitionOverwriteMode", "dynamic").insertInto(v1624, True)
+L291     m164(v1630, v1542.u112([(INT)]))
+L293   def u137(v1542):
+L294     v1629 = spark.createDataFrame([(INT), (INT)], schema=StructType([StructField("n183", IntegerType(), True)]))
+L296     v1629.write.format("delta").mode("append").saveAsTable(v1624)
+L299     m164(v1630, v1542.u112([(1), (INT), (INT), (INT), (INT)]))
+L303   def u138(v1542):
+L304     v1629 = spark.createDataFrame([(INT), (INT)])
+L307     v1633 = spark.sql(fstring(sql`DESCRIBE FORMATTED TEMPLATE`, v1624)).collect()[INT].m845
+L309     try:
+L310       v1629.write.format("delta").save(mode="append", path=v1633)
+L314     m164(v1630, v1542.m894)
+L317   def u139(v1542):
+L320     m164(v1630, v1542.u112([(1), (INT), (INT), (INT), (INT)]))
+L323   def u140(v1542):
+L324     v1629 = spark.createDataFrame([(INT)], schema=StructType([StructField("n183", IntegerType(), True)]))
+L326     v1629.writeTo(v1624).overwrite(lit(True))
+L328     m164(v1630, v1542.u112([(INT)]))
+L330   def u141(v1542):
+L331     v1629 = spark.createDataFrame([(INT)], schema=StructType([StructField("n183", IntegerType(), True)]))
+L333     v1629.writeTo(v1624).overwritePartitions()
+L335     m164(v1630, v1542.u112([(INT)]))
+L338 class u152():
+L343   def u143(v1542):
+L344     v1629 = spark.createDataFrame([(INT)], schema=StructType([StructField("n183", IntegerType(), True)]))
+L346     try:
+L348       v1629.writeTo(fstring(s1039[letters], v1621, v88~3)).create()
+L352   def u144(v1542):
+L353     v1629 = spark.createDataFrame([(INT)], schema=StructType([StructField("n183", IntegerType(), True)]))
+L355     try:
+L357       v1629.writeTo(fstring(s1039[letters], v1621, v88~3)).using("delta").create()
+L364   def u145(v1542):
+L365     try:
+L368       spark.sql(fstring(sql`CREATE TABLE TEMPLATE . TEMPLATE . n1669 ( n186 INT ) USING DELTA`, v1621, v88~3))
+L375   def u146(v1542):
+L376     try:
+L379       spark.sql(fstring(sql`CREATE TABLE TEMPLATE . TEMPLATE . n1669 ( n183 INT ) USING DELTA`, v1621, v88~3))
+L386   def u147(v1542):
+L387     try:
+L389       spark.sql((fstring(sql`CREATE TABLE TEMPLATE . TEMPLATE . n1669`, v1621, v88~3) + fstring(sql`SHALLOW CLONE TEMPLATE`, v1624)))
+L394   def u148(v1542):
+L395     try:
+L397       spark.sql((fstring(sql`CREATE TABLE TEMPLATE . TEMPLATE . n1669`, v1621, v88~3) + fstring(sql`SHALLOW CLONE TEMPLATE TBLPROPERTIES ( "n1109~2.n1182.n1183" = "false" )`, v1624)))
+L403   def u149(v1542):
+L404     try:
+L405       spark.sql(fstring(sql`ALTER TABLE TEMPLATE ALTER COLUMN n183 COMMENT "n1670"`, v1624))
+L410   def u150(v1542):
+L411     try:
+L412       spark.sql(fstring(sql`ALTER TABLE TEMPLATE ADD COLUMN n1668 INT`, v1624))
+L416   def u151(v1542):
+L417     try:
+L418       spark.sql(fstring(sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "n1671" = "n1672" )`, v1624))
+L423     v1634 = spark.sql(fstring(sql`DESCRIBE EXTENDED TEMPLATE`, v1624)).filter(sql`n852 = s1001[letters,space]`).collect()[0][1]
+L425     assert ("n1671" not in v1634)
+L428 class u160():
+L433   def u153(v1542):
+L434     spark.sql(fstring(sql`OPTIMIZE TEMPLATE`, v1624))
+L436     m164(v1630, v1542.u112([(1), (INT), (INT)]))
+L438   def u154(v1542):
+L439     spark.sql(fstring(sql`OPTIMIZE TEMPLATE`, v1624))
+L441     m164(v1630, v1542.u112([(1), (INT), (INT)]))
+L443   def u155(v1542):
+L444     spark.sql(fstring(sql`OPTIMIZE TEMPLATE ZORDER BY ( n183 )`, v1624))
+L446     m164(v1630, v1542.u112([(1), (INT), (INT)]))
+L448   def u156(v1542):
+L449     try:
+L450       spark.sql(fstring(sql`ANALYZE TABLE TEMPLATE COMPUTE STATISTICS`, v1624))
+L457   def u157(v1542):
+L458     v1634 = spark.sql(fstring(sql`DESCRIBE TEMPLATE`, v1624)).collect()
+L459     v217 = spark.createDataFrame([("n183", "n1150~2", None)], sql`n852 STRING , n1653 STRING , n1670 STRING`)
+L461     m164(v1634, v217)
+L470   def u158(v1542):
+L471     try:
+L473       spark.sql(fstring(sql`VACUUM TEMPLATE`, v1624))
+L477   def u159(v1542):
+L480     try:
+L481       u109 = v1542.u109(v1624)
+L483       spark.sql(fstring(sql`RESTORE TABLE TEMPLATE TO VERSION AS OF TEMPLATE`, v1624, (u109 - 1)))
+L489 class u166():
+L494   def u161(v1542):
+L495     v1627 = DeltaTable.forName(spark, v1624)
+L496     u109 = v1627.history().selectExpr(sql`max ( n1301 )`).collect()[0][0]
+L500     v51 = spark.read.option("timestampAsOf", v1635).table(v1624)
+L502     m164(v51, v1542.m894)
+L504     v51 = spark.read.option("versionAsOf", u109).table(v1624)
+L506     m164(v51, v1542.m894)
+L508     v51 = spark.sql(fstring(sql`SELECT * FROM TEMPLATE TIMESTAMP AS OF s14[letters]`, v1624, v1635))
+L510     m164(v51, v1542.m894)
+L512     v51 = spark.sql(fstring(sql`SELECT * FROM TEMPLATE VERSION AS OF TEMPLATE`, v1624, u109))
+L514     m164(v51, v1542.m894)
+L517   def u162(v1542):
+L520     try:
+L521       v1542.u110(v386, v1624).select("n183", "n1117")
+L526   def u163(v1542):
+L529     try:
+L530       u109 = v1542.u109(v1624)
+L531       v1542.u111((u109 - 1), v1624).select("n183", "n1117")
+L537   def u164(v1542):
+L538     v1633 = spark.sql(fstring(sql`DESCRIBE FORMATTED TEMPLATE`, v1624)).collect()[INT].m845
+L540     try:
+L541       DeltaTable.forPath(spark, v1633)
+L547   def u165(v1542):
+L548     try:
+L549       spark.readStream.table(v1624).writeStream.option("checkpointLocation", "n1674").toTable("n1673")

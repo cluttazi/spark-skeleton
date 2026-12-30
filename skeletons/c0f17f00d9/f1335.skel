@@ -1,0 +1,78 @@
+language java
+L27 import org.apache.spark.SparkConf
+L28 import org.apache.spark.sql.Dataset
+L29 import org.apache.spark.sql.OTHER$
+L30 import org.apache.spark.sql.Row
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.sql.OTHER.expressions.OTHER
+L33 import org.apache.spark.sql.OTHER.catalog.OTHER
+L34 import org.apache.spark.sql.OTHER.expressions.OTHER
+L35 import org.apache.spark.sql.OTHER.read.OTHER
+L36 import org.apache.spark.sql.OTHER.read.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L39 import org.apache.spark.sql.OTHER.*
+L40 import org.apache.spark.sql.types.DataTypes
+L41 import org.apache.spark.sql.types.StructField
+L42 import org.apache.spark.sql.types.StructType
+L43 import org.apache.spark.sql.util.OTHER
+L53 private SparkSession spark
+L57 SparkConf v2 = new SparkConf ( ) . set ( "spark.sql.catalog.OTHER" , "n1162.n1163.n1165.n1277.n1109~2.n568~2.n301.n1799" ) . set ( "spark.sql.catalog.OTHER.OTHER" , v1288 . m135 ( ) ) . set ( "spark.sql.extensions" , "n1176.n1109~2.n1277.n1797" ) . set ( "spark.sql.catalog.spark_catalog" , "n1162.n1163.n1165.n1277.n1109~2.n301.n1798" ) . setMaster ( s636[letters] ) . setAppName ( "n5376" )
+L67 spark = SparkSession . builder ( ) . config ( v2 ) . getOrCreate ( )
+L72 if ( spark != null )
+L73 spark . stop ( )
+L74 spark = null
+L79 private void v718 ( Dataset < Row > v9 , List < Row > v217 )
+L80 v7920 $ . m1198 $ . m1129 ( v9 , v217 )
+L86 String v92 = v1279 ( s5332[letters] + v169 )
+L120 v332 ( v473 , v165 . schema ( ) )
+L229 org . apache . spark . sql . m1235 . m359 . m3880 . m4067 v13396 = new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 ( "n5377" , new v855 [ ] { v13397 . m4225 , v13397 . m4226 } )
+L232 v13397 . m4227 ( v165 , v1729 , new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 [ ] { v13396 } , v1123 . m553 ( s5333[digits,letters] ) )
+L239 org . apache . spark . sql . m1235 . m359 . m3880 . m4067 v13398 = new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 ( "n5378" , new v855 [ ] { v13397 . m4225 , v13397 . m4226 } )
+L242 v13397 . m4227 ( v165 , v13351 , new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 [ ] { v13398 } , v1123 . m553 ( s5334[letters] , s5335[digits,letters] ) )
+L249 v13397 . m4227 ( v165 , v1729 , new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 [ ] { v13397 . m4225 , v13397 . m4228 } , v1123 . m553 ( s5334[letters] ) )
+L258 org . apache . spark . sql . m1235 . m359 . m3880 . m4067 v13399 = new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 ( "n5378" , new v855 [ ] { v13397 . m4225 , v13397 . m4228 } )
+L261 v13397 . m4227 ( v165 , v1729 , new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 [ ] { v13399 } , v13397 . m4229 )
+L268 v13397 . m4227 ( v165 , v1729 , new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 [ ] { v13397 . m4230 } , v1123 . m553 ( ) )
+L277 v13397 . m4227 ( v165 , v1729 , new org . apache . spark . sql . m1235 . m359 . m3880 . m4067 [ ] { v13397 . m4231 } , v13397 . m4229 )
+L296 scala . m1122 . m4040 . Seq < org . apache . spark . sql . m609 . m359 . m1752~2 > v3773 = scala . m4132 . m4133 . m4134 . m168 ( v1123 . m553 ( v13400 ( v173 , v13401 ) ) ) . m118 ( )
+L302 v332 ( v13402 ( v13400 ( v173 , v13403 ) ) , v13402 ( scala . m4132 . m4133 . m4134 . < org . apache . spark . sql . m609 . m359 . m1752~2 > v13404 ( ( scala . m1122 . m4040 . Seq < org . apache . spark . sql . m609 . m359 . m1752~2 > ) v13405 ) . toArray ( new org . apache . spark . sql . m609 . m359 . m1752~2 [ 0 ] ) ) )
+L320 private static org . apache . spark . sql . m609 . m359 . m1752~2 [ ] v13400 ( v13081 v173 , v289~2 [ ] v3773 )
+L322 org . apache . spark . sql . m609 . m359 . m1752~2 [ ] v713~2 = new org . apache . spark . sql . m609 . m359 . m1752~2 [ v3773 . m24 ]
+L331 private static org . apache . spark . sql . m609 . m359 . m1752~2 v572 ( v13081 v173 , v289~2 v289 )
+L337 private static org . apache . spark . sql . m609 . m359 . m1752~2 [ ] v13406 ( v13081 v173 , String v1009 ) throws v1604~2
+L341 return ( org . apache . spark . sql . m609 . m359 . m1752~2 [ ] ) v800 . get ( v173 )
+L344 private static List < String > v13402 ( org . apache . spark . sql . m609 . m359 . m1752~2 [ ] v713~2 )
+L347 for ( org . apache . spark . sql . m609 . m359 . m1752~2 v855~2 : v713~2 )
+L353 private static List < String > v13407 ( org . apache . spark . sql . m609 . m359 . m1752~2 [ ] v713~2 )
+L372 v332 ( v473 , v165 . schema ( ) )
+L519 String v92 = v1279 ( sql`n1140 - n1954 - PARTITION - n1110~2` )
+L520 Dataset < Row > v7040 = spark . sql ( sql`SELECT * FROM `n3157~2` . `n1109~2` . `` + v92 + sql``` )
+L523 for ( String v100 : v7040 . schema ( ) . fieldNames ( ) )
+L528 Dataset < Row > v9 = v7040 . selectExpr ( v13408 . toArray ( new String [ 0 ] ) )
+L530 v718 ( v9 , v217 )
+L535 String v92 = v1279 ( s5336[letters] )
+L536 Dataset < Row > v9 = spark . sql ( sql`SELECT * FROM `n3157~2` . `n1109~2` . `` + v92 + sql``` )
+L539 StructType v88 = v9 . schema ( )
+L540 v332 ( INT , v88 . m120 ( ) . m24 )
+L541 v332 ( DataTypes . LongType , v88 . apply ( "n183" ) . dataType ( ) )
+L542 v332 ( DataTypes . VariantType , v88 . apply ( "n1187" ) . dataType ( ) )
+L543 v332 ( DataTypes . createArrayType ( DataTypes . VariantType , true ) , v88 . apply ( "n5379" ) . dataType ( ) )
+L546 v332 ( DataTypes . createStructType ( new StructField [ ] { new StructField ( "n1187" , DataTypes . VariantType , true , org . apache . spark . sql . types . Metadata . empty ( ) ) } ) , v88 . apply ( "n5380" ) . dataType ( ) )
+L553 v332 ( DataTypes . createMapType ( DataTypes . StringType , DataTypes . VariantType , true ) , v88 . apply ( "n5381" ) . dataType ( ) )
+L558 v332 ( INT , v9 . count ( ) )
+L561 List < Row > v216 = v9 . select ( "n183" ) . orderBy ( "n183" ) . limit ( INT ) . collectAsList ( )
+L574 long v13409 = v9 . where ( sql`variant_get ( n1187 , s5337[letters] , "n1498" ) = n183` + sql`AND variant_get ( n5379 [ 0 ] , s5337[letters] , "n1498" ) = n183` + sql`AND variant_get ( n5380 . n1187 , s5337[letters] , "n1498" ) = n183` + sql`AND variant_get ( n5381 [ cast ( n183 AS STRING ) ] , s5337[letters] , "n1498" ) = n183` + sql`AND variant_get ( n5382 [ 0 ] . n1187 , s5337[letters] , "n1498" ) = n183` + sql`AND variant_get ( n5383 . n1187 [ 1 ] , s5337[letters] , "n1498" ) = n183` ) . count ( )
+L583 v332 ( INT , v13409 )
+L591 long v13410 = v9 . where ( sql`n5379 [ 1 ] IS NULL` + sql`AND n5379 [ INT ] IS NULL` + sql`AND n5381 [ "n5384" ] IS NULL` + sql`AND n5382 [ 1 ] . n1187 IS NULL` + sql`AND n5382 [ INT ] IS NULL` + sql`AND n5383 . n1187 [ 0 ] IS NULL` ) . count ( )
+L600 v332 ( INT , v13410 )
+L642 Dataset < Row > v9 = spark . sql ( sql`SELECT * FROM `n3021` . `n1109~2` . `` + v92 + sql``` )
+L643 Dataset < Row > v210 = spark . sql ( sql`SELECT * FROM `n3157~2` . `n1109~2` . `` + v92 + sql``` )
+L644 v332 ( v9 . schema ( ) , v210 . schema ( ) , s5338[letters,space,edge] + v169 )
+L645 v718 ( v210 , v9 . collectAsList ( ) )
+L649 private void v13411 ( v149 v2 )
+L650 v332 ( "n2479" , v2 . get ( "n1269" ) )
+L651 v332 ( "n5385" , v2 . get ( "n1270" ) )
+L652 v332 ( "n3293" , v2 . get ( "n3315" ) )
+L672 Dataset < Row > v9 = spark . sql ( sql`SELECT * FROM `n3157~2` . `n1109~2` . `` + v92 + sql``` )
+L673 v718 ( v9 , v217 )

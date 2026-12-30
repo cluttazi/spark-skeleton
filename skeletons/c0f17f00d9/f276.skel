@@ -1,0 +1,38 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.Row
+L35 val v90~2 = v90 . m49 ( spark , v91~2 )
+L36 val v122 = v90~2 . update ( ) . m53
+L37 v90~2 . m50 ( ) . m48 ( v122 . copy ( v149~2 = v122 . m1193 + ( v489 . m1027 . m71 -> "true" ) ) : : v96 , v908 . m1238 ( Map ( v489 . m1027 . m71 -> "true" ) ) )
+L121 spark . range ( 1 , INT ) . coalesce ( 1 ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , "true" ) . option ( v489 . m1239 . m71 , "false" ) . save ( v91~2 )
+L124 val v90~2 = v90 . m49 ( spark , v91~2 )
+L125 val v2486 = v90~2 . update ( )
+L126 assert ( ! v2486 . m360 . m361 ( v2487 ) )
+L127 val v2488 = v2486 . m328 . collect ( ) . head . m76
+L131 v1907 ( v183 ) ( v1909 ( v1910 = v1911 . m83 ) , v1922 ( ) , v718~2 ( v2489 : _ * ) , v2490 { v2491 ( sql`ALTER TABLE delta . `n9` SET n1487` + s1309[letters,space,quote] ) assert ( v90~2 . update ( ) . m360 . m361 ( v2487 ) ) ( ) } , v1922 ( ) , v718~2 ( v2489 : _ * ) , v2490 { v2492 ( sql`DELETE FROM delta . `n9` WHERE n183 = 1` ) val v2493 = v2494 ( v90~2 ) assert ( v2493 . m33 == 1 ) assert ( v2493 . head . m76 == v2488 ) assert ( v2493 . head . m433 . m434 == 1 ) assert ( ! v90~2 . m663 ( INT ) . m462 ( ) . m4 . exists ( _ . m47 [ v2495 ] ) ) ( ) } , v2496 [ v2497 ] { v1605 => v1927 ( v1605 . m212 [ v2497 ] , "n1903" , s1310[digits] , Map . empty [ String , String ] ) } , v1912 { v1913 => assert ( v1913 . m1022 . m1021 ( ) == v1913 . m1020 . m1021 ( ) ) true } , v718~2 { ( v138 : Seq [ Row ] ) => val v914 = v138 . map ( v139 => ( v139 . getLong ( 0 ) , v139 . getString ( 1 ) , v139 . getLong ( INT ) ) ) assert ( v914 . sortBy ( _ . m3 ) == v2489 ) ( ) } )
+L169 Seq ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L187 spark . range ( 1 , INT ) . coalesce ( 1 ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , "true" ) . option ( v489 . m1239 . m71 , "false" ) . save ( v91~2 )
+L190 val v90~2 = v90 . m49 ( spark , v91~2 )
+L193 v1907 ( v2498 ( v91~2 , v1729 ) . drop ( v1820 . m1240 ) ) ( v1909 ( v1910 = v2082 ) , v1922 ( ) , v718~2 ( ( 1 , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( INT , "n1717" , 0 ) ) , v2490 { v2491 ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.enableDeletionVectors" = "true" )` ) } , v1922 ( ) , v1920 )
+L204 v2492 ( sql`DELETE FROM delta . `n9` WHERE n183 = 1` )
+L205 val v2499 = v90~2 . update ( ) . m65
+L206 assert ( v2494 ( v90~2 ) . m23 )
+L207 assert ( ! v90~2 . m663 ( v2499 ) . m462 ( ) . m4 . exists ( _ . m47 [ v2495 ] ) )
+L209 Seq ( INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L210 val v2500 = v90~2 . update ( ) . m65
+L211 v2491 ( sql`ALTER TABLE delta . `n9` DROP n1182~2 n1693` )
+L212 assert ( ! v90~2 . update ( ) . m360 . m361 ( v2487 ) )
+L239 v1907 ( v2498 ( v91~2 , v2501 ) . drop ( v1820 . m1240 ) ) ( v1909 ( v1910 = v2082 ) , v2496 [ v2497 ] { v1605 => assert ( v1605 . m212 [ v2497 ] . m1192 == "n1723" ) } , v718~2 { ( v138 : Seq [ Row ] ) => val v914 = v138 . map ( v139 => ( v139 . getLong ( 0 ) , v139 . getString ( 1 ) , v139 . getLong ( INT ) ) ) assert ( v914 . sortBy ( _ . m3 ) == Seq ( ( 1 , "n1398" , v2499 ) , ( INT , "n1717" , v2500 ) ) ) ( ) } )
+L259 spark . range ( 1 , INT ) . coalesce ( 1 ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , "true" ) . option ( v489 . m1239 . m71 , "false" ) . save ( v91~2 )
+L262 val v90~2 = v90 . m49 ( spark , v91~2 )
+L263 assert ( ! v90~2 . update ( ) . m360 . m361 ( v2487 ) )
+L266 v1907 ( v183 ) ( v1922 ( ) , v718~2 ( ( 1 , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( INT , "n1717" , 0 ) ) , v2490 { v2491 ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.enableDeletionVectors" = "true" )` ) assert ( v90~2 . update ( ) . m360 . m361 ( v2487 ) ) ( ) } , v1922 ( ) , v2490 { v2491 ( sql`UPDATE delta . `n9` SET n183 = INT WHERE n183 = 1` ) assert ( v90~2 . m663 ( INT ) . m462 ( ) . m4 . exists ( _ . m47 [ v2495 ] ) ) assert ( v2494 ( v90~2 ) . m23 ) ( ) } , v1922 ( ) , v718~2 ( ( 1 , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( 1 , "n1828" , INT ) , ( INT , "n1754" , INT ) ) , v2490 { Seq ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 ) } , v1922 ( ) , v718~2 ( ( 1 , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( 1 , "n1828" , INT ) , ( INT , "n1754" , INT ) , ( INT , "n1717" , INT ) ) , v1920 )
+L301 spark . range ( 1 , INT ) . coalesce ( 1 ) . write . format ( "delta" ) . option ( v489 . m1027 . m71 , "true" ) . option ( v489 . m1239 . m71 , "true" ) . save ( v91~2 )
+L304 val v90~2 = v90 . m49 ( spark , v91~2 )
+L307 v1907 ( v2498 ( v91~2 ) . drop ( v1820 . m1240 ) ) ( v1909 ( v1910 = v2082 ) , v1922 ( ) , v718~2 ( ( 1 , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( INT , "n1717" , 0 ) ) , v2490 { v2492 ( sql`DELETE FROM delta . `n9` WHERE n183 = 1` ) assert ( v2494 ( v90~2 ) . m23 ) assert ( ! v90~2 . m663 ( 1 ) . m462 ( ) . m4 . exists ( _ . m47 [ v2495 ] ) ) ( ) } , v1922 ( ) , v718~2 ( ( 1 , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( INT , "n1717" , 0 ) , ( 1 , "n1398" , 1 ) ) , v1912 { v1913 => v2502 = v1913 . m1020 . m1021 ( ) . m26 true } , v1920 )
+L329 assert ( v1502 . m55 ( v90~2 . m56 ( ) ) . delete ( v1502 , false ) )
+L333 v2491 ( sql`ALTER TABLE delta . `n9` DROP n1182~2 n1693` )
+L335 assert ( ! v90~2 . update ( ) . m360 . m361 ( v2487 ) )

@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.OTHER.OTHER
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER.expressions.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER.star
+L26 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.util.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.internal.OTHER
+L31 import org.apache.spark.sql.types.{BooleanType,DataType}
+L152 | if ( ! $ { v7107 . isNull } && $ { v7107 . m724 } )

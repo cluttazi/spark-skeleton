@@ -1,0 +1,16 @@
+language scala
+L28 import org.apache.spark.sql.{Row=>OTHER}
+L29 import org.apache.spark.sql.{types=>OTHER}
+L94 v1225 . m669 ( v139 . m86 . m120 ( ) . m168 . m369 . map { case ( v800 , v95 ) => v800 . m121 match { case _ if v139 . isNullAt ( v95 ) => null case _ : BooleanType => v139 . getBoolean ( v95 ) case _ : ByteType => v139 . getByte ( v95 ) case _ : IntegerType => v139 . getInt ( v95 ) case _ : LongType => v139 . getLong ( v95 ) case _ : ShortType => v139 . getShort ( v95 ) case _ : DateType => v139 . getInt ( v95 ) case _ : TimestampType => v139 . getLong ( v95 ) case _ : TimestampNTZType => v139 . getLong ( v95 ) case _ : FloatType => v139 . getFloat ( v95 ) case _ : DoubleType => v139 . getDouble ( v95 ) case _ : StringType => v139 . getString ( v95 ) case _ : BinaryType => v139 . getBinary ( v95 ) case _ : DecimalType => v139 . getDecimal ( v95 ) case _ : ArrayType => v1489 ( v139 . m670 ( v95 ) ) case _ : MapType => v1490 ( v139 . getMap ( v95 ) ) case _ : StructType => v1225 ( v139 . getStruct ( v95 ) ) case _ : GeometryType => v139 . getString ( v95 ) case _ : GeographyType => v139 . getString ( v95 ) case _ => throw new v964 ( s998[letters,space] ) } } . m2 )
+L151 v1225 . m669 ( v139 . schema . m120 . m369 . map { case ( v800 , v95 ) => v800 . m211 match { case _ if v139 . isNullAt ( v95 ) => null case _ : v1491 . BooleanType => v139 . getBoolean ( v95 ) case _ : v1491 . ByteType => v139 . getByte ( v95 ) case _ : v1491 . IntegerType => v139 . getInt ( v95 ) case _ : v1491 . LongType => v139 . getLong ( v95 ) case _ : v1491 . ShortType => v139 . getShort ( v95 ) case _ : v1491 . DateType => v139 . getDate ( v95 ) . m138 . m139 . m35 case _ : v1491 . TimestampType => v1492 . m671 . between ( v1203 . m672 , v139 . getTimestamp ( v95 ) . m140 ) case _ : v1491 . TimestampNTZType => v1492 . m671 . between ( v1203 . m672 , v139 . getAs [ v1065 ] ( v95 ) . m140 ( v1493 ) ) case _ : v1491 . FloatType => v139 . getFloat ( v95 ) case _ : v1491 . DoubleType => v139 . getDouble ( v95 ) case _ : v1491 . StringType => v139 . getString ( v95 ) case _ : v1491 . BinaryType => v139 ( v95 ) case _ : v1491 . DecimalType => v139 . getDecimal ( v95 ) case v1054 : v1491 . ArrayType => val v1494 = v139 . getSeq [ Any ] ( v95 ) v1494 . m673 . map { v95 => v1495 ( v1054 . m674 , v1494 ( v95 ) ) ; } case v1496 : v1491 . MapType => val v1497 = v139 . getMap [ Any , Any ] ( v95 ) v1497 . map { case ( v35 , v36 ) => v1495 ( v1496 . m675 , v35 ) -> v1495 ( v1496 . m676 , v36 ) } case _ : v1491 . StructType => v1225 ( v139 . getStruct ( v95 ) ) case _ => throw new v964 ( s998[letters,space] ) } } )
+L205 case _ : ArrayType => v1489 ( v901~2 . m670 ( v288 ) )
+L206 case _ : MapType => v1490 ( v901~2 . getMap ( v288 ) )
+L215 private def v1489 ( v1494 : v1494~2 ) : Seq [ Any ] =
+L216 val v1498 = v1494 . m677
+L217 ( 0 v807 v1494 . m678 ) . map {
+L218 v1499 ( v1498 , v95 )
+L222 private def v1490 ( v1497 : v1497~2 ) : Map [ Any , Any ] =
+L223 val v1500 = v1497 . m679 ( )
+L224 val v1501 = v1497 . m163 ( )
+L225 ( 0 v807 v1497 . m678 ) . map {
+L226 v1499 ( v1500 , v95 ) -> v1499 ( v1501 , v95 )

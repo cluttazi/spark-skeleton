@@ -1,0 +1,31 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L33 spark . range ( v1229 = INT ) . toDF ( v12258 ) . write . format ( "delta" ) . saveAsTable ( v478 )
+L40 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v169 ) )
+L45 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v169 ) )
+L75 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMN ( `n9` BIGINT )` )
+L89 sql ( sql`ALTER TABLE TEMPLATE` + sql`n1316 n1196 TEMPLATE TO `n9`` )
+L104 spark . range ( 0 ) . toDF ( "n1684" ) . write . format ( "delta" ) . saveAsTable ( v2592 )
+L108 spark . range ( 0 ) . toDF ( v4012 ) . write . format ( "delta" ) . saveAsTable ( v2385 )
+L112 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L139 spark . range ( v1229 = INT ) . toDF ( v12258 ) . write . format ( "delta" ) . mode ( "overwrite" ) . saveAsTable ( v478 )
+L143 v198 . m72 . m82 . DeltaTable . forName ( v478 ) . restoreToVersion ( 0 )
+L156 spark . range ( v1229 = 1 ) . write . format ( "delta" ) . saveAsTable ( v2328 )
+L159 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` + sql`TBLPROPERTIES ( s14[letters] = "true" )` )
+L173 spark . range ( v1229 = 1 ) . toDF ( "n1075" ) . write . format ( "delta" ) . saveAsTable ( v2328 )
+L175 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L193 spark . range ( v1229 = 1 ) . toDF ( "n1075" ) . write . format ( "delta" ) . saveAsTable ( v2328 )
+L194 spark . range ( v1229 = 0 ) . toDF ( "n1076" ) . write . format ( "delta" ) . saveAsTable ( v2327 )
+L197 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L214 spark . range ( v1229 = 0 ) . toDF ( "n1075" ) . write . format ( "delta" ) . saveAsTable ( v2328 )
+L216 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` + sql`TBLPROPERTIES ( s14[letters] = "true" )` )
+L222 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L232 spark . range ( v1229 = 0 ) . toDF ( v12258 ) . write . format ( "delta" ) . mode ( "overwrite" ) . saveAsTable ( v478 )
+L236 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L240 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v478 ) )
+L252 spark . range ( v1229 = 1 ) . toDF ( "n1075" ) . write . format ( "delta" ) . saveAsTable ( v2328 )
+L253 spark . range ( v1229 = 1 ) . toDF ( "n1076" ) . write . format ( "delta" ) . saveAsTable ( v2327 )
+L255 assert ( v758 [ v2140 ] { sql ( sql`CREATE OR REPLACE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` ) } . m1192 === "n4642" )

@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.SparkSession
+L25 import org.apache.spark.sql.internal.OTHER
+L40 def v7887 ( spark : SparkSession , v6964 : Map [ String , String ] , v672~2 : Map [ String , String ] ) : Map [ String , String ] =
+L53 v7887 ( spark , v365 )
+L55 Map ( v7888 -> spark . sessionState . conf . m1037 ( v7888 , v7889 ( v7890 . m3198 ) ) )
+L63 private def v7887 ( spark : SparkSession , v365 : v7891 ) : Map [ String , String ] =
+L67 Map ( v7888 -> v7889 ( v7890 . m3198 ) ) ++ ( if ( v365 . compare ( v7891 . m3199 ) >= 0 ) { Map ( v7888 -> v7889 ( v7890 . m3200 ) , v777 . m2911 . m71 -> spark . sessionState . conf . getConf ( v142 . m3201 ) ) } else { Map . empty } )

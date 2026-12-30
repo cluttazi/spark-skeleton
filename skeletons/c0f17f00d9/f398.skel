@@ -1,0 +1,4 @@
+language scala
+L19 import org.apache.spark.sql.delta.catalog.OTHER
+L21 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER

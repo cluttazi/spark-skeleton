@@ -1,0 +1,631 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L29 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L35 import org.apache.spark.SparkConf
+L36 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L37 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L38 import org.apache.spark.sql.OTHER.streaming.OTHER
+L39 import org.apache.spark.sql.functions.lit
+L40 import org.apache.spark.sql.streaming.{StreamingQueryException,Trigger}
+L41 import org.apache.spark.sql.types.{StringType,StructType}
+L42 import org.apache.spark.util.OTHER
+L61 override protected def v82 : SparkConf =
+L62 val v2 = super . m45
+L64 v2 . set ( v142 . m1620 . m71 , "true" )
+L65 v2 . set ( v142 . m3078 . m71 , "true" )
+L67 v2 . set ( s2434[letters] , "n1757" )
+L70 v2 . set ( v489 . m1027 . m226 , "true" )
+L72 v2
+L91 protected val v9311 = v2496 [ v2497 ] ( v14 => assert ( v14 . m212 [ v2497 ] . m1192 == "n3655" && ! v14 . m877 . exists ( _ . m10 . contains ( "n3656" ) ) && v14 . m877 . exists ( _ . m10 . contains ( "n3657" ) ) ) )
+L105 protected val v2524 = v2496 [ v2497 ] ( v14 => assert ( v14 . m212 [ v2497 ] . m1192 == "n1723" && v14 . m877 . exists ( _ . m10 . contains ( "n3658" ) ) ) )
+L115 protected val v2526 = v2496 [ v2497 ] ( v14 => assert ( v14 . m212 [ v2497 ] . m1192 == "n1723" && ! v14 . m877 . exists ( _ . m10 . contains ( "n3659" ) ) && v14 . m877 . exists ( _ . m10 . contains ( "n3660" ) ) ) )
+L127 v44 =>
+L128 v44 . awaitTermination ( INT * INT )
+L132 v44 =>
+L134 v44 . awaitTermination ( INT * INT )
+L156 v5 =>
+L157 v100 ( v5 )
+L161 v5 =>
+L162 v100 ( v5 )
+L178 Seq ( ( v95 . m10 , v95 . m10 ) ) . toDF ( "n186" , "n1099" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v92 )
+L182 val v90~2 = v90 . m49 ( spark , v361 . m83 )
+L183 v90~2 . update ( )
+L184 v100 ( v90~2 )
+L188 protected def v8769 ( v63 : Seq [ Int ] , v2536 : Option [ StructType ] = None ) ( implicit v5 : v90 ) : Unit =
+L191 val v88 = v2536 . m18 ( v5 . update ( ) . schema )
+L192 v63 . foreach {
+L193 val v63 = Seq ( Row ( v88 . map ( _ => v95 . m10 ) : _ * ) )
+L194 spark . createDataFrame ( v63 . m166 , v88 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v5 . m223 . m10 )
+L200 protected def v9312 ( v63 : Seq [ Int ] ) ( implicit v5 : v90 ) : Unit =
+L201 val v88 = v5 . update ( ) . schema
+L208 v63 . foreach {
+L209 val v139 = v9313 ( v88 , v95 . m10 )
+L210 spark . createDataFrame ( Seq ( v139 ) . m166 , v88 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v5 . m223 . m10 )
+L215 protected def v9314 ( v2507 : Option [ String ] = None , v9315 : Option [ String ] = None , v196 : Option [ Long ] = None , v2020 : Option [ Int ] = None , v9295 : Option [ Boolean ] = None ) ( implicit v5 : v90 ) : DataFrame =
+L225 v2507 . foreach {
+L234 val v9 = v2504 ( v5 . m223 . m10 , v1729 )
+L236 v8456 ( v9 )
+L238 v9
+L242 protected def v9316 ( v9315 : Option [ String ] = None , v9317 : Boolean = true ) ( implicit v5 : v90 ) : v2511 = v2511 . create ( spark , v2520 . m10 , v5 . m1245 , v5 . m223 . m10 , v1731 = v9315 . map ( v1742 . m3530 -> _ ) . m15 , v7534 = v9317 )
+L252 protected def v2521 ( implicit v5 : v90 ) : v91 = new v91 ( v5 . m223 , "n3475" )
+L255 protected def v2520 ( implicit v5 : v90 ) : v91 = new v91 ( v2521 , "n3661" )
+L258 protected def v2232 ( v1187~2 : String , v1627 : String = "n1151" ) ( implicit v5 : v90 ) : Unit =
+L259 v2491 ( sql`ALTER TABLE delta . `n9` ADD COLUMN ( TEMPLATE TEMPLATE )` )
+L262 protected def v9318 ( v6452 : String , v5502 : String ) ( implicit v5 : v90 ) : Unit =
+L263 v2491 ( sql`ALTER TABLE delta . `n9` RENAME COLUMN TEMPLATE TO TEMPLATE` )
+L266 protected def v9319 ( v1187~2 : String ) ( implicit v5 : v90 ) : Unit =
+L267 v2491 ( sql`ALTER TABLE delta . `n9` DROP n1196 TEMPLATE` )
+L270 protected def v1695 ( v88 : StructType , v2260 : Seq [ String ] = v96 ) ( implicit v5 : v90 ) : Unit =
+L273 spark . sqlContext . m3531 ( spark . sparkContext . emptyRDD [ v2446 ] , v88 ) . write . format ( "delta" ) . mode ( "overwrite" ) . partitionBy ( v2260 : _ * ) . option ( "overwriteSchema" , "true" ) . save ( v5 . m223 . m10 )
+L281 protected def v9320 ( implicit v5 : v90 ) : Unit =
+L282 v2491 ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( | "delta.columnMapping.mode" = "n1104" , | "delta.minReaderVersion" = s786[digits] , | "delta.minWriterVersion" = s961[digits] | ) |` . m32 )
+L291 protected def v9321 ( v88 : StructType , v494 : StructType ) ( implicit v5 : v90 ) : Metadata =
+L294 v5 . update ( ) . m53 . copy ( v87 = v88 . m608 , v2260 = v494 . fieldNames )
+L300 protected def v9322 ( v1910 : String , v2507 : String , v9323 : Boolean , v2610 : v3509 => Boolean = _ => true ) ( implicit v5 : v90 ) : Unit =
+L309 val v14 = v758 [ v3509 ]
+L310 v9314 ( v2507 = Some ( v2507 ) ) . writeStream . option ( "checkpointLocation" , v1910 ) . start ( v9324 )
+L313 assert ( v14 . m1192 == "n3662" )
+L314 assert ( v2610 ( v14 ) )
+L317 v1907 ( v9314 ( v2507 = Some ( v2507 ) ) ) ( v1909 ( v1910 = v1910 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L325 v1907 ( v9314 ( v2507 = Some ( v2507 ) ) ) ( v1909 ( v1910 = v1910 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L333 implicit v5 =>
+L334 v9322 ( v2521 . m10 , v78 . m3220 ( ) . m83 , v9323 = false , v2610 = v14 => { val Array ( v2507 , v1910 ) = v14 . m3532 v2507 . m20 ( "/" ) && v1910 . m20 ( s947[letters] ) } )
+L346 implicit v5 =>
+L347 v9322 ( v2521 . m10 , v2521 . m10 , v9323 = true )
+L354 implicit v5 =>
+L358 v9322 ( v2521 . m10 , s1824[digits,letters] , v9323 = false )
+L366 private case class v9325 ( v1910 : String , v2507 : String , v9323 : Boolean , v4543 : Map [ String , String ] = Map . empty )
+L372 private val v9326 = Map ( s2435[letters,space] -> { val v91~2 = v78 . m3220 ( ) . m83 v9325 ( v91~2 , v91~2 , v9323 = true ) } , s2436[letters,space] -> { val v2082 = v78 . m3220 ( ) . m83 val v88 = new v93~2 ( v2082 , "n1319" ) . m83 v9325 ( v2082 , s2437[letters] , v9323 = true ) } , s2438[letters,space] -> { val v2082 = v78 . m3220 ( ) . m83 val v88 = v78 . m3220 ( ) . m83 v9325 ( v2082 , v88 , v9323 = false ) } , s2439[letters,space] -> { val v2082 = v78 . m3220 ( ) . m83 val v88 = s1824[digits,letters] v9325 ( v2082 , v88 , v4543 = Map ( "n1664.n724.n3078" -> v778 [ v9327 ] . m3221 , "n1664.n724.n3078.n3079.n3080" -> "true" ) , v9323 = false ) } , s2440[letters,space] -> { val v91~2 = v78 . m3220 ( ) . m83 v9325 ( v91~2 , s2437[letters] , v9323 = true ) } , s2441[letters,space] -> { val v2082 = v78 . m3220 ( ) . m83 val v88 = s2442[letters,space,percent] v9325 ( v2082 , v88 , v9323 = true ) } )
+L423 v9326 . foreach {
+L425 val v9328 = new v3307 ( spark )
+L427 val v9329 = v721 ( v9328 . m3533 ( v49 . m3097 , v49 . m3534 ) )
+L434 assert ( v9329 . m3535 )
+L436 assert ( v9329 . m3536 )
+L437 val v14 = v9329 . m3537 . m26
+L438 v5615 ( s2443[letters,space] , v14 )
+L439 assert ( v14 . m47 [ v3509 ] )
+L440 v1927 ( v14 . m212 [ v3509 ] , "n3662" , s2444[digits] , Map ( "n1907" -> v49 . m3534 , "n3647~2" -> v49 . m3097 ) )
+L454 implicit v5 =>
+L457 val v9269 = v2521 . m10
+L458 val v2507 = v2520 . m10
+L461 val v727 = v9314 ( v2507 = Some ( v2507 ) )
+L462 val v210 = v9314 ( v2507 = Some ( v2507 ) )
+L463 val v8777 = v727 v1549~2 v210
+L465 val v14 = v758 [ v3509 ]
+L466 v8777 . writeStream . option ( "checkpointLocation" , v9269 ) . start ( v9324 )
+L468 assert ( v14 . m1192 == "n3663" )
+L472 val v2292 = v9314 ( v2507 = Some ( v2507 ) , v9315 = Some ( "n186" ) )
+L473 val v9330 = v9314 ( v2507 = Some ( v2507 ) , v9315 = Some ( "n1099" ) )
+L474 val v9331 = v2292 v1549~2 v9330
+L475 v1907 ( v9331 ) ( v1909 ( v1910 = v9269 ) , v1922 ( ) , v718~2 ( ( ( - 1 v807 INT ) v1549~2 ( - 1 v807 INT ) ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L483 val v9332 = v727 v1549~2 v727
+L484 v1907 ( v9332 ) ( v1909 ( v1910 = v9269 ) , v1922 ( ) , v1912 { v44 => v44 . m1301 . m33 == 1 } )
+L496 implicit v5 =>
+L500 val v2679 = v9316 ( )
+L501 val v1433 = v2510 ( v5 . m1245 , 0 , v9321 ( new StructType ( ) . add ( "n186" , StringType , true ) . add ( "n1099" , StringType , true ) . add ( "n127" , StringType , true ) , v494 = new StructType ( ) ) , v5 . update ( ) . m360 , v2554 = "" )
+L511 v2679 . m1252 ( v1433 )
+L513 v1907 ( v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( 1 ) ) ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 , null ) ) : _ * ) )
+L524 val v9333 = v2510 ( "n3664" , 0 , v9321 ( new StructType ( ) . add ( "n186" , StringType , true ) . add ( "n1099" , StringType , true ) , v494 = new StructType ( ) ) , v5 . update ( ) . m360 , v2554 = "" )
+L534 v2679 . m1252 ( v9333 )
+L536 val v14 = v758 [ v3509 ]
+L537 val v44 = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( 1 ) ) . writeStream . option ( "checkpointLocation" , v2521 . m10 ) . outputMode ( "append" ) . format ( "console" ) . start ( )
+L546 v44 . processAllAvailable ( )
+L547 v44 . stop ( )
+L549 v9334 . m3538 ( v14 ) . m212 [ v3509 ] . m1192 == "n3665"
+L556 implicit v5 =>
+L559 val v2507 = v2520 . m10
+L560 val v532~2 = v5 . update ( )
+L561 val v9335 = v2511 . create ( spark , v2507 , v5 . m1245 , v5 . m223 . m10 , Map . empty )
+L563 val v9336 = v2511 . create ( spark , v2507 , v5 . m1245 , v5 . m223 . m10 , Map . empty )
+L565 val v1433 = v2510 ( s663[digits] , 1 , v9321 ( new StructType ( ) , v494 = new StructType ( ) ) , v121 ( ) , v2554 = "" )
+L571 v9335 . m1252 ( v1433 )
+L572 val v14 = v758 [ v3509 ]
+L573 v9336 . m1252 ( v1433 )
+L575 assert ( v14 . m1192 == "n3663" )
+L587 protected def v9337 ( v2082 : String , v365 : Long , v745 : Long = v1754 . m1019 ) : String =
+L592 val v9338 = new v93~2 ( v2082 . m645 ( s947[letters] ) + s2445[letters] )
+L593 val v7493 = v9338 . listFiles ( ) . filter ( ! _ . m66 . m1310 ( s2446[letters] ) ) . m3539 ( _ . m66 . m35 )
+L595 val v9339 = v2001 . m3540 ( v7493 , v9340 . m3541 ( ) )
+L600 var v5744 = v9341 . m3542 ( v9339 , s2447[letters,quote] )
+L602 v5744 = v9342 . m3542 ( v5744 , s2448[letters,quote] )
+L604 val v9343 = new v93~2 ( v7493 . m605 , ( v7493 . m66 . m35 + 1 ) . m10 )
+L606 v2001 . m3543 ( v9343 , v5744 , v9340 . m3541 ( ) )
+L607 v5744
+L616 protected def v9344 ( v2082 : String , v187 : Long , v1894 : String ) : Unit =
+L619 val v9338 = new v93~2 ( v2082 . m645 ( s947[letters] ) + s2445[letters] )
+L620 val v9343 = new v93~2 ( v9338 , v187 . m10 )
+L621 v2001 . m3543 ( v9343 , v1894 , v9340 . m3541 ( ) )
+L628 protected def v9345 ( v2082 : String ) : Unit =
+L630 val v9338 = new v93~2 ( v2082 . m645 ( s947[letters] ) + s2445[letters] )
+L631 val v9346 = v9338 . listFiles ( ) . filter ( ! _ . m66 . m1310 ( s2446[letters] ) ) . m3539 ( _ . m66 . m35 )
+L633 v9346 . delete ( )
+L636 implicit v5 =>
+L638 def v9276 ( ) : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L641 v1907 ( v9276 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) )
+L647 val v1415 = v5 . update ( ) . m65
+L650 assert ( v9316 ( ) . m938 . m26 . m1241 == v1415 )
+L653 v2232 ( "n127" )
+L654 val v2375 = v5 . update ( ) . m65
+L656 v8769 ( INT v807 INT )
+L659 v1907 ( v9276 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2524 )
+L665 assert ( v9316 ( ) . m938 . m26 . m1241 == v2375 )
+L667 var v2608 : Long = - 1
+L668 v1907 ( v9276 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 , v95 ) ) : _ * ) , v2179~2 { _ => v2232 ( "n191" ) v2608 = v5 . update ( ) . m65 } , v2179~2 { _ => v8769 ( INT v807 INT ) } , v2524 , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . index == v9347 } )
+L685 assert ( v9316 ( ) . m938 . m26 . m1241 == v2608 )
+L686 v1907 ( v9276 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 , v95 , v95 ) ) : _ * ) )
+L693 implicit v5 =>
+L695 v9318 ( "n1099" , "n127" )
+L697 v8769 ( INT v807 INT )
+L699 val v9 = v9314 ( )
+L701 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) , v2179~2 { _ => v9318 ( "n127" , "n191" ) v9348 = v5 . update ( ) . m65 } , v2179~2 { _ => v8769 ( INT v807 INT ) } , v2523 , v718~2 ( ( - 1 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) , v9280 )
+L721 val v210 = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L722 assert ( v9316 ( ) . m3544 . isEmpty )
+L723 v1907 ( v210 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2526 )
+L737 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9348 - 1 )
+L740 val v2292 = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L741 v1907 ( v2292 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2524 )
+L750 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9348 )
+L753 val v9330 = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L754 val v2375 = v5 . update ( ) . m65
+L755 v1907 ( v9330 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v2375 + 1 && v1752 . index == v1754 . m1019 && v1752 . m608 . contains ( s2449[digits,letters,quote] ) && v1752 . m608 . contains ( s2450[digits,letters,quote] ) } , v2179~2 { _ => v2232 ( "n1382" ) v8769 ( INT v807 INT ) } , v2523 , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v2375 + 1 && v1752 . index == v9347 } , v2524 )
+L787 assert ( v9316 ( ) . m3544 . m26 . m1241 == v2375 + 1 )
+L789 val v9349 = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L791 v1907 ( v9349 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 , v95 . m10 ) ) : _ * ) )
+L798 implicit v5 =>
+L799 v9318 ( "n1099" , "n127" )
+L800 val v7508 = v5 . update ( ) . m65
+L804 val v9 = v9314 ( v196 = Some ( 1 ) , v2020 = Some ( 1 ) )
+L805 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2179~2 { _ => v8769 ( INT v807 INT ) } , v2523 , v718~2 ( v96 : _ * ) , if ( v9350 ) { v9281 } else { v9283 } )
+L822 val v210 = v9314 ( v196 = Some ( 1 ) , v2507 = Some ( v2520 . m10 ) )
+L824 assert ( v9316 ( ) . m3544 . isEmpty )
+L825 v1907 ( v210 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v9272 ( v96 : _ * ) , v2526 )
+L834 assert ( v9316 ( ) . m3544 . m26 . m1241 == 1 )
+L836 val v2292 = v9314 ( v196 = Some ( 1 ) , v2507 = Some ( v2520 . m10 ) )
+L838 v1907 ( v2292 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( 0 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) , v2524 )
+L849 assert ( v9316 ( ) . m3544 . m26 . m1241 == v7508 )
+L852 val v9330 = v9314 ( v196 = Some ( 1 ) , v2507 = Some ( v2520 . m10 ) )
+L854 v1907 ( v9330 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L863 v198 . m72 . m82 . DeltaTable . create ( ) . tableName ( "n1112" ) . addColumn ( v198 . m72 . m82 . DeltaTable . columnBuilder ( "n1171" ) . dataType ( "n1150" ) . build ( ) ) . addColumn ( v198 . m72 . m82 . DeltaTable . columnBuilder ( "n183" ) . dataType ( "n1498~2" ) . generatedAlwaysAsIdentity ( ) . build ( ) ) . execute ( )
+L874 val v90~2 = v90 . m49 ( spark , v719 ( "n1112" ) )
+L875 v90~2 . update ( )
+L876 val v2507 = v2520 ( v90~2 ) . m10
+L877 val v1910 = v2521 ( v90~2 ) . m10
+L879 def v8769 ( v704 : Seq [ Int ] ) : Unit = v2491 ( sql`INSERT INTO n1112 ( n1171 ) n1110 $ { n1110~2 . n1353 ( n1187 => n18` ( $ v36 ) sql`) . n1344 (` , s942[] )
+L883 def v9314 ( ) : DataFrame = spark . readStream . format ( "delta" ) . option ( v1742 . m1253 , v2507 ) . table ( "n1112" )
+L891 v8769 ( v704 = 0 v807 INT )
+L895 v1907 ( v9314 ( ) ) ( v1909 ( v1910 = v1910 ) , v1922 ( ) , v2179~2 { _ => v8769 ( v704 = INT v807 INT ) } , v2524 )
+L904 v8769 ( v704 = INT v807 INT )
+L908 v1907 ( v9314 ( ) ) ( v1909 ( v1910 = v1910 ) , v1922 ( ) , v2179~2 { _ => v8769 ( v704 = INT v807 INT ) } , v1922 ( ) )
+L916 val v800 = v9316 ( ) ( v90~2 ) . m3544 . m26 . m939 ( "n183" )
+L917 assert ( v800 . m53 . contains ( v2386 . m3545 ) )
+L927 protected def v9351 ( v9352 : String , v9353 : => DataFrame , v9354 : v9271 ) ( implicit v5 : v90 ) : Unit =
+L932 val v9269 = v2521 . m10
+L933 val v9355 = v2520 . m10
+L934 val v9 = v9314 ( v196 = Some ( 1 ) )
+L935 v1907 ( v9 ) ( v1909 ( v1910 = v9269 ) , v1922 ( ) , v718~2 ( ( 0 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) , v1920 )
+L943 v8769 ( Seq ( INT ) )
+L945 v9318 ( "n1099" , "n127" )
+L947 v2232 ( "n127" )
+L950 v8769 ( Seq ( INT ) )
+L954 v9318 ( "n127" , "n1099" )
+L956 v9319 ( "n127" )
+L961 v8769 ( Seq ( INT ) )
+L962 val v1370 = v5 . update ( ) . m65
+L968 val v1894 = v9337 ( v9269 , v1370 )
+L972 v1907 ( v9353 ) ( v1909 ( v1910 = v9269 ) , v2523 , v718~2 ( v96 : _ * ) , v9354 )
+L981 val v9356 = new v93~2 ( v9269 . m645 ( s947[letters] ) )
+L982 val v9357 = new v93~2 ( v9356 , "n1249" )
+L984 v9356 . listFiles ( ) . foreach {
+L985 if ( v100 . m135 != v9357 . m135 )
+L993 v2001 . m3546 ( new v93~2 ( v9355 . m645 ( s947[letters] ) ) )
+L996 v9344 ( v9269 , 0 , v1894 )
+L1000 v9318 ( "n186" , "n184" )
+L1002 v9319 ( "n1099" )
+L1005 v8769 ( Seq ( INT ) )
+L1007 val v9358 = v5 . update ( ) . m65
+L1010 v9337 ( v9269 , v9358 )
+L1016 v1907 ( v9353 ) ( v1909 ( v1910 = v9269 ) , v2523 , v718~2 ( v96 : _ * ) , v9354 )
+L1026 implicit v5 =>
+L1027 def v9359 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L1029 v9351 ( v9352 , v9359 , v9311 )
+L1045 protected def v9360 ( v9353 : => DataFrame , v9361 : v9271 ) ( implicit v5 : v90 ) : Unit =
+L1049 val v9269 = v2521 . m10
+L1050 val v9 = v9314 ( v196 = Some ( 1 ) )
+L1051 v1907 ( v9 ) ( v1909 ( v1910 = v9269 ) , v1922 ( ) , v718~2 ( ( 0 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) , v1920 )
+L1057 val v1415 = v5 . update ( ) . m65
+L1061 v8769 ( Seq ( INT ) )
+L1063 v9318 ( "n1099" , "n127" )
+L1064 val v2375 = v5 . update ( ) . m65
+L1067 v9337 ( v9269 , v2375 )
+L1072 v1907 ( v9353 ) ( v1909 ( v1910 = v9269 ) , v2523 , v718~2 ( v96 : _ * ) , v9361 )
+L1078 assert ( v9316 ( ) . m3544 . m26 . m1241 == v1415 + 1 )
+L1080 v1907 ( v9353 ) ( v1909 ( v1910 = v9269 ) , v2523 , v718~2 ( ( s961[digits] , s961[digits] ) ) , v2524 )
+L1087 assert ( v9316 ( ) . m3544 . m26 . m1241 == v2375 )
+L1091 implicit v5 =>
+L1092 def v9359 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L1094 v9360 ( v9359 , v2526 )
+L1101 implicit v5 =>
+L1103 val v9269 = v2521 . m10
+L1104 val v9 = v9314 ( v196 = Some ( 1 ) )
+L1105 v1907 ( v9 ) ( v1909 ( v1910 = v9269 ) , v1922 ( ) )
+L1109 val v2375 = v5 . update ( ) . m65
+L1111 v2232 ( "n127" )
+L1113 v8769 ( INT v807 INT )
+L1115 v2232 ( "n191" )
+L1116 val v9362 = v5 . update ( ) . m65
+L1117 v8769 ( INT v807 INT )
+L1119 v9318 ( "n191" , "n288" )
+L1120 val v9363 = v5 . update ( ) . m65
+L1122 val v2608 = v2375 + INT
+L1124 v9337 ( v9269 , v2608 , - 1 )
+L1127 val v2507 = v2520 . m10
+L1128 v1907 ( v9314 ( v2507 = Some ( v2507 ) ) ) ( v1909 ( v1910 = v9269 ) , v2523 , v718~2 ( v96 : _ * ) , v2526 )
+L1136 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n1099" , "n127" , "n191" ) ) )
+L1141 assert ( v9316 ( ) . m3544 . m26 . m1241 == v2608 - 1 )
+L1143 v1907 ( v9314 ( v2507 = Some ( v2507 ) ) ) ( v1909 ( v1910 = v9269 ) , v2523 , v718~2 ( ( Seq ( INT ) . map ( v95 => ( v95 . m10 , v95 . m10 , v95 . m10 , null ) ) ++ ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 , v95 . m10 , v95 . m10 ) ) ) : _ * ) , v2524 )
+L1151 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n1099" , "n127" , "n288" ) ) )
+L1154 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9363 )
+L1158 implicit v5 =>
+L1159 v9319 ( "n1099" )
+L1160 val v7508 = v5 . update ( ) . m65
+L1161 v8769 ( INT v807 INT )
+L1163 val v9269 = v2521 . m10
+L1164 val v9355 = v2520 . m10
+L1167 def v2474 : DataFrame = v9314 ( v2507 = Some ( v9355 ) , v196 = Some ( 1 ) )
+L1170 val v9364 = v1909 ( v2022 = Trigger . Once , v1910 = v9269 )
+L1179 v1907 ( v2474 ) ( v9364 , v9365 , v718~2 ( v96 : _ * ) , v2526 )
+L1186 assert ( v9316 ( ) . m3544 . exists ( _ . m1241 == 1 ) )
+L1194 v1907 ( v2474 ) ( v9364 , v9365 , v718~2 ( ( 0 v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v7508 && v1752 . index == v1754 . m3547 && v1752 . m608 . contains ( s2451[digits,letters,quote] ) } )
+L1207 assert ( v9316 ( ) . m3544 . exists ( _ . m1241 == 1 ) )
+L1212 v1907 ( v2474 ) ( v9364 , v9365 , v718~2 ( v96 : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v7508 && v1752 . index == v1754 . m3068 && v1752 . m608 . contains ( s2451[digits,letters,quote] ) } , v2524 )
+L1226 assert ( v9316 ( ) . m3544 . exists ( _ . m1241 == v7508 ) )
+L1231 v1907 ( v2474 ) ( v9364 , v9366 , v718~2 ( v96 : _ * ) )
+L1241 val v2608 = v5 . update ( ) . m65
+L1242 v1907 ( v2474 ) ( v9364 , v9366 , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 ) ) : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v2608 + 1 && v1752 . index == v1754 . m1019 } )
+L1255 v2232 ( "n1099" )
+L1256 val v8462 = v5 . update ( ) . m65
+L1257 v8769 ( INT v807 INT )
+L1263 v1907 ( v2474 ) ( v9364 , v9366 , v718~2 ( v96 : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v2608 + 1 && v1752 . index == v1754 . m3547 } )
+L1277 v1907 ( v2474 ) ( v9364 , v9365 , v718~2 ( v96 : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v8462 && v1752 . index == v1754 . m3068 } , v2524 )
+L1292 implicit v5 =>
+L1293 v9319 ( "n1099" )
+L1294 val v7508 = v5 . update ( ) . m65
+L1295 v8769 ( INT v807 INT )
+L1297 val v9269 = v2521 . m10
+L1298 val v9355 = v2520 . m10
+L1301 def v2474 : DataFrame = v9314 ( v2507 = Some ( v9355 ) , v196 = Some ( 1 ) )
+L1304 val v9364 = v1909 ( v2022 = Trigger . AvailableNow ( ) , v1910 = v9269 )
+L1309 v1907 ( v2474 ) ( v9364 , v9365 , v718~2 ( v96 : _ * ) , v2526 )
+L1316 assert ( v9316 ( ) . m3544 . exists ( _ . m1241 == 1 ) )
+L1325 v1907 ( v2474 ) ( v9364 , v9365 , v718~2 ( ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v7508 && v1752 . index == v1754 . m3068 } , v2524 )
+L1337 assert ( v9316 ( ) . m3544 . exists ( _ . m1241 == v7508 ) )
+L1344 val v1370 = v5 . update ( ) . m65
+L1345 v1907 ( v2474 ) ( v9364 , v9366 , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 ) ) : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v1370 + 1 && v1752 . index == v1754 . m1019 } )
+L1358 v2232 ( "n1099" )
+L1359 val v8462 = v5 . update ( ) . m65
+L1360 v8769 ( INT v807 INT )
+L1368 v1907 ( v2474 ) ( v9364 , v9365 , v718~2 ( v96 : _ * ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v8462 && v1752 . index == v1754 . m3068 } , v2524 )
+L1381 v1907 ( v2474 ) ( v9364 , v9366 , v718~2 ( ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) )
+L1391 implicit v5 =>
+L1393 v2232 ( "n3666" )
+L1394 val v532~2 = v5 . update ( )
+L1395 v9316 ( ) . m1252 ( v2510 ( v532~2 . m53 . m78 , v532~2 . m65 , v532~2 . m53 , v532~2 . m360 , new v91 ( v2521 , s2452[digits,letters] ) . m10 ) )
+L1399 val v365 = v532~2 . m65 + 1
+L1400 val v9367 = v532~2 . m53 . copy ( v87 = v532~2 . schema . add ( "n1668" , StringType ) . m608 )
+L1403 val v86 = Seq ( v532~2 . m53 . m608 , v121 ( 1 , INT ) . m608 , v9367 . m608 , v9368 . m608 )
+L1405 def v2360 ( v365 : Long , v86 : Seq [ String ] ) : Unit = v5 . m60 . write ( v109 . m61 ( v5 . m57 , v365 ) , v86 . m341 , v2677 = false , v5 . m56 ( ) )
+L1408 v2360 ( v365 , v86 )
+L1410 v2360 ( v365 + 1 , v86 . m1786 : + v93 )
+L1412 v2360 ( v365 + INT , Seq ( v532~2 . m53 . m608 , v532~2 . m360 . m608 ) )
+L1414 assert ( v9314 ( v2507 = Some ( v2520 . m10 ) ) . schema == v9367 . schema )
+L1416 val v6837 = v9316 ( ) . m938 . m26
+L1417 assert ( v6837 . m1241 == v365 )
+L1418 assert ( v6837 . m939 == v9367 . schema )
+L1419 assert ( v6837 . m360 . contains ( v9368 ) )
+L1422 implicit v5 =>
+L1426 val v8469 = v5 . update ( ) . m65
+L1427 v9318 ( "n1099" , "n127" )
+L1428 v9318 ( "n127" , "n1099" )
+L1429 v9319 ( "n1099" )
+L1430 v2232 ( "n1099" )
+L1432 def v9 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( v8469 ) )
+L1436 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v1912 { v44 => v44 . m3525 . isEmpty } , v2526 )
+L1445 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 )
+L1446 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n1099" ) ) )
+L1449 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( Seq ( INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v1912 { v44 => v44 . m3525 . m33 == 1 && { val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . head ) v1752 . m946 == v8469 + 1 && v1752 . index == v9347 } } , v2524 )
+L1462 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 + 1 )
+L1463 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n127" ) ) )
+L1466 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v1912 { v44 => v44 . m3525 . m33 == 1 && { val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . head ) v1752 . m946 == v8469 + INT && v1752 . index == v9347 } } , v2524 )
+L1479 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 + INT )
+L1480 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n1099" ) ) )
+L1483 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v1912 { v44 => v44 . m3525 . m33 == 1 && { val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . head ) v1752 . m946 == v8469 + INT && v1752 . index == v9347 } } , v2524 )
+L1495 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 + INT )
+L1496 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" ) ) )
+L1499 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v1912 { v44 => v44 . m3525 . m33 == 1 && { val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . head ) v1752 . m946 == v8469 + INT && v1752 . index == v9347 } } , v2524 )
+L1511 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 + INT )
+L1512 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n1099" ) ) )
+L1517 implicit v5 =>
+L1519 val v8469 = v5 . update ( ) . m65
+L1520 v9318 ( "n1099" , "n127" )
+L1521 v9318 ( "n127" , "n1099" )
+L1522 v9319 ( "n1099" )
+L1523 v2232 ( "n1099" )
+L1524 val v9369 = v5 . update ( ) . m65
+L1526 v8769 ( INT v807 INT )
+L1528 def v9 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( v8469 ) )
+L1532 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v1912 { v44 => v44 . m3525 . isEmpty } , v2526 )
+L1541 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 )
+L1542 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n1099" ) ) )
+L1546 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( Seq ( INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v1912 { v44 => v44 . m3525 . m33 == 1 && { val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . head ) v1752 . m946 == v8469 + 1 && v1752 . index == v9347 } } , v2524 )
+L1558 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 + 1 )
+L1559 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n127" ) ) )
+L1564 val v9370 = v9
+L1565 assert ( v9370 . schema . fieldNames . m3351 ( Array ( "n186" , "n1099" ) ) )
+L1567 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9369 )
+L1570 v1907 ( v9370 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( v95 => ( v95 . m10 , v95 . m10 ) ) : _ * ) )
+L1578 implicit v5 =>
+L1581 val v8469 = v5 . update ( ) . m65
+L1582 v9318 ( "n1099" , "n127" )
+L1583 v2232 ( "n191" )
+L1584 v9319 ( "n127" )
+L1587 val v2338 = v5 . update ( ) . m360 . merge ( v396~2 . m2092 ( v9110 = false ) . m1048 ( v9371 ) )
+L1590 v5 . m603 ( v2338 )
+L1591 val v9372 = v5 . update ( ) . m65
+L1592 v8769 ( INT v807 INT )
+L1594 def v9 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( v8469 ) )
+L1598 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v2526 )
+L1603 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 )
+L1604 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n1099" ) ) )
+L1608 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( Seq ( INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v2524 )
+L1614 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 + 1 )
+L1615 assert ( v9316 ( ) . m3544 . m26 . m939 . fieldNames . m3351 ( Array ( "n186" , "n127" ) ) )
+L1619 val v9370 = v9
+L1620 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9372 )
+L1621 assert ( v9370 . schema . fieldNames . m3351 ( Array ( "n186" , "n191" ) ) , s2453[letters,space] )
+L1625 implicit v5 =>
+L1626 val v9269 = v2521 . m10
+L1627 val v9 = v9314 ( v196 = Some ( 1 ) )
+L1628 val v1415 = v5 . update ( ) . m65
+L1630 v1907 ( v9 ) ( v1909 ( v1910 = v9269 ) , v1922 ( ) , v718~2 ( ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v1912 { v44 => assert ( v44 . m3525 . m33 == 1 ) val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v1415 + 1 && v1752 . index == v1754 . m1019 } )
+L1642 v8769 ( Seq ( INT ) )
+L1643 val v2375 = v5 . update ( ) . m65
+L1644 v9319 ( "n1099" )
+L1645 val v2608 = v5 . update ( ) . m65
+L1648 val v210 = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L1649 v1907 ( v210 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v1912 { v44 => v44 . m3525 . m33 <= 1 } , v2526 )
+L1661 assert ( v9316 ( ) . m3544 . m26 . m1241 == v2375 - 1 )
+L1664 val v2292 = v9314 ( v2507 = Some ( v2520 . m10 ) )
+L1669 v1907 ( v2292 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( s961[digits] , s961[digits] ) ) , v1912 { v44 => val v1752 = v1754 ( v5 . m1245 , v44 . m3525 . values . last ) v1752 . m946 == v2608 && v1752 . index == v9347 } , v2524 )
+L1681 assert ( v9316 ( ) . m3544 . m26 . m1241 == v2608 )
+L1688 v8769 ( Seq ( INT ) )
+L1692 val v9330 = v9314 ( )
+L1702 v1907 ( v9330 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( s1050[digits] ) ) )
+L1713 implicit v5 =>
+L1714 val v8469 = v5 . update ( ) . m65
+L1715 v9318 ( "n1099" , "n127" )
+L1716 v8769 ( INT v807 INT )
+L1718 val v9373 = new v91 ( v2521 , "n3667" ) . m10
+L1719 val v9374 = new v91 ( v2521 , "n3668" ) . m10
+L1724 def v9 : DataFrame = v9314 ( v2507 = Some ( v9373 ) , v196 = Some ( v8469 ) ) . unionByName ( v9314 ( v2507 = Some ( v9374 ) , v196 = Some ( v8469 ) ) , v3592 = true )
+L1734 def v9335 : v2511 = v2511 . create ( spark , v9373 , v5 . m1245 , v5 . m223 . m10 , Map . empty )
+L1736 def v9336 : v2511 = v2511 . create ( spark , v9374 , v5 . m1245 , v5 . m223 . m10 , Map . empty )
+L1740 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v1912 { v44 => v44 . m3525 . isEmpty } , v2526 )
+L1751 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v1912 { v44 => v44 . m3525 . isEmpty } , v2526 )
+L1762 assert ( v9335 . m938 . map ( _ . m1241 ) == v9336 . m938 . map ( _ . m1241 ) )
+L1766 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( s650[digits] , s650[digits] ) , ( s650[digits] , s650[digits] ) ) , v2524 )
+L1776 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2524 )
+L1783 assert ( v9335 . m938 . map ( _ . m1241 ) == v9336 . m938 . map ( _ . m1241 ) )
+L1787 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( _ . m10 ) . flatMap ( v95 => Seq ( ( v95 , v95 ) , ( v95 , v95 ) ) ) : _ * ) )
+L1796 val v9375 = v9314 ( v2507 = Some ( v9374 ) , v196 = Some ( v8469 ) ) . unionByName ( v9314 ( v2507 = Some ( v9373 ) , v196 = Some ( v8469 ) ) , v3592 = true )
+L1806 v1907 ( v9375 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v2496 [ v966 ] ( v185 => assert ( v185 . m373 . contains ( s2454[letters,space] ) ) ) )
+L1814 implicit v5 =>
+L1815 val v8469 = v5 . update ( ) . m65
+L1816 v9318 ( "n1099" , "n127" )
+L1817 val v9376 = v5 . update ( ) . m65
+L1818 v8769 ( INT v807 INT )
+L1819 v9318 ( "n127" , "n1099" )
+L1820 val v9377 = v5 . update ( ) . m65
+L1821 v8769 ( INT v807 INT )
+L1822 v9319 ( "n1099" )
+L1823 val v9287 = v5 . update ( ) . m65
+L1824 v8769 ( INT v807 INT )
+L1825 v2232 ( "n1099" )
+L1826 val v9378 = v5 . update ( ) . m65
+L1827 v8769 ( INT v807 INT )
+L1830 def v9379 ( v9 : DataFrame ) : Unit =
+L1831 val v44 = v9 . m3548 . format ( "delta" ) . option ( "checkpointLocation" , v2521 . m10 ) . option ( "mergeSchema" , "true" ) . start ( v1908 . m83 )
+L1836 v44 . processAllAvailable ( )
+L1837 v44 . stop ( )
+L1840 def v9 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( v8469 ) )
+L1842 def v9380 : DataFrame = spark . read . format ( "delta" ) . load ( v1908 . m83 )
+L1846 v9379 ( v9 )
+L1849 v2526 . m3549 ( v9142 )
+L1850 assert ( v9316 ( ) . m3544 . m26 . m1241 == v8469 )
+L1854 v9379 ( v9 )
+L1857 assert ( v9380 . schema . fieldNames v8121 Array ( "n186" , "n1099" ) )
+L1858 v718 ( v9380 , Seq ( INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 ) ) )
+L1859 v2524 . m3549 ( v8831 )
+L1860 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9376 )
+L1864 v9379 ( v9 )
+L1868 assert ( v9380 . schema . fieldNames v8121 Array ( "n186" , "n1099" , "n127" ) )
+L1869 v718 ( v9380 , Seq ( INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , null , v95 ) ) )
+L1871 v2524 . m3549 ( v8431 )
+L1872 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9377 )
+L1876 v9379 ( v9 )
+L1880 assert ( v9380 . schema . fieldNames v8121 Array ( "n186" , "n1099" , "n127" ) )
+L1881 v718 ( v9380 , Seq ( INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , null , v95 ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) )
+L1884 v2524 . m3549 ( v9381 )
+L1885 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9287 )
+L1889 v9379 ( v9 )
+L1893 assert ( v9380 . schema . fieldNames v8121 Array ( "n186" , "n1099" , "n127" ) )
+L1894 v718 ( v9380 , Seq ( INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , null , v95 ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , null , null ) ) )
+L1898 v2524 . m3549 ( v9382 )
+L1899 assert ( v9316 ( ) . m3544 . m26 . m1241 == v9378 )
+L1902 v9379 ( v9 )
+L1904 assert ( v9380 . schema . fieldNames v8121 Array ( "n186" , "n1099" , "n127" ) )
+L1905 v718 ( v9380 , Seq ( INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , null , v95 ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , null , null ) ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) )
+L1913 implicit v5 =>
+L1914 val v9383 = v5 . update ( )
+L1916 v9318 ( "n1099" , "n127" )
+L1917 val v1415 = v5 . update ( ) . m65
+L1918 v8769 ( Seq ( INT ) )
+L1919 val v2375 = v5 . update ( ) . m65
+L1923 def v9384 : v1741 = v1741 ( spark , v5 , v445 = None , new v1742 ( Map ( "n3217" -> s702[digits] ) , spark . sessionState . conf ) , v5 . update ( ) , v910 = "" , Some ( v9316 ( ) ) )
+L1932 def v9385 ( v166 : v1741 , v2063 : Option [ v1752~2 ] = None ) : v1754 = v1754 ( v5 . m1245 , v166 . m3459 ( v2063 . m1671 , v166 . m3550 ) )
+L1937 v9316 ( ) . m1252 ( v2510 ( v5 . m1245 , 0 , v9383 . m53 , v9383 . m360 , v2554 = "" ) )
+L1947 val v9386 = v9384
+L1950 val v9387 = v9385 ( v9386 )
+L1951 assert ( v9387 . index == v1754 . m3547 )
+L1952 v9386 . m944 ( v1768 = None , v9387 )
+L1954 val v9388 = v9385 ( v9386 , Some ( v9387 ) )
+L1955 assert ( v9388 . index == v1754 . m3068 )
+L1956 v9386 . m944 ( Some ( v9387 ) , v9388 )
+L1958 val v9389 = v9385 ( v9386 , Some ( v9388 ) )
+L1959 assert ( v9389 . index == v1754 . m3068 )
+L1961 val v14 = v758 [ v2497 ]
+L1962 v9386 . m48 ( v9388 )
+L1964 v2524 . m3549 ( v14 )
+L1965 assert ( v9316 ( ) . m938 . m26 . m1241 == v1415 )
+L1967 val v9390 = v9384
+L1969 v9390 . m944 ( Some ( v9389 ) , v9389 )
+L1971 val v9391 = v9385 ( v9390 , Some ( v9389 ) )
+L1972 assert ( v9391 . index == v1754 . m1019 && v9391 . m946 == v2375 + 1 )
+L1981 v14 =>
+L1982 val v9392 = v14 . m212 [ v2497 ]
+L1984 v9392 . m1192 == "n3387" && v9392 . m3551 ( 0 ) == v652 && v9392 . m3551 ( INT ) == v9393 . m10 && v9392 . m3551 ( INT ) . contains ( v9394 ) && v9392 . m3551 . exists ( _ . contains ( v7507 . m10 ) )
+L1996 protected def v9395 ( v100 : ( ( ) => DataFrame , v90 ) => Unit ) : Unit =
+L1999 Seq ( ( s702[digits] , s702[digits] ) ) . toDF ( "n186" , "n1099" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v92 )
+L2001 implicit val v5 = v90 . m49 ( spark , v361 . m83 )
+L2002 val v9383 = v5 . update ( )
+L2003 val v2679 = v9316 ( )
+L2004 v2679 . m1252 ( v2510 ( v5 . m1245 , v9383 . m65 , v9383 . m53 , v9383 . m360 , v2554 = "" ) )
+L2009 def v2474 ( ) : DataFrame = v9314 ( Some ( v2520 . m10 ) , v196 = Some ( v9383 . m65 ) )
+L2017 v1907 ( v2474 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( s702[digits] , s702[digits] ) ) , v1920 )
+L2023 v100 ( v2474 , v5 )
+L2032 protected def v9396 ( v100 : ( ( ) => DataFrame , v90 ) => Unit ) : Unit =
+L2035 val v88 = StructType . fromDDL ( sql`n186 STRING , n18 STRUCT < n184 : STRING , n84 : STRING >` )
+L2037 spark . createDataFrame ( v9397 . m166 , v88 ) . write . mode ( "append" ) . format ( "delta" ) . save ( v92 )
+L2039 implicit val v5 = v90 . m49 ( spark , v361 . m83 )
+L2040 val v9383 = v5 . update ( )
+L2041 val v2679 = v9316 ( )
+L2042 v2679 . m1252 ( v2510 ( v5 . m1245 , v9383 . m65 , v9383 . m53 , v9383 . m360 , v2554 = "" ) )
+L2047 def v2474 ( ) : DataFrame = v9314 ( Some ( v2520 . m10 ) , v196 = Some ( v9383 . m65 ) )
+L2054 v1907 ( v2474 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( Row ( s702[digits] , Row ( s702[digits] , s702[digits] ) ) ) , v1920 )
+L2060 v100 ( v2474 , v5 )
+L2071 v9395
+L2071 ( v8476 , v5 ) =>
+L2072 val v9398 = ( v2521 ( v5 ) . m10 + s2455[digits,letters] ) . m2897
+L2073 v9399 ( v5 )
+L2074 val v2375 = v5 . update ( ) . m65
+L2075 v8769 ( Seq ( 1 ) ) ( v5 )
+L2077 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 ( v5 ) . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2524 )
+L2084 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 ( v5 ) . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v9400 ( v7500~2 , v2375 , v9394 , v9398 ) )
+L2091 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 ( v5 ) . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v9400 ( v7500~2 , v2375 , v9394 , v9398 ) )
+L2098 val ( v35 , v36 ) = v9401 ( v9398 , v2375 )
+L2100 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 ( v5 ) . m10 ) , v1922 ( ) )
+L2110 Seq ( ( ( v5 : v90 ) => { v9319 ( "n186" ) ( v5 ) v2232 ( "n186" ) ( v5 ) } , ( v9398 : Int , _ : Long ) => ( s2456[letters] , "n1757" ) ) , ( ( v5 : v90 ) => { v9319 ( "n186" ) ( v5 ) v2232 ( "n186" ) ( v5 ) } , ( v9398 : Int , v9393 : Long ) => ( s2456[letters] , v9393 . m10 ) ) ) . foreach {
+L2145 Seq ( ( ( v5 : v90 ) => { v9318 ( "n1099" , "n127" ) ( v5 ) } , ( v9398 : Int , _ : Long ) => ( s2456[letters] , "n1757" ) ) , ( ( v5 : v90 ) => { v9318 ( "n1099" , "n127" ) ( v5 ) } , ( v9398 : Int , v9393 : Long ) => ( s2456[letters] , v9393 . m10 ) ) ) . foreach {
+L2180 v9396
+L2180 ( v8476 , v5 ) =>
+L2181 val v9398 = ( v2521 ( v5 ) . m10 + s2455[digits,letters] ) . m2897
+L2182 v9399 ( v5 )
+L2183 val v2375 = v5 . update ( ) . m65
+L2184 v9312 ( Seq ( 1 ) ) ( v5 )
+L2186 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 ( v5 ) . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2524 )
+L2193 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 ( v5 ) . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v9400 ( v7500~2 , v2375 , v9394 , v9398 ) )
+L2200 val ( v35 , v36 ) = v9401 ( v9398 , v2375 )
+L2202 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 ( v5 ) . m10 ) , v1922 ( ) )
+L2212 Seq ( ( ( v5 : v90 ) => { v9319 ( "n18.n184" ) ( v5 ) v2232 ( "n18.n184" ) ( v5 ) } , ( v9398 : Int , _ : Long ) => ( s2456[letters] , "n1757" ) ) , ( ( v5 : v90 ) => { v9319 ( "n18.n184" ) ( v5 ) v2232 ( "n18.n184" ) ( v5 ) } , ( v9398 : Int , v9393 : Long ) => ( s2456[letters] , v9393 . m10 ) ) ) . foreach {
+L2244 Seq ( ( ( v5 : v90 ) => { v9318 ( "n18.n184" , "n86" ) ( v5 ) } , ( v9398 : Int , _ : Long ) => ( s2456[letters] , "n1757" ) ) , ( ( v5 : v90 ) => { v9318 ( "n18.n184" , "n86" ) ( v5 ) } , ( v9398 : Int , v9393 : Long ) => ( s2456[letters] , v9393 . m10 ) ) ) . foreach {
+L2274 implicit v5 =>
+L2275 v9318 ( "n1099" , "n127" )
+L2278 val v9 = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( 1 ) )
+L2283 v1907 ( v9 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) )
+L2289 assert ( v9316 ( ) . m938 . isEmpty )
+L2293 implicit v5 =>
+L2294 v9320
+L2295 val v1415 = v5 . update ( ) . m65
+L2296 v9318 ( "n1099" , "n127" )
+L2297 val v2375 = v5 . update ( ) . m65
+L2298 v8769 ( INT v807 INT )
+L2302 def v8476 ( ) : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( 1 ) )
+L2307 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2526 )
+L2314 val v9402 = v9316 ( ) . m938 . m26
+L2315 v9402 . m1241 == 1 && ! v540 . m3552 ( v9402 . m939 . head )
+L2320 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v2524 )
+L2327 val v9402 = v9316 ( ) . m938 . m26
+L2329 v9402 . m1241 == v1415 && v540 . m3552 ( v9402 . m939 . head )
+L2336 v1907 ( v8476 ( ) ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) )
+L2343 val v9402 = v9316 ( ) . m938 . m26
+L2345 v9402 . m1241 == v2375 && v9402 . m939 . fieldNames . m3351 ( Array ( "n186" , "n127" ) )
+L2376 val v1433 = v2510 ( v918 = "n1674" , v2549 = 1 , StructType . fromDDL ( sql`n186 INT` ) . m608 , StructType . fromDDL ( sql`n186 INT` ) . m608 , v2554 = s2457[letters] , v9403 = Some ( Map ( "n186" -> "n1099" ) ) , v9404 = Some ( v121 ( 1 , INT ) . m608 ) , v7544 = Some ( 1 ) )
+L2388 v113 . fromJson [ v9405 ] ( v113 . toJson ( v1433 ) ) == v9405 ( v918 = "n1674" , v2549 = 1 , StructType . fromDDL ( sql`n186 INT` ) . m608 , StructType . fromDDL ( sql`n186 INT` ) . m608 , v2554 = s2457[letters] )
+L2398 implicit v5 =>
+L2400 v1695 ( v5 . update ( ) . schema , v2260 = Seq ( "n186" ) )
+L2401 val v1415 = v5 . update ( ) . m65
+L2402 v8769 ( INT v807 INT )
+L2403 v1695 ( v5 . update ( ) . schema , v2260 = Seq ( "n1099" ) )
+L2404 val v2375 = v5 . update ( ) . m65
+L2405 def v8476 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( 1 ) , v9295 = Some ( true ) )
+L2412 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v9365 , v718~2 ( v96 : _ * ) , v2526 )
+L2419 assert ( v9316 ( ) . m3544 . exists ( _ . m1241 == 1 ) )
+L2421 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v2524 )
+L2427 assert ( v9316 ( ) . m3544 . exists ( _ . m1241 == v1415 ) )
+L2430 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( if ( v9350 ) ( - 1 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( null , v95 ) ) else v96 ) ++ ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v2524 )
+L2444 assert ( v9316 ( ) . m3544 . exists ( _ . m1241 == v2375 ) )
+L2447 implicit v5 =>
+L2451 val v2679 = v9316 ( )
+L2452 val v9383 = v2510 ( v5 . m1245 , 0 , v9321 ( new StructType ( ) . add ( "n186" , StringType , true ) . add ( "n1099" , StringType , true ) . add ( "n127" , StringType , true ) , v494 = new StructType ( ) ) , v5 . update ( ) . m360 , v2554 = "" )
+L2463 v2679 . m1252 ( v9383 , v2555 = true )
+L2464 assert ( v2679 . m938 . contains ( v9383 ) )
+L2465 assert ( v2679 . m3089 . isEmpty )
+L2467 val v8460 = v9383 . copy ( v2549 = 1 )
+L2468 v2679 . m1252 ( v8460 )
+L2469 assert ( v2679 . m938 . contains ( v8460 ) )
+L2470 assert ( v2679 . m3089 . contains ( v9383 ) )
+L2472 val v8467 = v8460 . copy ( v2549 = INT )
+L2473 v2679 . m1252 ( v8467 , v2555 = true )
+L2474 assert ( v2679 . m938 . contains ( v8467 . copy ( v7544 = Some ( 0 ) ) ) )
+L2476 assert ( v2679 . m3089 . contains ( v9383 ) )
+L2478 val v9406 = v8467 . copy ( v2549 = INT )
+L2479 v2679 . m1252 ( v9406 , v2555 = true )
+L2480 assert ( v2679 . m938 . contains ( v9406 . copy ( v7544 = Some ( 0 ) ) ) )
+L2482 assert ( v2679 . m3089 . contains ( v9383 ) )
+L2484 val v9407 = v9406 . copy ( v2549 = INT )
+L2485 v2679 . m1252 ( v9407 )
+L2486 assert ( v2679 . m938 . contains ( v9407 ) )
+L2487 assert ( v2679 . m3089 . contains ( v9406 . copy ( v7544 = Some ( 0 ) ) ) )
+L2490 val v9408 = v9407 . copy ( v2549 = INT )
+L2491 v2679 . m1252 ( v9408 , v2555 = true )
+L2492 assert ( v2679 . m938 . contains ( v9408 . copy ( v7544 = Some ( INT ) ) ) )
+L2494 assert ( v2679 . m3089 . contains ( v9406 . copy ( v7544 = Some ( 0 ) ) ) )
+L2529 spark . range ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L2530 implicit val v5 : v90 = v90 . m49 ( spark , v361 . m83 )
+L2534 spark . range ( INT ) . filter ( _ % INT == 0 ) . toDF ( "n183" ) . withColumn ( "n1119" , lit ( "n1151~2" ) ) . createOrReplaceTempView ( "n1140" )
+L2538 v2491 ( sql`CREATE TABLE n1619 USING DELTA AS SELECT * FROM n1140` )
+L2555 val v2375 = v5 . update ( ) . m65
+L2557 def v8476 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( 0 ) )
+L2562 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2526 )
+L2568 assert ( v9316 ( ) . m938 . m26 . m1241 == 0 )
+L2571 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( 0 v807 INT ) : _ * ) , v2524 )
+L2578 assert ( v9316 ( ) . m938 . m26 . m1241 == v2375 && v9316 ( ) . m938 . m26 . m939 . fieldNames . m3351 ( Array ( "n183" , "n1119" ) ) )
+L2583 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( 0 v807 INT ) . filter ( _ % INT == 0 ) . flatMap ( v95 => Seq ( ( v95 , null ) , ( v95 , "n1151~2" ) ) ) : _ * ) )
+L2595 implicit v5 =>
+L2605 val v2375 = v5 . update ( ) . m65
+L2607 v8769 ( INT v807 INT )
+L2617 val v2608 = v5 . update ( ) . m65
+L2619 v8769 ( INT v807 INT )
+L2629 v8769 ( INT v807 INT )
+L2631 def v8476 : DataFrame = v9314 ( v2507 = Some ( v2520 . m10 ) , v196 = Some ( 1 ) )
+L2636 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( v96 : _ * ) , v2526 )
+L2642 assert ( v9316 ( ) . m938 . m26 . m1241 == 1 )
+L2645 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v2524 )
+L2651 assert ( v9316 ( ) . m938 . m26 . m1241 == v2375 )
+L2652 assert ( v9316 ( ) . m938 . m26 . m360 . contains ( v121 ( INT , INT ) ) )
+L2655 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v2523 , v718~2 ( ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) , v2524 )
+L2661 assert ( v9316 ( ) . m938 . m26 . m1241 == v2608 )
+L2662 assert ( v9316 ( ) . m938 . m26 . m3553 . m26 . contains ( "delta.isolationLevel" ) )
+L2666 v1907 ( v8476 ) ( v1909 ( v1910 = v2521 . m10 ) , v1922 ( ) , v718~2 ( ( INT v807 INT ) . map ( _ . m10 ) . map ( v95 => ( v95 , v95 ) ) : _ * ) )

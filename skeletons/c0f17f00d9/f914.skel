@@ -1,0 +1,9 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER.OTHER
+L35 spark . range ( 0 ) . write . format ( "delta" ) . saveAsTable ( v10751 )
+L38 spark . range ( v2063 = 0 , v1229 = v2284 * INT , v2279 = 1 , v2284 = v2284 ) . write . mode ( "append" ) . format ( "delta" ) . saveAsTable ( v10751 )
+L53 spark . sql ( sql`TRUNCATE TABLE TEMPLATE` )

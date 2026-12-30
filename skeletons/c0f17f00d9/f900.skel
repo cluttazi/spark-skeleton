@@ -1,0 +1,8 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L21 import org.apache.spark.OTHER
+L22 import org.apache.spark.sql.OTHER.OTHER
+L23 import org.apache.spark.sql.types.{IntegerType,LongType,MetadataBuilder,StringType,StructField,StructType}
+L162 Seq [ ( String , Option [ org . apache . spark . sql . types . Metadata ] , Boolean , Map [ String , String ] , Option [ Set [ String ] ] , Option [ Set [ String ] ] ) ] ( ( s3418[letters,space] , None , true , Map . empty , None , None ) , ( s3419[letters,space] , Some ( new MetadataBuilder ( ) . m3708 ( "n1109~2.n4135" , Array ( new MetadataBuilder ( ) . m474 ( "n1742" , 1 ) . m482 ( "n4136" , "n1151~2" ) . m482 ( "n4137" , "n1497" ) . build ( ) ) ) . build ( ) ) , false , Map ( v489 . m1057 . m71 -> "true" ) , Some ( Set ( v10636 . m19 ) ) , Some ( Set ( v10636 . m19 ) ) ) ) . foreach {
+L202 v10637 . m1994 ( spark )
+L206 v10637 . m1994 ( spark )

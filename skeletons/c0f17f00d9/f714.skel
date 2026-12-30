@@ -1,0 +1,6 @@
+language scala
+L66 if ( spark . conf . contains ( v140 ) )
+L67 Some ( spark . conf . get ( v140 ) )
+L73 spark . conf . set ( v35 , v36 )
+L77 case ( v140 , Some ( v141 ) ) => spark . conf . set ( v140 , v141 )
+L78 case ( v140 , None ) => spark . conf . unset ( v140 )

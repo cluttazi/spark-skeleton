@@ -1,0 +1,359 @@
+language PY
+L23 import delta
+L24 import m800, m801, m802, m803
+L28 import m895
+L29 import Column, DataFrame, pyspark.sql.functions, SparkSession
+L30 import DataType, StructType, StructField
+L31 import m896
+L39 class u74():
+L52   def u22(v1542, v170: SparkSession, v1645):
+L53     v1542.m825 = spark
+L54     v1542.m898 = v1645
+L57   @m895(FLOAT) def u54(v1542) -> DataFrame:
+L61     return DataFrame(v1542.m898.toDF(), getattr(v1542.m825, "n1675", v1542.m825))
+L69   @m895(FLOAT) def u55(v1542, v1582: str) -> "n1676":
+L73     v1645 = v1542.m898.alias(v1582)
+L74     return DeltaTable(v1542.m825, v1645)
+L77   @m895(FLOAT) def u29~2(v1542, v98: str) -> None: BODY 2 LINES
+L92   @m895(FLOAT) def u57(v1542, v208: m803) -> None:
+L105     if (v208 is None):
+L108     else:
+L108       v1542.m898.delete(DeltaTable.u168(v208))
+L120   def u59(v1542, v208: m803, v209: m801):
+L150     v1646 = DeltaTable.u169(v1542.m825, set, s1002[letters,quote])
+L151     v1647 = DeltaTable.u168(v208)
+L152     if (v208 is None):
+L153       v1542.m898.update(v1646)
+L155     else:
+L155       v1542.m898.update(v1647, v1646)
+L158   @m895(FLOAT) def u60(v1542, v166: DataFrame, v208: m802) -> "n1677":
+L217     if (v166 is None):
+L219     else:
+L219       if not isinstance(v166, DataFrame):
+L221     if (v208 is None):
+L224     v1648 = v1542.m898.merge(v166.m899, DeltaTable.u168(v208))
+L225     return u83(v1542.m825, v1648)
+L228   @m895(FLOAT) def u41~2(v1542, v1566) -> DataFrame:
+L244     v1645 = v1542.m898
+L245     if COND:
+L246       return DataFrame(v1645.vacuum(), getattr(v1542.m825, "n1675", v1542.m825))
+L251     else:
+L251       return DataFrame(v1645.vacuum(float(v1566)), getattr(v1542.m825, "n1675", v1542.m825))
+L257   @m895(FLOAT) def u61(v1542, v1584) -> DataFrame:
+L272     v1645 = v1542.m898
+L273     if COND:
+L274       return DataFrame(v1645.history(), getattr(v1542.m825, "n1675", v1542.m825))
+L279     else:
+L279       return DataFrame(v1645.history(v1584), getattr(v1542.m825, "n1675", v1542.m825))
+L285   @m895(FLOAT) def u62(v1542) -> DataFrame:
+L298     return DataFrame(v1542.m898.detail(), getattr(v1542.m825, "n1675", v1542.m825))
+L305   @m895(FLOAT) def u44~2(v1586, v345: SparkSession, v657~2: str, v494: v261[v1549[(str, StructType)]]) -> "n1676":
+L337     assert (v345 is not None)
+L338     if m896():
+L339       import SparkSession
+L340       if isinstance(v345, SparkSession):
+L341         import DeltaTable
+L342         return DeltaTable.convertToDelta(v345, v657~2, v494)
+L344     v1608 = v345.m900.m886
+L345     v1649 = v345.m901
+L347     if (v494 is None):
+L348       v1645 = v1608.m384.m72.m82.m84~2.convertToDelta(v1649, v657~2)
+L352     else:
+L352       if not isinstance(v494, str):
+L353         v494 = v1649.m902(v494.json())
+L354       v1645 = v1608.m384.m72.m82.m84~2.convertToDelta(v1649, v657~2, v494)
+L357     return DeltaTable(v345, v1645)
+L361   @m895(FLOAT) def u64(v1586, v345: SparkSession, v91~2: str, v451) -> "n1676":
+L390     assert (v345 is not None)
+L391     if m896():
+L392       import SparkSession
+L393       if isinstance(v345, SparkSession):
+L394         import DeltaTable
+L395         return DeltaTable.forPath(v345, v91~2, v451)
+L397     v1608 = v345.m900.m886
+L398     v1649 = v345.m901
+L400     v1645 = v1608.m384.m72.m82.m84~2.forPath(v1649, v91~2, v451)
+L401     return DeltaTable(v345, v1645)
+L405   @m895(FLOAT) def u63(v1586, v345: SparkSession, v1581: str) -> "n1676":
+L427     assert (v345 is not None)
+L428     if m896():
+L429       import SparkSession
+L430       if isinstance(v345, SparkSession):
+L431         import DeltaTable
+L432         return DeltaTable.forName(v345, v1581)
+L434     v1608 = v345.m900.m886
+L435     v1649 = v345.m901
+L437     v1645 = v1608.m384.m72.m82.m84~2.forName(v1649, v1581)
+L438     return DeltaTable(v345, v1645)
+L442   @m895(FLOAT) def u65(v1586, v345: v261[SparkSession]) -> "n1678":
+L460     if (v345 is None):
+L461       v345 = SparkSession.getActiveSession()
+L462     assert (v345 is not None)
+L463     if m896():
+L464       import SparkSession
+L465       if isinstance(v345, SparkSession):
+L466         import DeltaTable
+L467         return DeltaTable.create(v345)
+L469     v1608 = v345.m900.m886
+L470     v1649 = v345.m901
+L472     v1645 = v1608.m384.m72.m82.m84~2.create(v1649)
+L473     return u92(v345, v1645)
+L477   @m895(FLOAT) def u66(v1586, v345: v261[SparkSession]) -> "n1678":
+L495     if (v345 is None):
+L496       v345 = SparkSession.getActiveSession()
+L497     assert (v345 is not None)
+L498     if m896():
+L499       import SparkSession
+L500       if isinstance(v345, SparkSession):
+L501         import DeltaTable
+L502         return DeltaTable.createIfNotExists(v345)
+L504     v1608 = v345.m900.m886
+L505     v1649 = v345.m901
+L507     v1645 = v1608.m384.m72.m82.m84~2.createIfNotExists(v1649)
+L508     return u92(v345, v1645)
+L512   @m895(FLOAT) def u67(v1586, v345: v261[SparkSession]) -> "n1678":
+L530     if (v345 is None):
+L531       v345 = SparkSession.getActiveSession()
+L532     assert (v345 is not None)
+L533     if m896():
+L534       import SparkSession
+L535       if isinstance(v345, SparkSession):
+L536         import DeltaTable
+L537         return DeltaTable.replace(v345)
+L539     v1608 = v345.m900.m886
+L540     v1649 = v345.m901
+L542     v1645 = v1608.m384.m72.m82.m84~2.replace(v1649)
+L543     return u92(v345, v1645)
+L547   @m895(FLOAT) def u68(v1586, v345: v261[SparkSession]) -> "n1678":
+L565     if (v345 is None):
+L566       v345 = SparkSession.getActiveSession()
+L567     assert (v345 is not None)
+L568     if m896():
+L569       import SparkSession
+L570       if isinstance(v345, SparkSession):
+L571         import DeltaTable
+L572         return DeltaTable.createOrReplace(v345)
+L574     v1608 = v345.m900.m886
+L575     v1649 = v345.m901
+L577     v1645 = v1608.m384.m72.m82.m84~2.createOrReplace(v1649)
+L578     return u92(v345, v1645)
+L582   @m895(FLOAT) def u45~2(v1586, v345: SparkSession, v657~2: str) -> bool:
+L596     assert (v345 is not None)
+L597     if m896():
+L598       import SparkSession
+L599       if isinstance(v345, SparkSession):
+L600         import DeltaTable
+L601         return DeltaTable.isDeltaTable(v345, v657~2)
+L603     v1608 = v345.m900.m886
+L604     v1649 = v345.m901
+L606     return v1608.m384.m72.m82.m84~2.isDeltaTable(v1649, v657~2)
+L609   @m895(FLOAT) def u47~2(v1542, v1572: int, v1573: int) -> None:
+L618     v1645 = v1542.m898
+L625     v1645.upgradeTableProtocol(v1572, v1573)
+L628   @m895(FLOAT) def u48~2(v1542, v1574: str) -> None:
+L637     DeltaTable.u170(v1574, "n1654")
+L641   @m895(FLOAT) def u49~2(v1542, v1574: str, v1575) -> None:
+L662     DeltaTable.u170(v1574, "n1654")
+L663     if COND:
+L666     else:
+L666       DeltaTable.u171(v1575, "n1655")
+L670   @m895(FLOAT) def u69(v1542, v365: int) -> DataFrame:
+L683     DeltaTable.u172(v365, "n1301")
+L684     return DataFrame(v1542.m898.restoreToVersion(v365), getattr(v1542.m825, "n1675", v1542.m825))
+L690   @m895(FLOAT) def u70(v1542, v386: str) -> DataFrame:
+L705     DeltaTable.u170(v386, "n1143")
+L706     return DataFrame(v1542.m898.restoreToTimestamp(v386), getattr(v1542.m825, "n1675", v1542.m825))
+L712   @m895(FLOAT) def u173(v1542) -> "n1679":
+L730     v1648 = v1542.m898.optimize()
+L731     return u95(v1542.m825, v1648)
+L733   def u71(v1542, v1285, v1578, v1579, v366):
+L757     DeltaTable.u174(v1285, v1578, u67, v366)
+L758     return v1542.m898.clone(v1285, v1578, u67, v366)
+L760   def u72(v1542, v365, v1285, v1578, v1579, v366):
+L787     DeltaTable.u174(v1285, v1578, u67, v366, k4=v365)
+L788     return v1542.m898.cloneAtVersion(v365, v1285, v1578, u67, v366)
+L790   def u73(v1542, v386, v1285, v1578, v1579, v366):
+L821     DeltaTable.u174(v1285, v1578, u67, v366, v386)
+L822     return v1542.m898.cloneAtTimestamp(v386, v1285, v1578, u67, v366)
+L825   def u174(v1542, v1285: str, v1578: bool, v1579: bool, v366: dict, v386: str, v365: int):
+L838     DeltaTable.u170(v386, "n1143")
+L839     DeltaTable.u172(v365, "n1301")
+L840     DeltaTable.u170(v1285, "n1120")
+L841     DeltaTable.u171(v1578, "n1680")
+L842     DeltaTable.u171(u67, "n1434")
+L844     if COND:
+L845       DeltaTable.u175(v366, "n1558")
+L846       for (u91, v141) in COND:
+L847         DeltaTable.u170(u91, (s1045[letters,space,percent] % u91))
+L848         DeltaTable.u170(v141, (s1046[letters,space,percent] % v141))
+L871   def u169(v345: SparkSession, v1650: m801, v1590: str):
+L880     if (v1650 is None):
+L882     else:
+L882       if (type(v1650) is not dict):
+L883         v14 = (s1004[letters,space,percent] % (v1590, str(type(v1650))))
+L884         raise TypeError(v14)
+L886     v1608 = v345.m900.m886
+L888     v1646 = v1608.m903.m188.m302()
+L889     for (v782, v1591) in v1650.items():
+L890       if (type(v782) is not str):
+L891         v14 = ((s1005[letters,space,percent] % v1590) + (s1006[letters,space,quote,percent] % (str(v782), str(type(v782)))))
+L893         raise TypeError(v14)
+L894       if (isinstance(v1591, Column) and hasattr(v1591, "n1681")):
+L895         v1646.put(v782, v1591.m904)
+L896       else:
+L896         if (type(v1591) is str):
+L897           v1646.put(v782, pyspark.sql.functions.expr(v1591).m904)
+L899         else:
+L899           v14 = (((s1007[letters,space,edge,percent] % v1590) + s1008[letters,space,edge]) + (s1009[letters,space,quote,percent] % (str(v1591), str(type(v1591)))))
+L902           raise TypeError(v14)
+L903     return v1646
+L906   def u168(v208: m803, v1590: str):
+L909     if (v208 is None):
+L910       v1651 = None
+L911     else:
+L911       if (isinstance(v208, Column) and hasattr(v208, "n1681")):
+L912         v1651 = v208.m904
+L913       else:
+L913         if (type(v208) is str):
+L914           v1651 = pyspark.sql.functions.expr(v208).m904
+L916         else:
+L916           v14 = ((s1010[letters,space,percent] % v1590) + (s1011[letters,space,percent] % str(type(v208))))
+L918           raise TypeError(v14)
+L919     return v1651
+L922 class u83():
+L1043   def u22(v1542, v170: SparkSession, v1648):
+L1044     v1542.m825 = spark
+L1045     v1542.m905 = v1648
+L1059   def u75(v1542, v208: m803, v209: m801):
+L1080     v1652 = DeltaTable.u169(v1542.m825, set, s1012[letters,space,quote])
+L1081     v1653 = v1542.u176(v208).update(v1652)
+L1082     return u83(v1542.m825, v1653)
+L1085   @m895(FLOAT) def u76(v1542, v208: m803) -> "n1677":
+L1099     v1653 = v1542.u176(v208).updateAll()
+L1100     return u83(v1542.m825, v1653)
+L1103   @m895(FLOAT) def u77(v1542, v208: m803) -> "n1677":
+L1116     v1653 = v1542.u176(v208).delete()
+L1117     return u83(v1542.m825, v1653)
+L1131   def u78(v1542, v208: m803, v704: m801):
+L1152     v1654 = DeltaTable.u169(v1542.m825, v704, s1013[letters,space,quote])
+L1153     v1653 = v1542.u177(v208).insert(v1654)
+L1154     return u83(v1542.m825, v1653)
+L1157   @m895(FLOAT) def u79(v1542, v208: m803) -> "n1677":
+L1171     v1653 = v1542.u177(v208).insertAll()
+L1172     return u83(v1542.m825, v1653)
+L1186   def u80(v1542, v208: m803, v209: m801):
+L1207     v1652 = DeltaTable.u169(v1542.m825, set, s1014[letters,space,quote])
+L1208     v1653 = v1542.u178(v208).update(v1652)
+L1209     return u83(v1542.m825, v1653)
+L1212   @m895(FLOAT) def u81(v1542, v208: m803) -> "n1677":
+L1225     v1653 = v1542.u178(v208).delete()
+L1226     return u83(v1542.m825, v1653)
+L1229   @m895(FLOAT) def u179(v1542) -> "n1677":
+L1238     v1653 = v1542.m905.withSchemaEvolution()
+L1239     return u83(v1542.m825, v1653)
+L1242   @m895(FLOAT) def u82(v1542) -> DataFrame:
+L1248     return DataFrame(v1542.m905.execute(), getattr(v1542.m825, "n1675", v1542.m825))
+L1252   def u176(v1542, v208: m803):
+L1255     if (v208 is None):
+L1256       return v1542.m905.whenMatched()
+L1258     else:
+L1258       return v1542.m905.whenMatched(DeltaTable.u168(v208))
+L1260   def u177(v1542, v208: m803):
+L1263     if (v208 is None):
+L1264       return v1542.m905.whenNotMatched()
+L1266     else:
+L1266       return v1542.m905.whenNotMatched(DeltaTable.u168(v208))
+L1268   def u178(v1542, v208: m803):
+L1271     if (v208 is None):
+L1272       return v1542.m905.whenNotMatchedBySource()
+L1274     else:
+L1274       return v1542.m905.whenNotMatchedBySource(DeltaTable.u168(v208))
+L1291 class u92():
+L1329   def u22(v1542, v170: SparkSession, v1648):
+L1330     v1542.m825 = spark
+L1331     v1542.m905 = v1648
+L1333   def u84(v1542, v1593: str, v1595):
+L1334     v1592 = v1593
+L1335     for v1594 in COND:
+L1336       v1592 += (s1015[letters,space,edge,percent] % (str(v1594), str(type(v1594))))
+L1337     raise TypeError(v1592)
+L1344   @m895(FLOAT) def u86(v1542, v657~2: str) -> "n1678": BODY 4 LINES
+L1361   @m895(FLOAT) def u180(v1542, v131: str) -> "n1678": BODY 4 LINES
+L1378   @m895(FLOAT) def u181(v1542, v1568: str) -> "n1678": BODY 4 LINES
+L1394   @m895(FLOAT) def u87(v1542, v946: str, v973: v1549[(str, DataType)], v813: bool, v1597, v1598, v1568) -> "n1678":
+L1431     if ((type(v973) is not str) and not isinstance(v973, DataType)):
+L1432       v1542.u84(s1017[letters,space], [v973])
+L1435     v1608 = v1542.m825.m900.m886
+L1436     v1649 = v1542.m825.m901
+L1438     v1655 = v1608.m384.m72.m82.m84~2.columnBuilder(v1649, v946)
+L1439     if isinstance(v973, DataType):
+L1440       v973 = v1649.m902(v973.json())
+L1441     v1655 = v1655.dataType(v973)
+L1444     v1655 = v1655.nullable(v813)
+L1450     if COND:
+L1451       if COND:
+L1452         v1655 = v1655.generatedAlwaysAs(v1597)
+L1453       else:
+L1453         if COND:
+L1455           v1655 = v1655.generatedAlwaysAsIdentity(v1597.m850, v1597.m844)
+L1461     else:
+L1461       if COND:
+L1467         v1655 = v1655.generatedByDefaultAsIdentity(v1598.m850, v1598.m844)
+L1470     if COND:
+L1473       v1655 = v1655.comment(u181)
+L1474     v1542.m905 = v1542.m905.addColumn(v1655.build())
+L1478   @m895(FLOAT) def u88(v1542, v1600: v1549[(StructType, v1569[StructField])]) -> "n1678":
+L1492     if isinstance(v1600, list):
+L1493       for v782 in v1600:
+L1494         if (type(v782) is not StructField):
+L1495           v1542.u84(s1021[letters,space], [v782])
+L1497       v1600 = StructType(v1600)
+L1498     if (type(v1600) is not StructType):
+L1499       v1542.u84((s1047[letters,space,edge] + s1048[letters,space]), [v1600])
+L1503     v1649 = v1542.m825.m901
+L1505     v1656 = v1649.m902(v1600.json())
+L1506     v1542.m905 = v1542.m905.addColumns(v1656)
+L1522   @m895(FLOAT) def u89(v1542, v1600) -> "n1678":
+L1535     try:
+L1536       import m897
+L1539       import m897
+L1541     if ((len(v1600) == 1) and isinstance(v1600[0], (list, tuple))):
+L1542       v1600 = v1600[0]
+L1543     for v354 in v1600:
+L1544       if (type(v354) is not str):
+L1545         v1542.u84(s1023[letters,space], [v354])
+L1546     v1542.m905 = v1542.m905.partitionedBy(m897(v1542.m825.m900, v729(v1007~2[v1549[(Column, str)]], v1600)))
+L1565   @m895(FLOAT) def u90(v1542, v1600) -> "n1678":
+L1578     try:
+L1579       import m897
+L1582       import m897
+L1584     if ((len(v1600) == 1) and isinstance(v1600[0], (list, tuple))):
+L1585       v1600 = v1600[0]
+L1586     for v354 in v1600:
+L1587       if (type(v354) is not str):
+L1588         v1542.u84(s1024[letters,space], [v354])
+L1589     v1542.m905 = v1542.m905.clusterBy(m897(v1542.m825.m900, v729(v1007~2[v1549[(Column, str)]], v1600)))
+L1596   @m895(FLOAT) def u91(v1542, v140: str, v141: str) -> "n1678": BODY 4 LINES
+L1614   @m895(FLOAT) def u82(v1542) -> DeltaTable:
+L1622     v1645 = v1542.m905.execute()
+L1623     return DeltaTable(v1542.m825, v1645)
+L1626 class u95():
+L1634   def u22(v1542, v170: SparkSession, v1648):
+L1635     v1542.m825 = spark
+L1636     v1542.m905 = v1648
+L1639   @m895(FLOAT) def u182(v1542, v1657: str) -> "n1679":
+L1649     v1542.m905 = v1542.m905.where(v1657)
+L1653   @m895(FLOAT) def u93(v1542) -> DataFrame:
+L1660     return DataFrame(v1542.m905.executeCompaction(), getattr(v1542.m825, "n1675", v1542.m825))
+L1666   @m895(FLOAT) def u94(v1542, v1600) -> DataFrame:
+L1676     try:
+L1677       import m897
+L1680       import m897
+L1682     if ((len(v1600) == 1) and isinstance(v1600[0], (list, tuple))):
+L1683       v1600 = v1600[0]
+L1684     for v354 in v1600:
+L1685       if (type(v354) is not str):
+L1686         v1592 = s1026[letters,space,edge]
+L1687         v1592 += (s1027[letters,space,percent] % (str(v354), str(type(v354))))
+L1688         raise TypeError(v1592)
+L1690     return DataFrame(v1542.m905.executeZOrderBy(m897(v1542.m825.m900, v729(v1007~2[v1549[(Column, str)]], v1600))), getattr(v1542.m825, "n1675", v1542.m825))

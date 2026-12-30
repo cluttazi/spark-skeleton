@@ -1,0 +1,173 @@
+language scala
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L36 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L40 import org.apache.spark.sql.{functions,AnalysisException,OTHER,Row}
+L41 import org.apache.spark.sql.internal.OTHER
+L42 import org.apache.spark.sql.OTHER.OTHER
+L43 import org.apache.spark.util.OTHER
+L61 private def v2475 ( v90~2 : v90 , v365 : Long , v135 : Long ) : Unit =
+L62 val v93 = new v93~2 ( v1286~2 ( v90~2 . update ( ) ) . m629 ( v365 ) . m58 )
+L63 v93 . m68 ( v135 )
+L64 val v4638 = new v93~2 ( v109 . m1304 ( v90~2 . m57 , v365 ) . m58 )
+L65 if ( v4638 . exists ( ) )
+L66 v4638 . m68 ( v135 )
+L70 private def v9662 ( v90~2 : v90 , v365 : Long , v135 : Long ) : Unit =
+L71 val v93 = new v93~2 ( v109 . m63 ( v90~2 . m57 , v365 ) . m58 )
+L72 v93 . m68 ( v135 )
+L76 private def v8827 ( v90~2 : v90 , v481 : v482 , v441 : Long * ) : Unit =
+L77 var v132 = v90~2 . m52 . m65 + 1
+L78 v441 . foreach {
+L79 val v396 = v8169 ( v1845 = v132 . m10 , v521 = v132 )
+L82 v90~2 . m50 ( ) . m51 ( v396 )
+L83 v2475 ( v90~2 , v132 , v135 )
+L84 v132 + = 1
+L89 private def v8830 ( v131 : String , v441 : Long * ) : Unit =
+L90 var v90~2 = v90 . m49 ( spark , v757 = v131 )
+L91 var v132 = v90~2 . m52 . m65 + 1
+L92 v441 . foreach {
+L93 val v133 = v132 * INT
+L94 val v134 = v133 + INT
+L95 spark . range ( v133 , v134 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v131 )
+L104 v90~2 = v90 . m49 ( spark , v757 = v131 )
+L105 val v168 = v1286~2 . apply ( v532~2 = v90~2 . m52 ) . m629 ( v365 = v132 )
+L109 v8232 . m3305 ( v90~2 , v168 , Some ( v135 ) )
+L110 v8232 . m3602 ( v90~2 , v132 , Some ( v135 ) )
+L112 val v93 = new v93~2 ( v168 . m58 )
+L113 v93 . m68 ( v135 )
+L115 v132 + = 1
+L133 v704 . map ( new v386~2 ( _ ) ) . toDF ( "n1156" ) . select ( $ "n1156" . cast ( sql`STRING` ) ) . as [ String ] . collect ( ) . map ( v95 => s14[letters] )
+L139 protected def v2485 ( v2350 : String ) : Unit = spark . sql ( v2350 )
+L147 v361 => v100 ( v90 . m49 ( spark , v361 , v481 ) , v481 )
+L151 ( v90~2 , v481 ) =>
+L160 v8827 ( v90~2 , v481 , v2063 , v2063 - INT . m942~2 , v2063 + 1 . m3607 , v2063 + INT . m3608 , v2063 - INT . m942~2 , v2063 + INT . m942~2 )
+L169 val v441 = v3625 . m3609 ( v90~2 . m60 , v90~2 . m57 , 0 , None , v90~2 . m56 ( ) )
+L178 assert ( v441 . map ( _ . m289 ) === Seq ( v2063 , v2063 + 1 . m3608 , v2063 + INT . m3608 , v2063 + INT . m3608 , v2063 + INT . m3608 , v2063 + INT . m942~2 ) )
+L182 v9663 ( sql`DESCRIBE HISTORY n1895 n1896 n1897 n1898 TO n1886 TIMESTAMP` )
+L183 ( v90~2 , v481 ) =>
+L192 v8827 ( v90~2 , v481 , v2063 , v2063 - INT . m942~2 , v2063 + 1 . m3607 )
+L199 val v783 = new v3625 ( v90~2 )
+L200 val v441 = v783 . m636 ( None )
+L201 assert ( v441 . map ( _ . m289 . m388 ) === Seq ( v2063 + INT . m3608 , v2063 + 1 . m3607 , v2063 ) )
+L205 ( v90~2 , v481 ) =>
+L208 v8827 ( v90~2 , v481 , v2063 , v2063 + INT . m942~2 , v2063 + INT . m942~2 )
+L210 val v783 = new v3625 ( v90~2 )
+L211 assert ( v783 . m1726 ( v2063 + INT . m942~2 , false ) . m65 === 1 )
+L213 val v1447 = v783 . m636 ( Some ( INT ) )
+L214 assert ( v1447 . last . m65 === Some ( 0 ) )
+L216 assert ( new v93~2 ( v109 . m61 ( v90~2 . m57 , 0 ) . m58 ) . delete ( ) )
+L218 v783 . m1726 ( v2063 + INT . m942~2 , false ) . m65
+L237 ( v90~2 , v481 ) =>
+L241 val v441 = Seq . m1178 ( INT ) ( v95 => v2063 + ( v95 * INT ) . m1236 )
+L242 v8827 ( v90~2 , v481 , v441 : _ * )
+L246 val v783 = new v3625 ( v90~2 , v9664 )
+L249 assert ( v783 . m1726 ( v2063 + ( v95 * INT + INT ) . m1236 , true ) . m65 === v95 )
+L254 v783 . m1726 ( v2063 + INT . m1236 , false )
+L265 assert ( v783 . m1726 ( v2063 + INT . m1236 , true ) . m65 === INT )
+L268 v783 . m1726 ( v2063 - INT . m1236 , true )
+L493 spark . sql ( sql`SELECT * FROM n3829 VERSION AS OF 0` )
+L501 v8830 ( v137 , v2063 , v2063 + INT . m1236 , v2063 + INT . m1236 )
+L505 val v727 = spark . read . format ( "delta" ) . load ( v9665 )
+L506 v718 ( v727 . groupBy ( ) . count ( ) , Row ( INT ) )
+L510 val v210 = spark . read . format ( "delta" ) . option ( "timestampAsOf" , v9666 . m10 ) . load ( v137 )
+L513 v718 ( v210 . groupBy ( ) . count ( ) , Row ( INT ) )
+L521 v8830 ( v137 , v2063 , v2063 + INT . m1236 )
+L526 v718 ( spark . read . format ( "delta" ) . option ( "timestampAsOf" , v135 . head ) . load ( v137 ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L531 v718 ( spark . read . format ( "delta" ) . option ( "timestampAsOf" , v135 ( 1 ) ) . load ( v137 ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L536 v718 ( spark . read . format ( "delta" ) . load ( v8825 ( v137 , v2063 ) ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L541 v718 ( spark . read . format ( "delta" ) . load ( v8825 ( v137 , v2063 + INT . m1236 ) ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L553 v8830 ( v137 , v2063 , v2063 + INT . m1236 )
+L555 val v2427 = v758 [ AnalysisException ]
+L556 spark . read . format ( "delta" ) . option ( "timestampAsOf" , s1293[letters,space] ) . load ( v137 ) . groupBy ( ) . count ( )
+L560 assert ( v2427 . m373 . contains ( s2594[letters,space,quote] ) )
+L569 v8830 ( v137 , v2063 )
+L575 spark . read . format ( "delta" ) . option ( "timestampAsOf" , v135 . head ) . load ( v137 ) . collect ( )
+L588 spark . read . format ( "delta" ) . load ( v8825 ( v137 , v2063 + INT . m1236 ) ) . collect ( )
+L601 v718 ( spark . read . format ( "delta" ) . option ( "timestampAsOf" , s2064[digits,space] ) . load ( v137 ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L613 v8830 ( v137 , v2063 , v2063 + INT . m1236 , v2063 + INT . m1236 )
+L615 val v9 = spark . read . format ( "delta" ) . load ( v9667 ( v137 , 0 ) )
+L616 v718 ( v9 . groupBy ( ) . count ( ) , Row ( INT ) )
+L618 v718 ( spark . read . format ( "delta" ) . option ( "versionAsOf" , s702[digits] ) . load ( v137 ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L623 v718 ( spark . read . format ( "delta" ) . option ( "versionAsOf" , 1 ) . load ( v137 ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L629 spark . read . format ( "delta" ) . option ( "versionAsOf" , INT ) . load ( v137 ) . collect ( )
+L633 val v90~2 = v90 . m49 ( spark , v137 )
+L634 new v93~2 ( v109 . m61 ( v90~2 . m57 , 0 ) . m58 ) . delete ( )
+L636 spark . read . format ( "delta" ) . option ( "versionAsOf" , 0 ) . load ( v137 ) . collect ( )
+L665 v8830 ( v137 , v2063 , v2063 - INT . m942~2 , v2063 + INT . m1236 )
+L670 v718 ( spark . read . option ( "timestampAsOf" , v135 . head ) . format ( "delta" ) . load ( v137 ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L675 v718 ( spark . read . option ( "timestampAsOf" , v135 ( 1 ) ) . format ( "delta" ) . load ( v137 ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L680 v718 ( spark . read . option ( "timestampAsOf" , v135 ( INT ) ) . format ( "delta" ) . load ( v137 ) . groupBy ( ) . count ( ) , Row ( INT ) )
+L686 spark . read . option ( "timestampAsOf" , v135 ( INT ) ) . format ( "delta" ) . load ( v137 ) . collect ( )
+L694 spark . read . option ( "n3425" , 1 ) . option ( "n1889~2" , "n3327" ) . format ( "delta" ) . load ( s2056[letters] )
+L703 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L704 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L706 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , spark . range ( INT ) . union ( spark . range ( INT ) ) . toDF ( ) )
+L711 v718 ( spark . read . format ( "delta" ) . load ( v91~2 + s2010[digits,letters] ) , spark . range ( INT ) . toDF ( ) )
+L722 spark . range ( INT ) . write . format ( v1014 ) . mode ( "append" ) . save ( v91~2 )
+L723 spark . range ( INT ) . write . format ( v1014 ) . mode ( "append" ) . save ( v91~2 )
+L725 v718 ( spark . read . format ( v1014 ) . load ( v91~2 ) , spark . range ( INT ) . union ( spark . range ( INT ) ) . toDF ( ) )
+L730 v718 ( spark . table ( s2057[letters,quote] ) , spark . range ( INT ) . union ( spark . range ( INT ) ) . toDF ( ) )
+L736 spark . read . format ( v1014 ) . load ( v91~2 + s2010[digits,letters] ) . count ( )
+L740 spark . table ( s2058[digits,letters,quote] ) . count ( )
+L748 spark . range ( INT ) . selectExpr ( sql`n183 AS n1171` , sql`n183 * INT AS n1142` ) . write . format ( "delta" ) . save ( v91~2 )
+L750 spark . range ( INT , INT ) . selectExpr ( sql`n183 AS n1171` , sql`n183 * INT AS n1142` ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L753 val v9 = spark . read . format ( "delta" ) . option ( "versionAsOf" , s702[digits] ) . load ( v91~2 ) . as ( "n186" ) . join ( spark . read . format ( "delta" ) . option ( "versionAsOf" , s663[digits] ) . load ( v91~2 ) . as ( "n1099" ) , functions . expr ( sql`n186 . n1171 == n1099 . n1171` ) , "n3830" ) . where ( sql`n186 . n1171 IS NULL` )
+L758 assert ( v9 . count ( ) == INT )
+L764 sql ( sql`CREATE n8 n3831` )
+L767 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( "n3831.n545~2" )
+L768 sql ( sql`DESCRIBE HISTORY n3831 . n545~2` ) . select ( "n1143" ) . head ( ) . getTimestamp ( 0 )
+L771 sql ( sql`SELECT * FROM n3831 . n545~2 TIMESTAMP AS OF` + sql`coalesce ( cast ( s14[letters] AS TIMESTAMP ) , current_date ( ) )` )
+L780 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v137 )
+L781 spark . range ( INT , INT ) . withColumn ( "n1083" , ' v136 ) . write . format ( "delta" ) . mode ( "append" ) . option ( "mergeSchema" , true ) . save ( v137 )
+L784 v718 ( spark . read . option ( "versionAsOf" , 0 ) . format ( "delta" ) . load ( v137 ) , spark . range ( INT ) . toDF ( ) )
+L788 v718 ( spark . read . format ( "delta" ) . load ( v9667 ( v137 , 0 ) ) , spark . range ( INT ) . toDF ( ) )
+L797 val v1415 = spark . range ( INT ) . withColumn ( "n1084" , ' v136 % INT )
+L799 v1415 . write . format ( "delta" ) . partitionBy ( "n1084" ) . mode ( "append" ) . save ( v137 )
+L800 spark . range ( INT , INT ) . withColumn ( "n1085" , ' v136 % INT ) . write . format ( "delta" ) . partitionBy ( "n1085" ) . mode ( "overwrite" ) . option ( "overwriteSchema" , true ) . save ( v137 )
+L808 v718 ( spark . read . option ( "versionAsOf" , 0 ) . format ( "delta" ) . load ( v137 ) , v1415 )
+L812 v718 ( spark . read . format ( "delta" ) . load ( v9667 ( v137 , 0 ) ) , v1415 )
+L822 v8830 ( v137 , v2063 , v2063 + INT . m1236 )
+L826 spark . sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG ) USING DELTA LOCATION s14[letters]` )
+L828 v718 ( spark . sql ( sql`SELECT * FROM TEMPLATE FOR VERSION AS OF 0` ) , spark . read . option ( "versionAsOf" , 0 ) . format ( "delta" ) . load ( v137 ) )
+L832 v718 ( spark . sql ( sql`SELECT * FROM TEMPLATE VERSION AS OF 1` ) , spark . read . option ( "versionAsOf" , 1 ) . format ( "delta" ) . load ( v137 ) )
+L836 val v2427 = v758 [ v9668 ]
+L837 spark . sql ( sql`SELECT * FROM TEMPLATE FOR VERSION AS OF INT` )
+L839 v1927 ( v2427 , "n3637" , v1929 = s2370[digits] , v1731 = Map ( "n3638" -> s786[digits] , "n1900" -> s702[digits] , "n3019" -> s663[digits] ) )
+L849 v718 ( spark . sql ( sql`SELECT * FROM TEMPLATE FOR TIMESTAMP AS OF s14[letters]` ) , spark . read . option ( "versionAsOf" , 0 ) . format ( "delta" ) . load ( v137 ) )
+L853 v718 ( spark . sql ( sql`SELECT * FROM TEMPLATE TIMESTAMP AS OF s14[letters]` ) , spark . read . option ( "versionAsOf" , 1 ) . format ( "delta" ) . load ( v137 ) )
+L858 spark . sql ( sql`SELECT * FROM TEMPLATE FOR TIMESTAMP AS OF s14[letters]` )
+L878 v2485 ( sql`CREATE TABLE TEMPLATE USING DELTA AS SELECT 1 AS n127` )
+L879 v2485 ( sql`INSERT INTO TEMPLATE SELECT INT AS n127` )
+L893 v2485 ( sql`CREATE TABLE n3021 . n1180 . TEMPLATE ( n186 INT ) USING DELTA` )
+L897 val v9669 = spark . sql ( sql`SELECT current_timestamp ( ) AS n1156` ) . select ( $ "n1156" . cast ( sql`STRING` ) ) . head ( ) . getString ( 0 )
+L906 v2485 ( sql`INSERT INTO n3021 . n1180 . TEMPLATE VALUES ( 1 )` )
+L907 v718 ( spark . read . option ( "timestampAsOf" , v9669 ) . table ( s2595[letters] ) , Seq . empty )
+L909 v718 ( spark . read . option ( "timestampAsOf" , v9670 . m10 ) . table ( s2595[letters] ) , Seq . empty )
+L911 v718 ( spark . read . option ( "timestampAsOf" , v9671 ) . table ( s2595[letters] ) , Seq . empty )
+L924 v8830 ( v137 , v2063 , v2063 + FLOAT . m377~2 , v2063 + 1 . m377~2 , v2063 + INT . m377~2 , v2063 + FLOAT . m377~2 , v2063 + INT . m377~2 , v2063 + INT . m377~2 )
+L938 v2485 ( sql`CREATE TABLE TEMPLATE ( n183 LONG ) USING DELTA LOCATION s14[letters]` )
+L939 v2485 ( sql`ALTER TABLE TEMPLATE` + sql`SET TBLPROPERTIES ( "delta.enableChangeDataFeed" = "true" )` )
+L951 val v2427 = v758 [ v1604~2 ] ( spark . sql ( sql ) )
+L952 assert ( v2427 . m373 . contains ( v1593 ) )
+L954 spark . sql ( sql )
+L961 Seq ( sql`SELECT * FROM TEMPLATE VERSION AS OF INT` -> true , sql`SELECT * FROM TEMPLATE TIMESTAMP AS OF s14[letters]` -> true , sql`SELECT * FROM TEMPLATE VERSION AS OF INT` -> false , sql`SELECT * FROM TEMPLATE TIMESTAMP AS OF s14[letters]` -> false ) . foreach {
+L971 Seq ( sql`SELECT * FROM TEMPLATE VERSION AS OF 0` , sql`SELECT * FROM TEMPLATE TIMESTAMP AS OF s14[letters]` ) . foreach {
+L984 v718 ( sql ( sql`SELECT * FROM TEMPLATE VERSION AS OF 0` ) , spark . range ( 0 , INT ) . toDF ( ) )
+L987 v2485 ( sql`ALTER TABLE TEMPLATE` + sql`SET TBLPROPERTIES ( "delta.deletedFileRetentionDuration" = s1308[digits,letters,space] )` )
+L991 v8463 ( sql`SELECT * FROM TEMPLATE` , false )
+L993 Seq ( sql`SELECT * FROM TEMPLATE VERSION AS OF INT` -> true , sql`SELECT * FROM TEMPLATE TIMESTAMP AS OF s14[letters]` -> true ) . foreach {
+L1003 Seq ( sql`SELECT * FROM n1824 ( s14[letters] , INT )` -> true , sql`SELECT * FROM n1824 ( s14[letters] , s14[letters] )` -> true , sql`SELECT * FROM n1824 ( s14[letters] , INT )` -> false , sql`SELECT * FROM n1824 ( s14[letters] , s14[letters] )` -> false ) . foreach {
+L1010 spark . sql ( sql`ALTER TABLE TEMPLATE` + sql`SET TBLPROPERTIES ( "delta.deletedFileRetentionDuration" = s1308[digits,letters,space] )` )
+L1013 Seq ( sql`SELECT * FROM n1824 ( s14[letters] , INT )` -> true , sql`SELECT * FROM n1824 ( s14[letters] , s14[letters] )` -> true ) . foreach {
+L1023 Seq ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF INT` -> true , sql`RESTORE TABLE TEMPLATE TO TIMESTAMP AS OF s14[letters]` -> true , sql`RESTORE TABLE TEMPLATE TO VERSION AS OF INT` -> false , sql`RESTORE TABLE TEMPLATE TO TIMESTAMP AS OF s14[letters]` -> false ) . foreach {
+L1030 spark . sql ( sql`ALTER TABLE TEMPLATE` + sql`SET TBLPROPERTIES ( "delta.deletedFileRetentionDuration" = s1308[digits,letters,space] )` )
+L1033 Seq ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF INT` -> true , sql`RESTORE TABLE TEMPLATE TO TIMESTAMP AS OF s14[letters]` -> true ) . foreach {
+L1045 Seq ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE VERSION AS OF INT` -> true , sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE TIMESTAMP AS OF s14[letters]` -> true , sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE VERSION AS OF INT` -> false , sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE TIMESTAMP AS OF s14[letters]` -> false ) . foreach {
+L1052 spark . sql ( sql`ALTER TABLE TEMPLATE` + sql`SET TBLPROPERTIES ( "delta.deletedFileRetentionDuration" = s1308[digits,letters,space] )` )
+L1055 Seq ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE VERSION AS OF INT` -> true , sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE TIMESTAMP AS OF s14[letters]` -> true ) . foreach {

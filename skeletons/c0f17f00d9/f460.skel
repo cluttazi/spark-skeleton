@@ -1,0 +1,124 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L32 import org.apache.spark.sql.SparkSession
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L38 import org.apache.spark.sql.types.{BinaryType,StructType}
+L87 class v5217 ( spark : SparkSession , v90~2 : v90 ) extends v565
+L89 private def v5088 : Int = spark . sessionState . conf . getConf ( v142 . m2183 )
+L143 val v5275 = v442 . m2246 ( spark , v5276 . map ( _ . m48 ) )
+L152 val v5052 = v5109 . m2247 ( spark , v5277 , v5275 . m341 . m414 ++ v667 . m341 )
+L156 val ( v5038 , v5278 ) = v5279 ( v5218 , v5277 , v5052 )
+L166 v4522 ( v4830 . m2144 . m330~2 , v5226 , ( v5038 . m2173 ++ v5280 ) . map ( _ . m664 ) )
+L168 v4522 ( v4830 . m2144 . m649~2 , v5226 , ( v5038 . m2175 ++ v5281 ) . map ( _ . m650 ) )
+L176 val v5282 = new v5282~2 ( v5226 = v5226 , v5283 = v5038 . m2248 , v5284 = v5284 , v5276 = v5276 , v5285 = v5275 , v3178 = v3178 , v667 = v667 , v308 = v308 , v698 = v698 , v697 = v697 )
+L192 val v5094 = v5215 . m2249 ( v5282 . m2250 . m1840 { case v1376~2 ( v1381 ) => v1381 . m655 } )
+L196 val v5132 = v5215 . m2251 ( v5092 = v5092 , v4860 = v4860 , v5286 = v5094 )
+L203 val ( v5287 , v5090 ) = v5215 . m2252 ( spark = spark , v90~2 = v90~2 , v5086 = v5282 . m2253 , v5057 = v5092 , v3145 = v5282 . m2254 , v906 = v5282 . m2250 , v5052 = v5052 )
+L211 v5124 ( v5038 , v5226 , v5282 , v4860 , v5132 , v5092 )
+L220 val v5288 = v5287 . m2255
+L227 val v4811 = v4811~2 ( v91~2 = v5287 . m2256 . m1918 . m76 , v3036 = v5287 . m2256 . m1918 . m251 , v365 = v5092 , v5135 = true , v5136 = v5289 , v4810 = v5288 . m33 . m317 , v4880 = v5287 . m2257 . m317 )
+L235 val v2082 = v2082~2 ( v365 = v5092 , v4811 = v4811 , v121~2 = v5282 . m2253 , v122~3 = v5282 . m2258 , v906 = v5111 . m2185 , v3145 = v5111 . m2186 , v5028 = v5111 . m2187 )
+L243 val v5290 = v5291 . count ( v1088 => v5292 . m2259 . m18 ( v1088 . m332 , Set . empty [ Int ] ) . m23 )
+L246 val v5293 = v5288 . groupBy ( _ . m2122 . m2111~2 ) . map {
+L249 val v5294 = v5038 . m2260 . count ( _ . m2122 . m2111~2 == v4817 . m2111 . m2209 )
+L253 val v5295 = ( v5296 ++ v5297 ) . groupBy ( _ . m2122 . m2111~2 ) . map {
+L255 val v5298 = v5295 . m2261 ( v4817 . m2111 . m2207 , v5295 . m18 ( v4817 . m2111 . m2207 , 0 ) + v5299 )
+L257 val v5104 = v5300 ( v5301 = v5220 . m33 , v5290 = v5290 , v5302 = v5291 . m33 - v5290 , v5303 = v5304 . m33 , v5305 = v5298 . m18 ( v4817 . m2111 . m2139 , 0 ) , v5306 = v5298 . m18 ( v4817 . m2111 . m2207 , 0 ) , v5307 = v5298 . m18 ( v4817 . m2111 . m2208 , 0 ) , v5308 = v5298 . m18 ( v4817 . m2111 . m2210 , 0 ) , v5309 = v5298 . m18 ( v4817 . m2111 . m2209 , 0 ) , v5310 = v5311 ( v5292 . m2259 ) , v5312 = v5311 ( v5292 . m2262 ) , v5313 = v5311 ( v5292 . m2263 ) , v5314 = v5293 . m18 ( v4817 . m2111 . m2139 , 0 ) , v5315 = v5293 . m18 ( v4817 . m2111 . m2207 , 0 ) , v5316 = v5293 . m18 ( v4817 . m2111 . m2208 , 0 ) , v5317 = v5293 . m18 ( v4817 . m2111 . m2209 , 0 ) , v5294 = v5294 , v5318 = v5299 , v5319 = v5287 . m2264 )
+L277 val v5100 = v4817 . m2111 . m2112 . m2 . map ( v3077 => v5298 . m18 ( v3077 , 0 ) ) . m27 . m317
+L279 val v5101 = v4817 . m2111 . m2265 . m2 . map ( v3077 => v5298 . m18 ( v3077 , 0 ) ) . m27 . m317
+L281 val v5320 = v5097 ( v2022 = v2022 , v5098 = true , v5099 = v4241 . m222 ( v480 . m1226 ( ) - v4888 ) , v4811 = v2082 . m1918 , v5100 = v5100 , v5101 = v5101 , v4284 = v5288 , v5102 = v5111 . m2190 , v5103 = v5111 . m2191 , v5104 = Some ( v5104 ) ) . m2192 ( v5111 , v5090 . m2193 ) . m2266 ( v5038 . m2267 )
+L295 v4021 ( v3027 = v5092 , v2082 = v2082 , v2949 = new v2948 ( v5288 , v5287 . m2256 . m2203 ) , v4347 = true , v5105 = v5320 )
+L307 private def v5124 ( v5038 : v4792 , v5226 : Long , v5282 : v5282~2 , v4860 : Long , v5132 : v5215 . m2251 , v5092 : Long ) : v5321 =
+L315 val ( v5291 , v5292 ) = v5322 ( v5038 . m2260 , v5226 , v5282 . m2268 , v5282 . m2269 , v5282 . m2270 , v4860 )
+L330 val v5323 = v5282 . m2271
+L335 if ( v5282 . m2272 . contains ( v103 . m76 ) )
+L337 else if ( v103 . m2133 . m296 || v5282 . m2273 . contains ( v103 . m2132 ( v308 , v698 ) ) )
+L348 val v4816 = v5324 ( v4809 , v5038 ) . m341 . map ( v5325 )
+L350 case _ : v5326 => v4816 . m462 ( )
+L355 val v5327 = v5328 ( v5282 , v5038 )
+L357 val v5329 = v4795 . m2103 ( v5282 . m2258 , v5282 . m2253 )
+L360 val v5330 = v5038 . m2248 . schema == v5329
+L363 val v5331 = v5332 ( v5323 , v5327 , v5291 . m33 , v5282 . m2258 , v5282 . m2253 , v5132 , v5333 , v5330 , v5329 )
+L367 val v5288 = v5291 ++ v5331 . m2274
+L372 val ( v5334 , v5335 ) = v5336 ( v5331 . m2275 , v5330 )
+L375 val v5337 = v5288 . map ( _ . m62 ) ++ v5296 . map ( _ . m62 ) ++ v5331 . m2276 . map ( _ . m62 )
+L379 val v5084~2 = v5215 . m2277 ( spark , v102 , v451 , v308 , v5282 . m2258 , v5282 . m2253 , v5337 , v365 = v5092 , v5193 = if ( v5334 . m23 ) { Some ( v2317 . m1158 ( spark , v5338 ( v5334 , v5329 ) ) ) } else { None } , v5195 = v5334 . m33 )
+L389 v5321 ( v5291 = v5291 , v5292 = v5292 , v5296 = v5296 , v5297 = v5331 . m2276 , v5304 = v5331 . m2274 , v5288 = v5288 , v5299 = v5334 . m33 , v5339 = v5331 . m2278 , v5340 = v5337 . m33 + v5334 . m33 , v5084~2 = v5084~2 )
+L416 private def v5279 ( v5218 : v4797 , v5277 : v4792 , v5052 : v5039 ) : ( v4792 , v5278~2 ) =
+L421 val v5341 = v5052 . m2177 . isEmpty
+L422 val v5342 = v5052 . m2178 . isEmpty
+L424 v5278~2 ( v3145 = if ( v5341 ) { v4835 . m2279 ( v90~2 , v5043 ) } else { Seq . empty } , v906 = if ( v5342 ) { v4835 . m2280 ( v90~2 , v5043 ) } else { Seq . empty } )
+L443 val v5343 = ( v5341 && v5344 ( v4830 . m2144 . m330~2 ) ) || ( v5342 && v5344 ( v4830 . m2144 . m649~2 ) )
+L446 val v5345 = spark . sessionState . conf . getConf ( v142 . m2281 ) && v5343 && v5215 . m2282 ( v90~2 , v5117 = v3025 . m2283 , v365 = v5277 . m65 , v5118 = "n1594" )
+L454 v5215 . m2284 ( spark , v5120 = v5345 ) ( v5121 = v5346 ( ) ) ( v5123 = v5347 ( ) )
+L464 v2951 . m2285 ( spark , v5038 . m2248 . copy ( v138 = v138 ) , v5038 . m53 , v5038 . m360 )
+L468 private def v5325 ( v429 : v4892 ) : v4892 = v429 . copy ( v4817~2 = v429 . m2122 . copy ( v3077 = v4817 . m2111 . m2207 , v5174 = None , v5175 = None ) )
+L493 case v4817~2 if v4817~2 . m19 == "n2197" =>
+L495 val v5348 = v5349 ( v4817~2 , Seq ( v5350 ( "n1916" , v251 ( v4817 . m2111 . m2207 ) ) , v5350 ( "n2220" , v251 . create ( null , BinaryType ) ) , v5350 ( "n2221" , v251 . create ( null , BinaryType ) ) ) ) . m2286
+L499 v2197~2 ( v5348 , v4817~2 . m19 ) ( )
+L538 def v5351 ( v5352 : Seq [ v4784 ] ) : Map [ String , Set [ Int ] ] = v5352 . map ( v5353 => v5353 . m2287 -> v5353 . m2288 ) . groupBy ( _ . m3 ) . map {
+L541 val v5354 = v5351 ( v5355 )
+L542 val v5356 = v5351 ( v5357 )
+L543 val v5358 = v5351 ( v5359 )
+L544 val v5360 = v5361 . filter ( _ . m2122 . m2111~2 != v4817 . m2111 . m2209 )
+L547 val v5362 = v5360 . count {
+L550 if ( v5362 > 0 )
+L551 v447 ( v90~2 , v652 = v3025 . m2289 , v63 = Map ( "n2222" -> v5226 , "n2223" -> v5362 , "n2224" -> v5360 . m33 ) )
+L562 val v5363 = v5354 . m285 - - v5360 . map ( _ . m332 )
+L563 if ( v5363 . m23 )
+L564 v3023 . m1443 ( v3024 = v3025 . m2290 , v2831 = s1503[letters,space,edge] + s1504[letters,space,edge] + s1505[digits,letters,space] , s942[] , v90~2 = v90~2 , v63 = Map ( "n2222" -> v5226 , "n2225" -> v5363 . m33 ) )
+L574 val v4883 = v5360 . map {
+L575 val v5364 = v5354 . m18 ( v5365 . m332 , Set . empty [ Int ] ) . m2
+L577 val v5188 = v5356 . m18 ( v5365 . m332 , Set . empty [ Int ] ) . m2
+L579 val v5189 = v5358 . m18 ( v5365 . m332 , Set . empty [ Int ] ) . m2
+L581 v5366 ( v5365 , v5364 , v5188 , v5189 , v4860 )
+L584 ( v4883 , v5367 ( v5354 , v5356 , v5358 ) )
+L589 private [ v3016 ] def v5366 ( v5365 : v4803 , v5364 : Seq [ Int ] , v5188 : Seq [ Int ] , v5189 : Seq [ Int ] , v4860 : Long ) : v4803 =
+L602 v3023 . m2291 ( v5368 = v5364 . isEmpty || v5369 > 0 , v3024 = v3025 . m2292 , v2831 = s1506[letters,space] , v90~2 = v90~2 , v63 = Map ( "n2226" -> v5365 . m332 , "n2227" -> v5369 , "n2228" -> v5370 , "n2229" -> v5364 . m33 ) )
+L612 val ( v4817~2 , v5154 ) = if ( v5369 == 0 )
+L636 if ( v5364 . m23 )
+L638 v5215 . m2293 ( v5365 , v5364 , v5188 , v5189 , v4860 )
+L647 v5365 . copy ( v5167 = v5154 , v4817~2 = v4817~2 )
+L656 private def v5328 ( v5282 : v5282~2 , v5038 : v4792 ) : Seq [ v4892 ] =
+L659 val v5371 = v5282 . m2294
+L660 if ( v5371 . isEmpty ) return Seq . empty
+L661 val v5372 = v5282 . m2295 . m2 . collect {
+L664 val v5373 = v5372 . map ( _ . m3 ) . zip ( v5324 ( v5372 . map ( _ . m4 ) , v5038 ) ) . m15
+L666 v5371 . map {
+L673 v3023 . m2291 ( v5368 = ! v5282 . m2296 . contains ( v5374 ) , v3024 = v3025 . m2297 , v2831 = s1507[letters,space,edge] + s1508[letters,space] , v90~2 = v90~2 , v63 = Map ( "n2230" -> v11 . m76 , "n2231" -> v5374 . m10 ) )
+L681 v3023 . m2291 ( v5368 = v5282 . m2295 . contains ( v5374 ) , v3024 = v3025 . m2298 , v2831 = s1509[letters,space,edge] + s1510[letters,space] , v90~2 = v90~2 , v63 = Map ( "n2230" -> v11 . m76 , "n2231" -> v5374 . m10 ) )
+L688 val v4817~2 = if ( v5282 . m2299 . contains ( v11 . m76 ) )
+L694 v5282 . m2295 ( v5374 ) match
+L696 val v5375 = v5325 ( v5373 ( v5374 ) )
+L697 v5375 . copy ( v4817~2 = v5375 . m2122 . copy ( v3077 = v4817~2 . m2111~2 , v5169 = v11 . m262 , v5170 = v11 . m2136 ) )
+L703 v4892 . m2300 ( v5376 , v11 , v4817~2 , v308 )
+L723 private def v5332 ( v5323 : Seq [ v5377 ] , v5327 : Seq [ v4892 ] , v5378 : Int , v122 : Metadata , v121~2 : v121 , v5132 : v5215 . m2251 , v5333 : Seq [ v5377 ] => Seq [ v4892 ] , v5330 : Boolean , v5329 : StructType ) : v5331~2 =
+L735 var v5379 = v5323
+L736 var v5380 = v5327
+L737 def v5381 : Int = v5378 + v5382 . m33 + v5379 . m33 + v5380 . m33
+L739 while ( v5381 > v5088 && v5379 . m23 )
+L740 val ( v285 , v5383 ) = v5379 . m2301 ( v5088 )
+L741 val ( v5384 , v5385 ) = v5336 ( v285 , v5330 )
+L744 v5382 + = v5215 . m2302 ( spark , v102 , v451 , v308 , v5131 , v122 , v121~2 , v5132 , v5333 ( v5385 ) , v5191 = if ( v5384 . m23 ) { Some ( v5386 ( v5384 , v5329 ) ) } else { None } )
+L752 v5379 = v5383
+L754 while ( v5381 > v5088 && v5380 . m23 )
+L755 val ( v285 , v5383 ) = v5380 . m2301 ( v5088 )
+L756 v5382 + = v5215 . m2302 ( spark , v102 , v451 , v308 , v5131 , v122 , v121~2 , v5132 , v285 )
+L758 v5380 = v5383
+L760 v5331~2 ( v5387 = v5379 , v5297 = v5380 , v5304 = v5382 . m2 , v5319 = v5319 )
+L794 private def v4522 ( v4830~2 : String , v5226 : Long , v1210 : Seq [ String ] ) : Unit =
+L798 val v4525 = v1210 . groupBy ( v2711 ) . count {
+L799 v3023 . m2291 ( v5368 = v4525 == 0 , v3024 = v3025 . m2303 , v2831 = s1511[letters,space,edge] + s1512[letters,space] , v90~2 = v90~2 , v63 = Map ( "n2232" -> v4830~2 , "n2105" -> v5226 , "n2161" -> v4525 ) )
+L887 val v5323 : Seq [ v5377 ] = v694 . m2271
+L1027 private case class v5321 ( v5291 : Seq [ v4803 ] , v5292 : v5367 , v5296 : Seq [ v4892 ] , v5297 : Seq [ v4892 ] , v5304 : Seq [ v4803 ] , v5288 : Seq [ v4803 ] , v5299 : Int , v5339 : Int , v5340 : Int , v5084~2 : v5215 . m2256~2 )
+L1039 private case class v5367 ( v5354 : Map [ String , Set [ Int ] ] , v5388 : Map [ String , Set [ Int ] ] , v5389 : Map [ String , Set [ Int ] ] )

@@ -1,0 +1,16 @@
+language scala
+L19 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.catalog.OTHER
+L22 import org.apache.spark.sql.{Column,Row,SparkSession}
+L23 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.util.OTHER
+L26 import org.apache.spark.sql.OTHER.command.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L28 import org.apache.spark.util.OTHER
+L48 private lazy val v179 : v1797 = v6173 ( v1554 , sql`SHOW PARTITIONS` )
+L61 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L89 val v6174 = v2317 . m1158 ( v345 , v3436 ( v1775~2 ) )
+L92 new Column ( v6175 ( v800 . m19 ) ) . cast ( v800 . m211 )
+L94 v6174 . select ( v6176 : _ * ) . distinct ( ) . collect ( ) . m2

@@ -1,0 +1,22 @@
+language scala
+L28 import org.apache.spark.sql.delta.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.util.OTHER
+L42 import org.apache.spark.SparkEnv
+L43 import org.apache.spark.delta.OTHER.{OTHER,OTHER}
+L44 import org.apache.spark.sql.{OTHER,SparkSession}
+L45 import org.apache.spark.sql.delta.OTHER.OTHER
+L46 import org.apache.spark.sql.types.StructType
+L207 val v532~2 = v90 . m49 ( SparkSession . m933 , v1845 ) . update ( )
+L208 assert ( v532~2 . m65 == 0 )
+L209 assert ( v532~2 . m328 . count ( ) == INT )
+L242 v90 . m1049 ( spark , v92 )
+L243 val v532~2 = v90 . m49 ( spark , v92 ) . m431 ( v365 )
+L244 assert ( ( v532~2 . m360 , v532~2 . m53 ) == ( v1267 , v1362 ) )
+L269 v90 . m1049 ( spark , v92 )
+L428 val v532~2 = v90 . m49 ( SparkSession . m933 , v2126 ) . update ( )
+L429 assert ( v532~2 . m65 == 0 )
+L430 assert ( v532~2 . m328 . count ( ) == INT )
+L501 assert ( v90 . m49 ( SparkSession . m933 , v2126 ) . update ( ) . m328 . count ( ) == INT )

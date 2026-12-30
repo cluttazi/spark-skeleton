@@ -1,0 +1,28 @@
+language scala
+L19 import org.apache.spark.sql.SparkSession
+L26 private val v12597 = v12598 . m2929 . m302 [ SparkSession , ( Option [ SparkContext ] , v12599 ) ] ( )
+L37 def v954 ( v3069 : => SparkSession ) : SparkSession =
+L39 val v12600 = SparkSession . m348
+L43 v12600 . foreach ( v2210 )
+L52 def v952 [ v185~2 ] ( v776 : SparkSession ) ( v3635 : SparkSession => v185~2 ) : v185~2 =
+L53 val v9518 = SparkSession . m348
+L54 v2210 ( v776 )
+L55 val v51 = v3635 ( v776 )
+L56 v9518 . foreach ( v2210 )
+L57 v51
+L64 SparkSession . m348 . foreach ( v12597 . put ( _ , ( SparkContext . m395 , v12599 . m26 ) ) )
+L72 private def v2210 ( v776 : SparkSession ) : Unit =
+L73 val ( v12601 , v12602 ) = v12597 . m18 ( v776 , throw new v966 ( s4984[letters,space] ) )
+L75 SparkSession . setActiveSession ( v776 )
+L76 SparkSession . setDefaultSession ( v776 )
+L78 val v12603 = SparkContext . m395
+L79 SparkContext . m3988 ( )
+L80 v12601 . foreach ( SparkContext . m3989 )
+L82 ( v12603 , v12601 ) match
+L83 case ( Some ( v4274 ) , Some ( v4278 ) ) => v12604 ( v4274 , v4278 )
+L94 SparkSession . clearActiveSession ( )
+L95 SparkSession . clearDefaultSession ( )
+L96 SparkContext . m3988 ( )
+L106 private def v12604 ( v4274 : SparkContext , v4278 : SparkContext ) : Unit =
+L109 val v12605 = v4278 . m3990 . get ( )
+L110 v4274 . m3990 . get ( ) . m143 ( ( v35 , v36 ) => v12605 . put ( v35 , v36 ) )

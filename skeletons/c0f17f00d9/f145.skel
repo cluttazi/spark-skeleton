@@ -1,0 +1,10 @@
+language scala
+L44 import org.apache.spark.sql.delta.OTHER
+L45 import org.apache.spark.sql.delta.clustering.{OTHER=>OTHER}
+L157 val v90~2 = v90 . m49 ( spark , new v91 ( v92 ) )
+L158 assert ( v90~2 . m635 . m636 ( v365 , Some ( v365 ) ) . head . m637 === Some ( true ) )
+L282 v1117 ( sql`CREATE TABLE n1578 WHEN n1439 TABLE n1519 exists ( n1598 - n301 - n1599 )` )
+L329 val v90~2 = v90 . m49 ( spark , new v91 ( v92 ) )
+L330 val v1263 = v1264 . m619 ( v90~2 . update ( ) )
+L332 assert ( v1263 . exists ( _ . m620 === v1343 ) )
+L508 Option ( v90 . m49 ( spark , new v91 ( v92 ) ) . update ( ) . m53 . m638 )

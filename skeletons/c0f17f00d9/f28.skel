@@ -1,0 +1,33 @@
+language scala
+L19 import org.apache.spark.{SparkConf,SparkContext}
+L20 import org.apache.spark.sql.{DataFrame,SQLContext,SparkSession}
+L21 import org.apache.spark.sql.streaming.{StreamingQuery}
+L22 import io.delta.tables.star
+L24 import org.apache.spark.sql.functions.star
+L30 val spark = SparkSession . builder ( ) . appName ( "n1147" ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )
+L49 spark . sql ( sql`DROP TABLE IF EXISTS n1115` )
+L50 spark . sql ( sql`DROP TABLE IF EXISTS n1116` )
+L54 def v195 ( v196 : Int ) : DataFrame =
+L55 spark . read . format ( "delta" ) . option ( "readChangeFeed" , "true" ) . option ( "startingVersion" , v196 . m10 ) . table ( "n1115" ) . orderBy ( "n1117" , "n183" )
+L63 def v197 ( v196 : Int ) : StreamingQuery =
+L64 spark . readStream . format ( "delta" ) . option ( "readChangeFeed" , "true" ) . option ( "startingVersion" , v196 . m10 ) . table ( "n1115" ) . writeStream . format ( "console" ) . option ( "n1118" , INT ) . start ( )
+L79 spark . sql ( sql`| CREATE TABLE n1115 ( n183 INT , n1104 STRING , n1119 INT ) | USING n1109 | PARTITIONED BY ( n1119 ) | TBLPROPERTIES ( "delta.enableChangeDataFeed" = TRUE ) | n1148 s14[letters]` . m32 )
+L87 spark . range ( 0 , INT ) . selectExpr ( sql`cast ( n183 AS INT ) AS n183` , sql`cast ( n183 AS STRING ) AS n1104` , sql`cast ( n183 % INT + INT AS INT ) AS n1119` ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L97 spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) . show ( )
+L100 v195 ( 1 ) . show ( )
+L102 val v165 = v198 . m72 . m82 . DeltaTable . forPath ( v91~2 )
+L107 v165 . update ( Map ( "n183" -> expr ( sql`n183 + 1` ) ) )
+L108 v195 ( INT ) . show ( )
+L113 v165 . delete ( expr ( sql`n183 >= INT` ) )
+L114 v195 ( INT ) . show ( )
+L119 v165 . delete ( expr ( sql`n1119 = INT` ) )
+L120 v195 ( INT ) . show ( )
+L124 spark . sql ( sql`| CREATE TABLE n1116 ( n183 INT , n1104 STRING , n1119 INT ) | USING n1109 | n1148 s14[letters]` . m32 )
+L129 spark . range ( 0 , INT ) . selectExpr ( sql`cast ( n183 AS INT ) AS n183` , sql`cast ( n183 AS STRING ) AS n1104` , sql`cast ( n183 % INT + INT AS INT ) AS n1119` ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n1116" )
+L134 val v166 = spark . sql ( sql`SELECT * FROM n1116` )
+L138 v165 . as ( "n1120" ) . merge ( v166 . as ( "n1112" ) , sql`n1120 . n183 = n1112 . n183` ) . whenMatched ( ) . updateExpr ( Map ( "n183" -> "n1112.n183" , "n1119" -> sql`n1112 . n1119 + INT` ) ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L148 v195 ( INT ) . show ( )
+L153 val v167 = v197 ( 0 )
+L154 v167 . awaitTermination ( INT )
+L155 v167 . stop ( )
+L158 spark . stop ( )

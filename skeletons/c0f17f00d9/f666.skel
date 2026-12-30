@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.{DeltaTable,OTHER}
+L21 import org.apache.spark.sql.DataFrame
+L22 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER=>OTHER,OTHER}
+L23 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L35 ( v166 match { case v1725 : v3436 => v1725 match { case DeltaTable ( _ ) => None case _ => Some ( v1725 ) } case v7854 ( ) => None case v4850 : v7855 => Some ( v4850 ) case v1020 => v7856 ( v1020 . m1328 , v7857 ) } ) . m562 ( v7856 ( v166 . m3192 , v7857 ) )
+L51 protected def v6016 ( v9 : DataFrame ) : Boolean = v9 . queryExecution . m3193 . exists ( _ . m47 [ v7858 ] )
+L90 case DeltaTable ( _ ) => None

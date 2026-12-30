@@ -1,0 +1,33 @@
+language scala
+L19 import org.apache.spark.sql.delta.catalog.OTHER
+L21 import org.apache.spark.sql.{OTHER,Row}
+L22 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L23 import org.apache.spark.sql.OTHER.OTHER
+L41 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1142 STRING ) USING DELTA` )
+L43 val v655 = spark . sessionState . m321 . m322 . m212 [ v2405 ]
+L44 val v165 = v655 . m309 ( v657 . m91 ( Array ( "n1180" ) , v169 ) )
+L46 assert ( v165 . m47 [ v10784 ] , s3480[letters,space] )
+L54 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1142 STRING ) USING DELTA` )
+L56 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" )` )
+L57 v7920 . m1129 ( sql ( sql`SELECT n183 , n1142 FROM TEMPLATE ORDER BY n183` ) , Seq ( Row ( 1 , "n186" ) , Row ( INT , "n1099" ) ) )
+L63 v1117 ( sql`INSERT OVERWRITE n4197 n3157 n4198` )
+L66 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG , n1142 STRING ) USING DELTA` )
+L68 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" )` )
+L69 sql ( sql`INSERT OVERWRITE TEMPLATE VALUES ( INT , "n127" )` )
+L70 v7920 . m1129 ( sql ( sql`SELECT n183 , n1142 FROM TEMPLATE ORDER BY n183` ) , Seq ( Row ( INT , "n127" ) ) )
+L81 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( v169 )
+L83 v7920 . m1129 ( sql ( sql`SELECT n183 , n1142 FROM TEMPLATE ORDER BY n183` ) , Seq ( Row ( 1 , "n186" ) , Row ( INT , "n1099" ) ) )
+L99 v7920 . m1129 ( sql ( sql`SELECT n183 , n1142 FROM TEMPLATE ORDER BY n183` ) , Seq ( Row ( 1 , "n186" ) , Row ( INT , "n1099" ) ) )
+L108 sql ( sql`CREATE TABLE TEMPLATE ( n4199 INT NOT NULL , n1142 STRING ) USING DELTA` )
+L109 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" ) , ( INT , "n127" )` )
+L111 sql ( sql`DELETE FROM TEMPLATE WHERE n4199 = INT` )
+L112 v7920 . m1129 ( sql ( sql`SELECT n4199 , n1142 FROM TEMPLATE ORDER BY n4199` ) , Seq ( Row ( 1 , "n186" ) , Row ( INT , "n127" ) ) )
+L121 sql ( sql`CREATE TABLE TEMPLATE ( n4199 INT NOT NULL , n1142 STRING ) USING DELTA` )
+L122 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" ) , ( INT , "n127" )` )
+L124 sql ( sql`UPDATE TEMPLATE SET n1142 = "n1718" WHERE n4199 >= INT` )
+L125 v7920 . m1129 ( sql ( sql`SELECT n4199 , n1142 FROM TEMPLATE ORDER BY n4199` ) , Seq ( Row ( 1 , "n186" ) , Row ( INT , "n1718" ) , Row ( INT , "n1718" ) ) )
+L134 sql ( sql`CREATE TABLE TEMPLATE ( n4199 INT NOT NULL , n1142 STRING ) USING DELTA` )
+L135 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" )` )
+L138 sql ( sql`CREATE n3095 VIEW n1112 AS SELECT * FROM VALUES ( 1 , "n1718" ) , ( INT , "n127" )` + sql`AS n17 ( n4199 , n1142 )` )
+L141 sql ( sql`MERGE INTO TEMPLATE n17 | USING n1112 n18 | ON n17 . n4199 = n18 . n4199 | WHEN MATCHED THEN UPDATE SET n17 . n1142 = n18 . n1142 | WHEN NOT MATCHED THEN INSERT ( n4199 , n1142 ) VALUES ( n18 . n4199 , n18 . n1142 ) |` . m32 )
+L149 v7920 . m1129 ( sql ( sql`SELECT n4199 , n1142 FROM TEMPLATE ORDER BY n4199` ) , Seq ( Row ( 1 , "n1718" ) , Row ( INT , "n1099" ) , Row ( INT , "n127" ) ) )

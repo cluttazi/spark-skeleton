@@ -1,0 +1,22 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.delta.util.OTHER
+L23 import org.apache.spark.sql.{Column,DataFrame}
+L24 import org.apache.spark.sql.OTHER.expressions.OTHER
+L25 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L26 import org.apache.spark.sql.functions.{array,col,element_at,lit,map_from_arrays,struct,when}
+L27 import org.apache.spark.sql.types.{MapType,MetadataBuilder,StringType,StructType}
+L70 def v4921 ( v9 : DataFrame , v494 : StructType ) : DataFrame =
+L71 if ( v494 . isEmpty ) return v9 . drop ( "n1657" )
+L85 val v402 = when ( v5069 . isNull , lit ( null ) . cast ( v5070 ) ) . otherwise ( struct ( v5071 : _ * ) )
+L87 v5072 ( v9 , v402 )
+L91 def v4941 ( v9 : DataFrame , v494 : StructType ) : DataFrame =
+L93 if ( v9 . columns . contains ( "n1657" ) )
+L94 v5072 ( v9 , v704 )
+L96 v9 . withColumn ( "n1657" , v704 )
+L106 lit ( null ) . cast ( MapType ( StringType , StringType , v995 = true ) )
+L108 val v5073 = col ( "n1657" )
+L122 val v5074 = array ( v494 . map { v800 => Column ( v4775 . m2181 ( v141 = v5073 . getField ( v800 . m19 ) . m1362 , v973 = v800 . m211 , v5075 = None , v4776 = true ) ) } : _ * )
+L129 when ( v5073 . isNull , lit ( null ) ) . otherwise ( map_from_arrays ( v1210 , v5074 ) )
+L133 private def v5072 ( v9 : DataFrame , v402 : Column ) : DataFrame = v9 . select ( v9 . columns . map { v1000 => if ( v1000 == "n1657" ) v402 . as ( v1000 ) else col ( v1000 ) } : _ * )

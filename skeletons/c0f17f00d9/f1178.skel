@@ -1,0 +1,19 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.{AnalysisException,OTHER}
+L22 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L23 import org.apache.spark.sql.types.star
+L43 sql ( sql`CREATE TABLE TEMPLATE` + sql`( n18 STRUCT < n186 : BYTE > , n423~2 MAP < BYTE , SHORT > , n186 ARRAY < SHORT > ) USING n1109` )
+L45 v8373 ( Seq ( ( 1 , INT , INT , INT ) ) . toDF ( "n186" , "n1099" , "n127" , "n191" ) . selectExpr ( sql`named_struct ( "n186" , cast ( n186 AS BYTE ) ) AS n18` , sql`map ( cast ( n1099 AS BYTE ) , cast ( n127 AS SHORT ) ) AS n423~2` , sql`array ( cast ( n191 AS SHORT ) ) AS n186` ) )
+L61 var v12540 = sql`ALTER TABLE TEMPLATE CHANGE COLUMN n18 TYPE STRUCT < n186 : SHORT >`
+L75 v12540 = sql`ALTER TABLE TEMPLATE CHANGE COLUMN n423~2 TYPE MAP < INT , INT >`
+L89 v12540 = sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 TYPE ARRAY < INT >`
+L106 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n18 . n186 TYPE SHORT` )
+L107 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n423~2 . n1171 n1211~2 INT` )
+L108 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n423~2 . n1142 TYPE INT` )
+L109 sql ( sql`ALTER TABLE TEMPLATE CHANGE COLUMN n186 . n2372 TYPE INT` )
+L117 v8373 ( Seq ( ( INT , INT , INT , INT ) ) . toDF ( "n186" , "n1099" , "n127" , "n191" ) . selectExpr ( sql`named_struct ( "n186" , cast ( n186 AS SHORT ) ) AS n18` , sql`map ( n1099 , n127 ) AS n423~2` , sql`array ( n191 ) AS n186` ) )
+L121 v718 ( v8382 ( ) , Seq ( ( 1 , INT , INT , INT ) , ( INT , INT , INT , INT ) ) . toDF ( "n186" , "n1099" , "n127" , "n191" ) . selectExpr ( sql`named_struct ( "n186" , cast ( n186 AS SHORT ) ) AS n18` , sql`map ( n1099 , n127 ) AS n423~2` , sql`array ( n191 ) AS n186` ) )
+L130 sql ( sql`ALTER TABLE TEMPLATE REPLACE n1552~2` + sql`( n18 STRUCT < n186 : SHORT > , n423~2 MAP < INT , INT > , n186 ARRAY < INT > )` )
+L138 v8373 ( Seq ( ( INT , INT , INT , INT ) ) . toDF ( "n186" , "n1099" , "n127" , "n191" ) . selectExpr ( sql`named_struct ( "n186" , cast ( n186 AS SHORT ) ) AS n18` , sql`map ( n1099 , n127 ) AS n423~2` , sql`array ( n191 ) AS n186` ) )
+L142 v718 ( v8382 ( ) , Seq ( ( 1 , INT , INT , INT ) , ( INT , INT , INT , INT ) ) . toDF ( "n186" , "n1099" , "n127" , "n191" ) . selectExpr ( sql`named_struct ( "n186" , cast ( n186 AS SHORT ) ) AS n18` , sql`map ( n1099 , n127 ) AS n423~2` , sql`array ( n191 ) AS n186` ) )

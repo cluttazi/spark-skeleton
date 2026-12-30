@@ -1,0 +1,41 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.catalog.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L28 import org.apache.spark.sql.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L38 spark . conf . set ( v489 . m1239 . m226 , "false" )
+L50 val v90~2 = v90 . m49 ( spark , v361 )
+L52 val v242 = v198 . m72 . m82 . DeltaTable . create ( spark )
+L53 v242 . tableName ( s790[letters,quote] )
+L56 v242 . addColumn ( v354 . m3 , v354 . m4 )
+L60 val v2229 = v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , v354 . m3 )
+L61 v2229 . dataType ( v354 . m4 )
+L62 v2229 . generatedAlwaysAs ( v354 . m2579 )
+L63 v242 . addColumn ( v2229 . build ( ) )
+L67 v242 . property ( v1088 . m3 , v1088 . m4 )
+L70 v242 . location ( v361 . m83 )
+L71 v242 . execute ( )
+L74 sql ( sql`ALTER TABLE delta . `n9` | SET TBLPROPERTIES ( | TEMPLATE s2312[edge] TEMPLATE ' s2313[letters] , " ) } | )` . m32 )
+L83 sql ( sql`ALTER TABLE delta . `n9` DROP n1182~2 TEMPLATE` )
+L86 assert ( v90~2 . update ( ) . m360 === v1267 )
+L93 v1117 ( sql`CREATE TABLE n1180 n1508 n3609` )
+L105 v1117 ( sql`CREATE TABLE n3610` )
+L670 val v90~2 = v90 . m49 ( spark , v361 )
+L673 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( | n1109~2 . n1182 . TEMPLATE = "n1184" | )` . m32 )
+L688 assert ( v90~2 . update ( ) . m360 . m2009 === v217 . map ( _ . m19 ) )
+L701 val v90~2 = v90 . m49 ( spark , v361 )
+L703 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( | "delta.minReaderVersion" = TEMPLATE , | "delta.minWriterVersion" = TEMPLATE , | n1109~2 . n1182 . TEMPLATE = "n1184" , | n1109~2 . n1182 . TEMPLATE = "n1184" | )` . m32 )
+L712 val v9074 = sql`| n1507 TABLE delta . `n9` SET TBLPROPERTIES ( | "delta.minReaderVersion" = 1 , | "delta.minWriterVersion" = TEMPLATE | )` . m32
+L721 v2901 ( v1797 ( spark , v90~2 . m223 ) , v9075 . m19 , v1575 = v9075 . m3494 ) . m375 ( spark )
+L734 assert ( v90~2 . update ( ) . m360 === v1267 )
+L746 val v90~2 = v90 . m49 ( spark , v361 )
+L748 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( | "delta.minReaderVersion" = TEMPLATE , | "delta.minWriterVersion" = TEMPLATE , | n1109~2 . n1182 . TEMPLATE = "n1184" , | n1109~2 . n1182 . TEMPLATE = "n1184" | )` . m32 )
+L757 val v9074 = sql`| n1507 TABLE delta . `n9` SET TBLPROPERTIES ( | "delta.minReaderVersion" = 1 , | "delta.minWriterVersion" = INT | )` . m32
+L766 v2901 ( v1797 ( spark , v90~2 . m223 ) , v9075 . m19 , v1575 = v9075 . m3494 ) . m375 ( spark )
+L778 assert ( v90~2 . update ( ) . m360 === v1267 )

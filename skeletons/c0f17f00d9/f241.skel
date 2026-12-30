@@ -1,0 +1,19 @@
+language scala
+L24 import io.delta.tables.DeltaTable
+L26 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.OTHER.delta.OTHER.star
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L119 val spark = v404 . m1139
+L122 DeltaTable . create ( spark )
+L124 DeltaTable . createIfNotExists ( spark )
+L126 DeltaTable . replace ( spark )
+L128 DeltaTable . createOrReplace ( spark )
+L142 val v2296 = DeltaTable . columnBuilder ( spark , v1187~2 . m66 ) . nullable ( v1187~2 . m1140 )
+L146 v2296 . dataType ( v1187~2 . m121 . m1141 . m1142 )
+L148 v2296 . dataType ( v2297 . m1143 ( v1187~2 . m121 ) )
+L151 v2296 . generatedAlwaysAs ( v1187~2 . m1144 )
+L156 v2296 . generatedByDefaultAsIdentity ( v2298 . m1145 , v2298 . m1146 )
+L158 v2296 . generatedAlwaysAsIdentity ( v2298 . m1145 , v2298 . m1146 )
+L162 v2296 . comment ( v1187~2 . m1147 )
+L164 v242 . addColumn ( v2296 . build ( ) )

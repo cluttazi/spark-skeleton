@@ -1,0 +1,151 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.star
+L26 import org.apache.spark.sql.delta.schema.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L31 import org.apache.spark.sql.{DataFrame,Row}
+L32 import org.apache.spark.sql.functions.star
+L33 import org.apache.spark.sql.types.star
+L41 implicit class v8455 ( v9 : DataFrame )
+L42 def v8456 : DataFrame = v9 . drop ( v8052 ) . drop ( v5880 ) . drop ( v8054 )
+L51 implicit val v90~2 : v90 = v90 . m49 ( spark , v361 . m83 )
+L52 val v2375 = v90~2 . update ( ) . m65
+L53 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v2375 . m10 ) , Some ( v8458 ) ) . m3373 , ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 ) ) )
+L68 implicit val v90~2 : v90 = v90 . m49 ( spark , v361 . m83 )
+L71 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMN ( n1104 STRING )` )
+L74 v8459 ( ( INT v807 INT ) )
+L78 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v90~2 . update ( ) . m65 . m10 ) , Some ( v98 ) ) . m3373 , ( 0 v807 INT ) . map ( _ . m10 ) . toDF ( "n183" ) . withColumn ( "n1142" , col ( "n183" ) ) . withColumn ( "n1104" , lit ( null ) ) v1549~2 ( INT v807 INT ) . map ( _ . m10 ) . toDF ( "n183" ) . withColumn ( "n1142" , col ( "n183" ) ) . withColumn ( "n1104" , col ( "n183" ) ) )
+L98 implicit val v90~2 : v90 = v90 . m49 ( spark , v361 . m83 )
+L99 val v8460 = v90~2 . update ( )
+L100 val v2375 = v8460 . m65
+L103 v90~2 . m2671 {
+L108 val v8461 = v8460 . m53 . schema ( v800 . m19 )
+L109 v800 . copy ( v122 = v8461 . m53 )
+L111 v84 . m48 ( v8460 . m53 . copy ( v87 = v5705 . m608 ) : : v96 , v89 )
+L113 val v2608 = v90~2 . update ( ) . m65
+L116 Seq ( ( INT , s1056[digits] ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 . m83 )
+L118 val v8462 = v90~2 . update ( ) . m65
+L121 v8463 ( v8464 = 0 , v8465 = v8462 , v8466 = false )
+L125 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8462 . m10 ) ) . collect ( )
+L132 v8463 ( v8464 = 0 , v8465 = v8462 , v6574 = v8458 , v8466 = false )
+L137 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8462 . m10 ) , Some ( v8458 ) ) . collect ( )
+L145 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v8462 . m10 ) , v1758~2 ( v8462 . m10 ) , Some ( v8458 ) ) . m3373 , Row ( INT , s1056[digits] ) : : v96 )
+L154 val v8467 = v90~2 . update ( )
+L157 v90~2 . m2671 {
+L162 val v8461 = v8460 . m53 . schema ( v800 . m19 )
+L163 v800 . copy ( v122 = v8461 . m53 , v813 = false )
+L165 v84 . m48 ( v8467 . m53 . copy ( v87 = v5705 . m608 ) : : v96 , v89 )
+L167 val v8468 = v90~2 . update ( ) . m65
+L170 Seq ( ( INT , s1936[digits] ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 . m83 )
+L173 val v8469 = v90~2 . update ( ) . m65
+L179 v8463 ( v8464 = v8462 , v8465 = v8469 , v8466 = false )
+L183 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v8462 . m10 ) , v1758~2 ( v8469 . m10 ) ) . collect ( )
+L191 v8463 ( v8464 = v8462 , v8465 = v8469 , v6574 = v8458 , v8466 = false )
+L196 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v8462 . m10 ) , v1758~2 ( v8469 . m10 ) , Some ( v8458 ) ) . collect ( )
+L204 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v8469 . m10 ) , v1758~2 ( v8469 . m10 ) , Some ( v8458 ) ) . m3373 , Row ( INT , s1936[digits] ) : : v96 )
+L219 Seq ( ( 1 , "n186" ) ) . toDF ( "n183" , "n1104" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L220 implicit val v5 : v90 = v90 . m49 ( spark , v361 )
+L221 val v2375 = v5 . update ( ) . m65
+L224 Seq ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "overwriteSchema" , "true" ) . save ( v361 . m83 )
+L230 val v2608 = v5 . update ( ) . m65
+L232 v8463 ( v8464 = v2375 , v8465 = v2608 , v8466 = false )
+L236 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v2375 . m10 ) , v1758~2 ( v2608 . m10 ) , v6574 = Some ( v8458 ) ) . collect ( )
+L244 Seq ( INT ) . toDF ( "n1317" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "overwriteSchema" , "true" ) . save ( v361 . m83 )
+L250 val v8462 = v5 . update ( ) . m65
+L253 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v2608 . m10 ) , v1758~2 ( v8462 . m10 ) ) . collect ( )
+L264 v1927 ( v758 [ v2145 ] { v2471 ( ) } , "n3205.n3206" , v1929 = s1699[digits,letters] , v1731 = Map ( "n1515" -> "n1247~2" , "n1208" -> v2608 . m10 , "n3207" -> v2375 . m10 ) )
+L273 v8463 ( v8464 = v2608 , v8465 = v8462 , v8466 = false )
+L290 implicit val v90~2 : v90 = v90 . m49 ( spark , v361 . m83 )
+L291 val v2375 = v90~2 . update ( ) . m65
+L294 sql ( sql`ALTER TABLE delta . `n9` DROP n1196 n1142` )
+L295 val v2608 = v90~2 . update ( ) . m65
+L298 v8459 ( Seq ( INT ) )
+L299 val v8462 = v90~2 . update ( ) . m65
+L302 v8463 ( v8464 = 0 , v8465 = v8462 , v8466 = false )
+L306 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8462 . m10 ) ) . collect ( )
+L313 v8463 ( v8464 = 0 , v8465 = v8462 , v8466 = false )
+L326 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8462 . m10 ) ) . m3373 , ( 0 v807 INT ) . map ( v95 => Row ( v95 . m10 ) ) )
+L337 v8463 ( v8464 = 0 , v8465 = v8462 , v6574 = v8458 , v8466 = false )
+L342 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8462 . m10 ) , Some ( v8458 ) ) . collect ( )
+L349 v8463 ( v8464 = v2375 , v8465 = v8462 , v6574 = v8458 , v8466 = false )
+L354 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v2375 . m10 ) , v1758~2 ( v8462 . m10 ) , Some ( v8458 ) ) . collect ( )
+L363 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v2375 . m10 ) , Some ( v8458 ) ) . m3373 , ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 ) ) )
+L372 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v8462 . m10 ) , v1758~2 ( v8462 . m10 ) , Some ( v8458 ) ) . m3373 , Row ( s1056[digits] ) : : v96 )
+L382 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMN ( n1142 STRING )` )
+L383 val v8468 = v90~2 . update ( ) . m65
+L386 v8459 ( Seq ( INT ) )
+L387 val v8469 = v90~2 . update ( ) . m65
+L395 v8463 ( v8464 = 0 , v8465 = v8469 , v8466 = false )
+L399 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8469 . m10 ) ) . collect ( )
+L407 v8463 ( v8464 = 0 , v8465 = v8469 , v8466 = false )
+L423 implicit val v90~2 : v90 = v90 . m49 ( spark , v361 . m83 )
+L424 val v2375 = v90~2 . update ( ) . m65
+L427 sql ( sql`ALTER TABLE delta . `n9` RENAME COLUMN n183 TO n1317` )
+L428 val v2608 = v90~2 . update ( ) . m65
+L431 v8459 ( Seq ( INT ) )
+L432 val v8462 = v90~2 . update ( ) . m65
+L435 v8463 ( v8464 = 0 , v8465 = v8462 , v8466 = false )
+L439 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8462 . m10 ) ) . collect ( )
+L448 val v9 = v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8462 . m10 ) ) . m3373
+L452 v718 ( v9 , ( 0 v807 INT ) . map ( v95 => Row ( v95 . m10 , v95 . m10 ) ) )
+L454 assert ( v9 . schema . fieldNames . m3351 ( Array ( "n1317" , "n1142" ) ) )
+L458 v8463 ( v8464 = 0 , v8465 = v8462 , v8466 = false )
+L469 v8463 ( v8464 = 0 , v8465 = v2608 , v6574 = v8458 , v8466 = false )
+L474 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v2608 . m10 ) , Some ( v8458 ) ) . collect ( )
+L482 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v2375 . m10 ) , Some ( v8458 ) ) . m3373 , ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 ) ) )
+L491 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v2608 . m10 ) , v1758~2 ( v8462 . m10 ) , Some ( v8458 ) ) . m3373 , Row ( s1056[digits] , s1056[digits] ) : : v96 )
+L501 sql ( sql`ALTER TABLE delta . `n9` RENAME COLUMN n1317 TO n183` )
+L502 val v8468 = v90~2 . update ( ) . m65
+L505 v8459 ( Seq ( INT ) )
+L506 val v8469 = v90~2 . update ( ) . m65
+L510 v8463 ( v8464 = v2608 , v8465 = v8469 )
+L511 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8469 . m10 ) ) . collect ( )
+L519 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v2375 . m10 ) ) . m3373 , ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 ) ) )
+L527 v8463 ( v8464 = v8462 , v8465 = v8469 , v6574 = v8458 , v8466 = false )
+L532 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v8462 . m10 ) , v1758~2 ( v8469 . m10 ) , Some ( v8458 ) ) . collect ( )
+L542 v8463 ( v8464 = v2608 , v8465 = v8469 , v6574 = v8458 )
+L546 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v2375 . m10 ) , v1758~2 ( v8469 . m10 ) , Some ( v8458 ) ) . collect ( )
+L567 protected def v8463 ( v8464 : Long , v8465 : Long , v6574 : v6575 = v6597 , v4444~2 : Boolean = false , v8466 : Boolean = true ) ( v100 : => Unit ) ( implicit v5 : v90 ) : Unit =
+L593 val v1281 = v5 . update ( )
+L599 assert ( v8465 == v1229 . m317 && v5 . m431 ( v8465 ) . schema . m608 == v8470 )
+L603 assert ( v8465 == v1281 . m65 && v1281 . schema . m608 == v8470 )
+L612 protected def v8459 ( v63 : Seq [ Int ] , v2536 : Option [ StructType ] = None ) ( implicit v5 : v90 ) : Unit =
+L615 val v88 = v2536 . m18 ( v5 . update ( ) . schema )
+L616 v63 . foreach {
+L617 val v63 = Seq ( Row ( v88 . map ( _ => v95 . m10 ) : _ * ) )
+L618 spark . createDataFrame ( v63 . m166 , v88 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v5 . m223 . m10 )
+L631 implicit val v90~2 : v90 = v90 . m49 ( spark , v92 )
+L637 v8459 ( ( 0 v807 INT ) , v2536 = Some ( new StructType ( ) . add ( "n183" , StringType , true ) . add ( "n1142" , StringType , true ) ) )
+L642 val v121~2 = v90~2 . m64 . m360
+L643 val ( v11 , v3566 ) = if ( v121~2 . m2038 || v121~2 . m2039 )
+L657 v8459 ( ( INT v807 INT ) )
+L661 v8459 ( ( 0 v807 INT ) , v2536 = Some ( new StructType ( ) . add ( "n183" , StringType , true ) . add ( "n1142" , StringType , true ) ) )
+L667 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v90~2 . update ( ) . m65 . m10 ) ) . m3373 , ( 0 v807 INT ) . map ( _ . m10 ) . toDF ( "n183" ) . withColumn ( "n1142" , col ( "n183" ) ) )
+L678 spark . range ( v1229 = INT ) . withColumn ( s1937[letters,space] , col ( "n183" ) ) . write . format ( "delta" ) . saveAsTable ( v1694 )
+L681 val v8283 = v2529 . m1248 ( spark )
+L682 val v1262 = v8457 ( new v169~2 ( v1694 ) , v196~2 ( s702[digits] ) , v1758~2 ( s663[digits] ) ) . select ( s1937[letters,space] , "n1117" ) . where ( col ( s1937[letters,space] ) < lit ( INT ) )
+L686 assert ( v1262 . columns === Seq ( s1937[letters,space] , "n1117" ) )
+L687 v718 ( v1262 , spark . range ( v1229 = INT ) . withColumn ( "n1117" , lit ( "n1717" ) ) )
+L692 assert ( v8283 . map ( _ . m1237 ) . m10 . contains ( s1938[digits,letters,space] ) )
+L704 Seq ( 1 ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L720 Seq ( 1 ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L740 implicit val v90~2 : v90 = v90 . m49 ( spark , v361 . m83 )
+L741 val v2375 = v90~2 . update ( ) . m65
+L744 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMN ( n3208 STRING )` )
+L745 val v2608 = v90~2 . update ( ) . m65
+L748 v8459 ( Seq ( INT ) )
+L749 val v8462 = v90~2 . update ( ) . m65
+L752 sql ( sql`ALTER TABLE delta . `n9` RENAME COLUMN n183 TO n1317` )
+L753 val v8468 = v90~2 . update ( ) . m65
+L756 v8459 ( Seq ( INT ) )
+L757 val v8469 = v90~2 . update ( ) . m65
+L760 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v2375 . m10 ) , v8471 = Map ( v1742 . m3374 -> v2375 . m10 ) ) . m3373 , ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 ) ) )
+L769 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8462 . m10 ) , v8471 = Map ( v1742 . m3374 -> v2608 . m10 ) ) . m3373 , ( 0 v807 INT ) . map ( _ . m10 ) . map ( v95 => Row ( v95 , v95 , null ) ) ++ Seq ( Row ( s1056[digits] , s1056[digits] , s1056[digits] ) ) )
+L782 v8463 ( v8464 = v8468 , v8465 = v2608 , v4444~2 = true )
+L786 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v8469 . m10 ) , v8471 = Map ( v1742 . m3374 -> v2608 . m10 ) ) . collect ( )
+L797 v8463 ( v8464 = 0 , v8465 = v8468 , v4444~2 = true , v8466 = false )
+L802 v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( s702[digits] ) , v1758~2 ( v2375 . m10 ) , v8471 = Map ( v1742 . m3374 -> v8468 . m10 ) ) . collect ( )
+L813 v718 ( v8457 ( new v92~2 ( v361 . m83 ) , v196~2 ( v8468 . m10 ) , v1758~2 ( v8469 . m10 ) , v8471 = Map ( v1742 . m3374 -> v8468 . m10 ) ) . m3373 , Seq ( Row ( s1936[digits] , s1936[digits] , s1936[digits] ) ) )

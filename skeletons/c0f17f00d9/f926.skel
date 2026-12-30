@@ -1,0 +1,5 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.functions.lit
+L24 import org.apache.spark.sql.types.StructType
+L131 v1094 . m3730 . m3731 ( spark , v800 , lit ( 0 ) )

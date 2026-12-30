@@ -1,0 +1,20 @@
+language scala
+L20 import org.apache.spark.sql.delta.star
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.catalog.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.sql.Row
+L27 import org.apache.spark.sql.OTHER.OTHER
+L44 v718 ( v9609 ( spark , v90~2 , v1370 , v1370 ) . drop ( v1820 . m1240 ) , Row ( 1 , 1 , "n1828" , v1370 ) : : Row ( 1 , - 1 , "n1754" , v1370 ) : : Row ( INT , INT , "n1828" , v1370 ) : : Row ( INT , - 1 , "n1754" , v1370 ) : : Row ( INT , INT , "n1828" , v1370 ) : : Row ( INT , - 1 , "n1754" , v1370 ) : : Row ( INT , INT , "n1828" , v1370 ) : : Row ( INT , - 1 , "n1754" , v1370 ) : : v96 )
+L67 v718 ( v9609 ( spark , v90~2 , v1370 , v1370 ) . drop ( v1820 . m1240 ) , Row ( 1 , 1 , "n1828" , v1370 ) : : Row ( 1 , - 1 , "n1754" , v1370 ) : : Row ( INT , INT , "n1828" , v1370 ) : : Row ( INT , - 1 , "n1754" , v1370 ) : : Row ( INT , INT , "n1828" , v1370 ) : : Row ( INT , - 1 , "n1754" , v1370 ) : : Row ( INT , INT , "n1828" , v1370 ) : : Row ( INT , - 1 , "n1754" , v1370 ) : : v96 )
+L90 v718 ( v9609 ( spark , v90~2 , v1370 , v1370 ) . drop ( v1820 . m1240 ) , Row ( 1 , 1 , "n1828" , v1370 ) : : Row ( 1 , - 1 , "n1754" , v1370 ) : : v96 )
+L107 v718 ( v9609 ( spark , v90~2 , v11660 , v11660 ) . drop ( v1820 . m1240 ) , Row ( 1 , 1 , "n1828" , v11660 ) : : Row ( 1 , - 1 , "n1754" , v11660 ) : : v96 )
+L120 v718 ( v9609 ( spark , v90~2 , v11660 , v9358 ) . drop ( v1820 . m1240 ) , Row ( 1 , 1 , "n1828" , v11660 ) : : Row ( 1 , - 1 , "n1754" , v11660 ) : : Row ( INT , INT , "n1828" , v9358 ) : : Row ( INT , - INT , "n1754" , v9358 ) : : v96 )
+L141 v718 ( v9609 ( spark , v90~2 , v1370 , v1370 ) . drop ( v1820 . m1240 ) , Row ( 1 , 1 , 1 , "n1828" , v1370 ) : : Row ( 1 , - 1 , 1 , "n1754" , v1370 ) : : Row ( INT , INT , 1 , "n1828" , v1370 ) : : Row ( INT , - 1 , 1 , "n1754" , v1370 ) : : v96 )
+L155 Seq ( ( 0 , 0 , 0 ) , ( 1 , 1 , 1 ) , ( INT , INT , INT ) ) . toDF ( "n1171" , "n4514" , "n1142" ) . write . partitionBy ( "n4514" ) . format ( "delta" ) . saveAsTable ( v169 )
+L161 val v5 = v90 . m49 ( spark , spark . sessionState . m1152 . m1153 ( v169 ) )
+L164 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT , INT )` )
+L168 v718 ( v9609 ( spark , v5 , v9999 , v2412 ) . drop ( v1820 . m1240 ) , Row ( INT , INT , INT , "n1717" , v9999 ) : : Row ( INT , INT , INT , "n1828" , v2412 ) : : Row ( INT , null , INT , "n1754" , v2412 ) : : v96 )
+L181 v8373 ( spark . range ( 0 , INT , 1 , v2284 = INT ) . toDF ( ) )
+L185 v718 ( v9609 ( spark , v90~2 , v1370 , v1370 ) . drop ( v1820 . m1240 ) , Row ( 0 , "n1828" , v1370 ) : : Row ( - 1 , "n1754" , v1370 ) : : Row ( INT , "n1828" , v1370 ) : : Row ( - 1 , "n1754" , v1370 ) : : Row ( INT , "n1828" , v1370 ) : : Row ( - 1 , "n1754" , v1370 ) : : v96 )

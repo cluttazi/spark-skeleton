@@ -1,0 +1,18 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER
+L42 val v10000 = spark . sessionState . conf . getConf ( v142 . m1735 )
+L44 val v10001 = new v10001~2 ( v10000 )
+L45 v3880 . m3636 ( v10001 )
+L50 assert ( v10001 . m3637 ( ) === v10000 - 1 )
+L54 assert ( v10001 . m3637 ( ) === v10000 )
+L57 v10002 ( v3882 , v10000 + 1 )
+L58 assert ( v10001 . m3637 ( ) === 0 )
+L59 assert ( v10001 . m3637 ( ) === 0 )
+L60 v3882 . m3638 ( v10000 + 1 )
+L61 assert ( v10001 . m3637 ( ) === v10000 )
+L64 v10002 ( v3882 , v10000 + 1 )
+L77 v3882 . m3638 ( v10000 + 1 )
+L83 assert ( v10001 . m3637 ( ) === v10000 - 1 )
+L85 assert ( v10001 . m3637 ( ) === v10000 )

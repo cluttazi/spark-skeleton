@@ -1,0 +1,35 @@
+language scala
+L41 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L42 import org.apache.spark.sql.delta.OTHER.OTHER
+L43 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L44 import org.apache.spark.sql.delta.OTHER.OTHER
+L49 import org.apache.spark.sql.types.{IntegerType,StructType}
+L111 v1253 ( v92 )
+L150 v1253 ( v92 )
+L163 spark . sql ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( "delta.appendOnly" = "true" )` )
+L177 val v51 = spark . read . format ( "parquet" ) . load ( v1254 ( v92 , v1255 ) ) . filter ( sql`n1249~2 IS NOT NULL` ) . select ( "n1249~2.n1471" ) . collect ( ) . m2 . map ( v1225 ( _ ) )
+L185 v718 ( v51 , v217 )
+L193 spark . sql ( sql`| n1507 TABLE delta . `n9` SET TBLPROPERTIES ( | "delta.minReaderVersion" = s663[digits] , | "delta.minWriterVersion" = s786[digits] | ) |` . m32 )
+L212 val v51 = spark . read . format ( "parquet" ) . load ( v1254 ( v92 , v1255 ) ) . filter ( sql`n1508 IS NOT NULL` ) . select ( "n1508.n1463" , "n1508.n1464" ) . collect ( ) . m2 . map ( v1225 ( _ ) )
+L220 v718 ( v51 , v217 )
+L227 spark . range ( v1229 = INT ) . repartition ( INT ) . write . format ( "delta" ) . option ( "txnAppId" , v1230 ) . option ( "txnVersion" , v365 ) . mode ( "append" ) . save ( v92 )
+L240 v1253 ( v92 )
+L253 val v51 = spark . read . format ( "parquet" ) . load ( v1254 ( v92 , v1255 ) ) . filter ( sql`n1509 IS NOT NULL AND n1509 . n1510 = s14[letters]` ) . select ( "n1509.n1510" , "n1509.n1301" ) . collect ( ) . m2 . map ( v1225 ( _ ) )
+L258 v718 ( v51 , Seq ( v1225 ( v1230 , v1256 ) ) )
+L280 val v90~2 = v90 . m49 ( spark , v92 )
+L281 val v84 = v90~2 . m50 ( )
+L282 v84 . m48 ( Seq ( v146 ) , v89 )
+L286 val v90~2 = v90 . m49 ( spark , v92 )
+L287 val v84 = v90~2 . m50 ( )
+L290 v84 . m215 ( Metadata ( v87 = new StructType ( ) . add ( "n1100" , IntegerType ) . m608 , v149~2 = v149~2 ) )
+L293 v84 . m48 ( v318 . map ( v94~2 ( _ ) ) , v89 )
+L350 val v51 = spark . read . format ( "parquet" ) . load ( v1254 ( v92 , v1255 ) ) . filter ( sql`n1338 IS NOT NULL` ) . select ( "n1338.n1131" ) . collect ( ) . m2 . map ( v1225 ( _ ) )
+L356 v718 ( v51 , v217 )
+L376 v1253 ( v91~2 )
+L409 spark . sql ( sql`CREATE TABLE delta . `n9` ( n1104 STRING , n1119 INT ) USING DELTA` + sql`TBLPROPERTIES ( "n1109~2.n1511.n1512" = s932[letters,space] )` )
+L413 spark . sql ( sql`INSERT INTO delta . `n9` VALUES ( s933[letters,space] , INT ) , ( s934[letters,space] , INT )` )
+L656 v1253 ( v91~2 )
+L661 def v1253 ( v91~2 : String ) : Unit = spark . range ( v1229 = INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L665 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n183 = INT` )
+L670 v90 . m49 ( spark , v91~2 ) . checkpoint ( )
+L679 spark . read . format ( "delta" ) . load ( v92 ) . collect ( ) . map ( v1225 ( _ ) )

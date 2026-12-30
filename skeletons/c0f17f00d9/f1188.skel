@@ -1,0 +1,26 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.Row
+L24 import org.apache.spark.sql.internal.OTHER
+L25 import org.apache.spark.sql.streaming.OutputMode
+L26 import org.apache.spark.sql.types.star
+L41 spark . conf . set ( v489 . m1057 . m226 , "true" )
+L42 spark . conf . set ( v142 . m3693 . m71 , "true" )
+L44 spark . conf . set ( v777 . m3433 . m71 , "true" )
+L201 sql ( sql`ALTER TABLE delta . `n9` DROP n1196 n1099` )
+L202 sql ( sql`ALTER TABLE delta . `n9` RENAME COLUMN n186 TO n127` )
+L214 val v90~2 = v90 . m49 ( spark , v92 )
+L215 sqlContext . sparkContext . setLocalProperty ( v2719~2 . m3030 , "n3640" )
+L216 val v1908 = v236 ( sqlContext , v91~2 = v90~2 . m223 , v2260 = Seq . empty , v2791 = OutputMode . Append ( ) , v1729 = new v1742 ( v1729 = Map . empty , v2 = spark . sessionState . conf ) )
+L227 val v63 = Seq ( 0 , 1 ) . toDF ( "n1142" ) . selectExpr ( sql`cast ( n1142 AS SHORT )` )
+L228 v1908 . m3514 ( 0 , v63 )
+L229 val v9 = spark . read . format ( "delta" ) . load ( v92 )
+L230 assert ( v9 . schema === v88 )
+L231 v718 ( v9 , Row ( 0 ) : : Row ( 1 ) : : v96 )
+L234 val v63 = Seq ( INT , INT ) . toDF ( "n1142" ) . selectExpr ( sql`cast ( n1142 AS INT )` )
+L235 v1908 . m3514 ( 1 , v63 )
+L236 val v9 = spark . read . format ( "delta" ) . load ( v92 )
+L237 assert ( v9 . schema === new StructType ( ) . add ( "n1142" , IntegerType ) )
+L238 v718 ( v9 , Row ( 0 ) : : Row ( 1 ) : : Row ( INT ) : : Row ( INT ) : : v96 )

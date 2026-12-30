@@ -1,0 +1,19 @@
+language java
+L82 private final DeltaTable v179
+L85 public v236 ( DeltaTable v179 , v225 v2 )
+L86 this . m84 = v179
+L90 public DeltaTable v237 ( )
+L91 return v179
+L105 this . m84 . m94 ( )
+L106 return new v238 . m95 ( ) . m96 ( v239 . m97 ( ) . m98 ( ) . m10 ( ) ) . m99 ( v239 . m100 ( ) . m101 ( ) ) . m102 ( v239 . m100 ( ) . m103 ( ) ) . m104 ( v179 ) . m105 ( v2 ) . m106 ( v239 . m107 ( ) ) . m108 ( v239 . m109 ( ) ) . build ( )
+L119 this . m84 . m94 ( )
+L120 return new v223 . m95 ( ) . m110 ( v239 . m100 ( ) . m101 ( ) ) . m104 ( v179 ) . m105 ( v2 ) . m108 ( v239 . m109 ( ) ) . build ( )
+L137 if ( v179 . m111 ( ) . isEmpty ( ) )
+L140 return v240 . keyBy ( new v241 ( v2 . m112 ( ) , v179 . m111 ( ) ) )
+L185 private DeltaTable v179
+L196 public v173~2 v234 ( DeltaTable v179 )
+L197 this . m84 = v179
+L310 if ( v179 == null )
+L311 v179 = v242 . build ( )
+L313 v179 . m94 ( )
+L314 return new v236 ( v179 , v243 )

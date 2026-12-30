@@ -1,0 +1,20 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,DeltaTable,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.SparkConf
+L26 import org.apache.spark.sql.{AnalysisException,DataFrame}
+L27 import org.apache.spark.sql.OTHER.catalog.OTHER
+L28 import org.apache.spark.sql.functions.col
+L40 override protected def v82 : SparkConf =
+L41 val v2 = super . m45 . set ( v9078 ( v4479 ) , v9184 ) . set ( v489 . m3633 . m226 , Int . m1044 . m10 ) . set ( v142 . m2183 . m71 , s663[digits] )
+L56 if ( v2 . getOption ( v11216 ) . contains ( "false" ) )
+L57 Seq ( v142 . m2525 , v142 . m2634 , v142 . m2551 ) . foreach ( v11217 => v2 . set ( v11217 . m71 , "false" ) )
+L63 v2 . remove ( v11216 )
+L93 spark . table ( v169 ) . queryExecution . m367 . m1840 {
+L94 case DeltaTable ( v745 : v1861 ) => v745
+L122 val v11218 = v11219 ( v11220 ) . collect ( )
+L133 v718 ( v11219 ( v11220 ) , v11218 )
+L146 private def v11219 ( v1285 : v11220~2 ) : DataFrame = spark . table ( v1285 . m1212 . m304 . m1371 ) . select ( col ( "*" ) , col ( v288~2 . m3794 ) , col ( v3233 . m3794 ) )

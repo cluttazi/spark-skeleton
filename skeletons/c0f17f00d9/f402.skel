@@ -1,0 +1,105 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.schema.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.util.OTHER
+L37 import org.apache.spark.internal.OTHER
+L38 import org.apache.spark.sql.{AnalysisException,Column,Dataset,SparkSession}
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.expressions.star
+L41 import org.apache.spark.sql.OTHER.expressions.aggregate.OTHER
+L42 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L43 import org.apache.spark.sql.OTHER.optimizer.OTHER
+L44 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L45 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.util.{OTHER,OTHER,OTHER,OTHER}
+L47 import org.apache.spark.sql.OTHER.OTHER
+L48 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L49 import org.apache.spark.sql.internal.OTHER
+L50 import org.apache.spark.sql.types.star
+L51 import org.apache.spark.sql.types.{Metadata=>OTHER}
+L52 import org.apache.spark.OTHER.types.OTHER
+L177 v3886 ( SparkSession . m933 , v3887 )
+L187 private def v3886 ( spark : SparkSession , v3888 : String ) : v855 =
+L188 spark . sessionState . m1152 . m1336 ( v3888 )
+L199 def v3889 ( spark : SparkSession , v1009 : String , v855~2 : v855 , v88 : StructType ) : Unit =
+L209 val v3400 : v3400~2 = spark . sessionState . m1156
+L210 val v3890 = v3400 . execute ( v3891 ( Seq ( v2197~2 ( v855~2 , v1009 ) ( ) ) , v1558 ) )
+L211 v3400 . m1361 ( v3890 )
+L228 def v3892 ( spark : SparkSession , v88 : StructType ) : Unit =
+L248 val v1591 = v3886 ( spark , v3888 )
+L249 v3889 ( spark , v100 . m19 , v1591 , v88 )
+L250 Column ( v1591 ) . alias ( v100 . m19 )
+L257 val v1556 = v3891 ( v3231 . map ( _ . m1362 . m212 [ v3576 ] ) , v1558 )
+L258 v2317 . m1158 ( spark , v1556 )
+L275 v3893 . queryExecution . m367 . m1740 {
+L276 case v1591 : v2197~2 =>
+L279 v1591
+L280 case v1591 @ ( _ : v3597 | _ : v3894 ) =>
+L284 v1591
+L285 case v1591 : v3895 =>
+L286 throw v1155 . m1741 ( v1591 )
+L287 case v1591 if ! v1591 . m1742 =>
+L288 throw v1155 . m1743 ( v1591 )
+L289 case v1591 if v1591 . m47 [ v3896 ] =>
+L290 throw v1155 . m1744 ( v1591 )
+L291 case v1591 if ! v3897 . m359 . contains ( v1591 . m313 ) =>
+L292 throw v1155 . m1745 ( v1591 )
+L295 case ( v1187~2 , v1591 ) =>
+L296 if ( ! DataType . m1746 ( v1187~2 . m211 , v1591 . m211 ) )
+L297 throw v1155 . m1747 ( v1187~2 . m19 , v1187~2 . m211 , v1591 . m211 )
+L306 val v1591 = v3886 ( SparkSession . m933 , v3887 )
+L307 Column ( v1591 ) . alias ( v782 . m19 )
+L314 val v9 = v2317 . m1158 ( SparkSession . m933 , new v3898 ( v2389 ( v88 ) ) )
+L315 val v3899 = v9 . select ( v3900 : _ * ) . queryExecution . m367 match
+L319 case v2197~2 ( v1591 , v1187~2 ) =>
+L320 v1591 . m1748 . map {
+L335 v3899 . map ( _ . m563 ( v1145 . m564 ) ) . m156
+L355 val v1591 = v3886 ( SparkSession . m933 , v3887 )
+L356 Column ( v1591 ) . alias ( v782 . m19 )
+L363 val spark = SparkSession . m933
+L364 val v3386 = spark . sessionState . m1156 . m376
+L369 val v3901 : String => String = if ( spark . sessionState . conf . m249 ) v6 => v6 else _ . m563 ( v1145 . m564 )
+L377 if ( v88 . m1749 ( v3902 , v3386 = v3386 ) . m296 )
+L378 Some ( v3901 ( v3903 ( v3902 ) ) -> v3904 )
+L384 val v9 = v2317 . m1158 ( SparkSession . m933 , new v3898 ( v2389 ( v88 ) ) )
+L385 val v3905 = v9 . select ( v3906 : _ * ) . queryExecution . m367 match
+L389 case v2197~2 ( v1591 , v3907 ) =>
+L390 v1591 match
+L461 v3905 . groupBy ( _ . m3 ) . map {
+L466 v3908 . foreach ( v1591 => v2879 ( v1591 . m10 ) )
+L600 val v3909 = v3910 . map ( v3911 ) . groupBy ( v2711 ) . m2 . map {
+L605 v447 ( v532~2 , "n1109~2.n2034.n2092" , v63 = v3912 ( v3909 ) )
+L617 private def v3913 ( spark : SparkSession , v532~2 : v693 , v3910 : Seq [ v3914 ] ) : Seq [ v3914 ] =
+L623 val v2 = spark . sessionState . conf
+L624 val v98 = v3915 . m1491 ( v2 )
+L625 if ( v98 == v3915 . m1525 )
+L629 val v3916 = v98 == v3915 . m1493
+L632 if ( v3916 ) v3910 . m1439 ( v3917 ) else v3910
+L641 def v3918 ( spark : SparkSession ) : Boolean =
+L642 spark . sessionState . conf . getConf ( v142 . m1750 )
+L653 def v3919 ( spark : SparkSession , v532~2 : v693 , v1851 : Seq [ v855 ] , v691 : v1883 ) : Seq [ v855 ] =
+L661 if ( v532~2 . m53 . m1751 . isEmpty )
+L665 val v3920 = if ( spark . sessionState . conf . m249 )
+L667 v532~2 . m53 . m1751
+L669 v3223 ( v532~2 . m53 . m1751 )
+L700 v3920 . get ( v3903 ( v3902 ) ) . m2 . flatMap {
+L733 v3921 ( v3902 , v3922 , v748 , _ . isNull ( ) )
+L738 val v3923 = v3924 ( spark , v3925 . map ( _ . m1752 ) , v691 )
+L740 val v3926 = v3925 . zip ( v3923 ) . map {
+L744 val v3927 = v3913 ( spark , v532~2 , v3926 )
+L746 val v3928 = v3927 . map ( _ . m1752 )
+L754 v3928 . foreach ( v100 => v2879 ( v100 . sql ) )
+L757 val v3929 = Option ( spark . sparkContext . getLocalProperty ( v2922 . m1753 ) ) . m18 ( "n268~2" )
+L759 v447 ( v532~2 , "n1109~2.n2034.n1486~2" , v63 = Map ( "n2093" -> v3929 , "n2094" -> v3928 . m23 ) )
+L767 v3928
+L791 def v3930 ( v3931 : v1883 , v2 : v777 ) : Boolean =
+L794 v3931 . m47 [ v3436 ] || ( v3932 ( v3931 ) match { case v3891 ( v3933 , v11 : v3436 ) if v2 . m1754 => def v3934 ( v4 : v3935 , v112 : v714~2 ) : Boolean = { v4 . m1755 == v778 [ v3936 ] && v4 . m1756 == "n2095" && v4 . m1757 . m33 == INT && ( v4 . m1757 ( 0 ) match { case v3937 : v714~2 => v3937 . m1251 == v112 . m1251 case _ => false } ) } v3933 . m24 == v11 . m1250 . m24 && v3933 . zip ( v11 . m1250 ) . forall { case ( v1088 : v714~2 , v112 : v714~2 ) if v1088 . m1251 == v112 . m1251 => true case ( v1088 : v2197~2 , v112 : v714~2 ) if v2 . m376 ( v1088 . m19 , v112 . m19 ) => v1088 . m1176 match { case v4 : v3935 if v3934 ( v4 , v112 ) => true case _ => false } case _ => false } case _ : v3436 => true case _ => false } )

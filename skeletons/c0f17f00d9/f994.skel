@@ -1,0 +1,22 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.SparkConf
+L26 import org.apache.spark.sql.Row
+L63 val v5404 = sql`SELECT n183 , current_timestamp ( ) AS n3476 , n3477 FROM n1112`
+L78 val v8891 = sql ( sql`SELECT DISTINCT n3476 FROM n1120 WHERE n3477 LIKE s4215[letters,percent]` ) . as [ v386~2 ] . collect ( )
+L90 v718 ( sql ( sql`SELECT * FROM n1120` ) , Seq ( Row ( 1 , v8892 , s4216[digits,letters] ) , Row ( 1 , v8892 , s4217[letters] ) , Row ( INT , v8892 , s4218[digits,letters] ) , Row ( INT , v8890 , s4219[digits,letters] ) ) )
+L96 v718 ( sql ( sql`SELECT * FROM n1112` ) , Seq ( Row ( 1 , s4216[digits,letters] ) , Row ( 1 , s4217[letters] ) , Row ( INT , s4218[digits,letters] ) , Row ( INT , s4220[letters] ) ) )
+L127 v11719 ( v11720 ( v8725 = v11721 , v169 = "n1120" , v11722 = sql`n17 . n1075 = n18 . n1075` , v5404 = sql`SELECT * FROM n1112` ) )
+L142 v718 ( sql ( sql`SELECT * FROM n1120` ) , Row ( 0 , "n1112" ) : : Row ( 1 , "n1120" ) : : Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L174 v11719 ( v11720 ( v8725 = v11721 , v169 = "n1120" , v11722 = sql`n17 . n1075 = n18 . n1075` , v5404 = sql`SELECT * FROM n1112` ) )
+L188 v718 ( sql ( sql`SELECT * FROM n1120` ) , Row ( 0 , "n1112" ) : : Row ( 1 , "n1112" ) : : Row ( 1 , "n1120" ) : : Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L222 v11719 ( v11720 ( v8725 = v11721 , v169 = "n1120" , v11722 = sql`n17 . n1075 = n18 . n1075` , v5404 = sql`SELECT * FROM n1112` ) )
+L237 v718 ( sql ( sql`SELECT * FROM n1120` ) , Row ( 0 , "n1112" ) : : Row ( 1 , "n1120" ) : : Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L271 v11719 ( v11723 ( v8725 = v11724 , v169 = "n1120" , v11725 = Seq ( "n1075" ) , v5404 = sql`SELECT * FROM n1112` ) )
+L286 v718 ( sql ( sql`SELECT * FROM n1120` ) , Row ( 0 , "n1112" ) : : Row ( 1 , "n1120" ) : : Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L318 v11719 ( v11723 ( v8725 = v11724 , v169 = "n1120" , v11725 = Seq ( "n1075" ) , v5404 = sql`SELECT * FROM n1112` ) )
+L332 v718 ( sql ( sql`SELECT * FROM n1120` ) , Row ( 0 , "n1112" ) : : Row ( 1 , "n1112" ) : : Row ( 1 , "n1120" ) : : Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )
+L366 v11719 ( v11723 ( v8725 = v11724 , v169 = "n1120" , v11725 = Seq ( "n1075" ) , v5404 = sql`SELECT * FROM n1112` ) )
+L380 v718 ( sql ( sql`SELECT * FROM n1120` ) , Row ( 0 , "n1112" ) : : Row ( 1 , "n1120" ) : : Row ( 1 , "n1120" ) : : Row ( INT , "n1120" ) : : v96 )

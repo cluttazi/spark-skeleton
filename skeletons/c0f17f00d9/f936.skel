@@ -1,0 +1,185 @@
+language scala
+L25 import org.apache.spark.sql.delta.{
+L36 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L37 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L38 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.delta.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.stats.OTHER.{OTHER,OTHER}
+L41 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER}
+L42 import org.apache.spark.sql.delta.util.OTHER
+L47 import org.apache.spark.SparkException
+L48 import org.apache.spark.sql.Row
+L49 import org.apache.spark.sql.SparkSession
+L50 import org.apache.spark.util.OTHER
+L78 private def v11086 ( v100 : => Unit ) : Seq [ v5234 ] =
+L93 private def v11087 ( v11088 : Seq [ v5234 ] , v11089 : String , v11090 : String , v11091 : Option [ Boolean ] , v11092 : Option [ String ] = None , v11093 : Option [ v353 [ _ < : v752 ] ] = None , v11094 : Int = 0 , v11095 : Int = 0 , v11096 : Int = 0 , v11097 : Option [ Boolean ] = None )
+L105 assert ( v11088 . m33 == 1 , s3700[letters,space] )
+L106 val v11098 = v11088 . head
+L107 assert ( v11098 . m3770 == v11089 )
+L108 assert ( v11098 . m3771 == v11092 )
+L109 assert ( v11098 . m3772 == v11090 )
+L110 assert ( v11098 . m3773 == v11091 )
+L112 assert ( v11098 . m3774 == v11093 . map ( _ . m314 ) )
+L113 assert ( v11098 . m3775 . m3776 == v11094 )
+L114 assert ( v11098 . m3775 . m3777 == 0 )
+L115 assert ( v11098 . m3775 . m3778 == v11095 )
+L117 assert ( v11098 . m3775 . m3779 == v11096 )
+L118 assert ( ( v11098 . m3775 . m3779 > 0 ) == ( v11096 > 0 ) )
+L119 assert ( v11098 . m3775 . m3780 == v11097 )
+L121 v11098
+L138 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) . collect ( )
+L150 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 = TEMPLATE` ) . collect ( )
+L217 for ( ( v853 , v11099 , v11100 ) <- Seq ( ( "n3040" , v11101 _ , false ) , ( "n4260" , v11102 _ , true ) ) )
+L224 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L229 val v11088 = v11086
+L236 v11087 ( v11088 , v11089 = if ( v11100 ) v5240 else v5241 , v11092 = Some ( if ( v11100 ) v5245 else v5246 ) , v11090 = v11104 , v11091 = None , v11094 = 1 , v11097 = Some ( true ) )
+L250 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L251 assert ( v11105 == v11103 + INT , s3701[letters,space,quote] )
+L267 for ( ( v853 , v11099 , v11100 ) <- Seq ( ( "n3040" , v11101 _ , false ) , ( "n4260" , v11102 _ , true ) ) )
+L274 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L280 val v11088 = v11086
+L289 v11087 ( v11088 , v11089 = if ( v11100 ) v5240 else v5241 , v11092 = Some ( if ( v11100 ) v5245 else v5246 ) , v11090 = v11104 , v11091 = None , v11094 = INT , v11097 = Some ( true ) )
+L303 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L304 assert ( v11105 == v11103 ++ Set ( INT , INT ) , s3702[letters,space,quote] )
+L320 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L338 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L339 assert ( v11105 == v11103 ++ ( INT v101 INT ) . m156 ++ Set ( INT ) , s3703[letters,space] )
+L364 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L377 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L378 assert ( v11105 == v11103 ++ ( INT v101 INT ) . m156 , s3704[letters,space,edge,quote] + s3705[letters] )
+L393 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L407 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L408 assert ( v11105 == v11103 ++ Set ( INT , INT ) , s3706[letters,space] )
+L420 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L426 val v11088 = v11086
+L433 val v11098 = v11087 ( v11088 , v11089 = v5243 , v11090 = v5250 , v11091 = None , v11095 = 1 )
+L440 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L441 assert ( v11105 == v11103 - 1 , s3707[letters,space,edge,quote] + s3705[letters] )
+L447 assert ( v11098 . m3781 . m2233 . exists ( _ >= 1 ) , s3708[letters,space] )
+L456 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L462 val v11088 = v11086
+L469 val v11098 = v11087 ( v11088 , v11089 = v5243 , v11090 = v5250 , v11091 = None , v11096 = 1 )
+L476 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L477 assert ( v11105 == v11103 - 1 , s3709[letters,space,edge,quote] + s3710[letters,space] )
+L484 assert ( v11098 . m3781 . m2233 . exists ( _ >= 1 ) , s3708[letters,space] )
+L496 private def v11106 ( v169 : String ) : Seq [ Int ] = spark . table ( v169 ) . select ( "n183" ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m2 . m34
+L506 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L513 for ( ( v2665 , v11107 ) <- Seq ( 1 -> s3711[letters,space] , INT -> s3712[letters,space] ) )
+L520 val v1395 = v11106 ( v1000 ) . m1439 ( _ == 0 )
+L535 assert ( v11106 ( v1000 ) == v1395 , s3713[letters,space] )
+L546 val v216 = v11106 ( v1000 )
+L547 assert ( v216 == v1395 , s3714[letters,space,edge] + s3715[letters] )
+L559 v2416 ( v10883 ++ Seq ( v142 . m1490 . m71 -> "false" ) : _ * )
+L563 val v1395 = ( v11106 ( v1000 ) . m1439 ( _ == 0 ) : + INT ) . m34
+L568 val Seq ( v2765 ) = v11108 ( Seq ( ( ) => v11005 { sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) . collect ( ) } ) )
+L581 val v216 = v11106 ( v1000 )
+L582 assert ( v216 == v1395 , s3716[letters,space,edge,quote] + s3715[letters] )
+L595 val v11109 = v11106 ( v1000 )
+L599 val v11088 = v11086
+L608 v11087 ( v11088 , v11089 = v5240 , v11092 = Some ( v5245 ) , v11090 = v11110 , v11091 = Some ( true ) , v11093 = Some ( v778 [ v11111 ] ) , v11096 = 1 )
+L616 assert ( v11106 ( v1000 ) == v11109 )
+L626 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L639 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L640 assert ( v11105 == v11103 ++ ( INT v101 INT ) . m156 , s3717[letters,space,edge,quote] + s3710[letters,space] )
+L655 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L661 val v11088 = v11086
+L668 v11087 ( v11088 , v11089 = v5240 , v11092 = Some ( v5245 ) , v11090 = v11110 , v11091 = Some ( true ) , v11093 = Some ( v778 [ v11111 ] ) , v11096 = 1 )
+L677 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L678 assert ( v11105 == v11103 , s3718[letters,space,edge] + s3705[letters] )
+L691 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L697 val v11088 = v11086
+L704 v11087 ( v11088 , v11089 = v5240 , v11092 = Some ( v5245 ) , v11090 = v11110 , v11091 = Some ( true ) , v11093 = Some ( v778 [ v11111 ] ) , v11095 = 1 )
+L713 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L714 assert ( v11105 == v11103 , s3718[letters,space,edge] + s3705[letters] )
+L732 val v11088 = v11086
+L739 v11087 ( v11088 , v11089 = v5241 , v11092 = Some ( v5246 ) , v11090 = v11110 , v11091 = Some ( true ) , v11093 = Some ( v778 [ v11111 ] ) , v11096 = 1 )
+L763 val v11088 = v11086
+L770 v11087 ( v11088 , v11089 = v5241 , v11092 = Some ( v5246 ) , v11090 = v11112 , v11091 = Some ( false ) , v11093 = Some ( v778 [ v5262 ] ) , v11095 = 1 )
+L786 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L794 val v11088 = v11086
+L803 v11087 ( v11088 , v11089 = v5241 , v11092 = Some ( v5246 ) , v11090 = v11110 , v11091 = Some ( true ) , v11093 = Some ( v778 [ v11111 ] ) , v11095 = 1 , v11096 = 1 )
+L813 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L814 assert ( v11105 == v11103 , s3718[letters,space,edge] + s3705[letters] )
+L827 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L835 val v11088 = v11086
+L844 v11087 ( v11088 , v11089 = v5241 , v11092 = Some ( v5246 ) , v11090 = v11110 , v11091 = Some ( true ) , v11093 = Some ( v778 [ v11111 ] ) , v11095 = 1 , v11096 = 1 )
+L854 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L855 assert ( v11105 == v11103 , s3718[letters,space,edge] + s3705[letters] )
+L876 val v11088 = v11086
+L883 v11087 ( v11088 , v11089 = v5241 , v11092 = Some ( v5246 ) , v11090 = v11112 , v11091 = None , v11093 = Some ( v778 [ v5262 ] ) , v11094 = 1 , v11097 = Some ( false ) )
+L905 val v4142 = v11113 . m2557 ( spark . range ( 1 ) . selectExpr ( sql`cast ( INT AS INT ) AS n183` ) )
+L907 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` )
+L911 v11113 . m48 ( v4142 , v908 . m630 )
+L923 sql ( sql`UPDATE TEMPLATE SET n183 = INT WHERE n183 = 1` )
+L978 sql ( sql`UPDATE TEMPLATE SET n183 = INT WHERE n183 = 1` )
+L985 v718 ( spark . table ( v1000 ) , Seq ( Row ( INT ) , Row ( INT ) , Row ( INT ) ) )
+L1028 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L1036 val v11114 = ( ) => spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 in ( INT , TEMPLATE )` ) . collect ( )
+L1043 val v11088 = v11115
+L1044 v11086
+L1045 val Seq ( v2765 ) = v11108 ( Seq ( v11114 ) )
+L1054 val v11116 = v11117 . m3782 ( spark . sessionState . conf , v853 )
+L1058 v11116 . m3783 ( )
+L1071 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L1072 assert ( v11105 == v11103 - - Set ( INT , v11118 ) , s3719[letters,space,quote] )
+L1074 assert ( v11088 . m33 == INT , s3720[letters,space] )
+L1076 val Seq ( v11119 , v11120 ) = v11088
+L1114 val v11121 = Seq ( v11102 ( v90~2 ) , v11122 )
+L1160 val v7908 = v11108 ( v11121 )
+L1167 Seq ( INT , INT ) . foreach ( v136 => v11123 ( v1000 , v136 ) ( ) )
+L1175 Seq ( INT , INT ) . foreach ( v136 => v11123 ( v1000 , v136 ) ( ) )
+L1233 v7908 . foreach ( v2960 => v4657 . m2960 ( v2960 , v2950 . m1401 ) )
+L1243 v718 ( spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) , Seq ( 1 , INT , INT , INT , INT , INT , INT , INT ) . map ( v136 => Row ( v136 ) ) )
+L1249 Seq ( true , false ) . foreach {
+L1263 for ( ( v853 , v5259 , v11124 ) <- Seq ( ( "n3040" , v5257 . m2242 , false ) , ( "n4260" , v5257 . m2244 , true ) ) )
+L1275 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` ) . collect ( )
+L1278 val v11088 = v11086
+L1282 v11087 ( v11088 , v11089 = if ( v11124 ) v5240 else v5241 , v11092 = Some ( if ( v11124 ) v5245 else v5246 ) , v11090 = if ( v11124 ) v11125 else v11112 , v11091 = None , v11093 = if ( v11124 ) None else Some ( v778 [ v5262 ] ) , v11094 = 1 , v11097 = Some ( false ) )
+L1311 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L1312 assert ( ! v11105 . contains ( 1 ) && v11105 . contains ( INT ) && v11105 . contains ( INT ) , s3721[digits,letters,space] )
+L1328 val v11088 = v11086
+L1329 val Seq ( v2960 ) = v11108 ( Seq ( v11102 ( v90~2 ) ) )
+L1338 val v11116 = v11117 . m3782 ( spark . sessionState . conf , v853 )
+L1341 v11116 . m3783 ( )
+L1343 v90~2 . m50 ( ) . m48 ( Seq ( v3136 ( v11126 , INT , None ) ) , v908 . m630 )
+L1354 assert ( v11088 . map ( _ . m3772 ) == Seq . fill ( INT ) ( v11125 ) , s3722[letters,space] )
+L1385 val v11103 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L1390 val v11088 = v11086
+L1395 v11087 ( v11088 , v11089 = v5241 , v11092 = Some ( v5246 ) , v11090 = v11110 , v11091 = Some ( true ) , v11093 = Some ( v778 [ v11111 ] ) , v11096 = 1 )
+L1408 val v11105 = spark . sql ( sql`SELECT n183 FROM TEMPLATE` ) . collect ( ) . map ( _ . getInt ( 0 ) ) . m156
+L1409 assert ( v11105 == v11103 , s3718[letters,space,edge] + s3705[letters] )
+L1430 val v11088 = v11086
+L1435 v11087 ( v11088 , v11089 = v5241 , v11092 = Some ( v5246 ) , v11090 = v11112 , v11091 = Some ( false ) , v11093 = Some ( v778 [ v5262 ] ) , v11095 = 1 )
+L1461 private val v11127 : Seq [ ( String , String ) ] = Seq ( v142 . m3740 . m71 -> "true" , v142 . m2168 . m71 -> s950[digits] , v142 . m2170 . m71 -> s786[digits] )
+L1469 private def v11128 ( v90~2 : v90 , v365 : Long ) : Seq [ v2968 ] = v4831 . m2125 ( v10993 ( v90~2 , v365 ) . m18 ( v1918 ( s3723[letters,space] ) ) , v4830 . m2144 . m330~2 )
+L1475 v8390 ( v11127 : _ * )
+L1481 val v11129 = v11128 ( v90~2 , v90~2 . update ( ) . m65 )
+L1482 assert ( v11129 . m23 )
+L1487 val ( v2765 , v2767 ) = v11130 ( ( ) => { v10878 ( v1000 , v1659 = INT , v10899 = INT ) ; Array . empty } , ( ) => { v90~2 . m50 ( ) . m48 ( Seq ( v11131 ( INT ) ) , v908 . m630 ) Array . empty } )
+L1497 val v11132 = v11128 ( v90~2 , v8835 . m65 )
+L1498 assert ( v11132 . map ( _ . m76 ) . m156 . intersect ( v11129 . map ( _ . m76 ) . m156 ) . isEmpty , s3724[letters,space] )
+L1500 assert ( v11132 . forall ( _ . m76 . m20 ( s3725[letters] ) ) )
+L1501 assert ( v11132 . flatMap ( v4831 . m3784 ) . m27 == INT )
+L1510 v8390 ( v11127 : _ * )
+L1519 val v11133 = v11128 ( v90~2 , v90~2 . update ( ) . m65 )
+L1520 assert ( v11133 . m23 )
+L1528 val v11134 = v11128 ( v90~2 , v8835 . m65 )
+L1529 assert ( v11134 . map ( _ . m76 ) . m156 . intersect ( v11133 . map ( _ . m76 ) . m156 ) . isEmpty , s3726[letters,space,quote] )
+L1531 assert ( v11134 . forall ( _ . m76 . m20 ( s3725[letters] ) ) )
+L1532 assert ( v11134 . flatMap ( v4831 . m3784 ) . m27 == INT )
+L1552 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` ) . collect ( )
+L1559 val v11116 = v11117 . m3782 ( spark . sessionState . conf , v853 )
+L1561 val v11135 = new v2620 ( ( ) => { SparkSession . setActiveSession ( spark ) try { v90~2 . checkpoint ( v932 , v445 = None , v5256 = Some ( v5257 . m2242 ) ) } catch { case v185 : v752 => v11136 = v185 } } )
+L1572 v11135 . m3785 ( true )
+L1573 val v11088 = v11086
+L1575 v11135 . start ( )
+L1580 v11116 . m3783 ( )
+L1581 spark . sql ( sql`DELETE FROM TEMPLATE WHERE n183 = TEMPLATE` ) . collect ( )
+L1582 v11116 . m3786 ( )
+L1586 while ( v11116 . m3787 > 0 )
+L1593 v11135 . join ( INT )
+L1597 assert ( v11088 . m33 == v4642 , s3727[letters,space] )
+L1599 v11088 . foreach {
+L1599 v11098 =>
+L1600 v11087 ( Seq ( v11098 ) , v11089 = v5241 , v11092 = Some ( v5246 ) , v11090 = v11112 , v11091 = None , v11093 = Some ( v778 [ v5262 ] ) , v11094 = 1 , v11097 = Some ( false ) )
+L1610 assert ( ! v11135 . m3788 , s3728[letters,space] )

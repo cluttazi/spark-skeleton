@@ -1,0 +1,108 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.storage.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L30 import org.apache.spark.SparkConf
+L31 import org.apache.spark.sql.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER
+L40 protected override def v82 : SparkConf =
+L41 super . m45 . set ( "spark.OTHER.OTHER.OTHER" , v778 [ v10018 ] . m66 )
+L49 private def v3643 ( v613 : v91 , v1349 : Seq [ Long ] ) : Seq [ v278 ] =
+L50 v365 => v10019 ( v109 . m61 ( v613 , v365 ) )
+L53 private def v10020 ( v613 : v91 , v1349 : Seq [ Long ] , v519 : Long = INT ) : Seq [ v278 ] =
+L56 v36 => v10019 ( v109 . m63 ( v613 , v36 ) , v519 )
+L59 private def v10021 ( v613 : v91 , v1349 : Seq [ Long ] , v2995 : Int , v519 : Long = INT ) : Seq [ v278 ] =
+L65 v109 . m3275 ( v613 , v365 , v2995 ) . map ( v10019 ( _ , v519 ) )
+L69 private def v10022 ( v613 : v91 , v1349 : Seq [ Long ] ) : Seq [ v278 ] =
+L70 v365 => v10019 ( v109 . m1304 ( v613 , v365 ) )
+L74 private def v10023 ( v613 : v91 , v10024 : Seq [ Long ] ) : Seq [ v278 ] =
+L76 v10019 ( v109 . m3452 ( v613 , v132 , v132 + INT ) )
+L94 val v5 = v90 . m49 ( spark , v361 . m135 )
+L95 val v613 = v5 . m57
+L96 val v2393~2 = v5 . m60 . m212 [ v10018 ]
+L99 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 INT ) ++ v10020 ( v613 , Seq ( INT , INT , INT , INT ) ) )
+L104 assert ( v5 . m3640 ( ) . contains ( v2993 ( v365 = INT ) ) )
+L107 assert ( v2393~2 . m3641 == 1 )
+L108 assert ( v2393~2 . m3642 == INT )
+L109 v2393~2 . m3255 ( )
+L112 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 INT ) )
+L114 assert ( v5 . m3640 ( ) . isEmpty )
+L117 assert ( v2393~2 . m3641 == 1 )
+L118 assert ( v2393~2 . m3642 == INT )
+L119 v2393~2 . m3255 ( )
+L122 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 INT ) ++ v10020 ( v613 , Seq ( INT , INT , INT , INT ) ) ++ v10021 ( v613 , Seq ( INT , INT ) , v2995 = INT ) )
+L128 assert ( v5 . m3640 ( ) . contains ( v2993 ( v365 = INT , v1014~2 . m1418 , v2995 = Some ( INT ) ) ) )
+L132 assert ( v2393~2 . m3641 == 1 )
+L133 assert ( v2393~2 . m3642 == INT )
+L134 v2393~2 . m3255 ( )
+L140 val v5 = v90 . m49 ( spark , v361 . m135 )
+L141 val v613 = v5 . m57
+L142 val v2393~2 = v5 . m60 . m212 [ v10018 ]
+L143 v2393~2 . m3255 ( )
+L146 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 INT ) ++ v10020 ( v613 , Seq ( INT , INT , INT , INT ) ) )
+L151 assert ( v5 . m3640 ( Some ( v2993 ( v365 = INT ) ) ) . contains ( v2993 ( v365 = INT ) ) )
+L155 assert ( v2393~2 . m3641 == 1 )
+L156 assert ( v2393~2 . m3642 == INT + INT )
+L159 v2393~2 . m3255 ( )
+L163 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 INT ) ++ v10020 ( v613 , Seq ( INT , INT , INT , INT ) ) )
+L170 assert ( v5 . m3640 ( Some ( v10025 ) ) . contains ( v2993 ( v365 = INT ) ) )
+L173 assert ( v2393~2 . m3641 == 1 )
+L174 assert ( v2393~2 . m3642 == INT + INT )
+L177 v2393~2 . m3255 ( )
+L181 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 INT ) ++ v10020 ( v613 , Seq ( INT , INT ) ) )
+L186 assert ( v5 . m3640 ( INT ) . contains ( v2993 ( v365 = INT ) ) )
+L189 assert ( v2393~2 . m3641 == INT )
+L193 assert ( v2393~2 . m3642 == INT )
+L196 v2393~2 . m3255 ( )
+L204 val v5 = v90 . m49 ( spark , v361 . m135 )
+L205 val v613 = v5 . m57
+L206 val v2393~2 = v5 . m60 . m212 [ v10018 ]
+L207 v2393~2 . m3255 ( )
+L226 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 v10026 ) ++ v10020 ( v613 , Seq ( INT ) , v519 = INT ) ++ v10020 ( v613 , Seq ( INT ) , v519 = 0 ) )
+L231 assert ( v5 . m3640 ( v10027 ) . contains ( v2993 ( v365 = INT ) ) )
+L235 assert ( v2393~2 . m3641 == v10028 )
+L236 assert ( v2393~2 . m3642 === v10029 ( v10030 = 1 ) )
+L246 v2393~2 . m3255 ( )
+L251 val v10031 = v10021 ( v613 , Seq ( INT ) , v2995 = INT )
+L252 v517 . m3643 ( v10031 . head ) . copy ( v519 = 0 ) . m2108 + :
+L253 v10031 . m667
+L255 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 v10026 ) ++ v10021 ( v613 , Seq ( INT ) , v2995 = INT ) ++ v10032 )
+L261 assert ( v5 . m3640 ( v10027 ) . contains ( v2993 ( v365 = INT , v1014~2 . m1418 , v2995 = Some ( INT ) ) ) )
+L271 assert ( v2393~2 . m3641 == v10028 )
+L272 assert ( v2393~2 . m3642 === v10029 ( v10030 = INT ) )
+L274 v2393~2 . m3255 ( )
+L282 val v5 = v90 . m49 ( spark , v361 . m135 )
+L283 val v613 = v5 . m57
+L284 val v2393~2 = v5 . m60 . m212 [ v10018 ]
+L285 v2393~2 . m3255 ( )
+L304 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 v10026 ) ++ v10021 ( v613 , Seq ( INT ) , v2995 = INT , v519 = INT ) ++ v10021 ( v613 , Seq ( INT ) , v2995 = INT , v519 = INT ) . take ( INT ) )
+L309 assert ( v5 . m3640 ( v10027 ) . contains ( v2993 ( INT , v1014~2 . m1418 , v2995 = Some ( INT ) ) ) )
+L313 assert ( v2393~2 . m3641 == v10028 )
+L314 assert ( v2393~2 . m3642 === v10029 ( v10033 = INT , v10034 = INT ) )
+L324 v2393~2 . m3255 ( )
+L332 val v5 = v90 . m49 ( spark , v361 . m135 )
+L333 val v613 = v5 . m57
+L334 val v2393~2 = v5 . m60 . m212 [ v10018 ]
+L335 v2393~2 . m3255 ( )
+L339 case s2446[letters] => v10022 ( v613 , 0 v101 INT )
+L340 case s2736[letters] => v10023 ( v613 , 0 v101 INT )
+L342 v2393~2 . m3639 = Some ( v10035 ++ v3643 ( v613 , INT v101 INT ) ++ v10020 ( v613 , Seq ( INT ) ) )
+L347 assert ( v5 . m3640 ( INT ) . contains ( v2993 ( v365 = INT ) ) )
+L353 assert ( v2393~2 . m3641 == INT )
+L356 assert ( v2393~2 . m3642 == INT )
+L362 assert ( v5 . m3640 ( INT ) . contains ( v2993 ( v365 = INT ) ) )
+L367 v2393~2 . m3255 ( )
+L373 val v5 = v90 . m49 ( spark , v361 . m135 )
+L374 val v613 = v5 . m57
+L375 val v2393~2 = v5 . m60 . m212 [ v10018 ]
+L376 v2393~2 . m3255 ( )
+L378 v2393~2 . m3639 = Some ( v3643 ( v613 , 0 v101 INT ) ++ v10020 ( v613 , Seq ( INT , INT , INT , INT ) ) )
+L383 assert ( v5 . m3640 ( Some ( v2993 . m1044 ) ) . contains ( v2993 ( v365 = INT ) ) )
+L390 assert ( v2393~2 . m3641 == 1 )
+L391 assert ( v2393~2 . m3642 == INT + INT )
+L392 v2393~2 . m3255 ( )
+L401 class v10018 ( v82 : SparkConf , v451 : v149 ) extends v7807 ( v82 , v451 )

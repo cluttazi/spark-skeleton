@@ -1,0 +1,28 @@
+language java
+L25 import io.delta.tables.DeltaTable
+L30 import org.apache.spark.sql.*
+L31 import org.apache.spark.util.OTHER
+L35 private v2383 SparkSession spark
+L40 spark = v7916 ( )
+L46 if ( spark != null )
+L47 spark . stop ( )
+L48 spark = null
+L54 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L57 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L58 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L60 v1285 . delete ( )
+L63 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L68 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L71 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L72 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L74 v1285 . delete ( sql`n1171 = 1 OR n1171 = INT` )
+L78 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L83 Dataset < Row > v2169 = v7925 ( v1123 . m553 ( v7926 ( 1 , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) , v7926 ( INT , INT ) ) , "n1171" , "n1142" )
+L86 v2169 . write ( ) . format ( "delta" ) . save ( v7927 )
+L87 DeltaTable v1285 = DeltaTable . forPath ( spark , v7927 )
+L89 v1285 . delete ( functions . expr ( sql`n1171 = 1 OR n1171 = INT` ) )
+L93 v7920 $ . m1198 $ . m1129 ( v1285 . toDF ( ) , v1224 )
+L96 private Dataset < Row > v7925 ( List < v7926~2 < v264 , v264 > > v63 , String v7928 , String v7929 )
+L99 return spark . createDataset ( v63 , v4783 ) . toDF ( v7928 , v7929 )
+L102 private Dataset < Row > v7925 ( List < v7926~2 < v264 , v264 > > v63 )
+L104 return spark . createDataset ( v63 , v4783 ) . toDF ( )

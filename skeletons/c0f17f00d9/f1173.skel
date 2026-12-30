@@ -1,0 +1,8 @@
+language scala
+L20 import org.apache.spark.sql.delta.catalog.OTHER
+L21 import io.delta.sql.OTHER
+L23 import org.apache.spark.SparkConf
+L24 import org.apache.spark.sql.OTHER
+L25 import org.apache.spark.sql.internal.{OTHER,OTHER}
+L32 override protected def v82 : SparkConf =
+L33 super . m45 . set ( v8018 . m3974 . m71 , v778 [ v12527 ] . m66 ) . set ( v777 . m380 . m71 , v778 [ v779 ] . m66 )

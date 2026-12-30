@@ -1,0 +1,26 @@
+language PY
+L17 import SparkSession
+L19 v169 = "n1136"
+L24 spark = SparkSession.builder.appName("n1137").master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").getOrCreate()
+L32 spark.sql((sql`DROP TABLE IF EXISTS` + v169))
+L33 spark.sql(sql`DROP TABLE IF EXISTS n1134`)
+L35 try:
+L38   spark.sql((sql`CREATE TABLE % n18 ( n183 LONG ) USING DELTA` % v169))
+L39   spark.sql((sql`INSERT INTO % n18 n1110 0 , 1 , INT , INT , INT` % v169))
+L43   spark.sql((sql`SELECT * FROM % n18` % v169)).show()
+L47   spark.sql(sql`CREATE TABLE n1134 ( n183 LONG ) USING PARQUET`)
+L48   spark.sql(sql`INSERT INTO n1134 n1110 INT , INT , INT , INT`)
+L50   spark.sql(sql`MERGE INTO { 0 } USING n1134 ON { 0 } . n183 = n1134 . n183 WHEN MATCHED THEN UPDATE SET { 0 } . n183 = n1134 . n183 WHEN NOT MATCHED THEN INSERT *`.format(v169))
+L57   spark.sql((sql`SELECT * FROM % n18` % v169)).show()
+L61   spark.sql((sql`INSERT OVERWRITE % n18 SELECT * FROM ( n1110 INT , INT , INT , INT , INT ) n184 ( n183 )` % v169))
+L62   spark.sql((sql`SELECT * FROM % n18` % v169)).show()
+L66   spark.sql(sql`UPDATE { 0 } SET n183 = ( n183 + INT ) WHERE ( n183 % INT == 0 )`.format(v169))
+L67   spark.sql((sql`SELECT * FROM % n18` % v169)).show()
+L71   spark.sql(sql`DELETE FROM { 0 } WHERE ( n183 % INT == 0 )`.format(v169))
+L72   spark.sql((sql`SELECT * FROM % n18` % v169)).show()
+L76   v9 = spark.read.format("delta").option("versionAsOf", 0).table(v169)
+L77   v9.show()
+L81 finally:
+L81   spark.sql((sql`DROP TABLE` + v169))
+L82   spark.sql(sql`DROP TABLE IF EXISTS n1134`)
+L83   spark.stop()

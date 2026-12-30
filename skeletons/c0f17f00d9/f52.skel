@@ -1,0 +1,7 @@
+language java
+L22 import org.apache.spark.sql.SparkSession
+L26 public v338 ( SparkSession spark , v323 v324 , String v325 )
+L27 super ( spark , v324 , v325 )
+L35 v339 . m142 ( sql`CREATE n1201 TABLE n1202 ( \ n220~2` + s674[letters,space,backslash] + s675[letters,space,backslash] + sql`) WITH ( \ n220~2` + sql`"n1203" = "n1204" , \ n220~2` + sql`s676[letters] = s677[digits] , \ n220~2` + sql`"n1205.n183.n1206" = "n1207" , \ n220~2` + sql`"n1205.n183.n1208" = s663[digits] , \ n220~2` + sql`"n1205.n183.n1209" = '` + v340 + s678[letters,quote,backslash] + s679[] )
+L49 v339 . m142 ( String . format ( sql`CREATE n301~2 n1210 WITH ( \ n220~2` + sql`"n1211" = "n1177" , \ n220~2` + sql`"n1212" = s651[letters,percent] , \ n220~2` + sql`"n1213" = s651[letters,percent] \ n220~2` + s679[] , v324 . m10 ( ) , v325 ) )
+L58 v339 . m142 ( sql`INSERT INTO n1210 . n1214 . n1215 SELECT n183 , n1104 FROM n1202` ) . await ( )

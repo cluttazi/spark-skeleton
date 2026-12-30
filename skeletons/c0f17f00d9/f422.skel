@@ -1,0 +1,12 @@
+language scala
+L23 import org.apache.spark.sql.delta.schema.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.AnalysisException
+L28 import org.apache.spark.sql.OTHER.OTHER.star
+L29 import org.apache.spark.sql.OTHER.expressions.OTHER
+L30 import org.apache.spark.sql.OTHER.expressions.OTHER
+L31 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L32 import org.apache.spark.sql.internal.OTHER
+L33 import org.apache.spark.sql.types.{AtomicType,StructField,StructType}
+L157 case DeltaTable ( v745 ) if v2355~2 . m934 ( v745 . m360 , v745 . m53 ) =>

@@ -1,0 +1,20 @@
+language scala
+L22 import org.apache.spark.sql.delta.uniform.OTHER
+L29 import org.apache.spark.SparkConf
+L30 import org.apache.spark.sql.{DataFrame,Row}
+L31 import org.apache.spark.sql.OTHER.OTHER
+L32 import org.apache.spark.sql.functions.col
+L33 import org.apache.spark.sql.types.StructType
+L36 implicit class v837 ( v831 : v831~2 )
+L39 v838 ( v831 . getField ( v800 . m19 ) , v800 . ` type ` )
+L81 protected def v839 ( v840 : String , v841 : String , v88 : StructType ) : DataFrame =
+L84 val v536~2 = new v536 ( spark . sessionState . m197 ( ) )
+L86 val v842 = v536~2 . load ( v840 )
+L88 val v51 = v843 . read ( v842 ) . build ( ) . m168 . m118
+L94 val v844 = v51 . head . getField ( v841 ) match
+L95 case _ : v264 => v51 . sortBy ( _ . getField ( v841 ) . m212 [ v264 ] )
+L96 case _ : java . m187 . Long => v51 . sortBy ( _ . getField ( v841 ) . m212 [ java . m187 . Long ] )
+L97 case _ : BigDecimal => v51 . sortBy ( _ . getField ( v841 ) . m212 [ BigDecimal ] )
+L98 case _ : String => v51 . sortBy ( _ . getField ( v841 ) . m212 [ String ] )
+L102 spark . createDataFrame ( v844 . map ( _ . m406 ( v842 . schema ( ) . m407 ( ) ) ) . m166 , v88 )
+L115 v718 ( v839 ( v840 , v841 , v88 ) . select ( v845 : _ * ) , v846 )

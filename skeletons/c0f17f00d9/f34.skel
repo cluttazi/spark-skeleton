@@ -1,0 +1,21 @@
+language scala
+L19 import org.apache.spark.sql.SparkSession
+L20 import io.delta.tables.star
+L22 import org.apache.spark.sql.functions.star
+L29 val spark = SparkSession . builder ( ) . appName ( "n1170" ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )
+L41 spark . sql ( sql`DROP TABLE IF EXISTS n1134` )
+L46 spark . sql ( sql`CREATE TABLE delta . `n9` ( n183 LONG ) USING DELTA` )
+L47 spark . sql ( sql`INSERT INTO delta . `n9` n1110 0 , 1 , INT , INT , INT` )
+L51 spark . sql ( sql`SELECT * FROM delta . `n9`` ) . show ( )
+L55 spark . sql ( sql`CREATE TABLE n1134 ( n183 LONG ) USING PARQUET` )
+L56 spark . sql ( sql`INSERT INTO n1134 n1110 INT , INT , INT , INT` )
+L58 spark . sql ( sql`MERGE INTO delta . `n9` n1140 USING n1134 ON n1140 . n183 = n1134 . n183 WHEN MATCHED THEN UPDATE SET n1140 . n183 = n1134 . n183 WHEN NOT MATCHED THEN INSERT *` )
+L65 spark . sql ( sql`SELECT * FROM delta . `n9`` ) . show ( )
+L69 spark . sql ( sql`INSERT OVERWRITE delta . `n9` n1110 INT , INT , INT , INT , INT` )
+L70 spark . sql ( sql`SELECT * FROM delta . `n9`` ) . show ( )
+L74 spark . sql ( sql`UPDATE delta . `n9` SET n183 = ( n183 + INT ) WHERE ( n183 % INT == 0 )` )
+L75 spark . sql ( sql`SELECT * FROM delta . `n9`` ) . show ( )
+L78 spark . sql ( sql`DELETE FROM delta . `n9` WHERE ( n183 % INT == 0 )` )
+L79 spark . sql ( sql`SELECT * FROM delta . `n9`` ) . show ( )
+L82 spark . sql ( sql`DROP TABLE IF EXISTS n1134` )
+L83 spark . stop ( )

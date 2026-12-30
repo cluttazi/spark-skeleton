@@ -1,0 +1,35 @@
+language java
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.expressions.OTHER
+L29 import org.apache.spark.sql.OTHER.expressions.OTHER
+L30 import org.apache.spark.sql.OTHER.write.OTHER
+L31 import org.apache.spark.sql.delta.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L34 import org.apache.spark.sql.types.DataTypes
+L35 import org.apache.spark.sql.types.StructField
+L36 import org.apache.spark.sql.types.StructType
+L37 import org.apache.spark.sql.util.OTHER
+L54 v13503 v882 = v13481 ( v91~2 , v2388 . empty ( ) )
+L56 v1105 ( v882 . m1232 ( ) instanceof v13480 )
+L62 v13503 v882 = v13481 ( v91~2 , v2388 . empty ( ) )
+L64 v1105 ( v882 . m1220 ( ) instanceof v13512 )
+L75 v13503 v882 = v13481 ( v91~2 , v1729 )
+L76 v2428 ( v964 . class , v882 : : v13536 , s5375[letters,space,edge] + v1666 )
+L86 v13503 v882 = v13481 ( v91~2 , v2388 . empty ( ) )
+L89 v13035 ( v13537 . class , v882 . m4265 ( ) )
+L90 v332 ( 0 , v882 . m4266 ( ) . m24 )
+L99 spark . sql ( String . format ( sql`CREATE TABLE n5431 % n191 ( n183 INT , n1104 STRING ) USING DELTA` + sql`PARTITIONED BY ( n1104 ) n1148 s651[letters,percent]` , v480 . m1226 ( ) , v91~2 ) )
+L110 v2587 v13502 = v13477 . m4246 ( spark , v91~2 )
+L111 v13503 v882 = new v13503 ( v1374 , spark . sessionState ( ) . m197 ( ) , v91~2 , v13477 . m4245 ( v13502 ) , v261 . empty ( ) , v13502 , v765 , v494 , v13477 . m4250 ( v13511 , v2388 . empty ( ) ) , false )
+L124 v13035 ( v13537 . class , v882 . m4265 ( ) )
+L125 v13538 [ ] v2242~2 = v882 . m4266 ( )
+L136 spark . sql ( String . format ( sql`CREATE TABLE n5432 % n191 ( n183 INT , n1615 STRING , n1616 INT ) USING DELTA` + sql`PARTITIONED BY ( n1616 , n1615 ) n1148 s651[letters,percent]` , v480 . m1226 ( ) , v91~2 ) )
+L157 v2587 v13502 = v13477 . m4246 ( spark , v91~2 )
+L158 v13503 v882 = new v13503 ( v1374 , spark . sessionState ( ) . m197 ( ) , v91~2 , v13477 . m4245 ( v13502 ) , v261 . empty ( ) , v13502 , v765 , v494 , v13477 . m4250 ( v13231 , v2388 . empty ( ) ) , false )
+L171 v13035 ( v13537 . class , v882 . m4265 ( ) )
+L172 v13538 [ ] v2242~2 = v882 . m4266 ( )
+L182 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v169 , v91~2 ) )
+L189 v2587 v2581 = v13477 . m4246 ( spark , v91~2 )
+L190 v532 v532~2 = v13477 . m4245 ( v2581 )
+L192 return new v13503 ( v1374 , spark . sessionState ( ) . m197 ( ) , v91~2 , v532~2 , v261 . empty ( ) , v2581 , v13511 , new StructType ( ) , v73 , false )

@@ -1,0 +1,57 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.schema.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.{AnalysisException,Dataset,SparkSession}
+L31 import org.apache.spark.sql.OTHER.catalog.OTHER
+L32 import org.apache.spark.sql.OTHER.expressions.OTHER
+L33 import org.apache.spark.sql.OTHER.catalog.Table
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.internal.OTHER
+L36 import org.apache.spark.sql.types.{StringType,StructType}
+L37 import org.apache.spark.util.{OTHER,OTHER}
+L58 def v6616 ( spark : SparkSession , v2331 : String , v446 : Option [ v446~2 ] , v494 : Option [ StructType ] ) : v533 =
+L63 val v6617 = v6618 ( spark , new v91 ( v2331 ) ) . m10
+L64 new v6619 ( spark , v6617 , v446 , v494 )
+L77 def v6620 ( spark : SparkSession , v2331 : String , v3362 : Option [ v532 ] , v760 : Boolean = true ) : v533 =
+L83 val v6621 = v760 && spark . sessionState . conf . getConf ( v142 . m374 )
+L86 val v5598 = v6618 ( spark , new v91 ( v2331 ) ) . m10
+L87 val v6622 = v1126 . m1351 ( v778 [ SparkSession ] , v778 [ String ] , v778 [ Option [ v532 ] ] , java . m187 . Boolean . m2144~2 )
+L90 v6622 . m148 ( spark , v5598 , v3362 , java . m187 . Boolean . m92 ( v6621 ) )
+L95 throw v1155 . m1995 ( spark . sparkContext . m1996 , v14 )
+L131 def v6618 ( spark : SparkSession , v91~2 : v91 ) : v91 =
+L133 val v5623 = spark . sessionState . m197 ( )
+L135 val v102 = v91~2 . m55 ( v5623 )
+L136 val v6623 = v102 . m1315 ( v91~2 )
+L137 if ( ! v102 . exists ( v6623 ) )
+L138 throw v1155 . m2792 ( v6623 . m10 )
+L140 v6623
+L154 def v6624 ( v770 : v498 , v534 : v91 , v102 : v2168 , v2 : v777 , v494 : Option [ StructType ] , v6625 : Boolean = false ) : v94 =
+L174 val v3386 = v2 . m376
+L192 val v6626 = Option ( v2 . m1207 )
+L194 if ( ! v2 . getConf ( v142 . m2793 ) )
+L196 if ( v251~2 . eval ( ) != null && v729~2 ( v251~2 , v800 . m211 , v6626 , v6627 = false ) . eval ( ) == null )
+L198 val v6628 = v729~2 ( v251~2 , StringType , v6626 , v6627 = false ) . eval ( )
+L199 val v6629 = Option ( v6628 ) . map ( _ . m10 ) . m1671
+L200 throw v1155 . m2794 ( v6629 , v800 . m211 )
+L205 val v704 = v1328 . m2795 . map ( v4775 . m2093 ( _ , v6626 ) )
+L210 if ( ! v3386 ( v217 , v1261 ) )
+L215 v6630 . zip ( v704 ) . m15
+L226 val v3488 = v1998 . m2658 ( v102 , v534 , v91~2 )
+L227 assert ( ! v3488 . m1309 , s1634[letters,space] )
+L229 v3488 . m58 . m10
+L231 v102 . m1315 ( v91~2 ) . m58 . m10
+L265 def v6631 ( spark : SparkSession , v6632 : String , v6331 : Seq [ String ] , v5597 : v3072 ) : Dataset [ v517 ] =
+L271 import org.apache.spark.sql.delta.implicits.star
+L273 val v2 = spark . sparkContext . broadcast ( v5597 )
+L274 val v6245 = spark . sessionState . conf . m2647
+L276 val v200 = spark . sparkContext . parallelize ( v6331 , math . min ( v6245 , v6331 . m24 ) ) . mapPartitions {
+L279 v1998 . m2796 ( v2 . m724 . m724 , Seq ( v361 ) , v6633 = false ) . filter ( ! _ . m2660 )
+L284 spark . createDataset ( v200 )
+L296 def v6634 ( spark : SparkSession , v494 : StructType , v6635 : Dataset [ v498 ] ) : StructType =
+L300 import org.apache.spark.sql.delta.implicits.star
+L303 v6635 . mapPartitions {
+L327 v551 . m248 ( v539 , StructType ( v494 . m120 . m2 ) , spark . sessionState . conf . m249 ) . m3

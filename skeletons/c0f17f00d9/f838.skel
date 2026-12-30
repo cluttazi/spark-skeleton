@@ -1,0 +1,18 @@
+language scala
+L20 import org.apache.spark.sql.{Encoder,OTHER,Row}
+L21 import org.apache.spark.sql.expressions.UserDefinedFunction
+L22 import org.apache.spark.sql.functions.star
+L23 import org.apache.spark.sql.OTHER.OTHER
+L29 private def v9673 ( v1000 : String , v9674 : => Unit ) : Unit =
+L38 private def v9673 ( v1000 : String , v3904 : => UserDefinedFunction , v217 : Any ) : Unit =
+L42 v9673 ( v1000 , v718 ( Seq ( "n510" ) . toDF . select ( v3904 ( ) ) , Row ( v217 ) ) )
+L48 private def v9673 [ v185~2 : Encoder ] ( v1000 : String , v3904 : => UserDefinedFunction , v1212 : v185~2 , v217 : Any ) : Unit =
+L53 v9673 ( v1000 , v718 ( Seq ( v1212 ) . toDF . select ( v3904 ( col ( "n1142" ) ) ) , Row ( v217 ) ) )
+L59 private def v9673 [ v8647~2 : Encoder , v8648~2 : Encoder ] ( v1000 : String , v3904 : => UserDefinedFunction , v9675 : v8647~2 , v9676 : v8648~2 , v217 : Any ) : Unit =
+L65 v9673 ( v1000 , { val v9 = Seq ( v9675 ) . toDF ( "n2479" ) . withColumn ( "n1688" , lit ( v9676 ) . as [ v8648~2 ] ) . select ( v3904 ( col ( "n2479" ) , col ( "n1688" ) ) ) v718 ( v9 , Row ( v217 ) ) } )
+L77 v9673 ( v1000 = "n3832" , v3904 = v4146 . m3165 ( v6 => v6 ) , v1212 = "n510" , v217 = "n510" )
+L82 v9673 ( v1000 = "n3833" , v3904 = v4146 . m3610 ( v6 => v6 . m35 ) , v1212 = s690[digits] , v217 = INT )
+L87 v9673 ( v1000 = "n3834" , v3904 = v4146 . m3611 ( ( v6 , v9677 ) => 1 ) , v9675 = "n510" , v9676 = true , v217 = 1 )
+L93 v9673 ( v1000 = "n1494" , v3904 = v4146 . boolean ( ( ) => true ) , v217 = true )
+L94 v9673 ( v1000 = "n3835" , v3904 = v4146 . m3612 ( v6 => v6 . m10 ) , v1212 = Map ( "n510" -> "n1687" ) , v217 = s2597[letters,space] )
+L99 v9673 ( v1000 = "n3836" , v3904 = v4146 . m1854 ( v6 => v6 . isEmpty ) , v1212 = Map ( "n510" -> "n1687" ) , v217 = false )

@@ -1,0 +1,44 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L20 import org.apache.spark.sql.delta.star
+L21 import org.apache.spark.sql.delta.OTHER.star
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.optimize.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.stats.OTHER
+L29 import org.apache.spark.internal.OTHER
+L30 import org.apache.spark.sql.SparkSession
+L31 import org.apache.spark.sql.OTHER.catalog.OTHER
+L32 import org.apache.spark.sql.OTHER.expressions.OTHER
+L33 import org.apache.spark.sql.internal.OTHER
+L60 def v6971 ( v2 : v777 , v122 : Metadata ) : Option [ v6972 ] =
+L62 val v6973 = v2 . getConf ( v142 . m442 ) . map ( v6972 ( _ ) )
+L64 if ( v6973 . m23 ) return v6973 . m26
+L86 private [ v6974 ] def v6975 ( v6976 : Option [ v6972 ] , spark : SparkSession , v84 : v677 ) : Boolean =
+L91 if ( v6976 . isEmpty ) return true
+L96 ! v6977 . m2916 ( spark , v84 )
+L100 override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit =
+L110 val v2 = spark . sessionState . conf
+L111 val v6976 = v6971 ( v2 , v84 . m2917 . m53 )
+L114 if ( v6975 ( v6976 , spark , v84 ) ) return
+L115 v6978 ( spark , v84 , v6979 , v6039 = None )
+L126 private [ v691 ] def v6978 ( spark : SparkSession , v84 : v677 , v652 : String , v6039 : Option [ Double ] ) : Seq [ v2332 ] =
+L133 val v6980 = v6977 . m2918 ( spark , v84 , v652 , v6039 )
+L138 if ( v6980 . m2919 )
+L140 val v1688 = v6981 . m2920 ( spark , v84 . m194 , v84 . m1212 , v6980 . m2921 , v652 , v6039 )
+L149 val v6982 = v4154 . m955~2 ( spark )
+L154 v6982 . m2922 ( v918 , v6980 . m2923 )
+L158 v1688
+L168 if ( v6977 . m2924 ( spark ) )
+L169 v6983 . m2925 ( v918 , v6980 . m2923 )
+L187 private [ v691 ] def v6984 ( spark : SparkSession , v90~2 : v90 , v446 : Option [ v446~2 ] , v5541 : Seq [ v855 ] = v96 , v652 : String = v6979 , v6039 : Option [ Double ] = None )
+L195 val v6038 = spark . conf . get ( v142 . m2926 )
+L196 val v6985 = Some ( spark . conf . get ( v142 . m1861 ) . m18 ( v6038 / INT ) )
+L198 val v6986 = Some ( v6038 )
+L200 val v6036 = v2893 ( v4407 = None , v6985 , v6986 , v6039 = v6039 )
+L206 val v138 = new v6033 ( spark , v90~2 . update ( v445 = v446 ) , v446 , v5541 , v6034 = Seq ( ) , v6035 = true , v6036 ) . optimize ( )
+L216 val v1688 = v138 . map ( _ . getAs [ v2332 ] ( 1 ) )
+L217 v447 ( v90~2 , s1646[letters] , v63 = v1688 . head )
+L218 v1688

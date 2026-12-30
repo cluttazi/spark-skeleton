@@ -1,0 +1,93 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.expressions.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.schema.star
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.stats.{
+L39 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.util.OTHER
+L41 import org.apache.spark.sql.delta.util.OTHER
+L42 import org.apache.spark.sql.util.OTHER.star
+L45 import org.apache.spark.sql.{Column,DataFrame,Dataset,SparkSession}
+L46 import org.apache.spark.sql.OTHER.expressions.star
+L47 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L48 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L49 import org.apache.spark.sql.OTHER.catalog.star
+L50 import org.apache.spark.sql.OTHER.star
+L51 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L52 import org.apache.spark.sql.functions.{col,to_json}
+L53 import org.apache.spark.sql.internal.OTHER
+L54 import org.apache.spark.sql.types.{StringType,StructField,StructType}
+L55 import org.apache.spark.util.OTHER
+L66 private [ v691 ] val v6931 = v6005 . m2898 ( spark . sessionState . conf )
+L79 new v6932 ( "n1109~2" , v6933 . m10 , v6934 , v6931 )
+L103 protected def v6935 ( v90~2 : v90 , v1729 : Option [ v1742 ] , v63 : DataFrame ) : ( v2718 , Seq [ v714~2 ] , Seq [ v3221 ] , Set [ String ] ) =
+L107 val ( v6936 , v1925 , v2788~2 , v3970 ) = v6937 ( v90~2 , v1729 , v63 )
+L110 ( v6936 . queryExecution , v1925 , v2788~2 , v3970 )
+L124 protected def v6937 ( v90~2 : v90 , v1729 : Option [ v1742 ] , v63 : DataFrame ) : ( DataFrame , Seq [ v714~2 ] , Seq [ v3221 ] , Set [ String ] ) =
+L128 val v6938 = v608 . m2899 ( v90~2 , v122 . schema , v63 )
+L133 v288~2 . m2900 ( v6938 , v122 , v121~2 , v90~2 . m1245 )
+L136 val v3220 = v1729 . m296 && v1729 . m26 . m1006 . contains ( v3589 . m2411 )
+L138 val v6939 = v3589 . m2901 ( v121~2 , v122 , v3220 )
+L140 val ( v6358 , v6940 , v3970 ) = if ( v6939 )
+L142 v3589 . m2902 ( v90~2 , v121~2 , v63 . queryExecution , v122 . schema , v6938 , v3220 )
+L152 ( v6938 , v96 , Set [ String ] ( ) )
+L159 else if ( v6939 )
+L162 assert ( v6938 == v6358 , s1645[letters,space] )
+L165 v6938
+L170 v6941 ( v122 . m272 , v6942 , v6942 . m24 < v63 . schema . m33 )
+L220 protected def v6943 ( v1556 : v2650 , v1292 : Seq [ v714~2 ] , v2788~2 : Seq [ v3221 ] ) : v2650 =
+L224 if ( ! spark . conf . get ( v142 . m2903 ) )
+L232 if ( v2788~2 . isEmpty ) return v1556
+L239 v2197~2 ( org . apache . spark . sql . m609 . m359 . m2904 ( v1088 ) , v1088 . m19 ) ( )
+L245 def v6003 ( v63 : Dataset [ _ ] , v6615 : Seq [ v3221 ] ) : Seq [ v699 ] =
+L248 v6003 ( v63 , None , v6615 )
+L251 def v6003 ( v63 : Dataset [ _ ] , v2827 : Option [ v1742 ] ) : Seq [ v699 ] =
+L254 v6003 ( v63 , v2827 , v96 )
+L257 def v6003 ( v63 : Dataset [ _ ] ) : Seq [ v699 ] =
+L258 v6003 ( v63 , v96 )
+L261 def v6003 ( v63 : Dataset [ _ ] , v1742~2 : Option [ v1742 ] , v6615 : Seq [ v3221 ] ) : Seq [ v699 ] =
+L265 v6003 ( v63 , v1742~2 , v6082 = false , v6615 )
+L272 protected def v6944 ( v6614 : Dataset [ _ ] ) : ( DataFrame , StructType ) =
+L278 if ( v1820 . m1870 ( v122 , spark ) && v6614 . schema . fieldNames . contains ( v1820 . m2683 ) )
+L280 val v6945 = v6614 . withColumn ( v1820 . m2905 , col ( v1820 . m2683 ) . isNotNull )
+L284 ( v6945 , v494 )
+L286 ( v6614 . toDF ( ) , v122 . m1851 )
+L331 val v3973 = v2317 . m1158 ( spark , v3898 ( v3969 ) ) . select ( v4948 ( Column ( v6946 ( v6947 . m2439 . m1362 ) ) , v6947 . m274 ) ) . queryExecution . m367
+L339 val v3975 = v3973 . m1328 . head . m1250
+L341 v3973 . m359 . head -> v3975
+L346 protected def v6948 ( v1925 : Seq [ v714~2 ] , v6933 : v91 , v494 : StructType , v63 : DataFrame ) : ( Option [ v6949 ] , Option [ v1474 ] ) =
+L353 val v760 = ( spark . sessionState . conf . getConf ( v142 . m2906 ) )
+L357 if ( v760 )
+L368 if ( spark . sessionState . conf . getConf ( v6950 ) )
+L376 override val spark : SparkSession = v63 . sparkSession
+L379 override def v4898 : Int = v4899 . m2151 ( spark , v122 )
+L406 def v6003 ( v6614 : Dataset [ _ ] , v2827 : Option [ v1742 ] , v6082 : Boolean , v6615 : Seq [ v3221 ] ) : Seq [ v699 ] =
+L413 val spark = v6614 . sparkSession
+L414 val ( v63 , v494 ) = v6944 ( v6614 )
+L417 val ( v2718~2 , v1925 , v6940 , v6951 ) = v6935 ( v90~2 , v2827 , v63 )
+L432 val ( v6952 , _ ) = v6948 ( v1925 , v6933 , v494 , v63 )
+L436 val v2788~2 = v2788 . getAll ( v122 , spark ) ++ v6940 ++ v6615
+L438 v2788 . m2460 ( spark , v2788~2 , v90~2 , v122 . schema )
+L440 val v6953 = v4079 . m2907 ( spark , v90~2 . m56 ( ) , v6933 , v122 . schema , v3969 , v6954 )
+L455 val v6876 = v6943 ( v2718~2 . m1237 , v1570 , v2788~2 )
+L457 val v6955 = v6764 ( spark , v6876 , v2788~2 )
+L460 val v6956 = if ( ! v6082 && v6957 ( v2827 , spark . sessionState . conf ) )
+L462 v6958 ( v6955 , v122 . m281 , v90~2 )
+L464 v6955
+L469 if ( spark . conf . get ( v142 . m1858 ) )
+L473 v6906 ( spark , v6959 . m2908 )
+L483 val v6960 = ( v2827 match { case None => Map . empty [ String , String ] case Some ( v2827 ) => v2827 . m1006 . m42 { v140 => v140 . m560 ( v1742 . m2791 ) || v140 . m560 ( v1742 . m2909 ) || v140 . m560 ( v1742 . m2910 ) || v140 . m560 ( v1742 . m2911 ) } . m15 } ) + ( v1742 . m2912 -> v6961 . m10 )
+L493 val v1729 = v6960 ++ v6962 . m2913 ( v489 . m1844 . m239 ( v122 ) ) ++ v6963 . m2914 ( spark = spark , v6964 = v6960 , v672~2 = v122 . m1193 )
+L502 v6965 . write ( v345 = spark , v1556 = v6956 , v1842 = v90~2 . m1000 ( v121~2 , v122 ) , v6848 = v6848 , v6850 = v6850 , v451 = spark . sessionState . m1314 ( v122 . m1193 ++ v90~2 . m1006 ) , v2260 = v1570 , v1841 = None , v6851 = v6952 . m2 ++ v6851 ++ v6953 . m2 , v1729 = v1729 )
+L568 v6953 . m1715 {
+L589 private [ v691 ] def v6931 ( v2 : v777 ) : Option [ String ] = if ( v2 . getConf ( v142 . m2915 ) ) Some ( "n1140" ) else None

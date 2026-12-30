@@ -1,0 +1,11 @@
+language scala
+L22 import org.apache.spark.sql.OTHER
+L23 import org.apache.spark.sql.OTHER.star
+L24 import org.apache.spark.sql.OTHER.OTHER
+L25 import org.apache.spark.sql.types.{IntegerType,LongType,StringType,StructField,StructType}
+L48 spark . conf . set ( "spark.sql.catalog.OTHER" , "n1162.n1163.n1164.n1165.n1293" )
+L49 spark . conf . set ( "spark.sql.catalog.OTHER.type" , "n1410" )
+L50 spark . conf . set ( "spark.sql.catalog.OTHER.OTHER" , v213 )
+L103 val v472 = spark . sql ( sql`SELECT n11 , n1411 FROM TEMPLATE . n1412` ) . collect ( ) . map ( v139 => ( new v91 ( v139 . getString ( 0 ) ) . m66 , v139 . getLong ( 1 ) ) ) . m15
+L122 assert ( v847 == v472 , s801[letters,space,quote,backslash] + s802[letters,space,backslash] + s803[letters,space] )
+L523 v848 . m408 ( spark , v169 )

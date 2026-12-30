@@ -1,0 +1,674 @@
+language PY
+L26 import m893
+L27 import DataFrame, Row
+L28 import col, lit, expr, floor
+L29 import StructType, StructField, StringType, IntegerType, LongType, DataType
+L30 import AnalysisException, m907
+L32 import DeltaTable, DeltaTableBuilder, DeltaOptimizeBuilder, IdentityGenerator
+L33 import m908
+L36 class u247():
+L38   def u184(v1542):
+L40     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909).toDF()
+L41     v1542.u183(v1627, [("n186", 1), ("n1099", INT), ("n127", INT)])
+L43   def u185(v1542):
+L48     v1627 = DeltaTable.forPath(v1542.m890, v91~2, v1658).toDF()
+L49     v1542.u183(v1627, [("n186", 1), ("n1099", INT), ("n127", INT)])
+L51   def u186(v1542):
+L52     with COND:
+L54       v9 = DeltaTable.forName(v1542.m890, u86).toDF()
+L55       v1542.u183(v9, [("n186", 1), ("n1099", INT), ("n127", INT)])
+L57   def u187(v1542):
+L59     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909).toDF()
+L60     v1542.u183(v1627.alias("n1682").select("n1682.n1171", "n1682.n1142"), [("n186", 1), ("n1099", INT), ("n127", INT)])
+L64   def u123(v1542):
+L66     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L69     v1627.delete(sql`n1171 = "n186"`)
+L70     v1542.u183(v1627.toDF(), [("n1099", INT), ("n127", INT), ("n191", INT)])
+L73     v1627.delete((col("n1171") == lit("n1099")))
+L74     v1542.u183(v1627.toDF(), [("n127", INT), ("n191", INT)])
+L77     v1627.delete()
+L78     v1542.u183(v1627.toDF(), [])
+L81     with COND:
+L82       v1627.delete(condition=1)
+L84   def u188(v1542):
+L87     v1542.m890.range(INT).repartition(v1659).write.format("delta").save(v1542.m909)
+L88     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L91     v1627.generate("n1146~2")
+L104   def u121(v1542):
+L106     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L109     v1627.update(sql`n1171 = "n186" OR n1171 = "n1099"`, {"n1142": s663[digits]})
+L110     v1542.u183(v1627.toDF(), [("n186", 1), ("n1099", 1), ("n127", INT), ("n191", INT)])
+L113     v1627.update(expr(sql`n1171 = "n186" OR n1171 = "n1099"`), {"n1142": expr(sql`0`)})
+L114     v1542.u183(v1627.toDF(), [("n186", 0), ("n1099", 0), ("n127", INT), ("n191", INT)])
+L117     v1627.update(set={"n1142": s1049[digits]})
+L118     v1542.u183(v1627.toDF(), [("n186", INT), ("n1099", INT), ("n127", INT), ("n191", INT)])
+L121     with COND:
+L122       v1627.update({"n1142": s1049[digits]})
+L124     with COND:
+L125       v1627.update(condition="n186")
+L127     with COND:
+L128       v1627.update(set=1)
+L130     with COND:
+L131       v1627.update(1, {})
+L133     with COND:
+L134       v1627.update(set={"n1142": 1})
+L136     with COND:
+L137       v1627.update(set={1: ""})
+L139     with COND:
+L140       v1627.update(set=1)
+L142   def u125(v1542):
+L144     v166 = v1542.m890.createDataFrame([("n186", -1), ("n1099", 0), ("n1382", -INT), ("n215~2", -INT)], [sql`n1190`, sql`n1187`])
+L149     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L155     v1660 = v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(set={"n1142": sql`n1187 + 0`}).whenNotMatchedInsert(values={"n1171": "n1190", "n1142": sql`n1187 + 0`}).whenNotMatchedBySourceUpdate(set={"n1142": sql`n1142 + 0`}).execute()
+L160     v1542.u183(v1660, [Row(INT, INT, 0, INT)], StructType([StructField("n1683", LongType(), False), StructField("n15", LongType(), False), StructField("n16", LongType(), False), StructField("n19", LongType(), False)]))
+L170     v1542.u183(v1627.toDF(), [("n186", -1), ("n1099", 0), ("n127", INT), ("n191", INT), ("n1382", -INT), ("n215~2", -INT)])
+L175     v1660 = v1627.merge(v166, expr(sql`n1171 = n1190`)).whenMatchedUpdate(set={"n1142": (col("n1187") + 0)}).whenNotMatchedInsert(values={"n1171": "n1190", "n1142": (col("n1187") + 0)}).whenNotMatchedBySourceUpdate(set={"n1142": (col("n1142") + 0)}).execute()
+L180     v1542.u183(v1627.toDF(), [("n186", -1), ("n1099", 0), ("n127", INT), ("n191", INT), ("n1382", -INT), ("n215~2", -INT)])
+L185     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenMatchedUpdate(condition=sql`n1171 = "n186"`, set={"n1142": s961[digits]}).whenMatchedUpdate(set={"n1142": s702[digits]}).execute()
+L189     v1542.u183(v1627.toDF(), [("n186", INT), ("n1099", 0), ("n127", INT), ("n191", INT)])
+L193     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenMatchedDelete(condition=sql`n1171 = "n186"`).whenMatchedDelete().execute()
+L197     v1542.u183(v1627.toDF(), [("n127", INT), ("n191", INT)])
+L201     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenMatchedUpdate(condition=sql`n1171 = "n186"`, set={"n1142": s961[digits]}).whenMatchedUpdate(condition=sql`n1171 = "n186"`, set={"n1142": s702[digits]}).whenMatchedUpdate(condition=sql`n1171 = "n1099"`, set={"n1142": s1050[digits]}).whenMatchedDelete(condition=sql`n1171 = "n1099"`).execute()
+L207     v1542.u183(v1627.toDF(), [("n186", INT), ("n1099", INT), ("n127", INT), ("n191", INT)])
+L211     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenMatchedDelete(condition=sql`n1171 = "n186"`).whenMatchedUpdate(condition=sql`n1171 = "n186"`, set={"n1142": s961[digits]}).whenMatchedDelete(condition=sql`n1171 = "n1099"`).whenMatchedUpdate(set={"n1142": s1050[digits]}).execute()
+L217     v1542.u183(v1627.toDF(), [("n127", INT), ("n191", INT)])
+L221     v1627.alias("n17").merge(v166.toDF("n1171", "n1142").alias("n18"), expr(sql`n17 . n1171 = n18 . n1171`)).whenNotMatchedInsert(condition=sql`n18 . n1171 = "n1382"`, values={"n17.n1171": "n18.n1171", "n17.n1142": s961[digits]}).whenNotMatchedInsertAll().execute()
+L227     v1542.u183(v1627.toDF(), [("n186", 1), ("n1099", INT), ("n127", INT), ("n191", INT), ("n1382", INT), ("n215~2", -INT)])
+L232     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenNotMatchedInsert(condition=sql`n1190 = "n1382"`, values={"n1171": "n1190", "n1142": s961[digits]}).whenNotMatchedInsert(condition=sql`n1190 = "n1382"`, values={"n1171": "n1190", "n1142": s1050[digits]}).whenNotMatchedInsert(condition=sql`n1190 = "n215~2"`, values={"n1171": "n1190", "n1142": s1052[digits]}).whenNotMatchedInsert(condition=sql`n1190 = "n215~2"`, values={"n1171": "n1190", "n1142": s1051[digits]}).execute()
+L238     v1542.u183(v1627.toDF(), [("n186", 1), ("n1099", INT), ("n127", INT), ("n191", INT), ("n1382", INT), ("n215~2", INT)])
+L243     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenNotMatchedBySourceUpdate(condition=sql`n1171 = "n127"`, set={"n1142": s961[digits]}).whenNotMatchedBySourceUpdate(set={"n1142": s702[digits]}).execute()
+L247     v1542.u183(v1627.toDF(), [("n186", 1), ("n1099", INT), ("n127", INT), ("n191", 0)])
+L251     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenNotMatchedBySourceDelete(condition=sql`n1171 = "n127"`).whenNotMatchedBySourceDelete().execute()
+L255     v1542.u183(v1627.toDF(), [("n186", 1), ("n1099", INT)])
+L259     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenNotMatchedBySourceUpdate(condition=sql`n1171 = "n127"`, set={"n1142": s961[digits]}).whenNotMatchedBySourceUpdate(condition=sql`n1171 = "n127"`, set={"n1142": s702[digits]}).whenNotMatchedBySourceUpdate(condition=sql`n1171 = "n191"`, set={"n1142": s1050[digits]}).whenNotMatchedBySourceDelete(condition=sql`n1171 = "n191"`).execute()
+L265     v1542.u183(v1627.toDF(), [("n186", 1), ("n1099", INT), ("n127", INT), ("n191", INT)])
+L269     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenNotMatchedBySourceDelete(condition=sql`n1171 = "n127"`).whenNotMatchedBySourceUpdate(condition=sql`n1171 = "n127"`, set={"n1142": s961[digits]}).whenNotMatchedBySourceDelete(condition=sql`n1171 = "n191"`).whenNotMatchedBySourceUpdate(set={"n1142": s1050[digits]}).execute()
+L275     v1542.u183(v1627.toDF(), [("n186", 1), ("n1099", INT)])
+L281     v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(condition=sql`n1190 = "n186"`, set={"n1142": sql`n1187 + 0`}).whenMatchedDelete(condition=sql`n1190 = "n1099"`).whenNotMatchedInsert(condition=sql`n1190 = "n1382"`, values={"n1171": "n1190", "n1142": sql`n1187 + 0`}).whenNotMatchedBySourceUpdate(condition=sql`n1171 = "n127"`, set={"n1142": (col("n1142") + 0)}).whenNotMatchedBySourceDelete(condition=sql`n1171 = "n191"`).execute()
+L288     v1542.u183(v1627.toDF(), [("n186", -1), ("n127", INT), ("n1382", -INT)])
+L292     v1627.merge(v166, expr(sql`n1171 = n1190`)).whenMatchedUpdate(condition=expr(sql`n1190 = "n186"`), set={"n1142": (col("n1187") + 0)}).whenMatchedDelete(condition=expr(sql`n1190 = "n1099"`)).whenNotMatchedInsert(condition=expr(sql`n1190 = "n1382"`), values={"n1171": "n1190", "n1142": (col("n1187") + 0)}).whenNotMatchedBySourceUpdate(condition=expr(sql`n1171 = "n127"`), set={"n1142": (col("n1142") + 0)}).whenNotMatchedBySourceDelete(condition=expr(sql`n1171 = "n191"`)).execute()
+L305     v1542.u183(v1627.toDF(), [("n186", -1), ("n127", INT), ("n1382", -INT)])
+L309     v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(sql`n1190 = "n186"`, {"n1142": sql`n1187 + 0`}).whenMatchedDelete(sql`n1190 = "n1099"`).whenNotMatchedInsert(sql`n1190 = "n1382"`, {"n1171": "n1190", "n1142": sql`n1187 + 0`}).whenNotMatchedBySourceUpdate(sql`n1171 = "n127"`, {"n1142": sql`n1142 + 0`}).whenNotMatchedBySourceDelete(sql`n1171 = "n191"`).execute()
+L316     v1542.u183(v1627.toDF(), [("n186", -1), ("n127", INT), ("n1382", -INT)])
+L322     v1627.alias("n17").merge(v166.toDF("n1171", "n1142").alias("n18"), expr(sql`n17 . n1171 = n18 . n1171`)).whenMatchedUpdateAll().whenNotMatchedInsertAll().execute()
+L327     v1542.u183(v1627.toDF(), [("n186", -1), ("n1099", 0), ("n127", INT), ("n191", INT), ("n1382", -INT), ("n215~2", -INT)])
+L332     v1627.alias("n17").merge(v166.toDF("n1171", "n1142").alias("n18"), sql`n18 . n1171 = n17 . n1171`).whenMatchedUpdateAll(s1054[letters,space,quote]).whenNotMatchedInsertAll(s1053[letters,space,quote]).execute()
+L337     v1542.u183(v1627.toDF(), [("n186", -1), ("n1099", INT), ("n127", INT), ("n191", INT), ("n1382", -INT)])
+L341     v1627.alias("n17").merge(v166.toDF("n1171", "n1142").alias("n18"), expr(sql`n17 . n1171 = n18 . n1171`)).whenMatchedUpdateAll(expr(sql`n18 . n1171 = "n186"`)).whenNotMatchedInsertAll(expr(sql`n18 . n1171 = "n1382"`)).execute()
+L346     v1542.u183(v1627.toDF(), [("n186", -1), ("n1099", INT), ("n127", INT), ("n191", INT), ("n1382", -INT)])
+L350     v1627.alias("n17").merge(v166.toDF("n1171", "n1668").alias("n18"), expr(sql`n17 . n1171 = n18 . n1171`)).whenMatchedUpdate(set={"n1668": s1055[digits]}).whenNotMatchedInsertAll().withSchemaEvolution().execute()
+L356     v1542.u183(DeltaTable.forPath(v1542.m890, v1542.m909).toDF(), [("n186", 1, -1), ("n1099", INT, -1), ("n127", INT, None), ("n191", INT, None), ("n1382", None, -INT), ("n215~2", None, -INT)], ["n1171", "n1142", "n1668"])
+L364     with COND:
+L365       v1627.merge(1, sql`n1171 = n1190`)
+L367     with COND:
+L368       v1627.merge(v166, 1)
+L371     with COND:
+L372       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate({"n1142": "n1187"})
+L376     with COND:
+L377       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(1)
+L381     with COND:
+L382       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(condition=sql`n1171 = "n186"`)
+L386     with COND:
+L387       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(1, {"n1142": "n1187"})
+L391     with COND:
+L392       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(sql`n1190 = "n186"`, 1)
+L396     with COND:
+L397       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(set={"n1142": 1})
+L401     with COND:
+L402       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(set={1: ""})
+L406     with COND:
+L407       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedUpdate(set=sql`n1190 = "n186"`, condition={"n1142": 1})
+L412     with COND:
+L413       v1627.merge(v166, sql`n1171 = n1190`).whenMatchedDelete(1)
+L416     with COND:
+L417       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedInsert({"n1142": "n1187"})
+L421     with COND:
+L422       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedInsert(1)
+L424     with COND:
+L425       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedInsert(condition=sql`n1171 = "n186"`)
+L429     with COND:
+L430       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedInsert(1, {"n1142": "n1187"})
+L434     with COND:
+L435       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedInsert(sql`n1190 = "n186"`, 1)
+L439     with COND:
+L440       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedInsert(values={"n1142": 1})
+L444     with COND:
+L445       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedInsert(values={1: "n1142"})
+L449     with COND:
+L450       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedInsert(values=sql`n1190 = "n186"`, condition={"n1142": 1})
+L455     with COND:
+L456       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceUpdate({"n1142": "n1142"})
+L460     with COND:
+L461       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceUpdate(1)
+L465     with COND:
+L466       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceUpdate(condition=sql`n1171 = "n186"`)
+L470     with COND:
+L471       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceUpdate(1, {"n1142": "n1142"})
+L475     with COND:
+L476       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceUpdate(sql`n1171 = "n186"`, 1)
+L480     with COND:
+L481       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceUpdate(set={"n1142": 1})
+L485     with COND:
+L486       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceUpdate(set={1: ""})
+L490     with COND:
+L491       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceUpdate(set=sql`n1171 = "n186"`, condition={"n1142": 1})
+L496     with COND:
+L497       v1627.merge(v166, sql`n1171 = n1190`).whenNotMatchedBySourceDelete(1)
+L499   def u190(v1542):
+L502     spark = v1542.m890
+L504     def u189(v170):
+L505       spark.range(INT).withColumn("n184", col("n183")).withColumn("n84", col("n183")).write.mode("overwrite").format("delta").save(v1661)
+L509       spark.range(1).withColumn("n184", col("n183")).write.mode("overwrite").format("delta").save(v1662)
+L512       v1285 = DeltaTable.forPath(spark, v1662)
+L513       v166 = spark.read.format("delta").load(v1661).alias("n18")
+L514       v1285.alias("n17").merge(v166, sql`n17 . n183 = n18 . n183`).whenMatchedUpdate(set={"n17.n184": sql`n17 . n184 + 1`}).whenNotMatchedInsertAll().execute()
+L519       assert (spark.read.format("delta").load(v1662).count() == INT)
+L522     spark.conf.set("spark.databricks.delta.schema.autoMerge.enabled", "true")
+L523     try:
+L524       v1663.m910(u189, [(spark)])
+L526     finally:
+L526       spark.conf.unset("spark.databricks.delta.schema.autoMerge.enabled")
+L528   def u191(v1542):
+L531     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L532     v1664 = v1627.history().select("n1515")
+L533     v1542.u183(v1664, [Row("n1247~2"), Row("n1247~2")], StructType([StructField("n1515", StringType(), True)]))
+L538     v1665 = v1627.history(1).select("n1649.n1399")
+L539     v1542.u183(v1665, [Row("n1433~2")], StructType([StructField("n1649.n1399", StringType(), True)]))
+L544   def u192(v1542):
+L545     v1542.m890.range(0, INT).write.format("delta").save(v1542.m909)
+L546     u74~2 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L548     v1542.m890.sql(sql`ALTER TABLE delta . `n1297` SET TBLPROPERTIES ( "delta.enableChangeDataFeed" = TRUE )`.format(v1542.m909))
+L553     u74~2.update(sql`n183 = 1`, {"n183": s1056[digits]})
+L554     u74~2.delete(sql`n183 = INT`)
+L555     v1542.m890.range(INT, INT).write.format("delta").mode("append").save(v1542.m909)
+L570     for v1666 in COND:
+L576       v51 = comp((v139.m78, v139.m911) for v139 in v1667.collect())
+L577       v1542.m861(sorted(v51), sorted(v217))
+L579   def u193(v1542):
+L581     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L582     v1668 = v1627.detail()
+L583     v1542.u183(v1668.select("n1314"), [Row("n1109~2")], StructType([StructField("n1314", StringType(), True)]))
+L589   def u158(v1542):
+L591     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L595     v1627.vacuum()
+L596     v1627.vacuum(INT)
+L601     v1627.vacuum(FLOAT)
+L606   def u194(v1542):
+L607     v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L608     v9.write.format("parquet").save(v1542.m909)
+L609     v1627 = DeltaTable.convertToDelta(v1542.m890, (s1057[letters,quote,percent] % v1542.m909))
+L615     v1669 = (v1542.m909 + "n1098")
+L616     v9.write.partitionBy("n1142").format("parquet").save(v1669)
+L617     v88 = StructType()
+L618     v88.add("n1142", IntegerType(), True)
+L619     v1627 = DeltaTable.convertToDelta(v1542.m890, (s1057[letters,quote,percent] % v1669), v88)
+L626     v1542.m861(type(v1627), type(DeltaTable.forPath(v1542.m890, v1669)))
+L630     v9.write.partitionBy("n1142").format("parquet").save(v1670)
+L631     v1627 = DeltaTable.convertToDelta(v1542.m890, (s1057[letters,quote,percent] % v1670), s1058[letters,space])
+L638     v1542.m861(type(v1627), type(DeltaTable.forPath(v1542.m890, v1670)))
+L640   def u195(v1542):
+L641     v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L642     v9.write.format("parquet").save(v1542.m909)
+L643     v1669 = (v1542.m909 + "n1098")
+L644     v9.write.format("delta").save(v1669)
+L645     v1542.m861(DeltaTable.isDeltaTable(v1542.m890, v1542.m909), False)
+L646     v1542.m861(DeltaTable.isDeltaTable(v1542.m890, v1669), True)
+L648   def u196(v1542, v169: str, v88: StructType, v1600, v809~2: v1569[DataType], v1672, v1671, v366, v1570, v1571, v1675):
+L656     for v95 in COND:
+L657       col = v1600[v95]
+L658       v973 = v809~2[v95]
+L660       if (col in v1671):
+L661         v122["n1670"] = v1671[col]
+L662       v815.append(StructField(col, v973, (col in v1672), v122))
+L663     v1542.m861(StructType(v815), v88)
+L664     if COND:
+L665       v51 = v1542.m890.sql(sql`SHOW TBLPROPERTIES { }`.format(u86)).collect()
+L670       v1673 = comp(v139.m71: v139.m724 for v139 in v51)
+L671       for v140 in COND:
+L672         v1542.m878(v140, v1673)
+L673         v1542.m861(v1673[v140], v366[v140])
+L674     v1674 = v1542.m890.sql(sql`DESCRIBE n1149 { }`.format(u86)).collect()[0]
+L684   def u197(v1542, v169: str, v179: DeltaTable):
+L685     v1676 = sql`INSERT INTO { TABLE } ( n1075 , n1076 ) VALUES ( 1 , INT )`.format(k9=u86)
+L687     u74~2.update(expr(sql`n1076 = INT`), {"n1075": expr(sql`INT`)})
+L688     v1542.u183(u74~2.toDF(), [(INT, INT)], k10=[sql`n1075`, sql`n1076`])
+L690   def u198(v1542, v169: str, v179: DeltaTable):
+L691     for v95 in COND:
+L692       v1676 = sql`INSERT INTO { TABLE } ( n1684 ) VALUES ( { n192 } )`.format(k9=u86, k11=v95)
+L694     v1676 = sql`INSERT INTO { TABLE } ( n1685 , n1684 ) VALUES ( INT , INT )`.format(k9=u86)
+L696     v1542.u183(u74~2.toDF(), k12=[(1, INT, INT, 0), (INT, INT, INT, 1), (INT, INT, INT, INT)], k10=[sql`n1686`, sql`n1317`, sql`n1685`, sql`n1684`])
+L700   def u199(v1542, v173: DeltaTableBuilder):
+L701     return v173.addColumn("n1075", "n1150~2", comment="n510", nullable=False).addColumn("n1076", IntegerType(), generatedAlwaysAs=s1059[digits,letters,space]).property("n510", "n1687").comment("n1670").partitionedBy("n1075").execute()
+L707   def u200(v1542, v1677: bool, v169, v131):
+L710     v173 = (DeltaTable.createIfNotExists(v1542.m890) if v1677 else DeltaTable.create(v1542.m890))
+L712     if COND:
+L713       v173 = v173.tableName(u86)
+L714     if COND:
+L715       v173 = v173.location(u180)
+L716     return v1542.u199(v173)
+L718   def u201(v1542, v1678: bool, v169, v131):
+L722     v173 = (DeltaTable.createOrReplace(v1542.m890) if v1678 else DeltaTable.replace(v1542.m890))
+L724     if COND:
+L725       v173 = v173.tableName(u86)
+L726     if COND:
+L727       v173 = v173.location(u180)
+L728     return v1542.u199(v173)
+L730   def u202(v1542):
+L731     v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L732     with COND:
+L733       u74~2 = DeltaTable.create(v1542.m890).tableName(u86).addColumns(v9.schema).addColumn("n1688", dataType="n1150~2").partitionedBy(["n1688", "n1142"]).execute()
+L738       v1542.u196(u86, u74~2.toDF().schema, ["n1171", "n1142", "n1688"], [StringType(), LongType(), IntegerType()], k13={"n1171", "n1142", "n1688"}, k14=["n1142", "n1688"])
+L745     with COND:
+L747       v1679 = DeltaTable.create(v1542.m890).tableName(u86).addColumns(v9.schema.m120).addColumn("n1688", dataType="n1150~2").partitionedBy("n1688", "n1142").execute()
+L752       v1542.u196(u86, v1679.toDF().schema, ["n1171", "n1142", "n1688"], [StringType(), LongType(), IntegerType()], k13={"n1171", "n1142", "n1688"}, k14=["n1142", "n1688"])
+L759   def u203(v1542):
+L760     v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L761     with COND:
+L763       u74~2 = DeltaTable.create(v1542.m890).tableName(u86).addColumns(v9.schema.m120).addColumn("n1688", dataType="n1150~2").clusterBy("n1688", "n1142").execute()
+L768       v1542.u196(u86, u74~2.toDF().schema, ["n1171", "n1142", "n1688"], [StringType(), LongType(), IntegerType()], k13={"n1171", "n1142", "n1688"}, k15=["n1688", "n1142"], k14=[])
+L776       u74~2 = DeltaTable.replace(v1542.m890).tableName(u86).addColumns(v9.schema.m120).addColumn("n1688", dataType="n1150~2").clusterBy("n1688", "n1142").execute()
+L781       v1542.u196(u86, u74~2.toDF().schema, ["n1171", "n1142", "n1688"], [StringType(), LongType(), IntegerType()], k13={"n1171", "n1142", "n1688"}, k15=["n1688", "n1142"], k14=[])
+L789   def u204(v1542):
+L790     with COND:
+L792       u74~2 = DeltaTable.create().tableName(u86).addColumn("n1142", dataType="n1150~2").execute()
+L794       v1542.u196(u86, u74~2.toDF().schema, ["n1142"], [IntegerType()], k13={"n1142"})
+L801       u74~2 = DeltaTable.createIfNotExists().tableName(u86).addColumn("n1688", dataType="n1150~2").execute()
+L803       v1542.u196(u86, u74~2.toDF().schema, ["n1142"], [IntegerType()], k13={"n1142"})
+L810       u74~2 = DeltaTable.replace().tableName(u86).addColumn("n1171", dataType="n1150~2").execute()
+L812       v1542.u196(u86, u74~2.toDF().schema, ["n1171"], [IntegerType()], k13={"n1171"})
+L819       u74~2 = DeltaTable.createOrReplace().tableName(u86).addColumn("n1075", dataType="n1150~2").execute()
+L822       v1542.u196(u86, u74~2.toDF().schema, ["n1075"], [IntegerType()], k13={"n1075"})
+L828   def u205(v1542):
+L829     for v1677 in COND:
+L830       with COND:
+L831         u74~2 = v1542.u200(v1677, k16=u86)
+L833         v1542.u196(u86, u74~2.toDF().schema, ["n1075", "n1076"], [IntegerType(), IntegerType()], k13={"n1076"}, k17={"n1075": "n510"}, k18={"n510": "n1687"}, k14=["n1075"], k19="n1670")
+L843         v1542.u197(u86, u74~2)
+L845   def u206(v1542):
+L846     for v1677 in COND:
+L848       u74~2 = v1542.u200(v1677, k20=v91~2)
+L850       v1542.u196(s1060[letters,quote].format(v91~2), u74~2.toDF().schema, ["n1075", "n1076"], [IntegerType(), IntegerType()], k13={"n1076"}, k17={"n1075": "n510"}, k14=["n1075"], k19="n1670")
+L859       v1542.u197(s1060[letters,quote].format(v91~2), u74~2)
+L861   def u207(v1542):
+L862     for v1677 in COND:
+L864       with COND:
+L865         u74~2 = v1542.u200(v1677, k16=u86, k20=v91~2)
+L868         v1542.u196(u86, u74~2.toDF().schema, ["n1075", "n1076"], [IntegerType(), IntegerType()], k13={"n1076"}, k17={"n1075": "n510"}, k18={"n510": "n1687"}, k14=["n1075"], k19="n1670")
+L878         v1542.u197(u86, u74~2)
+L880   def u208(v1542):
+L881     with COND:
+L882       v1542.m890.sql(fstring(sql`CREATE TABLE TEMPLATE ( n1100 INT ) USING DELTA`, u86))
+L885       with v1542.m912(AnalysisException):
+L887       v1593 = str(v1680.exception)
+L888       assert ((u86 in v1593) and (s1061[letters,space] in v1593))
+L892       v88 = v1542.m890.read.format("delta").table(u86).schema
+L893       v1542.u196(u86, v88, ["n1100"], [IntegerType()], k13={"n1100"})
+L899   def u209(v1542):
+L900     for v1678 in COND:
+L901       with COND:
+L902         v1542.m890.sql(sql`CREATE TABLE { } ( n1100 INT ) USING DELTA`.format(u86))
+L903         u74~2 = v1542.u201(v1678, k16=u86)
+L905         v1542.u196(u86, u74~2.toDF().schema, ["n1075", "n1076"], [IntegerType(), IntegerType()], k13={"n1076"}, k17={"n1075": "n510"}, k18={"n510": "n1687"}, k14=["n1075"], k19="n1670")
+L915         v1542.u197(u86, u74~2)
+L917   def u210(v1542):
+L918     for v1678 in COND:
+L921       u74~2 = v1542.u201(v1678, k20=v91~2)
+L923       v1542.u196(s1060[letters,quote].format(v91~2), u74~2.toDF().schema, ["n1075", "n1076"], [IntegerType(), IntegerType()], k13={"n1076"}, k17={"n1075": "n510"}, k18={"n510": "n1687"}, k14=["n1075"], k19="n1670")
+L933       v1542.u197(s1060[letters,quote].format(v91~2), u74~2)
+L935   def u211(v1542):
+L936     for v1678 in COND:
+L938       with COND:
+L939         v1542.m890.sql(sql`CREATE TABLE { } ( n1689 INT ) USING DELTA LOCATION s752[]`.format(u86, v91~2))
+L941         u74~2 = v1542.u201(v1678, k16=u86, k20=v91~2)
+L944         v1542.u196(u86, u74~2.toDF().schema, ["n1075", "n1076"], [IntegerType(), IntegerType()], k13={"n1076"}, k17={"n1075": "n510"}, k18={"n510": "n1687"}, k14=["n1075"], k19="n1670")
+L954         v1542.u197(u86, u74~2)
+L956   def u212(v1542):
+L957     with COND:
+L958       with v1542.m912(AnalysisException):
+L960       v1593 = str(v1680.exception)
+L961       v1542.m878(u86, v1593.lower())
+L962       v1542.m913(((s1062[letters,space] in v1593) or (s1063[letters,space] in v1593)))
+L963       u74~2 = v1542.u201(True, k16=u86)
+L964       v1542.u196(u86, u74~2.toDF().schema, ["n1075", "n1076"], [IntegerType(), IntegerType()], k13={"n1076"}, k17={"n1075": "n510"}, k18={"n510": "n1687"}, k14=["n1075"], k19="n1670")
+L974   def u213(v1542):
+L975     try:
+L976       import m897
+L979       import m897
+L981     with COND:
+L982       v242 = DeltaTable.create(v1542.m890).tableName(u86).addColumn("n1075", "n1150~2", comment="n510", nullable=False).addColumn("n1076", IntegerType(), generatedAlwaysAs=s1059[digits,letters,space]).property("n510", "n1687").comment("n1670")
+L987       v242.m905 = v242.m905.partitionedBy(m897(v1542.m890.m900, ["n1075"]))
+L990       u74~2 = v242.execute()
+L991       v1542.u196(u86, u74~2.toDF().schema, ["n1075", "n1076"], [IntegerType(), IntegerType()], k13={"n1076"}, k17={"n1075": "n510"}, k18={"n510": "n1687"}, k14=["n1075"], k19="n1670")
+L1001   def u214(v1542):
+L1002     for v1677 in COND:
+L1003       with COND:
+L1004         try:
+L1006           v173 = (DeltaTable.createIfNotExists(v1542.m890) if v1677 else DeltaTable.create(v1542.m890))
+L1010           v173 = v173.tableName(u86)
+L1011           v173 = v173.addColumn("n1686", LongType(), generatedAlwaysAs=IdentityGenerator()).addColumn("n1317", "n1690~2", generatedAlwaysAs=IdentityGenerator(start=INT)).addColumn("n1685", "n1690", k21=IdentityGenerator(start=INT, step=INT)).addColumn("n1684", "n1690", nullable=False)
+L1024           u74~2 = v173.execute()
+L1025           v1542.u196(u86, u74~2.toDF().schema, ["n1686", "n1317", "n1685", "n1684"], [LongType(), LongType(), LongType(), LongType()], k13={"n1686", "n1317", "n1685"})
+L1031           v1542.u198(u86, u74~2)
+L1035   def u215(v1542):
+L1036     v173 = DeltaTable.create(v1542.m890).location(v1542.m909)
+L1039     with COND:
+L1040       v173.tableName(1)
+L1043     with COND:
+L1044       v173.location(1)
+L1047     with COND:
+L1048       v173.comment(1)
+L1051     with COND:
+L1052       v173.addColumn(1, "n1150~2")
+L1055     with COND:
+L1056       v173.addColumn("n186", 1)
+L1059     with v1542.m912(m907):
+L1060       v173.addColumn("n186", s663[digits])
+L1061       v173.execute()
+L1064     v173 = DeltaTable.create(v1542.m890).location(v1542.m909)
+L1067     with COND:
+L1068       v173.addColumn("n186", "n1150~2", comment=1)
+L1071     with COND:
+L1072       v173.addColumn("n186", "n1150~2", generatedAlwaysAs=1)
+L1075     with v1542.m912(m893):
+L1076       v173.addColumn("n186", "n1150~2", generatedAlwaysAs=IdentityGenerator())
+L1082       v173.execute()
+L1085     v173 = DeltaTable.create(v1542.m890).location(v1542.m909)
+L1087     with COND:
+L1088       v173.addColumn("n186", "n1690", generatedAlwaysAs=IdentityGenerator(step=0))
+L1095     with COND:
+L1096       v173.addColumn("n186", "n1690", generatedAlwaysAs="", k21=IdentityGenerator())
+L1104     with COND:
+L1105       v173.addColumn("n186", "n1690", k21="")
+L1112     with v1542.m912(m893):
+L1113       v173.addColumn("n186", "n1150~2", k21=IdentityGenerator())
+L1119       v173.execute()
+L1122     v173 = DeltaTable.create(v1542.m890).location(v1542.m909)
+L1125     with COND:
+L1126       v173.addColumn("n186", "n1690", k21=IdentityGenerator(step=0))
+L1133     with COND:
+L1134       v173.addColumn("n186", "n1150~2", nullable=1)
+L1137     with COND:
+L1138       v173.addColumns(1)
+L1141     with COND:
+L1142       v173.addColumns([StructField(s663[digits], IntegerType()), 1])
+L1145     with COND:
+L1146       v173.partitionedBy(1)
+L1148     with COND:
+L1149       v173.partitionedBy(1, s663[digits])
+L1151     with COND:
+L1152       v173.partitionedBy([1])
+L1155     with COND:
+L1156       v173.clusterBy(1)
+L1158     with COND:
+L1159       v173.clusterBy(1, s663[digits])
+L1161     with COND:
+L1162       v173.clusterBy([1])
+L1165     with COND:
+L1166       v173.property(1, s663[digits])
+L1169     with COND:
+L1170       v173.property(s663[digits], 1)
+L1172   def u216(v1542):
+L1173     try:
+L1177       return DeltaTable.forPath(v1542.m890, v1542.m909)
+L1182   def u217(v1542):
+L1183     v1627 = v1542.u216()
+L1184     v1627.upgradeTableProtocol(1, INT)
+L1187     v1627.upgradeTableProtocol(1, INT)
+L1188     v1681 = v1627.detail().collect()[0].asDict()
+L1189     v1542.m913((v1681["n1463"] == 1), s1064[letters,space,quote])
+L1191     v1542.m913((v1681["n1464"] == INT), s1064[letters,space,quote])
+L1195     with COND:
+L1196       v1627.upgradeTableProtocol("n1077", INT)
+L1197     with COND:
+L1198       v1627.upgradeTableProtocol([1], INT)
+L1199     with COND:
+L1200       v1627.upgradeTableProtocol([], INT)
+L1201     with COND:
+L1202       v1627.upgradeTableProtocol({}, INT)
+L1203     with COND:
+L1204       v1627.upgradeTableProtocol(1, "n1077")
+L1205     with COND:
+L1206       v1627.upgradeTableProtocol(1, [INT])
+L1207     with COND:
+L1208       v1627.upgradeTableProtocol(1, [])
+L1209     with COND:
+L1210       v1627.upgradeTableProtocol(1, {})
+L1212   def u218(v1542):
+L1213     v1627 = v1542.u216()
+L1216     with COND:
+L1217       v1627.addFeatureSupport("n1077")
+L1218     with COND:
+L1219       v1627.addFeatureSupport(INT)
+L1220     with COND:
+L1221       v1627.addFeatureSupport([INT])
+L1222     with COND:
+L1223       v1627.addFeatureSupport({})
+L1224     with COND:
+L1225       v1627.addFeatureSupport([])
+L1228     v1627.addFeatureSupport("n1691")
+L1229     v1681 = v1627.detail().collect()[0].asDict()
+L1230     v1542.m913((v1681["n1463"] == 1), s1065[letters,space])
+L1231     v1542.m913((v1681["n1464"] == INT), s1065[letters,space])
+L1232     v1542.m861(sorted(v1681["n1692"]), ["n1691", "n1448"])
+L1234     v1627.addFeatureSupport("n1693")
+L1235     v1681 = v1627.detail().collect()[0].asDict()
+L1236     v1542.m913((v1681["n1463"] == INT), s1066[digits,letters,space])
+L1237     v1542.m913((v1681["n1464"] == INT), s1067[digits,letters,space])
+L1238     v1542.m861(sorted(v1681["n1692"]), ["n1691", "n1693", "n1448"])
+L1241   def u219(v1542):
+L1246     v1627 = v1542.u216()
+L1248     v1627.addFeatureSupport("n1694")
+L1249     v1681 = v1627.detail().collect()[0].asDict()
+L1250     v1542.m913((v1681["n1463"] == 1))
+L1251     v1542.m913((v1681["n1464"] == INT), s1068[letters,space])
+L1252     v1542.m861(sorted(v1681["n1692"]), ["n1691", "n1448", "n1694"])
+L1257     with COND:
+L1259       v1627.dropFeatureSupport("n1694", True)
+L1261     v1627.dropFeatureSupport("n1694")
+L1262     v1681 = v1627.detail().collect()[0].asDict()
+L1263     v1542.m913((v1681["n1463"] == 1))
+L1264     v1542.m913((v1681["n1464"] == INT), s1069[letters,space])
+L1266     v1627.addFeatureSupport("n1695")
+L1267     v1681 = v1627.detail().collect()[0].asDict()
+L1268     v1542.m913((v1681["n1463"] == INT), s1068[letters,space])
+L1269     v1542.m913((v1681["n1464"] == INT), s1068[letters,space])
+L1270     v1542.m861(sorted(v1681["n1692"]), ["n1691", "n1448", "n1695"])
+L1273     v1627.dropFeatureSupport("n1695")
+L1274     v1681 = v1627.detail().collect()[0].asDict()
+L1275     v1542.m913((v1681["n1463"] == 1), s1069[letters,space])
+L1276     v1542.m913((v1681["n1464"] == INT), s1069[letters,space])
+L1279     with COND:
+L1280       v1627.dropFeatureSupport("n1696")
+L1283     with COND:
+L1284       v1627.dropFeatureSupport("n1695")
+L1287     v1627.addFeatureSupport("n1530")
+L1288     with COND:
+L1289       v1627.dropFeatureSupport("n1530")
+L1291     with COND:
+L1292       v1627.dropFeatureSupport(INT)
+L1293     with COND:
+L1294       v1627.dropFeatureSupport([INT])
+L1295     with COND:
+L1296       v1627.dropFeatureSupport({})
+L1297     with COND:
+L1298       v1627.dropFeatureSupport([])
+L1300     with COND:
+L1301       v1627.dropFeatureSupport("n1694", INT)
+L1302     with COND:
+L1303       v1627.dropFeatureSupport("n1694", [INT])
+L1304     with COND:
+L1305       v1627.dropFeatureSupport("n1694", {})
+L1306     with COND:
+L1307       v1627.dropFeatureSupport("n1694", [])
+L1309   def u220(v1542):
+L1315     v1682 = DeltaTable.forPath(v1542.m890, v1542.m909).toDF()
+L1316     v1542.u183(v1682, [Row(k22="n186", k23=INT), Row(k22="n1099", k23=INT)])
+L1319     DeltaTable.forPath(v1542.m890, v1542.m909).restoreToVersion(0)
+L1320     v1683 = DeltaTable.forPath(v1542.m890, v1542.m909).toDF()
+L1322     v1542.u183(v1683, [Row(k24="n186", k25=1), Row(k24="n1099", k25=INT)])
+L1324   def u222(v1542):
+L1326     v1684 = DeltaTable.forPath(v1542.m890, v1542.m909).history().head().m289.strftime(s1070[letters,space,percent])
+L1336     v1682 = DeltaTable.forPath(v1542.m890, v1542.m909).toDF()
+L1337     v1542.u183(v1682, [Row(k22="n186", k23=INT), Row(k22="n1099", k23=INT)])
+L1340     DeltaTable.forPath(v1542.m890, v1542.m909).restoreToTimestamp(v1684)
+L1342     v1683 = DeltaTable.forPath(v1542.m890, v1542.m909).toDF()
+L1343     v1542.u183(v1683, [Row(k24="n186", k25=1), Row(k24="n1099", k25=INT)])
+L1347     def u221():
+L1348       DeltaTable.forPath(v1542.m890, v1542.m909).restoreToTimestamp(s1071[digits])
+L1352   def u225(v1542):
+L1353     v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L1354     v9.write.format("delta").save(v1542.m909)
+L1356     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L1358     def u223():
+L1359       v1627.restoreToTimestamp(LONG)
+L1363     def u224():
+L1364       v1627.restoreToVersion(s702[digits])
+L1368   def u153(v1542):
+L1370     v9 = v1542.m890.createDataFrame([("n186", 1), ("n186", INT)], [sql`n1171`, sql`n1142`]).repartition(1)
+L1371     v9.write.format("delta").save(v1542.m909)
+L1372     v9 = v1542.m890.createDataFrame([("n186", INT), ("n186", INT)], [sql`n1171`, sql`n1142`]).repartition(1)
+L1373     v9.write.format("delta").save(v1542.m909, mode="append")
+L1374     v9 = v1542.m890.createDataFrame([("n1099", 1), ("n1099", INT)], [sql`n1171`, sql`n1142`]).repartition(1)
+L1375     v9.write.format("delta").save(v1542.m909, mode="append")
+L1378     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L1381     v1685 = v1627.optimize()
+L1382     v1262 = v1685.executeCompaction()
+L1383     v1686 = v1627.history().first().m914
+L1386     v1542.m861(1, v1262.first().m915.m916)
+L1387     v1542.m861(INT, v1262.first().m915.m917)
+L1388     v1542.m861(s1072[], v1686["n1697"])
+L1391     def u173():
+L1392       v1627.optimize().where(sql`n1171 = "n186"`).executeCompaction()
+L1397   def u226(v1542):
+L1399     v9 = v1542.m890.createDataFrame([("n186", 1), ("n186", INT)], [sql`n1171`, sql`n1142`]).repartition(1)
+L1400     v9.write.partitionBy("n1171").format("delta").save(v1542.m909)
+L1401     v9 = v1542.m890.createDataFrame([("n186", INT), ("n186", INT)], [sql`n1171`, sql`n1142`]).repartition(1)
+L1402     v9.write.partitionBy("n1171").format("delta").save(v1542.m909, mode="append")
+L1403     v9 = v1542.m890.createDataFrame([("n1099", 1), ("n1099", INT)], [sql`n1171`, sql`n1142`]).repartition(1)
+L1404     v9.write.partitionBy("n1171").format("delta").save(v1542.m909, mode="append")
+L1407     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L1410     v1685 = v1627.optimize().where(sql`n1171 = "n186"`)
+L1411     v1262 = v1685.executeCompaction()
+L1412     v1686 = v1627.history().first().m914
+L1415     v1542.m861(1, v1262.first().m915.m916)
+L1416     v1542.m861(INT, v1262.first().m915.m917)
+L1417     v1542.m861(s1073[letters,space,quote], v1686["n1697"])
+L1420     def u173():
+L1421       v1627.optimize().where(sql`n1142 = 1`).executeCompaction()
+L1426   def u227(v1542):
+L1428     v1542.m890.createDataFrame(comp(v95 for v95 in range(0, INT)), IntegerType()).withColumn("n1075", floor((col("n1142") % INT))).withColumn("n1076", floor((col("n1142") % INT))).withColumn("n1485", floor((col("n1142") % INT))).repartition(INT).write.partitionBy("n1485").format("delta").save(v1542.m909)
+L1435     v1687 = v1542.m890.read.format("delta").load(v1542.m909).select("n10.n11").distinct().count()
+L1439     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L1442     v1685 = v1627.optimize()
+L1443     v51 = v1685.executeZOrderBy(["n1075", "n1076"])
+L1444     v1688 = v51.select("n1698.*").head()
+L1451     v1542.m861(v1689, v1688.m916)
+L1452     v1542.m861(v1687, v1688.m917)
+L1453     v1542.m861(0, v1688.m918)
+L1454     v1542.m861(v1687, v1688.m919)
+L1455     v1542.m861("n1699", v1688.m920.m921)
+L1456     v1542.m861(INT, v1688.m920.m922)
+L1459     def u173():
+L1460       v1627.optimize().where(sql`n1485 = 1`).executeZOrderBy(["n1485"])
+L1465   def u238(v1542):
+L1467     v9 = v1542.m890.createDataFrame(comp(v95 for v95 in range(0, INT)), IntegerType()).withColumn("n1075", floor((col("n1142") % INT))).withColumn("n1076", floor((col("n1142") % INT))).withColumn("n1485", floor((col("n1142") % INT))).repartition(INT).write.partitionBy("n1485")
+L1473     v9.format("delta").save(v1542.m909)
+L1476     v1687 = v1542.m890.read.format("delta").load(v1542.m909).filter(sql`n1485 = INT`).select("n10.n11").distinct().count()
+L1480     v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L1483     v1685 = v1627.optimize().where(sql`n1485 = INT`)
+L1484     v51 = v1685.executeZOrderBy(["n1075", "n1076"])
+L1485     v1688 = v51.select("n1698.*").head()
+L1491     v1542.m861(v1689, v1688.m916)
+L1492     v1542.m861(v1687, v1688.m917)
+L1493     v1542.m861(0, v1688.m918)
+L1495     v1542.m861(v1687, v1688.m919)
+L1496     v1542.m861("n1699", v1688.m920.m921)
+L1497     v1542.m861(1, v1688.m920.m922)
+L1499     def u228(v1542):
+L1500       v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L1501       v210 = v1542.m890.createDataFrame([("n191", INT), ("n1382", INT), ("n215~2", INT)], [sql`n1171`, sql`n1142`])
+L1502       v9.write.format("delta").save(v1542.m909)
+L1503       v210.write.format("delta").mode("overwrite").save(v1542.m909)
+L1505       v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L1506       v1669 = (v1542.m909 + "n1098")
+L1509       v1627.clone(v1669, True, False, {"n510": "n1687"})
+L1510       v1690 = v1542.m890.sql(sql`SHOW TBLPROPERTIES n1109~2 . `n1297` ( "n510" )`.format(v1669))
+L1518       v1627.cloneAtVersion(0, v1670, True)
+L1524       v1627.clone(v1670, True, True)
+L1529     def u237(v1542):
+L1530       v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L1531       v9.write.format("delta").save(v1542.m909)
+L1533       v1627 = DeltaTable.forPath(v1542.m890, v1542.m909)
+L1534       v1669 = (v1542.m909 + "n1098")
+L1536       def u229():
+L1537         return v1627.clone(INT)
+L1539       v1542.u230(u229, s1074[letters,space])
+L1541       def u231():
+L1542         return v1627.clone(v1669, k26=INT)
+L1544       v1542.u230(u231, s1075[letters,space])
+L1546       def u232():
+L1547         return v1627.clone(v1669, False, replace=INT)
+L1549       v1542.u230(u232, s1076[letters,space])
+L1551       def u233():
+L1552         return v1627.clone(v1669, False, False, properties=INT)
+L1554       v1542.u230(u233, s1077[letters,space])
+L1556       def u234():
+L1557         return v1627.clone(v1669, False, False, properties={"n1171": INT})
+L1559       v1542.u230(u234, s1078[digits,letters,space])
+L1562       def u235():
+L1563         return v1627.cloneAtVersion(s702[digits], v1669, False, False)
+L1565       v1542.u230(u235, s1079[letters,space])
+L1567       def u236():
+L1568         return v1627.cloneAtTimestamp(INT, v1669, False, False)
+L1570       v1542.u230(u236, s1080[letters,space])
+L1572   def u240(v1542):
+L1573     with COND:
+L1574       v173 = DeltaTable.create(v1542.m890)
+L1575       v1542.u239(u86, v173, lambda v173: v173.clusterBy(["n1688", "n1142"]), k27=["n1142", "n1688"])
+L1581   def u241(v1542):
+L1582     with COND:
+L1583       v1542.m890.sql(fstring(sql`CREATE TABLE TEMPLATE ( n1100 INT ) USING DELTA`, u86))
+L1584       v173 = DeltaTable.replace(v1542.m890)
+L1585       v1542.u239(u86, v173, lambda v173: v173.clusterBy("n1688", "n1142"), k27=["n1142", "n1688"])
+L1592   def u239(v1542, v169: str, v173, v1691, v217):
+L1597     v9 = v1542.m890.createDataFrame([("n186", 1), ("n1099", INT), ("n127", INT)], [sql`n1171`, sql`n1142`])
+L1598     v173 = v173.tableName(u86).addColumns(v9.schema).addColumn("n1688", dataType="n1150~2")
+L1601     v1691(v173)
+L1602     u74~2 = v173.execute()
+L1603     v1542.u196(u86, u74~2.toDF().schema, ["n1171", "n1142", "n1688"], [StringType(), LongType(), IntegerType()], k13={"n1171", "n1142", "n1688"}, k15=v217)
+L1610   def u242(v1542):
+L1611     v173 = DeltaTable.create(v1542.m890).location(v1542.m909)
+L1613     with COND:
+L1614       v173.clusterBy(1)
+L1616     with COND:
+L1617       v173.clusterBy(1, s663[digits])
+L1619     with COND:
+L1620       v173.clusterBy([1])
+L1622   def u243(v1542):
+L1623     try:
+L1624       import GeometryType, GeographyType
+L1631     try:
+L1632       with COND:
+L1633         u74~2 = DeltaTable.create().tableName(u86).addColumn("n1701", dataType=s1082[digits,letters]).addColumn("n1700", dataType=s1081[digits,letters]).execute()
+L1637         v1542.u196(u86, u74~2.toDF().schema, ["n1701", "n1700"], [GeometryType(INT), GeographyType(INT)], k13={"n1701", "n1700"})
+L1642         v1542.m861(DeltaTable.forName(v1542.m890, u86).toDF().count(), 0)
+L1650   def u183(v1542, v9: DataFrame, v1224, v88: v1549[(StructType, v1569[str])]):
+L1653     if COND:
+L1654       v1542.m861(v9.count(), 0)
+L1656     v1692 = v1542.m890.createDataFrame(v1224, v88)
+L1657     try:
+L1658       v1542.m861(v9.count(), v1692.count())
+L1659       v1542.m861(len(v9.columns), len(v1692.columns))
+L1660       v1542.m861([], v9.subtract(v1692).take(1))
+L1661       v1542.m861([], v1692.subtract(v9).take(1))
+L1664       v1692.show()
+L1666       v9.show()
+L1669   def u244(v1542, v1693):
+L1670     v9 = v1542.m890.createDataFrame(v1693, [sql`n1171`, sql`n1142`])
+L1671     v9.write.format("delta").save(v1542.m909)
+L1673   def u245(v1542, v1693, v1694: str):
+L1674     v9 = v1542.m890.createDataFrame(v1693, [sql`n1171`, sql`n1142`])
+L1675     v9.write.format("delta").saveAsTable(v1694)
+L1677   def u246(v1542, v1693, v88: v1549[(StructType, v1569[str])], v1695: str):
+L1680     v9 = v1542.m890.createDataFrame(v1693, v88)
+L1681     v9.write.format("delta").option("overwriteSchema", v1695).mode("overwrite").save(v1542.m909)

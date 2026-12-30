@@ -1,0 +1,30 @@
+language scala
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.util.OTHER
+L33 import org.apache.spark.sql.SparkSession
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.catalog.OTHER
+L36 import org.apache.spark.sql.types.star
+L43 class v956 ( spark : SparkSession , v90~2 : v90 , v445 : Option [ v446~2 ] , v530~2 : Table )
+L49 def this ( spark : SparkSession , v446 : v446~2 , v530~2 : Table ) = this ( spark , v90 . m49 ( spark , v446 ) , Some ( v446 ) , v530~2 )
+L52 def this ( spark : SparkSession , v169 : String , v957 : String => Table = v956 . m443 ) = this ( spark , spark . sessionState . catalog . m370 ( v719 ( v169 ) ) , v957 . apply ( v169 ) )
+L108 this
+L113 this . m444 = Some ( v958 )
+L114 this
+L118 this . m445 = false
+L119 this
+L123 this . m446 = false
+L124 this
+L128 this . m447 . foreach {
+L322 if ( this . m444 . m23 )
+L323 assert ( this . m444 . m26 == v530~2 . m261 ( ) . m448 ( ) , s835[letters,space,edge] + s836[letters,space] )
+L490 def v959 ( spark : SparkSession , v960 : String ) : Table =
+L492 val v536~2 = new v536 ( spark . sessionState . m197 ( ) )
+L494 v536~2 . load ( v960 )
+L499 def v961 ( v169 : String ) : Table = SparkSession . m348 . flatMap {
+L500 spark =>
+L501 val v626~2 = spark . sessionState . catalog . m370 ( v719 ( v169 ) )
+L503 v626~2 . m73 . m284 . get ( v623 . m423 ) . map ( v92 => v959 ( spark , v92 ) )

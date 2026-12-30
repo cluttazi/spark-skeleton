@@ -1,0 +1,81 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.star
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.star
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.expressions.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.schema.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.storage.OTHER
+L34 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.util.OTHER.star
+L36 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L40 import org.apache.spark.sql.{Column,DataFrame,Dataset}
+L41 import org.apache.spark.sql.SparkSession
+L42 import org.apache.spark.sql.functions.{col,lit}
+L43 import org.apache.spark.sql.types.{StructField,StructType}
+L69 def v2934 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ]
+L93 def v2935 ( spark : SparkSession , v90~2 : v90 , v613 : v91 , v451 : v149 ) : Unit = throw new v276 ( s1415[letters,space] )
+L104 def v2936 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ]
+L120 override def v2934 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ] =
+L123 v90~2 . m1396 ( v745 , v532 . m1397 ) . withColumn ( v2937 , lit ( v365 ) )
+L141 def v2938 ( spark : SparkSession , v90~2 : v90 ) : Seq [ ( v2939 , StructType ) ]
+L144 override def v2936 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ] =
+L147 val v2940 = v2938 ( spark , v90~2 ) . map {
+L174 v90~2 . m1396 ( v745 , v2941 ) . withColumn ( v2937 , lit ( v365 ) ) . withColumn ( v532 . m1398 , v2942 ) . withColumn ( "n1078" , col ( "n1078" ) . dropFields ( "n1340" ) )
+L179 v2940 . m1399 ( _ . union ( _ ) )
+L191 v2939 ( v2939 . m1400 , v2943 ) . m26
+L198 private def v2944 ( spark : SparkSession , v1094 : v2945 , v2946 : v2947 [ v2948 ] )
+L205 val v2949 = v2946 . get ( v2950 . m1401 )
+L206 v2951 ( v2952 = v1094 . m1402 , v2953 = v1094 . m1403 , v2949 = v2949 , v308 = v1094 . m1404 )
+L227 val ( v2954 , v2955 ) = v2956 . get ( v2950 . m1401 )
+L247 def v2188 ( spark : SparkSession , v693~2 : v693 , v2957 : Option [ v2958 ] , v2959 : v2959~2 )
+L254 v2944 ( spark , v1094 , v1094 . m1405 )
+L272 spark : SparkSession =>
+L273 v1094 . m1406 ( spark , v90~2 . m60 , v90~2 . m56 ( ) , v90~2 . m1006 )
+L278 val ( v2954 , v2955 ) = v2960 . get ( v2950 . m1401 )
+L312 private [ v691 ] def v2961 ( spark : SparkSession , v90~2 : v90 , v2085 : v278 , v2962 : Option [ StructType ] ) : StructType =
+L319 val v2963 = spark . sessionState . conf . getConf ( v142 . m1407 )
+L321 v2962 match
+L322 case Some ( v88 ) if v2963 => v88
+L325 v532 . m1408 ( spark , v90~2 , v2085 ) . m3
+L396 private [ v691 ] def v2964 ( spark : SparkSession , v613 : v91 , v278~2 : v278 , v2965 : Map [ String , String ] , v2966 : String = "" ) : ( Option [ v2967 ] , Seq [ v2968 ] ) =
+L404 val v1558 = v90 . m1409 ( spark , v2969 ( Seq ( v278~2 ) ) , v2965 , v396~2 . m1410 )
+L407 val v138 = v2317 . m1158 ( spark , v1558 ) . select ( "n1963" , "n1964" ) . where ( sql`n1963 . n1301 IS NOT NULL OR n1964 . n1131 IS NOT NULL` ) . as [ ( v2967 , v2968 ) ] . collect ( )
+L415 v138 . foreach {
+L466 override def v2938 ( spark : SparkSession , v90~2 : v90 ) : Seq [ ( v2939 , StructType ) ] =
+L468 Seq ( ( v1837 , v2970 ( spark , v90~2 ) ) )
+L473 override def v2962 : Option [ StructType ] = v2971 . flatMap ( _ . m1411 )
+L476 private def v2970 ( spark : SparkSession , v90~2 : v90 ) : StructType = v2972 . get ( spark , v90~2 )
+L495 override def v2934 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ] = None
+L497 override def v2936 ( spark : SparkSession , v90~2 : v90 ) : Option [ DataFrame ] = None
+L525 private [ v691 ] def v2973 ( spark : SparkSession , v2393~2 : v2393 , v451 : v149 , v2965 : Map [ String , String ] )
+L537 v2974 . m1412 ( spark , v613 , v278~2 , v2965 , v2966 )
+L547 private [ v691 ] def v2975 ( spark : SparkSession , v2393~2 : v2393 , v451 : v149 , v2965 : Map [ String , String ] )
+L555 case None => v2973 ( spark , v2393~2 , v451 , v2965 )
+L599 spark : SparkSession =>
+L600 v2975 ( spark , v2393~2 , v451 , v2965 )
+L631 override def v2935 ( spark : SparkSession , v90~2 : v90 , v613 : v91 , v451 : v149 ) : Unit = v2976 . m1413 ( spark , v90~2 , v613 , v451 )
+L635 override def v2938 ( spark : SparkSession , v90~2 : v90 ) : Seq [ ( v2939 , StructType ) ] =
+L637 v2976 . m1414 ( spark , v90~2 )
+L688 override def v2935 ( spark : SparkSession , v90~2 : v90 , v613 : v91 , v451 : v149 ) : Unit =
+L692 val v2977 = v90~2 . m1396 ( v2978 . m26 , v396~2 . m1410 )
+L694 v2979 . m1415 ( spark , v2977 , v2980 , v451 , v2981 = false )
+L704 override def v2962 : Option [ StructType ] = v2971 . flatMap ( _ . m1411 )
+L708 protected def v2982 ( spark : SparkSession , v90~2 : v90 ) : StructType =
+L713 v2983 . get ( spark , v90~2 )
+L716 protected def v2984 ( spark : SparkSession , v90~2 : v90 ) : StructType =
+L723 override def v2938 ( spark : SparkSession , v90~2 : v90 ) : Seq [ ( v2939 , StructType ) ] =
+L725 ( v2985 , v2982 ( spark , v90~2 ) ) + :
+L726 v2986 . map ( ( _ , v2984 ( spark , v90~2 ) ) )
+L732 def v2188 ( v2987 : v2987~2 , v2967~2 : v2967 , v2955 : Seq [ v2968 ] , v90~2 : v90 ) : v2988 =
+L740 spark : SparkSession =>
+L744 v2974 . m1416 ( spark , v90~2 , v2989 , v2962 = v2990 )
+L752 ( ) => v2991 . get ( v2950 . m1401 )
+L769 protected def v2962 : Option [ StructType ]
+L773 def v271 ( spark : SparkSession , v90~2 : v90 ) : StructType =
+L778 v2992 = Some ( v2974 . m1416 ( spark , v90~2 , v278~2 , v2962 ) )
+L781 v2992 . m26

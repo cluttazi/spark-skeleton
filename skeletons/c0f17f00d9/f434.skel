@@ -1,0 +1,78 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.backfill.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.schema.OTHER
+L32 import org.apache.spark.sql.delta.schema.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L36 import org.apache.spark.internal.config.OTHER
+L37 import org.apache.spark.sql.{Dataset,SparkSession}
+L38 import org.apache.spark.sql.OTHER.catalog.OTHER
+L39 import org.apache.spark.sql.functions.col
+L40 import org.apache.spark.sql.internal.OTHER
+L41 import org.apache.spark.sql.types.TimestampNTZType
+L168 def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean
+L252 def v4690 ( spark : SparkSession , v165 : v1797 , v4691 : v532 ) : Boolean =
+L271 if ( v4692 ( v4693 . m1278 . filter ( sql`n1338 IS NULL` ) ) )
+L276 v4692 ( v90~2 . m2072 ( v132 = 0 , v444 = v4694 , v532~2 = v4691 , v3640 = false , v3641 = false , v3642 = None ) . drop ( v2939 . m1654 ) . as [ v116 ] )
+L288 private def v4692 ( v2240 : Dataset [ v116 ] ) : Boolean =
+L289 import org.apache.spark.sql.delta.implicits.star
+L290 v2240 . mapPartitions {
+L369 SparkSession . m348 . map ( _ . conf . get ( v142 . m2073 ) ) . m18 ( true )
+L434 SparkSession . m348 . map ( _ . conf . get ( v142 . m1820 ) ) . m18 ( false )
+L462 val v4695 = v4696 . values . m2 . flatMap ( v100 => v100 . m2074 . map ( _ -> v100 ) )
+L464 v4695 . groupBy ( _ . m3 ) . mapValues ( _ . map ( _ . m4 ) . m156 ) . m15
+L561 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L573 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L577 v4164 . m1868 ( v122 . schema , spark ) . m23
+L585 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L589 v2788 . m2075 ( v122 , spark ) . m23
+L607 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L619 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L634 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L668 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L708 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L712 if ( v4697 && ! v3958 . m1831 ( spark ) )
+L727 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L737 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v4698 . m2076 ( v122 )
+L767 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v4699 . m2076 ( v122 )
+L791 def v4700 : Boolean = SparkSession . m348 . map ( _ . conf . get ( v142 . m2077 ) ) . m18 ( false )
+L810 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L812 if ( v4700 )
+L830 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L832 if ( v4700 )
+L844 def v4700 : Boolean = SparkSession . m348 . map ( _ . conf . get ( v142 . m2078 ) ) . m18 ( false )
+L856 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L858 v4700 && v489 . m1844 . m239 ( v122 ) && ! v121~2 . m361 ( v4701 )
+L874 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L876 ! v4700 && v489 . m1844 . m239 ( v122 ) && ! v121~2 . m361 ( v4702 )
+L923 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1044 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v3023 . m1837 ( v122 . m1193 ) . contains ( true )
+L1081 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v489 . m1820 . m239 ( v122 )
+L1096 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v489 . m1839 . m239 ( v122 )
+L1140 private [ v691 ] def v4703 ( spark : SparkSession , v165 : v1797 , v2517 : Map [ String , String ] ) : Unit =
+L1162 v4704 ( v165 . m194 , v4417 = v908 . m2079 , v165 . m1212 ) . m375 ( spark )
+L1184 v532~2 . m328 . filter ( col ( "n1478" ) . isNotNull || col ( "n1479" ) . isNotNull ) . isEmpty
+L1234 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v4705 . m934 ( v122 )
+L1249 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v4706 . m934 ( v122 )
+L1264 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v4707 . m934 ( v122 )
+L1332 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1374 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v4708 ( v122 )
+L1469 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean = v4709 ( v122 ) && ! v121~2 . m361 ( v4710 )
+L1489 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1673 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1693 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1708 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1722 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1789 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1815 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1841 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1865 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1895 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =
+L1922 override def v4689 ( v121~2 : v121 , v122 : Metadata , spark : SparkSession ) : Boolean =

@@ -1,0 +1,19 @@
+language java
+L26 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L34 import org.apache.spark.paths.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.OTHER$
+L37 import org.apache.spark.sql.OTHER.expressions.OTHER
+L38 import org.apache.spark.sql.OTHER.expressions.OTHER$
+L39 import org.apache.spark.sql.OTHER.read.OTHER
+L40 import org.apache.spark.sql.OTHER.read.OTHER
+L41 import org.apache.spark.sql.OTHER.read.OTHER
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L44 import org.apache.spark.sql.internal.OTHER
+L45 import org.apache.spark.sql.OTHER.OTHER
+L46 import org.apache.spark.sql.types.DataTypes
+L47 import org.apache.spark.sql.types.StructField
+L48 import org.apache.spark.sql.types.StructType
+L49 import org.apache.spark.OTHER.types.OTHER

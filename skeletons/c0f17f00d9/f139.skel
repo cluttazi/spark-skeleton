@@ -1,0 +1,9 @@
+language scala
+L38 import org.apache.spark.sql.delta.OTHER
+L39 import org.apache.spark.sql.delta.clustering.{OTHER=>OTHER}
+L228 val v90~2 = v90 . m49 ( spark , new v91 ( v92 ) )
+L229 val v1263 = v1264 . m619 ( v90~2 . m64 )
+L231 assert ( v1263 . exists ( _ . m620 === Seq ( Seq ( "n1516" ) , Seq ( "n1085" ) ) ) )
+L426 v1117 ( sql`INSERT INTO n1517 TABLE - TABLE CREATE FROM n1518` )
+L452 v1117 ( sql`INSERT INTO n1517 TABLE - n1519 n1520 TABLE` )
+L499 v1117 ( sql`INSERT INTO n1517 TABLE n1521 UPDATE n1522 n1523 n1524 n1525` )

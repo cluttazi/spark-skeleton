@@ -1,0 +1,5 @@
+language scala
+L31 import org.apache.spark.sql.{types=>OTHER,Row}
+L55 val v9 = spark . createDataFrame ( spark . sparkContext . parallelize ( v138 ) , v1469 )
+L57 v9 . repartition ( 1 ) . orderBy ( "n1648" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1470 )
+L173 spark . createDataFrame ( spark . sparkContext . parallelize ( v1471 . flatMap ( v95 => v1472 ( v95 ) ) ) , v1469 ) . collect . map ( v1225 ( _ ) )

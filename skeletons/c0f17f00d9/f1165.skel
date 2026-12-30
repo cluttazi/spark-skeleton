@@ -1,0 +1,28 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.storage.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.internal.OTHER
+L32 import org.apache.spark.sql.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER
+L72 val v2 = spark . sessionState . m197 ( )
+L74 case ( v35 , v36 ) => v2 . set ( v35 , v36 )
+L75 v2
+L107 spark . range ( v1229 = INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v92 )
+L119 val v138 = spark . read . format ( "delta" ) . load ( v92 ) . collect ( )
+L120 assert ( v138 . m24 === INT , s4902[digits,letters,space] )
+L163 sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( 1 , INT , INT )` )
+L170 spark . range ( v2063 = 1 , v1229 = INT , v2279 = INT ) . toDF ( "n183" ) . createOrReplaceTempView ( "n1619" )
+L172 sql ( sql`MERGE INTO delta . `n9` AS n17 | USING n1619 AS n18 | ON n17 . n183 = n18 . n183 | WHEN MATCHED THEN DELETE` . m32 )
+L187 sql ( sql`UPDATE delta . `n9` SET n183 = n183 + INT WHERE n183 in ( 1 , INT , INT )` )
+L205 spark . range ( v1229 = INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v92 )
+L214 spark . range ( v2063 = INT , v1229 = INT ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L231 val v138 = spark . read . format ( "delta" ) . load ( v92 ) . collect ( )
+L237 assert ( v138 . m24 === INT , s4902[digits,letters,space] )
+L239 assert ( v138 . m24 === INT , s4903[letters,space] )
+L259 spark . range ( v1229 = INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v92 )
+L263 sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( 1 , INT , INT )` )
+L271 assert ( spark . read . format ( "delta" ) . load ( v92 ) . count ( ) === INT )
+L274 v758 [ v1604~2 ] ( spark . read . format ( "delta" ) . load ( v92 ) . collect ( ) )
+L282 v90 . m49 ( spark , new v91 ( v92 ) ) . update ( ) . m65

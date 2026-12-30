@@ -1,0 +1,24 @@
+language scala
+L19 import org.apache.spark.{SparkConf,SparkContext}
+L20 import org.apache.spark.sql.{SparkSession,SQLContext}
+L21 import io.delta.tables.star
+L23 import org.apache.spark.sql.functions.star
+L30 val spark = SparkSession . builder ( ) . appName ( "n1133~2" ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )
+L47 var v63 = spark . range ( 0 , INT )
+L48 v63 . write . format ( "delta" ) . save ( v91~2 )
+L52 val v9 = spark . read . format ( "delta" ) . load ( v91~2 )
+L53 v9 . show ( )
+L57 val v178 = spark . range ( 0 , INT ) . toDF ( )
+L58 val v179 = DeltaTable . forPath ( v91~2 )
+L60 v179 . as ( "n1135" ) . merge ( v178 . as ( "n1134" ) , sql`n1135 . n183 = n1134 . n183` ) . whenMatched ( ) . update ( Map ( "n183" -> col ( "n1134.n183" ) ) ) . whenNotMatched ( ) . insert ( Map ( "n183" -> col ( "n1134.n183" ) ) ) . execute ( )
+L69 v179 . toDF . show ( )
+L73 v63 = spark . range ( INT , INT )
+L74 v63 . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v91~2 )
+L75 v179 . toDF . show ( )
+L79 v179 . update ( v208 = expr ( sql`n183 % INT == 0` ) , v209 = Map ( "n183" -> expr ( sql`n183 + INT` ) ) )
+L83 v179 . toDF . show ( )
+L86 v179 . delete ( v208 = expr ( sql`n183 % INT == 0` ) )
+L87 v179 . toDF . show ( )
+L91 val v210 = spark . read . format ( "delta" ) . option ( "versionAsOf" , 0 ) . load ( v91~2 )
+L92 v210 . show ( )
+L96 spark . stop ( )

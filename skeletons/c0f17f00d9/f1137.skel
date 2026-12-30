@@ -1,0 +1,58 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.star
+L30 import org.apache.spark.sql.functions.col
+L31 import org.apache.spark.sql.internal.OTHER
+L32 import org.apache.spark.sql.streaming.{StreamingQuery,StreamingQueryException}
+L33 import org.apache.spark.sql.OTHER.OTHER
+L54 private def v12293 ( v505 : Dataset [ v94 ] , v946 : String ) : Array [ String ] =
+L55 v505 . select ( col ( s4451[letters] ) ) . where ( col ( v946 ) . isNotNull ) . distinct ( ) . as [ String ] . collect ( )
+L61 val v1913 = sql`SELECT n183 + 1 AS n510~2 , n183 AS n1687~2 FROM n1188~2 ( 1 )`
+L62 sql ( v1913 ) . write . partitionBy ( "n510" ) . format ( "delta" ) . save ( v1288 . m135 )
+L63 v718 ( sql ( v1913 ) , spark . read . format ( "delta" ) . load ( v1288 . m135 ) )
+L68 val v505 = v90 . m49 ( spark , v1288 . m135 ) . m64 . m328
+L69 assert ( v12293 ( v505 , "n510~2" ) === Array ( s663[digits] ) )
+L70 v718 ( spark . read . format ( "delta" ) . load ( v1288 . m135 ) , Row ( 1 , 0 ) )
+L83 val v12294 = v1909~2 ( v12295 . toDF ( ) . toDF ( "n510~2" , "n1687~2" ) , v1288 )
+L86 v12294 . processAllAvailable ( )
+L88 v12294 . stop ( )
+L91 v718 ( spark . read . format ( "delta" ) . load ( v1288 . m135 ) , Row ( 1 , 0 ) )
+L96 val v505 = v90 . m49 ( spark , v1288 . m135 ) . m64 . m328
+L97 assert ( v12293 ( v505 , "n510~2" ) === Array ( s663[digits] ) )
+L105 val v1913 = sql`SELECT n183 AS n510~2 , n183 AS n510 FROM n1188~2 ( 1 )`
+L106 sql ( v1913 ) . write . partitionBy ( "n510" ) . format ( "delta" ) . save ( v1288 . m135 )
+L114 val v12294 = v1909~2 ( v12295 . toDF ( ) . toDF ( "n510~2" , "n510" ) , v1288 )
+L118 v12294 . processAllAvailable ( )
+L122 v12294 . stop ( )
+L129 val v11859 = sql`SELECT n183 AS n510 , n183 AS n1687 FROM n1188~2 ( 1 )`
+L130 sql ( v11859 ) . write . format ( "delta" ) . save ( v1288 . m135 )
+L132 val v9265 = sql`SELECT n183 + 1 AS n510~2 , n183 AS n1687 FROM n1188~2 ( 1 )`
+L133 sql ( v9265 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L135 val v9266 = sql`SELECT n183 AS n1687~3 , n183 + INT AS n510~2 FROM n1188~2 ( 1 )`
+L136 sql ( v9266 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v1288 . m135 )
+L138 val v9 = spark . read . format ( "delta" ) . load ( v1288 . m135 )
+L139 v718 ( v9 , Row ( 0 , 0 ) : : Row ( 1 , 0 ) : : Row ( INT , 0 ) : : v96 )
+L143 assert ( v9 . schema . fieldNames === Seq ( "n510" , "n1687" ) )
+L150 val v12294 = v1909~2 ( v12295 . toDF ( ) . toDF ( "n510~2" , "n1687~2" ) , v1288 , None )
+L153 v12294 . processAllAvailable ( )
+L155 v12294 . stop ( )
+L157 val v184 = v1909~2 ( v12295 . toDF ( ) . toDF ( "n510" , "n1687~2" ) , v1288 , None )
+L160 v184 . processAllAvailable ( )
+L162 v184 . stop ( )
+L165 val v9 = spark . read . format ( "delta" ) . load ( v1288 . m135 )
+L166 v718 ( v9 , Row ( 0 , 0 ) : : Row ( 1 , INT ) : : v96 )
+L170 assert ( v9 . schema . fieldNames === Seq ( "n510~2" , "n1687~2" ) )
+L177 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n1171~3" , "n1684" ) . write . partitionBy ( "n1171" ) . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L181 Seq ( ( INT , "n127" ) ) . toDF ( "n1171~3" , "n1684" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "replaceWhere" , sql`n1171 = INT` ) . save ( v91~2 )
+L188 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n186" ) : : Row ( INT , "n127" ) : : v96 )
+L195 Seq ( ( INT , "n191" ) ) . toDF ( "n1171~3" , "n1684" ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "replaceWhere" , sql`n1171 = INT` ) . save ( v91~2 )
+L206 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , Row ( 1 , "n186" ) : : Row ( INT , "n127" ) : : v96 )
+L213 private def v1909~2 ( v9 : Dataset [ _ ] , v1288 : v93~2 , v5701 : Option [ String ] = Some ( "n510" ) ) : StreamingQuery =
+L217 val v317 = v9 . writeStream . option ( "checkpointLocation" , new v93~2 ( v1288 , "n3475" ) . m135 ) . format ( "delta" )
+L220 v5701 . foreach ( v317 . partitionBy ( _ ) )
+L221 v317 . start ( v1288 . m135 )

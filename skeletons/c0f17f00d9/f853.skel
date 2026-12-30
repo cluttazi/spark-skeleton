@@ -1,0 +1,161 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER=>OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L32 import org.apache.spark.sql.{OTHER,Row}
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.catalog.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.util.OTHER
+L52 override val v1000 : String = sql`ALTER TABLE ( TEMPLATE TEMPLATE )`
+L55 sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( s14[letters] = s14[letters] )`
+L64 sql`ALTER TABLE TEMPLATE UNSET TBLPROPERTIES ( s14[letters] )`
+L72 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L77 sql ( sql`CREATE TABLE TEMPLATE ( n3912 BIGINT ) | USING DELTA | TBLPROPERTIES ( | TEMPLATE | s14[letters] = "false" , | s14[letters] = "false" | )` . m32 )
+L86 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 ) . withColumnRenamed ( "n183" , "n3912" ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v478 )
+L93 val v446 = spark . sessionState . catalog . m370 ( v719 ( v478 ) )
+L95 ( v90 . m49 ( spark , v446 ) , v446 )
+L188 val ( v90~2 , v446 ) = v9954 ( )
+L189 val v532~2 = v90~2 . update ( v445 = Some ( v446 ) )
+L190 val v9955 = v888 ( v899 = s2728[digits,letters,space] , v900 = v901 . empty , v902 = Set . empty , v903 = false , v904 = Set . empty , v122 = Metadata ( ) , v121~2 = v532~2 . m360 , v86 = Seq . empty [ v94 ] , v897 = v532~2 , v686~2 = None , v905 = 0 , v446 = Some ( v446 ) , v906 = Seq . empty , v907 = v908 . m630 )
+L206 val v9258 = v532~2 . m65
+L207 val v9956 = v90~2 . m3490 ( v132 = v9258 , v444 = v9258 , v445 = Some ( v446 ) , v3640 = false ) . map {
+L218 val v9957 = v3242~2 . m3629 ( v90~2 , v9956 )
+L220 val v3240~2 = new v3240 ( spark , v3241 = v9955 , v3242 = v9957 , v1245 = v9958 )
+L230 val v9959 = v3240~2 . m3630 ( v2083 , v9960 , v9961 = Set ( "n3913" ) )
+L234 val v9962 = v3240~2 . m3631 ( v9963 = false , v5008 = Map ( "n3913" -> "n3914" , "n3915" -> "n3916" ) )
+L237 assert ( v9959 === v9962 )
+L240 val v9964 = v3240~2 . m3630 ( v2083 , v9960 , v9961 = Set ( "n3913" , "n3915" ) )
+L244 val v8875 = v3240~2 . m3631 ( v9963 = true , v5008 = Map ( "n3913" -> "n3914" , "n3915" -> "n3916" ) )
+L247 assert ( v9964 === v8875 )
+L250 val v9965 = v3240~2 . m3630 ( v3262 = Metadata ( v149~2 = Map ( "n3913" -> "n2479" ) ) , v9966 = Metadata ( v149~2 = Map ( "n3913" -> "n3914" , "n3915" -> "n3916" ) ) , v9961 = Set ( "n3913" , "n3915" ) )
+L255 val v9967 = v3240~2 . m3631 ( v9963 = true , v5077 = Map ( "n3915" -> "n3916" ) , v5008 = Map ( "n3913" -> "n3914" ) )
+L259 assert ( v9965 === v9967 )
+L262 val v9968 = v3240~2 . m3630 ( v3262 = Metadata ( v149~2 = Map ( "n3913" -> "n2479" ) ) , v9966 = Metadata ( v149~2 = Map ( "n3915" -> "n3916" ) ) , v9961 = Set ( "n3913" , "n3915" ) )
+L266 val v9969 = v3240~2 . m3631 ( v9963 = false , v1373 = Set ( "n3913" ) , v5077 = Map ( "n3915" -> "n3916" ) )
+L270 assert ( v9968 === v9969 )
+L277 val v9970 = new v3240 ( spark , v3241 = v9955 . copy ( v121~2 = v9971 ) , v3242 = v9957 , v1245 = v9958 )
+L284 val v9972 = v9970 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v489 . m3267 . m71 -> v8075 . m1424 . m19 ) ) , v9961 = Set ( v489 . m3267 . m71 ) )
+L289 assert ( v9972 . m3632 )
+L292 val v9973 = v9970 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v489 . m3267 . m71 -> s2729[letters] ) ) , v9961 = Set ( v489 . m3267 . m71 ) )
+L297 assert ( ! v9973 . m3632 )
+L301 val v9974 = new v3240 ( spark , v3241 = v9955 . copy ( v121~2 = v9975 ) , v3242 = v9957 , v1245 = v9958 )
+L309 val v9976 = v9974 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v489 . m225 . m71 -> "true" ) ) , v9961 = v9977 )
+L314 assert ( v9976 . m3632 )
+L318 val v9978 = v3240~2 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v489 . m225 . m71 -> "true" ) ) , v9961 = v9977 )
+L323 assert ( ! v9978 . m3632 )
+L326 val v9979 = v9974 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v489 . m225 . m71 -> "false" ) ) , v9961 = v9977 )
+L331 assert ( ! v9979 . m3632 )
+L334 val v9980 = v9974 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v489 . m1518 . m71 -> s961[digits] ) ) , v9961 = v9977 )
+L339 assert ( v9980 . m3632 )
+L342 val v9981 = v9974 . m3630 ( v3262 = Metadata ( v149~2 = Map ( v489 . m1518 . m71 -> s950[digits] ) ) , v9966 = Metadata ( v149~2 = Map ( v489 . m1518 . m71 -> s961[digits] ) ) , v9961 = v9977 )
+L348 assert ( ! v9981 . m3632 )
+L351 val v9982 = v9974 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v489 . m1519 . m71 -> s677[digits] ) ) , v9961 = v9977 )
+L356 assert ( v9982 . m3632 )
+L360 val v9983 = v9974 . m3630 ( v3262 = Metadata ( v149~2 = Map ( v489 . m1519 . m71 -> s701[digits] ) ) , v9966 = Metadata ( v149~2 = Map ( v489 . m1519 . m71 -> s677[digits] ) ) , v9961 = v9977 )
+L366 assert ( ! v9983 . m3632 )
+L372 val v9984 = new v3240 ( spark , v3241 = v9955 . copy ( v121~2 = v9985 ) , v3242 = v9957 , v1245 = v9958 )
+L381 val v9986 = v9984 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v3326 . m1549 -> v918 ) ) )
+L385 assert ( v9986 . m3632 )
+L386 assert ( v9986 . m2139~2 == Map ( v3326 . m1549 -> v918 ) )
+L389 val v9987 = v9984 . m3630 ( v3262 = Metadata ( v149~2 = Map ( v3326 . m1549 -> s2730[letters] ) ) , v9966 = Metadata ( v149~2 = Map ( v3326 . m1549 -> s2731[letters] ) ) )
+L394 assert ( ! v9987 . m3632 )
+L398 val v9988 = v9984 . m3630 ( v3262 = Metadata ( v149~2 = Map . empty ) , v9966 = Metadata ( v149~2 = Map ( v3326 . m1549 -> v918 , v489 . m3633 . m71 -> s1221[digits] ) ) )
+L403 assert ( ! v9988 . m3632 )
+L426 val v14 = v758 [ org . apache . spark . SparkException ]
+L429 assert ( v14 . m1029 . m212 [ v9989 ] . m1192 ( ) === "n3409" )
+L449 val ( v90~2 , v446 ) = v9954 ( )
+L484 val v14 = v758 [ org . apache . spark . SparkException ]
+L487 assert ( v14 . m1192 ( ) === "n3409" )
+L493 assert ( v489 . m1839 . m239 ( v90~2 . update ( v445 = Some ( v446 ) ) . m53 ) )
+L503 val ( v90~2 , v446 ) = v9954 ( )
+L504 val v88 = v90~2 . update ( v445 = Some ( v446 ) ) . m53 . schema
+L505 assert ( v88 . m120 . head . m3634 === INT , s2732[letters,space,edge,newline] . m32 )
+L513 v1117 ( sql`CREATE TABLE WITH n1196~2 n1514 - n1399 : TEMPLATE` )
+L514 val ( v90~2 , v446 ) = v9954 ( v366 = Seq ( s965[letters,space,quote] ) )
+L517 v90~2 . update ( v445 = Some ( v446 ) ) . m328 . collect ( ) . foreach {
+L525 val ( v90~2 , v446 ) = v9954 ( )
+L540 val v122 = v90~2 . update ( v445 = Some ( v446 ) ) . m53
+L541 assert ( v122 . m1274 === v618~2 )
+L542 assert ( v122 . schema . m120 . map ( _ . m53 ) . forall { v2410 => v2410 . contains ( "n1109~2.n3261.n183" ) && v2410 . contains ( "n1109~2.n3261.n3262" ) } )
+L546 val v6177 = v198 . m72 . m82 . DeltaTable . forName ( v478 ) . toDF
+L552 assert ( v6177 . orderBy ( "n3912" ) . collect ( ) === v2125 . m34 . map ( Row ( _ ) ) )
+L556 v90~2 . update ( v445 = Some ( v446 ) ) . m328 . collect ( ) . foreach {
+L597 val v532~2 = v90~2 . update ( )
+L598 assert ( v532~2 . m65 === INT )
+L599 v718 ( spark . table ( v478 ) . select ( "n3912" ) , ( 0 v807 INT ) . filter ( _ != INT ) . map ( Row ( _ ) ) )
+L602 assert ( v489 . m3267 . m239 ( v532~2 . m53 ) . m3271 )
+L603 v9990 ( v90~2 , v532~2 . m65 , v9991 = true )
+L609 sql ( sql`DELETE FROM TEMPLATE WHERE n3912 = INT` )
+L612 v718 ( spark . table ( v478 ) . select ( "n3912" ) , ( 0 v807 INT ) . filter ( _ != INT ) . map ( Row ( _ ) ) )
+L623 sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( s14[letters] = s14[letters] )` )
+L625 val v9992 = v90~2 . update ( ) . m65
+L626 assert ( v9992 === INT )
+L627 v90~2 . m3284 ( v9992 )
+L629 v9990 ( v90~2 , v9992 , v9991 = true )
+L642 val v9993 = v90~2 . update ( ) . m65
+L643 assert ( v9993 === INT )
+L644 v718 ( spark . table ( v478 ) . select ( "n3912" ) , ( 0 v807 INT ) . filter ( _ != INT ) . map ( Row ( _ ) ) )
+L647 v90~2 . m3284 ( v9993 )
+L649 v9990 ( v90~2 , v9993 , v9991 = true )
+L671 val v14 = v758 [ org . apache . spark . SparkException ]
+L674 assert ( v14 . m1029 . m212 [ v9989 ] . m1192 ( ) === "n3409" )
+L689 val v14 = v758 [ v9994 ]
+L693 v1927 ( v14 , "n3917" , v1731 = Map ( "n3918" -> v9995 . m19 , "n3919" -> v3448 . m19 ) )
+L701 val ( v90~2 , v446 ) = v9954 ( v366 = Seq ( s965[letters,space,quote] ) )
+L711 val v14 = v758 [ org . apache . spark . SparkException ]
+L714 assert ( v14 . m1029 . m212 [ v9989 ] . m1192 ( ) === "n3409" )
+L715 assert ( v90~2 . update ( v445 = Some ( v446 ) ) . m53 . m1274 === v3449 )
+L720 val ( v90~2 , v446 ) = v9954 ( v366 = Seq ( s965[letters,space,quote] ) )
+L724 val v9996 = v90~2 . update ( v445 = Some ( v446 ) ) . m65
+L731 val v14 = v758 [ v9994 ]
+L732 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF TEMPLATE` )
+L734 v1927 ( v14 , "n3917" , v1731 = Map ( "n3918" -> v3449 . m19 , "n3919" -> v4123 . m19 ) )
+L752 assert ( v489 . m1239 . m239 ( v90~2 . update ( ) . m53 ) )
+L778 val v532~2 = v90~2 . update ( )
+L779 assert ( v489 . m225 . m239 ( v532~2 . m53 ) )
+L781 val v9993 = v532~2 . m65
+L782 val v9992 = v9993 - 1
+L784 assert ( v8232 . m3635 ( v90~2 , v9993 ) > v8232 . m3635 ( v90~2 , v9992 ) )
+L788 val v9997 = v489 . m1518 . m239 ( v532~2 . m53 )
+L790 val v9998 = v489 . m1519 . m239 ( v532~2 . m53 )
+L792 assert ( v9997 . contains ( v9992 ) )
+L793 assert ( v9998 . contains ( v8232 . m3635 ( v90~2 , v9992 ) ) )
+L817 val v14 = v758 [ org . apache . spark . SparkException ]
+L820 assert ( v14 . m1029 . m212 [ v9989 ] . m1192 ( ) === "n3409" )
+L870 val v532~2 = v90~2 . update ( )
+L871 assert ( v489 . m225 . m239 ( v532~2 . m53 ) )
+L872 val v9999 = v532~2 . m65
+L873 val v9992 = v9999 - 1
+L874 assert ( v8232 . m3635 ( v90~2 , v9999 ) > v8232 . m3635 ( v90~2 , v9992 ) )
+L895 val v532~2 = v90~2 . update ( )
+L896 assert ( v489 . m225 . m239 ( v532~2 . m53 ) )
+L897 val v9993 = v532~2 . m65
+L898 val v9992 = v9993 - 1
+L899 assert ( v8232 . m3635 ( v90~2 , v9993 ) > v8232 . m3635 ( v90~2 , v9992 ) )
+L901 val v9997 = v489 . m1518 . m239 ( v532~2 . m53 )
+L903 val v9998 = v489 . m1519 . m239 ( v532~2 . m53 )
+L905 assert ( v9997 . contains ( v9992 ) )
+L906 assert ( v9998 . contains ( v8232 . m3635 ( v90~2 , v9992 ) ) )
+L926 val v14 = v758 [ org . apache . spark . SparkException ]
+L929 assert ( v14 . m1029 . m47 [ v198 . m72 . m695 . m690 ] )
+L945 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( | s14[letters] = "true" , | s14[letters] = s1221[digits] | )` . m32 )
+L949 val v14 = v758 [ org . apache . spark . SparkException ]
+L952 assert ( v14 . m1029 . m212 [ v9989 ] . m1192 ( ) === "n3409" )
+L972 val v9489 = spark . table ( v478 ) . collect ( ) . map ( _ . getLong ( 0 ) ) . m156
+L973 assert ( ! v9489 . contains ( INT ) , s2733[digits,letters,space] )
+L974 assert ( ( 0 v807 INT ) . m1439 ( _ == INT ) . forall ( v9489 . m1857 ) , s2734[digits,letters,space] )
+L994 val v14 = v758 [ org . apache . spark . SparkException ]
+L997 assert ( v14 . m1029 . m212 [ v9989 ] . m1192 ( ) === "n3409" )
+L1016 val v14 = v758 [ org . apache . spark . SparkException ]
+L1019 assert ( v14 . m1029 . m47 [ v198 . m72 . m695 . m690 ] )
+L1036 val v14 = v758 [ org . apache . spark . SparkException ]
+L1041 assert ( v14 . m1029 . m47 [ v198 . m72 . m695 . m690 ] )
+L1044 val v532~2 = v90~2 . update ( )
+L1045 assert ( v489 . m225 . m239 ( v532~2 . m53 ) )
+L1046 assert ( v489 . m1518 . m239 ( v532~2 . m53 ) . m296 )
+L1048 assert ( v489 . m1519 . m239 ( v532~2 . m53 ) . m296 )

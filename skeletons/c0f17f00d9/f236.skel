@@ -1,0 +1,103 @@
+language scala
+L19 import org.apache.spark.sql.AnalysisException
+L20 import org.apache.spark.sql.OTHER.OTHER
+L21 import org.apache.spark.sql.types.{IntegerType,LongType,MetadataBuilder,StringType,StructType}
+L42 protected def v2251 ( v165 : String , v87 : String , v2252 : Map [ String , String ] = Map . empty , v2253 : Map [ String , String ] = Map . empty , v2254 : Map [ String , String ] = Map . empty , v2255 : Set [ String ] = Set . empty , v2256 : Option [ String ] = None , v2257 : Seq [ String ] = Seq . empty , v2258 : Map [ String , String ] = Map . empty , v2259 : Seq [ String ] = Seq . empty ) : Unit =
+L53 val v776 = spark
+L56 val v473 = StructType ( StructType . fromDDL ( v87 ) . map { v800 => val v604 = new MetadataBuilder ( ) . withMetadata ( v800 . m53 ) if ( v2254 . contains ( v800 . m19 ) ) { v604 . m482 ( "n1670" , v2254 ( v800 . m19 ) ) } v800 . copy ( v813 = v2255 . contains ( v800 . m19 ) , v122 = v604 . build ( ) ) } )
+L66 val v179 = DeltaTable . forName ( spark , v165 )
+L67 assert ( v179 . toDF . schema == v473 )
+L69 val ( v1634 , v2260 , v366 , v1571 ) = v179 . detail ( ) . select ( "n1468" , "n1469" , "n1558" , "n1522" ) . as [ ( String , Seq [ String ] , Map [ String , String ] , Seq [ String ] ) ] . head ( )
+L83 val v2261 = v179 . toDF . schema . m120
+L87 val v2262 = v2261 . find ( _ . m19 == v782 )
+L88 assert ( v2262 . m296 , s1192[letters,space] )
+L89 val v800 = v2262 . m26
+L92 if ( v800 . m53 . contains ( "n1109~2.n1452" ) )
+L93 val v2263 = v800 . m53 . getString ( "n1109~2.n1452" )
+L94 assert ( v2263 == v1591 , s1193[letters,space,quote] )
+L101 val v2262 = v2261 . find ( _ . m19 == v782 )
+L102 assert ( v2262 . m296 , s1194[letters,space] )
+L110 v2251 ( v2264 , v2265 , v2266 , v2267 , v2268 , v2269 , Some ( v2270 ) , v2271 , v2272 )
+L127 v2251 ( v2264 , v2265 , v2266 , v2267 , v2268 , v2269 , Some ( v2270 ) , v2271 , v2272 )
+L145 v2251 ( s790[letters,quote] , v2265 , v2266 , v2267 , v2268 , v2269 , Some ( v2270 ) , v2271 , v2272 )
+L161 val v242 = if ( v1677 )
+L162 v198 . m72 . m82 . DeltaTable . createIfNotExists ( spark )
+L164 v198 . m72 . m82 . DeltaTable . create ( spark )
+L166 v2273 ( v242 , v169 , v131 )
+L173 val v242 = if ( v1678 )
+L174 v198 . m72 . m82 . DeltaTable . createOrReplace ( spark )
+L176 v198 . m72 . m82 . DeltaTable . replace ( spark )
+L178 v2273 ( v242 , v169 , v131 )
+L181 private def v2273 ( v173 : v1587 , v169 : Option [ String ] , v131 : Option [ String ] , v2274 : Boolean = false ) : v1587 =
+L186 var v242 = v173
+L188 v242 = v242 . tableName ( v169 . m26 )
+L191 v242 = v242 . location ( v131 . m26 )
+L193 v242 . addColumn ( v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , "n1100" ) . dataType ( "n1150~2" ) . nullable ( true ) . comment ( "n510" ) . build ( ) )
+L197 v242 . addColumn ( v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , "n1101" ) . dataType ( "n1150~2" ) . nullable ( false ) . generatedAlwaysAs ( s1195[digits,letters,space] ) . build ( ) )
+L201 v242 . addColumn ( v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , "n1621" ) . dataType ( "n1151~2" ) . comment ( "n1687" ) . build ( ) )
+L206 v242 . clusterBy ( "n1100" , "n1621" )
+L208 v242 . partitionedBy ( "n1100" )
+L210 v242 . property ( "n510" , "n1687" )
+L211 v242 . comment ( s1196[letters,space] )
+L212 v242
+L215 v1117 ( sql`CREATE TABLE WITH n1520 SCHEMA AND n1668 n1196~2` )
+L218 spark . range ( INT ) . toDF ( "n1171" ) . write . format ( "parquet" ) . saveAsTable ( "n1296" )
+L219 val v2275 = spark . read . format ( "parquet" ) . table ( "n1296" ) . schema
+L220 v198 . m72 . m82 . DeltaTable . create ( spark ) . location ( v361 . m135 ) . addColumns ( v2275 ) . addColumn ( "n1142" , "n1151~2" , false ) . execute ( )
+L225 v2251 ( s790[letters,quote] , s1197[letters,space] , v2255 = Set ( "n1171" ) )
+L231 v1117 ( sql`CREATE TABLE WITH n1771 OF n1772 - WITH n1165 n1773` )
+L233 v198 . m72 . m82 . DeltaTable . create ( spark ) . tableName ( "n1674" ) . addColumn ( "n1100" , "n1150~2" ) . addColumn ( "n1101" , IntegerType ) . addColumn ( "n1621" , "n1151~2" , false ) . addColumn ( "n1622" , StringType , true ) . addColumn ( v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , "n1623" ) . dataType ( "n1690" ) . comment ( "n510" ) . nullable ( false ) . m200 ) . addColumn ( v198 . m72 . m82 . DeltaTable . columnBuilder ( spark , "n1624" ) . dataType ( LongType ) . generatedAlwaysAs ( s1198[digits,letters,space] ) . m200 ) . execute ( )
+L252 v2251 ( "n1674" , s1199[digits,letters,space] , v2252 = Map ( "n1624" -> s1198[digits,letters,space] ) , v2254 = Map ( "n1623" -> "n510" ) , v2255 = Set ( "n1100" , "n1101" , "n1622" , "n1624" ) )
+L263 DeltaTable . columnBuilder ( spark , "n1142" ) . generatedAlwaysAs ( "true" ) . nullable ( true ) . build ( )
+L271 v165 =>
+L272 v2276 ( v1677 = false , Some ( v165 ) ) . execute ( )
+L283 v1117 ( sql`CREATE TABLE - n1774 IF n1519 EXISTS` )
+L285 spark . sql ( sql`CREATE TABLE n1775 ( n1100 INT ) USING DELTA` )
+L292 v1117 ( sql`CREATE TABLE - n1776 IF n1519 EXISTS` )
+L294 spark . sql ( sql`CREATE TABLE n1775 ( n1100 INT ) USING DELTA` )
+L296 v2251 ( "n1775" , s1200[digits,letters,space] , v2255 = Set ( "n1100" ) )
+L300 v165 =>
+L301 v2276 ( v1677 = true , Some ( v165 ) ) . execute ( )
+L318 v165 =>
+L319 spark . sql ( sql`CREATE TABLE n1777 ( n1100 INT ) USING DELTA` )
+L320 v2277 ( v1678 = false , Some ( v165 ) ) . execute ( )
+L324 spark . sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT ) USING DELTA LOCATION s14[letters]` )
+L329 spark . sql ( sql`CREATE TABLE delta . `n9` ( n1100 INT ) USING DELTA` )
+L333 v165 =>
+L334 v2277 ( v1678 = true , Some ( v165 ) ) . execute ( )
+L347 v198 . m72 . m82 . DeltaTable . create ( spark ) . addColumn ( "n1100" , "n1150~2" ) . execute ( )
+L354 v198 . m72 . m82 . DeltaTable . create ( spark ) . tableName ( "n1775" ) . addColumn ( "n1100" , "n1150~2" ) . partitionedBy ( "n1101" ) . execute ( )
+L369 v198 . m72 . m82 . DeltaTable . create ( spark ) . tableName ( s790[letters,quote] ) . addColumn ( "n1100" , "n1150~2" ) . location ( s1201[letters] ) . execute ( )
+L382 v198 . m72 . m82 . DeltaTable . create ( spark ) . tableName ( s790[letters,quote] ) . addColumn ( "n1100" , "n1150~2" ) . location ( v91~2 ) . execute ( )
+L393 v198 . m72 . m82 . DeltaTable . create ( spark ) . tableName ( s660[letters,quote] ) . addColumn ( "n1100" , "n1150~2" ) . location ( v91~2 ) . execute ( )
+L410 v2251 ( v2264 , v2265 , v2266 , v2267 , v2268 , v2269 , Some ( v2270 ) , v2258 = v2272 , v2259 = v2278 )
+L421 v165 =>
+L422 val v173 = DeltaTable . create ( spark )
+L423 v2273 ( v173 , Some ( v165 ) , None , true ) . execute ( )
+L426 v165 =>
+L427 spark . sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT ) USING DELTA` )
+L428 val v173 = DeltaTable . replace ( spark )
+L429 v2273 ( v173 , Some ( v165 ) , None , true ) . execute ( )
+L432 v165 =>
+L433 spark . sql ( sql`CREATE TABLE TEMPLATE ( n1100 INT ) USING DELTA` )
+L434 val v173 = DeltaTable . createOrReplace ( spark )
+L435 v2273 ( v173 , Some ( v165 ) , None , true ) . execute ( )
+L440 v198 . m72 . m82 . DeltaTable . create ( spark ) . tableName ( "n1775" ) . addColumn ( "n1100" , "n1150~2" ) . clusterBy ( "n1101" ) . execute ( )
+L453 v198 . m72 . m82 . DeltaTable . create ( spark ) . tableName ( "n1775" ) . addColumn ( "n1100" , "n1150~2" ) . addColumn ( "n1101" , "n1150~2" ) . partitionedBy ( "n1101" ) . clusterBy ( "n1100" ) . execute ( )
+L464 v1117 ( sql`CREATE TABLE WITH n1449 COLUMNS` )
+L467 DeltaTable . create ( spark ) . tableName ( "n1775" ) . addColumn ( DeltaTable . columnBuilder ( spark , "n1686" ) . dataType ( "n1498" ) . nullable ( false ) . generatedAlwaysAsIdentity ( ) . build ( ) ) . addColumn ( DeltaTable . columnBuilder ( spark , "n1317" ) . dataType ( "n1498" ) . nullable ( false ) . generatedByDefaultAsIdentity ( ) . build ( ) ) . addColumn ( DeltaTable . columnBuilder ( spark , "n1685" ) . dataType ( "n1498" ) . nullable ( false ) . generatedAlwaysAsIdentity ( v2063 = INT , v2279 = INT ) . build ( ) ) . addColumn ( DeltaTable . columnBuilder ( spark , "n1778" ) . dataType ( "n1498" ) . nullable ( false ) . generatedByDefaultAsIdentity ( v2063 = INT , v2279 = INT ) . build ( ) ) . location ( v91~2 ) . execute ( )
+L501 val v165 = DeltaTable . forPath ( spark , v91~2 )
+L502 val v88 = v165 . toDF . schema
+L505 assert ( v88 . fieldNames . m2 === Seq ( "n1686" , "n1317" , "n1685" , "n1778" ) )
+L506 v88 . m120 . foreach {
+L506 v800 =>
+L507 assert ( v800 . m211 . m1132 === "n1498" )
+L508 assert ( ! v800 . m848 )
+L514 spark . sql ( sql`INSERT INTO delta . `n9` ( n1317 , n1778 ) VALUES ( INT , INT )` )
+L518 val v51 = spark . sql ( sql`SELECT * FROM delta . `n9`` ) . collect ( )
+L519 assert ( v51 . m24 === 1 )
+L520 assert ( v51 ( 0 ) . getLong ( 0 ) === 1 )
+L521 assert ( v51 ( 0 ) . getLong ( 1 ) === INT )
+L522 assert ( v51 ( 0 ) . getLong ( INT ) === INT )
+L523 assert ( v51 ( 0 ) . getLong ( INT ) === INT )
+L528 spark . sql ( sql`INSERT INTO delta . `n9` ( n1686 , n1317 , n1685 , n1778 ) VALUES ( INT , INT , INT , INT )` )

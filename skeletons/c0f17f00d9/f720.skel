@@ -1,0 +1,10 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L37 def v8051 ( v5 : v90 , v9 : => DataFrame , v1224 : Seq [ Row ] ) : Unit =
+L38 v718 ( v9 . drop ( v8052 ) , v1224 )
+L40 val v8053 = v9 . select ( v8054 , v8052 ) . collect ( ) . map {
+L56 v8053 . m285 . foreach {
+L57 assert ( v8053 ( v365 ) === v8055 ( v365 ) )
+L61 def v8051 ( v5 : v90 , v9 : => DataFrame , v1224 : DataFrame ) : Unit =
+L62 v8051 ( v5 , v9 , v1224 . collect ( ) )

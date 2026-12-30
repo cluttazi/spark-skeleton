@@ -1,0 +1,41 @@
+language scala
+L24 import org.apache.spark.paths.OTHER
+L25 import org.apache.spark.sql.SparkSession
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.catalog.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L31 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table,OTHER}
+L32 import org.apache.spark.sql.OTHER.read.star
+L33 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L34 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L35 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L36 import org.apache.spark.sql.types.StructType
+L37 import org.apache.spark.sql.util.{OTHER,OTHER}
+L62 private [ v7339 ] def v7340 ( v5392 : Boolean , v5432 : Boolean , v7341 : Boolean , v7342 : Boolean ) : Boolean =
+L67 ( ( v5392 && ! v5432 ) || v7342 ) && v7341
+L75 def v4467 ( spark : SparkSession ) : Boolean = spark . conf . get ( v142 . m2415 . m71 , "false" ) . m1038
+L104 def v7343 ( spark : SparkSession , v656 : v657 , v165 : Table , v5392 : Boolean , v5432 : Boolean , v550 : StructType ) : Option [ v5431 ] =
+L112 val v7341 = v4467 ( spark )
+L115 if ( v7340 ( v5392 , v5432 , v7341 , v7342 = v3008 . m1432 ) )
+L122 val v122 = v711 . m3005 ( v165 , spark , v656 , v5392 )
+L125 val v7344 = v7343 ( spark , v3385 , v169 , v550 , v122 )
+L126 if ( v7344 . isEmpty )
+L131 v7344
+L148 private def v7343 ( spark : SparkSession , v7345 : String , v169 : String , v550 : StructType , v122 : v711 ) : Option [ v5431 ] =
+L155 val v1559 = v7346 . m3006 ( spark , v122 )
+L156 Some ( new v5431 ( spark , v7345 , v169 , v550 , v1559 ) )
+L195 class v5431 ( spark : SparkSession , v7345 : String , v169 : String , v550 : StructType , v7347 : v712 )
+L215 new v7348 ( spark , v7345 , v169 , v550 , v7347 )
+L229 class v7348 ( spark : SparkSession , v7345 : String , v169 : String , v550 : StructType , v7347 : v712 )
+L312 new v7349 ( spark , v7345 , v169 , v550 , v7347 , v7350 , v7351 , v7352 )
+L321 class v7349 ( spark : SparkSession , v7345 : String , v169 : String , v550 : StructType , v7347 : v712 , v7353 : Array [ v289~2 ] , v3772 : StructType , v1584 : Option [ Int ] ) extends v1881~2 with v285~2
+L393 new v7354 ( spark , v550 , v3772 , v7355 . m3007 )
+L414 class v7354 ( spark : SparkSession , v550 : StructType , v3772 : StructType , v7356 : Option [ v7357 ] )
+L421 import org.apache.spark.util.OTHER
+L432 val v2 = spark . sessionState . m197 ( )
+L438 v7356 . foreach ( _ . m3008 ( v2 ) )
+L440 new v3072 ( v2 )
+L448 private val v7358 = new v3114 ( ) . m1717 ( v345 = spark , v765 = v550 , v494 = StructType ( v96 ) , v3772 = v3772 , v3773 = Seq . empty , v1729 = Map ( v1842~2 . m3009 -> "false" ) , v451 = v451 . m724 )
+L473 new v7359 ( v7360 , v7358 )

@@ -1,0 +1,15 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER
+L39 spark . range ( 0 ) . selectExpr ( sql`n183` , sql`"n1080" AS n2490~2` ) . write . format ( "delta" ) . save ( v91~2 )
+L40 spark . range ( INT ) . selectExpr ( sql`n183` , sql`"n4507" AS n2490~2` ) . filter ( sql`n183 % INT = 0` ) . write . format ( "delta" ) . save ( v11643 )
+L49 spark . range ( v95 * INT , v95 * INT + INT ) . selectExpr ( sql`n183` , sql`"n4508" AS n2490~2` ) . createOrReplaceTempView ( "n1112" )
+L52 sql ( sql`MERGE INTO delta . `n9` n17 USING n1112 n18 ON n18 . n183 = n17 . n183 | WHEN MATCHED THEN UPDATE SET * | WHEN NOT MATCHED THEN INSERT *` . m32 )
+L60 sql ( sql`DELETE FROM delta . `n9` WHERE n183 < INT` )
+L64 val v1013 = spark . read . format ( "delta" ) . option ( "readChangeFeed" , "true" ) . option ( "startingVersion" , v36 ) . option ( "endingVersion" , v36 ) . load ( v91~2 )
+L71 v1013 . filter ( sql`n1117 != "n1828"` ) . createOrReplaceTempView ( "n4509" )
+L72 sql ( sql`MERGE INTO delta . `n9` n17 USING n4509 n18 ON n18 . n183 = n17 . n183 | WHEN MATCHED AND n18 . n1117 = "n1754" OR n18 . n1117 = "n1717" | THEN UPDATE SET * | WHEN MATCHED AND n18 . n1117 = "n1398" THEN DELETE | WHEN NOT MATCHED THEN INSERT *` . m32 )
+L83 val v217 = spark . range ( INT , INT ) . selectExpr ( sql`n183` , sql`"n4508" AS n2490~2` )
+L84 v718 ( spark . read . format ( "delta" ) . load ( v11643 ) , v217 )

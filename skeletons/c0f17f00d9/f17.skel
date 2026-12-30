@@ -1,0 +1,36 @@
+language PY
+L17 import SparkSession
+L18 import col, expr
+L19 import DeltaTable
+L23 v91~2 = s634[letters]
+L24 v163 = s635[letters]
+L28 spark = SparkSession.builder.appName(s637[letters,space]).master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").getOrCreate()
+L36 def u2():
+L39   spark.sql(sql`DROP TABLE IF EXISTS n1115`)
+L40   spark.sql(sql`DROP TABLE IF EXISTS n1116`)
+L43 def u3(v164):
+L44   return spark.read.format("delta").option("readChangeFeed", "true").option("startingVersion", str(v164)).table("n1115").orderBy("n1117", "n183")
+L51 def u4(v164):
+L52   return spark.readStream.format("delta").option("readChangeFeed", "true").option("startingVersion", str(v164)).table("n1115").writeStream.format("console").option("n1118", INT).start()
+L64 try:
+L66   spark.sql(sql`CREATE TABLE n1115 ( n183 INT , n1104 STRING , n1119 INT ) USING DELTA PARTITIONED BY ( n1119 ) TBLPROPERTIES ( "delta.enableChangeDataFeed" = TRUE ) LOCATION s638[digits]`.format(v91~2))
+L73   spark.range(0, INT).selectExpr(sql`cast ( n183 AS INT ) AS n183`, sql`cast ( n183 AS STRING ) AS n1104`, sql`cast ( n183 % INT + INT AS INT ) AS n1119`).write.format("delta").mode("append").save(v91~2)
+L83   spark.read.format("delta").load(v91~2).orderBy("n183").show()
+L86   u3(1).show()
+L88   v165 = DeltaTable.forPath(spark, v91~2)
+L93   v165.update(set={"n183": expr(sql`n183 + 1`)})
+L94   u3(INT).show()
+L99   v165.delete(condition=expr(sql`n183 >= INT`))
+L100   u3(INT).show()
+L105   v165.delete(condition=expr(sql`n1119 = INT`))
+L106   u3(INT).show()
+L110   spark.sql(sql`CREATE TABLE n1116 ( n183 INT , n1104 STRING , n1119 INT ) USING DELTA LOCATION s638[digits]`.format(v163))
+L114   spark.range(0, INT).selectExpr(sql`cast ( n183 AS INT ) AS n183`, sql`cast ( n183 AS STRING ) AS n1104`, sql`cast ( n183 % INT + INT AS INT ) AS n1119`).write.format("delta").mode("append").saveAsTable("n1116")
+L120   v166 = spark.sql(sql`SELECT * FROM n1116`)
+L124   v165.alias("n1120").merge(v166.alias("n1112"), sql`n1120 . n183 = n1112 . n183`).whenMatchedUpdate(set={"n183": "n1112.n183", "n1119": sql`n1112 . n1119 + INT`}).whenNotMatchedInsertAll().execute()
+L132   u3(INT).show()
+L137   v167 = u4(0)
+L138   v167.awaitTermination(INT)
+L139   v167.stop()
+L142 finally:
+L143   spark.stop()

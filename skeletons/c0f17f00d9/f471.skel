@@ -1,0 +1,35 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L26 import org.apache.spark.sql.delta.star
+L27 import org.apache.spark.sql.delta.OTHER.star
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.util.star
+L37 import org.apache.spark.internal.OTHER
+L38 import org.apache.spark.sql.{Dataset,Row,SparkSession}
+L39 import org.apache.spark.sql.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.catalog.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.types.StructType
+L44 import org.apache.spark.util.{OTHER,OTHER}
+L82 def v505 : Dataset [ v94 ]
+L142 protected def v5570 ( v869 : String , v5571 : Dataset [ v94 ] , v5572 : String , v5573 : v90 ) : Dataset [ v94 ] =
+L149 val v5574 = v1998 . m2417 ( v5572 , v5571 )
+L152 v5574
+L181 protected def v5575 ( spark : SparkSession , v84 : v85 , v5576 : v90 , v5577 : v149 , v5578 : v908 . m429~2 , v5579 : Option [ Map [ String , v5580 ] ] ) : Seq [ Row ] =
+L200 val v5581 = v5582 ( spark , v84 . m64 , v5578 . m19 )
+L203 v84 . m215 ( v5581 , v4078 = true )
+L208 if ( v84 . m64 . m328 . count ( ) > 0 )
+L211 val v5583 = v2804 . m328
+L213 v5570 ( v5578 . m19 , v5583 , v5584 , v5576 ) . collectAsList ( )
+L224 val v2338 = v5585 ( spark , v84 , v5578 . m19 )
+L271 v84 . m1976 ( spark , v86 , Some ( v2338 ) , v5578 , v239 , v5586 . mapValues ( _ . m10 ( ) ) . m15 , v922 = v5587 )
+L373 private def v5582 ( spark : SparkSession , v4652 : v693 , v869 : String ) : Metadata =
+L433 private def v5585 ( spark : SparkSession , v84 : v85 , v869 : String ) : v121 =
+L449 val v5588 = if ( v4069 . m1800 ( spark ) && ! v633 ( v84 . m64 ) )
+L461 val v5589 = v84 . m53 . m1193 ++ v5454 ++ v5588
+L463 val v5590 = v84 . m53 . copy ( v149~2 = v5589 )
+L464 var ( v2120 , v2340 , v4735 ) = v121 . m2418 ( spark , v5590 )

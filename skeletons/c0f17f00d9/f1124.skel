@@ -1,0 +1,16 @@
+language scala
+L24 import org.apache.spark.sql.delta.star
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.backfill.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L31 import org.apache.spark.sql.delta.util.OTHER
+L35 import org.apache.spark.sql.{Column,DataFrame}
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L111 v12141 ( new v91 ( v361 . m135 ) , spark . sessionState . m197 ( ) ) . map ( _ . m3921 . m3922 . m168 . m2 )
+L134 implicit class v12142 ( v9 : DataFrame )
+L135 def v12143 ( v4012 : String , v4462 : Column ) : DataFrame = v288~2 . m3923 ( v9 , v4012 , v4462 , v4457 = false )
+L140 def v12144 ( v4012 : String , v4454 : Column ) : DataFrame = v3233 . m3924 ( v9 , v4012 , v4454 , v4457 = false )
+L296 spark . sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( s14[letters] = TRUE )` )

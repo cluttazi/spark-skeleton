@@ -1,0 +1,178 @@
+language scala
+L23 import io.delta.tables.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.OTHER.OTHER
+L26 import org.apache.spark.sql.{functions,AnalysisException,Column,DataFrame,Dataset,Row,SparkSession}
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.star
+L30 import org.apache.spark.sql.OTHER.delta.OTHER.star
+L41 class DeltaTable private [ v811 ] ( private val v9 : Dataset [ Row ] , private val v165 : v2172 . DeltaTable )
+L46 private def v345 : SparkSession = v9 . sparkSession
+L54 def as ( v2197 : String ) : DeltaTable = new DeltaTable ( v9 . as ( v2197 ) , v165 )
+L62 def v2197 ( v2197 : String ) : DeltaTable = as ( v2197 )
+L69 def toDF : Dataset [ Row ] = v9
+L81 private def v2198 ( v1566 : Option [ Double ] ) : DataFrame =
+L82 val v2199 = v2172 . m1096 . m204 ( ) . m1091 ( v165 )
+L85 v1566 . foreach ( v2199 . m1097 )
+L86 val v1557 = v2172 . m710 . m204 ( ) . m1098 ( v2199 ) . build ( )
+L90 v2179 ( v1557 )
+L91 v345 . m6
+L105 def v2199 ( v1566 : Double ) : DataFrame =
+L106 v2198 ( Some ( v1566 ) )
+L119 def v2199 ( ) : DataFrame =
+L120 v2198 ( None )
+L130 private def v2200 ( v1584 : Option [ Int ] ) : DataFrame =
+L131 val v2201 = v2172 . m810 . m204 ( ) . m1091 ( v165 )
+L134 val v1558 = v2172 . m706 . m204 ( ) . m1099 ( v2201 ) . build ( )
+L135 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1558 )
+L136 val v2183 = v2184 . m1086 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L137 val v9 = v345 . m1088 ( _ . m1089 ( v2183 ) )
+L139 case Some ( v1584 ) => v9 . limit ( v1584 )
+L140 case None => v9
+L152 def v783 ( v1584 : Int ) : DataFrame =
+L153 v2200 ( Some ( v1584 ) )
+L162 def v783 ( ) : DataFrame =
+L163 v2200 ( v1584 = None )
+L174 def v2202 ( ) : DataFrame =
+L175 val v2203 = v2172 . m811 . m204 ( ) . m1091 ( v165 )
+L178 val v1558 = v2172 . m706 . m204 ( ) . m1100 ( v2203 ) . build ( )
+L179 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1558 )
+L180 val v2183 = v2184 . m1086 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L181 v345 . m1088 ( _ . m1089 ( v2183 ) )
+L192 val v97 = v2172 . m808 . m204 ( ) . m1075 ( v9 . m715 . m1076 )
+L195 v208 . foreach ( v354 => v97 . m1078 ( v2181 ( v354 ) ) )
+L196 val v1558 = v2172 . m706 . m204 ( ) . m1101 ( v97 ) . build ( )
+L197 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1558 )
+L198 val v2183 = v2184 . m1086 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L199 v345 . m1088 ( _ . m1089 ( v2183 ) ) . collect ( )
+L209 def v97 ( v208 : String ) : Unit =
+L210 v97 ( functions . expr ( v208 ) )
+L220 def v97 ( v208 : Column ) : Unit =
+L229 def v97 ( ) : Unit =
+L256 DeltaOptimizeBuilder ( v345 , v165 )
+L276 val v1172 = v2172 . m820 . m204 ( ) . m1075 ( v9 . m715 . m1076 ) . m1102 ( v1561 . m166 )
+L280 v208 . foreach ( v354 => v1172 . m1078 ( v2181 ( v354 ) ) )
+L281 val v1558 = v2172 . m706 . m204 ( ) . m1103 ( v1172 ) . build ( )
+L282 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1558 )
+L283 val v2183 = v2184 . m1086 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L284 v345 . m1088 ( _ . m1089 ( v2183 ) ) . collect ( )
+L302 def v1172 ( v209 : Map [ String , Column ] ) : Unit =
+L326 def v1172 ( v209 : java . m188 . Map [ String , Column ] ) : Unit =
+L327 v1172 ( v209 . m168 . m212 [ Map [ String , Column ] ] )
+L349 def v1172 ( v208 : Column , v209 : Map [ String , Column ] ) : Unit =
+L376 def v1172 ( v208 : Column , v209 : java . m188 . Map [ String , Column ] ) : Unit =
+L394 v1172 ( v2204 ( v209 ) )
+L415 v1172 ( v2204 ( v209 . m168 . m15 ) )
+L515 def v2180 ( v166 : DataFrame , v208 : String ) : DeltaMergeBuilder =
+L516 v2180 ( v166 , functions . expr ( v208 ) )
+L569 def v2180 ( v166 : DataFrame , v208 : Column ) : DeltaMergeBuilder =
+L570 DeltaMergeBuilder ( this , v166 , v208 )
+L573 private def v2205 ( v1285 : String , v1578 : Boolean , v1579 : Boolean , v366 : Map [ String , String ] , v1825 : Option [ Int ] = None , v1826 : Option [ String ] = None ) : DeltaTable =
+L580 val v2206 = v2172 . m805 . m204 ( ) . m1091 ( v165 ) . m1075 ( v1285 ) . m1104 ( v1578 ) . m1105 ( v1579 ) . m1106 ( v366 . m166 )
+L587 v1825 . foreach ( v2206 . m1107 )
+L588 v1826 . foreach ( v2206 . m1108 )
+L589 val v1557 = v2172 . m710 . m204 ( ) . m1109 ( v2206 ) . build ( )
+L590 v2179 ( v1557 )
+L591 DeltaTable . m1110 ( v345 , v1285 )
+L616 def v2206 ( v1285 : String , v1578 : Boolean , v1579 : Boolean , v366 : Map [ String , String ] ) : DeltaTable =
+L621 v2205 ( v1285 , v1578 , v1579 , v366 , v1825 = None , v1826 = None )
+L641 def v2206 ( v1285 : String , v1578 : Boolean , v1579 : Boolean ) : DeltaTable =
+L642 v2206 ( v1285 , v1578 , v1579 , v366 = Map . empty [ String , String ] )
+L660 def v2206 ( v1285 : String , v1578 : Boolean ) : DeltaTable =
+L661 v2206 ( v1285 , v1578 , v1579 = false )
+L689 def v2207 ( v365 : Int , v1285 : String , v1578 : Boolean , v1579 : Boolean , v366 : Map [ String , String ] ) : DeltaTable =
+L695 v2205 ( v1285 , v1578 , v1579 , v366 , v1825 = Some ( v365 ) , v1826 = None )
+L720 def v2207 ( v365 : Int , v1285 : String , v1578 : Boolean , v1579 : Boolean ) : DeltaTable =
+L722 v2207 ( v365 , v1285 , v1578 , v1579 , v366 = Map . empty [ String , String ] )
+L743 def v2207 ( v365 : Int , v1285 : String , v1578 : Boolean ) : DeltaTable =
+L744 v2207 ( v365 , v1285 , v1578 , v1579 = false )
+L774 def v2208 ( v386 : String , v1285 : String , v1578 : Boolean , v1579 : Boolean , v366 : Map [ String , String ] ) : DeltaTable =
+L780 v2205 ( v1285 , v1578 , v1579 , v366 , v1825 = None , v1826 = Some ( v386 ) )
+L806 def v2208 ( v386 : String , v1285 : String , v1578 : Boolean , v1579 : Boolean ) : DeltaTable =
+L808 v2208 ( v386 , v1285 , v1578 , v1579 , v366 = Map . empty [ String , String ] )
+L831 def v2208 ( v386 : String , v1285 : String , v1578 : Boolean ) : DeltaTable =
+L832 v2208 ( v386 , v1285 , v1578 , v1579 = false )
+L843 private def v2209 ( v365 : Option [ Long ] , v386 : Option [ String ] ) : DataFrame =
+L844 val v2210 = v2172 . m817 . m204 ( ) . m1091 ( v165 )
+L847 v365 . foreach ( v2210 . m1107 )
+L848 v386 . foreach ( v2210 . m1108 )
+L849 val v1558 = v2172 . m706 . m204 ( ) . m1111 ( v2210 ) . build ( )
+L850 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1558 )
+L851 val v2183 = v2184 . m1086 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L852 val v51 = v345 . m1088 ( _ . m1089 ( v2183 ) ) . m1095 ( )
+L854 v51 . m14 . m2 . m166
+L856 v51 . close ( )
+L858 v345 . createDataFrame ( v63 , v51 . schema )
+L869 def v2211 ( v365 : Long ) : DataFrame =
+L870 v2209 ( v365 = Some ( v365 ) , v386 = None )
+L883 def v2212 ( v386 : String ) : DataFrame =
+L884 v2209 ( v365 = None , v386 = Some ( v386 ) )
+L908 def v2213 ( v98 : String ) : Unit =
+L909 val v2213 = v2172 . m711~2 . m204 ( ) . m1091 ( v165 ) . m1112 ( v98 )
+L913 val v1557 = v2172 . m710 . m204 ( ) . m1113 ( v2213 ) . build ( )
+L914 v2179 ( v1557 )
+L928 val v2214 = v2172 . m821 . m204 ( ) . m1091 ( v165 ) . m1114 ( v1572 ) . m1115 ( v1573 )
+L933 val v1557 = v2172 . m710 . m204 ( ) . m1116 ( v2214 ) . build ( )
+L934 v2179 ( v1557 )
+L947 def v2215 ( v1574 : String ) : Unit =
+L948 val v2215 = v2172 . m804 . m204 ( ) . m1091 ( v165 ) . m1117 ( v1574 )
+L952 val v1557 = v2172 . m710 . m204 ( ) . m1118 ( v2215 ) . build ( )
+L953 v2179 ( v1557 )
+L957 val v2216 = v2172 . m812 . m204 ( ) . m1091 ( v165 ) . m1117 ( v1574 )
+L961 v1575 . foreach ( v2216 . m1119 )
+L962 val v1557 = v2172 . m710 . m204 ( ) . m1120 ( v2216 ) . build ( )
+L963 v2179 ( v1557 )
+L990 def v2216 ( v1574 : String , v1575 : Boolean ) : Unit =
+L1020 def v2216 ( v1574 : String ) : Unit =
+L1024 private def v2179 ( v1557 : v2172 . m710 ) : Unit =
+L1025 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1557 )
+L1026 val v2217 = v2184 . m704 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L1030 v345 . m1121 ( v2217 )
+L1043 object DeltaTable
+L1050 private def v2218 ( ) : SparkSession =
+L1051 SparkSession . m348 . m18 {
+L1067 def v2219 ( v91~2 : String ) : DeltaTable =
+L1068 v2219 ( v2218 ( ) , v91~2 )
+L1078 def v2219 ( v345 : SparkSession , v91~2 : String ) : DeltaTable =
+L1079 v2219 ( v345 , v91~2 , Map . empty [ String , String ] )
+L1101 def v2219 ( v345 : SparkSession , v91~2 : String , v451 : scala . m1122 . Map [ String , String ] ) : DeltaTable =
+L1105 val v165 = v2172 . DeltaTable . m204 ( ) . m1123 ( v2172 . DeltaTable . m76~2 . m204 ( ) . m1123 ( v91~2 ) . m1124 ( v451 . m166 ) ) . build ( )
+L1112 v2220 ( v345 , v165 )
+L1134 def v2219 ( v345 : SparkSession , v91~2 : String , v451 : java . m188 . Map [ String , String ] ) : DeltaTable =
+L1139 v2219 ( v345 , v91~2 , v1658 )
+L1158 def v2221 ( v1581 : String ) : DeltaTable =
+L1159 v2221 ( v2218 ( ) , v1581 )
+L1174 def v2221 ( v345 : SparkSession , v169 : String ) : DeltaTable =
+L1175 val v165 = v2172 . DeltaTable . m204 ( ) . m1125 ( v169 ) . build ( )
+L1179 v2220 ( v345 , v165 )
+L1182 private def v2220 ( v345 : SparkSession , v165 : v2172 . DeltaTable ) : DeltaTable =
+L1183 val v1558 = v2172 . m706 . m204 ( ) . m1126 ( v2172 . m707~2 . m204 ( ) . m1091 ( v165 ) ) . build ( )
+L1187 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1558 )
+L1188 val v2183 = v2184 . m1086 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L1189 val v9 = v345 . m1088 ( _ . m1089 ( v2183 ) )
+L1190 new DeltaTable ( v9 , v165 )
+L1204 def v2222 ( v345 : SparkSession , v657~2 : String ) : Boolean =
+L1205 val v1558 = v2172 . m706 . m204 ( ) . m1127 ( v2172 . m815 . m204 ( ) . m1123 ( v657~2 ) ) . build ( )
+L1209 val v2182 = v915 . m1084 . m1085 . Any . m703~2 ( v1558 )
+L1210 val v2183 = v2184 . m1086 . m204 ( ) . m1087 ( v2182 ) . build ( )
+L1211 v345 . m1128 ( v2223 ) ( _ . m1089 ( v2183 ) ) . head ( )
+L1229 def v2222 ( v657~2 : String ) : Boolean =
+L1230 v2222 ( v2218 ( ) , v657~2 )
+L1247 def v2224 ( ) : DeltaTableBuilder =
+L1248 v2224 ( v2218 ( ) )
+L1262 def v2224 ( spark : SparkSession ) : DeltaTableBuilder =
+L1263 new DeltaTableBuilder ( spark , v2225 ( v1677 = false ) )
+L1280 def v2226 ( ) : DeltaTableBuilder =
+L1281 v2226 ( v2218 ( ) )
+L1295 def v2226 ( spark : SparkSession ) : DeltaTableBuilder =
+L1296 new DeltaTableBuilder ( spark , v2225 ( v1677 = true ) )
+L1313 def v1579 ( ) : DeltaTableBuilder =
+L1314 v1579 ( v2218 ( ) )
+L1328 def v1579 ( spark : SparkSession ) : DeltaTableBuilder =
+L1329 new DeltaTableBuilder ( spark , v2227 ( v1678 = false ) )
+L1346 def v2228 ( ) : DeltaTableBuilder =
+L1347 v2228 ( v2218 ( ) )
+L1361 def v2228 ( spark : SparkSession ) : DeltaTableBuilder =
+L1362 new DeltaTableBuilder ( spark , v2227 ( v1678 = true ) )
+L1379 def v2229 ( v946 : String ) : DeltaColumnBuilder =
+L1394 def v2229 ( spark : SparkSession , v946 : String ) : DeltaColumnBuilder =

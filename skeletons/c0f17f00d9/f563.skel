@@ -1,0 +1,14 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.star
+L25 import org.apache.spark.sql.delta.implicits.star
+L28 import org.apache.spark.sql.SparkSession
+L29 import org.apache.spark.sql.OTHER.expressions.OTHER
+L30 import org.apache.spark.sql.types.StructType
+L45 class v6556 ( spark : SparkSession , val v6846 : Seq [ v6551 [ v577~2 ] ] , v90~2 : v90 , v91~2 : v91 , v532~2 : v693 , override val v6564 : Option [ Map [ String , v6847 ] ] = None ) extends v6567 ( spark , v90~2 , v91~2 , v532~2 )
+L58 val v318 = v6846 . flatMap {
+L90 v90 . m1510 ( v494 , v318 . toDF ( spark ) , v1576 ) . as [ v94 ] . collect ( )
+L96 v6846 . flatMap ( _ . m1505 ) . map ( v100 => v6171 ( v100 . m76 ) . m10 ) . m14
+L103 override val v3036 : Long = v6846 . flatMap ( _ . m1505 ) . map ( _ . m33 . m18 ( 0 ) ) . m27

@@ -1,0 +1,18 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.internal.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L41 val v9 = ( 1 v101 v1659 ) . map ( v95 => ( v95 , v95 ) ) . toDF ( "n1075" , "n1076" )
+L43 v9 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v165 )
+L48 val v90~2 = v90 . m49 ( spark , v719 ( v165 ) )
+L49 v90~2 . update ( ) . m328 . collect ( ) . m156
+L137 val v90~2 = v90 . m49 ( spark , v719 ( v165 ) )
+L139 val v441 = v90~2 . m635 . m636 ( None )
+L140 assert ( v441 . filter ( _ . m429 == sql`n1486` ) . m24 == v11661 )

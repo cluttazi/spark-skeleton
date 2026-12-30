@@ -1,0 +1,37 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L35 import org.apache.spark.sql.util.OTHER.star
+L39 import org.apache.spark.internal.OTHER
+L40 import org.apache.spark.sql.SparkSession
+L41 import org.apache.spark.sql.OTHER.catalog.OTHER
+L161 case None => spark . sessionState . conf . getConf ( v142 . m3202 )
+L166 protected def spark : SparkSession = SparkSession . m933
+L172 v4069 . m1946 ( spark , v446 , v532~2 )
+L190 v4046 ( v7892 = v7892 . m10 , v7893 = if ( Set ( v7894 . m3203 , v7894 . m3204 ) . contains ( v7892 ) ) { v446 . flatMap { v3391 => v4069 . m3205 ( spark , v657~2 = v3391 . m304 ) } . m18 ( "n2476" ) } else { "n1080~2" } , v7895 = Map . empty )
+L223 v5707 . m375 ( spark , v677~2 )
+L234 v5707 . m3206 ( spark , v14 , v365 )
+L250 private [ v691 ] lazy val v7896 = spark . sessionState . conf . getConf ( v142 . m2493 )
+L252 private lazy val v7897 = spark . conf . get ( v142 . m1474 )
+L282 private val ( v4047 , v4048 ) = v4216 . m3207 ( v7897 )
+L371 def v7898 ( spark : SparkSession , v3178 : Long , v132 : Long , v4027 : Long , v4028 : Long , v4245 : Long , v4029 : Long , v556 : v532 , v4248 : Boolean , v1245 : v1245~2 , v4249 : Option [ v3138~2 ] , v3656 : Option [ v686 ] , v4038 : Long , v4345 : Option [ v4051~2 ] = None , v4049 : Boolean = false ) : Unit =
+L389 val v7899 = v4248 || spark . sessionState . conf . getConf ( v142 . m3208 )
+L393 val v4034 = if ( v7899 ) v556 . m430 else - 1
+L394 val v4035 = if ( v7899 ) v556 . m251 else - 1
+L399 val v4215 = if ( ! v7896 || v4030 == 0 || v4031 == 0 )
+L402 v4215 . m3209 ( v4047 , v4048 )
+L403 val v523 = v4025 ( v132 = v132 , v1405 = v3178 , v1244 = v556 . m65 , v4026 = v4245 , v4027 = v4027 , v4028 = v4028 , v4029 = v4029 , v4030 = v4030 - v4215 . m3210 . m35 , v4031 = v4031 - v4215 . m3210 . m35 , v4032 = v4032 , v4033 = v4033 - v4215 . m3211 , v4034 = v4034 , v4035 = v4035 , v4036 = v4036 , v4037 = v4037 , v121~2 = v556 . m360 , v4038 = v4038 , v4039 = v556 . m1283 ( ) , v4040 = v556 . m1282 ( ) , v4041 = v4248 , v73 = v7900 , v604 = v7901 , v4042 = v7902 , v4043 = v7903 . m33 , v4044 = v556 . m53 . m281 . m33 , v1245 = v1245 . m10 , v4045 = v7904 ( v4214 ) , v3138 = v4249 . map ( v2633 . m3212 ) , v4047 = v4047 . map ( v2633 . m3212 ) , v4048 = v4048 . map ( v2633 . m3212 ) , v4050 = v4050 , v899 = Some ( v899 ) , v4051 = v4345 , v4052 = Some ( v4052~2 . m3213 ( v4030 , v4031 , v7905 ) . m10 ) , v4053 = Option . when ( v7896 ) ( v4053 - v4215 . m3214 ) , v4054 = Option . when ( v7896 ) ( v4054 ) , v4055 = Option . when ( v7896 ) ( v4055 ) , v4056 = Option . when ( v7896 ) ( v4056 ) , v4057 = Option . when ( v7896 ) ( v4057 ) )
+L450 v447 ( v90~2 , v565 . m3215 , v63 = v523 )
+L477 if ( ! v7896 ) return v3514
+L486 if ( v7896 )
+L489 . m18 ( v4216 . m2548 ( v86 , v7897 ) )

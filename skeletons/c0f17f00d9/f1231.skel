@@ -1,0 +1,2 @@
+language java
+L26 v3444 ( "n5174" , s5127[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 , parse_json ( s2119[digits] ) )` , v169 ) ; v3951 ( v169 , List . m91 ( List . m91 ( s663[digits] , s2119[digits] ) ) ) ; } )

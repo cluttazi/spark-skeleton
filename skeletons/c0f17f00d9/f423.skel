@@ -1,0 +1,18 @@
+language scala
+L20 import org.apache.spark.sql.SparkSession
+L21 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER.catalog.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.catalog.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L31 case class v4447 ( v345 : SparkSession ) extends v2373 [ v1883 ]
+L35 v4447 . m1998 ( v345 , v3369 . m1999 ) . m18 ( v3369 )
+L47 def v4449 ( v345 : SparkSession , v3369 : v3407 ) : Option [ v2380 ] =
+L50 v4450 ( v345 , v3369 . m1999 ) . map {
+L61 private def v4450 ( v345 : SparkSession , v4451 : Seq [ String ] , v1729 : Map [ String , String ] = Map . empty ) : Option [ v2321 ] =
+L65 val v4452 = v345 . sessionState
+L66 if ( ! v4452 . conf . m1730 || v4451 . m33 != INT )
+L73 val v1797~2 = v1797 ( v345 , new v91 ( v918 . m324 ) , v1729 = v1729 )
+L74 val v2400 = v4452 . m321 . m322 . m1569
+L75 Some ( v2321 . create ( v2400 , v4451 . m2000 , v1797~2 ) )

@@ -1,0 +1,48 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.optimize.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L27 import org.apache.spark.sql.{DataFrame,OTHER}
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L30 import org.apache.spark.sql.functions.star
+L31 import org.apache.spark.sql.OTHER.OTHER
+L49 spark . sql ( sql`CREATE TABLE delta . `n9` ( n1171 LONG , n1142 LONG ) | USING DELTA | TEMPLATE` . m32 )
+L55 val v9 = spark . range ( v2063 , v1229 , v2279 = 1 , v2284 = 1 ) . select ( col ( "n183" ) % INT as "n1171" , col ( "n183" ) as "n1142" )
+L57 v9070~2 ( v361 , v7060 , v12174 , v9 )
+L66 protected def v9070~2 ( v361 : v93~2 , v7060 : Boolean , v12174 : Boolean , v2894 : DataFrame ) : Unit =
+L71 var v9 = v2894
+L73 val v90~2 = v90 . m49 ( spark , v361 )
+L74 val v532~2 = v90~2 . update ( )
+L75 val v12175 = v3323 . m3934 ( v532~2 . m360 , v532~2 . m53 , v90~2 . m1245 )
+L77 v9 = v9 . m3935 ( v12175 , col ( "n1142" ) )
+L78 val v12176 = v3324 . m3934 ( v532~2 . m360 , v532~2 . m53 , v90~2 . m1245 )
+L81 v9 = v9 . m3936 ( v12176 , col ( "n1142" ) )
+L85 var v317 = v9 . write . format ( "delta" ) . mode ( "append" )
+L87 v317 = v317 . partitionBy ( "n1171" )
+L89 v317 . save ( v361 . m135 )
+L94 spark . sql ( v2399 ) . select ( col ( "n1698.*" ) ) . as [ v2332 ] . head ( )
+L103 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L105 def v12177 ( ) : DataFrame =
+L106 spark . read . format ( "delta" ) . load ( v361 . m135 ) . select ( "n1142" , v288~2 . m3794 , v3233 . m3794 )
+L110 val v12178 = v12177 ( ) . collect ( )
+L114 v12179 ( v90~2 )
+L118 v718 ( v12177 ( ) , v12178 )
+L120 v11706 ( v90~2 )
+L168 val v5 = v90 . m49 ( spark , v361 )
+L169 assert ( ! v12180 ( v5 ) ( v12181 ( v361 , v12182 = false ) ) )
+L182 val v5 = v90 . m49 ( spark , v361 )
+L183 val v532~2 = v5 . update ( )
+L184 assert ( ! v3261 . m934 ( v532~2 . m360 , v532~2 . m53 ) )
+L186 val v191 = spark . read . format ( "delta" ) . load ( v361 . m135 ) . count ( )
+L188 v12154 ( v2327 = s790[letters,quote] , v12183 = v191 . m35 + v12184 , v5 )
+L225 val v5 = v90 . m49 ( spark , v361 )
+L234 v1688 = v6981 . m2920 ( spark , v5 , v5541 ) . head
+L256 spark . sql ( sql`CREATE TABLE delta . `n9` ( n1171 LONG , n1142 LONG , n1688 LONG ) | USING DELTA | TEMPLATE` . m32 )
+L262 val v9 = spark . range ( v2063 , v1229 , v2279 = 1 , v2284 = 1 ) . select ( col ( "n183" ) % INT as "n1171" , col ( "n183" ) as "n1142" , col ( "n183" ) as "n1688" )
+L264 v9070~2 ( v361 , v7060 , v12174 , v9 )
+L272 val v90~2 = v90 . m49 ( spark , v361 . m135 )
+L273 v12185 ( v90~2 , v8404 = 1 )
+L278 val v2399 = sql`REORG TABLE delta . `n9` | TEMPLATE | APPLY ( PURGE )` . m32

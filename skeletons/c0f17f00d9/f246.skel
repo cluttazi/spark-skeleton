@@ -1,0 +1,12 @@
+language scala
+L21 import org.apache.spark.sql.Row
+L40 v2344 ( sql`CACHE TABLE n17` )
+L42 finally v2344 ( sql`UNCACHE TABLE IF EXISTS n17` )
+L52 v2344 ( sql`REFRESH TABLE n17` )
+L60 v2344 ( sql`INSERT INTO n17 VALUES ( INT , INT )` )
+L67 v2344 ( sql`REFRESH TABLE n17` )
+L86 v2344 ( sql`REFRESH TABLE n17` )
+L93 v2344 ( sql`ALTER TABLE n17 ADD COLUMN n1789 INT` )
+L104 v2344 ( sql`REFRESH TABLE n17` )
+L108 v2344 ( sql`REFRESH TABLE n17` )
+L128 v2344 ( sql`REFRESH TABLE n17` )

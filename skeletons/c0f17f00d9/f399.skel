@@ -1,0 +1,19 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.internal.{OTHER,OTHER}
+L28 import org.apache.spark.sql.SparkSession
+L191 private def v3875 ( spark : SparkSession ) : Unit =
+L192 if ( v3876 . m1734 ( - 1 , spark . sessionState . conf . getConf ( v142 . m1735 ) ) )
+L200 def v3877 ( v3878 : v85 , spark : SparkSession , v3879 : String ) ( v100 : v3880 => Unit ) : Unit =
+L204 v3875 ( spark )
+L205 val v3881 = spark . conf . get ( v142 . m1736 )
+L207 val v3882 = if ( v3881 )
+L217 v100 ( v3882 )
+L218 val v3883 = v3882 . m1737 ( )
+L221 v447 ( v1094 = v3878 , v652 = v3879 , v63 = v3883 )
+L225 v3882 . m1738 ( )
+L253 class v3884 ( v3882 : v3880 )
+L265 v3882 . m1739 ( v3885 = v3885 )

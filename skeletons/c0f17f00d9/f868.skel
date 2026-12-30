@@ -1,0 +1,20 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.SparkConf
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.util.OTHER
+L84 override def v82 : SparkConf = super . m45 . set ( v142 . m2772 . m71 , "true" ) . set ( v142 . m1506 . m71 , "true" )
+L207 private val v10093 = v10094 ( v1000 = "n3944" , v9217 = sql`INSERT INTO { n3430 } ( n1142 ) VALUES ( 1 )` , v10095 = true )
+L214 private val v10096 = v10094 ( v1000 = "n2103" , v9217 = sql`ALTER TABLE { n3430 } n1507 COLUMN TEMPLATE SYNC n1449~2` , v10095 = false )
+L221 private val v10097 = v10097~2 ( v1000 = "n3945" , v9217 = sql`INSERT INTO { n3430 } VALUES ( 1 , 1 )` , v10095 = true )
+L227 private val v10098 = v10099 ( v1000 = "n3946" , v9217 = sql`ALTER TABLE { n3430 } | SET TBLPROPERTIES ( | s14[letters] = "true" | )` . m32 , v10095 = false )
+L237 private val v10100 = v10101 ( v1000 = "n3947" , v9217 = sql`ALTER TABLE { n3430 } n1078~2 COLUMN n1688 STRING` , v10095 = false )
+L266 v1117 ( sql`ALTER TABLE n2042 IDENTITY n3948 ON n3297~2 TABLE` )
+L279 val v10102 = spark . sessionState . m1152 . m3233 ( sql`MERGE INTO TEMPLATE n17 | USING ( SELECT * FROM n1188 ( INT ) ) n18 | ON n17 . n183 = n18 . n183 | WHEN NOT MATCHED THEN INSERT ( n1142 ) VALUES ( n18 . n183 )` . m32 )
+L284 val v10103 = new v2718 ( spark , v10102 )
+L285 v10103 . m367
+L288 sql ( sql`INSERT INTO TEMPLATE ( n1142 ) VALUES ( 0 )` )
+L293 v10103 . m1159

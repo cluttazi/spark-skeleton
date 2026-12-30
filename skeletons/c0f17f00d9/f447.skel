@@ -1,0 +1,97 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.stats.{OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L25 import org.apache.spark.sql.{Column,DataFrame,SparkSession}
+L26 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L27 import org.apache.spark.sql.functions.{coalesce,col,from_json,lit,struct,to_json,when}
+L28 import org.apache.spark.sql.types.{BooleanType,ByteType,DataType,DateType,DecimalType,DoubleType,FloatType,IntegerType,LongType,MetadataBuilder,ShortType,StringType,StructField,StructType,TimestampNTZType,TimestampType}
+L123 private def v1474~2 ( v345 : SparkSession , v626~2 : Metadata , v4758 : v121 ) : v1474 =
+L128 override protected def spark : SparkSession = v345
+L142 override protected def v4898 : Int = v4899 . m2151 ( v345 , v626~2 )
+L174 def v2652 ( v88 : StructType , v4900 : Seq [ String ] , v1074 : Seq [ String ] ) : Seq [ v4901 ] = v88 . m120 . m2 . flatMap {
+L179 case v3593 : StructType => v2652 ( v3593 , v91~2 , v4902 )
+L189 v2652 ( v4903 , v96 , v96 ) . sortBy ( _ . m392 )
+L194 v122 . m272 . m120 . m2 . map {
+L206 private case class v4904 ( v523 : v1474 , v63 : Seq [ v4901 ] , v402 : Seq [ v4901 ] )
+L214 private def v4904~2 ( spark : SparkSession , v122 : Metadata , v121~2 : v121 ) : v4904 =
+L218 val v523 = v1474~2 ( spark , v122 , v121~2 )
+L219 v4904 ( v523 , v63 = v4905 ( v523 . m2152 ) , v402 = v4906 ( v122 , v121~2 ) )
+L257 val v1567 = v4904~2 ( SparkSession . m933 , v122 , v121~2 ) . m2124
+L258 val v4907 = v1567 . map {
+L258 v1187~2 =>
+L259 val v4908 = v4909 + v4910 * v1187~2 . m392
+L263 val v4911 = v1187~2 . m2153 . m2 . flatMap {
+L264 Seq ( v4912 ( v4913 , v4914 , v4908 + v4915 ) , v4912 ( v4916 , v4914 , v4908 + v4917 ) )
+L268 val v4918 = v4912 ( v4919 , LongType , v4908 + v4920 )
+L274 v4912 ( v1187~2 . m2154 , StructType ( v4911 : + v4918 ) , v4908 )
+L276 StructType ( v4907 )
+L302 def v4921 ( v9 : DataFrame , v122 : Metadata , v121~2 : v121 ) : DataFrame =
+L303 val v1567 = v4904~2 ( v9 . sparkSession , v122 , v121~2 )
+L304 val v4922 = v1567 . m362 . m274
+L310 if ( v1567 . m2124 . isEmpty ) return v9 . drop ( v4923 )
+L312 val v4924 = v9 . withColumn ( v4925 , from_json ( v4926 , v4922 ) )
+L313 val v4927 = col ( v4925 )
+L315 val v4928 = if ( v4922 . fieldNames . contains ( v4777 . m2098 ) )
+L317 v4927 . getField ( v4777 . m2098 )
+L323 val v4929 = when ( v4926 . isNull , col ( v4930 ) ) . otherwise ( v4928 )
+L325 val v4931 = v1567 . m271 . map ( _ . m392 ) . m156
+L326 val v4932 = v4933 ( v1567 . m271 )
+L327 val v4907 = v1567 . m2124 . map {
+L327 v1187~2 =>
+L328 ( if ( v4931 . contains ( v1187~2 . m392 ) ) { val v141 = col ( "n1657" ) . getField ( v1187~2 . m19 ) val v4934 = when ( v141 . isNull , v4935 ( v4929 ) ) . otherwise ( lit ( 0 ) ) when ( v4932 , struct ( v141 . as ( v4913 ) , v141 . as ( v4916 ) , v4934 . as ( v4919 ) ) ) } else { val v4936 = v1187~2 . m2153 . m2 . flatMap { _ => Seq ( v4937 ( v4927 , v4777 . m1789~2 , v1187~2 . m76 ) . as ( v4913 ) , v4937 ( v4927 , v4777 . m1452~2 , v1187~2 . m76 ) . as ( v4916 ) ) } val v4938 = v4937 ( v4927 , v4777 . m2155 , v1187~2 . m76 ) . cast ( LongType ) . as ( v4919 ) when ( v4926 . isNotNull , struct ( v4936 : + v4938 : _ * ) ) } ) . as ( v1187~2 . m2154 )
+L346 val v4939 = v4926 . isNotNull || v4932
+L347 val v4940 = when ( v4939 , struct ( v4907 : _ * ) )
+L348 v4924 . select ( v4924 . columns . m1439 ( _ == v4925 ) . map { case v4923 => v4940 . as ( v4923 ) case v4930 => v4929 . as ( v4930 ) case v1000 => col ( v1000 ) } : _ * )
+L357 col ( "n2199" ) === lit ( v4795 . m2143 . m2144 . m2145 ) && col ( "n1657" ) . isNotNull
+L369 private def v4935 ( v4929 : Column ) : Column = when ( v4929 , col ( "n2204" ) - coalesce ( col ( "n2205.n1484" ) , lit ( 0 ) ) ) . otherwise ( col ( "n2204" ) )
+L383 def v4941 ( v9 : DataFrame , v122 : Metadata , v121~2 : v121 ) : DataFrame =
+L384 val v4942 = v2593 ( v9 . sparkSession , v122 , v121~2 )
+L385 if ( v9 . columns . contains ( v4923 ) )
+L386 v4943 ( v9 , v4942 )
+L388 v9 . withColumn ( v4923 , v4942 )
+L393 def v4944 ( spark : SparkSession , v122 : Metadata , v121~2 : v121 ) : Column = coalesce ( v2593 ( spark , v122 , v121~2 ) , to_json ( struct ( v340 , v4945 ) ) )
+L398 private def v340 : Column = col ( "n2204" ) . cast ( LongType ) . as ( v4777 . m2096 )
+L402 private def v2593 ( spark : SparkSession , v122 : Metadata , v121~2 : v121 ) : Column =
+L403 val v523 = v1474~2 ( spark , v122 , v121~2 )
+L404 val v1567 = v4905 ( v523 . m2152 )
+L405 if ( v1567 . isEmpty )
+L408 lit ( null ) . cast ( StringType )
+L412 val v815 = v4780~2 ( v523 , v523 . m274 , v4946 = true )
+L414 val v4947 = v4948 ( struct ( v815 . map { case ( v800 , v141 ) => v141 . as ( v800 . m19 ) } : _ * ) , v523 . m274 )
+L417 when ( v4949 ( v1567 ) , v4947 ) . otherwise ( lit ( null ) . cast ( StringType ) )
+L424 private def v4949 ( v1567 : Seq [ v4901 ] ) : Column = if ( v1567 . isEmpty )
+L428 v1567 . map ( v1187~2 => col ( v4923 ) . getField ( v1187~2 . m2154 ) . isNotNull ) . reduce ( _ || _ )
+L449 private def v4780~2 ( v523 : v1474 , v4922 : StructType , v4946 : Boolean ) : Seq [ ( StructField , Column ) ] =
+L453 val v1567 = v4905 ( v523 . m2152 )
+L456 val v4950 = if ( v1567 . isEmpty ) None else Some ( col ( v4923 ) )
+L457 val v4951 = v1567 . map ( v1187~2 => v1187~2 . m76 -> v1187~2 ) . m15
+L463 val v4952 = v4949 ( v1567 )
+L464 val v4953 = if ( v4922 . fieldNames . contains ( v4777 . m2098 ) )
+L465 when ( v4952 , when ( col ( v4930 ) . isNull , lit ( false ) ) ) . otherwise ( v4954 )
+L470 val v4928 = when ( v4952 , col ( v4930 ) )
+L476 v4955 <- v4950
+L477 v1187~2 <- v4951 . get ( v91~2 )
+L478 v4956 <- if ( v4957 == v4919 ) Some ( LongType ) else v1187~2 . m2153
+L480 val v2645 = v4955 . getField ( v1187~2 . m2154 ) . getField ( v4957 )
+L481 if ( v4956 == v973 ) v2645 else v2645 . cast ( v973 )
+L488 val v704 = v88 . m120 . m2109 . map {
+L490 v800 -> ( v800 . m211 match { case v3593 : StructType if ! v4951 . contains ( v91~2 ) => v4958 ( v4957 , v3593 , v91~2 ) case v973 => v4959 ( v4957 , v91~2 , v973 ) } )
+L496 if ( v4946 && v704 . forall { case ( _ , v141 ) => v141 . isEmpty } )
+L499 Some ( struct ( v704 . map { case ( v800 , v141 ) => v141 . m18 ( lit ( null ) . cast ( v800 . m211 ) ) . as ( v800 . m19 , v800 . m53 ) } : _ * ) )
+L505 v4922 . m120 . m2109 . map {
+L506 val v141 = ( v800 . m19 , v800 . m211 ) match
+L507 case ( v4777 . m2096 , v973 ) => col ( "n2204" ) . cast ( v973 )
+L509 v4958 ( v4913 , v88 , v96 ) . m18 ( lit ( null ) . cast ( v88 ) )
+L511 v4958 ( v4916 , v88 , v96 ) . m18 ( lit ( null ) . cast ( v88 ) )
+L513 v4958 ( v4919 , v88 , v96 ) . m18 ( lit ( null ) . cast ( v88 ) )
+L514 case ( v4777 . m2097 , v973 ) => v4953 . cast ( v973 )
+L515 case ( v4777 . m2098 , v973 ) => v4928 . cast ( v973 )
+L523 lit ( null ) . cast ( v973 )
+L525 v800 -> v141
+L545 private def v4937 ( v1261 : Column , v4957 : String , v91~2 : Seq [ String ] ) : Column = v91~2 . m2156 ( v1261 . getField ( v4957 ) ) ( ( v1187~2 , v1000 ) => v1187~2 . getField ( v1000 ) )
+L548 private def v4943 ( v9 : DataFrame , v4940 : Column ) : DataFrame = v9 . select ( v9 . columns . map { v1000 => if ( v1000 == v4923 ) v4940 . as ( v1000 ) else col ( v1000 ) } . m2109 : _ * )
+L557 def v4960 ( v2593 : String ) : Option [ String ] = Option ( v2593 ) . filter ( _ . m23 )
+L567 def v4961 ( v4940 : Option [ String ] , v4962 : Long , v4929 : Option [ Boolean ] ) : String = v4940 . m18 ( s1492[letters,quote] + s1493[letters,quote] )

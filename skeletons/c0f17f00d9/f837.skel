@@ -1,0 +1,29 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.OTHER
+L26 import org.apache.spark.sql.{OTHER,Row}
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.types.StructType
+L36 val v90~2 = v90 . m49 ( spark , v719 ( v165 ) )
+L37 v90~2 . m52 . m360
+L42 sql ( sql`CREATE TABLE n545~2 ( n1100 STRING , n1101 TIMESTAMP , n1621 TIMESTAMP_NTZ ) USING DELTA` )
+L43 sql ( sql`INSERT INTO n545~2 n1110 | ( "n510" , s1169[digits,space] , s1169[digits,space] )` . m32 )
+L46 assert ( spark . table ( "n545~2" ) . head == Row ( "n510" , new v386~2 ( INT - INT , 0 , INT , INT , INT , INT , INT ) , v1065 . m91 ( INT , 1 , INT , INT , INT , INT , INT ) ) )
+L59 sql ( sql`CREATE TABLE n545~2 ( n1100 STRING , n1101 TIMESTAMP , n1621 TIMESTAMP ) USING DELTA` )
+L62 val v90~2 = v90 . m49 ( spark , v719 ( "n545~2" ) )
+L63 assert ( ! v90~2 . m52 . m360 . m361 ( v9672 ) , s2596[letters,space] )
+L72 sql ( sql`CREATE TABLE n545~2 ( n1100 STRING , n1101 TIMESTAMP ) USING DELTA` )
+L77 sql ( sql`ALTER TABLE n545~2 ADD COLUMN n1621 TIMESTAMP_NTZ` )
+L81 sql ( sql`ALTER TABLE n545~2` + sql`SET TBLPROPERTIES ( "n1109~2.n1182.n1526" = "n1184" )` )
+L84 sql ( sql`ALTER TABLE n545~2 ADD COLUMN n1621 TIMESTAMP_NTZ` )
+L87 sql ( sql`INSERT INTO n545~2 n1110 | ( "n510" , s1169[digits,space] , s1169[digits,space] )` . m32 )
+L90 assert ( spark . table ( "n545~2" ) . head == Row ( "n510" , new v386~2 ( INT - INT , 0 , INT , INT , INT , INT , INT ) , v1065 . m91 ( INT , 1 , INT , INT , INT , INT , INT ) ) )
+L106 sql ( sql`CREATE TABLE n3188 ( n1100 STRING , n1101 TIMESTAMP , n1621 TIMESTAMP_NTZ ) | USING DELTA | PARTITIONED BY ( n1621 )` . m32 )
+L110 sql ( sql`INSERT INTO n3188 n1110 | ( "n510" , s1169[digits,space] , s1169[digits,space] )` . m32 )
+L113 assert ( spark . table ( "n3188" ) . head == Row ( "n510" , new v386~2 ( INT - INT , 0 , INT , INT , INT , INT , INT ) , v1065 . m91 ( INT , 1 , INT , INT , INT , INT , INT ) ) )
+L127 sql ( sql`CREATE TABLE n3188 ( TEMPLATE ) USING DELTA` )
+L128 val v4922 = v90 . m49 ( spark , v719 ( "n3188" ) ) . m52 . m274
+L130 assert ( v4922 ( "n3083" ) . m211 == StructType . fromDDL ( v87 ) )
+L132 assert ( v4922 ( "n3084" ) . m211 == StructType . fromDDL ( v87 ) )

@@ -1,0 +1,7 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L37 def v9053 ( v165 : v198 . m72 . m82 . DeltaTable ) : Map [ String , Long ] =
+L38 v165 . history ( ) . select ( "n3590" ) . take ( 1 ) . head . getMap ( 0 ) . m212 [ Map [ String , String ] ] . mapValues ( _ . m317 ) . m15
+L42 def v9053 ( v169 : String ) : Map [ String , Long ] =
+L43 v9053 ( v198 . m72 . m82 . DeltaTable . forName ( v169 ) )

@@ -1,0 +1,472 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L33 import org.apache.spark.paths.OTHER
+L34 import org.apache.spark.sql.Row
+L35 import org.apache.spark.sql.OTHER.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L37 import org.apache.spark.sql.functions.col
+L50 v10875 ( sql`n2158 AND n4379 n4380 n4381 n186 DELETE ON n1439 n1504 n4382` , "n4383" ) ( v1718 = v1000 => ( 1 v101 INT ) . foreach ( v95 => sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) ) , v10881 = Some ( v1000 => v3186 ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` ) ) )
+L57 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) , Row ( INT ) ) )
+L66 val v165 = spark . read . table ( v239 . m1533 )
+L68 v718 ( v165 . filter ( sql`n183 >= INT` ) , v1315 )
+L69 v718 ( v165 . groupBy ( ) . count ( ) , Seq ( Row ( v1315 . m33 . m317 ) ) )
+L73 v10875 ( s3898[letters,space] , "n4384" ) ( v1718 = v1000 => Seq ( 1 , INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) , v10881 = Some ( v1000 => v3186 ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` ) ) )
+L88 val v8045 = v90~2 . update ( ) . m65
+L89 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = INT` )
+L91 assert ( v11459 == v8045 + 1 )
+L92 val v86 = v10999 ( v90~2 , v11459 )
+L93 val v103 = v86 . m1840 {
+L96 val v146 = v86 . m1840 {
+L102 assert ( v103 . m262 == v5376 . m262 )
+L103 assert ( v146 . m2136 == v5376 . m2136 )
+L104 assert ( v146 . m262 . m296 )
+L105 assert ( v103 . m2136 == v146 . m262 )
+L108 v10875 ( sql`n1267 n4258~2 n4385 AND n1249 - n1442 n4386 - n1078 n1577 n2247~2` , "n4387" ) ( v1718 = v1000 => Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) , v10881 = Some ( v1000 => v3186 ( sql`DELETE FROM TEMPLATE WHERE n183 = 1` ) ) )
+L117 val v86 = v10999 ( v239 . m3737 . m194 , v239 . m1421 . m65 )
+L120 val v103 = v86 . m1840 {
+L123 val v146 = v86 . m1840 {
+L124 case v396 : v577~2 if v396 . m76 == v103 . m76 => v396
+L127 assert ( v103 . m262 . m296 )
+L128 assert ( v146 . m262 . m296 )
+L129 assert ( v103 . m2136 == v146 . m262 )
+L130 assert ( v146 . m2136 . isEmpty )
+L133 val v11004 = v239 . m3737 . m328 . collect ( ) . find ( _ . m76 == v103 . m76 ) . m18 ( v1918 ( s3899[letters,space] ) )
+L136 assert ( v11004 . m262 == v103 . m262 )
+L137 assert ( v11004 . m2136 == v103 . m2136 )
+L138 assert ( v11004 . m3822 == v103 . m3822 )
+L141 val v2083 = v239 . m3737 . m328 . collect ( ) . find ( _ . m433 != null ) . m18 ( v1918 ( s3900[letters,space] ) )
+L144 val v8045 = v90~2 . update ( ) . m65
+L151 v90~2 . m50 ( ) . m48 ( Seq ( v2083 . copy ( v922 = false , v4860 = None , v4861 = None ) ) , v908 . m2433~2 ( v748 = v96 ) )
+L156 val v1917 = v10999 ( v90~2 , v8045 + 1 ) . m1840 {
+L157 case v103 : v94 if v103 . m76 == v2083 . m76 => v103
+L159 assert ( v1917 . m262 . m296 )
+L160 assert ( v1917 . m2136 == v1917 . m262 )
+L162 val v532~2 = v90~2 . update ( )
+L163 val v1094 = v5216 ( v532~2 ) . m18 ( v1918 ( s3901[letters,space] ) )
+L164 val v1099 = v1094 . m1403 . m1918 . m135 ( v90~2 . m223 ) . m10
+L165 v10975 ( Seq ( v1099 ) )
+L165 v4840 =>
+L168 val v4817~2 = v4840 . select ( col ( "n2197.n1916" ) , col ( "n2197.n4388" ) , col ( "n2197.n4389" ) , col ( "n2197.n2220" ) , col ( "n2197.n2221" ) ) . collect ( )
+L174 assert ( v4817~2 . m24 == 1 )
+L175 assert ( v4817~2 . head . getInt ( 0 ) == v4817 . m2111 . m2207 )
+L176 assert ( v4817~2 . head . getLong ( 1 ) == v1917 . m262 . m26 )
+L177 assert ( v4817~2 . head . getLong ( INT ) == v1917 . m2136 . m26 )
+L178 assert ( v4817~2 . head . isNullAt ( INT ) )
+L179 assert ( v4817~2 . head . isNullAt ( INT ) )
+L183 v10875 ( s3902[letters,space] , "n4390" ) ( v1718 = v1000 => { sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) sql ( sql`INSERT OVERWRITE TEMPLATE VALUES ( INT ) , ( INT )` ) } , v10881 = Some ( v1000 => v3186 ( sql`DELETE FROM TEMPLATE WHERE n183 = INT` ) ) )
+L194 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) ) )
+L202 v10875 ( sql`n2155 n4391 FROM n1081 n576~2 INTO n1439 n4252` , "n4392" , v10987 = Seq . empty ) ( v1718 = v1000 => { sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) v2416 ( v142 . m2230 . m71 -> s663[digits] ) { v10886 ( v1000 ) . m50 ( ) . m48 ( Seq ( v8169 ( v1845 = s3903[letters] ) . copy ( v8119~2 = Some ( v11460 ) ) ) , v908 . m630 ) } val v11461 = v11462 ( v10886 ( v1000 ) . update ( ) , Some ( s3903[letters] ) ) assert ( v11461 . m24 == 1 , s3904[letters,space] ) assert ( v11461 . head . m3822 . contains ( v11460 ) , s3905[letters,space] ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L241 assert ( v239 . m1544 . m65 > v11463 , s3906[letters,space,edge] + s3907[letters,space] )
+L248 val v532~2 = v239 . m3737
+L249 val v11464 = v11462 ( v532~2 , Some ( s3903[letters] ) )
+L250 assert ( v11464 . m24 == 1 , s3904[letters,space] )
+L254 assert ( v11464 . head . m3822 . contains ( v11460 ) , s3908[letters,space,edge] + s1421[letters] )
+L259 val v9729 = v532~2 . m328 . collect ( ) . filter ( _ . m76 == sql`n4393 - n1886` )
+L261 assert ( v9729 . m24 == 1 , s3909[letters,space] )
+L265 assert ( v9729 . head . m3822 . contains ( v11460 ) , s3910[letters,space,edge] + s1421[letters] )
+L273 v10875 ( s3911[letters,space] , "n4394" , v10987 = Seq . empty ) ( v1718 = v1000 => { sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) val v5 = v10886 ( v1000 ) v2416 ( v142 . m2230 . m71 -> s663[digits] ) { v5 . m50 ( ) . m48 ( Seq ( v8169 ( v1845 = s3903[letters] ) . copy ( v8119~2 = Some ( v11460 ) , v523 = s3690[digits,letters,quote] ) ) , v908 . m630 ) } val v11465 = v5216 ( v5 . update ( ) ) . map ( _ . m65 ) val v11461 = v11462 ( v5 . update ( ) , Some ( s3903[letters] ) ) assert ( v11461 . m24 == 1 , s3904[letters,space] ) assert ( v11461 . head . m3822 . contains ( v11460 ) , s3912[letters,space] ) val v2083 = v5 . update ( ) . m328 . collect ( ) . find ( _ . m76 == s3903[letters] ) . m18 ( v1918 ( s3913[letters,space] ) ) assert ( v2083 . m3822 . contains ( v11460 ) , s3914[letters,space,edge] + s1421[letters] ) v2416 ( v142 . m2230 . m71 -> Long . m1044 . m10 ) { v5 . m50 ( ) . m48 ( Seq ( v2083 . copy ( v523 = s3915[digits,letters,quote] , v922 = false ) ) , v908 . m2433~2 ( v748 = v96 ) ) } val v11466 = v5216 ( v5 . update ( ) ) . map ( _ . m65 ) assert ( v11466 == v11465 , s3916[letters,space,edge] + s3917[letters,space] ) val v11467 = v5 . update ( ) . m328 . collect ( ) . filter ( _ . m76 == sql`n4393 - n1886` ) assert ( v11467 . m24 == 1 ) assert ( v11467 . head . m362 == s3915[digits,letters,quote] , s3918[letters,space] ) assert ( v11467 . head . m3822 . contains ( v11460 ) , s3919[letters,space,edge] + s1421[letters] ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L367 assert ( v239 . m1544 . m65 > v11463 , s3920[letters,space,edge] + s3921[letters,space] )
+L372 val v532~2 = v239 . m3737
+L373 val v11468 = v11462 ( v532~2 , Some ( s3903[letters] ) )
+L374 assert ( v11468 . m24 == 1 , s3904[letters,space] )
+L378 assert ( v11468 . head . m3822 . contains ( v11460 ) , s3922[letters,space,edge] + s1421[letters] )
+L383 val v11469 = v532~2 . m328 . collect ( ) . filter ( _ . m76 == sql`n4393 - n1886` )
+L385 assert ( v11469 . m24 == 1 && v11469 . head . m3822 . contains ( v11460 ) , s3923[letters,space,edge] + s1421[letters] )
+L403 val v5 = v10886 ( v1000 )
+L404 assert ( v5216 ( v5 . update ( ) ) . isEmpty , s3924[letters,space] )
+L413 v5 . m50 ( ) . m48 ( Seq ( v11470 ) , v908 . m630 )
+L436 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "delta.checkpointInterval" = s786[digits] )` )
+L437 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L438 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L439 val v532~2 = v10886 ( v1000 ) . update ( )
+L440 val v11471 = v5216 ( v532~2 ) . map ( _ . m65 )
+L441 assert ( v11471 . contains ( INT ) , s3925[digits,letters,space] )
+L446 val v11464 = v11462 ( v532~2 , Some ( s3903[letters] ) )
+L447 assert ( v11464 . m24 == 1 , s3904[letters,space] )
+L451 assert ( v11464 . head . m3822 . contains ( v11472 ) , s3926[letters,space,edge,quote] + s1421[letters] )
+L456 val v11011 = v532~2 . m328 . collect ( ) . filter ( _ . m76 == sql`n4393 - n1886` )
+L457 assert ( v11011 . m24 == 1 && v11011 . head . m3822 . contains ( v11472 ) , s3927[letters,space,edge] + s1421[letters] )
+L479 private def v11462 ( v532~2 : v532 , v91~2 : Option [ String ] = None ) : Seq [ v94 ] =
+L480 val v1094 = v5216 ( v532~2 ) . m18 ( v1918 ( s3638[letters,space] ) )
+L481 val v11011 = v1094 . m2019 ( spark , v532~2 . m194 ) . m18 ( v1918 ( s3928[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` ) . select ( col ( "n1078" ) . as [ v94 ] ) . collect ( ) . m2
+L487 v91~2 . map ( v1088 => v11011 . filter ( _ . m76 == v1088 ) ) . m18 ( v11011 )
+L495 val v5 = v239 . m3737 . m194
+L496 val v532~2 = v5 . update ( )
+L497 assert ( v532~2 . m65 > v239 . m3737 . m65 )
+L498 assert ( v10993 ( v5 , v532~2 . m65 ) . isEmpty )
+L499 val v1094 = v5216 ( v532~2 ) . m18 ( v1918 ( s3929[letters,space] ) )
+L501 assert ( v1094 . m1403 == v239 . m1544 . m1403 )
+L502 v532~2
+L505 v10875 ( sql`n2158 n4385 AND n4395 n1545 n1521 n3310 n576~2 n1504` , "n4396" ) ( v1718 = v1000 => sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L513 val v25~2 = v239 . m3737 . m328 . collect ( )
+L514 assert ( v25~2 . m23 )
+L515 assert ( v25~2 . forall ( _ . m262 . m296 ) , s3930[letters,space,edge] + s3931[letters,space] , s942[] )
+L518 assert ( v25~2 . forall ( _ . m2136 . isEmpty ) )
+L520 val v11473 = v25~2
+L521 val v11474 = v11473 . map ( _ . m76 ) . m156
+L522 assert ( v11474 . m33 == INT )
+L524 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L527 assert ( v11462 ( v10172 ) . map ( _ . m76 ) . m156 == v11474 )
+L528 assert ( v10172 . m328 . count ( ) == v11473 . m24 + 1 )
+L529 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( 1 ) , Row ( INT ) , Row ( INT ) ) )
+L532 v10875 ( s3932[letters,space] , "n4397" ) ( v1718 = v1000 => sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L538 val v5 = v239 . m3737 . m194
+L539 val v11473 = v239 . m3737 . m328 . collect ( )
+L540 assert ( v11473 . m24 == INT )
+L541 val v11475 = v11473 . head
+L543 v5 . m50 ( ) . m48 ( Seq ( v11475 . m219 ( ) ) , v908 . m630 )
+L548 assert ( v11462 ( v10172 ) . map ( _ . m76 ) . m156 == v11473 . map ( _ . m76 ) . m156 )
+L554 assert ( ! v10922 . contains ( v11475 . m76 ) )
+L556 v718 ( spark . read . table ( v239 . m1533 ) . groupBy ( ) . count ( ) , Seq ( Row ( 1 ) ) )
+L561 v10875 ( s3933[letters,space] , "n4398" ) ( v1718 = v1000 => sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L567 val v11474 = v239 . m3737 . m328 . collect ( ) . map ( _ . m76 ) . m156
+L569 assert ( v11474 . m33 == INT )
+L571 sql ( sql`INSERT OVERWRITE TEMPLATE VALUES ( INT ) , ( INT )` )
+L576 assert ( ( v10922 & v11474 ) . isEmpty )
+L577 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) , Row ( INT ) ) )
+L580 v10875 ( s3934[letters,space] , "n4399" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( INT , INT , INT , INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L590 val v5 = v239 . m3737 . m194
+L591 val v11473 = v239 . m3737 . m328 . collect ( )
+L599 val v6189 = v11476 ( v5 , v11477 , v943 ( 0 , INT , INT ) )
+L604 v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) )
+L608 val v11478 = v11462 ( v10172 , Some ( v11477 . m76 ) )
+L609 assert ( v11478 . m24 == 1 )
+L610 assert ( v11478 . head . m433 == null , s3935[letters,space] )
+L613 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) , Row ( INT ) , Row ( INT ) ) )
+L617 assert ( v11479 . m24 == v11473 . m24 )
+L630 v10875 ( s3936[letters,space] , "n4400" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L639 val v5 = v239 . m3737 . m194
+L640 val v11473 = v239 . m3737 . m328 . collect ( )
+L646 val v6189 = v11476 ( v5 , v11477 , v943 ( 0 , 1 ) )
+L647 v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) )
+L650 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) ) )
+L654 assert ( v11479 . m24 == v11473 . m24 )
+L663 v10875 ( s3937[letters,space] , "n4401" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) Seq ( INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L673 val v5 = v239 . m3737 . m194
+L678 val v6189 = v11480 ( v5 , Seq ( v11481 ( 0 ) -> v943 ( 0 ) , v11481 ( 1 ) -> v943 ( 0 ) ) )
+L681 v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) )
+L684 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) , Row ( INT ) , Row ( INT ) ) )
+L688 val v2493~2 = v11479 . filter ( _ . m433 != null )
+L689 assert ( v2493~2 . m24 == INT )
+L690 assert ( v2493~2 . forall ( _ . m2817 . contains ( 1 ) ) )
+L691 val v11482 = v2493~2 . map ( _ . m433 . m1039 ( v5 . m223 ) ) . m156
+L692 assert ( v11482 . m33 == 1 )
+L695 v10875 ( s3938[letters,space] , "n4402" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( INT , INT , INT , INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) val v5 = v10886 ( v1000 ) val v11483 = v5 . update ( ) . m328 . collect ( ) assert ( v11483 . m24 == 1 , s3939[letters,space] ) val v6189 = v11476 ( v5 , v11483 . head , v943 ( 0 , INT , INT ) ) v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L711 val v5 = v239 . m3737 . m194
+L712 val v11473 = v239 . m3737 . m328 . collect ( )
+L713 assert ( v11473 . m24 == INT )
+L721 val v11478 = v11462 ( v239 . m3737 , Some ( v11477 . m76 ) )
+L723 assert ( v11478 . head . m433 . m3823 == v301 . m3824 )
+L727 v5 . m50 ( ) . m48 ( Seq ( v11477 . m219 ( ) ) , v908 . m630 )
+L732 assert ( v11462 ( v10172 ) . map ( _ . m76 ) . m156 == v11473 . map ( _ . m76 ) . m156 )
+L738 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) ) )
+L741 v10875 ( s3940[letters,space] , "n4403" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( INT , INT , INT , INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) val v5 = v10886 ( v1000 ) val v11483 = v5 . update ( ) . m328 . collect ( ) assert ( v11483 . m24 == 1 , s3939[letters,space] ) val v6189 = v11476 ( v5 , v11483 . head , v943 ( 0 , INT , INT ) ) v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L757 val v5 = v239 . m3737 . m194
+L758 val v11473 = v239 . m3737 . m328 . collect ( )
+L759 assert ( v11473 . m24 == INT )
+L769 val v6189 = v11476 ( v5 , v11477 , v943 ( 0 , 1 , INT , INT ) )
+L771 v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) )
+L774 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) , Row ( INT ) ) )
+L776 assert ( v11479 . m24 == v11473 . m24 )
+L786 v10875 ( s3941[letters,space] , "n4404" ) ( v1718 = v1000 => sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L792 val v5 = v239 . m3737 . m194
+L793 val v91~2 = s3942[letters]
+L794 val v103 = v8169 ( v1845 = v91~2 ) . copy ( v8119~2 = Some ( v11460 ) , v523 = s3690[digits,letters,quote] )
+L797 v5 . m50 ( ) . m48 ( Seq ( v103 ) , v908 . m630 )
+L800 assert ( v11462 ( v10172 , Some ( v91~2 ) ) . isEmpty )
+L801 val v11011 = v10172 . m328 . collect ( ) . filter ( _ . m76 == v91~2 )
+L802 assert ( v11011 . m24 == 1 )
+L803 assert ( v11011 . head . m3822 . contains ( v11460 ) )
+L806 v10875 ( s3943[letters,space] , "n4405" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( INT , INT , INT , INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) val v5 = v10886 ( v1000 ) val v11483 = v5 . m52 . m328 . collect ( ) assert ( v11483 . m24 == 1 , s3944[letters,space] ) val v6189 = v11476 ( v5 , v11483 . head , v943 ( 0 , INT , INT ) ) v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) ) } )
+L820 val v532~2 = v239 . m3737
+L821 val v1094 = v239 . m1544
+L822 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) , Row ( INT ) ) )
+L825 val v1917 = v532~2 . m328 . collect ( )
+L826 assert ( v1917 . m24 == 1 )
+L827 val v9719 = v1917 . head
+L828 val v11484 = v9719 . m433
+L829 assert ( v11484 != null , s3945[letters,space] )
+L831 assert ( v9719 . m2496 . contains ( INT ) )
+L832 assert ( v9719 . m2817 . contains ( INT ) )
+L834 val v11485 = v1094 . m2019 ( spark , v532~2 . m194 ) . m18 ( v1918 ( s3639[letters,space] ) ) . where ( sql`n1078 IS NOT NULL AND n1078 . n1475 IS NOT NULL` ) . selectExpr ( sql`n1078 . n1475 . n1480` , sql`n1078 . n1475 . n1481` , sql`n1078 . n1475 . n1482` ) . collect ( )
+L841 assert ( v11485 . m24 == 1 , s3946[letters,space] )
+L842 val v11486 = v301 ( v11487 = v11485 . head . getString ( 0 ) , v11488 = v11485 . head . getString ( 1 ) , v1752 = Option ( v11485 . head . get ( INT ) ) . map ( _ => v11485 . head . getInt ( INT ) ) , v3036 = v11484 . m251 , v5022 = v11484 . m434 )
+L848 val v308 = v532~2 . m194 . m223
+L849 assert ( v11486 . m3823 == v301 . m3824 )
+L850 assert ( v11486 . m1039 ( v308 ) == v11484 . m1039 ( v308 ) )
+L851 assert ( v11486 . m943~2 == v11484 . m943~2 )
+L856 import org.apache.spark.sql.delta.implicits.star
+L857 val v11004 = v1094 . m2019 ( spark , v532~2 . m194 ) . m18 ( v1918 ( s3639[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` ) . select ( "n1078.*" ) . as [ v94 ] . collect ( )
+L864 assert ( v11004 . m24 == 1 )
+L865 assert ( v11004 . head . m2496 . contains ( INT ) , s3947[letters,space] )
+L867 assert ( v11004 . head . m2817 . contains ( INT ) , s3948[letters,space] )
+L872 v10875 ( sql`REORG APPLY ( PURGE ) n3975 n1439 NEXT n4260 AND FULL n4406 WITHOUT n4186 OR n4407` , "n4408" , v4543 = v10883 ++ Seq ( v142 . m2525 . m71 -> "true" ) ) ( v1718 = v1000 => { v10878 ( v1000 , v1659 = v10884 , v2665 = INT ) sql ( sql`DELETE FROM TEMPLATE WHERE n183 in ( 0 , INT , INT )` ) sql ( sql`DELETE FROM TEMPLATE WHERE n183 in ( INT , INT )` ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L896 val v655 = spark . sessionState . catalog
+L898 val v446 = v655 . m370 ( v657~2 )
+L899 v655 . m337 ( v446 . copy ( v912 = v446 . m73 . copy ( v366 = v446 . m73 . m284 + ( v9603 . m3580 -> v9603 . m3825 ) ) ) )
+L903 v655 . m3582 ( v657~2 )
+L905 sql ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` )
+L911 v718 ( spark . read . table ( v1000 ) , v1315 )
+L917 val v532~2 = v10886 ( v1000 ) . update ( )
+L918 val v1094 = v5216 ( v532~2 ) . m18 ( v1918 ( s3949[letters,space] ) )
+L920 assert ( v1094 . m1403 . m1918 . m1919 . contains ( v5098 ) , s3950[letters,space] )
+L922 assert ( v1094 . m600 >= v11489 , s3951[letters,space,edge] + s3952[letters,space] )
+L925 val v11490 = v11462 ( v532~2 )
+L926 val v11491 = v11490 . filter ( _ . m433 != null ) . map ( _ . m76 )
+L927 assert ( v11491 . isEmpty , s3953[letters,space] )
+L929 assert ( ! v11490 . exists ( v100 => v11492 . contains ( v100 . m76 ) ) , s3954[letters,space] )
+L931 assert ( v11490 . map ( _ . m76 ) . m156 == v11493 . map ( _ . m76 ) . m156 , s3955[letters,space] )
+L933 val v4638 = v532~2 . m194 . m1303 ( v532~2 . m65 ) . m18 ( v1918 ( s3956[letters,space] ) )
+L935 assert ( v4638 . m250 == v11490 . m33 && v4638 . m1482 == v11490 . map ( _ . m33 ) . m27 , s3957[letters,space,edge,quote] + s3958[letters,space] )
+L938 v718 ( spark . read . table ( v1000 ) , v1315 )
+L942 v10875 ( sql`REORG APPLY ( PURGE ) n4169 n1412 WITHOUT n186 n4409 COLUMN ' n18 n1341` , "n4410" , v4543 = v10883 , v550 = s3795[letters,space] ) ( v1718 = v1000 => { v10878 ( v1000 , v1659 = v10884 , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`cast ( n183 AS INT )` ) ) sql ( sql`ALTER TABLE TEMPLATE DROP n1196 n127` ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L956 val v11494 = v540 . m556 ( v239 . m3737 . m53 . schema ( sql`n183` ) )
+L960 val v11495 = v11010 ( v90~2 ) . flatMap ( v103 => v113 . m3299 . m544 ( v103 . m362 ) . path ( "n3083" ) . fieldNames ( ) . m168 ) . find ( _ != v11494 ) . m18 ( v1918 ( s3959[letters,space] ) )
+L965 val v11496 = v11010 ( v90~2 ) . filter ( _ . m362 . contains ( v11495 ) ) . map ( _ . m76 ) . m156
+L967 assert ( v239 . m1544 . m1437 . m33 >= INT , s3960[letters,space] )
+L970 assert ( v11496 . intersect ( v10901 ) . m23 , s3961[letters,space] )
+L974 val v655 = spark . sessionState . catalog
+L976 val v446 = v655 . m370 ( v657~2 )
+L977 v655 . m337 ( v446 . copy ( v912 = v446 . m73 . copy ( v366 = v446 . m73 . m284 + ( v9603 . m3580 -> v9603 . m3825 ) ) ) )
+L981 v655 . m3582 ( v657~2 )
+L983 sql ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` )
+L986 case v112 : v94 => v112
+L988 val v11497 = v2568 . filter ( _ . m362 . contains ( v11495 ) ) . map ( _ . m76 )
+L989 assert ( v11497 . isEmpty , s3962[letters,space] )
+L992 val v11498 = v11493 . map ( _ . m76 ) . filter ( v11496 . m1857 )
+L993 assert ( v11498 . isEmpty , s3963[letters,space,edge,quote] + s3542[letters,space] )
+L996 v718 ( spark . read . table ( v1000 ) , v1315 )
+L1002 val v532~2 = v10886 ( v1000 ) . update ( )
+L1003 val v1094 = v5216 ( v532~2 ) . m18 ( v1918 ( s3949[letters,space] ) )
+L1005 assert ( v1094 . m1403 . m1918 . m1919 . contains ( v5098 ) , s3950[letters,space] )
+L1007 assert ( v1094 . m600 >= v11489 , s3951[letters,space,edge] + s3952[letters,space] )
+L1010 val v11490 = v11462 ( v532~2 )
+L1011 assert ( v11490 . map ( _ . m76 ) . m156 == v11493 . map ( _ . m76 ) . m156 , s3964[letters,space] )
+L1013 v718 ( spark . read . table ( v1000 ) , v1315 )
+L1017 v10875 ( s3965[letters,space] , "n4411" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) val v5 = v10886 ( v1000 ) val v11483 = v5 . m52 . m328 . collect ( ) assert ( v11483 . m24 == 1 ) val v6189 = v11476 ( v5 , v11483 . head , v943 ( 0 , 1 ) ) v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) ) } )
+L1029 val v532~2 = v239 . m3737
+L1030 v718 ( spark . read . table ( v239 . m1533 ) , Seq . empty )
+L1032 val v1917 = v532~2 . m328 . collect ( )
+L1033 assert ( v1917 . m24 == 1 , s3966[letters,space] )
+L1034 assert ( v1917 . head . m2496 . contains ( INT ) )
+L1035 assert ( v1917 . head . m2817 . contains ( 0 ) )
+L1038 val v11004 = v11462 ( v532~2 )
+L1039 assert ( v11004 . m24 == 1 , s3966[letters,space] )
+L1040 val v312 = v11004 . head . m433
+L1041 assert ( v312 != null )
+L1042 assert ( v312 . m434 == INT )
+L1043 assert ( v11004 . head . m2496 . contains ( INT ) )
+L1044 assert ( v11004 . head . m2817 . contains ( 0 ) )
+L1047 v10875 ( s3967[letters,space] , "n4412" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) Seq ( INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) val v5 = v10886 ( v1000 ) val v25~2 = v5 . m52 . m328 . collect ( ) assert ( v25~2 . m24 == INT ) val v6189 = v11480 ( v5 , Seq ( v25~2 ( 0 ) -> v943 ( 0 ) , v25~2 ( 1 ) -> v943 ( 0 ) ) ) v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) ) } )
+L1062 val v532~2 = v239 . m3737
+L1064 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) , Row ( INT ) ) )
+L1067 val v1917 = v532~2 . m328 . collect ( )
+L1068 assert ( v1917 . m24 == INT , s3968[letters,space,quote] )
+L1069 assert ( v1917 . forall ( _ . m2817 . contains ( 1 ) ) )
+L1072 val v308 = v532~2 . m194 . m223
+L1073 val v11004 = v11462 ( v532~2 )
+L1074 assert ( v11004 . m24 == INT )
+L1075 val v11499 = v11004 . map ( _ . m433 )
+L1076 assert ( v11499 . forall ( v312 => v312 != null ) )
+L1078 val v11482 = v11499 . map ( _ . m1039 ( v308 ) ) . m156
+L1079 assert ( v11482 . m33 == 1 )
+L1081 val v11500 = v11499 . map ( _ . m943~2 ) . m156
+L1082 assert ( v11500 . m33 == INT )
+L1085 v10875 ( s3969[letters,space] , "n4413" , v4543 = Seq ( v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) Seq ( INT , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) val v5 = v10886 ( v1000 ) val v25~2 = v5 . m52 . m328 . collect ( ) assert ( v25~2 . m24 == INT ) val v6189 = v11480 ( v5 , Seq ( v25~2 ( 0 ) -> v943 ( 0 ) , v25~2 ( 1 ) -> v943 ( 0 ) ) ) v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L1105 val v5 = v239 . m3737 . m194
+L1109 val v11473 = v239 . m3737 . m328 . collect ( )
+L1110 assert ( v11473 . count ( _ . m433 != null ) == INT )
+L1111 assert ( v11473 . filter ( _ . m433 != null ) . forall ( _ . m433 . m3823 == v301 . m3824 ) )
+L1113 val v3059 = spark . read . table ( v239 . m1533 ) . count ( )
+L1116 v5 . m50 ( ) . m48 ( Seq ( v10632 . m219 ( ) ) , v908 . m630 )
+L1121 val v11478 = v11462 ( v10172 )
+L1122 assert ( v11478 . m24 == v11473 . m24 , s3970[letters,space] )
+L1125 assert ( v11479 . m24 == v11473 . m24 - 1 , s3971[letters,space] )
+L1129 assert ( v5323 . head . m433 . m1039 ( v5 . m223 ) == v10632 . m433 . m1039 ( v5 . m223 ) , s3972[letters,space] )
+L1134 v718 ( spark . read . table ( v239 . m1533 ) . groupBy ( ) . count ( ) , Seq ( Row ( v3059 - 1 ) ) )
+L1139 v10875 ( s3973[letters,space] , "n4414" , v4543 = Seq ( v142 . m2183 . m71 -> s786[digits] , v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( ( INT , INT ) , ( INT , INT ) , ( INT , INT ) , ( INT , INT ) ) . foreach { case ( v112 , v9016 ) => Seq ( v112 , v9016 ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) } val v5 = v10886 ( v1000 ) val v25~2 = v5 . m52 . m328 . collect ( ) assert ( v25~2 . m24 == INT ) val v6189 = v11480 ( v5 , v25~2 . map ( _ -> v943 ( 0 ) ) . m2 ) v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) ) } )
+L1156 val v532~2 = v239 . m3737
+L1157 v718 ( spark . read . table ( v239 . m1533 ) , Seq ( Row ( INT ) , Row ( INT ) , Row ( INT ) , Row ( INT ) ) )
+L1159 val v1917 = v532~2 . m328 . collect ( )
+L1160 assert ( v1917 . m24 == INT , s3974[letters,space,quote] )
+L1161 assert ( v1917 . forall ( _ . m2817 . contains ( 1 ) ) )
+L1164 val v11004 = v11462 ( v532~2 )
+L1165 assert ( v11004 . m24 == INT )
+L1166 val v2493~2 = v11004 . filter ( _ . m433 != null )
+L1167 assert ( v2493~2 . m24 == INT )
+L1170 v10875 ( sql`DESCRIBE n1149 n1951 AND n1483 n1821 n1439 DELTA n2087 ON n186 n4415` , "n4416" , v4543 = v10883 ++ Seq ( v142 . m2525 . m71 -> "true" , v142 . m2066 . m71 -> "false" ) ) ( v1718 = v1000 => { v10878 ( v1000 , v1659 = v10884 , v2665 = INT ) sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` ) sql ( sql`DELETE FROM TEMPLATE WHERE n183 in ( INT , INT )` ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L1185 val v5 = v239 . m3737 . m194
+L1187 val v2111 = v11010 ( v5 )
+L1190 assert ( v2111 . m33 == v10884 , s3975[letters,space] )
+L1192 assert ( v2111 . count ( _ . m433 != null ) == 1 , s3976[letters,space] )
+L1194 assert ( v10894 ( v5 . update ( ) ) . count ( _ . m433 != null ) == 1 , s3977[letters,space] )
+L1196 val v2202 = sql ( sql`DESCRIBE n1149 TEMPLATE` ) . select ( "n1951" , "n1483" ) . head ( )
+L1198 assert ( v2202 . getLong ( 0 ) == v2111 . m33 , sql`DESCRIBE n1149 n1951 n1881 n1821 n1439 DELTA n2087 : TEMPLATE n4417` + s1421[letters] )
+L1201 assert ( v2202 . getLong ( 1 ) == v2111 . map ( _ . m33 ) . m27 , sql`DESCRIBE n1149 n1483 n1881 n1821 n1439 DELTA n2087 : TEMPLATE n4417` + sql`TEMPLATE .` )
+L1204 assert ( v10894 ( v5 . update ( ) ) . m33 == v2111 . m33 , s3978[letters,space] )
+L1213 Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1631 )
+L1217 val v6189 = v11476 ( v7998 , v11501 . head , v943 ( 0 ) )
+L1218 v7998 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) )
+L1239 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L1252 val v532~2 = v11502 . update ( )
+L1253 v5216 ( v532~2 ) . m18 ( v1918 ( s3979[letters,space] ) )
+L1255 v718 ( spark . read . table ( v10073 ) , Seq ( Row ( INT ) ) )
+L1257 val v11004 = v11462 ( v532~2 )
+L1258 assert ( v11004 . m24 == 1 )
+L1259 val v312 = v11004 . head . m433
+L1260 assert ( v312 != null )
+L1261 assert ( v312 . m3823 == v301 . m3826 , s3980[letters,space] )
+L1265 val v8391 = v312 . m1039 ( v11503 ) . m10
+L1266 assert ( ! v8391 . m20 ( v11503 . m10 ) )
+L1271 v10875 ( sql`n4418 n4419 AND n1884 - n4210 n2209 n2454 n2455` , "n4420" , v4543 = v10883 ) ( v1718 = v1000 => { v10878 ( v1000 , v10884 ) v10878 ( v1000 , v10884 - 1 , v10899 = v10884 ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) ) )
+L1281 val v532~2 = v239 . m3737
+L1282 val v1957 = v239 . m1544
+L1284 v718 ( spark . read . table ( v239 . m1533 ) , v1315 . map ( Row ( _ ) ) )
+L1285 val v2601 = v532~2 . m328 . select ( "n1131" ) . as [ String ] . collect ( ) . m156
+L1286 assert ( v2601 . m33 == v1315 . m33 )
+L1287 v10979 ( v1957 . m1437 , v1659 = INT * v10884 )
+L1288 val v9 = v1957 . m2019 ( spark , v532~2 . m194 ) . m18 ( v1918 ( s3981[letters,space] ) )
+L1293 val v11504 = v9 . queryExecution . m612 . m1840 {
+L1296 assert ( v11504 , s3982[letters,space,edge] + s3983[letters,space] )
+L1303 assert ( v9 . where ( sql`n1508 . n1463 IS NOT NULL` ) . count ( ) == 1 , s3984[letters,space] )
+L1305 assert ( v9 . where ( sql`n1249~2 . n183 IS NOT NULL` ) . count ( ) == 1 , s3985[letters,space] )
+L1308 val v7040 = v11001 ( v1957 , v532~2 . m194 )
+L1309 assert ( v7040 . m33 == INT * v10884 )
+L1312 val v11505 = v1957 . m1437 . map ( v11506 ( _ , v1957 . m1404 ) )
+L1314 val v4850 = v1957 . m1437 ( v275 )
+L1315 v4850 . copy ( v5167 = v4850 . m2200 . copy ( v312 = Some ( v11507 ( v265 : _ * ) ) ) )
+L1327 val v11508 = v11505 . m673 . sortBy ( v95 => - v11505 ( v95 ) . m33 )
+L1328 val v11509 = v11508 ( 0 )
+L1329 val v11510 = v11508 ( 1 )
+L1330 val v11511 = v11508 ( INT )
+L1331 val v11512 = v11508 ( INT )
+L1332 def v11513 ( v275 : Int ) : Seq [ Long ] = v11505 ( v275 ) . m339 . m2 . m34
+L1333 assert ( v11513 ( v11509 ) . m33 >= INT , s3986[digits,letters,space,edge] + s3542[letters,space] )
+L1336 val v11514 = Seq ( v11513 ( v11509 ) ( 1 ) , v11513 ( v11509 ) ( INT ) )
+L1337 val v2675 = v1957 . m1437 . m369 . map {
+L1337 case ( v4850 , v275 ) =>
+L1339 case ` v11509 ` => v11515 ( v275 , v11514 )
+L1340 case ` v11510 ` => v11515 ( v275 , v11513 ( v275 ) )
+L1341 case ` v11511 ` => v11515 ( v275 , Seq ( v11513 ( v275 ) . head ) )
+L1342 case ` v11512 ` => v11515 ( v275 , Seq . empty )
+L1343 case _ => v4850
+L1346 val v1094 = v2951 ( v1957 . m1402 , v1957 . m1403 , v2675 , v1957 . m1404 )
+L1349 val v11516 = v11514 . map ( v11505 ( v11509 ) ) . m156 ++ v11505 ( v11510 ) . values . m156 + v11505 ( v11511 ) ( v11513 ( v11511 ) . head )
+L1353 val v11004 = v11001 ( v1094 , v532~2 . m194 )
+L1354 assert ( v11004 == v7040 - - v11516 , s3987[letters,space] )
+L1356 assert ( v11004 . m33 == v7040 . m33 - v11516 . m33 )
+L1357 assert ( v11001 ( v1957 , v532~2 . m194 ) == v7040 , s3988[letters,space] )
+L1363 v10875 ( s3989[letters,space] , "n4421" , v10987 = Seq . empty , v4543 = Seq ( v142 . m2183 . m71 -> s786[digits] ) ) ( v1718 = v1000 => ( 1 v101 INT ) . foreach ( v95 => sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L1371 assert ( v239 . m1544 . m1437 . m33 == INT , s3990[letters,space] )
+L1373 val v11517 = v239 . m1544 . m2019 ( spark , v239 . m3737 . m194 ) . m18 ( v1918 ( s3981[letters,space] ) )
+L1376 assert ( v11517 . queryExecution . m612 . m1840 { case v1558 : v3436 => v1558 } . m296 , s3991[letters,space] )
+L1385 Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v185 )
+L1387 val v5 = v10886 ( v185 )
+L1388 val v11518 = v5 . update ( ) . m328 . collect ( )
+L1389 assert ( v11518 . m24 == 1 , s3992[letters,space] )
+L1392 val v6189 = v11476 ( v5 , v11518 . head , v943 ( 0 ) )
+L1394 v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = v96 ) )
+L1396 val v11519 = v5 . update ( ) . m65
+L1397 val v11520 = v5 . update ( ) . m328 . collect ( ) . head . m433
+L1398 assert ( v11520 != null && v11520 . m3823 == v301 . m3827 , s3993[letters,space,quote] )
+L1402 v10885 ( v5 , v5098 = false )
+L1403 val v8835 = v5 . m52
+L1404 v5216 ( v8835 ) . m18 ( v1918 ( s3994[letters,space] ) )
+L1406 val v11521 = v8835 . m328 . collect ( ) . head . m433
+L1407 assert ( v11521 != null && v11521 . m3823 == v301 . m3824 , s3995[letters,space,quote] )
+L1409 assert ( v11519 < v8835 . m65 , s3996[letters,space] )
+L1413 val v1688 = sql ( sql`RESTORE TABLE TEMPLATE VERSION AS OF TEMPLATE` ) . select ( "n4141" , "n4140" ) . head ( )
+L1416 assert ( v1688 . getLong ( 0 ) == 0 && v1688 . getLong ( 1 ) == 0 )
+L1419 v718 ( spark . table ( v185 ) , Seq ( Row ( INT ) ) )
+L1425 private def v11522 ( v6189 : Seq [ v396~2 ] , v304 : v943 ) : Seq [ v396~2 ] =
+L1428 v6189 . map {
+L1429 case v112 : v94 => v112 . copy ( v923 = v11523 )
+L1439 Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v185 )
+L1440 val v5 = v10886 ( v185 )
+L1441 val v93 = v5 . update ( ) . m328 . collect ( ) . head
+L1443 val v8045 = v5 . update ( ) . m65
+L1447 val v86 = v11522 ( v11476 ( v5 , v93 , v304 ) , v304 )
+L1450 v5 . m50 ( ) . m1976 ( spark , v4213 = v86 . m341 , v4214 = None , v907 = v907 , v239 = Map . empty , v1688 = Map . empty , v922 = true )
+L1459 v5 . m50 ( ) . m48 ( v86 , v907 )
+L1468 assert ( v5 . update ( ) . m65 == v8045 )
+L1469 v718 ( spark . table ( v185 ) , Seq ( Row ( 1 ) , Row ( INT ) ) )
+L1477 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L1478 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L1481 val v1094 = v5216 ( v90~2 . m52 ) . m18 ( v1918 ( s3535[letters,space] ) )
+L1483 val v308 = v90~2 . m223
+L1489 v94 ( v91~2 = v91~2 , v252 = Map . empty , v1250 = INT , v521 = 0 , v922 = false , v523 = s3997[digits,letters,quote] )
+L1492 val v4891 = v11524 . map ( v103 => v4795 . m2204 ( v103 , v11039 , v308 ) )
+L1494 val v2082 = v11525 ( v90~2 , v1094 . m1403 , v4891 )
+L1497 val v11526 = v2951 . m1446 ( spark , v90~2 , v2082 , v2952 = v1094 . m1402 )
+L1499 assert ( v11526 . m1437 . isEmpty , s3998[letters,space] )
+L1502 val v9 = v11526 . m2019 ( spark , v90~2 ) . m18 ( v1918 ( s3999[letters,space] ) )
+L1504 val v3293 = v9 . where ( sql`n1078 IS NOT NULL` ) . select ( "n1078.n1131" ) . as [ String ] . collect ( ) . m156
+L1505 assert ( v3293 == v217 , s4000[letters,space] )
+L1507 assert ( v9 . where ( sql`n1508 . n1463 IS NOT NULL` ) . count ( ) == 1 , s4001[letters,space] )
+L1509 assert ( v9 . where ( sql`n1249~2 . n183 IS NOT NULL` ) . count ( ) == 1 , s4002[letters,space] )
+L1514 v10875 ( s4003[letters,space] , "n4422" , v4543 = v10883 ) ( v1718 = v1000 => v10878 ( v1000 , v1659 = v10884 - 1 ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) ) )
+L1521 val v532~2 = v239 . m3737
+L1522 val v1957 = v239 . m1544
+L1523 val v11527 = v532~2 . m328 . count ( )
+L1524 assert ( v11527 == v10884 , s4004[letters,space,quote] )
+L1526 val v4850 = v1957 . m1437 . head
+L1527 val v11528 = v11506 ( v4850 , v1957 . m1404 )
+L1528 val v11330 = v11528 . m339 . m1789
+L1529 val v11529 = v11528 ( v11330 )
+L1532 val v7040 = v11001 ( v1957 , v532~2 . m194 )
+L1533 assert ( v7040 . m33 == v11527 )
+L1534 assert ( v7040 . contains ( v11529 ) )
+L1537 val v11530 = v4850 . copy ( v5167 = v4850 . m2200 . copy ( v312 = Some ( v11507 ( v11330 ) ) ) ) + :
+L1540 v1957 . m1437 . m667
+L1541 val v1094 = v2951 ( v1957 . m1402 , v1957 . m1403 , v11530 , v1957 . m1404 )
+L1544 val v11004 = v11001 ( v1094 , v532~2 . m194 )
+L1545 assert ( v11004 . m33 == v11527 - 1 , s4005[letters,space] )
+L1547 assert ( ! v11004 . contains ( v11529 ) , s4006[letters,space] )
+L1549 assert ( v11004 == v7040 - v11529 , s4007[letters,space] )
+L1553 v10875 ( s4008[letters,space] , "n4423" , v4543 = Seq ( v142 . m2183 . m71 -> v5088 . m10 , v142 . m1858 . m71 -> "false" ) ) ( v1718 = v1000 => { Seq ( 1 , INT ) . toDF ( "n183" ) . coalesce ( 1 ) . write . mode ( "append" ) . insertInto ( v1000 ) val v5 = v10886 ( v1000 ) val v11531 = v5 . m52 . m328 . collect ( ) assert ( v11531 . m24 == 1 , s4009[letters,space] ) val v6189 = v11476 ( v5 , v11531 . head , v943 ( 0 ) ) v5 . m50 ( ) . m48 ( v6189 , v908 . m1704~2 ( v748 = Seq . empty ) ) v10878 ( v1000 , v1659 = v10884 - INT , v10899 = INT ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )
+L1577 val v532~2 = v239 . m3737
+L1578 val v1957 = v239 . m1544
+L1583 val v11532 = v1957 . m2019 ( spark , v532~2 . m194 ) . m18 ( v1918 ( s3639[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` ) . selectExpr ( sql`n1078 . n1131` , sql`n1078 . n1475 . n1480` , sql`n1078 . n1341` ) . collect ( ) . map ( v11 => v11 . getString ( 0 ) -> ( Option ( v11 . getString ( 1 ) ) , v11 . getString ( INT ) ) ) . m15
+L1590 assert ( v11532 . m33 == v10884 , s4010[letters,space] )
+L1592 val v10654~2 = v11532 . filter ( _ . m4 . m3 . m296 )
+L1593 assert ( v10654~2 . m33 == 1 , s4011[letters,space] )
+L1594 val v11533 = v10654~2 . head . m3
+L1595 val v11534 = v11532 ( v11533 ) . m4
+L1599 val v11535 = v1957 . m1437 . find ( v11506 ( _ , v1957 . m1404 ) . values . exists ( _ == v11533 ) ) . m18 ( v1918 ( s4012[letters,space] ) )
+L1601 val v11536 = v11506 ( v11535 , v1957 . m1404 )
+L1602 val ( v11537 , v11538 ) = v11536 . filter {
+L1602 case ( _ , v3405 ) => v3405 != v11533
+L1603 val v11539 = ( v11535 , v11537 )
+L1604 val v2675 = v1957 . m1437 . map {
+L1604 v4850 =>
+L1605 if ( v4850 v2542 v11539 . m3 )
+L1606 v4850 . copy ( v5167 = v4850 . m2200 . copy ( v312 = Some ( v11507 ( v11539 . m4 ) ) ) )
+L1608 else v4850
+L1610 val v1094 = v2951 ( v1957 . m1402 , v1957 . m1403 , v2675 , v1957 . m1404 )
+L1613 val v282 = v1094 . m2019 ( spark , v532~2 . m194 ) . m18 ( v1918 ( s3639[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` ) . selectExpr ( sql`n1078 . n1131` , sql`n1078 . n1475 . n1480` , sql`n1078 . n1341` ) . collect ( )
+L1620 assert ( v282 . m24 == v11532 . m33 - 1 , s4013[letters,space] )
+L1622 assert ( ! v282 . exists ( _ . getString ( 0 ) == v11538 ) , s4014[letters,space] )
+L1624 val v112 = v282 . find ( _ . getString ( 0 ) == v11533 ) . m18 ( v1918 ( s4015[letters,space] ) )
+L1626 assert ( v112 . getString ( 1 ) != null , s4016[letters,space] )
+L1628 assert ( v112 . getString ( INT ) == v11534 , s4017[letters,space,quote] )
+L1633 private def v11001 ( v1094 : v2951 , v90~2 : v90 ) : Set [ String ] = v1094 . m2019 ( spark , v90~2 ) . m18 ( v1918 ( s3639[letters,space] ) ) . where ( sql`n1078 IS NOT NULL` ) . select ( "n1078.n1131" ) . as [ String ] . collect ( ) . m156
+L1640 private def v11506 ( v4850 : v4803 , v308 : v91 ) : Map [ Long , String ] = v10969
+L1642 spark . read . parquet ( v4850 . m135 ( v308 ) . m10 ) . select ( col ( "n10.n3979" ) . as ( "n2207" ) , col ( "n1148~2" ) ) . as [ ( Long , String ) ] . collect ( ) . map {
+L1670 private def v11525 ( v90~2 : v90 , v1957 : v2082~2 , v138 : Seq [ v4795 ] ) : v2082~2 =
+L1676 val v11034 = org . apache . spark . sql . m72 . implicits . m3756
+L1677 val v122 = v1957 . m53~2
+L1678 val v121~2 = v1957 . m360
+L1679 val v4895 = v4896 . m2205 ( spark . createDataset ( v138 ) ( v11034 ) . toDF ( ) , v122 . m272 )
+L1681 val v9 = v4897 . m2205 ( v4895 , v122 , v121~2 )
+L1682 v2979 . m2221 ( spark , v9 , v4818 , v451 , v2981 , v3113 = Some ( v4795 . m2103 ( v122 , v121~2 ) ) , v1014 = new v4819 )
+L1691 v10971 ( v1957 )
+L1693 v4811~2 ( v91~2 = v4818 . m10 , v3036 = v1250 , v365 = v1957 . m65 )

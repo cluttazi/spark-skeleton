@@ -1,0 +1,105 @@
+language scala
+L25 import org.apache.spark.internal.OTHER
+L26 import org.apache.spark.sql.delta.star
+L27 import org.apache.spark.sql.delta.catalog.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.storage.OTHER
+L36 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L42 import org.apache.spark.sql.star
+L43 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L44 import org.apache.spark.sql.OTHER.catalog.OTHER
+L45 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L46 import org.apache.spark.sql.OTHER.util.OTHER
+L47 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table,OTHER}
+L48 import org.apache.spark.sql.OTHER.expressions.OTHER
+L49 import org.apache.spark.sql.OTHER.streaming.{OTHER,OTHER}
+L50 import org.apache.spark.sql.OTHER.star
+L51 import org.apache.spark.sql.streaming.OutputMode
+L52 import org.apache.spark.sql.types.{DataType,StructType,VariantType}
+L53 import org.apache.spark.sql.util.OTHER
+L93 private def v7391 ( v345 : SparkSession , v91~2 : v91 , v1729 : Map [ String , String ] ) : v532 =
+L97 v445 . map ( v446 => v90 . m1045 ( v345 , v446 , v1729 ) ) . m18 ( v90 . m1045 ( v345 , v91~2 , v1729 ) ) . m4
+L103 def v7392 : StructType = new StructType ( )
+L105 override def v7392 ( v1729 : v2388 ) : StructType = v7392
+L111 val v1729 = new v2388 ( v366 )
+L112 val v91~2 = v1729 . get ( "n1131" )
+L113 if ( v91~2 == null ) throw v1155 . m3016
+L114 v1797 ( SparkSession . m933 , new v91 ( v91~2 ) , v1729 = v1729 . m168 . m15 )
+L117 override def v1798 ( sqlContext : SQLContext , v88 : Option [ StructType ] , v1799 : String , v1731 : Map [ String , String ] ) : ( String , StructType ) =
+L122 val v1729 = new v2388 ( v1731 . m166 )
+L126 if ( v88 . m296 && v2370 ( sqlContext . sparkSession ) . m3017 ( v1731 . m166 ) )
+L131 val v1809 = if ( v1820 . m2379 ( v1729 ) ) v1820 . m982 ( v88 . m26 ) else v88 . m26
+L133 return ( v1810 ( ) , v1809 )
+L135 val v91~2 = v1731 . m18 ( "n1131" , { throw v1155 . m3016 } )
+L139 val ( _ , v7393 ) = v1811 . m1199 ( sqlContext . sparkSession , v91~2 , Map . empty )
+L146 val v532~2 = v7391 ( sqlContext . sparkSession , new v91 ( v91~2 ) , v1731 )
+L149 val v796 =
+L154 v1739 . m937 ( sqlContext . sparkSession , v532~2 , v1731 , v1817 = Some ( v1818 . m980 ( v532~2 . m194 , v445 ) ) ) . flatMap ( _ . m938 . map ( _ . m939 ) ) . m18 ( v532~2 . schema )
+L163 v1818 . m3018 ( v88 , v796 )
+L165 val v1809 = v1811 . m999 ( sqlContext . sparkSession , v1811 . m981 ( sqlContext . sparkSession , v796 ) )
+L169 if ( v1809 . isEmpty )
+L172 if ( v1820 . m2379 ( v1729 ) )
+L173 ( v1810 ( ) , v1820 . m982 ( v1809 ) )
+L175 ( v1810 ( ) , v1809 )
+L179 override def v1821 ( sqlContext : SQLContext , v910 : String , v88 : Option [ StructType ] , v1799 : String , v1731 : Map [ String , String ] ) : v166~2 =
+L185 val v91~2 = v1731 . m18 ( "n1131" , { throw v1155 . m3016 } )
+L188 val v1729 = new v1742 ( v1731 , sqlContext . sparkSession . sessionState . conf )
+L189 val v532~2 = v7391 ( sqlContext . sparkSession , new v91 ( v91~2 ) , v1731 )
+L191 val v1738 = v1739 . m937 ( sqlContext . sparkSession , v532~2 , v1731 , v1740 = Some ( v910 ) )
+L198 val v796 = v1738 . flatMap ( _ . m938 ) . map {
+L198 v122 =>
+L203 v122 . m939
+L207 v532~2 . schema
+L210 v1818 . m3018 ( v88 , v796 )
+L212 if ( v796 . isEmpty )
+L215 v1741 ( sqlContext . sparkSession , v532~2 . m194 , v445 , v1729 , v532~2 , v910 , v1738 )
+L226 override def v7394 ( sqlContext : SQLContext , v1731 : Map [ String , String ] , v2260 : Seq [ String ] , v2791 : OutputMode ) : v1908~2 =
+L231 val v91~2 = v1731 . m18 ( "n1131" , { throw v1155 . m3016 } )
+L237 val v1742~2 = new v1742 ( v1731 , sqlContext . sparkSession . sessionState . conf )
+L240 new v236 ( sqlContext , new v91 ( v91~2 ) , v2260 , v2791 , v1742~2 )
+L243 override def v1827 ( sqlContext : SQLContext , v98 : SaveMode , v1731 : Map [ String , String ] , v63 : DataFrame ) : v1775 =
+L248 val v91~2 = v1731 . m18 ( "n1131" , { throw v1155 . m3016 } )
+L255 val v90~2 = v78 . m2324 ( sqlContext . sparkSession , v445 , new v91 ( v91~2 ) , v1731 )
+L257 val v1742~2 = new v1742 ( v1731 , sqlContext . sparkSession . sessionState . conf )
+L258 if ( v1742~2 . m1601 )
+L259 if ( v1742~2 . m1553 . m296 && ! sqlContext . sparkSession . sessionState . conf . getConf ( v142 . m1554 ) )
+L262 else if ( v1742~2 . m1555 . m296 && ! sqlContext . sparkSession . sessionState . conf . getConf ( v142 . m1556 ) )
+L268 val v3340 = v3341 ( v90~2 = v90~2 , v98 = v98 , v1729 = v1742~2 , v2260 = v2260 , v149~2 = v489 . m1373 ( v1731 . m42 ( _ . m20 ( s1668[letters] ) ) . m15 ) , v63 = v63 , v445 = None )
+L279 val v7395 = if ( v1742~2 . m1601 )
+L280 v3342 . m2326 ( v179 = v1797 ( spark = sqlContext . sparkSession , v91~2 = v90~2 . m223 , v446 = None ) , v63 = v63 , v3340 = v3340 , v3345 = v3346 . m3019 )
+L289 v3340
+L291 v7395 . m375 ( sqlContext . sparkSession )
+L293 v90~2 . m990 ( v445 = v445 )
+L296 override def v1827 ( sqlContext : SQLContext , v1731 : Map [ String , String ] ) : v1775 =
+L329 val v7396 : Map [ String , String ] = if ( sqlContext . sparkSession . sessionState . conf . getConf ( v142 . m1313 ) )
+L336 v1797 ( sqlContext . sparkSession , new v91 ( v3825 ) , v5526 = v7397 , v1729 = v7396 ) . m967
+L416 def v7398 ( spark : SparkSession , v7399 : String , v1729 : Map [ String , String ] ) : ( v91 , Seq [ ( String , String ) ] , Option [ v2364 ] ) =
+L421 val ( v91~2 , v5531 ) = v1811 . m1199 ( spark , v7399 , v1729 )
+L424 val v1452~2 = new v91 ( v91~2 )
+L425 val v3714 = v1811 . m1383 ( spark , v1452~2 , v1729 ) . m18 ( v1452~2 )
+L428 val v1576 = if ( v3714 != v1452~2 )
+L438 val v7400 = v1452~2 . m10 . substring ( v3714 . m10 . length ( ) + 1 )
+L440 v4775 . m3020 ( v7400 )
+L443 throw v1155 . m3021 ( v7400 )
+L449 ( v3714 , v1576 , v5531 )
+L456 def v7401 ( v7399 : String , v532~2 : v532 , v1576 : Seq [ ( String , String ) ] ) : Seq [ v855 ] =
+L460 if ( v1576 . m23 )
+L461 val v122 = v532~2 . m53
+L463 val v7402 = v1576 . map ( _ . m3 ) . m1439 ( v122 . m281 . m1857 )
+L464 if ( v7402 . m23 )
+L465 val v7400 = v1576 . map ( v100 => s1669[letters] ) . m5 ( "/" )
+L466 throw v1155 . m3022 ( v7402 , v7400 )
+L469 val v3773 = v1576 . map {
+L473 val v25~2 = v90 . m1510 ( v122 . m272 , v532~2 . m328 . toDF ( ) , v3773 )
+L475 if ( v25~2 . count ( ) == 0 )
+L478 v3773
+L508 def v7403 ( v90~2 : v90 , v445 : Option [ v446~2 ] ) : Long => v3540 [ v3538 ] = v365 => v90~2 . m3023 ( v365 , v445 ) . m3024
+L516 def v7404 ( spark : SparkSession , v1731 : Map [ String , String ] ) : Option [ String ] =
+L518 val v1729 = new v2388 ( v1731 . m166 )
+L520 Option ( v1729 . get ( v1742 . m1253 ) ) . m562 ( Option ( v1729 . get ( v1742 . m1260 ) ) )
+L524 private def v7405 ( v88 : Option [ StructType ] , v796 : StructType ) : Unit =
+L527 if ( v88 . m23 && v88 . m26 . m23 && ! DataType . m1610 ( v796 , v88 . m26 ) )

@@ -1,0 +1,22 @@
+language java
+L20 import org.apache.spark.sql.delta.OTHER.OTHER$
+L21 import org.apache.spark.sql.delta.schema.OTHER$
+L22 import org.apache.spark.sql.delta.OTHER.OTHER$
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.SparkSession
+L26 import org.apache.spark.sql.internal.OTHER
+L27 import org.apache.spark.sql.types.AtomicType
+L28 import org.apache.spark.sql.types.DataType
+L29 import org.apache.spark.sql.types.StructField
+L42 public static boolean v2779 ( SparkSession spark , v2780 v121~2 , v2781 v122 , List < String > v2422 , DataType v1179 )
+L50 v777 v2 = spark . sessionState ( ) . conf ( )
+L64 return v2782 ( v2 , v122 , v2783 , v2784 )
+L67 && ! v2785 ( spark , v121~2 , v122 , v2422 )
+L70 private static boolean v2782 ( v777 v2 , v2781 v122 , AtomicType v2783 , AtomicType v2784 )
+L74 String v98 = v2 . getConf ( v142 $ . m1198 $ . m1330 ( ) )
+L75 v985 ( v98 )
+L91 private static boolean v2785 ( SparkSession spark , v2780 v121~2 , v2781 v122 , List < String > v2422 )
+L97 boolean v2786 = ! v608 $ . m1198 $ . m1331 ( spark , v2422 , v121~2 , v122 . schema ( ) ) . isEmpty ( )
+L101 boolean v2787 = ! v2788 $ . m1198 $ . m1332 ( spark , v2422 , v122 ) . isEmpty ( )
+L103 return v2786 || v2787

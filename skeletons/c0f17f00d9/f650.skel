@@ -1,0 +1,36 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L26 import org.apache.spark.{SparkConf,SparkContext}
+L27 import org.apache.spark.internal.OTHER
+L28 import org.apache.spark.sql.SparkSession
+L29 import org.apache.spark.util.OTHER
+L271 def v2188 ( spark : SparkSession ) : v2393 =
+L275 v2188 ( spark . sparkContext . m1996 , spark . sessionState . m197 ( ) )
+L279 def v2188 ( v82 : SparkConf , v451 : v149 ) : v2393 =
+L280 v3624 ( v82 , v451 )
+L284 def v7808 ( v2537 : String , v82 : SparkConf , v451 : v149 ) : v2393 =
+L296 v7809 . m1351 ( v778 [ SparkConf ] , v778 [ v149 ] ) . m148 ( v82 , v451 ) . m212 [ v2393 ]
+L315 def v7810 ( v140 : String , v82 : SparkConf ) : Option [ String ] =
+L318 v82 . getOption ( v140 ) . m562 ( v82 . getOption ( v140 . m645 ( s1676[letters] ) ) )
+L322 def v3624 ( spark : SparkSession ) : v2393 =
+L323 v2393 ( spark )
+L337 def v7811 ( v82 : SparkConf ) : Unit =
+L339 val v7812 = v82 . getOption ( v7813 . m645 ( s1676[letters] ) )
+L340 v7812 . foreach {
+L341 v82 . getOption ( v7813 ) . foreach {
+L353 val v7814 = v82 . m3188 ( s1677[letters] ) . filter ( _ . m3 . m1310 ( s1678[letters] ) )
+L355 v7814 . foreach {
+L357 v82 . getOption ( v7815 ) . foreach {
+L368 def v7816 ( v82 : SparkConf ) : Unit =
+L369 val v7817 = v82 . m3188 ( "spark.OTHER.OTHER.OTHER" ) . map ( v617 => "spark.OTHER.OTHER.OTHER" + v617 . m3 -> v617 . m4 )
+L371 val v7818 = v82 . m3188 ( s1677[letters] ) . map ( v617 => s1677[letters] + v617 . m3 -> v617 . m4 )
+L373 val ( v7812 , v7819 ) = ( v7817 ++ v7818 ) . partition ( v36 => v36 . m3 . m1310 ( "n2472" ) )
+L376 if ( v7812 . m23 && v7820 . m23 )
+L377 throw v1155 . m3189 ( v7812 , v7820 )
+L381 def v3624 ( v82 : SparkConf , v451 : v149 ) : v2393 =
+L382 v7816 ( v82 )
+L383 v7811 ( v82 )
+L384 val v7821 = v7810 ( v7813 , v82 ) . m18 ( v7822 )
+L386 v2393 . m3190 ( v7821 , v82 , v451 )
+L429 def v2188 ( v7823 : v2393 , v148 : v149 ) : v7824 =
+L445 SparkSession . m348 . map ( _ . sessionState . m197 ( ) ) . m18 ( v7823 . m3191 ( ) )

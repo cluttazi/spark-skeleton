@@ -1,0 +1,21 @@
+language scala
+L20 import org.apache.spark.sql.SparkSession
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.functions.input_file_name
+L23 import org.apache.spark.sql.OTHER.OTHER
+L32 class v12347 ( spark : SparkSession ) extends v712
+L48 val v12348 = spark . conf . getOption ( v142 . m2415 . m71 )
+L49 spark . conf . set ( v142 . m2415 . m71 , "false" )
+L54 val v3248~2 = spark . table ( v65 ) . select ( input_file_name ( ) . as ( "n11" ) ) . distinct ( )
+L59 val v4847 = v3248~2 . collect ( ) . map ( _ . getString ( 0 ) )
+L65 val v451 = spark . sessionState . m197 ( )
+L67 val v25~2 = v4847 . map {
+L71 val v102 = v91~2 . m55 ( v451 )
+L72 val v278~2 = v102 . m1668 ( v91~2 )
+L74 v12349 ( v168 = v12350 , v12351 = v278~2 . m1464 , v1842 = v12352 ( v91~2 ) )
+L81 v7355~2 ( v25~2 = v25~2 )
+L84 v12348 match
+L85 case Some ( v141 ) => spark . conf . set ( v142 . m2415 . m71 , v141 )
+L86 case None => spark . conf . unset ( v142 . m2415 . m71 )
+L141 override def v710 ( spark : SparkSession , v122 : v711 ) : v712 =
+L144 new v12347 ( spark )

@@ -1,0 +1,41 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.catalog.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L38 import org.apache.spark.{SparkConf,OTHER}
+L39 import org.apache.spark.sql.{OTHER,Row,SparkSession}
+L40 import org.apache.spark.sql.OTHER.{OTHER=>OTHER}
+L41 import org.apache.spark.sql.functions.col
+L42 import org.apache.spark.sql.OTHER.OTHER
+L129 . m2837 ( spark , v5394 )
+L132 override protected def v82 : SparkConf =
+L134 super . m45 . set ( v4071 , "n1184" )
+L136 super . m45
+L168 val v11740 = spark . conf . getOption ( v4071 )
+L169 spark . conf . set ( v4071 , "n1184" )
+L171 if ( v11740 . m296 )
+L172 spark . conf . set ( v4071 , v11740 . m26 )
+L174 spark . conf . unset ( v4071 )
+L180 val v11740 = spark . conf . getOption ( v4071 )
+L181 spark . conf . unset ( v4071 )
+L183 if ( v11740 . m296 )
+L184 spark . conf . set ( v4071 , v11740 . m26 )
+L255 spark . sql ( sql`DESCRIBE n1149~2 TEMPLATE` ) . select ( "n1148~2" ) . first ( ) . getAs [ String ] ( 0 )
+L272 . m2837 ( spark , v5394 )
+L308 def v9851 ( spark : SparkSession , v122 : Metadata ) : Map [ String , String ] =
+L377 v90 . m1045 ( spark , v719~2 )
+L381 v11741 . m23 || spark . conf . getOption ( v489 . m225 . m226 ) . contains ( "true" )
+L441 assert ( v532~2 . m328 . where ( col ( "n1478" ) . isNull ) . isEmpty )
+L443 assert ( v532~2 . m328 . where ( col ( "n1478" ) . isNotNull ) . isEmpty )
+L457 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT ) , ( INT ) , ( INT ) , ( INT )` )
+L458 v7920 . m1129 ( sql ( sql`SELECT * FROM TEMPLATE` ) , Seq ( Row ( 1 ) , Row ( INT ) , Row ( INT ) , Row ( INT ) , Row ( INT ) , Row ( INT ) ) )
+L475 val ( v84 , v2486 ) = v11742 match
+L477 val ( v5 , v2486 ) = v90 . m1045 ( spark , v1288 . m83 )
+L480 val v179 = v1797 ( spark , v6786 ( v169 ) )
+L481 val v84 = v179 . m50 ( )
+L482 ( v84 , v84 . m64 )
+L484 v84 . m3618 ( v907 = v89 , v86 = v2486 . m53 . copy ( v149~2 = v2486 . m53 . m1193 ++ Map ( v3326 . m1549 -> v11743 ) ) )
+L531 override def v6777 ( spark : SparkSession , v2 : Map [ String , String ] ) : v4353~2 =
+L535 override def v6778 ( spark : SparkSession , v5394 : String ) : v4353~2 =

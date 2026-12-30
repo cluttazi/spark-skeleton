@@ -1,0 +1,549 @@
+language scala
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,Metadata=>OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.catalog.OTHER
+L30 import org.apache.spark.sql.delta.schema.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L33 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.{DataFrame,OTHER,Row,SparkSession}
+L41 import org.apache.spark.sql.OTHER.OTHER
+L42 import org.apache.spark.sql.functions.star
+L43 import org.apache.spark.sql.internal.OTHER
+L44 import org.apache.spark.sql.OTHER.OTHER
+L45 import org.apache.spark.sql.types.star
+L63 protected def v8565 ( v1690 : Map [ String , String ] ) = if ( v1690 . isEmpty ) ""
+L65 v1690 . map {
+L70 protected def v8566 ( v169 : String , v1690 : Map [ String , String ] ) : Unit = spark . sql ( sql`| n1507 TABLE TEMPLATE SET TEMPLATE |` . m32 )
+L78 protected def v98 ( v1690 : Map [ String , String ] ) : String = v1690 . get ( v489 . m245 . m71 ) . m18 ( "n1080" )
+L86 v98 =>
+L89 v2416 ( v489 . m245 . m226 -> v98 )
+L90 v8567 ( v98 )
+L93 v8567 ( v98 )
+L125 protected def v8425 ( v2656 : StructType , v217 : StructType , v8568 : Boolean = true ) : Unit =
+L131 var v473 = v217
+L138 def v8106 ( v122 : Metadata ) : Metadata =
+L139 val v8569 = new MetadataBuilder ( ) . withMetadata ( v122 )
+L140 v800 =>
+L141 if ( v122 . contains ( v800 ) )
+L142 v8569 . remove ( v800 )
+L146 v8569 . build ( )
+L150 ( _ , v800 , _ ) =>
+L151 v800 . copy ( v122 = v8106 ( v800 . m53 ) )
+L153 v473 = v554 . m381 ( v217 )
+L153 ( _ , v800 , _ ) =>
+L154 v800 . copy ( v122 = v8106 ( v800 . m53 ) )
+L157 assert ( v473 === v8570 , s1970[letters,space,edge,newline] . m32 )
+L170 protected def v8571 ( v169 : String , v473 : StructType , v8568 : Boolean = true ) : Unit =
+L176 val v90~2 = v90 . m49 ( spark , v719 ( v169 ) )
+L177 v8425 ( v90~2 . update ( ) . schema , v473 , v8568 )
+L180 assert ( spark . table ( v169 ) . schema === v540 . m3391 ( v473 ) )
+L188 protected val v88 = new StructType ( ) . add ( "n186" , StringType , true ) . add ( "n1099" , IntegerType , true )
+L293 protected def v8572 ( spark : SparkSession ) = spark . createDataFrame ( Seq ( Row ( "n1386" , 1 ) , Row ( "n1385" , INT ) ) . m166 , v88 )
+L296 protected def v8573 ( spark : SparkSession ) = spark . createDataFrame ( Seq ( Row ( "n1386" , Row ( s1930[digits,letters] , 1 ) ) , Row ( "n1385" , Row ( s1931[digits,letters] , INT ) ) ) . m166 , v8574 )
+L300 protected def v8575 ( spark : SparkSession , v8576 : Boolean = false ) = spark . createDataFrame ( Seq ( Row ( "n1386" , 1 ) , Row ( "n1385" , INT ) ) . m166 , if ( v8576 ) v8577 else v8578 )
+L304 protected def v8579 ( spark : SparkSession , v8576 : Boolean = false ) = spark . createDataFrame ( Seq ( Row ( "n1386" , Row ( s1930[digits,letters] , 1 ) ) , Row ( "n1385" , Row ( s1931[digits,letters] , INT ) ) ) . m166 , if ( v8576 ) v8580 else v8581 )
+L309 protected def v8582 ( v169 : String , v98 : Option [ String ] = None , v1572 : Int = 1 , v1573 : Int = INT , v8583 : Long = 0 ) : Unit =
+L315 val v1690 = spark . sql ( sql`SHOW TBLPROPERTIES TEMPLATE` ) . as [ ( String , String ) ] . collect ( ) . m15
+L317 assert ( v1690 . get ( "delta.minReaderVersion" ) . map ( _ . m35 ) == Some ( v1572 ) )
+L318 assert ( v1690 . get ( "delta.minWriterVersion" ) . map ( _ . m35 ) == Some ( v1573 ) )
+L320 assert ( v1690 . get ( v489 . m245 . m71 ) == v98 )
+L321 assert ( v1690 . get ( v489 . m432 . m71 ) . map ( _ . m317 ) . m18 ( 0 ) == v8583 )
+L324 protected def v8584 ( v169 : String , v1690 : Map [ String , String ] = Map . empty , v8585 : Boolean = false , v5996 : Boolean = false ) : Unit =
+L329 val v1809 = if ( v8585 ) v8578 else v88
+L330 val v173 = v198 . m72 . m82 . DeltaTable . createOrReplace ( spark ) . tableName ( v169 ) . addColumn ( v1809 . m120 ( 0 ) ) . addColumn ( v1809 . m120 ( 1 ) )
+L334 v1690 . foreach {
+L335 v173 . property ( v140 , v141 )
+L338 v173 . partitionedBy ( "n186" )
+L340 v173 . execute ( )
+L343 protected def v8447 ( v169 : String , v1690 : Map [ String , String ] = Map . empty , v8585 : Boolean = false , v5996 : Boolean = false , v3593 : Boolean = false , v8576 : Boolean = false ) : Unit =
+L351 val v3106 = if ( v8585 )
+L353 v8579 ( spark , v8576 )
+L355 v8575 ( spark , v8576 )
+L359 v8573 ( spark )
+L361 v8572 ( spark )
+L364 v3106 . write . saveAsTable ( "n1112" )
+L366 spark . sql ( sql`| CREATE OR REPLACE TABLE TEMPLATE | USING n1109 | TEMPLATE | TEMPLATE | AS SELECT * FROM n1112 |` . m32 )
+L377 protected def v8449 ( v169 : String , v1690 : Map [ String , String ] = Map . empty , v8585 : Boolean = false , v5996 : Boolean = false , v3593 : Boolean = false , v8576 : Boolean = false ) : Unit =
+L385 val v3106 = if ( v8585 )
+L387 v8579 ( spark , v8576 )
+L389 v8575 ( spark , v8576 )
+L393 v8573 ( spark )
+L395 v8572 ( spark )
+L398 v3106 . write . saveAsTable ( "n1112" )
+L400 spark . sql ( sql`| CREATE TABLE TEMPLATE | USING n1109 | TEMPLATE | TEMPLATE | AS SELECT * FROM n1112 |` . m32 )
+L411 protected def v8451 ( v169 : String , v1690 : Map [ String , String ] = Map . empty , v8585 : Boolean = false , v5996 : Boolean = false , v3593 : Boolean = false , v8576 : Boolean = false ) : Unit =
+L418 val v4543 = v1690 . map {
+L421 v2416 ( v4543 . m118 : _ * )
+L422 val v3106 = if ( v8585 )
+L424 v8579 ( spark , v8576 )
+L426 v8575 ( spark , v8576 )
+L430 v8573 ( spark )
+L432 v8572 ( spark )
+L436 v3106 . write . format ( "delta" ) . partitionBy ( "n186" ) . saveAsTable ( v169 )
+L438 v3106 . write . format ( "delta" ) . saveAsTable ( v169 )
+L443 protected def v8448 ( v169 : String , v1690 : Map [ String , String ] = Map . empty , v8585 : Boolean = false , v5996 : Boolean = false , v3593 : Boolean = false , v8576 : Boolean = false ) : Unit =
+L450 val v3106 = if ( v8585 )
+L452 v8579 ( spark , v8576 )
+L454 v8575 ( spark , v8576 )
+L458 v8573 ( spark )
+L460 v8572 ( spark )
+L463 val v317 = v3106 . writeTo ( v169 ) . using ( "delta" )
+L464 v1690 . foreach ( v5493 => v317 . tableProperty ( v5493 . m3 , v5493 . m4 ) )
+L465 if ( v5996 ) v317 . partitionedBy ( ' v112 )
+L466 v317 . create ( )
+L469 protected def v8586 ( v169 : String , v88 : StructType , v1690 : Map [ String , String ] = Map . empty , v5996 : Boolean = false ) : Unit =
+L474 val v173 = v198 . m72 . m82 . DeltaTable . createOrReplace ( spark ) . tableName ( v169 )
+L476 v173 . addColumns ( v88 )
+L477 v1690 . foreach ( v5493 => v173 . property ( v5493 . m3 , v5493 . m4 ) )
+L478 if ( v5996 ) v173 . partitionedBy ( "n186" )
+L479 v173 . execute ( )
+L482 protected def v8587 ( v169 : String , v473 : StructType , v8568 : Boolean , v98 : String , v8588 : Boolean = true , v8589 : Boolean = true ) ( v6970 : => Unit ) : Unit =
+L491 v8582 ( v169 , v1572 = INT , v1573 = if ( v8589 ) INT else INT , v98 = Some ( v98 ) , v8583 = v540 . m3392 ( v473 ) )
+L497 v8571 ( v169 , v473 , v8568 )
+L506 assert ( v540 . m3392 ( v88 ) == 0 )
+L512 val v92 = v361 . m83
+L513 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n183" , "n1104" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v92 )
+L515 val v90~2 = v90 . m49 ( spark , v92 )
+L516 val v84 = v90~2 . m50 ( )
+L517 v84 . m51 ( v86 . m53~3 ( ) )
+L518 val v125 = v90~2 . m50 ( )
+L519 v125 . m51 ( v121 ( INT , INT ) )
+L520 v125 . m215 ( v86 . m53~3 ( v149~2 = Map ( "delta.columnMapping.mode" -> "n1104" ) , v87 = new StructType ( ) . add ( "n186" , StringType ) . m608 ) )
+L526 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n183" , "n1104" ) . write . mode ( "overwrite" ) . format ( "delta" ) . option ( "overwriteSchema" , "true" ) . save ( v92 )
+L530 val v128 = v90~2 . m50 ( )
+L531 v128 . m51 ( v121 ( INT , INT ) )
+L533 v128 . m215 ( v86 . m53~3 ( v149~2 = Map ( "delta.columnMapping.mode" -> "n1104" ) , v87 = new StructType ( ) . add ( "n186" , StringType ) . m608 ) )
+L544 v98 =>
+L546 def v8590 ( v90~2 : v90 ) : ( v8591 , v8591 ) =
+L547 val v92 = v90~2 . m223 . m10
+L548 if ( v98 == v618~2 . m19 )
+L549 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n183" , "n1104" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v92 )
+L552 val v8592 = v90~2 . update ( ) . m53
+L555 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMN ( n3237 LONG )` )
+L557 val v8033 = v90~2 . update ( ) . m53
+L560 assert ( v540 . m2892 ( v8033 , v8592 ) )
+L563 v8566 ( s790[letters,quote] , Map ( v489 . m245 . m71 -> "n1104" , v489 . m1190 . m71 -> s786[digits] , v489 . m1191 . m71 -> s961[digits] ) )
+L568 ( v8592 , v8033 )
+L572 Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n183" , "n1104" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v92 )
+L576 val v8592 = v90~2 . update ( ) . m53
+L579 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMN ( n3237 LONG )` )
+L581 val v8033 = v90~2 . update ( ) . m53
+L584 assert ( v540 . m2892 ( v8033 , v8592 ) )
+L586 ( v8592 , v8033 )
+L591 val v92 = v361 . m83
+L592 val v90~2 = v90 . m49 ( spark , v92 )
+L594 val ( v8592 , v8033 ) = v8590 ( v90~2 )
+L597 val v8034 = v90~2 . update ( ) . m53
+L599 assert ( v540 . m2892 ( v8034 , v8033 ) )
+L600 assert ( v540 . m2892 ( v8034 , v8592 ) )
+L603 sql ( sql`ALTER TABLE delta . `n9` RENAME COLUMN n3237 TO n1119` )
+L605 val v8035 = v90~2 . update ( ) . m53
+L607 assert ( ! v540 . m2892 ( v8035 , v8034 ) )
+L608 assert ( ! v540 . m2892 ( v8035 , v8033 ) )
+L611 assert ( v540 . m2892 ( v8035 , v8592 ) )
+L614 sql ( sql`ALTER TABLE delta . `n9` DROP n1196 n1119` )
+L616 val v8593 = v90~2 . update ( ) . m53
+L618 assert ( ! v540 . m2892 ( v8593 , v8035 ) )
+L619 assert ( ! v540 . m2892 ( v8593 , v8034 ) )
+L620 assert ( ! v540 . m2892 ( v8593 , v8033 ) )
+L622 assert ( v540 . m2892 ( v8593 , v8592 ) )
+L625 sql ( sql`ALTER TABLE delta . `n9` ADD COLUMN ( n3237 LONG )` )
+L627 val v8594 = v90~2 . update ( ) . m53
+L631 assert ( v540 . m2892 ( v8594 , v8593 ) )
+L632 assert ( ! v540 . m2892 ( v8594 , v8035 ) )
+L633 assert ( ! v540 . m2892 ( v8594 , v8034 ) )
+L636 assert ( ! v540 . m2892 ( v8594 , v8033 ) )
+L639 assert ( v540 . m2892 ( v8594 , v8592 ) )
+L647 def v8595 ( v8596 : StructType , v98 : v7312 , v2 : Map [ String , String ] = Map . empty ) : v2781 = new v2781
+L654 override def v88 : StructType = v8596
+L657 override def v7311 : v7312 = v98
+L661 val v8597 = v8595 ( v5537 , v3449 )
+L665 val v8598 = v8595 ( v540 . m242 ( v5537 , Map ( Seq ( "n186" ) -> "n186" , Seq ( "n1099" ) -> "n1099" ) ) , v618~2 )
+L669 assert ( v540 . m2892 ( v8598 , v8597 ) )
+L673 val v8599 = v8595 ( v540 . m242 ( new StructType ( ) . add ( "n186" , IntegerType ) , Map ( Seq ( "n186" ) -> "n186" ) ) , v618~2 )
+L677 assert ( ! v540 . m2892 ( v8599 , v8597 ) )
+L681 val v8600 = v8595 ( v540 . m242 ( new StructType ( ) . add ( "n127" , IntegerType ) . add ( "n1099" , IntegerType ) , Map ( Seq ( "n127" ) -> "n186" , Seq ( "n1099" ) -> "n1099" ) ) , v618~2 )
+L686 assert ( ! v540 . m2892 ( v8600 , v8597 ) )
+L690 assert ( ! v540 . m2892 ( v8597 , v8598 ) )
+L694 v8454 ( sql`CREATE TABLE n2995 n3238 SCHEMA n3239 n1523` + sql`n1846~2 n3240 n1439 n1301 AND n3241 n2477 n1249` )
+L695 v98 =>
+L698 v8587 ( "n1919" , v8577 , v8568 = true , v98 = v98 )
+L700 v8586 ( "n1919" , v8577 , Map ( v489 . m245 . m71 -> v98 ) )
+L708 v8587 ( "n1919" , v8601 , v8568 = false , v98 = v98 )
+L710 v8586 ( "n1919" , v8601 , Map ( v489 . m245 . m71 -> v98 ) )
+L718 v8454 ( sql`CREATE TABLE n2995 n3242 n1523` + sql`n1846~2 n3243 n1439 n1301 AND n3244 n1319 n1249 / DROP n3242 n1249` )
+L719 v98 =>
+L723 val v473 = v8578
+L725 v8587 ( "n1919" , v473 , v8568 = true , v98 = v98 )
+L727 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v8576 = true )
+L734 v8587 ( "n1919" , v473 , v8568 = true , v98 = v98 )
+L736 v8451 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v8576 = true )
+L743 v8587 ( "n1919" , v473 , v8568 = true , v98 = v98 )
+L745 v8447 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v8576 = true )
+L752 v8587 ( "n1919" , v473 , v8568 = true , v98 = v98 )
+L754 v8448 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v8576 = true )
+L762 v1117 ( sql`CREATE TABLE WITH n1080 n1399` )
+L765 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> "n1080" ) , v8585 = true , v8576 = true )
+L772 v8582 ( "n1919" , v98 = Some ( "n1080" ) )
+L776 v8571 ( "n1919" , v88 , v8568 = false )
+L780 v98 =>
+L783 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true )
+L789 val v5 = v90 . m49 ( spark , v719 ( "n1919" ) )
+L790 val v8602 = v5 . update ( ) . m53
+L793 v5 . m2671 {
+L793 v84 =>
+L794 val v5694 = v5 . update ( ) . m53
+L795 v84 . m48 ( v5694 . copy ( v149~2 = v5694 . m1193 - v489 . m432 . m71 ) : : v96 , v908 . m630 )
+L805 assert ( v5 . update ( ) . m53 === v8602 )
+L809 v5 . m2671 {
+L809 v84 =>
+L810 val v5694 = v5 . update ( ) . m53
+L811 v84 . m48 ( v5694 . copy ( v149~2 = v5694 . m1193 ++ Map ( v489 . m432 . m71 -> s663[digits] ) ) : : v96 , v908 . m630 )
+L827 assert ( v5 . update ( ) . m53 === v8602 )
+L834 v98 =>
+L837 v8586 ( "n1919" , v8603 , Map ( v489 . m245 . m71 -> v98 ) )
+L848 v8586 ( "n1919" , v8604 , Map ( v489 . m245 . m71 -> v98 ) )
+L860 if ( v98 == "n1104" )
+L862 v8586 ( "n1919" , v8605 , Map ( v489 . m245 . m71 -> v98 ) )
+L873 v8586 ( "n1919" , v8606 , Map ( v489 . m245 . m71 -> v98 ) )
+L885 v8454 ( sql`CREATE TABLE IN n1196~2 n1514 n1399 WITHOUT n3245 n3246 n3247` )
+L887 v98 =>
+L890 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v8576 = true )
+L895 v8571 ( "n1919" , v8578 )
+L896 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v540 . m3392 ( v8578 ) )
+L905 v98 =>
+L908 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v3593 = true , v8576 = true )
+L913 spark . sql ( sql`| n1507 TABLE n1919 n1507 n1196 n186 n1521~2 n1099 |` . m32 )
+L919 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v540 . m3392 ( v8581 ) )
+L924 v8571 ( "n1919" , v8581 . copy ( v815 = v8581 . m120 . m1786 ) )
+L930 v98 =>
+L932 def v3951 ( v473 : StructType ) : Unit =
+L933 val v8583 = v540 . m3392 ( v473 ) + 1
+L934 v8571 ( "n1919" , v473 )
+L935 spark . sql ( sql`| n1507 TABLE n1919 n1078~2 COLUMNS ( n127 STRING n1521~2 n1099 ) |` . m32 )
+L941 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v8583 )
+L947 v8571 ( "n1919" , v473 . add ( "n127" , StringType , true , v8607 ( v8583 ) ) )
+L949 val v8608 = v540 . m3392 ( v473 ) + INT
+L951 spark . sql ( sql`| n1507 TABLE n1919 n1078~2 COLUMNS ( n191 STRING n1521~2 n127 ) |` . m32 )
+L956 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v8608 )
+L961 v8571 ( "n1919" , v473 . add ( "n127" , StringType , true , v8607 ( v8583 ) ) . add ( "n191" , StringType , true , v8607 ( v8608 ) ) )
+L969 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v8576 = true )
+L973 v3951 ( v8578 )
+L978 v8586 ( "n1919" , v8577 , Map ( v489 . m245 . m71 -> v98 ) )
+L984 v3951 ( v8577 )
+L988 v98 =>
+L991 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v3593 = true , v8576 = true )
+L998 v8571 ( "n1919" , v8581 )
+L1000 val v8583 = v540 . m3392 ( v8581 ) + 1
+L1002 spark . sql ( sql`| n1507 TABLE n1919 n1078~2 COLUMNS ( n1099 . n1382 STRING n1521~2 n191 ) |` . m32 )
+L1008 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v8583 )
+L1013 v8571 ( "n1919" , v8581 . merge ( new StructType ( ) . add ( "n1099" , new StructType ( ) . add ( "n1382" , StringType , true , v8607 ( INT ) ) , true , v8607 ( INT ) ) ) )
+L1024 val v8608 = v540 . m3392 ( v8581 ) + INT
+L1025 spark . sql ( sql`| n1507 TABLE n1919 n1078~2 COLUMNS ( n1099 . n215~2 STRING n1521~2 n1382 ) |` . m32 )
+L1030 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v8608 )
+L1035 v8571 ( "n1919" , v8581 . merge ( new StructType ( ) . add ( "n1099" , new StructType ( ) . add ( "n1382" , StringType , true , v8607 ( INT ) ) , true , v8607 ( INT ) ) ) . merge ( new StructType ( ) . add ( "n1099" , new StructType ( ) . add ( "n215~2" , StringType , true , v8607 ( INT ) ) , true , v8607 ( INT ) ) ) )
+L1055 v98 =>
+L1058 v8451 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v8576 = true )
+L1060 val v8583 = v540 . m3392 ( v8578 )
+L1062 val v727 = v8575 ( spark )
+L1063 v727 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L1068 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v8583 )
+L1073 v8571 ( "n1919" , v8578 )
+L1075 val v7528 = spark . table ( "n1919" ) . schema
+L1077 val v210 = v8575 ( spark , v8576 = true )
+L1078 v210 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L1083 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v8583 )
+L1090 v8571 ( "n1919" , v8578 )
+L1093 v8425 ( spark . table ( "n1919" ) . schema , v7528 , v8568 = false )
+L1096 val v2292 = spark . createDataFrame ( Seq ( Row ( "n3203" , INT , s1971[digits,letters] ) , Row ( "n3248" , INT , s1972[digits,letters] ) ) . m166 , v8578 . add ( "n127" , StringType , true , v8607 ( INT ) ) )
+L1100 v2292 . write . option ( "mergeSchema" , "true" ) . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L1106 val v8608 = v540 . m3392 ( v8578 ) + 1
+L1107 v8582 ( "n1919" , v1572 = INT , v1573 = INT , v98 = Some ( v98 ) , v8583 = v8608 )
+L1112 v8571 ( "n1919" , v8578 . add ( "n127" , StringType , true , v8607 ( INT ) ) )
+L1116 v98 =>
+L1119 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 , v489 . m432 . m71 -> s690[digits] ) , v8585 = true , v3593 = true )
+L1134 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v3593 = true )
+L1141 v8566 ( "n1919" , Map ( v489 . m432 . m71 -> s690[digits] ) )
+L1153 v8451 ( "n1919" , Map ( v489 . m245 . m71 -> v98 , v489 . m432 . m71 -> s690[digits] ) , v8585 = true , v3593 = true )
+L1168 v98 =>
+L1171 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) , v8585 = true , v8576 = true )
+L1176 val v122 = v90 . m1045 ( spark , v719 ( "n1919" ) ) . m4 . m53
+L1178 v8425 ( v122 . schema , v8578 )
+L1179 v8425 ( v122 . schema , StructType ( v122 . m272 ++ v122 . m939 ) )
+L1183 v98 =>
+L1184 v2416 ( v489 . m245 . m226 -> v98 )
+L1185 v92 =>
+L1186 val v1288 = v92 . m83
+L1187 val v727 = Seq ( 0 ) . toDF ( "n183" ) . withColumn ( "n1269" , lit ( "n225" ) ) . withColumn ( "n1270" , lit ( "n226" ) )
+L1191 v727 . write . partitionBy ( Seq ( "n1269" ) : _ * ) . format ( "parquet" ) . mode ( "overwrite" ) . save ( v1288 )
+L1198 sql ( sql`CONVERT TO DELTA parquet . `n9` PARTITIONED BY ( n1269 STRING )` )
+L1210 spark . range ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . save ( v361 . m83 )
+L1213 val v727 = spark . read . format ( "delta" ) . load ( v361 . m83 )
+L1214 val v210 = spark . read . format ( "delta" ) . load ( v361 . m83 )
+L1217 spark . range ( INT ) . toDF ( "n183" ) . write . format ( "delta" ) . option ( "overwriteSchema" , "true" ) . mode ( "overwrite" ) . save ( v361 . m83 )
+L1225 v727 . collect ( )
+L1231 v718 ( v210 , ( 0 v807 INT ) . map ( _ => Row ( null ) ) )
+L1242 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L1244 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v169 ) )
+L1245 val v5764 = v489 . m3371 . m239 ( v532~2 . m53 )
+L1246 Seq ( ( "n3203" , INT ) , ( "n3248" , INT ) ) . toDF ( v88 . fieldNames : _ * ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 )
+L1248 v718 ( spark . table ( v169 ) , Row ( "n1386" , 1 ) : : Row ( "n1385" , INT ) : : Row ( "n3203" , INT ) : : Row ( "n3248" , INT ) : : v96 )
+L1267 val v317 = Seq ( 1 , INT , INT , INT ) . toDF ( ) . withColumn ( "n3249" , $ "n1142" % INT =!= 0 ) . withColumn ( "n1740" , $ "n1142" % INT === 0 ) . write . format ( "delta" )
+L1274 v317 . partitionBy ( "n3249" ) . save ( v361 . m10 )
+L1276 v317 . save ( v361 . m10 )
+L1279 def v63 : DataFrame = spark . read . format ( "delta" ) . load ( v361 . m10 )
+L1281 Seq ( INT , INT ) . toDF ( ) . withColumn ( "n3249" , $ "n1142" % INT =!= 0 ) . withColumn ( "n1740" , $ "n1142" % INT === 0 ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( v1742 . m3393 , s1973[letters,space] ) . save ( v361 . m10 )
+L1289 v718 ( v63 , Seq ( INT , INT , INT , INT ) . toDF ( ) . withColumn ( "n3249" , $ "n1142" % INT =!= 0 ) . withColumn ( "n1740" , $ "n1142" % INT === 0 ) )
+L1297 Seq ( INT , INT ) . toDF ( ) . withColumn ( "n3249" , $ "n1142" % INT =!= 0 ) . withColumn ( "n1740" , $ "n1142" % INT === 0 ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( v1742 . m3393 , s1974[letters,space] ) . save ( v361 . m10 )
+L1305 v718 ( v63 , Seq ( INT , INT , INT , INT ) . toDF ( ) . withColumn ( "n3249" , $ "n1142" % INT =!= 0 ) . withColumn ( "n1740" , $ "n1142" % INT === 0 ) )
+L1322 v8582 ( v169 , v1572 = INT , v1573 = INT , v98 = Some ( "n1104" ) , v8583 = INT )
+L1327 v8571 ( v169 , v8581 )
+L1328 val v473 = new StructType ( ) . add ( "n186" , StringType , true , v8609 ( 1 , "n186" ) ) . add ( "n1099" , new StructType ( ) . add ( "n127" , StringType , true , v8609 ( INT , "n127" ) ) . add ( "n191" , IntegerType , true , v8609 ( INT , "n191" ) ) , true , v8609 ( INT , "n1099" ) )
+L1337 v8425 ( v90 . m1045 ( spark , v719 ( v169 ) ) . m4 . schema , v473 , v8568 = false )
+L1342 v718 ( spark . table ( v169 ) , v8573 ( spark ) )
+L1345 val v8453 = spark . createDataFrame ( Seq ( Row ( "n3203" , Row ( s1933[digits,letters] , INT ) , s1934[letters,space] ) ) . m166 , v8574 . add ( "n1382" , StringType ) )
+L1349 v8453 . write . format ( "delta" ) . option ( "mergeSchema" , "true" ) . mode ( "append" ) . saveAsTable ( v169 )
+L1352 v718 ( spark . table ( v169 ) , v8573 ( spark ) . withColumn ( "n1382" , lit ( null ) ) . union ( v8453 ) )
+L1356 val v8610 = v90 . m1045 ( spark , v719 ( v169 ) ) . m4 . schema
+L1357 val v8611 = v540 . m556 ( v8610 ( "n1382" ) )
+L1360 assert ( v8611 . m20 ( s1334[letters] ) )
+L1361 v8425 ( v8610 , v473 . add ( "n1382" , StringType , true , v8609 ( INT , v8611 ) ) , v8568 = false )
+L1369 v8449 ( "n1919" , v5996 = true , v3593 = true , v1690 = Map ( v489 . m1190 . m71 -> s786[digits] , v489 . m1191 . m71 -> s961[digits] ) )
+L1377 v8566 ( "n1919" , Map ( v489 . m245 . m71 -> "n1104" ) )
+L1385 v8449 ( "n1919" , v5996 = true , v3593 = true )
+L1386 v8566 ( "n1919" , Map ( v489 . m1190 . m71 -> s786[digits] , v489 . m1191 . m71 -> s961[digits] ) )
+L1390 v8566 ( "n1919" , Map ( v489 . m245 . m71 -> "n1104" ) )
+L1398 v8449 ( "n1919" , v5996 = true , v3593 = true )
+L1400 v8566 ( "n1919" , Map ( v489 . m245 . m71 -> "n1104" , v489 . m1190 . m71 -> s786[digits] , v489 . m1191 . m71 -> s961[digits] ) )
+L1431 v8449 ( "n1919" , v1690 = v8612 )
+L1434 v8566 ( "n1919" , v1690 = v8613 )
+L1449 case ( v8614 , v800 ) => ( v8614 , v800 . m19 )
+L1451 val v217 = Map [ Seq [ String ] , String ] ( Seq ( "n1959~2" ) -> "n186" , Seq ( "n1960~2" ) -> "n1099" , Seq ( "n1960~2" , "n3250" ) -> "n127" , Seq ( "n1960~2" , "n3251" ) -> "n191" , Seq ( "n1960~2" , "n510.n510.n510.n1687.n1687.n1687" ) -> "n510.n1687" , Seq ( "n1960~2" , "n510.n510.n510.n1687.n1687.n1687" , "n3252" ) -> "n215~2" , Seq ( "n3253" ) -> "n1432" , Seq ( "n3253" , "n3250" ) -> "n127" , Seq ( "n3253" , "n3251" ) -> "n191" , Seq ( "n3253" , "n510.n510.n510.n1687.n1687.n1687" ) -> "n510.n1687" , Seq ( "n3253" , "n510.n510.n510.n1687.n1687.n1687" , "n3252" ) -> "n215~2" , Seq ( "n3254" ) -> "n1435" )
+L1466 assert ( v217 === v2656 , s1975[letters,space,edge,newline] . m32 )
+L1475 v98 =>
+L1480 v90 . m1045 ( spark , v719 ( "n1919" ) ) . m4 . m53
+L1483 v8586 ( "n1919" , v8615 , Map ( v489 . m245 . m71 -> v98 ) )
+L1490 var v3262 = v1427 ( )
+L1492 def v8616 : Boolean = v604 . m1274 != v3449 && v3262 . m1274 != v3449
+L1495 assert ( ! v8617 ( v604 . schema , v3262 . schema , v8616 ) && ! v8618 ( v604 . schema , v3262 . schema , v8616 ) )
+L1503 sql ( sql`ALTER TABLE n1919 ADD COLUMNS ( n3255 INT )` )
+L1504 v3262 = v604
+L1506 assert ( ! v8617 ( v604 . schema , v3262 . schema , v8616 ) && ! v8618 ( v604 . schema , v3262 . schema , v8616 ) )
+L1514 sql ( sql`ALTER TABLE n1919 ADD COLUMNS ( n1099 . `n3256` . `n3257` LONG )` )
+L1515 v3262 = v604
+L1517 assert ( ! v8617 ( v604 . schema , v3262 . schema , v8616 ) && ! v8618 ( v604 . schema , v3262 . schema , v8616 ) )
+L1525 sql ( sql`ALTER TABLE n1919 DROP n1196 ( n3255 )` )
+L1526 v3262 = v604
+L1528 assert ( v8617 ( v604 . schema , v3262 . schema , v8616 ) && ! v8618 ( v604 . schema , v3262 . schema , v8616 ) )
+L1536 sql ( sql`ALTER TABLE n1919 DROP n1196 ( n1432 . `n3256` )` )
+L1537 v3262 = v604
+L1539 assert ( v8617 ( v604 . schema , v3262 . schema , v8616 ) && ! v8618 ( v604 . schema , v3262 . schema , v8616 ) )
+L1547 sql ( sql`ALTER TABLE n1919 RENAME COLUMN n186 TO n3258` )
+L1548 v3262 = v604
+L1550 assert ( ! v8617 ( v604 . schema , v3262 . schema , v8616 ) && v8618 ( v604 . schema , v3262 . schema , v8616 ) )
+L1558 sql ( sql`ALTER TABLE n1919 RENAME COLUMN n1099 . n127 TO n1101` )
+L1559 v3262 = v604
+L1561 assert ( ! v8617 ( v604 . schema , v3262 . schema , v8616 ) && v8618 ( v604 . schema , v3262 . schema , v8616 ) )
+L1575 def v8619 ( v5 : v90 , v1433 : StructType , v396 : v396~2 , v8620 : Boolean = v8621 ) : Unit =
+L1580 val v84 = v5 . m50 ( )
+L1581 v84 . m215 ( v84 . m53 . copy ( v87 = v1433 . m608 ) )
+L1585 v84 . m48 ( Seq ( v396 ) , v908 . m630 )
+L1592 v84 . m48 ( Seq ( v396 ) , v908 . m630 )
+L1603 v98 =>
+L1606 v8586 ( "n1919" , v8615 , Map ( v489 . m245 . m71 -> v98 , v489 . m1027 . m71 -> v8622 . m10 ) )
+L1621 val v5 = v90 . m49 ( spark , v719 ( "n1919" ) )
+L1622 val v8623 = sql ( sql`SELECT * FROM n1919` ) . drop ( v946 ) . schema
+L1623 v8619 ( v5 , v8623 , v3136 ( "n183" , 1 , None ) , v8620 = false )
+L1630 val v5 = v90 . m49 ( spark , v719 ( "n1919" ) )
+L1631 v2416 ( v489 . m245 . m226 -> v98 )
+L1634 sql ( sql`DROP TABLE IF EXISTS n1920` )
+L1635 sql ( sql`CREATE TABLE n1920 USING DELTA AS SELECT * FROM n1919` )
+L1636 sql ( sql`ALTER TABLE n1920 RENAME COLUMN TEMPLATE TO n3259` )
+L1637 val v8624 = sql ( sql`SELECT * FROM n1920` ) . schema
+L1638 v8619 ( v5 , v8624 , v699~2 )
+L1649 val v5 = v90 . m49 ( spark , v719 ( "n1919" ) )
+L1650 val v8623 = sql ( sql`SELECT * FROM n1919` ) . drop ( v946 ) . schema
+L1651 v8619 ( v5 , v8623 , v699~2 )
+L1660 v98 =>
+L1662 v8449 ( "n1919" , Map ( v489 . m245 . m71 -> v98 ) )
+L1665 val ( v5 , v532~2 ) = v90 . m1045 ( spark , v719 ( "n1919" ) )
+L1668 val v4542 = v7773 . m3173 ( v5 . m56 ( ) , v100 . m1039 ( v5 ) , v8625 . m3394 )
+L1672 v4542 . m3176 . m86 . m3395 . m168 . foreach ( v100 => assert ( v100 . m569 . m485 >= 0 ) )
+L1685 v8449 ( "n1919" , v1690 = Map ( v489 . m1027 . m71 -> v8622 . m10 ) )
+L1689 val v165 = v1797 ( spark , v719 ( "n1919" ) )
+L1690 val v8626 = v165 . m64 . m53
+L1691 val v8627 = v8626 . copy ( v149~2 = v8626 . m1193 ++ Map ( v489 . m1190 . m71 -> s786[digits] , v489 . m1191 . m71 -> s961[digits] , v489 . m245 . m71 -> v618~2 . m19 ) )
+L1699 val v84 = v165 . m3257 ( )
+L1700 v84 . m215 ( v8627 )
+L1704 v84 . m48 ( v94 ( "n510" , Map . empty , 1 , 1 , v922 = true ) : : v96 , v908 . m630 )
+L1713 v84 . m48 ( v94 ( "n510" , Map . empty , 1 , 1 , v922 = true ) : : v96 , v908 . m630 )
+L1722 v8587 ( "n1919" , v8628 , false , "n1104" , v8588 = false , v8589 = false )
+L1730 sql ( sql`CREATE TABLE n1919 ( TEMPLATE ) USING DELTA` )
+L1731 v8566 ( "n1919" , v1690 = Map ( v489 . m245 . m71 -> "n1104" , v489 . m1190 . m71 -> s786[digits] , v489 . m1191 . m71 -> s961[digits] ) )
+L1748 v8586 ( "n1919" , v8581 , Map ( v489 . m245 . m71 -> "n183" ) )
+L1753 val v2280 = spark . createDataFrame ( Seq ( Row ( "n3203" , Row ( s1933[digits,letters] , INT ) ) ) . m166 , v8581 )
+L1755 v2280 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L1765 val v2280 = spark . createDataFrame ( Seq ( Row ( "n3203" , Row ( s1933[digits,letters] , INT ) , "n3248" ) ) . m166 , v859 )
+L1768 v8586 ( "n1919" , v859 , Map ( v489 . m245 . m71 -> "n183" ) )
+L1774 v2280 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L1776 def v2474 : DataFrame = spark . read . format ( "delta" ) . table ( "n1919" )
+L1777 val v90~2 = v90 . m49 ( spark , v719 ( "n1919" ) )
+L1780 val v3262 = v90~2 . update ( ) . m53
+L1781 val v1167 = v3262 . schema
+L1782 val v800 = v1167 ( v1009 )
+L1783 v90~2 . m2671 {
+L1783 v84 =>
+L1784 val v5744 = v800 . copy ( v122 = new MetadataBuilder ( ) . withMetadata ( v800 . m53 ) . m474 ( v540 . m3396 , v8629 ) . m474 ( v540 . m3397 , v8629 ) . build ( ) )
+L1789 val v1433 = StructType ( Seq ( v5744 ) ++ v1167 . filter ( _ . m19 != v800 . m19 ) )
+L1790 v84 . m48 ( v3262 . copy ( v87 = v1433 . m608 , v149~2 = v3262 . m1193 ++ Map ( v489 . m432 . m71 -> s1180[digits] ) ) : : v96 , v89 )
+L1801 v718 ( v2474 . select ( "n186" ) , Row ( null ) : : v96 )
+L1805 sql ( sql`ALTER TABLE n1919 DROP n1196 n1382` )
+L1808 v718 ( v2474 . select ( "n186" ) , Row ( "n3248" ) )
+L1815 val v8630 : String = sql`| CREATE n3260 TABLE n1919 ( n186 LONG ) | USING n1109 | n1148 s14[letters] | TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` . m32
+L1823 sql ( sql`ALTER TABLE n1919 ADD COLUMN ( n1099 LONG )` )
+L1824 sql ( sql`ALTER TABLE n1919 DROP n1196 n186` )
+L1825 sql ( sql`ALTER TABLE n1919 RENAME COLUMN n1099 TO n186` )
+L1826 val v5 = v90 . m49 ( spark , v361 . m83 )
+L1827 val v8631 = v5 . update ( ) . m53 . m1193
+L1828 assert ( v8631 ( "delta.columnMapping.maxColumnId" ) == s786[digits] )
+L1829 sql ( sql`DROP TABLE n1919` )
+L1833 assert ( v5 . update ( ) . m53 . m1193 == v8631 )
+L1835 sql ( sql`ALTER TABLE n1919 ADD COLUMN ( n127 STRING )` )
+L1836 assert ( v5 . update ( ) . m53 . m1193 ( "delta.columnMapping.maxColumnId" ) == s950[digits] )
+L1844 val v8632 : String = sql`| CREATE OR REPLACE TABLE n1919 ( n186 LONG ) | USING n1109 | n1148 s14[letters] | TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` . m32
+L1852 sql ( sql`ALTER TABLE n1919 ADD COLUMN ( n1099 LONG )` )
+L1853 sql ( sql`ALTER TABLE n1919 DROP n1196 n186` )
+L1854 sql ( sql`ALTER TABLE n1919 RENAME COLUMN n1099 TO n186` )
+L1855 val v5 = v90 . m49 ( spark , v361 . m83 )
+L1856 assert ( v5 . update ( ) . m53 . m1193 ( "delta.columnMapping.maxColumnId" ) == s786[digits] )
+L1860 assert ( v5 . update ( ) . m53 . m1193 ( "delta.columnMapping.maxColumnId" ) == s786[digits] )
+L1865 assert ( v5 . update ( ) . m53 . m1193 ( "delta.columnMapping.maxColumnId" ) == s950[digits] )
+L1881 val v8633 = v90 . m49 ( spark , v361 . m83 )
+L1882 val v8634 = v8633 . update ( ) . m53 . schema . m120 . find ( _ . m19 == "n186" ) . m26
+L1883 val v8635 = v8633 . update ( ) . m53 . schema . m120 . find ( _ . m19 == "n1099" ) . m26
+L1884 assert ( v8634 . m53 . getLong ( "n1109~2.n3261.n183" ) === 1 )
+L1885 assert ( v8635 . m53 . getLong ( "n1109~2.n3261.n183" ) === INT )
+L1896 val v5 = v90 . m49 ( spark , v361 . m83 )
+L1897 val v8636 = v5 . update ( ) . m53 . schema . m120 . find ( _ . m19 == "n186" ) . m26
+L1898 val v8637 = v5 . update ( ) . m53 . schema . m120 . find ( _ . m19 == "n1099" ) . m26
+L1899 assert ( v8636 . m53 . getLong ( "n1109~2.n3261.n183" ) === 1 )
+L1900 assert ( v8634 . m53 . getString ( "n1109~2.n3261.n3262" ) === v8636 . m53 . getString ( "n1109~2.n3261.n3262" ) )
+L1903 assert ( v8637 . m53 . getLong ( "n1109~2.n3261.n183" ) === INT )
+L1904 assert ( v8635 . m53 . getString ( "n1109~2.n3261.n3262" ) != = v8637 . m53 . getString ( "n1109~2.n3261.n3262" ) )
+L1923 val v8633 = v90 . m49 ( spark , v361 . m83 )
+L1924 val v8634 = v8633 . update ( ) . m53 . schema . m120 . find ( _ . m19 == "n186" ) . m26
+L1925 val v8635 = v8633 . update ( ) . m53 . schema . m120 . find ( _ . m19 == "n1099" ) . m26
+L1926 assert ( v8634 . m53 . getLong ( "n1109~2.n3261.n183" ) === 1 )
+L1927 assert ( v8635 . m53 . getLong ( "n1109~2.n3261.n183" ) === INT )
+L1936 val v5 = v90 . m49 ( spark , v361 . m83 )
+L1937 val v8636 = v5 . update ( ) . m53 . schema . m120 . find ( _ . m19 == "n186" ) . m26
+L1938 val v8637 = v5 . update ( ) . m53 . schema . m120 . find ( _ . m19 == "n1099" ) . m26
+L1941 assert ( v8636 . m53 . getLong ( "n1109~2.n3261.n183" ) === INT )
+L1942 assert ( v8637 . m53 . getLong ( "n1109~2.n3261.n183" ) === INT )
+L1944 assert ( ! v8636 . m53 . contains ( "n1109~2.n3261.n183" ) )
+L1945 assert ( ! v8637 . m53 . contains ( "n1109~2.n3261.n183" ) )
+L1962 sql ( sql`ALTER TABLE n1919 ADD COLUMN ( n1099 LONG )` )
+L1963 sql ( sql`ALTER TABLE n1919 DROP n1196 n186` )
+L1964 sql ( sql`ALTER TABLE n1919 RENAME COLUMN n1099 TO n186` )
+L1965 val v5 = v90 . m49 ( spark , v361 . m83 )
+L1966 assert ( v5 . update ( ) . m53 . m1193 ( "delta.columnMapping.maxColumnId" ) == s786[digits] )
+L1967 sql ( sql`RESTORE TABLE n1919 TO VERSION AS OF 0` )
+L1970 assert ( v5 . update ( ) . m53 . m1193 ( "delta.columnMapping.maxColumnId" ) == s786[digits] )
+L2001 val v63 = spark . range ( INT ) . toDF ( "n183" ) . withColumn ( "n1142" , lit ( 1 ) )
+L2003 def v8638 ( v8639 : DataFrame , v217 : DataFrame , v2677 : ( ) => Unit , v8640 : Boolean = true , v8641 : Boolean = false ) : Unit =
+L2016 v718 ( v8639 . select ( "n183" ) , v217 . select ( "n183" ) . collect ( ) )
+L2021 v718 ( v8639 . select ( "n1142" ) , v217 . select ( "n1142" ) . collect ( ) )
+L2026 v8639 . select ( "n1142" ) . collect ( )
+L2035 v8639 . select ( "n1142" ) . collect ( )
+L2042 val v8642 = spark . range ( INT , INT ) . toDF ( "n183" ) . withColumn ( "n1142" , lit ( INT ) )
+L2044 v63 . write . format ( "delta" ) . save ( v361 . m83 )
+L2045 val v9 = spark . read . format ( "delta" ) . load ( v361 . m83 )
+L2046 v718 ( v9 , v63 . collect ( ) )
+L2047 v8638 ( v9 , v8642 , ( ) => { v8642 . write . mode ( "overwrite" ) . option ( "overwriteSchema" , "true" ) . format ( "delta" ) . save ( v361 . m83 ) } )
+L2056 val v8643 = spark . range ( INT , INT ) . toDF ( "n183" ) . withColumn ( "n1142" , lit ( "n1104" ) )
+L2059 v63 . write . format ( "delta" ) . save ( v361 . m83 )
+L2060 val v9 = spark . read . format ( "delta" ) . load ( v361 . m83 )
+L2061 v718 ( v9 , v63 . collect ( ) )
+L2062 v8638 ( v9 , v8643 , ( ) => { v8643 . write . mode ( "overwrite" ) . option ( "overwriteSchema" , "true" ) . format ( "delta" ) . save ( v361 . m83 ) } , v8640 = false )
+L2070 def v8644 ( v100 : ( String , DataFrame ) => Unit ) : Unit =
+L2073 v63 . createOrReplaceTempView ( "n3263" )
+L2074 spark . sql ( sql`CREATE TABLE TEMPLATE USING DELTA AS SELECT * FROM n3263` )
+L2075 val v9 = spark . read . table ( v169 )
+L2076 v718 ( v9 , v63 . collect ( ) )
+L2078 v100 ( v169 , v9 )
+L2082 v8644
+L2082 ( v169 , v9 ) =>
+L2085 v8642 . createOrReplaceTempView ( "n3264" )
+L2086 v8638 ( v9 , v8642 , ( ) => { spark . sql ( sql`REPLACE TABLE TEMPLATE USING n1109 AS SELECT * FROM n3264` ) } , v8640 = false )
+L2091 v8644
+L2091 ( v169 , v9 ) =>
+L2095 val v8645 = spark . range ( INT , INT ) . toDF ( "n183" ) . withColumn ( "n1142" , lit ( INT ) )
+L2096 v8645 . createOrReplaceTempView ( "n3265" )
+L2097 v8638 ( v9 , v8645 , ( ) => { spark . sql ( sql`INSERT OVERWRITE TEMPLATE SELECT * FROM n3265` ) } , v8641 = true )
+L2108 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( | s14[letters] = "true" | ) | AS SELECT * FROM n1188~2 ( 1 ) |` . m32 )
+L2119 val v7311 = v489 . m245 . m71
+L2120 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( | s14[letters] = "n1104" | )` . m32 )
+L2125 val v90~2 = v90 . m49 ( spark , v719 ( v478 ) )
+L2126 assert ( v90~2 . update ( ) . m360 === v121 ( INT , INT ) . m2086 ( Seq ( v8004 , v8005 , v730 , v6414 ) ) )
+L2148 sql ( sql`CREATE TABLE TEMPLATE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "none" ) |` . m32 )
+L2165 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 INT ) | USING DELTA | TBLPROPERTIES ( | s14[letters] = "none" , | s14[letters] = s786[digits] , | s14[letters] = s961[digits] | ) |` . m32 )
+L2175 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT )` )
+L2177 sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( s14[letters] = "n1104" ) |` . m32 )
+L2183 val v88 = v90 . m49 ( spark , v719 ( v169 ) ) . update ( ) . schema
+L2184 assert ( v540 . m556 ( v88 ( sql`n186` ) ) == "n186" )
+L2185 assert ( v540 . m556 ( v88 ( sql`n1099` ) ) == "n1099" )
+L2189 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n186 TO n127` )
+L2190 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n1099 TO n186` )
+L2194 v718 ( sql ( sql`SELECT * FROM TEMPLATE WHERE n186 = INT` ) , Seq ( Row ( INT , INT ) ) )
+L2201 v98 =>
+L2210 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 STRING ) | USING DELTA | PARTITIONED BY ( n1099 ) | TBLPROPERTIES ( | s14[letters] = s14[letters] , | s14[letters] = s786[digits] , | s14[letters] = s961[digits] | ) |` . m32 )
+L2221 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" )` )
+L2224 val v8646 = spark . readStream . format ( "delta" ) . table ( v8647 )
+L2226 assert ( v8646 . schema . forall ( _ . m53 . m608 == s752[] ) )
+L2233 val v44 = v8646 . writeStream . partitionBy ( "n1099" ) . trigger ( org . apache . spark . sql . m3222 . m3398 . m3399 ( ) ) . format ( "delta" ) . option ( "checkpointLocation" , new v93~2 ( v361 , "n3266" ) . m83 ) . toTable ( v8648 )
+L2239 v44 . awaitTermination ( )
+L2242 val v90~2 = v90 . m49 ( spark , v719 ( v8648 ) )
+L2243 assert ( v90~2 . update ( ) . m53 . schema . forall ( _ . m53 . m608 == s752[] ) )
+L2244 assert ( v90~2 . update ( ) . m53 . m1274 == v3449 )
+L2247 v718 ( spark . table ( v8648 ) , Seq ( Row ( 1 , "n186" ) , Row ( INT , "n1099" ) ) )
+L2256 val v92 = v361 . m83
+L2257 val v90~2 = v90 . m49 ( spark , v92 )
+L2265 v90~2 . m2671 ( v445 = None )
+L2265 v84 =>
+L2266 val v122 = v86 . m53~3 ( v1000 = "n1775" , v87 = v8649 . m608 , v149~2 = Map ( v489 . m245 . m71 -> v3449 . m19 ) )
+L2271 v84 . m215 ( v122 )
+L2272 v84 . m48 ( Seq . empty , v89 )
+L2275 val v8650 = v90~2 . update ( ) . m53
+L2276 assert ( v540 . m3400 ( v8650 . schema ) === ! v8651 )
+L2281 v90~2 . m2671 ( v445 = None )
+L2281 v84 =>
+L2284 val v122 = v8650 . copy ( v87 = v8652 . m608 )
+L2285 v84 . m215 ( v122 )
+L2286 v84 . m48 ( Seq . empty , v89 )
+L2288 val v8653 = v90~2 . update ( ) . m53
+L2289 assert ( v540 . m3400 ( v8653 . schema ) === ! v8651 )
+L2299 spark . range ( INT ) . write . mode ( "overwrite" ) . format ( "delta" ) . option ( "delta.columnMapping.mode" , null ) . save ( v7927 . m10 )
+L2314 spark . sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( s14[letters] = "n1104" )` )
+L2317 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L2318 val v90~2 = v90 . m49 ( spark , v719 ( v169 ) )
+L2319 val v8654 = v90~2 . update ( )
+L2321 v1927 ( v758 [ v2145 ] { spark . sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( s14[letters] = "n1080" )` ) } , "n3267" , v1731 = Map ( "n1515" -> "n3268" ) )
+L2330 val v8655 = v90~2 . update ( )
+L2331 assert ( v8655 . m65 === v8654 . m65 )
+L2332 assert ( v8655 . m53 === v8654 . m53 )
+L2333 assert ( v8655 . m328 . collect ( ) . m156 === v8654 . m328 . collect ( ) . m156 )
+L2345 val v90~2 = v90 . m49 ( spark , v91~2 )
+L2346 v90~2 . m2671 ( v445 = None )
+L2346 v84 =>
+L2347 val v88 = new StructType ( ) . add ( "n183" , IntegerType , true , v8609 ( 0 , s1976[digits,letters] ) )
+L2349 val v122 = v86 . m53~3 ( v1000 = "n1181" , v87 = v88 . m608 , v149~2 = Map ( v489 . m245 . m71 -> v3449 . m19 ) )
+L2354 v84 . m215 ( v122 )
+L2355 v84 . m48 ( Seq . empty , v908 . m630 )
+L2362 v8566 ( s790[letters,quote] , Map ( v489 . m245 . m71 -> v618~2 . m19 ) )
+L2374 v8566 ( s790[letters,quote] , Map ( v489 . m245 . m71 -> v618~2 . m19 ) )
+L2384 val v88 = new StructType ( ) . add ( "n186~2" , IntegerType ) . add ( "n1099" , IntegerType )
+L2388 val v8656 = v540 . m242 ( v88 = v88 , v542 = v542 )
+L2391 assert ( v540 . m2781 ( v8656 ) === Map ( Seq ( "n186~2" ) -> Seq ( "n184" ) , Seq ( "n1099" ) -> Seq ( "n84" ) ) )

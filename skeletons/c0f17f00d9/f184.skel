@@ -1,0 +1,341 @@
+language PY
+L29 import m800, m801, m802, m803
+L35 import m804, m722, m805, m806, m761, m807, m808, m809, m810, m811, m812, m711~2, m813, m814, m815, m730, m816, m817, m818, m819, m820, m821, m822
+L60 import delta
+L61 import DeltaTable, DeltaTableBuilder, DeltaMergeBuilder, DeltaOptimizeBuilder, IdentityGenerator
+L69 import pyspark
+L70 import Column
+L71 import DataFrame
+L72 import m699, m823
+L73 import SparkSession
+L74 import m700
+L75 import DataType, StructField, StructType
+L78 class u74():
+L79   v1580 = DeltaTable.m824
+L81   def u22(v1542, v170: SparkSession, v91~2, v1581, v451, v1556: v261[m699]):
+L89     v1542.m825 = spark
+L93     if (u24 is not None):
+L94       v1542.m826 = u24
+L96     else:
+L96       v1542.m826 = m809(v1542.u53())
+L98   def u54(v1542):
+L99     return DataFrame(v1542.m826, k1=v1542.m825)
+L101   u54.m824 = DeltaTable.toDF.m824
+L103   def u55(v1542, v1582: str):
+L104     return DeltaTable(v1542.m825, v1542.m759, v1542.m827, v1542.m828, m823(v1542.m826, v1582))
+L112   u55.m824 = DeltaTable.alias.m824
+L114   def u29~2(v1542, v98: str):
+L115     u26 = m711~2(v1542.u53(), v98).command(k1=v1542.m825.m829)
+L116     v1542.m825.m829.m830(u26)
+L118   u29~2.m824 = DeltaTable.generate.m824
+L120   def u57(v1542, v208: m803):
+L121     u24 = m808(v1542.m826, DeltaTable.u56(v208))
+L125     v9 = DataFrame(u24, k1=v1542.m825)
+L126     return v1542.m825.createDataFrame(v9.toPandas())
+L128   u57.m824 = DeltaTable.delete.m824
+L140   def u59(v1542, v208: m803, v209: m801):
+L145     v1561 = DeltaTable.u58(set, s1002[letters,quote])
+L146     v208 = DeltaTable.u56(v208)
+L147     u24 = m820(v1542.m826, v208, v1561)
+L152     v9 = DataFrame(u24, k1=v1542.m825)
+L153     return v1542.m825.createDataFrame(v9.toPandas())
+L155   u59.m824 = DeltaTable.update.m824
+L157   def u60(v1542, v166: DataFrame, v208: m802):
+L160     if (v166 is None):
+L162     else:
+L162       if not isinstance(v166, DataFrame):
+L163         raise TypeError(s1003[letters,space,quote].format(type(v166)))
+L164     if (v208 is None):
+L167     return v1583(v1542.m825, v1542.m826, v166.m826, DeltaTable.u56(v208))
+L173   u60.m824 = DeltaTable.merge.m824
+L175   def u41~2(v1542, v1566):
+L176     u26 = m822(v1542.u53(), v1566).command(k1=v1542.m825.m829)
+L177     v1542.m825.m829.m830(u26)
+L180   u41~2.m824 = DeltaTable.vacuum.m824
+L182   def u61(v1542, v1584):
+L183     v9 = DataFrame(m810(v1542.u53()), k1=v1542.m825)
+L184     if COND:
+L185       v9 = v9.limit(v1584)
+L186     return v9
+L188   u61.m824 = DeltaTable.history.m824
+L190   def u62(v1542):
+L191     return DataFrame(m811(v1542.u53()), k1=v1542.m825)
+L193   u62.m824 = DeltaTable.detail.m824
+L196   def u44~2(v1586, v345: SparkSession, v657~2: str, v494: v261[v1549[(str, StructType)]]):
+L202     assert (v345 is not None)
+L204     v1585 = DataFrame(m806(v657~2, v494), k1=v345).toPandas()
+L208     v657~2 = v1585.iloc[0].iloc[0]
+L210     return DeltaTable.u63(v345, v657~2)
+L212   u44~2.m831.m824 = DeltaTable.convertToDelta.m824
+L215   def u64(v1586, v345: SparkSession, v91~2: str, v451):
+L221     assert (v345 is not None)
+L222     return DeltaTable(v345, path=v91~2, k2=v451)
+L224   u64.m831.m824 = DeltaTable.forPath.m824
+L227   def u63(v1586, v345: SparkSession, v1581: str):
+L230     assert (v345 is not None)
+L231     return DeltaTable(v345, k3=v1581)
+L233   u63.m831.m824 = DeltaTable.forName.m824
+L236   def u65(v1586, v345: v261[SparkSession]):
+L239     return v1587(v345, delta.m761.m712~2.m832)
+L243   u65.m831.m824 = DeltaTable.create.m824
+L246   def u66(v1586, v345: v261[SparkSession]):
+L249     return v1587(v345, delta.m761.m712~2.m833)
+L253   u66.m831.m824 = DeltaTable.createIfNotExists.m824
+L256   def u67(v1586, v345: v261[SparkSession]):
+L259     return v1587(v345, delta.m761.m712~2.m834)
+L263   u67.m831.m824 = DeltaTable.replace.m824
+L266   def u68(v1586, v345: v261[SparkSession]):
+L269     return v1587(v345, delta.m761.m712~2.m835)
+L273   u68.m831.m824 = DeltaTable.createOrReplace.m824
+L276   def u45~2(v1586, v345: SparkSession, v657~2: str):
+L277     assert (v345 is not None)
+L279     v1585 = DataFrame(m815(v657~2), k1=v345).toPandas()
+L283     return v1585.iloc[0].iloc[0]
+L285   u45~2.m831.m824 = DeltaTable.isDeltaTable.m824
+L287   def u47~2(v1542, v1572: int, v1573: int):
+L294     u26 = m821(v1542.u53(), v1572, v1573).command(k1=v1542.m825.m829)
+L299     v1542.m825.m829.m830(u26)
+L301   u47~2.m824 = DeltaTable.upgradeTableProtocol.m824
+L303   def u48~2(v1542, v1574: str):
+L304     DeltaTable.m836(v1574, "n1654")
+L305     u26 = m804(v1542.u53(), v1574).command(k1=v1542.m825.m829)
+L309     v1542.m825.m829.m830(u26)
+L311   u48~2.m824 = DeltaTable.addFeatureSupport.m824
+L313   def u49~2(v1542, v1574: str, v1575):
+L314     DeltaTable.m836(v1574, "n1654")
+L315     if COND:
+L316       DeltaTable.m837(v1575, "n1655")
+L317     u26 = m812(v1542.u53(), v1574, v1575).command(k1=v1542.m825.m829)
+L322     v1542.m825.m829.m830(u26)
+L324   u49~2.m824 = DeltaTable.dropFeatureSupport.m824
+L326   def u69(v1542, v365: int):
+L327     DeltaTable.m838(v365, "n1301")
+L328     u24 = m817(v1542.u53(), k4=v365)
+L329     v9 = DataFrame(u24, k1=v1542.m825)
+L330     return v1542.m825.createDataFrame(v9.toPandas())
+L332   u69.m824 = DeltaTable.restoreToVersion.m824
+L334   def u70(v1542, v386: str):
+L335     DeltaTable.m836(v386, "n1143")
+L336     u24 = m817(v1542.u53(), k5=v386)
+L337     v9 = DataFrame(u24, k1=v1542.m825)
+L338     return v1542.m825.createDataFrame(v9.toPandas())
+L340   u70.m824 = DeltaTable.restoreToTimestamp.m824
+L345   v1588.m824 = DeltaTable.optimize.m824
+L347   def u71(v1542, v1285: str, v1578: bool, v1579: bool, v366):
+L354     DeltaTable.m839(v1285, v1578, u67, v366)
+L355     u26 = m805(v1542.u53(), v1285, v1578, u67, v366).command(k1=v1542.m825.m829)
+L362     v1542.m825.m829.m830(u26)
+L363     return DeltaTable.u63(v1542.m825, v1285)
+L365   u71.m824 = DeltaTable.clone.m824
+L367   def u72(v1542, v365: int, v1285: str, v1578: bool, v1579: bool, v366):
+L375     DeltaTable.m839(v1285, v1578, u67, v366, k4=v365)
+L376     u26 = m805(v1542.u53(), v1285, v1578, u67, v366, k4=v365).command(k1=v1542.m825.m829)
+L384     v1542.m825.m829.m830(u26)
+L385     return DeltaTable.u63(v1542.m825, v1285)
+L387   u72.m824 = DeltaTable.cloneAtVersion.m824
+L389   def u73(v1542, v386: str, v1285: str, v1578: bool, v1579: bool, v366):
+L397     DeltaTable.m839(v1285, v1578, u67, v366, v386)
+L398     u26 = m805(v1542.u53(), v1285, v1578, u67, v366, k5=v386).command(k1=v1542.m825.m829)
+L406     v1542.m825.m829.m830(u26)
+L407     return DeltaTable.u63(v1542.m825, v1285)
+L409   u73.m824 = DeltaTable.cloneAtTimestamp.m824
+L411   def u53(v1542):
+L412     v51 = delta.DeltaTable()
+L413     if COND:
+L414       v51.m76.m76 = v1542.m759
+L415     if COND:
+L416       v51.m840 = v1542.m827
+L417     return v51
+L420   def u58(v1589: m801, v1590: str):
+L424     if (v1589 is None):
+L426     else:
+L426       if (type(v1589) is not dict):
+L427         v14 = (s1004[letters,space,percent] % (v1590, str(type(dict))))
+L428         raise TypeError(v14)
+L430     v51 = []
+L431     for (v782, v1591) in v1589.items():
+L432       if (type(v782) is not str):
+L433         v14 = ((s1005[letters,space,percent] % v1590) + (s1006[letters,space,quote,percent] % (str(v782), str(type(v782)))))
+L435         raise TypeError(v14)
+L436       v800 = pyspark.col(v782)
+L438       if isinstance(v1591, Column):
+L439         v141 = v1591
+L440       else:
+L440         if isinstance(v1591, str):
+L441           v141 = pyspark.expr(v1591)
+L443         else:
+L443           v14 = (((s1007[letters,space,edge,percent] % v1590) + s1008[letters,space,edge]) + (s1009[letters,space,quote,percent] % (str(v1591), str(type(v1591)))))
+L446           raise TypeError(v14)
+L447       v51.append(m722(v800, v141))
+L449     return v51
+L452   def u56(v208: m803, v1590: str):
+L455     if (v208 is None):
+L456       v51 = None
+L457     else:
+L457       if isinstance(v208, Column):
+L458         v51 = v208
+L459       else:
+L459         if isinstance(v208, str):
+L460           v51 = pyspark.expr(v208)
+L462         else:
+L462           v14 = ((s1010[letters,space,percent] % v1590) + (s1011[letters,space,percent] % str(type(v208))))
+L464           raise TypeError(v14)
+L465     return v51
+L468 class u83():
+L469   v1580 = DeltaMergeBuilder.m824
+L471   def u22(v1542, v170: SparkSession, v1285: m699, v166: m699, v208: m802):
+L478     v1542.m825 = spark
+L479     v1542.m713 = v1285
+L480     v1542.m737 = v166
+L481     v1542.m714 = v208
+L499   def u75(v1542, v208: m803, v209: m801):
+L504     v1561 = DeltaTable.u58(set, s1012[letters,space,quote])
+L505     v208 = DeltaTable.u56(v208)
+L506     v1542.m841.append(m818(v208, v1561))
+L509   u75.m824 = DeltaMergeBuilder.whenMatchedUpdate.m824
+L511   def u76(v1542, v208: m803):
+L514     v1542.m841.append(m819(DeltaTable.u56(v208)))
+L517   u76.m824 = DeltaMergeBuilder.whenMatchedUpdateAll.m824
+L519   def u77(v1542, v208: m803):
+L522     v1542.m841.append(m807(DeltaTable.u56(v208)))
+L525   u77.m824 = DeltaMergeBuilder.whenMatchedDelete.m824
+L539   def u78(v1542, v208: m803, v704: m801):
+L544     v1561 = DeltaTable.u58(v704, s1013[letters,space,quote])
+L545     v208 = DeltaTable.u56(v208)
+L546     v1542.m842.append(m813(v208, v1561))
+L549   u78.m824 = DeltaMergeBuilder.whenNotMatchedInsert.m824
+L551   def u79(v1542, v208: m803):
+L554     v1542.m842.append(m814(DeltaTable.u56(v208)))
+L559   u79.m824 = DeltaMergeBuilder.whenNotMatchedInsertAll.m824
+L573   def u80(v1542, v208: m803, v209: m801):
+L578     v1561 = DeltaTable.u58(set, s1014[letters,space,quote])
+L579     v208 = DeltaTable.u56(v208)
+L580     v1542.m843.append(m818(v208, v1561))
+L583   u80.m824 = DeltaMergeBuilder.whenNotMatchedBySourceUpdate.m824
+L585   def u81(v1542, v208: m803):
+L588     v396 = m807(DeltaTable.u56(v208))
+L589     v1542.m843.append(v396)
+L592   u81.m824 = DeltaMergeBuilder.whenNotMatchedBySourceDelete.m824
+L598   def u82(v1542):
+L599     u24 = m730(v1542.m713, v1542.m737, v1542.m714, v1542.m841, v1542.m842, v1542.m843, v1542.m747)
+L608     v9 = DataFrame(u24, k1=v1542.m825)
+L609     return v1542.m825.createDataFrame(v9.toPandas())
+L611   u82.m824 = DeltaMergeBuilder.execute.m824
+L614 class u92():
+L615   v1580 = DeltaTableBuilder.m824
+L617   def u22(v1542, v170: SparkSession, v98: delta.m761.m712~2):
+L622     v1542.m825 = spark
+L623     v1542.m709 = v98
+L632   def u84(v1542, v1593: str, v1595):
+L633     v1592 = v1593
+L634     for v1594 in COND:
+L635       v1592 += (s1015[letters,space,edge,percent] % (str(v1594), str(type(v1594))))
+L636     raise TypeError(v1592)
+L638   def u85(v1542, v1596: IdentityGenerator):
+L639     if (v1596.m844 == 0):
+L642   def u86(v1542, v657~2: str):
+L643     if (type(v657~2) is not str):
+L644       v1542.u84(s1016[letters,space], [v657~2])
+L645     v1542.m764 = v657~2
+L648   u86.m824 = DeltaTableBuilder.tableName.m824
+L656   v131.m824 = DeltaTableBuilder.location.m824
+L664   v1568.m824 = DeltaTableBuilder.comment.m824
+L666   def u87(v1542, v946: str, v973: v1549[(str, DataType)], v813: bool, v1597: v261[v1549[(str, IdentityGenerator)]], v1598: v261[IdentityGenerator], v1568):
+L677     if ((type(v973) is not str) and not isinstance(v973, DataType)):
+L678       v1542.u84(s1017[letters,space], [v973])
+L682     if ((v1597 is not None) and (v1598 is not None)):
+L683       raise ValueError(s1018[letters,space], [v1598, v1597])
+L686     if (v1597 is not None):
+L687       if isinstance(v1597, IdentityGenerator):
+L688         v1542.u85(v1597)
+L689       else:
+L689         if (type(v1597) is not str):
+L690           v1542.u84(s1019[letters,space], [v1597])
+L693     else:
+L693       if (v1598 is not None):
+L694         if not isinstance(v1598, IdentityGenerator):
+L695           v1542.u84(s1020[letters,space], [v1598])
+L698         v1542.u85(v1598)
+L703     v1187~2 = delta.m761.Column()
+L704     v1187~2.m19 = v946
+L705     if (type(v973) is str):
+L706       v1187~2.m845.m846.m847 = v973
+L707     else:
+L707       if isinstance(v973, DataType):
+L708         v1187~2.m845.m708(m700(v973))
+L709     v1187~2.m848 = v813
+L710     if (v1597 is not None):
+L711       if (type(v1597) is str):
+L712         v1187~2.m849 = v1597
+L714       else:
+L714         v1599 = delta.m761.Column.m851(k6=v1597.m850, k7=v1597.m844, k8=False)
+L718         v1187~2.m852.m708(v1599)
+L719     if (v1598 is not None):
+L720       v1599 = delta.m761.Column.m851(k6=v1598.m850, k7=v1598.m844, k8=True)
+L724       v1187~2.m852.m708(v1599)
+L725     if COND:
+L726       v1187~2.m766 = v1568
+L727     v1542.m760.append(v1187~2)
+L730   u87.m824 = DeltaTableBuilder.addColumn.m824
+L732   def u88(v1542, v1600: v1549[(StructType, v1569[StructField])]):
+L735     if isinstance(v1600, list):
+L736       for v782 in v1600:
+L737         if (type(v782) is not StructField):
+L738           v1542.u84(s1021[letters,space], [v782])
+L740       v1600 = StructType(v1600)
+L741     if (type(v1600) is not StructType):
+L742       v1542.u84(s1022[letters,space], [v1600])
+L745     for v782 in v1600:
+L746       v1542.u87(v782.m19, v782.m211, v782.m848)
+L749   u88.m824 = DeltaTableBuilder.addColumns.m824
+L763   def u89(v1542, v1600):
+L766     if ((len(v1600) == 1) and isinstance(v1600[0], (list, tuple))):
+L767       v1600 = v1600[0]
+L768     for v354 in v1600:
+L769       if (type(v354) is not str):
+L770         v1542.u84(s1023[letters,space], [v354])
+L772     v1542.m768.m729(v1600)
+L775   u89.m824 = DeltaTableBuilder.partitionedBy.m824
+L789   def u90(v1542, v1600):
+L792     if ((len(v1600) == 1) and isinstance(v1600[0], (list, tuple))):
+L793       v1600 = v1600[0]
+L794     for v354 in v1600:
+L795       if (type(v354) is not str):
+L796         v1542.u84(s1024[letters,space], [v354])
+L798     v1542.m770.m729(v1600)
+L801   u90.m824 = DeltaTableBuilder.clusterBy.m824
+L803   def u91(v1542, v140: str, v141: str):
+L804     if ((type(v140) is not str) or (type(v141) is not str)):
+L805       v1542.u84(s1025[letters,space], [v140, v141])
+L808     v1542.m853[v140] = v141
+L811   u91.m824 = DeltaTableBuilder.property.m824
+L813   def u82(v1542):
+L814     u26 = m761(v1542.m709, v1542.m764, v1542.m765, v1542.m767, v1542.m760, v1542.m768, v1542.m853, v1542.m770).command(k1=v1542.m825.m829)
+L824     v1542.m825.m829.m830(u26)
+L825     if COND:
+L826       return DeltaTable.u63(v1542.m825, v1542.m764)
+L828     else:
+L828       return DeltaTable.u64(v1542.m825, v1542.m765)
+L830   u82.m824 = DeltaTableBuilder.execute.m824
+L833 class u95():
+L834   v1580 = DeltaOptimizeBuilder.m824
+L836   def u22(v1542, v170: SparkSession, v165):
+L837     v1542.m825 = spark
+L845   v1601.m824 = DeltaOptimizeBuilder.where.m824
+L847   def u93(v1542):
+L848     u24 = m816(v1542.m705.m854(), v1542.m787, [])
+L849     v9 = DataFrame(u24, k1=v1542.m825)
+L850     return v1542.m825.createDataFrame(v9.toPandas())
+L852   u93.m824 = DeltaOptimizeBuilder.executeCompaction.m824
+L854   def u94(v1542, v1600):
+L855     if ((len(v1600) == 1) and isinstance(v1600[0], (list, tuple))):
+L856       v1600 = v1600[0]
+L857     for v354 in v1600:
+L858       if (type(v354) is not str):
+L859         v1592 = s1026[letters,space,edge]
+L860         v1592 += (s1027[letters,space,percent] % (str(v354), str(type(v354))))
+L861         raise TypeError(v1592)
+L863     u24 = m816(v1542.m705.m854(), v1542.m787, v1600)
+L864     v9 = DataFrame(u24, k1=v1542.m825)
+L865     return v1542.m825.createDataFrame(v9.toPandas())
+L867   u94.m824 = DeltaOptimizeBuilder.executeZOrderBy.m824

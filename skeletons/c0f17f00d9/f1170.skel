@@ -1,0 +1,16 @@
+language scala
+L19 import org.apache.spark.sql.delta.catalog.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import io.delta.sql.OTHER
+L24 import org.apache.spark.{SparkContext,OTHER}
+L25 import org.apache.spark.sql.OTHER.SparkSession
+L26 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.internal.{OTHER,OTHER}
+L36 private var v12523 : SparkSession = _
+L38 private var v12524 : SparkContext = _
+L46 v12524 = new SparkContext ( "n1294" , this . m313 . m66 , v2 )
+L47 v12525 = new v12526 ( v12524 )
+L48 v12523 = v12525 . sparkSession
+L49 SparkSession . setActiveSession ( v12523 )
+L53 override protected def spark : SparkSession = v12523
+L59 v12524 . stop ( )

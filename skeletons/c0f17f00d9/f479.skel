@@ -1,0 +1,14 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.SparkSession
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.functions.col
+L31 import org.apache.spark.util.OTHER
+L43 val v3174 = v532~2 . m328 . filter ( col ( "n1475" ) . isNotNull ) . limit ( 1 ) . count ( )
+L48 v3174 == 0

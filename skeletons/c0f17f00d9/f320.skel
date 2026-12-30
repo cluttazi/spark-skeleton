@@ -1,0 +1,10 @@
+language scala
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.streaming.OTHER.OTHER
+L24 import org.apache.spark.sql.streaming.OutputMode
+L25 import org.apache.spark.sql.types.StructType
+L27 import org.apache.spark.sql.OTHER.streaming.OTHER.{
+L32 import org.apache.spark.sql.OTHER.streaming.OTHER.{
+L38 import org.apache.spark.sql.OTHER.streaming.OTHER.{OTHER=>OTHER}
+L46 def v2790 ( v345 : org . apache . spark . sql . m1338 . SparkSession , v1883~2 : v1883 , v2791 : OutputMode , v1910 : String , v2792 : v2313 , v2793 : v2313 , v2794 : Long , v2795 : Option [ v2796 ] , v2796~2 : v2796 , v2797 : v2797~2 , v2798 : Boolean ) : v2799 =
+L77 def v2800 ( v345 : org . apache . spark . sql . SparkSession , v91~2 : v91 , v1729 : Map [ String , String ] , v2536 : Option [ StructType ] ) : v2801 =

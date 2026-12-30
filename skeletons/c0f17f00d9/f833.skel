@@ -1,0 +1,14 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.SparkConf
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.types.star
+L32 override protected def v82 : SparkConf = super . m45 . set ( "spark.hadoop.fs.OTHER.OTHER" , v778 [ v9605 ] . m3221 )
+L37 assert ( v1811 . m1383 ( spark , v9606 ) . isEmpty )
+L39 assert ( v1811 . m1383 ( spark , v2126 ) . isEmpty )
+L41 sql ( sql`CREATE TABLE n1682 ( n183 INT ) USING DELTA LOCATION s14[letters]` )
+L43 assert ( v1811 . m1383 ( spark , v91~2 ) . contains ( v91~2 ) )
+L86 val v1433 = v1811 . m981 ( spark , v88 )
+L87 v1433 . foreach {

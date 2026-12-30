@@ -1,0 +1,15 @@
+language PY
+L23 import SparkSession
+L24 import delta
+L27 class u263():
+L29   def u107(v1542):
+L30     v173 = SparkSession.builder.appName(s1084[letters]).master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
+L37     v1542.m890 = delta.configure_spark_with_delta_pip(v173).getOrCreate()
+L45   def u262(v1542):
+L47     v1542.m890.range(0, INT).write.format("delta").save(v1542.m909)
+L51 class u264():
+L53   def u107(v1542):
+L54     v173 = SparkSession.builder.appName(s1084[letters]).master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
+L66     v1542.m890 = delta.configure_spark_with_delta_pip(v173, v1698).getOrCreate()
+L75   def u262(v1542):
+L84     v1542.m890.range(0, INT).write.format("delta").save(v1542.m909)

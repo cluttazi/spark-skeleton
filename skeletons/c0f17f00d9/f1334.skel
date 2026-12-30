@@ -1,0 +1,115 @@
+language java
+L46 import org.apache.spark.sql.OTHER.OTHER
+L47 import org.apache.spark.sql.OTHER.catalog.OTHER
+L48 import org.apache.spark.sql.delta.OTHER
+L49 import org.apache.spark.sql.delta.OTHER
+L50 import org.apache.spark.sql.delta.OTHER
+L51 import org.apache.spark.sql.delta.OTHER
+L52 import org.apache.spark.sql.delta.OTHER
+L53 import org.apache.spark.sql.delta.OTHER
+L54 import org.apache.spark.sql.delta.OTHER
+L55 import org.apache.spark.sql.delta.OTHER.OTHER
+L56 import org.apache.spark.sql.delta.OTHER.Metadata
+L57 import org.apache.spark.sql.delta.OTHER.OTHER
+L58 import org.apache.spark.sql.delta.OTHER.OTHER$
+L59 import org.apache.spark.sql.delta.OTHER.OTHER
+L60 import org.apache.spark.sql.delta.OTHER.OTHER$
+L61 import org.apache.spark.sql.delta.OTHER.OTHER
+L62 import org.apache.spark.sql.delta.OTHER.OTHER
+L63 import org.apache.spark.sql.delta.storage.OTHER
+L64 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L65 import org.apache.spark.sql.delta.storage.OTHER
+L66 import org.apache.spark.sql.delta.util.OTHER
+L67 import org.apache.spark.sql.delta.OTHER.OTHER
+L68 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L69 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L70 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L71 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L72 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L73 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER$
+L74 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L75 import org.apache.spark.sql.types.DataTypes
+L76 import org.apache.spark.sql.types.StructType
+L100 return new v1742 ( v2366 . m1200 ( v422 . m178 ( ) ) , spark . sessionState ( ) . conf ( ) )
+L107 spark . range ( 1 ) . write ( ) . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L132 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , INT , spark , v8987 ( ) )
+L140 v1754 v1765 = v13376 ( v8988 . update ( ) . metadata ( ) . id ( ) , INT )
+L142 v332 ( List . m91 ( 1 , INT ) , v13377 ( v8988 . m3023 ( 1 , true , Option . apply ( v1765 ) ) ) )
+L153 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , INT , spark , v8987 ( ) )
+L162 v1754 v1765 = v13376 ( v8988 . update ( ) . metadata ( ) . id ( ) , INT )
+L164 v332 ( List . m91 ( 1 , INT ) , v13377 ( v8988 . m3023 ( 1 , true , Option . apply ( v1765 ) ) ) )
+L175 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , 0 , spark , v8987 ( ) )
+L183 v1754 v1765 = v13376 ( v8988 . update ( ) . metadata ( ) . id ( ) , 1 )
+L185 v332 ( v422 . m180 ( ) , v13377 ( v8988 . m3023 ( 1 , true , Option . apply ( v1765 ) ) ) )
+L197 v2416 ( v142 . m2049 ( ) . key ( ) , v12986 , ( ) -> { String v91~2 = v2917~2 ( v1288 , 1 ) ; v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , 0 , spark , v8987 ( ) ) ; v1754 v1765 = v13376 ( v8988 . update ( ) . metadata ( ) . id ( ) , 1 ) ; spark . range ( 1 ) . write ( ) . format ( "delta" ) . mode ( "append" ) . save ( v91~2 ) ; v332 ( List . m91 ( 1 ) , v13377 ( v8988 . m3023 ( 1 , true , Option . apply ( v1765 ) ) ) ) ; } )
+L229 v2416 ( v142 . m2049 ( ) . key ( ) , v12986 , ( ) -> { String v91~2 = v2917~2 ( v1288 , 1 ) ; v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , 0 , spark , v8987 ( ) ) ; v332 ( v422 . m180 ( ) , v13377 ( v8988 . m3023 ( 1 , true , Option . empty ( ) ) ) ) ; spark . range ( 1 ) . write ( ) . format ( "delta" ) . mode ( "append" ) . save ( v91~2 ) ; v332 ( List . m91 ( 1 ) , v13377 ( v8988 . m3023 ( 1 , true , Option . empty ( ) ) ) ) ; } )
+L262 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , 0 , spark , v8987 ( ) )
+L273 v8988 . m3458 ( v13378 ( v13379 , "n1412" ) , v13378 ( v13379 , "n1557" ) ) . close ( )
+L305 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , 0 , spark , v8987 ( ) )
+L313 v332 ( 0 , v8988 . update ( ) . version ( ) )
+L315 spark . range ( 1 ) . write ( ) . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L316 long v1405 = v8988 . m1726 ( new v386~2 ( v480 . m218 ( ) ) , true , false , true ) . version ( )
+L325 v332 ( 1 , v1405 )
+L326 v332 ( 1 , v8988 . m52 ( ) . version ( ) )
+L332 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , 1 , spark , v8987 ( ) )
+L342 v332 ( v90 . m49 ( spark , v91~2 ) . m1245 ( ) , v8988 . m1245 ( ) )
+L349 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , INT , spark , v8987 ( ) )
+L358 v9668 v14 = v2428 ( v9668 . class , ( ) -> v8988 . m3054 ( INT , false , false ) )
+L366 v332 ( "n3637" , v14 . m1192 ( ) )
+L367 v332 ( INT , v14 . m4217 ( ) )
+L368 v332 ( 0 , v14 . m4218 ( ) )
+L369 v332 ( INT , v14 . m4219 ( ) )
+L387 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , 0 , spark , v8987 ( ) )
+L396 v9103 v14 = v2428 ( v9103 . class , ( ) -> v8988 . m3057 ( 1 ) )
+L400 v332 ( "n3613" , v14 . m1192 ( ) )
+L401 v1105 ( v14 . m373 ( ) . contains ( v2067 ) , v14 . m373 ( ) )
+L407 v12909 v8988 = new v12909 ( v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , Option . empty ( ) ) , v8427 , 0 , spark , v8987 ( ) )
+L415 v532 v532~2 = v8988 . update ( )
+L417 v8988 . m1665 ( v532~2 . m360 ( ) , v532~2 )
+L418 v5565 v8989 = v2428 ( v5565 . class , ( ) -> v8988 . m1665 ( v121 $ . m1198 $ . apply ( v264 . m137 , v264 . m137 ) , v532~2 ) )
+L425 v332 ( v532~2 . m223 ( ) . m10 ( ) , v8989 . m2408 ( ) )
+L432 v9103 v13380 = v2428 ( v9103 . class , ( ) -> v8988 . m1665 ( v8990 , v532~2 ) )
+L436 v332 ( "n3613" , v13380 . m1192 ( ) )
+L443 private v12909 v13381 ( v2587 v2605 , long v365 )
+L444 return new v12909 ( v2605 , v8427 , v365 , spark , v8987 ( ) )
+L463 v1742 v13382 = new v1742 ( v2366 . m1200 ( v422 . m4199 ( "n3585" , Boolean . m10 ( v3640 ) ) ) , spark . sessionState ( ) . conf ( ) )
+L470 ? Option . apply ( spark . sessionState ( ) . catalog ( ) . m370 ( new v719 ( v169 ) ) )
+L474 v2587 v2605 = v2588 $ . m1198 $ . m49 ( spark , v91~2 , v422 . m178 ( ) , v445 )
+L477 return new v12909 ( v2605 , v13383 , 0 , spark , v13382 )
+L485 String v169 = "n5373" + v13384 + "_" + v13385
+L486 v716 ( new String [ ] { v169 } , ( ) -> { v13157 ( v91~2 , v169 ) ; v532 v532~2 = v90 . m49 ( spark , v91~2 ) . m64 ( ) ; List < String > v86 ; if ( v13384 . m214 ( "n1249~2" ) ) { v1207 v122 = ( v1207 ) v113 . mapper ( ) . m544 ( v532~2 . metadata ( ) . json ( ) ) ; ( ( v1207 ) v122 . get ( "n1249~2" ) ) . put ( "n1468" , s2267[letters,space] ) ; v86 = List . m91 ( v532~2 . metadata ( ) . json ( ) , v122 . m10 ( ) ) ; } else { v86 = List . m91 ( s5326[digits,letters,quote,backslash] , s5327[digits,letters,quote,backslash] ) ; } v25 . write ( v24 . get ( v91~2 , "n1601" , s627[digits,letters] ) , v86 ) ; v12909 v8988 = v13386 ( v91~2 , v169 , v13385 ) ; List < ? extends v7926~2 < v352 , ? extends v396~2 > > v11368 ; v396~2 v2725 ; if ( v13384 . m214 ( "n1249~2" ) ) { v11368 = v12817 . m166 ( v1739 $ . m1198 $ . m4220 ( v8988 , 1 , Option . apply ( 1 ) ) ) ; v2725 = v1739 $ . m1198 $ . m4221 ( v8988 , 1 ) . get ( ) ; } else { v11368 = v12817 . m166 ( v1739 $ . m1198 $ . m4222 ( v8988 , 1 , Option . apply ( 1 ) ) ) ; v2725 = v1739 $ . m1198 $ . m4223 ( v8988 , 1 ) . get ( ) ; } v332 ( INT , v11368 . size ( ) ) ; for ( int v95 = 0 ; v95 < v86 . size ( ) ; v95 ++ ) { v332 ( 1 , v11368 . get ( v95 ) . m3 ( ) ) ; v332 ( v396~2 . fromJson ( v86 . get ( v95 ) ) , v11368 . get ( v95 ) . m4 ( ) ) ; } v332 ( v396~2 . fromJson ( v86 . get ( 0 ) ) , v2725 ) ; } )
+L541 String v169 = "n5374" + v13385 + "_" + v3640
+L542 v716 ( new String [ ] { v169 } , ( ) -> v2416 ( v142 . m1657 ( ) . key ( ) , "false" , ( ) -> { v13157 ( v91~2 , v169 ) ; for ( int v95 = 0 ; v95 < INT ; v95 ++ ) { spark . sql ( sql`INSERT INTO` + v169 + sql`VALUES ( 1 , "n1420~2" )` ) ; } v90 . m49 ( spark , v91~2 ) . checkpoint ( ) ; v25 . delete ( v24 . get ( v91~2 , "n1601" , s2357[digits,letters] ) ) ; v12909 v8988 = v13386 ( v91~2 , v169 , v13385 , v3640 ) ; v332 ( Set . m91 ( 0 ) , v13387 ( v1739 $ . m1198 $ . m4220 ( v8988 , 0 , Option . apply ( 1 ) ) ) . m285 ( ) ) ; v332 ( Set . m91 ( 0 ) , v13387 ( v1739 $ . m1198 $ . m4222 ( v8988 , 0 , Option . apply ( 1 ) ) ) . m285 ( ) ) ; v1105 ( v1739 $ . m1198 $ . m4221 ( v8988 , 1 ) . isEmpty ( ) ) ; v1105 ( v1739 $ . m1198 $ . m4223 ( v8988 , 1 ) . isEmpty ( ) ) ; if ( v3640 ) { v753 v13388 = v2428 ( v753 . class , ( ) -> v1739 $ . m1198 $ . m4220 ( v8988 , 0 , Option . apply ( INT ) ) ) ; v753 v13389 = v2428 ( v753 . class , ( ) -> v1739 $ . m1198 $ . m4222 ( v8988 , 0 , Option . apply ( INT ) ) ) ; v1105 ( v13388 . m373 ( ) . contains ( s5328[digits,letters,space] ) ) ; v1105 ( v13389 . m373 ( ) . contains ( s5328[digits,letters,space] ) ) ; } else { v332 ( Set . m91 ( 0 ) , v13387 ( v1739 $ . m1198 $ . m4220 ( v8988 , 0 , Option . apply ( INT ) ) ) . m285 ( ) ) ; v332 ( Set . m91 ( 0 ) , v13387 ( v1739 $ . m1198 $ . m4222 ( v8988 , 0 , Option . apply ( INT ) ) ) . m285 ( ) ) ; } } ) )
+L616 String v169 = "n5375" + v13385
+L617 v716 ( new String [ ] { v169 } , ( ) -> { v13157 ( v91~2 , v169 ) ; v532 v532~2 = v90 . m49 ( spark , v91~2 ) . m64 ( ) ; String v88 = s5329[letters,quote,backslash] + s5330[letters,quote,backslash] ; v1207 v122 = ( v1207 ) v113 . mapper ( ) . m544 ( v532~2 . metadata ( ) . json ( ) ) ; ( ( v1207 ) v122 . get ( "n1249~2" ) ) . put ( "n1467" , v88 ) ; v25 . write ( v24 . get ( v91~2 , "n1601" , s627[digits,letters] ) , List . m91 ( v532~2 . m360 ( ) . json ( ) , v122 . m10 ( ) ) ) ; v25 . write ( v24 . get ( v91~2 , "n1601" , s2357[digits,letters] ) , List . m91 ( v532~2 . metadata ( ) . json ( ) , v532~2 . m360 ( ) . json ( ) ) ) ; v12909 v8988 = v13386 ( v91~2 , v169 , v13385 ) ; Map < Long , Metadata > v8086 = v13387 ( v1739 $ . m1198 $ . m4220 ( v8988 , 1 , Option . apply ( 1 ) ) ) ; v332 ( Set . m91 ( 1 ) , v8086 . m285 ( ) ) ; v332 ( v396~2 . fromJson ( v122 . m10 ( ) ) , v8086 . get ( 1 ) ) ; v332 ( Map . m91 ( 1 , v532~2 . m360 ( ) ) , v13387 ( v1739 $ . m1198 $ . m4222 ( v8988 , 1 , Option . apply ( 1 ) ) ) ) ; } )
+L671 v2587 v2605 = v13390 ( v2587 . class )
+L677 when ( v2605 . m3023 ( INT , Option . apply ( ( v352 ) INT ) , v8427 , v3640 ) ) . m4224 ( v13391 )
+L680 return v2605
+L720 v2416 ( v142 . m3059 ( ) . key ( ) , s702[digits] , ( ) -> { v12909 v8988 = v13381 ( v13392 ( v441 , true , v3031 , v2 ) , 0 ) ; v396~2 v2656 = v122 ? v1739 $ . m1198 $ . m4221 ( v8988 , INT ) . get ( ) : v1739 $ . m1198 $ . m4223 ( v8988 , INT ) . get ( ) ; v332 ( v217 , v2656 ) ; } )
+L776 v2416 ( v142 . m3059 ( ) . key ( ) , s702[digits] , ( ) -> { v12909 v8988 = v13381 ( v13392 ( v441 , true , v3031 , v2 ) , 0 ) ; Seq < ? > v51 = v122 ? v1739 $ . m1198 $ . m4220 ( v8988 , INT , Option . apply ( INT ) ) : v1739 $ . m1198 $ . m4222 ( v8988 , INT , Option . apply ( INT ) ) ; v1105 ( v13393 . isEmpty ( ) , s5331[letters,space] ) ; v2610 ( v86 ) . close ( ) ; v2610 ( v441 ) . close ( ) ; v332 ( List . m91 ( new v7926~2 < > ( INT , v2725 ) , new v7926~2 < > ( INT , v2726 ) ) , v12817 . m166 ( v51 ) ) ; } )
+L860 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n1420~2" )` , v478 ) )
+L861 spark . sql ( String . format ( sql`ALTER TABLE % n18 ADD COLUMNS ( n1621 INT )` , v478 ) )
+L887 v2587 v2581 = v2588 $ . m1198 $ . m49 ( spark , v456 , v422 . m178 ( ) , Option . empty ( ) )
+L891 Map < Long , Metadata > v51 = v13387 ( v1739 $ . m1198 $ . m4220 ( v13381 ( v2581 , INT ) , v132 , v2366 . m4111 ( v13394 . map ( v36 -> ( v352 ) v36 ) ) ) )
+L907 v2587 v2581 = v2588 $ . m1198 $ . m49 ( spark , v456 , v422 . m178 ( ) , Option . empty ( ) )
+L911 Map < Long , Metadata > v51 = v13387 ( v1739 $ . m1198 $ . m4220 ( v13381 ( v2581 , INT ) , 0 , Option . apply ( INT ) ) )
+L932 spark . sql ( String . format ( sql`INSERT INTO % n18 VALUES ( 1 , "n1420~2" )` , v478 ) )
+L936 spark . sql ( String . format ( sql`ALTER TABLE % n18 SET n1487` + sql`( "n1109~2.n1182.n1693" = "n1184" )` , v478 ) )
+L965 v2587 v2581 = v2588 $ . m1198 $ . m49 ( spark , v456 , v422 . m178 ( ) , Option . empty ( ) )
+L969 Map < Long , v121 > v51 = v13387 ( v1739 $ . m1198 $ . m4222 ( v13381 ( v2581 , INT ) , v132 , v2366 . m4111 ( v13394 . map ( v36 -> ( v352 ) v36 ) ) ) )
+L985 v2587 v2581 = v2588 $ . m1198 $ . m49 ( spark , v456 , v422 . m178 ( ) , Option . empty ( ) )
+L989 Map < Long , v121 > v51 = v13387 ( v1739 $ . m1198 $ . m4222 ( v13381 ( v2581 , INT ) , 0 , Option . apply ( INT ) ) )
+L1002 return v2588 $ . m1198 $ . m49 ( spark , v92 , v422 . m178 ( ) , Option . empty ( ) )
+L1022 String v169 = "n5231" + v480 . m1226 ( )
+L1024 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT ) USING DELTA LOCATION s651[letters,percent]` + sql`TBLPROPERTIES ( "delta.enableChangeDataFeed" = "true" ,` + sql`"delta.enableInCommitTimestamps" = "false" )` , v169 , v92 ) )
+L1033 spark . sql ( String . format ( sql`ALTER TABLE % n18 ADD COLUMNS ( n1621 INT )` , v169 ) )
+L1044 Option < v2510 > v51 = v1739 $ . m1198 $ . m3958 ( spark , v2083 , v13395 ( v92 ) . m3023 ( v2083 . m1241 ( ) , Option . empty ( ) , v8427 , false ) )
+L1059 spark . sql ( sql`DROP TABLE IF EXISTS` + v169 )
+L1076 v2587 v2605 = v2588 $ . m1198 $ . m49 ( spark , v92 , v422 . m178 ( ) , Option . empty ( ) )
+L1079 v532 v532~2 = v2605 . m1229 ( v8427 , false )
+L1096 v25 . m498 ( new v93~2 ( v1288 , s5226[digits,letters] ) . m155 ( ) , v532~2 . m360 ( ) . json ( ) + "\\n" )
+L1100 v12909 v8988 = v13381 ( v2605 , 0 )
+L1102 v1105 ( v1739 $ . m1198 $ . m4220 ( v8988 , 1 , Option . apply ( 1 ) ) . isEmpty ( ) )
+L1106 v1105 ( v1739 $ . m1198 $ . m4221 ( v8988 , 1 ) . isEmpty ( ) )
+L1111 v332 ( Map . m91 ( 1 , v121~2 ) , v13387 ( v1739 $ . m1198 $ . m4222 ( v8988 , 1 , Option . apply ( 1 ) ) ) )
+L1116 v332 ( v121~2 , v1739 $ . m1198 $ . m4223 ( v8988 , 1 ) . get ( ) )

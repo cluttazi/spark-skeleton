@@ -1,0 +1,97 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.sql.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.types.StringType
+L130 var v63 = spark . range ( INT ) . write . format ( "delta" ) . option ( v9811 , v9812 ) . option ( v9813 , v9814 )
+L135 v63 = v63 . mode ( v2791 )
+L138 val v5 = v9815 match
+L140 v63 . save ( v361 . m83 )
+L141 v90 . m49 ( spark , v361 )
+L143 v63 . saveAsTable ( "n545~2" )
+L144 v90 . m49 ( spark , v719 ( "n545~2" ) )
+L147 val v347 = v5 . m64 . m53 . m1193
+L148 val v9816 = v347 . contains ( v9811 )
+L149 val v9817 = v347 . contains ( v9813 )
+L151 assert ( ! v9816 )
+L152 assert ( v9817 )
+L153 assert ( v347 . m33 == 1 )
+L155 v9818 + = v9819 ( v9820 = v9815 , v2791 = v2791 , v9821 = v9816 , v9822 = v9817 , v347 = v347 . m5 ( "," ) )
+L192 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( "n1202" )
+L194 var v63 = spark . readStream . format ( "delta" ) . table ( "n1202" )
+L199 v63 = v63 . groupBy ( ) . count ( )
+L202 var v183 = v63 . writeStream . format ( "delta" ) . option ( "checkpointLocation" , v1911 . m83 ) . option ( v9811 , v9812 ) . option ( v9813 , v9814 )
+L209 v183 = v183 . outputMode ( v2791 )
+L212 val v5 = v9815 match
+L214 v183 . start ( v361 . m83 ) . stop ( )
+L215 v90 . m49 ( spark , v361 )
+L217 v183 . toTable ( "n545~2" ) . stop ( )
+L218 v90 . m49 ( spark , v719 ( "n545~2" ) )
+L221 val v347 = v5 . m64 . m53 . m1193
+L222 val v9816 = v347 . contains ( v9811 )
+L223 val v9817 = v347 . contains ( v9813 )
+L225 assert ( v347 . isEmpty )
+L226 assert ( ! v9816 )
+L227 assert ( ! v9817 )
+L229 v9823 + = v9819 ( v9820 = v9815 , v2791 = v2791 , v9821 = v9816 , v9822 = v9817 , v347 = v347 . m5 ( "," ) )
+L272 val v63 = spark . range ( INT ) . writeTo ( v165 ) . using ( "delta" ) . option ( v9811 , v9812 ) . option ( v9813 , v9814 )
+L277 spark . range ( INT ) . writeTo ( v165 ) . using ( "delta" ) . create ( )
+L281 case "n2089" => v63 . create ( )
+L282 case "n1434" => v63 . replace ( )
+L283 case "n3882" | "n3883" => v63 . createOrReplace ( )
+L286 val v5 = v9815 match
+L287 case "n1131" => v90 . m49 ( spark , v361 )
+L288 case "n1296" => v90 . m49 ( spark , v719 ( "n545~2" ) )
+L291 val v347 = v5 . m64 . m53 . m1193
+L293 val v9816 = v347 . contains ( v9811 )
+L294 val v9817 = v347 . contains ( v9813 )
+L296 assert ( ! v9816 )
+L297 assert ( v9817 )
+L298 assert ( v347 . m33 == 1 )
+L300 v9824 + = v9819 ( v9820 = v9815 , v2791 = v2791 , v9821 = v9816 , v9822 = v9817 , v347 = v347 . m5 ( "," ) )
+L341 v198 . m72 . m82 . DeltaTable . create ( ) . addColumn ( "n1687" , StringType ) . location ( v361 . m83 ) . execute ( )
+L344 v198 . m72 . m82 . DeltaTable . create ( ) . addColumn ( "n1687" , StringType ) . tableName ( "n545~2" ) . execute ( )
+L351 v198 . m72 . m82 . DeltaTable . create ( )
+L353 v198 . m72 . m82 . DeltaTable . replace ( )
+L355 v198 . m72 . m82 . DeltaTable . createOrReplace ( )
+L362 val v5 = ( v9815 , v2791 ) match
+L370 v90 . m49 ( spark , v361 )
+L373 v90 . m49 ( spark , v719 ( "n545~2" ) )
+L376 v5 match
+L385 v9825 + = v9826 ( v9820 = v9815 , v2791 = v2791 , v9827 = false , v9821 = false , v9822 = false , v1605 = true , v347 = "" )
+L395 val v347 = v5 . m64 . m53 . m1193
+L397 val v9828 = v347 . contains ( v9811 . m563 ( v1145 . m564 ) )
+L399 val v9816 = v347 . contains ( v9811 )
+L400 val v9817 = v347 . contains ( v9813 )
+L402 assert ( ! v9828 )
+L403 assert ( v9816 )
+L404 assert ( v9817 )
+L405 assert ( v347 . m33 == INT )
+L407 v9825 + = v9826 ( v9820 = v9815 , v2791 = v2791 , v9827 = v9828 , v9821 = v9816 , v9822 = v9817 , v1605 = false , v347 = v347 . m5 ( "," ) )
+L491 var v2921 = sql`CREATE TABLE n545~2 ( n183~2 INT ) USING DELTA`
+L493 v2921 = v2921 + s2679[letters,space,edge,quote]
+L504 var v2921 = v9829 + s2680[letters,space,edge] + v9830 + s2681[letters,space,backslash]
+L507 v2921 = v2921 + sql`OPTIONS (` + sql`s14[letters] = TEMPLATE ,` + sql`s14[letters] = s14[letters] ) \ n220~2`
+L512 v2921 = v2921 + s2682[letters,space,quote,backslash]
+L515 v2921 = v2921 + sql`TBLPROPERTIES (` + sql`s14[letters] = s14[letters] ,` + sql`s14[letters] = TEMPLATE ) \ n220~2`
+L520 sql ( sql`CREATE TABLE n3383 ( n183 INT ) USING DELTA` )
+L521 v2921 = v2921 + sql`AS SELECT * FROM n3383 \ n220~2`
+L530 val v5 = v90 . m49 ( spark , v719 ( "n545~2" ) )
+L531 val v347 = v5 . m64 . m53 . m1193
+L536 val v9831 = v347 . contains ( v9811 )
+L537 val v9832 = v347 . contains ( v9813 )
+L538 val v9833 = v347 . contains ( v9834 )
+L539 val v9835 = v347 . contains ( v9836 )
+L543 assert ( v9832 )
+L546 assert ( v9831 )
+L547 assert ( v347 . contains ( s2683[letters] ) )
+L548 assert ( v347 . contains ( s2683[letters] ) )
+L553 assert ( v9835 )
+L554 assert ( v9833 )
+L558 assert ( v347 . m33 == v2054 )
+L560 v9837 + = v9838 ( v9815 , v9839 , v9840 , v9841 , if ( v9842 ) v9831 . m10 else s466[letters] , if ( v9842 ) v9832 . m10 else s466[letters] , if ( v9843 ) v9833 . m10 else s466[letters] , if ( v9843 ) v9835 . m10 else s466[letters] , v347 . m5 ( "," ) )
+L581 case class v9819 ( v9820 : String , v2791 : String , v9821 : Boolean , v9822 : Boolean , v347 : String )
+L588 case class v9826 ( v9820 : String , v2791 : String , v9827 : Boolean , v9821 : Boolean , v9822 : Boolean , v1605 : Boolean , v347 : String )
+L597 case class v9838 ( v9820 : String , v9844 : String , v9845 : String , v3759 : Boolean , v9846 : String , v9847 : String , v9848 : String , v9849 : String , v347 : String )

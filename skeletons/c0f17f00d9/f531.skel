@@ -1,0 +1,39 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.schema.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.rdd.RDD
+L30 import org.apache.spark.sql.SparkSession
+L31 import org.apache.spark.sql.OTHER.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER.star
+L33 import org.apache.spark.sql.OTHER.expressions.star
+L34 import org.apache.spark.sql.OTHER.optimizer
+L35 import org.apache.spark.sql.OTHER.optimizer.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L39 import org.apache.spark.sql.OTHER.{OTHER,OTHER,OTHER}
+L40 import org.apache.spark.sql.types.StructType
+L58 def v2188 ( spark : SparkSession , v1554 : v1883 , v2788~2 : Seq [ v3221 ] ) : v6762 =
+L62 val v6763 = v6764 . m2835 ( v1554 . m1250 , v2788~2 , spark )
+L64 v6762 ( v1554 , v6763 )
+L69 override def v2188 ( v1556 : v1883 ) : Seq [ v2650 ] = v1556 match
+L86 override protected def v6765 ( ) : RDD [ v2446 ] =
+L114 def v2188 ( spark : SparkSession , v1554 : v2650 , v2788~2 : Seq [ v3221 ] ) : v6764 =
+L118 val v6763 = v6764 . m2835 ( v1554 . m1250 , v2788~2 , spark )
+L120 v6764 ( v1554 , v6763 )
+L125 import org.apache.spark.sql.OTHER.optimizer.{OTHER,OTHER}
+L170 def v6766 ( v1925 : Seq [ v714~2 ] , v2788~2 : Seq [ v3221 ] , spark : SparkSession ) : Seq [ v6767 ] =
+L190 val v6768 = spark . sessionState . conf . getConf ( v142 . m2836 )
+L192 if ( v6768 )
+L217 val v6769 = spark . sessionState . m1156 . execute ( v6770 )
+L218 val v6771 = v6772 . execute ( v6769 )
+L219 val v4418 = v6771 match
+L231 if ( ! v4418 . m1561 )
+L234 spark . sessionState . m1156 . m1361 ( v6770 )
+L235 v4289 ( v3951 = false , v1000 = "n2397.n2398" , v1593 = s1640[letters,space] , v63 = Map ( "n1104" -> v1000 , "n2399" -> v1591 . m2367 . take ( v6773 ) , "n2400" -> v6774 . m2367 . take ( v6773 ) , "n2401" -> v6769 . m2367 . take ( v6773 ) , "n2402" -> v6771 . m2367 . take ( v6773 ) , "n2403" -> v4418 . m2367 . take ( v6773 ) ) )
+L249 v4418

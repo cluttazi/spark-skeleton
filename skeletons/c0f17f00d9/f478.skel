@@ -1,0 +1,114 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.star
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.stats.OTHER
+L34 import org.apache.spark.SparkContext
+L35 import org.apache.spark.sql.{Column,DataFrame,Dataset,Row,SparkSession}
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L37 import org.apache.spark.sql.OTHER.catalog.OTHER
+L38 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L42 import org.apache.spark.sql.delta.OTHER.OTHER
+L43 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L44 import org.apache.spark.sql.OTHER.command.OTHER
+L45 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L47 import org.apache.spark.sql.functions.input_file_name
+L48 import org.apache.spark.sql.types.LongType
+L51 @ v2383 private lazy val sc : SparkContext = SparkContext . getOrCreate ( )
+L53 def v5823 : Map [ String , v5580 ] = Map [ String , v5580 ] ( "n2262" -> v5640 ( sc , s1528[letters,space] ) , "n2275" -> v5640 ( sc , s1533[letters,space] ) , "n2276" -> v5640 ( sc , s1534[letters,space] ) , "n2277" -> v5640 ( sc , s1535[letters,space] ) , "n2278" -> v5640 ( sc , s1536[letters,space] ) , "n2279" -> v5640 ( sc , s1537[letters,space] ) , "n2280" -> v5640 ( sc , s1538[letters,space] ) , "n2281" -> v5640 ( sc , s1539[letters,space] ) , "n2282" -> v5640 ( sc , s1540[letters,space] ) , "n2283" -> v5640 ( sc , s1541[letters,space] ) , "n2284" -> v5640 ( sc , s1542[letters,space] ) , "n2285" -> v5640 ( sc , s1543[letters,space] ) , "n2256" -> v5640 ( sc , s1521[letters,space] ) , "n2255" -> v5824 ( sc , s1520[letters,space] ) , "n2286" -> v5824 ( sc , s1544[letters,space] ) , "n2287" -> v5824 ( sc , s1545[letters,space] ) , "n2288" -> v5640 ( sc , s1546[letters,space] ) , "n2289" -> v5640 ( sc , s1547[letters,space] ) , "n2290" -> v5640 ( sc , s1548[letters,space] ) , "n2291" -> v5640 ( sc , s1549[letters,space] ) , "n2292" -> v5640 ( sc , s1550[letters,space] ) , "n2293" -> v5640 ( sc , s1551[letters,space] ) )
+L97 v1688 ( "n2276" ) . set ( v330 )
+L127 override lazy val v1688 = v5823
+L129 final override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L133 if ( v5676 ( v84 , v345 ) )
+L134 v5628 ( v345 , v1688 )
+L138 val ( v5825 , v5826 ) = v5827 ( v345 , v90~2 , v84 )
+L146 v447 ( v90~2 , "n1109~2.n2294.n1398.n1341" , v63 = v5826 . copy ( v1405 = v1405 ) )
+L153 v345 . sharedState . m2412 . m2413 ( v345 , v1285 )
+L160 if ( v1688 ( "n2262" ) . m724 > 0 && v1688 ( "n2276" ) . m724 == 0 )
+L163 Seq ( Row ( v1688 ( "n2276" ) . m724 ) )
+L167 def v5827 ( v345 : SparkSession , v90~2 : v90 , v84 : v85 ) : ( Seq [ v396~2 ] , v5828 ) =
+L171 import org.apache.spark.sql.delta.implicits.star
+L222 val ( v3813 , v5829 ) = v1811 . m2517 ( v5830 , v84 . m53 . m281 , v345 )
+L234 val v5733 = v84 . m2459 ( v3813 , v5831 = v5832 )
+L238 v5833 = v5733 . m33
+L239 v5834 = v5733 . map ( _ . m33 ) . m27
+L240 v5835 = v5733 . m33
+L241 v4055 = v5733 . count ( _ . m433 != null )
+L242 val ( v5836 , v5837 ) = v5838 ( v5733 )
+L245 v5839 = v5840 ( v5733 )
+L252 v5733 . map ( _ . m219 ( v5686 ) )
+L257 val v5841 = v5842 ( v345 , v84 )
+L259 val v5733 = v84 . m2459 ( v3813 ++ v5829 , v5831 = v5841 )
+L265 v5835 = v5733 . m33
+L266 val ( v5836 , v5837 ) = v5838 ( v5733 )
+L273 val v5735 = v5638 ( v90~2 . m223 , v5733 )
+L275 val v1837 = new v3684 ( v345 , "n1398" , v5733 , v90~2 , v90~2 . m223 , v84 . m64 )
+L277 if ( v5841 )
+L278 val v5729 = v5843 . m2518 ( v345 , v1285 , v1837 )
+L287 val v5737 = v5843 . m2519 ( v345 , v84 , v5844 , v90~2 , v5729 , v1837 , v5830 , v869 = "n1398~2" )
+L297 if ( v5737 . m23 )
+L298 val v5738 = v4899 . m2151 ( v345 , v84 . m53 )
+L300 val ( v86 , v5746 ) = v5843 . m2520 ( v345 , v5737 , v84 . m64 , v5738 )
+L305 v1688 ( "n2276" ) . set ( v5746 ( "n2295" ) )
+L317 val v3373 = v1811 . m1011 ( v1285 , v1837 )
+L318 val v63 = v2317 . m1158 ( v345 , v3373 )
+L319 val v5845 = v5846 ( v5847 , v1688 ( "n2276" ) )
+L322 if ( v5733 . isEmpty )
+L325 v63 . filter ( Column ( v5830 ) ) . select ( input_file_name ( ) ) . filter ( Column ( v5845 ) ) . distinct ( ) . as [ String ] . collect ( )
+L346 val v1775~2 = v5848 ( v345 , v84 , "n1398" , v90~2 . m223 , v5849 , v5735 )
+L350 val v3373 = v1811 . m1011 ( v1285 , v1775~2 . m332 )
+L351 val v5729~2 = v3261 . m2521 ( v4469 = v2317 . m1158 ( v345 , v3373 ) , v532~2 = v84 . m64 )
+L355 val v5850 = v5851 ( v84 , v5729~2 , v5852 , v5849 . m24 )
+L356 val ( v5853 , v5854 ) = v5855 . m2522 ( v5850 )
+L358 val v5856 = v5849 . map ( v100 => v5639 ( v90~2 . m223 , v100 , v5735 ) )
+L360 val ( v5857 , v5858 ) = v5838 ( v5856 )
+L374 v5839 = Some ( v1688 ( "n2276" ) . m724 )
+L375 v5859 = Some ( v1688 ( "n2290" ) . m724 - v1688 ( "n2276" ) . m724 )
+L377 v4055 = v5856 . count ( _ . m433 != null )
+L379 v5860 ( v90~2 , v5735 , v5849 , v5686 ) ++ v5850
+L385 v1688 ( "n2262" ) . set ( v5833 )
+L386 v1688 ( "n2275" ) . set ( v5861 )
+L388 v1688 ( "n2255" ) . set ( v5862 )
+L389 v1688 ( "n2286" ) . set ( v5863 )
+L390 v1688 ( "n2287" ) . set ( v5864 )
+L391 v1688 ( "n2288" ) . set ( v5865 )
+L392 v1688 ( "n2289" ) . set ( v5866 )
+L393 v1688 ( "n2285" ) . set ( v5867 )
+L394 v1688 ( "n2256" ) . set ( v5834 )
+L395 v1688 ( "n2277" ) . set ( v5868 )
+L396 v1688 ( "n2278" ) . set ( v5869 )
+L397 v1688 ( "n2279" ) . set ( v5835 )
+L398 v1688 ( "n2280" ) . set ( v5870 )
+L399 v1688 ( "n2291" ) . set ( v4054 )
+L400 v1688 ( "n2292" ) . set ( v4055 )
+L401 v1688 ( "n2293" ) . set ( v5871 )
+L402 v5872 . foreach ( v1688 ( "n2281" ) . m2523 )
+L403 v5873 . foreach ( v1688 ( "n2282" ) . m2523 )
+L404 v5874 . foreach ( v1688 ( "n2283" ) . m2523 )
+L405 v5859 . foreach ( v1688 ( "n2284" ) . m2523 )
+L406 v84 . m2524 ( v345 , v1688 )
+L407 v5628 ( v345 , v1688 )
+L448 v5875 ( v345 , v90~2 ) . m2 ++ v5825
+L458 private def v5851 ( v84 : v85 , v5876 : DataFrame , v5877 : v855 , v5878 : Long ) : Seq [ v699 ] =
+L466 val v5879 = v5846 ( v5847 , v1688 ( "n2290" ) )
+L471 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.star
+L477 v5876 . filter ( Column ( v5879 ) ) . withColumn ( v5880 , Column ( v5881 ( v5877 , v5882 , v251 ( v5883 ) ) ) )
+L484 v5876 . filter ( Column ( v5879 ) ) . filter ( Column ( v5877 ) )
+L493 def v5842 ( spark : SparkSession , v84 : v85 ) : Boolean =
+L495 spark . conf . get ( v142 . m2525 ) && v3962 . m1774 ( v84 . m64 )
+L547 val v5884 = v5885 ( v1688 ( "n2276" ) )
+L548 val v5886 = v5885 ( v1688 ( "n2284" ) )
+L551 if ( v5884 . m2526 == 0 && ! v5887 )
+L556 v5888 ( v5889 = ( ) => v5884 . m2527 + v5886 . m2527 + v5890 == v5891 , v853 = s1552[letters,space,edge] + s1553[letters,space] , v907 = v907 , v90~2 = v90~2 , v1731 = Map ( "n2296" -> v5884 . m2526 , "n2297" -> v5886 . m2526 , "n2298" -> v5891 , "n2299" -> v5890 ) , v5892 = Map ( v142 . m2528 . m71 -> v5887 . m10 ) )
+L575 v5888 ( v5889 = ( ) => v5886 . m2527 + v5890 == v5893 , v853 = s1554[letters,space] , v907 = v907 , v90~2 = v90~2 , v1731 = Map ( "n2297" -> v5886 . m2526 , "n2300" -> v5893 , "n2299" -> v5890 ) , v5892 = Map ( v142 . m2528 . m71 -> v5887 . m10 ) )
+L608 case v5894 ( v1558 , v1837 ) =>
+L609 v5895 ( v1837 . m194 , v1558 . m1212 , v97 . m1176 , v97 . m719 )

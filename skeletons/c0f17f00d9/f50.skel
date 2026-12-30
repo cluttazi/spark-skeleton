@@ -1,0 +1,16 @@
+language java
+L42 import org.apache.spark.sql.Dataset
+L43 import org.apache.spark.sql.SparkSession
+L52 public v322 ( SparkSession spark , v323 v324 , String v325 )
+L53 super ( spark , v324 , v325 )
+L58 spark . sql ( String . format ( sql`DROP TABLE IF EXISTS % n18` , v326 ) )
+L59 spark . sql ( String . format ( sql`DROP TABLE IF EXISTS % n18` , v327 ) )
+L60 spark . sql ( String . format ( sql`CREATE TABLE IF NOT EXISTS % n18 ( % n18 ) USING DELTA TBLPROPERTIES ( "n1109~2.n1182.n1183" = "n1184" )` , v326 , v328 ( v329 ) ) )
+L64 spark . sql ( String . format ( sql`INSERT INTO % n18 ( n1197 ) VALUES ( 1 ) , ( INT )` , v326 ) )
+L122 Dataset < org . apache . spark . sql . Row > v330 = spark . sql ( String . format ( sql`SELECT count ( 1 ) FROM % n18` , v326 ) )
+L124 v331 ( INT , v330 )
+L164 Dataset < org . apache . spark . sql . Row > v330 = spark . sql ( String . format ( sql`SELECT count ( 1 ) FROM % n18` , v327 ) )
+L166 v331 ( INT , v330 )
+L171 spark . sql ( String . format ( sql`ALTER TABLE % n18 SET TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` , v326 ) )
+L191 spark . sql ( String . format ( sql`REFRESH TABLE % n18` , v326 ) )
+L192 v332 ( v333 . fieldNames ( ) , List . m91 ( spark . table ( v326 ) . columns ( ) ) )

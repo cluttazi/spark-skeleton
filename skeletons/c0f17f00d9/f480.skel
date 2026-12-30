@@ -1,0 +1,56 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.catalog.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L32 import org.apache.spark.sql.delta.util.OTHER
+L35 import org.apache.spark.internal.OTHER
+L36 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L40 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L41 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L43 import org.apache.spark.sql.OTHER.catalog.OTHER
+L44 import org.apache.spark.sql.delta.OTHER.OTHER
+L45 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L48 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L49 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L60 protected def v5896 ( spark : SparkSession , v748 : String ) : Seq [ v855 ] =
+L64 spark . sessionState . m1152 . m1336 ( v748 ) : : v96
+L73 def v5897 ( spark : SparkSession , v2260 : Seq [ String ] , v5898 : Seq [ v855 ] ) : Unit =
+L92 val v3811 = spark . sessionState . conf . m376
+L93 v2260 . find ( v100 => v3811 ( v100 , v946 ) ) . m18 {
+L156 protected def v5848 ( spark : SparkSession , v84 : v85 , v3300 : String , v3714 : v91 , v5899 : Seq [ String ] , v5735 : Map [ String , v94 ] ) : v1840 =
+L165 val v1837 = new v3684 ( spark , v3300 , v847 , v90~2 , v3714 , v84 . m64 )
+L167 v1840 ( v1837 , v494 = v84 . m53 . m272 , v765 = v84 . m53 . schema , v1841 = None , v90~2 . m1000 ( v84 . m360 , v84 . m53 ) , v84 . m53 . m1417~2 . m1006 ) ( spark )
+L258 protected def v5900 ( spark : SparkSession , v91~2 : Option [ String ] , v719~2 : Option [ v719 ] , v3154 : String , v451 : Map [ String , String ] = Map . empty ) : v90 =
+L266 ( v90 . m49 ( spark , new v91 ( v91~2 . m26 ) , v451 ) , None )
+L268 val v2400 = spark . sessionState . catalog
+L269 lazy val v122 = v2400 . m370 ( v719~2 . m26 )
+L271 v2907 ( spark , v719~2 . m26 ) match
+L273 ( v90 . m49 ( spark , new v91 ( v136 . m76 . m26 ) , v451 ) , None )
+L275 ( v90 . m49 ( spark , v122 , v451 ) , Some ( v122 ) )
+L277 if ( v122 . m2330 == v2626 . m648~2 )
+L304 protected def v5628 ( spark : SparkSession , v1688 : Map [ String , v5580 ] ) : Unit =
+L305 val v3929 = spark . sparkContext . getLocalProperty ( v2922 . m1753 )
+L306 v5601 . m2529 ( spark . sparkContext , v3929 , v1688 . values . m2 )
+L373 protected def v5676 ( v84 : v85 , v345 : SparkSession , v1729 : Option [ v1742 ] = None ) : Boolean =
+L375 val ( v5901 , v5902 , v5903 ) = v5904 ( v345 , v1729 )
+L383 if ( v5903 && v345 . sessionState . conf . getConf ( v142 . m2530 ) )
+L388 v345 . sessionState . conf . m1801 ( v142 . m2531 )
+L400 protected def v5875 ( v345 : SparkSession , v90~2 : v90 , v1729 : Option [ v1742 ] = None ) : Option [ v3136 ] =
+L404 val ( v5901 , v5902 , v5903 ) = v5904 ( v345 , v1729 )
+L408 if ( v5903 && v345 . sessionState . conf . getConf ( v142 . m2530 ) )
+L413 v345 . sessionState . conf . m1801 ( v142 . m2531 )
+L424 private def v5904 ( v345 : SparkSession , v1729 : Option [ v1742 ] ) : ( Option [ Long ] , Option [ String ] , Boolean ) =
+L442 v5905 = v345 . sessionState . conf . getConf ( v142 . m2531 )
+L446 v5906 = v345 . sessionState . conf . getConf ( v142 . m2532 )
+L474 val v73 = v5907 ( v940 = v907 . m19 , v4030 = v4030 , v4031 = v4031 , v5908 = v523 . m2533 , v5909 = v523 . m2534 , v5910 = v523 . m2535 , v5911 = v523 . m2536 , v1242 = v907 . m1527 , v5912 = SparkSession . m348 . m26 . conf . get ( v5913 ) )
+L485 v447 ( v90~2 , v652 = "n1109~2.n2182.n2301" , v63 = v73 )

@@ -1,0 +1,7 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L21 import org.apache.spark.sql.OTHER.OTHER
+L22 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.OTHER.expressions.aggregate.{OTHER,OTHER}
+L24 import org.apache.spark.sql.OTHER.trees.OTHER
+L25 import org.apache.spark.sql.types.star

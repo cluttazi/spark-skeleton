@@ -1,0 +1,23 @@
+language PY
+L17 import SparkSession
+L18 import col, expr
+L19 import DeltaTable
+L27 spark = SparkSession.builder.appName("n1133").master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").getOrCreate()
+L36 v63 = spark.range(0, INT)
+L37 v63.write.format("delta").save(s642[letters])
+L41 v9 = spark.read.format("delta").load(s642[letters])
+L42 v9.show()
+L46 v178 = spark.range(0, INT)
+L48 v179 = DeltaTable.forPath(spark, s642[letters])
+L50 v179.alias("n1135").merge(v178.alias("n1134"), sql`n1135 . n183 = n1134 . n183`).whenMatchedUpdate(set={"n183": col("n1134.n183")}).whenNotMatchedInsert(values={"n183": col("n1134.n183")}).execute()
+L58 v179.toDF().show()
+L62 v63 = spark.range(INT, INT)
+L63 v63.write.format("delta").mode("overwrite").save(s642[letters])
+L64 v179.toDF().show()
+L66 v179 = DeltaTable.forPath(spark, s642[letters])
+L70 v179.update(condition=expr(sql`n183 % INT == 0`), set={"n183": expr(sql`n183 + INT`)})
+L74 v179.toDF().show()
+L78 v179.delete(condition=expr(sql`n183 % INT == 0`))
+L79 v179.toDF().show()
+L83 v9 = spark.read.format("delta").option("versionAsOf", 0).load(s642[letters])
+L84 v9.show()

@@ -1,0 +1,15 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L30 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L44 import org.apache.spark.sql.types.{IntegerType,StringType,StructField}
+L94 var v4353 = v6788 . build ( spark , Map ( v3326 . m2844 -> v6810 . m10 ) ) . m212 [ v3326 ]
+L97 v4353 = new v3326 ( v4353 . conf , v4353 . m3879 ) with v565
+L109 v4353 . m1063 ( v90~2 . m57 , v261 . empty ( ) , - 1 , v11798 ( ) , v121 ( 1 , 1 ) )
+L111 v4354~2 ( v4353 , v90~2 , Map ( v3326 . m1549 -> v11835 . m10 ) )
+L173 val v5 = v90 . m49 ( spark , v11845 . m131 ( v613 ) )
+L174 val v102 = v613 . m55 ( v5 . m56 ( ) )
+L175 assert ( v102 . exists ( v109 . m61 ( v613 , v365 ) ) )

@@ -1,0 +1,131 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER
+L30 import org.apache.spark.sql.delta.OTHER
+L31 import org.apache.spark.sql.delta.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.star
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L38 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L39 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L45 import org.apache.spark.SparkConf
+L46 import org.apache.spark.sql.{OTHER,Row,SparkSession}
+L47 import org.apache.spark.sql.OTHER.{OTHER=>OTHER}
+L48 import org.apache.spark.sql.delta.OTHER.OTHER
+L49 import org.apache.spark.sql.OTHER.OTHER
+L50 import org.apache.spark.util.OTHER
+L56 override def v82 : SparkConf =
+L58 super . m45 . set ( v4071 , "n1184" )
+L64 v1903 ( spark , v1904 = true )
+L67 Seq ( 1 ) . toDF . write . format ( "delta" ) . save ( v92 )
+L68 Seq ( INT ) . toDF . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L71 val v532~2 = v90 . m49 ( spark , v92 ) . update ( )
+L72 assert ( v532~2 . m2054 )
+L74 assert ( v532~2 . m1050 . m1052 . collect { case v11782 ( _ , v365 , _ ) => v365 } === Seq ( 1 ) )
+L77 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , Seq ( Row ( 1 ) , Row ( INT ) ) )
+L102 override def v6777 ( spark : SparkSession , v2 : Map [ String , String ] ) : v4353~2 = new v9037 ( v1511 = INT )
+L115 override def v6778 ( spark : SparkSession , v1000 : String ) : v4353~2 = new v9037 ( v1511 = INT )
+L133 Seq ( 1 ) . toDF . write . format ( "delta" ) . save ( v92 )
+L134 val v5 = v90 . m49 ( spark , v92 )
+L135 assert ( v5 . m60 . m1643 ( v109 . m3387 ( v5 . m57 , 0 ) ) . exists { v100 => v100 . m150 . m66 === s4233[digits,letters] } )
+L146 Seq ( 1 ) . toDF . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v92 )
+L147 Seq ( INT ) . toDF . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v92 )
+L148 Seq ( INT ) . toDF . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L150 val v5 = v90 . m49 ( spark , v92 )
+L151 val v1951 = new v93~2 ( v109 . m1672 ( v5 . m57 ) . m58 )
+L152 val v11783 = v1951 . listFiles ( ) . m1439 ( v100 => v100 . m66 . m20 ( "." ) && v100 . m66 . m1310 ( s2446[letters] ) ) . map ( _ . m135 ) . sortBy ( v91~2 => v91~2 ) . map {
+L161 assert ( v11783 === Array ( 1 , INT ) )
+L162 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , Seq ( Row ( INT ) , Row ( INT ) ) )
+L168 val v4353 = v173 . build ( spark , Map . empty ) . m212 [ v9036 ]
+L173 Seq ( 1 ) . toDF . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v92 )
+L176 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , Seq ( Row ( 1 ) ) )
+L188 Seq ( INT ) . toDF . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v92 )
+L189 Seq ( INT ) . toDF . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L191 v4353 . m3866 . set ( 0 )
+L192 val v9959 = sql ( sql`SELECT * FROM delta . `n9`` ) . collect ( )
+L194 assert ( v4353 . m3866 . m26 === INT )
+L204 val v5 = v90 . m49 ( spark , new v91 ( v92 ) , v481 )
+L205 assert ( v5 . m52 . m47 [ v612 ] )
+L206 assert ( v5 . m3867 ( ) . m2051 == v481 . m1686 ( ) )
+L208 v5 . update ( )
+L209 assert ( v5 . m52 . m47 [ v612 ] )
+L210 assert ( v5 . m3867 ( ) . m2051 == v481 . m1686 ( ) )
+L218 def v11784 ( v5 : v90 ) : Seq [ String ] =
+L219 v5 . m52 . m1050 . m1052 . map ( _ . m150 . m66 . replace ( s4234[digits] , "" ) )
+L226 Seq ( 1 ) . toDF . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v92 )
+L227 val v5 = v90 . m49 ( spark , v92 )
+L228 assert ( v11784 ( v5 ) === Seq ( s4235[digits,letters] ) )
+L229 assert ( v5 . m52 . m3868 == 0 )
+L230 var v532~2 = v5 . update ( )
+L231 assert ( v11784 ( v5 ) === Seq ( s4235[digits,letters] ) )
+L232 assert ( v532~2 . m3868 == 0 )
+L235 Seq ( INT ) . toDF . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L248 assert ( v11784 ( v5 ) === Seq ( s4235[digits,letters] , v11785 ) )
+L249 assert ( v5 . m52 . m3868 == v11786 )
+L250 v532~2 = v5 . update ( )
+L255 assert ( v11784 ( v5 ) === Seq ( s4235[digits,letters] , v11785 ) )
+L256 assert ( v532~2 . m3868 == v11786 )
+L259 Seq ( INT ) . toDF . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L269 assert ( v11784 ( v5 ) === Seq ( s4235[digits,letters] , v11785 , v11787 ) )
+L270 assert ( v5 . m52 . m3868 == v11786 )
+L271 v532~2 = v5 . update ( )
+L286 assert ( v11784 ( v5 ) === Seq ( s4235[digits,letters] , v11785 , v11787 ) )
+L287 assert ( v532~2 . m3868 == v11786 )
+L290 Seq ( INT ) . toDF . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L305 assert ( v11784 ( v5 ) === Seq ( s4235[digits,letters] , v11785 , v11787 , v11788 ) )
+L306 assert ( v5 . m52 . m3868 == v11786 )
+L307 v532~2 = v5 . update ( )
+L316 assert ( v11784 ( v5 ) === Seq ( s4235[digits,letters] , v11785 , v11787 , v11788 ) )
+L317 assert ( v532~2 . m3868 == v11786 )
+L319 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , Seq ( Row ( 1 ) , Row ( INT ) , Row ( INT ) , Row ( INT ) ) )
+L328 Seq ( 1 ) . toDF ( ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v92 )
+L330 Seq ( v95 ) . toDF ( ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L332 val v5 = v90 . m49 ( spark , v92 )
+L333 val v532~2 = v5 . update ( )
+L334 v532~2 . m2025 ( )
+L336 val v3643 = v5 . m1643 ( 0 ) . filter ( v109 . m3388 ) . map ( _ . m150 )
+L337 val v11789 = ( 0 v101 INT ) . map ( v365 => v109 . m61 ( v5 . m57 , v365 ) )
+L339 assert ( v3643 . m2 == v11789 )
+L354 val v5 = v90 . m49 ( spark , v92 )
+L359 v11790 ( v63 = Seq ( 0 ) , v11791 = 0 , v11792 = 0 , v11793 = v109 . m61 ( v5 . m57 , 0 ) , v5 , v92 )
+L366 v11790 ( v63 = Seq ( 1 ) , v11791 = 0 , v11792 = 1 , v11793 = v109 . m61 ( v5 . m57 , 0 ) , v5 , v92 )
+L373 v11790 ( v63 = Seq ( INT ) , v11791 = INT , v11792 = INT , v11793 = v109 . m61 ( v5 . m57 , 0 ) , v5 , v92 )
+L380 v11790 ( v63 = Seq ( INT ) , v11791 = INT , v11792 = INT , v11793 = v109 . m61 ( v5 . m57 , 0 ) , v5 , v92 )
+L387 v11790 ( v63 = Seq ( INT ) , v11791 = INT , v11792 = INT , v11793 = v109 . m61 ( v5 . m57 , 0 ) , v5 , v92 )
+L394 v5 . checkpoint ( v5 . update ( ) )
+L396 v11790 ( v63 = Seq ( INT ) , v11791 = INT , v11792 = 1 , v11793 = v109 . m63 ( v5 . m57 , INT ) , v5 , v92 )
+L403 v11790 ( v63 = Seq ( INT ) , v11791 = INT , v11792 = INT , v11793 = v109 . m63 ( v5 . m57 , INT ) , v5 , v92 )
+L413 private def v11790 ( v63 : Seq [ Long ] , v11791 : Long , v11792 : Long , v11793 : v91 , v5 : v90 , v92 : String ) : Unit =
+L420 v63 . toDF ( ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v92 )
+L421 val v532~2 = v5 . update ( )
+L422 val v4592 = v532~2 . m1050
+L424 v4592 . m1052 . foreach {
+L428 assert ( v532~2 . m3868 == v11791 )
+L430 val v11794 = v3325 . m3869 ( v4592 . m1052 ) . m18 ( v4592 . m1051 . m3270 . head )
+L434 assert ( v11794 . m150 == v11793 , s4236[letters,space] )
+L443 sql ( sql`CREATE TABLE delta . `n9` ( n183 LONG ) USING DELTA` )
+L448 assert ( ! v90 . m49 ( spark , v1288 ) . m64 . m2054 )
+L449 assert ( v90 . m49 ( spark , v1288 ) . m64 . m53 . m1193 . contains ( v11795 . m71 ) )
+L457 sql ( sql`CREATE TABLE delta . `n9` ( n183 LONG ) USING DELTA` )
+L461 val v532~2 = v90 . m49 ( spark , v1288 ) . m52
+L462 assert ( ! v532~2 . m2054 )
+L463 assert ( ! v532~2 . m53 . m1193 . contains ( v11795 . m71 ) )
+L472 sql ( sql`CREATE TABLE n1919 ( n183 LONG ) USING DELTA` )
+L473 sql ( sql`INSERT INTO n1919 VALUES ( 0 )` )
+L476 sql ( sql`CREATE TABLE n1919 ( n183 LONG ) USING DELTA` )
+L477 sql ( sql`INSERT INTO n1919 VALUES ( 0 )` )
+L478 sql ( sql`ALTER TABLE n1919 SET n1487` + v11796 )
+L485 val ( _ , v532~2 ) = v90 . m1045 ( spark , v6786 ( "n1919" ) )
+L487 assert ( v532~2 . m2054 )
+L490 assert ( v532~2 . m53 . m1193 . contains ( v11795 . m71 ) )
+L493 assert ( v532~2 . m53 . m1193 . contains ( v140 ) )
+L506 sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG ) USING DELTA n1487` + v11796 )
+L507 sql ( sql`CREATE TABLE TEMPLATE LIKE TEMPLATE USING DELTA` )
+L508 val v532~2 = v90 . m49 ( spark , v1285 ) . m52
+L509 assert ( ! v532~2 . m2054 )

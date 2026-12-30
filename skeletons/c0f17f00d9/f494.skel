@@ -1,0 +1,80 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.util.OTHER
+L34 import org.apache.spark.sql.{Column,DataFrame,Dataset,Row,SparkSession}
+L35 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L36 import org.apache.spark.sql.OTHER.util.OTHER
+L37 import org.apache.spark.sql.OTHER.command.OTHER
+L38 import org.apache.spark.sql.functions.{coalesce,column,count,lit,struct,sum,when}
+L39 import org.apache.spark.sql.internal.OTHER
+L40 import org.apache.spark.sql.internal.OTHER.OTHER
+L41 import org.apache.spark.sql.types.LongType
+L42 import org.apache.spark.OTHER.types.OTHER
+L43 import org.apache.spark.util.OTHER
+L96 override def v1526 ( spark : SparkSession ) : Seq [ Row ] =
+L121 override protected def spark : SparkSession = v2804 . spark
+L131 import org.apache.spark.sql.delta.implicits.star
+L138 val v6117 = v6118 . mapPartitions {
+L138 v25~2 =>
+L139 v25~2 . map ( v93 => ( v93 , v93 . m76 ) )
+L141 val v6119 = v6120 . mapPartitions {
+L141 v25~2 =>
+L142 v25~2 . map ( v93 => ( v93 , v93 . m76 ) )
+L149 val v698 = v699 . m349 ( v6121 . m53 , v6121 . m360 , spark ) || v699 . m349 ( v1281 . m53 , v1281 . m360 , spark )
+L161 def v6122 ( v6123 : Boolean , v6124 : String , v6125 : Column , v6126 : DataFrame ) : DataFrame =
+L167 v6126 . withColumn ( v6124 , v301 . m2616 ( v6125 , v6127 , v698 ) )
+L172 v6126 . withColumn ( v6124 , lit ( null ) )
+L176 val v6128 = v6122 ( v6123 = v6129 , v6124 = "n2345" , v6125 = v1187~2 ( "n2346.n1475" ) , v6126 = v6117 )
+L182 val v6130 = v6122 ( v6123 = v6131 , v6124 = "n2347" , v6125 = v1187~2 ( "n2348.n1475" ) , v6126 = v6119 )
+L195 val v1013 = if ( v6132 )
+L196 val v6133 = v6134 ( v6128 , v6130 )
+L197 Some ( v6135 . m2617 ( v6133 , s1609[letters,space] ) . m2618 )
+L199 val v6136 = v1013 . map ( _ . where ( v1187~2 ( "n2346" ) . isNotNull ) ) . m18 {
+L200 v6128 . join ( v6130 , v6137 , "left_anti" )
+L202 . select ( v1187~2 ( "n2346" ) . as [ v94 ] ) . map ( _ . copy ( v922 = true , v4784~2 = None , v4860 = None , v4861 = None ) )
+L209 val v6138 = v1013 . map ( _ . where ( v1187~2 ( "n2348" ) . isNotNull ) ) . m18 {
+L210 v6130 . join ( v6128 , v6137 , "left_anti" )
+L212 . select ( v1187~2 ( "n2348" ) . as [ v94 ] ) . map ( _ . m219 ( ) )
+L215 val v6139 = spark . sessionState . conf . getConf ( v6140 )
+L220 if ( ! v6139 )
+L221 v6141 ( v90~2 , v6136 , v6142 )
+L225 v1013 . map ( v6143 ) . m18 {
+L226 v6144 ( v6136 , v6138 )
+L229 val v1688 = v1247 ( v6145 , v6121 )
+L231 v6136 . toLocalIterator ( ) . m168
+L234 v6138 . toLocalIterator ( ) . m168
+L274 v84 . m1976 ( spark , v86 , Some ( v2338 ) , v908 . m1710~2 ( v365 , v386 ) , Map . empty , v1688 . mapValues ( _ . m10 ) . m15 , v922 = v6146 , v4215 = v6145 . m2619 )
+L284 Seq ( Row ( v1688 . get ( v6147 ) , v1688 . get ( v6148 ) , v1688 . get ( v6149 ) , v1688 . get ( v6150 ) , v1688 . get ( v6151 ) , v1688 . get ( v6152 ) ) )
+L316 private def v1247 ( v25~2 : v6153 , v532~2 : v532 ) : Map [ String , Long ] =
+L317 Map ( v6150 -> v25~2 . m2620 , v6152 -> v25~2 . m2621 , v6149 -> v25~2 . m2622 , v6151 -> v25~2 . m2623 , v6148 -> v532~2 . m430 , v6147 -> v532~2 . m251 )
+L331 private def v6134 ( v166 : DataFrame , v1285 : DataFrame ) : DataFrame =
+L334 val v6154 = v1187~2 ( "n2345" ) <=> v1187~2 ( "n2347" )
+L335 v166 . join ( v1285 , v1187~2 ( "n2349" ) === v1187~2 ( "n2350" ) , "full_outer" ) . where ( v1683 . isNull || v1373 . isNull || ! v6154 ) . select ( v1683 , v1373 )
+L340 private def v6144 ( v6155 : Dataset [ v94 ] , v6156 : Dataset [ v577~2 ] ) : v6153 =
+L347 def v6157 ( v25~2 : Dataset [ _ ] ) : ( Long , Long ) = v25~2 . agg ( count ( v1250 ) , coalesce ( sum ( v1250 ) , lit ( 0 ) ) ) . as [ ( Long , Long ) ] . head ( )
+L349 val ( v6158 , v6159 ) = v6157 ( v6155 )
+L350 val ( v6160 , v5857 ) = v6157 ( v6156 )
+L354 private def v6143 ( v1013 : DataFrame ) : v6153 =
+L355 import org.apache.spark.sql.delta.OTHER.star
+L362 val v6161 = when ( v6162 . isNull , v6163 )
+L363 val v6164 = when ( v6163 . isNull , v6162 )
+L364 val v6165 = when ( v6162 . isNotNull , v6163 )
+L365 val v6166 = when ( v6163 . isNotNull , v6162 )
+L371 lit ( null ) . cast ( v3138~2 . schema )
+L373 v1013 . agg ( count ( v6161 ) . as ( "n2351" ) , v6167 ( v6161 ) . as ( "n2352" ) , count ( v6164 ) . as ( "n2262" ) , v6167 ( v6164 ) . as ( "n2257" ) , struct ( count ( v6165 ) . as ( "n2353" ) , v6167 ( v6165 ) . as ( "n2354" ) , v6167 ( v6165 ) . as ( "n2355" ) , v6167 ( v6166 ) . as ( "n2356" ) , v6168 ( v6165 ) . as ( "n2357" ) , v6168 ( v6166 ) . as ( "n2358" ) ) . as ( "n2359" ) ) . as [ v6153 ] . head ( )
+L392 private def v6141 ( v90~2 : v90 , v25~2 : Dataset [ v94 ] , v365 : Long ) : Unit = v6169 ( s1610[letters,space] )
+L397 val spark : SparkSession = v25~2 . sparkSession
+L400 val v451 = spark . sparkContext . broadcast ( new v3072 ( v90~2 . m56 ( ) ) )
+L403 import org.apache.spark.sql.delta.implicits.star
+L405 val v6170 = v25~2 . mapPartitions {
+L406 v25~2 =>
+L408 val v102 = v91~2 . m55 ( v451 . m724 . m724 )
+L409 v25~2 . m1439 ( v100 => v102 . exists ( v6171 ( v6172 , v100 . m76 ) ) )
+L414 if ( v6170 . m23 )
+L415 throw v1155 . m2624 ( v6170 , v365 )

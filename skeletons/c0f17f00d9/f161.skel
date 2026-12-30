@@ -1,0 +1,3 @@
+language scala
+L36 import org.apache.spark.sql.internal.OTHER
+L391 spark . sql ( sql`SELECT map ( 1 , INT , INT , INT ) AS n423~2` ) . coalesce ( 1 ) . write . parquet ( v91~2 )

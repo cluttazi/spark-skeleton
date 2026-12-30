@@ -1,0 +1,14 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L32 import org.apache.spark.paths.OTHER
+L33 import org.apache.spark.sql.{Column,Encoder}
+L34 import org.apache.spark.sql.functions.{concat,lit,when}
+L35 import org.apache.spark.sql.internal.OTHER
+L36 import org.apache.spark.sql.types.star
+L37 import org.apache.spark.util.OTHER
+L539 when ( v4727 ( "n1482" ) . isNotNull , concat ( v4727 ( "n1480" ) , v4727 ( "n1481" ) , lit ( s1490[letters] ) , v4727 ( "n1482" ) ) ) . otherwise ( concat ( v4727 ( "n1480" ) , v4727 ( "n1481" ) ) )
+L557 when ( v4727 . isNotNull , v4728 ( v4727 ) )

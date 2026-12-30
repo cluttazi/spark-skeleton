@@ -1,0 +1,16 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.SparkContext
+L23 import org.apache.spark.sql.SparkSession
+L32 def v1903 [ v185~2 ] ( spark : SparkSession , v1904 : Boolean ) ( v100 : => v185~2 ) : v185~2 = v1903 ( spark . sparkContext , v1904 ) ( v100 )
+L35 def v1903 [ v185~2 ] ( v3623 : SparkContext , v1904 : Boolean ) ( v100 : => v185~2 ) : v185~2 =
+L39 val v2 = v3623 . conf
+L40 val v10721 = v2 . getOption ( v140 )
+L41 val v10722 = v1733 . m934 ( v3623 ) != v1904
+L43 if ( v10722 ) v90 . clearCache ( )
+L44 v2 . set ( v140 , v1904 . m10 )
+L46 if ( v10722 ) v90 . clearCache ( )
+L47 v10721 match
+L48 case Some ( v141 ) => v2 . set ( v140 , v141 )
+L49 case None => v2 . remove ( v140 )

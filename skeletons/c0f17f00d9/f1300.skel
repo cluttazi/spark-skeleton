@@ -1,0 +1,21 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.storage.OTHER
+L29 import org.apache.spark.sql.delta.storage.OTHER.star
+L30 import org.apache.spark.sql.delta.OTHER.exception.{OTHER=>OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.read.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L38 import org.apache.spark.sql.SparkSession
+L52 private [ v2474 ] class v12909 ( v2581 : v2587 , v8427 : v2583 , v12971 : Long , spark : SparkSession , v1729 : v1742 )
+L61 private val v12972 : Int = spark . sessionState . conf . getConf ( v142 . m4117 )
+L91 case v12973 : v2584 => v12973 . m1305 ( v12972 )
+L97 new v6903 ( spark , v532~2 , Seq . empty )
+L141 override def v4756 ( v121~2 : v121 , v897 : v693 ) : Unit = v121 . m1665 ( SparkSession . m933 , v121~2 , v897 . m223 . m10 , v897 )
+L193 v1741 . m3025 ( spark , v3514 ) . m3026 ( _ . map ( ( v3514 . m65 , _ ) ) )

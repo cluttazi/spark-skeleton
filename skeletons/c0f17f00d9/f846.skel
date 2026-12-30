@@ -1,0 +1,65 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.{AnalysisException,DataFrame,OTHER,Row}
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.catalog.OTHER.OTHER
+L31 import org.apache.spark.sql.internal.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.util.OTHER
+L46 protected def v8326 ( v51 : DataFrame , v217 : Seq [ Any ] , v1567 : Seq [ String ] ) : Unit =
+L50 v718 ( v51 . select ( v1567 . head , v1567 . m667 : _ * ) , Seq ( Row ( v217 : _ * ) ) )
+L58 Seq ( 1 -> 1 ) . toDF ( "n3146" , "n3884" ) . write . format ( "delta" ) . partitionBy ( "n3146" ) . save ( v1288 . m10 ( ) )
+L65 v8326 ( sql ( sql`DESCRIBE n1149 TEMPLATE` ) , Seq ( "n1109~2" , Array ( "n3146" ) , 1 ) , Seq ( "n1314" , "n1469" , "n1951" ) )
+L71 val v179 = v198 . m72 . m82 . DeltaTable . forPath ( spark , v1288 . m10 )
+L72 v8326 ( v179 . detail ( ) , Seq ( "n1109~2" , Array ( "n3146" ) , 1 ) , Seq ( "n1314" , "n1469" , "n1951" ) )
+L80 Seq ( 1 , INT , INT ) . toDF ( ) . write . format ( "delta" ) . saveAsTable ( "n3188" )
+L82 val v179 = v198 . m72 . m82 . DeltaTable . forName ( spark , "n3188" )
+L83 v718 ( v179 . detail ( ) . select ( "n1314" ) , Seq ( Row ( "n1109~2" ) ) )
+L112 v8326 ( sql ( sql`DESCRIBE n1149 n3885` ) , Seq ( "n1315~2" , Array ( "n3146" ) ) , Seq ( "n1314" , "n1469" ) )
+L121 Seq ( 1 -> 1 ) . toDF ( "n3146" , "n3884" ) . write . format ( "parquet" ) . partitionBy ( "n3146" ) . mode ( "overwrite" ) . save ( v1288 )
+L127 v8326 ( sql ( sql`DESCRIBE n1149 s14[letters]` ) , Seq ( v1288 ) , Seq ( "n1148~2" ) )
+L137 sql ( sql`DESCRIBE n1149 s14[letters]` )
+L156 v8326 ( sql ( sql`DESCRIBE n1149 n3885` ) , Seq ( "n1109~2" , Array ( "n3146" ) , 1 ) , Seq ( "n1314" , "n1469" , "n1951" ) )
+L165 Seq ( 1 -> 1 ) . toDF ( "n3146" , "n3884" ) . write . format ( "delta" ) . partitionBy ( "n3146" ) . mode ( "overwrite" ) . save ( v1288 )
+L174 sql ( sql`CREATE TABLE TEMPLATE USING DELTA LOCATION s14[letters]` )
+L175 sql ( sql`CREATE TABLE TEMPLATE USING DELTA LOCATION s14[letters]` )
+L176 v8326 ( sql ( sql`DESCRIBE n1149 TEMPLATE` ) , Seq ( s1483[letters] ) , Seq ( "n1104" ) )
+L180 v8326 ( sql ( sql`DESCRIBE n1149 TEMPLATE` ) , Seq ( s1483[letters] ) , Seq ( "n1104" ) )
+L184 v8326 ( sql ( sql`DESCRIBE n1149 delta . `n9`` ) , Seq ( null ) , Seq ( "n1104" ) )
+L188 v8326 ( sql ( sql`DESCRIBE n1149 s14[letters]` ) , Seq ( null ) , Seq ( "n1104" ) )
+L197 Seq ( 1 , INT , INT ) . toDF ( ) . write . format ( "delta" ) . saveAsTable ( "n1919" )
+L201 sql ( sql`DESCRIBE n1149 TEMPLATE` )
+L210 sql ( sql`CREATE VIEW TEMPLATE AS SELECT 1` )
+L211 sql ( sql`DESCRIBE n1149 TEMPLATE` )
+L220 sql ( sql`CREATE TABLE TEMPLATE USING DELTA LOCATION s14[letters]` )
+L222 val v90~2 = v90 . m49 ( spark , v1288 )
+L226 sql ( sql`DESCRIBE n1149 TEMPLATE` )
+L228 val v84 = v90~2 . m50 ( )
+L229 val v122 = v84 . m64 . m53
+L230 val v604 = v122 . copy ( v149~2 = v122 . m1193 ++ Map ( "n510" -> "n1687" ) )
+L233 v84 . m48 ( v604 : : v96 , v908 . m630 )
+L234 val v9850 = v9851 ( spark , v604 )
+L236 v8326 ( sql ( sql`DESCRIBE n1149 TEMPLATE` ) , Seq ( Map ( "n510" -> "n1687" ) ++ v9850 ) , Seq ( "n1558" ) )
+L253 Seq ( 1 , INT , INT ) . toDF ( ) . write . format ( "delta" ) . saveAsTable ( "n1919" )
+L255 val v1088 = v90 . m49 ( spark , v719 ( "n1919" ) ) . m64 . m360
+L257 v8326 ( sql ( sql`DESCRIBE n1149 n1919` ) , Seq ( v1088 . m419 , v1088 . m420 , v1088 . m3625 . map ( _ . m19 ) . m14 . m34 ) , Seq ( "n1463" , "n1464" , "n1692" ) )
+L265 val v1872 = v1088 . m2009 ++ v1088 . m3625 . map ( _ . m19 )
+L266 sql ( sql`ALTER TABLE n1919 SET TBLPROPERTIES ( | "delta.minReaderVersion" = TEMPLATE , | "delta.minWriterVersion" = TEMPLATE , | n1109~2 . n1182 . TEMPLATE = "n1527" | )` . m32 )
+L272 v8326 ( sql ( sql`DESCRIBE n1149 n1919` ) , Seq ( v4745 , v4746 , ( v1872 + v2339 . m19 ) . m14 . m34 ) , Seq ( "n1463" , "n1464" , "n1692" ) )
+L282 v1117 ( sql`DESCRIBE n1149~2 n2990 TABLE n1104` )
+L285 spark . sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA` )
+L286 val v179 = v198 . m72 . m82 . DeltaTable . forName ( v1694 )
+L287 v8326 ( v179 . detail ( ) , Seq ( s1483[letters] ) , Seq ( "n1104" ) )
+L312 v8326 ( sql ( sql`DESCRIBE n1149 TEMPLATE` ) , Seq ( "n1109~2" , Array . empty , v1571 , 0 ) , Seq ( "n1314" , "n1469" , "n1522" , "n1951" ) )
+L319 val v179 = if ( v9852 )
+L321 v198 . m72 . m82 . DeltaTable . forPath ( v91~2 )
+L323 v198 . m72 . m82 . DeltaTable . forName ( v165 )
+L325 v8326 ( v179 . detail ( ) , Seq ( "n1109~2" , Array . empty , v1571 , 0 ) , Seq ( "n1314" , "n1469" , "n1522" , "n1951" ) )
+L334 sql ( sql`CREATE TABLE TEMPLATE ( n186 STRUCT < n1099 INT , n127 STRING > , n191 INT ) USING DELTA` + sql`CLUSTER BY ( n186 . n1099 , n191 )` )
+L339 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY n1080~2` )
+L347 sql ( sql`CREATE TABLE TEMPLATE ( n1075 STRING , n1076 INT ) USING DELTA CLUSTER BY ( n1075 , n1076 )` )
+L348 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" ,` + sql`"delta.minReaderVersion" = s950[digits] ,` + sql`"delta.minWriterVersion" = s1052[digits] )` )
+L351 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n1076 TO n3886` )

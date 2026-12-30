@@ -1,0 +1,25 @@
+language scala
+L45 import org.apache.spark.sql.OTHER.OTHER
+L46 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L48 import org.apache.spark.sql.delta.star
+L49 import org.apache.spark.sql.delta.OTHER.star
+L50 import io.delta.sql.OTHER.OTHER.star
+L51 import io.delta.tables.OTHER.OTHER
+L57 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L58 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L59 import org.apache.spark.sql.OTHER.{OTHER,OTHER}
+L60 import org.apache.spark.sql.OTHER.OTHER.star
+L61 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L62 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,string,OTHER}
+L63 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L64 import org.apache.spark.sql.OTHER.trees.OTHER
+L65 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L66 import org.apache.spark.sql.errors.OTHER
+L67 import org.apache.spark.sql.internal.{OTHER,OTHER}
+L68 import org.apache.spark.sql.types.star
+L170 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L570 v2837 ( v2838 ( v2839 . m324 . m304 . m168 . map ( _ . m1352 ) . m2 , sql`ALTER n1296~2 . . . n1078~2 n1629` ) , v2839 . m19 . m1352 , v2840 ( v2841 . m1353 ( ) . m168 . m2 ) )
+L579 v2842 ( v2838 ( v2839 . m324 . m304 . m168 . map ( _ . m1352 ) . m2 , sql`ALTER n1296~2 . . . n1926~2 n1629` ) , v2839 . m19 . m1352 , v2843 = v2839 . m1354 != null )
+L592 v2844 ( v2838 ( v2839 . m324 . m304 . m168 . map ( _ . m1352 ) . m2 , sql`ALTER n1296~2 . . . TEMPLATE n1196` ) , v2845 ( v2846 ( v2839 . m1355 ) ) )
+L616 v2847 ( v2838 ( v2839 . m324 . m304 . m168 . map ( _ . m1352 ) . m2 , sql`ALTER n1296~2 . . . n1926~2 n1182~2` ) , v2848 ( v2839 . m1356 ) , v1575 )
+L627 val v165 = v2838 ( v2839 . m324 . m304 . m168 . map ( _ . m1352 ) . m2 , sql`ALTER n1296~2 . . . n1962 BY` )

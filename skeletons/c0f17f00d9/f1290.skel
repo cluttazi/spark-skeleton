@@ -1,0 +1,6 @@
+language scala
+L19 import org.apache.spark.sql.delta.storage.OTHER
+L23 import org.apache.spark.sql.SparkSession
+L41 private [ v2608 ] def v12900 ( ) = SparkSession . m933 . sessionState . m1314 ( v12901 )
+L46 val v451 = v12900 ( )
+L47 v12902 . create ( v451 )

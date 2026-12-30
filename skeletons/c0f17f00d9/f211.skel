@@ -1,0 +1,19 @@
+language scala
+L25 import org.apache.spark.sql.delta.star
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.SparkEnv
+L36 import org.apache.spark.delta.OTHER.OTHER
+L37 import org.apache.spark.internal.OTHER
+L38 import org.apache.spark.sql.SparkSession
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L40 import org.apache.spark.storage.{OTHER,StorageLevel}
+L80 case class v1736~2 ( v365 : Long , v121~2 : v1862 . m1008 , v122 : v1862 . m1009 )
+L129 v1736~2 ( v365 = v1816 . m65 , v121~2 = v1863 . m18 { throw new v276 ( s1089[letters,space,edge] + s1090[letters,space] ) } , v122 = v1864 . m18 { throw new v276 ( s1091[letters,space,edge] + s1090[letters,space] ) } )
+L295 def v1865 ( spark : SparkSession , v1736 : v1736~2 , v1737 : String ) : ( v90 , v693 ) =
+L307 val v1734 = v90 . m49 ( spark , v92 )
+L308 ( v1734 , new v693 { val v90~2 : v90 = v1734 override val v757 : v91 = v1734 . m223 val v613 : v91 = v1734 . m57 val v122 : Metadata = v1736 . m53 . m1002 val v121~2 : v121 = v1736 . m360 . m1001 val v365 = v1736 . m65 val v1866 = None val v1867 = None } )
+L328 private [ v1773 ] def v1868 ( v1729 : v1730 , v1869 : String , v1870 : String , v1849 : String , v1722 : String , v365 : Long ) : String =
+L346 private [ v1773 ] def v1868 ( v1793 : Map [ String , String ] ) : String =
+L581 def v1871 ( spark : SparkSession , v1872 : Seq [ String ] ) : Seq [ String ] =
+L582 if ( v1733 . m934 ( spark . sparkContext ) )

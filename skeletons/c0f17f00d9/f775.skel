@@ -1,0 +1,109 @@
+language scala
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L32 import org.apache.spark.sql.delta.catalog.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L37 import org.apache.spark.sql.delta.schema.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L38 import org.apache.spark.sql.delta.OTHER.OTHER
+L39 import org.apache.spark.sql.delta.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.OTHER.OTHER
+L41 import org.apache.spark.sql.delta.util.OTHER
+L42 import io.delta.sql.OTHER
+L48 import org.apache.spark.{OTHER,SparkContext,OTHER}
+L49 import org.apache.spark.sql.{AnalysisException,OTHER,SparkSession}
+L50 import org.apache.spark.sql.OTHER.OTHER
+L51 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L52 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L53 import org.apache.spark.sql.OTHER.OTHER.expressions.star
+L54 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L55 import org.apache.spark.sql.OTHER.expressions.OTHER
+L56 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L57 import org.apache.spark.sql.OTHER.util.OTHER
+L58 import org.apache.spark.sql.OTHER.catalog.OTHER.star
+L59 import org.apache.spark.sql.OTHER.catalog.OTHER
+L60 import org.apache.spark.sql.errors.OTHER
+L61 import org.apache.spark.sql.internal.OTHER
+L62 import org.apache.spark.sql.OTHER.OTHER
+L63 import org.apache.spark.sql.types.star
+L82 def v8746 : Map [ String , v752 ] = Map ( "n3349" -> v1155 . m2462 ( new v91 ( v91~2 ) , "n1813" , spark ) , "n3350" -> v1155 . m2463 ( new v91 ( v91~2 ) , "n1813" , spark ) , "n3351" -> v1155 . m2464 ( "n1813" , spark ) , "n3352" -> v1155 . m2554 ( spark ) , "n3353" -> new v1612 ( None ) , "n3354" -> v1155 . m3187 ( v82 , new v752 ( ) ) , "n3355" -> v1155 . m2561 ( spark ) , "n3356" -> v1155 . m1995 ( v82 , new v752 ( ) ) , "n3357" -> v1155 . m3408 ( v3518 = INT ) , "n3358" -> v1155 . m3409 ( v2067 = "n1182" , v3519 = 1 , v3520 = INT ) , "n3359" -> v1155 . m3409 ( v2067 = "n1182" , v3519 = 1 , v3520 = INT ) , "n3360" -> v1155 . m3093 ( spark , StructType . fromDDL ( sql`n183 INT` ) , StructType . fromDDL ( sql`n1317 INT` ) , v3529 = true ) , "n1659~2" -> v1155 . m691~2 ( None , "n17" , - 1 , v3523 = None ) , "n3361" -> v1155 . m693~2 ( None , "n17" , - 1 , v3523 = None ) , "n3362" -> v1155 . m692~2 ( None , "n17" , - 1 , v3523 = None ) , "n3363" -> v1155 . m689~2 ( None ) , "n3364" -> v1155 . m694~2 ( None ) , "n3365" -> v1155 . m81~2 ( "n1181" , None ) , "n3366" -> v1155 . m690~2 ( None ) )
+L131 def v8747 : Map [ String , String ] = Map ( "n3367" -> v1155 . m3092 ( spark ) )
+L136 def v8748 : Map [ String , String ] = v8746 . mapValues ( _ . m373 ) . m15 ++ v8747
+L176 v8748 . foreach {
+L183 def v3491 ( v3488 : String ) : String = v1155 . m1617 ( spark . sparkContext . m1996 , v3488 , v3490 = true )
+L188 assert ( v8746 . m285 ++ v8747 . m285 == v1155 . m3410 . m156 )
+L331 throw v1155 . m2997 ( v1000 = s2036[digits,letters] )
+L514 v1927 ( v14 , "n3368" , s2037[digits,letters] , Map ( "n3369" -> v2083 . m19 , "n3370" -> v2083 . m211 . sql , "n3371" -> v1172 . m211 . sql ) )
+L581 v1927 ( v14 , "n3372" , s2038[digits] , Map ( "n2097" -> v1155 . m3411 ( v946 ) , "n3373" -> v88 . map ( _ . m19 ) . m5 ( s489[edge] ) ) )
+L663 v1927 ( v14 , "n3374" , s1699[digits,letters] , Map ( "n1399" -> "n3375" , "n3376" -> v540 . m3412 . map ( _ . m19 ) . m2 . m5 ( s489[edge] ) ) )
+L669 import org.apache.spark.sql.delta.OTHER.OTHER
+L678 import org.apache.spark.sql.delta.OTHER.OTHER
+L849 throw v1155 . m3413 ( new v8749 ( ) { override val v1000 : String = "n3377" override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit = { } } , 0 , "n3378" , null )
+L859 throw v1155 . m3413 ( new v8749 ( ) { override val v1000 : String = "n3377" override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit = { } } , 0 , null , null )
+L929 throw v1155 . m3414 ( v800 . m19 , v5537 )
+L1261 throw v1155 . m2462 ( v91~2 = v91~2 , v169 = "n3379" , spark = spark )
+L1266 v1927 ( v14 , "n2060" , s2039[digits,letters] , Map ( "n1131" -> v91~2 . m10 , "n3380" -> new v91 ( v91~2 , "n1601" ) . m10 , "n1813" -> "n3379" , "n3381" -> v3491 ( s1443[letters] ) ) )
+L1352 v1927 ( v14 , "n2055" , s1699[digits,letters] , Map ( "n3381" -> v3491 ( s1439[letters] ) ) )
+L1524 throw v1155 . m2464 ( s2040[digits,letters] , spark )
+L1526 v1927 ( v14 , "n2062" , s2041[digits] , Map ( "n1813" -> s2040[digits,letters] , "n3381" -> v3491 ( s1443[letters] ) ) )
+L1734 v1927 ( v14 , "n3382" , s2042[digits,letters] , Map ( "n2097" -> v1187~2 . m19 , "n3383" -> v1936 . m10 ) )
+L1909 throw v1155 . m2567 ( v2883 , spark )
+L2097 throw v1155 . m2554 ( spark )
+L2099 val v3517 = v3491 ( v8750 )
+L2100 v1927 ( v14 , "n2059" , s2043[digits] , Map ( "n3384" -> v3517 ) )
+L2598 throw v1155 . m3093 ( spark , StructType . fromDDL ( sql`n183 INT` ) , StructType . fromDDL ( sql`n1317 INT` ) , v3529 = true )
+L2605 val v3517 = v3491 ( s1447[letters] )
+L2606 v1927 ( v14 , "n2076" , s2044[digits,letters] , Map ( "n3381" -> v3517 , "n3385" -> StructType . fromDDL ( sql`n183 INT` ) . m608 , "n3386" -> StructType . fromDDL ( sql`n1317 INT` ) . m608 ) )
+L2615 throw v1155 . m3093 ( spark , StructType . fromDDL ( sql`n183 INT` ) , StructType . fromDDL ( sql`n1317 INT` ) , v3529 = false )
+L2622 val v3517 = v3491 ( s1447[letters] )
+L2623 v1927 ( v14 , "n2076" , s2044[digits,letters] , Map ( "n3381" -> v3517 , "n3385" -> StructType . fromDDL ( sql`n183 INT` ) . m608 , "n3386" -> StructType . fromDDL ( sql`n1317 INT` ) . m608 ) )
+L2643 v1927 ( v14 , "n3387" , v1731 = Map ( "n3388" -> sql`n1316 AND n1211~2 n3389` , "n3390" -> s702[digits] , "n3391" -> s663[digits] , "n3392" -> s2045[letters,space] , "n3393" -> sql`. n1955 ( "n3394" , s663[digits] ) | . n1955 ( "n3395" , s663[digits] )` . m32 , "n3396" -> sql`. n1955 ( "n3394" , "n1757" ) | . n1955 ( "n3395" , "n1757" )` . m32 , "n3397" -> sql`SET "spark.databricks.delta.streaming.allowSourceColumnRename.OTHER" = s2046[digits,letters,space,newline]` . m32 , "n3398" -> sql`SET "spark.databricks.delta.streaming.allowSourceColumnRename.OTHER" = s2047[digits,letters,space,quote,newline]` . m32 , "n3399" -> sql`SET "spark.databricks.delta.streaming.allowSourceColumnRename" = s2048[letters,space,quote,newline]` . m32 ) )
+L2719 sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( )
+L2729 sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( )
+L2747 throw new v3509 ( v3494 = "n2142" , v3495 = Array ( sql`ALTER TABLE` ) )
+L2751 v1927 ( v14 , "n2142" , s2049[digits,letters] , Map ( "n3400" -> sql`ALTER TABLE` ) )
+L2895 v7218 . m2979 ( spark . sessionState . conf )
+L2925 v7218 . m2979 ( spark . sessionState . conf )
+L2958 v7218 . m2979 ( spark . sessionState . conf )
+L2979 throw org . apache . spark . sql . m72 . m2082 . m691~2 ( None , "n17" , - 1 , v3523 = None )
+L2982 v1927 ( v14 , "n1656.n3401" , s1029[digits,letters] , Map ( "n1515" -> "n3402" , "n1813" -> "n17" , "n1301" -> s1055[digits] , "n3381" -> v3491 ( s1446[letters] ) ) )
+L2991 throw org . apache . spark . sql . m72 . m2082 . m691~2 ( None , "n17" , - 1 , v3523 = Some ( "n1615" ) )
+L2994 v1927 ( v14 , "n1656.n3403" , s1029[digits,letters] , Map ( "n1515" -> "n3402" , "n1813" -> "n17" , "n1301" -> s1055[digits] , "n1477" -> "n1615" , "n3381" -> v3491 ( s1446[letters] ) ) )
+L3001 throw org . apache . spark . sql . m72 . m2082 . m692~2 ( None , "n17" , - 1 , v3523 = None )
+L3004 v1927 ( v14 , "n3404.n3401" , s1029[digits,letters] , Map ( "n1515" -> "n3402" , "n1813" -> "n17" , "n1301" -> s1055[digits] , "n3381" -> v3491 ( s1446[letters] ) ) )
+L3010 throw org . apache . spark . sql . m72 . m2082 . m692~2 ( None , "n17" , - 1 , v3523 = Some ( "n1615" ) )
+L3013 v1927 ( v14 , "n3404.n3403" , s1029[digits,letters] , Map ( "n1515" -> "n3402" , "n1813" -> "n17" , "n1301" -> s1055[digits] , "n1477" -> "n1615" , "n3381" -> v3491 ( s1446[letters] ) ) )
+L3020 throw org . apache . spark . sql . m72 . m2082 . m693~2 ( None , "n17" , - 1 , v3523 = None )
+L3023 v1927 ( v14 , "n3405.n3401" , s1029[digits,letters] , Map ( "n1515" -> "n3402" , "n1813" -> "n17" , "n1301" -> s1055[digits] , "n3381" -> v3491 ( s1446[letters] ) ) )
+L3029 throw org . apache . spark . sql . m72 . m2082 . m693~2 ( None , "n17" , - 1 , v3523 = Some ( "n1615" ) )
+L3032 v1927 ( v14 , "n3405.n3403" , s1029[digits,letters] , Map ( "n1515" -> "n3402" , "n1813" -> "n17" , "n1301" -> s1055[digits] , "n1477" -> "n1615" , "n3381" -> v3491 ( s1446[letters] ) ) )
+L3039 throw org . apache . spark . sql . m72 . m2082 . m694~2 ( None )
+L3048 throw org . apache . spark . sql . m72 . m2082 . m3415 ( "n1109~2.n3406" )
+L3056 throw org . apache . spark . sql . m72 . m2082 . m689~2 ( None )
+L3065 throw org . apache . spark . sql . m72 . m2082 . m690~2 ( None )
+L3067 v1927 ( v14 , "n3407" , s1029[digits,letters] , Map ( "n3381" -> v3491 ( s1446[letters] ) ) )
+L3076 throw org . apache . spark . sql . m72 . m2082 . m690~2 ( Some ( v3522 ) )
+L3079 v1927 ( v14 , "n3407.n2063" , s1029[digits,letters] , Map ( "n3381" -> v3491 ( s1446[letters] ) , "n3408" -> v113 . toJson ( v3522 ) ) )
+L3089 throw org . apache . spark . sql . m72 . m2082 . m690~2 ( Some ( v3522 ) )
+L3092 v1927 ( v14 , "n3407.n2064" , s1029[digits,letters] , Map ( "n3381" -> v3491 ( s1446[letters] ) , "n3408" -> v113 . toJson ( v3522 ) ) )
+L3099 throw org . apache . spark . sql . m72 . m2082 . m81~2 ( "n1181" , None )
+L3102 v1927 ( v14 , "n3409" , s1029[digits,letters] , Map ( "n1813" -> "n1181" , "n3408" -> "" , "n3381" -> v3491 ( s1446[letters] ) ) )
+L3166 val v8751 = v1155 . m2554 ( spark )
+L3168 assert ( v8751 . m373 . contains ( "n3410" ) === true )
+L3170 val v954 = spark . newSession ( )
+L3171 v8752 ( v954 , null )
+L3172 val v8753 = v1155 . m2554 ( v954 )
+L3174 assert ( v8753 . m373 . contains ( "n3410" ) === false )
+L3320 val v8754 = v8755 . groupBy {
+L3323 if ( v8754 . m33 > 1 )
+L3324 val v8756 = v8754 . values . map ( _ . m34 . m5 ( s2050[] , s489[edge] , s758[] ) ) . m5 ( s489[edge] )
+L3326 val v8757 = v8754 . m339 . take ( INT ) . m2
+L3327 val v6133 = v8758 ( v8757 ( 0 ) , v8757 ( 1 ) ) . m5 ( "\\n" )
+L3398 private def v8752 ( v776 : SparkSession , v239 : SparkContext ) : Unit =
+L3399 val v8759 = v776 . m313 . m3416 ( "n3411" )
+L3400 v8759 . m3417 ( true )
+L3402 v8759 . set ( v776 , v239 )
+L3404 v8759 . m3417 ( false )

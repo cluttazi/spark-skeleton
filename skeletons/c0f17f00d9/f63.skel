@@ -1,0 +1,19 @@
+language PY
+L17 import SparkSession
+L18 import col
+L19 import DeltaTable
+L23 v490 = s748[letters]
+L24 v491 = (v490 + "n1291")
+L28 spark = SparkSession.builder.appName(s749[letters]).master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").config("spark.sql.catalog.OTHER", "n1162.n1163.n1164.n1165.n1293").config("spark.sql.catalog.OTHER.type", "n1292").config("spark.sql.catalog.OTHER.warehouse", v491).getOrCreate()
+L38 v165 = "n1294.n1295.n1296"
+L39 v92 = ((s750[letters] + v491) + s751[letters])
+L41 try:
+L43   spark.sql(sql`CREATE TABLE { } ( n183 BIGINT , n1140 STRING ) USING ICEBERG PARTITIONED BY ( n1140 )`.format(v165))
+L45   spark.sql(sql`INSERT INTO { } VALUES ( 1 , "n186" ) , ( INT , "n1099" )`.format(v165))
+L46   spark.sql(sql`INSERT INTO { } VALUES ( INT , "n127" )`.format(v165))
+L49   spark.sql(sql`CONVERT TO DELTA iceberg . `n1297``.format(v92))
+L52   spark.read.format("delta").load(v92).show()
+L55   spark.sql(sql`INSERT INTO delta . `n1297` VALUES ( INT , "n191" )`.format(v92))
+L58   spark.read.format("delta").load(v92).show()
+L61   spark.sql(sql`CREATE TABLE n1298 USING DELTA LOCATION s752[]`.format(v92))
+L64   spark.read.table("n1298").show()

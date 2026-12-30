@@ -1,0 +1,28 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.sql.internal.OTHER
+L41 val v9 = ( 1 v101 v1659 ) . map ( v95 => ( v95 , v95 ) ) . toDF ( "n1075" , "n1076" )
+L43 v9 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v165 )
+L48 val v90~2 = v90 . m49 ( spark , v719 ( v165 ) )
+L49 v90~2 . update ( ) . m328 . collect ( ) . m156
+L53 val v90~2 = v90 . m49 ( spark , v719 ( v165 ) )
+L54 val v1571 = v5551 . m2399 ( v90~2 . update ( ) )
+L57 assert ( v25~2 . forall { v93 => val v12404 = v12404~2 . m3956 ( v93 ) if ( v12404 . isEmpty ) { v3291 ( s4584[letters,space] ) false } else { v12404 . m26 . m3957 == v1571 } } )
+L244 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1076 , n1075 )` )
+L322 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1076 , n1075 )` )
+L344 assert ( v9194 . forall { v93 => val v12404 = v12404~2 . m3956 ( v93 ) v12404 . m23 } )
+L373 assert ( v6656 ( v165 ) . forall { v100 => val v12404 = v12404~2 . m3956 ( v100 ) . m26 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v165 ) ) val v1571 = v5551 . m2399 ( v532~2 ) v12404 . m3957 == v1571 } )
+L455 val ( v90~2 , _ ) = v90 . m1045 ( spark , v719 ( v165 ) )
+L456 val v84 = v90~2 . m50 ( None )
+L458 v84 . m48 ( v9193 . m2109 , v908 . m630 )
+L487 assert ( v9194 . forall { v93 => val v12404 = v12404~2 . m3956 ( v93 ) v12404 . m23 } )
+L527 sql ( sql`CREATE TABLE TEMPLATE ( n1075 INT , n1076 INT , n1252 INT ) USING DELTA` )
+L535 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY n1080~2` )

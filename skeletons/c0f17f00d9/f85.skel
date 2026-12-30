@@ -1,0 +1,55 @@
+language scala
+L25 import org.apache.spark.SparkContext
+L26 import org.apache.spark.sql.{OTHER,Row,SparkSession}
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.Metadata
+L30 import org.apache.spark.sql.types.{IntegerType,StringType,StructType,StructField}
+L31 import org.apache.spark.util.OTHER
+L48 private var v487 : SparkSession = null
+L49 private var v818 : SparkSession = null
+L50 private var v819 : SparkSession = null
+L58 override def spark : SparkSession = v487
+L63 v818 = v820 ( )
+L64 v819 = v821 ( )
+L65 v119 ( ! v818 . eq ( v819 ) , s799[letters,space] )
+L72 v818 . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L79 SparkContext . m395 . foreach ( _ . stop ( ) )
+L108 v822 ( sql`CREATE TABLE `n9` ( n1075 INT ) USING DELTA | TBLPROPERTIES ( | "delta.columnMapping.mode" = "n1104" , | "n1109~2.n1175" = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" | )` . m32 )
+L115 v822 ( sql`INSERT INTO `n9` VALUES ( INT )` )
+L122 v823
+L123 v477
+L124 v199 . range ( INT ) . write . format ( "delta" ) . option ( "path" , v456 ) . saveAsTable ( v478 )
+L129 v823
+L130 v199 . range ( INT , INT , 1 ) . write . format ( "delta" ) . mode ( "append" ) . option ( "path" , v456 ) . saveAsTable ( v478 )
+L140 v823
+L146 v824
+L148 v825 . sql ( sql`REFRESH TABLE TEMPLATE` )
+L156 def v477 ( v100 : => Unit ) : Unit =
+L161 v100
+L164 def v823 [ v185~2 ] ( v100 : SparkSession => v185~2 ) : v185~2 =
+L165 v826 ( v818 , v100 )
+L168 def v824 [ v185~2 ] ( v100 : SparkSession => v185~2 ) : v185~2 =
+L169 v826 ( v819 , v100 )
+L172 def v826 [ v185~2 ] ( v827 : SparkSession , v100 : SparkSession => v185~2 ) : v185~2 =
+L174 SparkSession . setDefaultSession ( v827 )
+L175 SparkSession . setActiveSession ( v827 )
+L176 v487 = v827
+L177 v100 ( v827 )
+L179 SparkSession . clearActiveSession ( )
+L180 SparkSession . clearDefaultSession ( )
+L181 v487 = null
+L185 protected def v820 ( ) : SparkSession =
+L186 SparkSession . clearActiveSession ( )
+L187 SparkSession . clearDefaultSession ( )
+L188 val v345 = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( "n1408" ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "n1153.n1154.n1155" , s655[letters] ) . config ( "spark.sql.catalogImplementation" , "hive" ) . getOrCreate ( )
+L196 SparkSession . clearActiveSession ( )
+L197 SparkSession . clearDefaultSession ( )
+L198 v345
+L201 protected def v821 ( ) : SparkSession =
+L202 SparkSession . clearActiveSession ( )
+L203 SparkSession . clearDefaultSession ( )
+L204 val v345 = SparkSession . builder ( ) . master ( s636[letters] ) . appName ( "n1409" ) . config ( "spark.sql.extensions" , "n1162.n1163.n1164.n1165.n1166.n1167" ) . config ( "spark.sql.catalog.spark_catalog" , "n1162.n1163.n1164.n1165.n1168" ) . config ( "n1153.n1154.n1155" , s655[letters] ) . config ( "spark.sql.catalogImplementation" , "hive" ) . getOrCreate ( )
+L213 SparkSession . clearActiveSession ( )
+L214 SparkSession . clearDefaultSession ( )
+L215 v345

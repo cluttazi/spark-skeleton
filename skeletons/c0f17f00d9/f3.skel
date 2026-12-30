@@ -1,0 +1,21 @@
+language scala
+L21 import org.apache.spark.sql.functions.{col,countDistinct,hash,isnull,max,rand}
+L116 v52 ( sql`DROP n8 IF EXISTS TEMPLATE CASCADE` , s11[letters] )
+L117 v52 ( sql`CREATE n8 IF NOT EXISTS TEMPLATE` , s12[letters] )
+L126 v52 ( sql`SHOW TABLES` , v12 = true )
+L138 v52 ( sql`DROP TABLE IF EXISTS TEMPLATE` , s13[letters] )
+L140 v52 ( sql`CREATE TABLE TEMPLATE USING DELTA LOCATION s14[letters] SELECT * FROM `n9` . `n9`` , s15[letters] , v13 = true )
+L147 val v53 = spark . sql ( sql`SELECT * FROM `n9` . `n9`` ) . count ( )
+L149 val v38 = spark . table ( v54 ) . count ( )
+L150 val v55 = spark . table ( v54 ) . select ( countDistinct ( "n10.n11" ) )
+L155 assert ( v38 == v53 , s16[letters,space,edge] + s17[letters,space] )
+L170 v52 ( sql`DROP TABLE IF EXISTS TEMPLATE` , s13[letters] )
+L172 val v56 = spark . read . format ( "delta" ) . load ( s18[letters] )
+L175 val v57 = v56 . select ( "n10.n11" ) . distinct . sample ( v58 . m29 )
+L182 val v59 = v56 . withColumn ( "n11" , col ( "n10.n11" ) ) . join ( v57 , "n11" )
+L187 val v60 = v59 . filter ( isnull ( col ( "n12" ) ) ) . count
+L189 val v61 = v59 . sample ( v58 . m30 )
+L190 val v62 = v59 . sample ( v58 . m31 ) . withColumn ( "n12" , rand ( ) ) . withColumn ( "n13" , rand ( ) )
+L194 val v63 = v61 . union ( v62 )
+L196 val v64 = v63 . groupBy ( "n12" , "n13" ) . count . filter ( sql`n14 > 1` )
+L198 v63 . write . format ( "delta" ) . saveAsTable ( v65 )

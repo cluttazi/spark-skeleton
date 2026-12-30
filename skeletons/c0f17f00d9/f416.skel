@@ -1,0 +1,29 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.SparkSession
+L25 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L31 import org.apache.spark.sql.types.StructType
+L105 val spark = SparkSession . m348 . m26
+L106 val v4421 = v4422 ( spark , v1881 , v1842 , v745 , v4423 )
+L110 val v4424 = v4425 ( v4421 )
+L114 Some ( v3891 ( v4426 , v4424 ) )
+L135 private def v4422 ( spark : SparkSession , v4427 : v3436 , v1842 : v4428 , v3688~2 : v3688 , v1840~2 : v1840 ) : v3436 =
+L141 val v3766 = spark . sessionState . conf . getConf ( v142 . m1716 )
+L151 val v4429 = if ( v3766 )
+L166 val v4430 = v4429 : + v2872 ( v4431 . m19 , v4431 . m211 ) ( )
+L174 val v4432 = v1842 . m1990 ( v92 = v3688~2 . m76 . m10 , v3767 = v3766 )
+L178 val v4433 = v1840~2 . copy ( v1842 = v4432 , v765 = v4434 ) ( v1840~2 . sparkSession )
+L183 v4427 . copy ( v1558 = v4433 , v1925 = v4430 )
+L186 private def v4425 ( v4421 : v3436 ) : v289~2 =
+L187 val v4435 = v4421 . m1250 . filter ( _ . m19 == v4436 )
+L188 v119 ( v4435 . m33 == 1 , s1480[letters,space] )
+L190 val v4437 = v4435 . head
+L192 v289~2 ( v861 ( v4437 , v251 ( v4424~2 . m1991 ) ) , v4421 )

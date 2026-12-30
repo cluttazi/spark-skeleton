@@ -1,0 +1,6 @@
+language scala
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L42 import org.apache.spark.internal.OTHER
+L43 import org.apache.spark.sql.SparkSession
+L260 def v6777 ( spark : SparkSession , v2 : Map [ String , String ] ) : v4353~2 =
+L265 def v6778 ( spark : SparkSession , v5394 : String ) : v4353~2 =

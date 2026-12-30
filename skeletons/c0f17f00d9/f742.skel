@@ -1,0 +1,17 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.OTHER.command.OTHER
+L23 import org.apache.spark.sql.functions.{col,from_json}
+L31 sql ( sql`CONVERT TO DELTA TEMPLATE TEMPLATE` )
+L34 sql ( sql`CONVERT TO DELTA TEMPLATE TEMPLATE` + sql`PARTITIONED BY ( TEMPLATE )` )
+L47 val v90~2 = v90 . m49 ( spark , v1288 )
+L48 val v783 = v198 . m72 . m82 . DeltaTable . forPath ( v1288 ) . history ( )
+L49 v718 ( spark . read . format ( "delta" ) . load ( v1288 ) , v8282 )
+L53 assert ( v783 . count == 1 )
+L54 val v781 = v90~2 . m52 . m328 . select ( from_json ( col ( "n1341" ) , v90~2 . m52 . m274 ) . as ( "n1341" ) ) . select ( "n1341.*" )
+L57 assert ( v781 . filter ( col ( "n1356" ) . isNotNull ) . count == 0 )
+L66 spark . range ( v1229 = v1659 ) . toDF ( "n1083" ) . withColumn ( "n1140" , col ( "n1083" ) ) . write . partitionBy ( "n1083" ) . mode ( "overwrite" ) . format ( "parquet" ) . saveAsTable ( v478 )
+L69 val v8283 = v2529 . m3314 ( spark )
+L74 val v8284 = v8283 . collect {
+L75 assert ( v8284 . metrics ( "n2250" ) . m724 === v1659 )

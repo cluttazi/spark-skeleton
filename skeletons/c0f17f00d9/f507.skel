@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L24 import org.apache.spark.sql.SparkSession
+L31 override protected def v6491 ( spark : SparkSession , v84 : v85 , v187 : Int ) : Long =
+L39 val v6509 = v3008 . m1432 && spark . conf . get ( v6510 ) . m1038
+L40 val v6511 = v489 . m2004 . m239 ( v122 ) && ! v6509
+L45 if ( v6511 )

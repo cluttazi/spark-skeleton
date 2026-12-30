@@ -1,0 +1,7 @@
+language scala
+L46 import org.apache.spark.sql.OTHER.SparkSession
+L57 * - - v2 spark . m1133 = org . apache . spark . sql . m696 . m1134
+L58 * - - v2 spark . sql . m1135 = v198 . m72 . sql . m1136
+L59 * - - v2 spark . sql . catalog . m1137 = org . apache . spark . sql . m72 . catalog . m1138
+L69 var spark : SparkSession = _
+L183 spark = SparkSession . builder ( ) . remote ( s1205[letters] ) . create ( )

@@ -1,0 +1,26 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.SparkConf
+L23 import org.apache.spark.sql.{AnalysisException,DataFrame,Row}
+L24 import org.apache.spark.sql.internal.OTHER
+L25 import org.apache.spark.sql.types.{IntegerType,StringType,StructField,StructType}
+L36 override protected def v82 : SparkConf = super . m45 . set ( v142 . m1556 . m71 , "true" )
+L39 override protected def v8932 ( v6664 : DataFrame , v1285 : String , v3755 : String , v8933 : String = "n1433" , v7211 : Boolean = false , v1729 : Map [ String , String ] = Map . empty ) : Unit =
+L46 var v317 = v6664 . write . format ( "delta" ) . mode ( v8933 ) . option ( "replaceUsing" , v3755 )
+L51 v317 = v317 . option ( "mergeSchema" , "true" )
+L53 case ( v35 , v36 ) => v317 = v317 . option ( v35 , v36 )
+L54 v317 . insertInto ( s790[letters,quote] )
+L70 Seq ( ( 1 , "n3547" ) , ( INT , "n3548" ) , ( INT , "n3549" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L74 v8932 ( v6664 = Seq ( ( 1 , "n3550" ) , ( INT , "n3551" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L80 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n3550" ) , Row ( INT , "n3548" ) , Row ( INT , "n3549" ) , Row ( INT , "n3551" ) ) )
+L93 Seq ( ( 1 , 0 , "n1120" ) ) . toDF ( "n3552" , "n3553" , "n3484" ) . write . format ( "delta" ) . save ( v91~2 )
+L97 v1927 ( v1604 = v758 [ AnalysisException ] { v8932 ( v6664 = Seq ( ( INT , 1 , "n1112" ) ) . toDF ( "n3553" , "n3552" , "n3484" ) , v1285 = v91~2 , v3755 = "n3552" ) } , v208 = "n3554" , v1731 = Map ( "n3555" -> s2239[letters,quote] ) )
+L114 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n3556" ) . write . format ( "delta" ) . save ( v91~2 )
+L118 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n3557" ) , v1285 = v91~2 , v3755 = "n183" )
+L124 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n1112" ) , Row ( INT , "n1120" ) , Row ( INT , "n1120" ) , Row ( INT , "n1112" ) ) )
+L140 sql ( sql`SELECT DATE s2240[digits] AS n183 , "n1120" AS n1142` + sql`UNION ALL SELECT DATE s2241[digits] , "n3558"` ) . write . format ( "delta" ) . save ( v91~2 )
+L144 v8932 ( v6664 = sql ( sql`SELECT TIMESTAMP s2242[digits,space] AS n183 , "n1112" AS n1142` ) , v1285 = v91~2 , v3755 = "n183" )
+L149 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) , sql ( sql`SELECT DATE s2240[digits] AS n183 , "n1112" AS n1142` + sql`UNION ALL SELECT DATE s2241[digits] , "n3558"` ) )
+L160 Seq ( ( 1 , "n1120" ) , ( INT , "n1120" ) ) . toDF ( "n183" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L164 v8932 ( v6664 = Seq ( ( 1 , "n1112" ) , ( INT , "n1112" ) ) . toDF ( "n183" , "n1142" ) , v1285 = v91~2 , v3755 = "n183" )
+L170 v718 ( spark . read . format ( "delta" ) . load ( v91~2 ) . orderBy ( "n183" ) , Seq ( Row ( 1 , "n1112" ) , Row ( INT , "n1120" ) , Row ( INT , "n1112" ) ) )

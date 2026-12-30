@@ -1,0 +1,24 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.schema.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.{Column,DataFrame,OTHER}
+L28 import org.apache.spark.sql.streaming.OTHER
+L29 import org.apache.spark.sql.streaming.util.OTHER
+L30 import org.apache.spark.sql.types.StructType
+L42 protected def v2504 ( v91~2 : String , v1729 : Map [ String , String ] ) : DataFrame =
+L43 val v1437 = spark . readStream
+L44 case ( v35 , v36 ) => v1437 . option ( v35 , v36 )
+L47 v1437 . table ( s790[letters,quote] )
+L49 v1437 . format ( "delta" ) . load ( v91~2 )
+L179 def v2188 ( v91~2 : v93~2 , v63 : DataFrame ) : v1912 = v1912
+L181 v63 . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 . m135 )
+L187 def v2188 ( v91~2 : v93~2 , v9500 : Map [ String , Column ] ) : v1912 = v1912
+L189 v198 . m72 . m82 . DeltaTable . forPath ( v91~2 . m135 ) . update ( v9500 )
+L195 def v2188 ( v91~2 : v93~2 , v9501 : Column ) : v1912 = v1912
+L197 v198 . m72 . m82 . DeltaTable . forPath ( v91~2 . m135 ) . delete ( v9501 )
+L203 def v2188 ( v91~2 : v93~2 , v9502 : DataFrame , v9503 : Column , v9500 : Map [ String , Column ] ) : v1912 = v1912
+L206 v198 . m72 . m82 . DeltaTable . forPath ( v91~2 . m135 ) . as ( "n1296" ) . merge ( v9502 , v9503 ) . whenMatched ( ) . update ( v9500 ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L220 def v2188 ( v8488 : Seq [ Int ] ) : v1912 = v2179~2

@@ -1,0 +1,37 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.{Dataset,OTHER}
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.functions.expr
+L28 import org.apache.spark.sql.OTHER.OTHER
+L83 protected def v8348 ( v165 : Dataset [ _ ] , v169 : String , v8349 : v8350 ) : Unit =
+L87 val v191 = v165 . count ( )
+L88 val v2284 = v165 . rdd . m2880
+L89 val v8351 = if ( v191 > 0 && v2284 < v191 )
+L90 v191 / v2284
+L99 v165 . withColumn ( "n1387" , expr ( sql`floor ( n183 / TEMPLATE )` ) ) . withColumn ( "n1786~2" , expr ( sql`TEMPLATE - n183` ) ) . write . partitionBy ( v5701 : _ * ) . format ( "delta" ) . saveAsTable ( v169 )
+L111 private def v10769 ( v165 : Dataset [ _ ] , v1601 : String , v8349 : v8350 ) : v8346 =
+L128 v8348 ( v165 , v169 , v8349 )
+L129 val v2185 = spark . sql ( sql`UPDATE TEMPLATE SET n183 = - 1 TEMPLATE` )
+L133 val v90~2 = v90 . m49 ( spark , v719 ( v169 ) )
+L134 v8353 . m3359 ( v90~2 , v90~2 . update ( ) . m65 , v1247 )
+L147 private def v10770 ( v165 : Dataset [ _ ] , v1601 : String , v8356 : Map [ String , Long ] , v8349 : v8350 ) : Unit =
+L153 val v41 = v10769 ( v165 , v1601 , v8349 )
+L156 val v8357 = v41 . m3360 . m285 - - v3753 . m1708 - -
+L158 assert ( v8357 . isEmpty , s3454[letters,space] , s942[] )
+L172 v8353 . m3362 ( v8358 = v8359 , v1247 = v41 . m3360 )
+L182 v8353 . m3363 ( v1247 = v41 . m3360 , v8358 = v8360 )
+L191 val v191 = INT
+L199 v10770 ( v165 = spark . range ( v2063 = 0 , v1229 = v191 , v2279 = 1 , v2284 = v1659 ) , v1601 = v8363 , v8356 = Map ( "n2284" -> 0 , "n2360" -> - 1 , "n2259" -> - 1 , "n1951" -> - 1 , "n2275" -> - 1 , "n2262" -> v1659 , "n2288" -> v5865 ) , v8349 = v8349 )
+L217 v10770 ( v165 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) , v1601 = s1879[digits,space] , v8356 = Map ( "n2284" -> 0 , "n2360" -> 0 , "n2275" -> 0 , "n2262" -> 0 , "n2288" -> 0 , "n2286" -> - 1 , "n2287" -> - 1 , "n2255" -> - 1 ) , v8349 = v8349 )
+L235 v10770 ( v165 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) , v1601 = s1880[digits,letters,space] , v8356 = Map ( "n2284" -> 0 , "n2360" -> 0 , "n2275" -> 0 , "n2262" -> 0 , "n2288" -> 0 , "n2286" -> - 1 , "n2287" -> - 1 , "n2255" -> - 1 ) , v8349 = v8349 )
+L253 v10770 ( v165 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) , v1601 = s1881[digits,letters,space,edge] , v8356 = Map ( "n2284" -> 0 , "n2360" -> 0 , "n2275" -> 0 , "n2262" -> 0 , "n2288" -> 0 , "n2286" -> - 1 , "n2287" -> - 1 , "n2255" -> - 1 ) , v8349 = v8349 )
+L275 v10770 ( v165 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) , v1601 = v8363 , v8356 = Map ( "n2284" -> v5859 , "n2360" -> 1 , "n2275" -> v5861 , "n2262" -> v5833 , "n2288" -> { if ( v8349 . m3364 ) { 1 } else { 0 } } ) , v8349 = v8349 )
+L297 v10770 ( v165 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) , v1601 = s1882[digits,letters,space] , v8356 = Map ( "n2284" -> 0 , "n2360" -> INT , "n2275" -> 1 , "n2262" -> 1 , "n2288" -> { if ( v8349 . m3364 ) { 1 } else { 0 } } ) , v8349 = v8349 )
+L318 val v2284 = INT
+L323 v10770 ( v165 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = v2284 ) , v1601 = s1883[digits,letters,space] , v8356 = Map ( "n2284" -> v5859 , "n2360" -> INT , "n2275" -> { if ( v8349 . m3729 ) { INT } else { v10771 } } , "n2262" -> v5833 , "n2288" -> { if ( v8349 . m3364 ) { if ( v8349 . m3729 ) { INT } else { v10771 } } else { 0 } } ) , v8349 = v8349 )
+L355 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L357 val v88 = spark . sql ( sql`UPDATE n1120 SET n183 = n183 + INT WHERE n183 < INT` ) . schema
+L359 assert ( v88 . forall ( ! _ . m848 ) )

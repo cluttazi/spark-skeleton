@@ -1,0 +1,36 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.SparkException
+L24 import org.apache.spark.sql.Row
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.types.{LongType,MetadataBuilder,StructField,StructType}
+L61 v11079 ( v3154 = "n2150" , v2169 = v165 , v9642 = Seq ( v165 ) , v1405 = INT , v1315 = Seq ( Row ( 1 ) ) , v1718 = ( ) => { v11080 ( v165 , v99 = v99 ) ( 1 v101 INT ) . foreach ( v95 => sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) ) } , v11081 = ( ) => sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 1` ) )
+L85 val v532~2 = v90~2 . update ( )
+L86 assert ( v532~2 . m65 == v11082 , s3697[letters,space] )
+L108 v718 ( spark . read . table ( v907 . m1070 ) , v907 . m3768 )
+L124 assert ( v5216 ( v532~2 ) . m296 , s3698[letters,space] )
+L125 assert ( v11016 ( v532~2 ) == v11083 , s3699[letters,space] )
+L178 spark . sessionState . catalog . createTable ( v446 , v5713 = false )
+L179 val v5 = v90 . m49 ( spark , v446 )
+L181 val v84 = v5 . m50 ( Some ( v446 ) )
+L182 assert ( v84 . m46 == - 1 )
+L190 v84 . m2437 ( v122 )
+L191 val v121~2 = v84 . m360
+L197 assert ( v489 . m432 . m239 ( v84 . m53 ) == v11084 )
+L203 v84 . m1976 ( spark , v1212 , Some ( v121~2 ) , v908 . m630 , Map . empty , Map . empty , v922 = false ) . m3
+L212 assert ( v5 . update ( v445 = Some ( v446 ) ) . m65 == - 1 )
+L217 assert ( v5 . update ( v445 = Some ( v446 ) ) . m65 == - 1 )
+L221 val v532~2 = v5 . update ( v445 = Some ( v446 ) )
+L222 val v815 = v4217 . m3769 ( v532~2 . m649 )
+L224 assert ( v815 . contains ( Map ( v4218 . m1891 -> v11084 ) ) )
+L226 assert ( v815 . isEmpty )
+L228 assert ( v489 . m432 . m239 ( v532~2 . m53 ) == v11084 )
+L230 val v1917 = v5 . m663 ( v365 ) . m462 ( ) . m4
+L231 assert ( v1917 . count ( _ . m47 [ Metadata ] ) == 1 )
+L232 assert ( v1917 . count ( _ == v11085 ) == 1 )
+L233 val v3146 = v1917 . collect {
+L237 assert ( v3146 . m33 == v815 . m33 )
+L254 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF INT` )

@@ -1,0 +1,22 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,Metadata,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L22 import org.apache.spark.sql.util.OTHER.star
+L24 import org.apache.spark.sql.{Column,DataFrame,SparkSession}
+L25 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.OTHER.types.OTHER
+L27 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.types
+L30 import org.apache.spark.sql.types.{DataType,LongType,MetadataBuilder,StructField}
+L87 private [ v691 ] def v4459 ( spark : SparkSession , v121~2 : v121 , v532~2 : v532 , v86 : v110 [ v396~2 ] , v940 : v908 . m429~2 ) : v110 [ v396~2 ] =
+L99 if ( v3261 . m1515 ( spark , v532~2 . m53 ) )
+L302 private [ v691 ] def v4460 ( v63 : DataFrame , v122 : Metadata , v121~2 : v121 , v918 : String ) : Unit =
+L321 v2389 ( v63 . schema ) . foreach {
+L336 private [ v691 ] def v4461 ( v2065 : DataFrame , v532~2 : v693 ) : DataFrame =
+L340 return v2065
+L346 val v4462 = v1811 . m2002 ( v2065 ) . getField ( v4463 )
+L349 v4464 ( v2065 , v4012 , v4462 , v4457 )
+L359 private [ v691 ] def v4464 ( v2065 : DataFrame , v4012 : String , v4462 : Column , v4457 : Boolean ) : DataFrame =
+L364 v2065 . withColumn ( v4012 , v4462 ) . withMetadata ( v4012 , v3790~2 ( v4012 , v4457 ) )

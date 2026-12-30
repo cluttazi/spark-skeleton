@@ -1,0 +1,18 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.OTHER
+L24 import org.apache.spark.sql.Row
+L25 import org.apache.spark.sql.SaveMode
+L26 import org.apache.spark.sql.internal.OTHER
+L27 import org.apache.spark.sql.types.star
+L33 spark . conf . set ( v777 . m3433 . m71 , "true" )
+L220 sql ( sql`CREATE TABLE n1120` + sql`( n18 STRUCT < n3271 : ARRAY < STRUCT < n184 : INT , n84 : INT > > > ) USING n1109~2` )
+L230 v718 ( sql ( sql`SELECT n18 . n3271 [ 0 ] . n184 , n18 . n3271 [ 0 ] . n84 , n18 . n3271 [ 0 ] . n86 FROM n1120` ) , v217 )
+L242 sql ( sql`CREATE TABLE n1120` + sql`( n18 STRUCT < n3271 : ARRAY < STRUCT < n184 : INT , n84 : INT > > > ) USING n1109~2` )
+L246 sql ( sql`SELECT named_struct ( | "n3271" , array ( named_struct ( "n84" , 1 , "n184" , INT ) ) ) AS n18` . m32 ) . write . mode ( "append" ) . insertInto ( "n1120" )
+L253 v718 ( sql ( sql`SELECT n18 . n3271 [ 0 ] . n184 , n18 . n3271 [ 0 ] . n84 FROM n1120` ) , Row ( 1 , INT ) )
+L266 sql ( sql`CREATE TABLE n1120 ( n3271 ARRAY < STRUCT < n184 : INT , n84 : INT > > ) USING DELTA` )
+L272 v718 ( sql ( sql`SELECT n3271 [ 0 ] . n184 , n3271 [ 0 ] . n84 , n3271 [ 0 ] . n86 FROM n1120` ) , Row ( 1 , INT , INT ) )
+L283 sql ( sql`CREATE TABLE n1120` + sql`( n18 STRUCT < n423~2 : MAP < STRING , STRUCT < n184 : INT , n84 : INT > > > ) USING n1109~2` )
+L292 v718 ( sql ( sql`SELECT n18 . n423~2 [ "n1190" ] . n184 , n18 . n423~2 [ "n1190" ] . n84 , n18 . n423~2 [ "n1190" ] . n86 FROM n1120` ) , Row ( 1 , INT , INT ) )
+L393 sql ( sql`INSERT INTO n1120 BY NAME SELECT 1 AS n186 , INT AS n1099 , INT AS n127` )

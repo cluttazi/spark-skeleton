@@ -1,0 +1,8 @@
+language PY
+L23 import delta
+L26 class u103():
+L35   def u102(v1542):
+L38     import m697
+L39     import m879
+L40     for (v1607, v1586) in m879.items():
+L41       v1542.m881(m697.get(v1607), v1586, (s1034[letters,space,percent] % (v1607, v1586.m880)))

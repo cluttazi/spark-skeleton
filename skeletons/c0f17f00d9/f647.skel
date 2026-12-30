@@ -1,0 +1,7 @@
+language scala
+L26 import org.apache.spark.sql.delta.OTHER
+L31 import org.apache.spark.{SparkConf,SparkContext}
+L32 import org.apache.spark.sql.SparkSession
+L37 abstract class v7803 ( v82 : SparkConf , v451 : v149 ) extends v2393
+L41 def this ( sc : SparkContext ) = this ( sc . m1996 , sc . m69 )
+L45 SparkSession . m348 . map ( _ . sessionState . m197 ( ) ) . m18 ( v451 )

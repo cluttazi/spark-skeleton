@@ -1,0 +1,8 @@
+language scala
+L21 import org.apache.spark.sql.delta.{
+L26 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L27 import org.apache.spark.sql.delta.util.OTHER
+L34 import org.apache.spark.{OTHER,SparkEnv,OTHER}
+L35 import org.apache.spark.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.types.StructType
+L37 import org.apache.spark.storage.OTHER

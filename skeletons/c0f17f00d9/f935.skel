@@ -1,0 +1,8 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.implicits.OTHER
+L24 import org.apache.spark.sql.functions.col
+L63 val v1094 = v2951 . m1446 ( spark , v90~2 , v2082 , v365 )
+L64 ( v365 , v1094 . m1920 ( spark , v90~2 , v922 , v2431 ) )
+L74 v2951 . m1446 ( spark , v90~2 , v2082 , v365 ) . m2019 ( spark , v90~2 ) . m18 ( v1918 ( s3519[letters,space] ) ) . where ( col ( "n1078" ) . isNotNull ) . as [ v116 ] . collect ( ) . map ( _ . m2134 ) . m2

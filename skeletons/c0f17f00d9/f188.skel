@@ -1,0 +1,5 @@
+language PY
+L17 import m882
+L21 if not m882():
+L22   import delta
+L24 import m688, m689, m81, m690, m691, m692, m693, m694

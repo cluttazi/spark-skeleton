@@ -1,0 +1,52 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.{Dataset,Row}
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.functions.{col,lit}
+L40 spark . range ( v2063 = v12195 , v1229 = v12195 + v191 ) . toDF ( "n1171" ) . withColumn ( "n4631" , col ( "n1171" ) ) . withColumn ( "n4632" , lit ( v12196 ) ) . write . format ( "delta" ) . saveAsTable ( v169 )
+L48 spark . conf . set ( v489 . m1839 . m226 , v141 = "true" )
+L54 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L60 val v12197 = spark . range ( v1229 = v191 ) . toDF ( "n1171" ) . withColumn ( "n4631" , col ( "n1171" ) ) . withColumn ( "n4632" , lit ( v12196 ) )
+L66 v8373 ( v12197 . withColumn ( "n1657" , lit ( 0 ) ) . repartition ( v2284 = INT ) , Seq ( "n1657" ) )
+L70 v8373 ( v12197 . repartition ( v2284 = INT ) )
+L80 val v10054~2 = sql`MERGE INTO TEMPLATE AS n17 | USING TEMPLATE AS n18 | ON n18 . n1171 = n17 . n1171 | TEMPLATE |` . m32
+L131 sql`( SELECT * , 0 AS PARTITION FROM TEMPLATE )`
+L138 sql ( sql`CREATE n1201 VIEW n4633 AS SELECT * FROM TEMPLATE` )
+L154 v718 ( sql ( sql`SELECT n1171 , n4632 FROM TEMPLATE` ) , v217 )
+L165 val v8622 = spark . conf . getOption ( v489 . m1027 . m226 ) . contains ( "true" )
+L168 if ( v8622 && v12198 . isEmpty )
+L174 val v445 = if ( v2907 . m1542 ( spark , v719~2 ) )
+L177 Some ( spark . sessionState . catalog . m370 ( v719~2 ) )
+L180 val v12199 = v1820 . m3426 ( v90~2 , v2063 = 1 , v1229 = 1 , spark , v445 , v6528 = true ) . select ( "n4631" , "n1171" , "n4632" , "n1117" ) . collect ( )
+L193 val v12200 = spark . read . format ( "delta" ) . option ( "versionAsOf" , 0 ) . table ( v8375 ) . select ( "*" , "n10.n1814" ) . alias ( "n4634" )
+L199 val v12201 = spark . read . format ( "delta" ) . option ( "versionAsOf" , 1 ) . table ( v8375 ) . select ( "*" , "n10.n1814" ) . alias ( "n4635" )
+L207 val v12202 = v12200 . join ( v12201 , v12203 = "n1171" , v6669 = "fullouter" ) . select ( "n4634.n1171" , "n4634.n4631" , "n4634.n4632" , "n4634.n1814" , "n4635.n1171" , "n4635.n4631" , "n4635.n4632" , "n4635.n1814" ) . collect ( )
+L220 v12202 . foreach {
+L224 val v12204 = v12199 . filter ( v139 => v139 . getAs ( "n4631" ) == v12205 )
+L227 assert ( v12204 . m24 === 1 , s4437[letters,space,edge] + s4438[letters,space] )
+L230 assert ( v12204 . head . getAs [ String ] ( "n1117" ) === "n1398" , s4439[letters,space,edge] + s4440[letters,edge] )
+L236 val v12204 = v12199 . filter ( v139 => v139 . getAs ( "n4631" ) == v12206 )
+L239 assert ( v12204 . m24 === 1 , s4441[letters,space,edge] + s4442[letters,space,edge] )
+L242 assert ( v12204 . head . getAs [ String ] ( "n1117" ) === "n1717" , s4443[letters,space] )
+L247 val v12204 = v12199 . filter ( v139 => v139 . getAs ( "n4631" ) == v12206 )
+L252 assert ( v12204 . m24 === INT , s4444[letters,space,edge] + s4445[letters,space] )
+L256 assert ( Seq ( 0 , INT ) . contains ( v12204 . m24 ) , s4444[letters,space,edge] + s4445[letters,space] )
+L276 spark . table ( v8375 ) . select ( "n4631" , v288~2 . m3794 ) . as [ ( Long , Long ) ] . collect ( ) . groupBy ( _ . m3 ) . mapValues {
+L299 val v12207 = spark . read . table ( v8375 ) . select ( "n4631" , v288~2 . m3794 ) . as [ ( Long , Long ) ] . collect ( )
+L304 val ( v12208 , v11718 ) = v12207 . partition {
+L331 val v12207 = spark . read . table ( v8375 ) . select ( "n4631" , "n4632" , v3233 . m3794 ) . as [ ( Long , Long , Long ) ] . collect ( )
+L336 v12207 . foreach {
+L384 v12209 ( s4446[letters,space] ) ( v12198 = Some ( ( ) => { v8373 ( spark . read . table ( v8375 ) . withColumn ( "n4631" , col ( "n4631" ) + v191 ) . withColumn ( "n4632" , lit ( 1 ) ) ) } ) ) ( v2869 = v1172 ( sql`n17 . n4632 = INT` ) ) ( v217 = ( 0 v807 v12195 ) . flatMap ( v136 => Seq ( Row ( v136 , 0 ) , Row ( v136 , 1 ) ) ) ++ ( v12195 v807 v191 ) . flatMap ( v136 => Seq ( Row ( v136 , INT ) , Row ( v136 , INT ) ) ) )
+L396 v12209 ( s4447[letters,space] ) ( v12198 = Some ( ( ) => { v8373 ( spark . read . table ( v8375 ) . withColumn ( "n4631" , col ( "n4631" ) + v191 ) . withColumn ( "n4632" , lit ( 1 ) ) ) } ) ) ( v2869 = v97 ( ) ) ( v217 = ( 0 v807 v12195 ) . flatMap ( v136 => Seq ( Row ( v136 , 0 ) , Row ( v136 , 1 ) ) ) )
+L437 v12209 ( sql`n1112~3 AND n1120 n4636 TO n1439 n1318 TABLE` ) ( v166 = Some ( sql`( SELECT n1171 , n4631 , 1 AS n4632 FROM TEMPLATE )` ) ) ( v2869 = v1172 ( "*" ) ) ( v217 = ( 0 v807 v191 ) . map ( Row ( _ , 1 ) ) )
+L450 v8373 ( spark . table ( v12210 ) . withColumn ( "n4632" , lit ( 0 ) ) . filter ( sql`n1171 % INT = 0` ) . repartition ( v2284 = INT ) )
+L467 v718 ( sql ( sql`SELECT n1171 , n4632 FROM TEMPLATE` ) , ( 0 v807 v12211 ) . map ( v95 => Row ( v12195 + v95 , v95 + 1 ) ) ++ ( v12195 + v12211 + 1 ) . m3918 ( v191 + v12195 , v2279 = INT ) . map ( Row ( _ , 0 ) ) )
+L493 val v8230 = Seq ( ( 0 , 0 , 0 , ( 1 , INT ) ) , ( 1 , 1 , 0 , ( INT , INT ) ) ) . toDF ( "n1171" , "n4631" , "n4632" , "n184" ) . selectExpr ( sql`n1171` , sql`n4631` , sql`n4632` , sql`named_struct ( "n186" , n184 . n1272 , "n127" , n184 . n1098 ) AS n184` )
+L500 v8373 ( v8230 . repartition ( 1 ) )
+L502 val v1400 = Seq ( ( 0 , 0 , 1 , ( INT , INT , INT ) ) ) . toDF ( "n1171" , "n4631" , "n4632" , "n184" ) . selectExpr ( sql`n1171` , sql`n4631` , sql`n4632` , sql`named_struct ( "n186" , n184 . n1272 , "n1099" , n184 . n1098 , "n127" , n184 . n1273 ) AS n184` )
+L512 v1400 . createOrReplaceTempView ( "n1202" )
+L520 v718 ( sql ( sql`SELECT n4631 , n4632 FROM TEMPLATE` ) , Seq ( Row ( 0 , 1 ) , Row ( 1 , 0 ) ) )
+L560 v8157 ( spark , v97 = true , v1172 = true , v2180 = true )

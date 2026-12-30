@@ -1,0 +1,25 @@
+language scala
+L25 import org.apache.spark.sql.delta.catalog.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.SparkException
+L30 import org.apache.spark.sql.SparkSession
+L31 import org.apache.spark.sql.OTHER.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L33 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.catalog.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L37 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L38 import org.apache.spark.sql.types.{IntegerType,LongType,StringType,TimestampType}
+L39 import org.apache.spark.sql.util.OTHER
+L91 protected def v237 ( spark : SparkSession , v1000 : v855 ) : v1883
+L116 val v3836 = org . apache . spark . sql . m609 . m1731 . m1732 ( v2874 ) . m359 . head
+L118 v3836 . eval ( ) . m10
+L151 def v3837 ( spark : SparkSession ) : v3838 = v3838 ( v237 ( spark , v3839 . head ) , v3840 )
+L164 override protected def v237 ( spark : SparkSession , v1000 : v855 ) : v1883 =
+L166 val v657~2 = spark . sessionState . m1152 . m1379 ( v3841 )
+L167 v3407 ( v657~2 , v3842 , v3438 = false )
+L180 override protected def v237 ( spark : SparkSession , v1000 : v855 ) : v1883 =
+L204 val v3843 = v1725 . m1212 . map ( _ . m304 . m10 ) . m18 ( "n2091" )
+L205 throw v1155 . m1378 ( v3840 , v3843 )

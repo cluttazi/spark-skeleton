@@ -1,0 +1,12 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.schema.OTHER
+L21 import org.apache.spark.sql.delta.util.OTHER
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.OTHER.expressions.OTHER
+L25 import org.apache.spark.sql.types.StructType
+L61 def v2188 ( v345 : SparkSession , v3888 : String ) : v6775 =
+L62 val v1591 = v345 . sessionState . m1152 . m1336 ( v3888 )
+L63 v6775 ( v1591 )
+L73 def v6776 ( v88 : StructType , spark : SparkSession ) : Seq [ v3221 ] =
+L84 v6775 ( spark , v3888 )

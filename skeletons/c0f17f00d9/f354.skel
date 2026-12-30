@@ -1,0 +1,204 @@
+language scala
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.star
+L32 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L33 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.storage.OTHER
+L38 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L40 import org.apache.spark.sql.delta.util.OTHER.star
+L41 import org.apache.spark.sql.delta.util.OTHER
+L42 import org.apache.spark.sql.util.OTHER.star
+L48 import org.apache.spark.TaskContext
+L49 import org.apache.spark.internal.OTHER
+L50 import org.apache.spark.paths.OTHER
+L51 import org.apache.spark.sql.{Column,DataFrame,Dataset,Row,SparkSession}
+L52 import org.apache.spark.sql.OTHER.OTHER
+L53 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L54 import org.apache.spark.sql.OTHER.catalog.OTHER
+L55 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L56 import org.apache.spark.sql.delta.expressions.OTHER
+L57 import org.apache.spark.sql.delta.schema.OTHER
+L58 import org.apache.spark.sql.delta.OTHER.OTHER
+L59 import org.apache.spark.sql.OTHER.OTHER
+L60 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L61 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L62 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L63 import org.apache.spark.sql.functions.{coalesce,col,struct,when}
+L64 import org.apache.spark.sql.internal.OTHER
+L65 import org.apache.spark.sql.types.StructType
+L66 import org.apache.spark.util.{LongAccumulator,OTHER,OTHER,OTHER}
+L77 case class v2993 ( v365 : Long , v1014 : v2993 . m1417 , v2994 : Option [ String ] = None , v2995 : Option [ Int ] = None , v2952 : Option [ Long ] = None ) extends v2996 [ v2993 ]
+L88 v119 ( Set ( v1014~2 . m1418 , v1014~2 . m1419 ) . contains ( v1014 ) == v2995 . m296 , s1416[letters,space,edge] + s1417[letters,space] )
+L113 val v2997 = v2998 . filter ( v2999 => v2993 ( v2999 ) == this )
+L117 val v3000 = v2997 . flatMap ( _ . m1420 ) . m18 {
+L122 val v2953 = v3000 . m1421 . m18 {
+L127 new v2945 ( v90~2 , v2953 , v3000 . m1402 )
+L136 v3001 ( v365 , v278~2 , v613 , v451 , v90~2 . m1006 , v90~2 . m60 , v2997 )
+L145 v3002 ( v365 , v278~2 , v613 , v2997 )
+L149 v3003 ( v3004 , v2997 )
+L185 v3005 ( v613 , v365 , v2995 . m26 ) . m156
+L212 ( v365 , v1014 , v2995 , v2994 ) v2250
+L213 ( v1936 . m65 , v1936 . m1417~2 , v1936 . m1422 , v1936 . m1423 )
+L245 def v2188 ( v91~2 : v91 ) : v2993 =
+L252 v2993 ( v365 = v36 . m317 , v1014 = v1014~2 . m1424 , v2995 = None , v2994 = Some ( v91~2 . m66 ) )
+L258 v2993 ( v36 . m317 , v1014~2 . m1425 , v2995 = None )
+L260 v2993 ( v36 . m317 , v1014~2 . m1418 , v2995 = Some ( v1086 . m35 ) )
+L266 def v2188 ( v365 : Long ) : v2993 =
+L267 v2993 ( v365 , v1014~2 . m1425 , v2995 = None )
+L270 def v2188 ( v122 : v2997~2 ) : v2993 =
+L271 v2993 ( v365 = v122 . m65 , v1014 = v122 . m1426 ( ) , v2994 = v122 . m1427 . map ( _ . m76 ) , v2995 = v122 . m1428 , v2952 = v122 . m1420 . map ( _ . m1402 ) )
+L279 def v2188 ( v2951~2 : v3006 ) : v2993 =
+L280 v2993 ( v365 = v2951~2 . m65 , v1014 = v1014~2 . m1419 , v2994 = None , v2995 = Some ( v1143 . m1429 ( v2951~2 . m1430 ) ) , v2952 = Some ( v2951~2 . m1402 ) )
+L292 v2993 ( v365 , v1014~2 . m1431 , v2995 = None )
+L333 val v3007 = v3008 . m1432 || spark . sessionState . conf . getConf ( v142 . m1433 )
+L335 if ( v3007 ) throw v14
+L393 val v2997 = v3009 ( v3010 , v445 )
+L394 v3011 ( v3010 . m194 , v2997 , v2997~2 . m1434 ( spark ) )
+L403 val v2997 = v2979 . m1435 ( v2952 , v3012 . m1436 , v3012 . m1421 , v3012 . m1437 )
+L408 v3011 ( this , v2997 , v2997~2 . m1434 ( spark ) )
+L415 protected def v3013 ( v2997 : Option [ v2997~2 ] , v3014 : Option [ v2959~2 ] )
+L419 val v3015 = v2997 . filter ( _ . m1420 . m296 ) . map ( v2993 . m1438 )
+L423 case v3016 : v3006 => v2993 . m1438 ( v3016 )
+L429 v3015 . m1439 ( v73 => v3017 . exists ( _ . m65 == v73 . m65 ) ) . m2 ++ v3017
+L442 v3018 && spark . conf . get ( v142 . m1440 )
+L455 v3019 . m1441 . m1324 ( spark )
+L537 case ( v2951~2 : v3006 , v3020 ) if
+L538 v2951~2 . m1402 > v3021 . m65 =>
+L557 assert ( v2951~2 . m65 <= v3021 . m65 )
+L561 assert ( v2951~2 . m65 >= v3022 . m1436 )
+L565 case ( v2951~2 : v3006 , Some ( v3022 ) ) =>
+L566 if ( v2951~2 . m1442 == v3022 )
+L569 else if ( v2951~2 . m65 <= v3022 . m1436 )
+L587 v3023 . m1443 ( v3024 = v3025 . m1444 , v2831 = s1418[letters,space,edge] + s1419[letters,space,edge] + s1420[letters,space,edge] + s1421[letters] , v90~2 = this , v63 = v3026 ++ Map ( "n1965" -> v2951~2 . m1402 ) )
+L599 case ( v2951~2 : v3006 , None ) =>
+L600 v3023 . m1443 ( v3024 = v3025 . m1445 , v2831 = s1422[letters,space,edge] + s1423[letters,space,edge] + s1424[letters,space,quote] , v90~2 = this , v63 = v3026 ++ Map ( "n1965" -> v2951~2 . m1402 ) )
+L663 val v2951~2 = v2951 . m1446 ( spark , this , v2082 , v2952 )
+L665 val v2997 = v2979 . m1435 ( v2952 , v3027 , v2082 , v2951~2 . m1437 )
+L667 Some ( v2997 ) -> Some ( v2951~2 )
+L803 protected [ v691 ] def v3011 ( v90~2 : v90 , v2997 : v2997~2 , v3028 : Boolean ) : Unit =
+L808 val v3029 = spark . sessionState . conf . getConf ( v142 . m1447 )
+L810 val v3030 = v2997
+L811 val v984 = v2997~2 . m1448 ( spark , v3030 , v3028 , v3029 )
+L816 v3031 . write ( v3032 , v110 ( v984 ) , v2677 = true , v3033 ( ) )
+L824 v2979 . m1449 ( spark , this , v3010 , v445 )
+L852 val v2397 = v2997~2 . m1434 ( spark )
+L853 v2997~2 . m1450 ( v3034 . head , v2397 )
+L889 v2997~2 ( v365 = v3035 . m65 , v1250 = - 1 , v2909 = v3035 . m1422 , v3036 = None , v3037 = None , v2970 = None )
+L905 val v3038 = v2993 ( v365 , v2993 . m1417 . m1425 , v2995 = None )
+L906 v3039 ( Some ( v3038 ) )
+L973 val v3040 = spark . conf . get ( v142 . m1451 )
+L989 case v3041 ( v93 , v365 ) if v3040 =>
+L992 case v3042 ( v93 , v132 , _ ) if v3040 =>
+L1056 val v3043 = v3044 . filter ( _ <= v3045 ) . groupBy ( v2711 ) . filter {
+L1062 assert ( v3046 . m1422 . m23 , s1425[letters,space] )
+L1063 v3047 . m24 == v3046 . m1422 . m26
+L1072 if ( v3043 . isEmpty ) None else Some ( v3043 . m339 . m1452 )
+L1115 def v3048 ( spark : SparkSession , v532~2 : v693 ) : Option [ v3049 . m1417 ] =
+L1121 val v3050 = spark . conf . getOption ( v142 . m70 . m71 )
+L1126 v3050 match
+L1140 private [ v691 ] def v3051 ( spark : SparkSession , v88 : StructType ) : Option [ StructType ] =
+L1143 val v3052 = spark . sessionState . conf . getConf ( v142 . m1453 )
+L1145 Some ( v88 ) . filter ( v4 => v113 . toJson ( v4 ) . m24 <= v3052 )
+L1181 private [ v691 ] def v3053 ( spark : SparkSession , v90~2 : v90 , v532~2 : v532 , v445 : Option [ v446~2 ] ) : v2997~2 = v3054 ( "n1109~3" , "n1966.n1967" )
+L1188 if ( spark . conf . get ( v142 . m660 ) )
+L1193 val v3055 = v532 . m1454 ( spark , v532~2 )
+L1194 val v3056 = v532 . m1455 ( spark , v532~2 )
+L1196 if ( v3055 && ! v3056 )
+L1209 val v3057 = v3048 ( spark , v532~2 )
+L1210 val v3058 = v3057 . m23
+L1211 if ( ! v3058 )
+L1234 val v3059 = spark . sparkContext . longAccumulator ( "n1968" )
+L1235 val v3060 = spark . sparkContext . longAccumulator ( "n1969" )
+L1237 val v3061 = spark . sessionState . conf
+L1238 val v3062 = v3061 . getConf ( v142 . m1456 ) . m562 ( if ( v3058 ) Some ( INT ) else None )
+L1242 val v2995 = v3062 . map {
+L1243 math . ceil ( ( v532~2 . m430 + v532~2 . m1457 ) . m1458 / v3063 ) . m317 . max ( 1 )
+L1245 val v3064 = ! v3058 && v2995 > 1
+L1249 val v3065 = v532~2 . m1278 . repartition ( v2995 , coalesce ( col ( "n1078.n1131" ) , col ( "n1338.n1131" ) ) ) . map {
+L1253 v3060 . add ( 1 )
+L1258 if ( v3058 )
+L1262 v3065 . select ( "n1078" , "n1338" ) . withColumn ( "n1338" , col ( "n1338" ) . dropFields ( v3066 : _ * ) ) . where ( sql`n1078 IS NOT NULL OR n1338 IS NOT NULL` )
+L1272 v3065 . drop ( "n1970" , "n1971" , "n1963" , "n1964" , "n1504" ) . withColumn ( "n1338" , col ( "n1338" ) . dropFields ( v3066 : _ * ) )
+L1280 val v3067 = v3068 ( v1957 , v532~2 )
+L1281 val v88 = v3067 . schema . m1459
+L1283 val ( v3069 , v3070 ) =
+L1288 ( v1014 . m1460 ( spark , v3071 , Map . empty ++ v2827 , v88 ) , new v3072 ( v3071 . m643 ) )
+L1297 val v2920 = v3067 . queryExecution
+L1298 def v3073 ( ) : Array [ v517 ] = v2920 . m1237 . execute ( ) . mapPartitions {
+L1302 val v3074 = Option ( TaskContext . get ( ) ) . map ( _ . numPartitions ( ) ) . m18 ( v2995 )
+L1305 val ( v3075 , v2980 ) = v2979 . m1461 ( v3070 . m724 , v3076 . m155 , v365 , v3074 , v402 , v2981 , v3058 )
+L1313 val v3077 = v3078 ( v2 = v3070 . m724 , v3069 = v3069 , v88 = v88 , v3075 = v3075 , v2980 = v2980 , v2981 = v2981 , v402 = v402 , v3079 = v3074 , v138 = v1211 , v3080 = Some ( v3059 ) , v3081 = true )
+L1325 v110 ( v3077 )
+L1328 val v3082 = v2922 . m1392 ( v2920 , Some ( s1426[letters,space] ) )
+L1329 v3073 ( )
+L1332 if ( v3060 . m724 != v532~2 . m430 )
+L1336 val v3083 = v3082 . map ( _ . m24 ) . m27
+L1337 var v3084 = v3083
+L1338 var v3085 : Long = v3059 . m724
+L1339 var v3086 : Option [ StructType ] = v2979 . m1462 ( spark , v88 )
+L1342 val v3049~2 = if ( v3058 )
+L1349 val ( v3087 , v3088 , v3049~2 , v2970 ) = v2979 . m1463 ( v3057 . m26 , v3082 , spark , v88 , v532~2 , v90~2 , v3085 , v3083 , v451 , v2981 )
+L1362 v3084 + = v3087 . m1464
+L1363 v3085 + = v3088 . m33
+L1364 v3086 = v2970
+L1366 Some ( v3049~2 )
+L1371 if ( ! v3058 && v3059 . m724 == 0 )
+L1377 val v3089 = if ( v3064 ) Some ( v2995 ) else None
+L1379 v2997~2 ( v365 = v532~2 . m65 , v1250 = v3085 , v2909 = v3089 , v3036 = Some ( v3084 ) , v3037 = Some ( v532~2 . m430 ) , v3049~2 = v3049~2 , v2970 = v3086 )
+L1395 def v3090 ( v2 : v149 , v613 : v91 , v365 : Long , v2995 : Int , v1536 : Int , v2981 : Boolean , v3058 : Boolean ) : ( v91 , v91 ) =
+L1403 def v3090 ( v91~2 : v91 ) : v91 =
+L1413 val v3091 : v91 = if ( v3058 )
+L1414 v3092 ( v613 , v365 , v2995 , v1536 + 1 )
+L1416 if ( v2995 > 1 )
+L1417 assert ( v1536 < v2995 , s1427[letters,space] )
+L1418 v3005 ( v613 , v365 , v2995 ) ( v1536 )
+L1424 v3090 ( v3091 ) -> v3091
+L1452 protected [ v691 ] def v3093 ( v3094 : v3049 . m1417 , v3095 : Array [ v517 ] , spark : SparkSession , v3096 : StructType , v532~2 : v532 , v90~2 : v90 , v3097 : Long , v3083 : Long , v451 : v149 , v2981 : Boolean ) : ( v278 , Seq [ v396~2 ] , v3098 , Option [ StructType ] ) =
+L1466 val v3099 = v2979 . m1462 ( spark , v3096 )
+L1468 val v2967~2 = v2967 ( v365 = v532~2 . m65 , v3100 = v3097 , v3101 = v3083 , v3037 = v532~2 . m430 , v3099 = v3099 )
+L1476 val v3102 = ( v2967~2 + : v3103 ) ++ v532~2 . m1465
+L1478 val ( v3104 , v3086 ) = if ( v3094 == v3049 . m1417 . m608~2 )
+L1485 v90~2 . m60 . write ( v3104 , v3102 . map ( _ . m608 ) . m350 , v2677 = ! v3105 , v451 = v451 )
+L1493 val v345 = spark
+L1497 val v3106 = v3102 . map ( _ . m62 ) . toDF ( )
+L1499 val v3107 = v3108 ( spark , v3106 , v3104 , v451 , v2981 )
+L1501 ( v3104 , Some ( v3107 ) )
+L1510 val v3109 = v3098 ( v278~2 = v3087 , v3110 = Some ( ( v532~2 . m1465 : + v2967~2 ) . map ( _ . m62 ) ) , v2955 = Some ( v3103 ) )
+L1515 ( v3087 , v3102 , v3111 ( v3109 , spark ) , v3086 )
+L1531 def v3108 ( spark : SparkSession , v2240 : Dataset [ Row ] , v2980 : v91 , v451 : v149 , v2981 : Boolean ) : StructType =
+L1537 val v9 = v2240 . select ( "n1509" , "n1078" , "n1338" , "n1249~2" , "n1508" , "n1608" , "n1963" , "n1964" )
+L1540 v3112 ( spark , v9 , v2980 , v451 , v2981 )
+L1575 def v3112 ( spark : SparkSession , v9 : DataFrame , v2980 : v91 , v451 : v149 , v2981 : Boolean , v3113 : Option [ StructType ] = None , v1014 : v3114 = new v3114 ( ) ) : StructType = v3054 ( "n1966" , "n1972" )
+L1585 val v88 = v3113 . m18 ( v9 . schema . m1459 )
+L1587 val v3069 = v1014 . m1460 ( spark , v3071 , Map . empty , v88 )
+L1591 v9 . repartition ( 1 ) . queryExecution . m1237 . execute ( ) . mapPartitions {
+L1596 val v3074 = Option ( TaskContext . get ( ) ) . map ( _ . numPartitions ( ) ) . m18 ( 1 )
+L1597 v119 ( v3074 == 1 , s1428[digits,letters,space] )
+L1608 val v3077 = v3078 ( v2 = v3070 . m724 , v3069 = v3069 , v88 = v88 , v3075 = v3075 , v2980 = v2980 , v2981 = v2981 , v402 = v402 , v3079 = 1 , v138 = v1211 )
+L1618 v110 ( v3077 )
+L1620 v88
+L1645 private [ v691 ] def v3078 ( v2 : v149 , v3069 : v3115 , v88 : StructType , v3075 : v91 , v2980 : v91 , v2981 : Boolean , v402 : Int , v3079 : Int , v138 : v110 [ v2446 ] , v3080 : Option [ LongAccumulator ] = None , v3081 : Boolean = false ) : v517 =
+L1668 v3116 = Some ( v3069 . m148 ( v3075 . m10 , v88 , v3117 ) )
+L1715 def v3111 ( v3098~2 : v3098 , spark : SparkSession ) : v3098 =
+L1718 val v3118 = spark . sessionState . conf . getConf ( v142 . m1466 )
+L1720 val v3119 = spark . sessionState . conf . getConf ( v142 . m1467 )
+L1722 v3098~2 . copy ( v2955 = v3098~2 . m1468 . filter ( _ . m33 <= v3119 ) , v3110 = v3098~2 . m1465 . filter ( _ . m33 <= v3118 ) )
+L1783 private [ v691 ] def v3068 ( v3120 : DataFrame , v532~2 : v532 ) : DataFrame =
+L1785 val v3061 = v3120 . sparkSession . sessionState . conf
+L1791 val v3121 = v3122 ( v3061 , v532~2 )
+L1792 if ( v3121 )
+L1800 val v3123 = v3120 . withColumn ( "n1078" , when ( col ( "n1078" ) . isNotNull , struct ( Seq ( col ( "n1078.n1131" ) , col ( "n1078.n1477" ) , col ( "n1078.n1474" ) , col ( "n1078.n1644" ) , col ( "n1078.n1973" ) , col ( "n1078.n1429" ) , col ( "n1078.n1475" ) , col ( "n1078.n1478" ) , col ( "n1078.n1479" ) , col ( "n1078.n1974" ) ) ++ v3124 : _ * ) ) )
+L1815 if ( v3061 . getConf ( v142 . m1469 ) )
+L1816 v3125 ( v3123 , "n1338" , "n1975" )
+L1818 v3123
+L1825 private def v3125 ( v9 : DataFrame , v1187~2 : String , v800 : String ) : DataFrame =
+L1826 val v228~2 = v9 . schema ( v1187~2 ) . m211 . m212 [ StructType ]
+L1827 if ( ! v228~2 . fieldNames . contains ( v800 ) )
+L1828 v9
+L1830 val v3126 = v228~2 . fieldNames . m341 . m1439 ( _ == v800 ) . map ( v1000 => col ( s1429[letters] ) ) . m2
+L1834 v9 . withColumn ( v1187~2 , when ( col ( v1187~2 ) . isNotNull , struct ( v3126 : _ * ) ) )
+L1877 import org.apache.spark.sql.functions.from_json

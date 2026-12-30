@@ -1,0 +1,10 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.Dataset
+L26 import org.apache.spark.sql.functions.sum
+L27 import org.apache.spark.sql.types.StructType
+L46 def v1659 : Long
+L65 def v505 : Dataset [ v498 ]
+L68 def v6656 : v110 [ v498 ] = v505 . toLocalIterator ( ) . m168
+L71 def v1659 : Long = v505 . count ( )
+L75 v505 . select ( "n2386.*" ) . select ( sum ( "n1224" ) ) . collect ( ) . head . getLong ( 0 )

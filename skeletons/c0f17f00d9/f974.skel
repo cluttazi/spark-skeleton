@@ -1,0 +1,70 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.schema.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.{OTHER,Row}
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.functions.col
+L28 import org.apache.spark.sql.OTHER.OTHER
+L45 val v90~2 = v90 . m49 ( spark , v719 ( v169 ) )
+L46 v90~2 . m2671 {
+L61 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT , n4494 STRING , n4495 INT ) | USING TEMPLATE` . m32 )
+L63 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , NULL , 1 ) , ( INT , s4144[letters] , INT ) , ( INT , NULL , NULL )` )
+L64 val v90~2 = v90 . m49 ( spark , v719 ( v1694 ) )
+L65 val v9999 = v90~2 . update ( ) . m65
+L66 sql ( sql`UPDATE TEMPLATE SET n4494 = concat ( "n1567" , n183 , s4145[letters] ) WHERE n4494 IS NULL` )
+L67 sql ( sql`UPDATE TEMPLATE SET n4495 = 0 WHERE n4495 IS NULL` )
+L70 val v11616 = v90~2 . update ( ) . m65
+L72 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT NOT NULL , n1104 STRING NOT NULL ) | USING TEMPLATE` . m32 )
+L74 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" ) , ( INT , "n1099" ) , ( INT , "n127" )` )
+L77 val v2703 = Seq ( sql`SELECT n183 , n4494 , n1117 FROM TEMPLATE` , sql`SELECT n183 , n1117 FROM TEMPLATE WHERE n4494 IS NULL` , sql`SELECT count ( * ) FROM TEMPLATE WHERE n4494 IS NULL AND n1117 = "n1717"` , sql`SELECT exists ( SELECT 1 FROM TEMPLATE WHERE n4495 IS NULL )` , sql`SELECT count ( * ) FROM TEMPLATE WHERE isnull ( n4494 ) OR isnull ( n4495 )` , sql`SELECT count ( n4494 ) FROM TEMPLATE` , sql`SELECT ( SELECT count ( * ) FROM TEMPLATE WHERE n4494 IS NULL )` , sql`SELECT * FROM TEMPLATE WHERE n183 in ( SELECT n183 FROM TEMPLATE WHERE n4494 IS NULL )` , sql`SELECT * FROM TEMPLATE n1603 WHERE EXISTS | ( SELECT 1 FROM TEMPLATE n127 WHERE n127 . n183 = n1603 . n183 AND n127 . n4494 IS NULL )` . m32 , sql`SELECT * FROM TEMPLATE n1603 JOIN TEMPLATE n127 ON n1603 . n183 = n127 . n183 WHERE n127 . n4494 IS NULL` , sql`SELECT * FROM TEMPLATE n1603 LEFT JOIN TEMPLATE n127 | ON n1603 . n183 = n127 . n183 AND n127 . n4494 IS NULL` . m32 , sql`SELECT * FROM TEMPLATE n1603 JOIN TEMPLATE n127 ON n1603 . n183 = n127 . n183 | WHERE n127 . n4494 IS NULL OR n1603 . n1104 IS NULL` . m32 , sql`SELECT * FROM TEMPLATE n1603 JOIN TEMPLATE n127 | ON n1603 . n183 = n127 . n183 and ( n127 . n4494 IS NULL OR n1603 . n1104 IS NULL )` . m32 , sql`SELECT * FROM TEMPLATE n1603 LEFT JOIN TEMPLATE n127 | ON n1603 . n183 = n127 . n183 and ( n127 . n4494 IS NULL OR n1603 . n1104 IS NULL )` . m32 )
+L107 val v1667 = spark . read . format ( v2696 ) . option ( v1818 . m3848 , "true" ) . option ( v1818 . m2396 , v9999 ) . table ( v1694 )
+L112 v1667 . filter ( col ( "n4494" ) . isNull ) . collect ( )
+L117 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , s4146[letters] , INT )` )
+L119 v718 ( sql ( sql`SELECT n183 , n4494 , n4495 FROM TEMPLATE` ) , Row ( INT , s4146[letters] , INT ) )
+L120 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE WHERE n4494 IS NULL` ) , Row ( 0 ) )
+L130 sql ( sql`CREATE TABLE TEMPLATE | ( n183 INT NOT NULL , n4494 STRING , n4496 STRUCT < n4494 : STRING > NOT NULL ) | USING TEMPLATE` . m32 )
+L133 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , NULL , named_struct ( "n4494" , NULL ) )` )
+L134 val v90~2 = v90 . m49 ( spark , v719 ( v1694 ) )
+L135 val v132 = v90~2 . update ( ) . m65
+L136 sql ( sql`UPDATE TEMPLATE SET n4494 = s4147[letters] , n4496 . n4494 = s4147[letters]` )
+L139 val v444 = v90~2 . update ( ) . m65
+L140 val v1667 = sql ( sql`SELECT * FROM n1824 ( s14[letters] , TEMPLATE , TEMPLATE )` )
+L144 v1667 . collect ( )
+L150 val v11617 = v1667 . filter ( col ( v1187~2 ) . isNull )
+L151 v718 ( v11617 , Seq . empty [ Row ] )
+L157 sql ( sql`SELECT * FROM n1824 ( s14[letters] , TEMPLATE , TEMPLATE ) | WHERE TEMPLATE IS NULL` . m32 ) . collect ( )
+L172 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT NOT NULL , n4494 STRING NOT NULL ) | USING TEMPLATE` . m32 )
+L174 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , s4147[letters] )` )
+L175 val v90~2 = v90 . m49 ( spark , v719 ( v1694 ) )
+L176 val v132 = v90~2 . update ( ) . m65
+L177 sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN n4494 DROP NOT NULL` )
+L178 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , NULL )` )
+L179 sql ( sql`UPDATE TEMPLATE SET n4494 = s4144[letters] WHERE n4494 IS NULL` )
+L181 val v444 = v90~2 . update ( ) . m65
+L185 sql ( sql`SELECT * FROM TEMPLATE` ) . collect ( )
+L194 v718 ( sql ( sql`SELECT n183 FROM TEMPLATE WHERE n4494 IS NULL` ) , Seq . empty [ Row ] )
+L208 sql ( sql`CREATE TABLE TEMPLATE | ( n183 INT NOT NULL , n4494 STRING , | n4496 STRUCT < n4494 : STRING > NOT NULL ) USING TEMPLATE | TBLPROPERTIES ( | s14[letters] = s14[letters] | )` . m32 )
+L214 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , NULL , named_struct ( "n4494" , NULL ) )` )
+L215 val v90~2 = v90 . m49 ( spark , v719 ( v1694 ) )
+L216 val v132 = v90~2 . update ( ) . m65
+L217 sql ( sql`UPDATE TEMPLATE SET n4494 = s4147[letters] , n4496 . n4494 = s4147[letters]` )
+L218 val v11618 = v90~2 . update ( ) . m65
+L220 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n4494 TO TEMPLATE` )
+L221 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n4496 TO TEMPLATE` )
+L225 val v444 = v90~2 . update ( ) . m65
+L228 val v1667 = sql ( sql`SELECT * FROM TEMPLATE` )
+L231 v1667 . filter ( col ( v1187~2 ) . isNull ) . collect ( )
+L238 v718 ( sql ( sql`SELECT n183 FROM TEMPLATE WHERE n4496 . n4494 IS NULL` ) , Seq ( Row ( 1 ) , Row ( 1 ) ) )
+L254 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT NOT NULL , n4494 STRING NOT NULL ) | USING TEMPLATE | TBLPROPERTIES ( | s14[letters] = "false" | )` . m32 )
+L259 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , s4147[letters] )` )
+L260 val v90~2 = v90 . m49 ( spark , v719 ( v1694 ) )
+L261 val v132 = v90~2 . update ( ) . m65
+L263 sql ( sql`UPDATE TEMPLATE SET n4494 = s4144[letters]` )
+L265 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , s4144[letters] )` )
+L267 val v444 = v90~2 . update ( ) . m65
+L271 val v8283 = v2529 . m1248 ( spark )
+L274 v8283 . exists ( _ . m3587 . exists ( _ . m47 [ v11619 ] ) )
+L277 val v11620 = sql`SELECT n183 , n1117 FROM n1824 ( s14[letters] , TEMPLATE , TEMPLATE )`

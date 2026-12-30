@@ -1,0 +1,15 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.SparkException
+L25 import org.apache.spark.sql.types.{ArrayType,LongType,MetadataBuilder,StructField,StructType}
+L81 val v11237 = v540 . m3571 ( v604 = Metadata ( v136 = s3799[letters] , v87 = new StructType ( ) . add ( "n183" , LongType ) . m608 , v149~2 = Map ( v489 . m245 . m71 -> "n183" ) ) , v3451 = Metadata ( ) , v3474 = false , v3473 = false )
+L92 val v11238 = v11237 . copy ( v149~2 = v11237 . m1193 + ( v489 . m432 . m71 -> s690[digits] ) )
+L94 val ( v11239 , v5744 ) = v4217 . m1890 ( Set ( "n1429" , "n1974" ) , v3146 , v11238 )
+L101 assert ( v5744 . schema == v11237 . schema )
+L103 assert ( v489 . m432 . m239 ( v11238 ) == INT )
+L125 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMNS ( n4252 BIGINT )` )
+L128 sql ( sql`ALTER TABLE TEMPLATE DROP n1196 n4252` )
+L137 v10875 ( sql`n3108 n3241 n1439 n1429 n4321 n2995 n1507 , REPLACE AND n3504~2` , "n4322" , v4543 = Seq ( v142 . m3740 . m71 -> "true" ) , v4118 = v4115 ) ( v1718 = v165 => { val v90~2 = v10886 ( v165 ) val v8048 = v90~2 . update ( ) val v11240 = v4217 . m3769 ( v8048 . m649 ) . flatMap ( _ . get ( "n1429" ) ) assert ( v11240 . m296 , s3800[letters,space] ) val v136 = v11240 . m26 assert ( v136 == v540 . m3392 ( v8048 . m53 . schema ) + 1 ) assert ( v489 . m432 . m239 ( v8048 . m53 ) == v136 ) sql ( sql`REPLACE TABLE TEMPLATE ( n3333 LONG ) USING TEMPLATE` ) val v11241 = v90~2 . update ( ) . m53 assert ( v4217 . m3769 ( v90~2 . update ( ) . m649 ) . flatMap ( _ . get ( "n1429" ) ) . contains ( v136 ) ) assert ( v540 . m394 ( v11241 . schema ( sql`n3333` ) ) > v136 ) sql ( sql`ALTER TABLE TEMPLATE ADD COLUMNS ( n4252 LONG )` ) assert ( v540 . m394 ( v90~2 . update ( ) . m53 . schema ( sql`n4252` ) ) > v136 ) sql ( sql`ALTER TABLE TEMPLATE DROP n1196 n4252` ) assert ( v4217 . m3769 ( v90~2 . update ( ) . m649 ) . flatMap ( _ . get ( "n1429" ) ) . contains ( v136 ) ) val v8837 = v90~2 . update ( ) . m53 Seq ( 1 ) . toDF ( "n4323" ) . write . format ( v8723 ) . mode ( "overwrite" ) . option ( "overwriteSchema" , "true" ) . saveAsTable ( v165 ) val v1682 = v90~2 . update ( ) . m53 assert ( v4217 . m3769 ( v90~2 . update ( ) . m649 ) . flatMap ( _ . get ( "n1429" ) ) . contains ( v136 ) ) assert ( v540 . m394 ( v1682 . schema ( sql`n4323` ) ) > v136 ) assert ( v489 . m432 . m239 ( v1682 ) >= v489 . m432 . m239 ( v8837 ) ) } , v10881 = Some ( v165 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) )

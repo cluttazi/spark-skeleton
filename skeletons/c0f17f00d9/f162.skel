@@ -1,0 +1,6 @@
+language scala
+L35 import org.apache.spark.sql.{functions=>OTHER}
+L449 val v9 = spark . read . format ( "parquet" ) . parquet ( v1463 ) . to ( v1464 . m666 ) . select ( v1465 . col ( "*" ) , v1465 . col ( "n10.n11" ) . as ( "n1131" ) , v1465 . col ( "n10.n1642" ) . as ( "n1474" ) , v1465 . unix_timestamp ( v1465 . col ( "n10.n1643" ) ) . as ( "n1644" ) ) . groupBy ( "n1131" , "n1474" , "n1644" )
+L476 Seq ( v1465 . min ( v946 ) . as ( "n1645" + v946 ) , v1465 . max ( v946 ) . as ( "n1646" + v946 ) , v1465 . sum ( v1465 . when ( v1465 . col ( v946 ) . isNull , 1 ) . otherwise ( 0 ) ) . as ( "n1647" + v946 ) )
+L485 val v1466 = v9 . agg ( v1467 . head , v1467 . m667 : _ * ) . collect ( ) . map ( v1225 ( _ ) )
+L487 v718 ( v1468 , v1466 )

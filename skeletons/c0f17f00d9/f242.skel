@@ -1,0 +1,8 @@
+language scala
+L20 import io.delta.tables.DeltaTable
+L22 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L28 protected def v2299 ( v404 : v2300 , v179 : v2172 . DeltaTable ) : DeltaTable =
+L31 case v2172 . DeltaTable . m1148 . m76~3 =>
+L32 DeltaTable . forPath ( v404 . m1139 , v179 . m150 . m150 , v179 . m150 . m1149 )
+L34 case v2172 . DeltaTable . m1148 . m840~2 =>
+L35 DeltaTable . forName ( v404 . m1139 , v179 . m1150 )

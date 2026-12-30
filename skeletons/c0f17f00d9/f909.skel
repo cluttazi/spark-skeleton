@@ -1,0 +1,172 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.storage.OTHER
+L29 import org.apache.spark.sql.delta.storage.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER}
+L41 import org.apache.spark.SparkConf
+L42 import org.apache.spark.SparkException
+L43 import org.apache.spark.sql.OTHER
+L44 import org.apache.spark.sql.SparkSession
+L45 import org.apache.spark.sql.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.OTHER
+L47 import org.apache.spark.storage.StorageLevel
+L52 protected override def v82 =
+L55 super . m45 . set ( v142 . m2015 . m71 , "false" )
+L66 private def v10698 ( v91~2 : String , v1255 : Long , v10699 : Boolean , v10700 : Option [ ( Int , Int ) ] = None ) : Unit =
+L71 if ( v10700 . m296 )
+L72 val ( v1536 , v10701 ) = v10700 . m26
+L132 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L133 var v90~2 = v90 . m49 ( spark , v91~2 )
+L134 v90~2 . checkpoint ( )
+L137 v90~2 = v90 . m49 ( spark , v91~2 )
+L138 val v3089 = v90~2 . m64 . m1050 . m1051 . m3270 . m33
+L139 val v10700 = v10702 . map ( ( _ , v3089 ) )
+L143 v10698 ( v91~2 , v1255 = 0 , v10699 = v10703 , v10700 = v10700 )
+L148 v90 . m49 ( spark , v91~2 ) . m64
+L158 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L159 var v90~2 = v90 . m49 ( spark , v91~2 )
+L160 v90~2 . checkpoint ( )
+L161 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L162 v90~2 . update ( )
+L163 v90~2 . checkpoint ( )
+L166 v90~2 = v90 . m49 ( spark , v91~2 )
+L167 val v3089 = v90~2 . m64 . m1050 . m1051 . m3270 . m33
+L168 val v10700 = v10702 . map ( ( _ , v3089 ) )
+L172 v10698 ( v91~2 , v1255 = 1 , v10699 = v10703 , v10700 = v10700 )
+L177 v90 . m49 ( spark , v91~2 ) . m64
+L186 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L187 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L188 v90 . m49 ( spark , v91~2 ) . checkpoint ( )
+L192 val v90~2 = v90 . m49 ( spark , v91~2 )
+L193 val v3089 = v90~2 . m64 . m1050 . m1051 . m3270 . m33
+L194 val v10700 = v10702 . map ( ( _ , v3089 ) )
+L201 v10698 ( v91~2 , v1255 = 1 , v10699 = v10703 , v10700 = v10700 )
+L204 v90 . m49 ( spark , v91~2 ) . m64
+L232 val v9032 = v90 . m49 ( spark , v91~2 )
+L235 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L236 val v90~2 = v90 . m49 ( spark , v91~2 )
+L237 v90~2 . checkpoint ( )
+L239 val v10704 = v90 . m49 ( spark , v91~2 ) . m64 . m1050 . m1051 . m3270 . m33
+L242 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L243 v90~2 . update ( )
+L244 v90~2 . checkpoint ( )
+L248 val v10705 = v90 . m49 ( spark , v91~2 ) . m64 . m1050 . m1051 . m3270 . m33
+L251 v10698 ( v91~2 , v1255 = 0 , v10699 = false , v10700 = v10702 . map ( ( _ , v10704 ) ) )
+L254 val v10700 = v10702 . map ( ( _ , v10705 ) )
+L258 v10698 ( v91~2 , v1255 = 1 , v10699 = v10703 , v10700 = v10700 )
+L276 v9032 . update ( )
+L290 val v9032 = v90 . m49 ( spark , v91~2 )
+L293 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L294 v90 . m49 ( spark , v91~2 ) . checkpoint ( )
+L298 v9032 . update ( )
+L300 v1927 ( v14 , "n4183" , Some ( s2039[digits,letters] ) , Map ( "n1301" -> "n3019~3" , "n2105" -> s702[digits] , "n3380" -> v9032 . m57 . m10 ) )
+L310 val v9032 = v90 . m49 ( spark , v91~2 )
+L313 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L314 v90 . m49 ( spark , v91~2 ) . checkpoint ( )
+L316 v9032 . m431 ( INT )
+L328 val v9032 = v90 . m49 ( spark , v91~2 )
+L331 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L332 v90 . m49 ( spark , v91~2 ) . checkpoint ( )
+L335 v10698 ( v91~2 , v1255 = 0 , v10699 = false )
+L337 v9032 . update ( )
+L339 v1927 ( v14 , "n4183" , Some ( s2039[digits,letters] ) , Map ( "n1301" -> "n3019~3" , "n2105" -> s702[digits] , "n3380" -> v9032 . m57 . m10 ) )
+L349 v4575 ( spark , v1349 = Array . empty , v4576 = None , v4577 = None , v4578 = None )
+L356 v4575 ( spark , v1349 = Array ( 1 , INT , INT ) , v4576 = None , v4577 = None , v4578 = None )
+L363 v4575 ( spark , v1349 = Array ( 1 , INT , INT ) , v4576 = None , v4577 = Some ( INT ) , v4578 = None )
+L369 v4575 ( spark , v1349 = Array ( 1 , INT , INT ) , v4576 = Some ( 1 ) , v4577 = None , v4578 = None )
+L375 v4575 ( spark , v1349 = Array ( 1 , INT , INT ) , v4576 = Some ( 1 ) , v4577 = Some ( INT ) , v4578 = None )
+L383 v4575 ( spark , v1349 = Array ( 1 , INT ) , v4576 = Some ( 0 ) , v4577 = None , v4578 = None )
+L391 v4575 ( spark , v1349 = Array ( 1 , INT ) , v4576 = None , v4577 = Some ( INT ) , v4578 = None )
+L399 v4575 ( spark , v1349 = Array . empty , v4576 = Some ( 0 ) , v4577 = None , v4578 = None )
+L407 v4575 ( spark , v1349 = Array . empty , v4576 = None , v4577 = Some ( INT ) , v4578 = None )
+L416 v4575 ( spark , v1349 = Array ( 1 , INT ) , v4576 = None , v4577 = None , v4578 = None )
+L425 v4575 ( spark , v1349 = Array ( 1 , INT , INT , INT ) , v4576 = None , v4577 = None , v4578 = None )
+L434 v4575 ( spark , v1349 = Array ( INT , INT , 1 ) , v4576 = None , v4577 = None , v4578 = None )
+L485 v4575 ( spark , v1349 = Array ( 1 , INT ) , v4576 = None , v4577 = None , v4578 = None )
+L508 Seq ( 1 ) . toDF ( ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v91~2 )
+L509 val v532~2 = v90 . m49 ( spark , v91~2 ) . update ( )
+L512 v4575 ( spark , v1349 = Array ( 1 , INT ) , v4576 = Some ( 1 ) , v4577 = Some ( INT ) , v4578 = Some ( v532~2 ) )
+L534 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L537 v3623 . m3446 . foreach ( _ . m4 . unpersist ( ) )
+L541 v90 . m49 ( spark , v91~2 ) . m64 . m1278 . collect ( )
+L551 v90 . m49 ( spark , v91~2 ) . m64 . m1278 . collect ( )
+L562 spark . read . format ( "delta" ) . load ( v91~2 ) . collect ( )
+L589 val v5 = v90 . m49 ( spark , new v91 ( v1288 . m83 ) )
+L590 val v4605 = v5 . m64 . m1050
+L591 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L592 val v4607 = v5 . m64 . m1050
+L593 assert ( v5 . m3714 ( None , v445 = None , v4605 . m1051 ) === v4607 )
+L597 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L598 val v102 = v5 . m57 . m55 ( v5 . m56 ( ) )
+L599 val v3552 = v1286~2 ( v5 . m64 )
+L601 val v1502 = v102 . m1668 ( v3552 . m629 ( 1 ) )
+L602 val v3514 = new v3514~2 ( 1 , v1502 , 0 )
+L604 v5 . m3714 ( 1 , None , v4605 , v3514 , None , None , v10706 )
+L608 val v1502 = v102 . m1668 ( v3552 . m629 ( 0 ) )
+L609 val v3514 = new v3514~2 ( 0 , v1502 , 0 )
+L612 v5 . m3714 ( 0 , None , v4607 , v3514 , None , None , v10706 )
+L615 val v1281 = v5 . update ( )
+L622 assert ( v5 . m3714 ( None , v445 = None , v4605 . m1051 ) === v1281 . m1050 )
+L637 spark . range ( 1 ) . write . format ( "delta" ) . save ( v91~2 )
+L638 val v5 = v90 . m49 ( spark , new v91 ( v91~2 ) )
+L639 val v10707 = v5 . m52 . m1050
+L642 val v10708 = v2604 ( v5 )
+L643 spark . range ( 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L645 val v10709 = v5 . m52
+L646 val v10710 = v10709 . m1050
+L647 val v102 = v5 . m57 . m55 ( v5 . m56 ( ) )
+L648 val v3514 = new v3514~2 ( 1 , v102 . m1668 ( v1286~2 ( v10709 ) . m629 ( 1 ) ) , 0 )
+L652 v10711 ( v10707 , v96 : _ * ) . when ( v10708 ) . m3714 ( v10712 ( ) , any ( ) , any ( ) , any ( ) , any ( ) , any ( ) , any ( ) , any ( ) )
+L657 v10708 . m1909 ( v4303 = 1 , v4305 = Some ( v3514 ) , v4257 = None , v4258 = v10707 , v445 = None )
+L671 v10711 ( v10707 , v10710 ) . when ( v10708 ) . m3714 ( v10712 ( ) , any ( ) , any ( ) , any ( ) , any ( ) , any ( ) , any ( ) , any ( ) )
+L674 v10708 . m1909 ( v4303 = 1 , v4305 = Some ( v3514 ) , v4257 = None , v4258 = v10707 , v445 = None )
+L693 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L694 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L695 val v90~2 = v90 . m49 ( spark , v91~2 )
+L696 v90~2 . checkpoint ( )
+L697 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L698 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L699 v90~2 . checkpoint ( )
+L703 v90~2 . m64 . m1268 ( )
+L705 spark . read . format ( "delta" ) . load ( v91~2 ) . collect ( )
+L714 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L715 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L716 val v90~2 = v90 . m49 ( spark , v91~2 )
+L717 v90~2 . checkpoint ( )
+L718 val v532~2 = v90~2 . update ( )
+L719 val ( v10713 , _ ) = v90~2 . m3715 ( v532~2 . m1050 , v4520 = None , v445 = None )
+L724 assert ( v10713 === v532~2 . m1050 )
+L731 spark . range ( INT ) . write . format ( "delta" ) . save ( v91~2 )
+L732 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L733 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L734 var ( v90~2 , v532~2 ) = v90 . m1045 ( spark , v91~2 )
+L735 v90~2 . checkpoint ( v532~2 )
+L736 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L739 v90~2 = v90 . m49 ( spark , v91~2 )
+L742 assert ( v90~2 . m431 ( INT ) . m65 == INT )
+L765 class v10714 ( v82 : SparkConf , v451 : v149 )
+L766 extends v7807 ( v82 , v451 )
+L825 override def v6777 ( spark : SparkSession , v2 : Map [ String , String ] ) : v4353~2 =
+L828 override def v6778 ( spark : SparkSession , v5394 : String ) : v4353~2 = v10715
+L860 override protected def v82 : SparkConf = super . m45 . set ( v7813 , v778 [ v10714 ] . m66 )
+L877 spark . range ( INT ) . write . format ( "delta" ) . option ( v10716 , "n1184" ) . saveAsTable ( v169 )
+L878 ( 1 v101 v444 ) . foreach ( _ => spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 ) )
+L883 var v532~2 : v532 = null
+L885 v532~2 = v90 . m49 ( spark , v10717 ) . update ( )
+L887 ( v532~2 , v369 )
+L898 private def v10718 ( v532~2 : v532 , v10719 : Long ) : Unit =
+L899 v532~2 . m1050 . m1052 . m369 . foreach {
+L926 val v90~2 = v90 . m49 ( spark , v10717 )
+L927 assert ( v90~2 . update ( ) . m2054 )
+L930 v90 . m1049 ( spark , v90~2 . m223 )
+L933 val ( v532~2 , v369 ) = v10720 ( )
+L936 v10718 ( v532~2 , v10719 = v1511 )
+L950 val v90~2 = v90 . m49 ( spark , v10717 )
+L951 assert ( v90~2 . update ( ) . m2054 )
+L955 v90~2 . m57 . m55 ( v90~2 . m56 ( ) ) . delete ( v109 . m61 ( v90~2 . m57 , v1511 ) , true )
+L959 v90 . m1049 ( spark , v90~2 . m223 )
+L961 v90 . m49 ( spark , v10717 ) . update ( )

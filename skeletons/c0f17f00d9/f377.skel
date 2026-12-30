@@ -1,0 +1,68 @@
+language scala
+L21 import org.apache.spark.sql.delta.catalog.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.schema.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.SparkSession
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.expressions.star
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L31 import org.apache.spark.sql.OTHER.trees.OTHER
+L32 import org.apache.spark.sql.OTHER.util.OTHER
+L33 import org.apache.spark.sql.errors.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.internal.OTHER
+L36 import org.apache.spark.sql.types.star
+L43 protected def v776 : SparkSession
+L92 val v3568 = v3316 ( v95 )
+L93 v3569 ( v3570 , v3568 , v179 . name ( ) , v3571 = v3572 ( v179 , v2827 ) , v3338 = v3338 )
+L125 val v3573 = v3317 && ( v3574 || new v1742 ( v179 . m1006 ++ v2827 , v2 ) . m1347 && v776 . m1626 . get ( v142 . m1627 ) )
+L132 v3575 ( v1913 , v3316 , v179 , v3573 )
+L137 if ( ! v3573 && v1913 . m1250 . m24 > v3316 . m24 )
+L145 val v3568 = v3316 . find ( v185 => v776 . sessionState . conf . m376 ( v185 . m19 , v3570 . m19 ) ) . m18 {
+L147 if ( v3573 )
+L154 v3569 ( v3570 , v3568 , v179 . name ( ) , v3571 = v3572 ( v179 , v2827 ) , v3344 = v3344 , v3574 = v3574 )
+L163 protected def v3569 ( v3570 : v3576 , v3568 : v3576 , v1694 : String , v3571 : v3571~2 , v3344 : Boolean = false , v3574 : Boolean = false , v3338 : Boolean = false ) : v3576 =
+L171 val v1591 = ( v3570 . m211 , v3568 . m211 ) match
+L196 val v3577 = v3569 ( v3578 , v3579 , v1694 , v3571 , v3344 = v3344 , v3574 = v3574 , v3338 = v3338 )
+L204 v3580 ( v3570 , v3581 ( v3577 , Seq ( v3578 ) ) )
+L226 v3582 ( v3570 , v3568 . m211 , v3568 . m19 )
+L229 val v1009 = if ( v3574 ) v3570 . m19 else v3568 . m19
+L230 val v122 = if ( v3574 ) v3570 . m53 else v3568 . m53
+L231 v2197~2 ( v1591 , v1009 ) ( v3583 = Option ( v122 ) )
+L246 val v3584 = v2355~2 . m934 ( v532~2 . m360 , v532~2 . m53 )
+L249 if ( v3584 && v2175 )
+L250 v3571~2 . m1628 ( v3585 = v679 . m336 ( v532~2 . m53 ) , v3586 = v3587 . m1491 ( v2 ) )
+L335 val v3588 = if ( v776 . sessionState . conf . m249 )
+L340 val v550 = v179 . m1339 . m53 . schema
+L341 if ( v550 . m24 != v3316 . m24 )
+L346 val v3220 = v179 . spark . sessionState . conf . m1629
+L347 v179 . m1339 . m53 . schema . foreach {
+L348 if ( ! v3588 . contains ( v782 . m19 ) && ! v3589 . m1630 ( v179 . m1339 . m360 , v782 , v3220 ) )
+L377 val v3590 = v776 . sessionState . conf . m249
+L378 val v3588 = if ( v3590 )
+L383 val v3591 = v3316 . filter ( v782 => v3588 . contains ( v782 . m19 ) )
+L384 ! v608 . m1631 ( v3591 . m1632 . m1459 , v1913 . m1250 . m1632 , v3571 = v3572 ( v179 , v2827 ) , v3592 = v3574 , v3590 = v3590 || ! v3574 )
+L435 case ( StructField ( v1000 , v3593 : StructType , _ , v122 ) , v95 @ v3594 ( v3595 ) ) =>
+L438 val v3596 = v2197~2 ( v3597 ( v1071 , v95 , Option ( v1000 ) ) , v3595 . m19 ) ( v3583 = Option ( v122 ) )
+L440 v3598 ( v169 , v3596 , v3593 , v185 , v3571 , v3338 )
+L443 v2197~2 ( v3597 ( v1071 , v95 , Option ( v1000 ) ) , v3595 . m19 ) ( v3583 = Option ( v122 ) )
+L469 val v3599 = v2197~2 ( v3597 ( v1071 , v95 , Option ( v3600 . m19 ) ) , v3600 . m19 ) ( v3583 = Option ( v3600 . m53 ) )
+L472 val v3568 = v2872 ( v3595 . m19 , v3595 . m211 , v3595 . m848 , v3595 . m53 ) ( )
+L477 v3569 ( v3599 , v3568 , v169 , v3571 , v3338 = v3338 )
+L480 v2197~2 ( v3582 ( v3597 ( v1071 , v95 , Option ( v3600 . m19 ) ) , v3595 . m211 , v3595 . m19 ) , v3595 . m19 ) ( v3583 = Option ( v3595 . m53 ) )
+L488 v2197~2 ( v3597 ( v1071 , v95 , Option ( v3600 . m19 ) ) , v3600 . m19 ) ( v3583 = Option ( v3600 . m53 ) )
+L511 v2197~2 ( v3601 , v1071 . m19 ) ( v1071 . m1251 , v1071 . m1363 , Option ( v1071 . m53 ) )
+L534 val v3386 = v776 . sessionState . conf . m376
+L537 val v3602 = v1285 . find ( v185 => v3386 ( v185 . m19 , v3600 . m19 ) )
+L538 v3602 match
+L540 val v1591 = ( v3600 . m211 , v3595 . m211 ) match
+L546 val v3596 = v2197~2 ( v3597 ( v1071 , v3603 , Option ( v3600 . m19 ) ) , v3600 . m19 ) ( )
+L550 val v3568 = v2872 ( v3595 . m19 , v3595 . m211 , v3595 . m848 ) ( )
+L552 v3569 ( v3596 , v3568 , v169 , v3571 , v3344 = true , v3574 = v3574 )
+L568 v2197~2 ( v1591 , v3600 . m19 ) ( v3583 = Option ( v3600 . m53 ) )
+L572 v2197~2 ( v3597 ( v1071 , v3603 , Option ( v3600 . m19 ) ) , v3600 . m19 ) ( v3583 = Option ( v3600 . m53 ) )
+L588 v2197~2 ( v3604 , v1071 . m19 ) ( v1071 . m1251 , v1071 . m1363 , Option ( v1071 . m53 ) )
+L634 v3580 ( v3605 ( v1071 ) , { val v140 = v3606 ( "n1171" , v3607 . m675 , v813 = false ) val v3608 = v2872 ( "n1171" , v3609 . m675 , v813 = false ) ( ) val v3610 = v3569 ( v140 , v3608 , v169 , v3571 , v3344 = v3344 , v3574 = v3574 , v3338 = v3338 ) v3581 ( v3610 , Seq ( v140 ) ) } )
+L660 v3580 ( v3611 ( v1071 ) , { val v141 = v3606 ( "n1142" , v3607 . m676 , v3607 . m1633 ) val v3612 = v2872 ( "n1142" , v3609 . m676 , v3607 . m1633 ) ( ) val v3613 = v3569 ( v141 , v3612 , v169 , v3571 , v3344 = v3344 , v3574 = v3574 , v3338 = v3338 ) v3581 ( v3613 , Seq ( v141 ) ) } )

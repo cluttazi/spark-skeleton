@@ -1,0 +1,4 @@
+language scala
+L35 spark . sql ( sql`CREATE TABLE n545~2 ( n183 INT ) USING DELTA LOCATION s14[letters] TBLPROPERTIES ( "delta.enableDeletionVectors" = TRUE )` )
+L39 spark . sql ( sql`INSERT INTO n545~2 VALUES ( 1 ) , ( INT ) , ( INT ) , ( INT ) , ( INT )` )
+L40 spark . sql ( sql`DELETE FROM n545~2 WHERE n183 = 1` )

@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.util.OTHER
+L22 import org.apache.spark.sql.{DataFrame,Dataset,SparkSession}
+L28 def toDF ( spark : SparkSession ) : DataFrame = spark . implicits . m2543 ( v25~2 ) . toDF ( )
+L30 def toDS ( spark : SparkSession ) : Dataset [ v94 ] = spark . implicits . m2543 ( v25~2 ) . toDS ( )
+L35 def toDF ( spark : SparkSession ) : DataFrame = spark . implicits . m2543 ( v7105 ) . toDF ( )
+L38 def toDF ( spark : SparkSession , v2883 : String * ) : DataFrame = spark . implicits . m2543 ( v7105 ) . toDF ( v2883 : _ * )
+L43 def toDF ( spark : SparkSession ) : DataFrame = spark . implicits . m2543 ( v7106 ) . toDF ( )
+L45 def toDF ( spark : SparkSession , v2883 : String * ) : DataFrame = spark . implicits . m2543 ( v7106 ) . toDF ( v2883 : _ * )

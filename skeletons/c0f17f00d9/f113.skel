@@ -1,0 +1,3 @@
+language java
+L255 boolean v1119 = new v967 ( v550 ) . m154 ( ) . m450 ( v800 -> v800 . getField ( ) . m121 ( ) instanceof v1120 )
+L258 if ( v1119 )

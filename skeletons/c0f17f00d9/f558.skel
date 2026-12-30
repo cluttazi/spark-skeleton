@@ -1,0 +1,94 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.star
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L32 import org.apache.spark.star
+L33 import org.apache.spark.internal.{OTHER,OTHER}
+L34 import org.apache.spark.internal.io.{OTHER,OTHER}
+L35 import org.apache.spark.shuffle.OTHER
+L36 import org.apache.spark.sql.SparkSession
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.catalog.OTHER
+L39 import org.apache.spark.sql.OTHER.catalog.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.expressions.star
+L41 import org.apache.spark.sql.OTHER.expressions.OTHER.OTHER
+L42 import org.apache.spark.sql.OTHER.util.{OTHER,OTHER}
+L43 import org.apache.spark.sql.OTHER.write.OTHER
+L44 import org.apache.spark.sql.errors.OTHER
+L45 import org.apache.spark.sql.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L46 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER.star
+L48 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L49 import org.apache.spark.sql.internal.OTHER
+L50 import org.apache.spark.sql.types.DataType
+L51 import org.apache.spark.util.{OTHER,OTHER}
+L87 def v882 ( v345 : SparkSession , v1556 : v2650 , v1842 : v1842~2 , v6848 : v6849 , v6850 : v6850~2 , v451 : v149 , v2260 : Seq [ v714~2 ] , v1841 : Option [ v1841~2 ] , v6851 : Seq [ v6852 ] , v1729 : Map [ String , String ] , v6853 : Int = 0 ) : Set [ String ] =
+L101 val v3071 = v3071~2 . m2855 ( v451 )
+L102 v3071 . m2856 ( v778 [ v6854 ] )
+L103 v3071 . m2857 ( v778 [ v2446 ] )
+L104 v6855 . m2858 ( v3071 , new v91 ( v6850 . m2859 ) )
+L105 v6856 . m2860 ( v1729 , v3071 . m643 )
+L131 val v3115~2 = v1842 . m1460 ( v345 , v3071 , v5532 , v6857 . m1632 )
+L139 val v1634 = new v6858 ( v2313~2 = v2313 . m1016 . m10 , v3787 = new v3072 ( v3071 . m643 ) , v3115~2 = v3115~2 , v6859 = v6860 . m2861 , v2541 = v6857 , v2260 = v2260 , v1841 = v6861 , v91~2 = v6860 . m2859 , v6862 = v6860 . m2862 , v6863 = v5532 . get ( "n2408" ) . map ( _ . m317 ) . m18 ( v345 . sessionState . conf . m2863 ) , v5075 = v5532 . get ( v2369 . m2864 ) . m18 ( v345 . sessionState . conf . m1207 ) , v6851 = v6851 )
+L181 v2922 . m2865 ( v345 )
+L185 v3071 . m643 . set ( "spark.sql.sources.OTHER" , v1634 . m1015~2 )
+L201 v6864 ( v345 , v6865 , v6866 )
+L203 val v6867 = v6868 ( v1634 = v1634 , v6848 = v6848 , v6869 = v6869 )
+L208 v6870 ( v345 , v1556 , v6867 , v3071 )
+L210 v6870 ( v345 , v1556 , v3071 , v1634 , v6848 , v6850 , v6871 , v2260 , v6866 , v6872 )
+L226 private def v6870 ( v345 : SparkSession , v1556 : v2650 , v3071 : v3071~2 , v1634 : v6858 , v6848 : v6849 , v6850 : v6850~2 , v6871 : Seq [ v855 ] , v2260 : Seq [ v714~2 ] , v6866 : Seq [ v714~2 ] , v6872 : Boolean ) : Set [ String ] =
+L240 v6873 ( v3071 , v1634 , v6848 )
+L241 val ( v6874 , v6875 ) = if ( v6872 )
+L245 val v6875 = v6864 ( v345 , v6865 , v6866 )
+L247 if ( v6875 . m296 )
+L248 ( v6876 , v6875 )
+L250 ( v6865 , v6875 )
+L257 val v200 = v6874 . execute ( )
+L261 val v6877 = if ( v200 . m2866 . m24 == 0 )
+L262 v345 . sparkContext . parallelize ( Array . empty [ v2446 ] , 1 )
+L264 v200
+L268 val v596 = new Array [ v6878 ] ( v6877 . m2866 . m24 )
+L269 val v6879 = v1634 . m281 . map ( v3570 => ( v3570 . m19 , v3570 . m211 ) ) . m15
+L271 v345 . sparkContext . runJob ( v6877 , ( v6880 : TaskContext , v1211 : v110 [ v2446 ] ) => { v6881 ( v1634 = v1634 , v6882 = v6882 , v6883 = v6880 . stageId ( ) , v6884 = v6880 . partitionId ( ) , v6885 = v6880 . taskAttemptId ( ) . m35 & v264 . m137 , v6848 , v110~2 = v1211 , v6875 = v6875 , v6879 ) } , v6877 . m2866 . m673 , ( v745 , v1262 : v6878 ) => { v6848 . m2867 ( v1262 . m2868 ) v596 ( v745 ) = v1262 } )
+L292 v596
+L296 private def v6873 ( v3071 : v3071~2 , v1634 : v6858 , v6848 : v6849 ) ( v100 : => Array [ v6878 ] ) : Set [ String ] =
+L302 v6848 . m2869 ( v3071 )
+L304 val v596 = v100
+L305 val v6886 = v596 . map ( _ . m2868 )
+L308 v6848 . m2870 ( v3071 , v6886 )
+L312 v6887 ( v1634 . m2871 , v596 . map ( _ . m2872 . m362 ) , v2950~2 )
+L317 v596 . map ( _ . m2872 . m2873 ) . m1399 ( _ ++ _ ) . m18 ( Set . empty )
+L321 v6848 . m2874 ( v3071 )
+L329 private def v6870 ( v776 : SparkSession , v6888 : v2650 , v6868~2 : v6868 , v3071 : v3071~2 ) : Set [ String ] =
+L335 val v1634 = v6868~2 . m638
+L340 v6873 ( v3071 , v1634 , v6848 )
+L341 val v200 = v6888 . m2875 ( v6868~2 )
+L342 val v596 = new Array [ v6878 ] ( v200 . m2866 . m24 )
+L343 v776 . sparkContext . runJob ( v200 , ( v239 : TaskContext , v1211 : v110 [ v6889 ] ) => { assert ( v1211 . m1526 ) val v6890 = v1211 . m462 ( ) assert ( ! v1211 . m1526 ) v6890 } , v200 . m2866 . m673 , ( v745 , v1262 : v6889 ) => { assert ( v1262 . m47 [ v6878 ] ) val v6878~2 = v1262 . m212 [ v6878 ] v6848 . m2867 ( v6878~2 . m2868 ) v596 ( v745 ) = v6878~2 } )
+L359 v596
+L375 private def v6864 ( v345 : SparkSession , v6865 : v6891 , v6866 : Seq [ v714~2 ] ) : Option [ v6875~2 ] =
+L379 val v6892 = v345 . sessionState . conf . m2876
+L380 val v6893 = v6892 > 0 && v6866 . isEmpty
+L381 if ( v6893 )
+L382 Some ( v6875~2 ( v6892 , ( ) => v6865 . m2877 ( ) ) )
+L388 class v6894 ( v2 : v149 , v6895 : v6896 , v6879 : Map [ String , DataType ] )
+L393 val v6897 : Map [ String , DataType ] = v6879
+L397 private def v6881 ( v1634 : v6858 , v6882 : String , v6883 : Int , v6884 : Int , v6885 : Int , v6848 : v6849 , v110~2 : v110 [ v2446 ] , v6875 : Option [ v6875~2 ] , v6879 : Map [ String , DataType ] ) : v6878 =
+L415 val v451 = v1634 . m2878 . m724
+L416 v451 . set ( "n2213.n2214.n183" , v244 . m10 )
+L417 v451 . set ( "n2213.n2215.n183" , v6896~2 . m2222 . m10 )
+L418 v451 . set ( "n2213.n2215.n2216.n183" , v6896~2 . m10 )
+L419 v451 . m2223 ( "n2213.n2215.n2217" , true )
+L420 v451 . m2224 ( "n2213.n2215.n1657" , 0 )
+L422 if ( v6879 . isEmpty )
+L423 new v5208 ( v451 , v6896~2 )
+L425 new v6894 ( v451 , v6896~2 , v6879 )
+L434 new v6898 ( v1634 , v3117 , v6848 )
+L435 else if ( v1634 . m281 . isEmpty && v1634 . m1674 . isEmpty )
+L436 new v6899 ( v1634 , v3117 , v6848 )
+L438 v6875 match
+L440 new v6900 ( v1634 , v3117 , v6848 , v1713 )
+L447 new v6901 ( v1634 , v3117 , v6848 )
+L471 throw v6902 . m2879 ( v1634 . m76 , v185 )

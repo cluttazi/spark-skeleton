@@ -1,0 +1,65 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.catalog.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.convert.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.internal.OTHER
+L33 import org.apache.spark.sql.{Column,Dataset,Row,SparkSession}
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.catalog.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER}
+L37 import org.apache.spark.sql.OTHER.catalog.Table
+L38 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L39 import org.apache.spark.sql.functions.star
+L40 import org.apache.spark.sql.internal.OTHER
+L41 import org.apache.spark.sql.types.{LongType,StructType}
+L42 import org.apache.spark.util.{OTHER,OTHER,OTHER}
+L85 def v5575 ( v345 : SparkSession , v84 : v85 , v5591 : v90 , v5579 : Option [ Map [ String , v5580 ] ] = None ) : Seq [ Row ] =
+L99 val v5577 = v345 . sessionState . m197 ( )
+L101 if ( ! v345 . sessionState . conf . getConf ( v142 . m2419 ) )
+L102 val v5592 = v3394 . m55 ( v5577 )
+L104 val v5593 = v5592 . m1053 ( v3394 )
+L105 if ( v5593 . m23 )
+L110 v5592 . m59 ( v3394 )
+L114 v5575 ( v345 , v84 , v5591 , v5577 = v5577 , v5578 = v2206~2 ( v2804 . m19 , v2804 . m64 . map ( _ . m65 ) . m18 ( - 1 ) ) , v5579 = v5579 )
+L166 def v1000 : String = v2804 . name ( )
+L168 def v757 : v91 = v90~2 . m223
+L170 def v88 : StructType = v2804 . schema ( )
+L172 def v446 : Option [ v446~2 ] = v2804 . m1212
+L180 def v505 : Dataset [ v94 ] = v5594 . m328
+L182 def v3036 : Long = v5594 . m251
+L184 def v3060 : Long = v5594 . m430
+L188 override def v5595 ( ) : Unit =
+L192 abstract class v5596 ( spark : SparkSession ) extends v3398
+L196 protected def v533~2 : v533
+L203 v121 ( ) . m2086 ( v4737 ( spark , v122 , v121 ( ) ) )
+L208 def v757 : v91 = new v91 ( v533~2 . m2420 . m2421 )
+L210 def v88 : StructType = v533~2 . m2422
+L217 val v2 = v446 . map ( _ . m284 . m42 ( _ != "n2249" ) . m15 ) . m2423 ( v533~2 . m284 . m15 ) ( _ ++ _ )
+L223 Metadata ( v87 = v533~2 . m2422 . m608 , v2260 = v533~2 . m272 . fieldNames , v149~2 = v2 , v4546 = Some ( v480 . m218 ( ) ) )
+L231 override lazy val v505 : Dataset [ v94 ] =
+L232 import org.apache.spark.sql.delta.implicits.star
+L235 val v5597 = new v3072 ( spark . sessionState . m197 ( ) )
+L237 val v5598 = v757 . m10
+L238 val v2 = spark . sparkContext . broadcast ( v5597 )
+L239 val v494 = v533~2 . m272
+L243 v533~2 . m2420 . m328 . mapPartitions {
+L244 val v534 = new v91 ( v5598 )
+L245 val v102 = v534 . m55 ( v2 . m724 . m724 )
+L246 v770 . map ( v3363 . m2424 ( _ , v534 , v102 , v777 . m26 , Some ( v494 ) , ! v5599 ) )
+L257 def v3036 : Long = v533~2 . m251
+L259 def v3060 : Long = v533~2 . m250
+L263 override def v5595 ( ) : Unit = v533~2 . m2420 . close ( )
+L269 case class v3366 ( v719~2 : v719 , override val v446 : Option [ v446~2 ] , spark : SparkSession ) extends v5596 ( spark )
+L274 override lazy val v533~2 : v533 =
+L275 val v5598 = v446 . map ( _ . m332 . m10 ) . m18 ( v719~2 . m324 )
+L276 v3363 . m2425 ( spark , v5598 , v446 , None )
+L281 override def v1000 : String = v446 . map ( _ . m304 . m1566 ) . m18 ( s660[letters,quote] )
+L293 case class v3359 ( v960 : String , v3360 : Option [ String ] , v3361 : Option [ v5600 ] , v3362 : Option [ v532 ] , spark : SparkSession ) extends v5596 ( spark )
+L300 override lazy val v533~2 : v533 = v3363 . m2426 ( spark , v960 , v3362 = v3362 )
+L308 override def v1000 : String = v3360 . m18 ( s775[letters,quote] )
+L311 override def v446 : Option [ v446~2 ] = None

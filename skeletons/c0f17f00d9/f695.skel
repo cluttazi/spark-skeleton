@@ -1,0 +1,7 @@
+language scala
+L25 type v7933 [ v185~2 ] = org . apache . spark . sql . m1342 . m3222 . m38 . m3223 [ v185~2 ]
+L26 val v7933 : org . apache . spark . sql . m1342 . m3222 . m38 . m3223 . type = org . apache . spark . sql . m1342 . m3222 . m38 . m3223
+L30 type v7934 = org . apache . spark . sql . m1342 . m3222 . m38 . m3224
+L33 type v2668 = org . apache . spark . sql . m1342 . m3222 . m38 . m3225
+L37 type v7935 = org . apache . spark . sql . m1342 . m3222 . m38 . m3226
+L41 type v1968 = org . apache . spark . sql . m1342 . m3222 . m3227 . m3228

@@ -1,0 +1,11 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L20 import org.apache.spark.sql.delta.schema.{OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.SparkSession
+L25 import org.apache.spark.sql.internal.OTHER
+L26 import org.apache.spark.sql.types.{DataType,StructType}
+L31 def v3545 ( spark : SparkSession ) : Boolean = spark . conf . get ( v142 . m1624 )
+L59 def v3546 ( spark : SparkSession , v121~2 : v121 , v86 : Seq [ v396~2 ] ) : Unit =
+L68 if ( ! v3545 ( spark ) || ! v3547 ( v121~2 ) )

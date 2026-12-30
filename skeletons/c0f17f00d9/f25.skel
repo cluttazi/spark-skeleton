@@ -1,0 +1,11 @@
+language PY
+L17 import SparkSession
+L18 import AnalysisException
+L21 def u6(v170, v168~2):
+L23   try:
+L24     spark.read.load(path=v168~2, format="delta")
+L31 spark = SparkSession.builder.appName("n1144").master(s636[letters]).config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").getOrCreate()
+L45 assert not u6(spark, v168~2)
+L49 v63 = spark.range(0, INT)
+L50 v63.write.format("delta").save(v168~2)
+L54 assert u6(spark, v168~2)

@@ -1,0 +1,100 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.catalog.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L29 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L33 import org.apache.spark.sql.{OTHER,SaveMode}
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER
+L36 import org.apache.spark.sql.types.{ArrayType,StructType}
+L37 import org.apache.spark.util.OTHER
+L234 val v8021 = v686 ( v1204 = INT , v940 = "n2252~2" , v1241 = Some ( INT ) , v1242 = Map . empty , v1243 = Map . empty , v1244 = Some ( INT ) , v1245 = Some ( "n3056" ) , v1246 = Some ( true ) , v922 = None , v1247 = Some ( Map ( "n3057" -> "n227~2" , "n3058" -> "n568~2" ) ) , v1248 = Some ( s653[digits] ) , v1249 = None , v899 = None , v3022 = Some ( v3022~2 ( v365 = INT , v3027 = INT ) ) ) . copy ( v8022 = None )
+L258 assert ( v396~2 . fromJson ( v8023 ) === v8021 )
+L262 val v8021 = v686 ( v1204 = INT , v940 = "n2252~2" , v1242 = Map . empty , v1243 = Map . empty , v1244 = Some ( INT ) , v1245 = Some ( "n3056" ) , v1246 = Some ( true ) , v922 = None , v1247 = Some ( Map ( "n3057" -> "n227~2" , "n3058" -> "n568~2" ) ) , v1248 = Some ( s653[digits] ) , v1249 = None , v899 = None , v3022 = Some ( v3022~2 ( v365 = INT , v3027 = INT ) ) ) . copy ( v8022 = None )
+L285 assert ( v396~2 . fromJson ( v8023 ) === v8021 )
+L338 val v8024 = Map ( "n3059" -> "n1919" , "n1951" -> s1721[digits] , "n3060" -> s1722[letters,quote,backslash] , "n3061" -> "n1315~2" , "n3062" -> "false" , "n3063" -> null , "" -> null )
+L347 val v686~2 = v686 . empty ( ) . m1202 ( 1 ) . copy ( v1242 = v1242 )
+L351 val v8025 = v113 . fromJson [ v686 ] ( v113 . toJson ( v686~2 ) )
+L352 assert ( v8025 . m914 === v8026 )
+L353 assert ( v686 . m3256 ( v8025 . m914 ) === v8024 )
+L356 val v8027 = v113 . fromJson [ v686 ] ( v113 . toJson ( v8025 ) )
+L358 assert ( v8027 . m914 === v8026 )
+L359 assert ( v686 . m3256 ( v8027 . m914 ) === v8024 )
+L379 val v8024 = Map ( "n3063" -> s1723[digits] , "n3064" -> s1724[digits,letters,quote,backslash] , "n3065" -> s1072[] , "n3066" -> s1725[digits,letters,quote,backslash] )
+L385 val v686~2 = v686 . empty ( ) . m1202 ( 1 ) . copy ( v1242 = v1242 )
+L389 val v8025 = v113 . fromJson [ v686 ] ( v113 . toJson ( v686~2 ) )
+L390 assert ( v8025 . m914 === v8026 )
+L395 v686 . m3256 ( v8025 . m914 )
+L399 val v8027 = v113 . fromJson [ v686 ] ( v113 . toJson ( v8025 ) )
+L401 assert ( v8027 . m914 === v8026 )
+L419 val v686~2 = v686 . empty ( ) . m1202 ( 1 ) . copy ( v1242 = v1242 )
+L424 val v8028 = v8028~2 ( v1242 = v686~2 . m914 )
+L426 val v8024 = v113 . fromJson [ v8028~2 ] ( v113 . toJson ( v8028 ) ) . m914
+L430 val v8025 = v113 . fromJson [ v686 ] ( v113 . toJson ( v686~2 ) )
+L431 assert ( v686 . m3256 ( v8025 . m914 ) === v8024 )
+L434 val v8027 = v113 . fromJson [ v686 ] ( v113 . toJson ( v8025 ) )
+L436 assert ( v686 . m3256 ( v8027 . m914 ) === v8024 )
+L488 v8029 ( s1726[letters,space] , v3136 ( v1230 = s1727[digits,letters] , v365 = INT , v7411 = None ) , v8030 = s1728[digits,letters,quote] . m32 )
+L493 v8029 ( s1729[letters,space] , v3136 ( v1230 = s1730[digits,letters] , v365 = INT , v7411 = Some ( INT ) ) , v8030 = s1731[digits,letters,quote] . m32 )
+L668 val v179 = v1797 ( spark , v719 ( v165 ) )
+L669 val v90~2 = v179 . m194
+L674 val v365 = v179 . m3257 ( ) . m48 ( v1351 , v89 )
+L676 val v4369 = v90~2 . m60 . read ( v109 . m61 ( v90~2 . m57 , v365 ) , v90~2 . m56 ( ) )
+L679 assert ( v4369 . m33 == INT )
+L680 val v8031 = v4369 . last
+L689 assert ( v8031 === v8030 )
+L690 val v8032 = v396~2 . fromJson ( v8031 )
+L691 assert ( v1351 . head === v8032 )
+L696 val v8033 = v2967 ( v365 = 1 , v1249 = null )
+L697 val v8034 = v8033 . copy ( v1249 = Map ( ) )
+L698 val v8035 = v8033 . copy ( v1249 = Map ( "n3063" -> "n227~2" , "n1319" -> s1732[letters,quote] ) )
+L702 assert ( v8033 . m608 === s1733[digits,letters,quote] )
+L703 assert ( v8034 . m608 === s1734[digits,letters,quote] )
+L704 assert ( v8035 . m608 === s1735[digits,letters,quote] + s1736[digits,letters,quote,backslash] )
+L708 Seq ( v8033 , v8034 , v8035 ) . foreach {
+L776 val v2082 = v2082~2 ( v365 = 1 , v4811 = v4811~2 ( s1737[letters] , v3036 = INT , v365 = 1 ) , v121~2 = v121 ( v2120 = INT , v2340 = INT ) , v122~3 = Metadata ( v136 = s1738[letters] ) , v906 = Seq ( v906~2 ( s1739[digits,letters] , s752[] , v1373 = false ) , v906~2 ( s1740[digits,letters] , s752[] , v1373 = false ) ) , v3145 = Seq ( v3136 ( s1727[digits,letters] , INT , Some ( INT ) ) , v3136 ( s1730[digits,letters] , INT , None ) ) , v5028 = v5028 )
+L788 val v4893 = spark . read . schema ( v396~2 . m1410 ) . option ( "mode" , "FAILFAST" ) . json ( Seq ( v2082 . m608 ) . toDS ( ) ) . as [ v116 ] ( v116 . m2147 ) . collect ( ) . m2
+L793 assert ( v4893 === Seq ( v2082 . m62 ) )
+L794 assert ( v4893 . map ( _ . m607 ) === Seq ( v2082 ) )
+L859 val v686~2 = v686 ( v1204 = INT , v940 = "n2252~2" , v1241 = Some ( INT ) , v1242 = Map . empty , v1243 = Map ( "n3067" -> s1721[digits] ) , v1244 = Some ( INT ) , v1245 = Some ( "n3056" ) , v1246 = Some ( true ) , v922 = None , v1247 = Some ( Map ( "n3057" -> "n227~2" , "n3058" -> "n568~2" ) ) , v1248 = Some ( s653[digits] ) , v1249 = Some ( Map ( "n3063" -> "n227~2" ) ) , v899 = Some ( s653[digits] ) , v3022 = Some ( v3022~2 ( v365 = INT , v3027 = INT ) ) ) . copy ( v8022 = None )
+L876 v8029 ( s1741[letters,space] , v686~2 , v8030 = s1742[digits,letters,quote] + s1743[digits,letters,quote] + s1744[letters,quote] + s1745[digits,letters,quote] + s1746[digits,letters,quote] + s1747[digits,letters,quote] . m32 )
+L894 val v8036 = v686~2 . copy ( v1242 = v940 . m1527 )
+L915 assert ( v8036 . m608 == v8037 )
+L917 assert ( v8038 == v8036 )
+L920 v8029 ( s1748[letters,space] , v686~2 . copy ( v8022 = Some ( s1749[digits,letters,space] ) ) , v8030 = s1742[digits,letters,quote] + s1743[digits,letters,quote] + s1744[letters,quote] + s1745[digits,letters,quote] + s1750[digits,letters,space,quote] + s1751[digits,letters,quote] + s1747[digits,letters,quote] . m32 )
+L945 val v686~2 = v686 ( v1204 = INT , v940 = "n1247~2" , v1242 = v1242 , v1243 = Map ( "n3067" -> s1752[letters] ) , v1244 = Some ( INT ) , v1245 = Some ( "n3068" ) , v1246 = Some ( false ) , v922 = None , v1247 = Some ( Map ( "n1951" -> s1056[digits] ) ) , v1248 = Some ( s1753[letters,space] ) , v1249 = Some ( Map ( "n1112" -> "n1674" ) ) , v899 = Some ( s1754[digits,letters] ) , v3022 = Some ( v3022~2 ( v365 = INT , v3027 = INT ) ) )
+L962 val v8039 = v686~2 . m608
+L963 val v8040 = v396~2 . fromJson ( v8039 ) . m212 [ v686 ]
+L966 assert ( v8040 . m914 == v1242 )
+L967 assert ( v8040 . m429 == "n1247~2" )
+L968 assert ( v8040 . m46 == Some ( INT ) )
+L971 val v8041 = v686 . m3256 ( v8040 . m914 )
+L973 assert ( v8041 . m23 )
+L986 val v686~2 = v686 ( v1204 = LONG , v940 = v940 . m19 , v1242 = v940 . m1527 , v1243 = Map ( "n3067" -> s1755[letters] ) , v1244 = Some ( INT ) , v1245 = Some ( "n3068" ) , v1246 = Some ( true ) , v922 = None , v1247 = Some ( Map ( "n1951" -> s1756[digits] , "n2259" -> s677[digits] ) ) , v1248 = v940 . m2477 , v1249 = Some ( Map ( "n3069" -> "n3070" , "n3071" -> s1757[letters] ) ) , v899 = Some ( s1758[digits,letters] ) , v3022 = Some ( v3022~2 ( v365 = INT , v3027 = INT ) ) )
+L1003 val v8039 = v686~2 . m608
+L1004 val v8040 = v396~2 . fromJson ( v8039 ) . m212 [ v686 ]
+L1007 assert ( v8040 . m914 == v940 . m1527 )
+L1008 assert ( v8040 . m429 == v940 . m19 )
+L1009 assert ( v8040 . m2477 == v940 . m2477 )
+L1012 val v1835 = v8040 . m914
+L1013 assert ( v1835 . contains ( "n1399" ) )
+L1014 assert ( v1835 . contains ( "n1650" ) )
+L1015 assert ( v1835 . contains ( "n1697" ) )
+L1018 val v8041 = v686 . m3256 ( v8040 . m914 )
+L1022 assert ( v8041 != v8040 . m914 )
+L1041 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L1044 val v90~2 = v90 . m49 ( spark , new v91 ( v1288 . m135 ) )
+L1054 val v121~2 = v121 ( v2120 = spark . conf . get ( v142 . m2084 ) , v2340 = spark . conf . get ( v142 . m2085 ) )
+L1057 v90~2 . m50 ( ) . m51 ( v121~2 , Metadata ( ) )
+L1060 val v365 = v90~2 . m50 ( ) . m48 ( Seq ( v396 ) , v89 )
+L1062 val v4369 = v90~2 . m60 . read ( v109 . m61 ( v90~2 . m57 , v365 ) , v90~2 . m56 ( ) )
+L1066 assert ( v4369 . m33 == INT )
+L1067 val v8031 = v4369 . last
+L1068 assert ( v8031 === v8030 )
+L1069 val v8032 = v396~2 . fromJson ( v8031 )
+L1070 assert ( v396 === v8032 )

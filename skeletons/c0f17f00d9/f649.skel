@@ -1,0 +1,4 @@
+language scala
+L22 import org.apache.spark.SparkConf
+L39 class v7807 ( v82 : SparkConf , v451 : v149 )
+L40 extends v7803 ( v82 : SparkConf , v451 : v149 )

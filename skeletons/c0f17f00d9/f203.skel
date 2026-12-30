@@ -1,0 +1,42 @@
+language scala
+L23 import org.apache.spark.sql.delta.{
+L29 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.{
+L38 import org.apache.spark.sql.delta.OTHER.OTHER
+L39 import org.apache.spark.sql.delta.util.OTHER
+L44 import org.apache.spark.delta.OTHER.OTHER
+L45 import org.apache.spark.sql.{DataFrame,SparkSession}
+L46 import org.apache.spark.sql.OTHER.read.streaming
+L47 import org.apache.spark.sql.OTHER.read.streaming.{
+L52 import org.apache.spark.sql.OTHER.streaming.{OTHER,OTHER}
+L53 import org.apache.spark.sql.internal.OTHER
+L54 import org.apache.spark.sql.types.StructType
+L65 case class v1726 ( spark : SparkSession , v1559 : v1727 , v165 : v1728 , v1729 : v1730 , v1731 : Map [ String , String ] , v777~2 : v777 , v910 : String )
+L101 private val v1732 = v1733 . m934 ( spark . sparkContext ) || v777~2 . getConf ( v142 . m935 )
+L113 val ( v1734 , v693~2 ) = v1735 . m936 ( spark , v1736 , v1737 )
+L118 val v1738 = v1739 . m937 ( spark , v693~2 , v1731 , v1740 = Some ( v910 ) )
+L127 val v796 = v1738 . flatMap ( _ . m938 . map ( _ . m939 ) ) . m18 ( v693~2 . schema )
+L131 if ( v796 . isEmpty )
+L137 v1741 ( spark = spark , v90~2 = v1734 , v445 = None , v1729 = new v1742 ( v1743 , v777~2 ) , v1744 = v693~2 , v910 = v910 , v1745 = v1738 )
+L215 val v166 = v1746 ( spark , v90~2 , v1729 )
+L216 v1747 = Some ( ( v1748 , v166 ) )
+L217 v166
+L242 val v1749 = v1750 . m940 . max ( v1750 . m941 ( spark . sessionState . conf ) )
+L247 if ( v1749 < v1750 . m940 )
+L252 v771 . m942 . m222 ( v1749 )
+L398 private [ spark ] def v1751 ( v1752 : v1753 . m943 ) : ( v1754 , Boolean ) =
+L554 val ( v1755 , v1756 ) = Option ( v1757 ) . map ( v1751 ) match
+L600 val ( v1758 , v1759 ) = v1760 ( v1754~2 , v1756 , v1761 )
+L704 private [ spark ] def v1762 ( v1763 : v1754 , v1764 : Boolean , v1765 : v1754 , v1766 : Boolean , v1761 : Long ) : ( Long , Option [ String ] ) =
+L754 private [ spark ] def v1760 ( v1763 : v1754 , v1764 : Boolean , v1761 : Long ) : ( Long , Option [ String ] ) =
+L1015 override def v1767 ( v1768 : Option [ v1752~2 ] , v1229 : v1752~2 ) : DataFrame =
+L1024 val ( v1765 , v1766 ) = v1751 ( v1229 )
+L1029 val ( v1769 , v1764 ) = v1768 . map ( v1751 ) match
+L1053 return v1770 ( v1748 ) . m944 ( v1768 , v1229 )
+L1059 val ( v1758 , v1759 ) = v1762 ( v1763 , v1764 , v1765 , v1766 , v1761 )
+L1075 v1741~2 . m944 ( v1769 , v1765 )
+L1148 val ( v1765 , v1766 ) = v1751 ( v1229 )
+L1165 v1771 . m945 ( v1459 , v1765 . m946 - 1 , v1772 = v1732 )

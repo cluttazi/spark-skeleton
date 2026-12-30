@@ -1,0 +1,52 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,Metadata,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER
+L24 import org.apache.spark.sql.OTHER.OTHER
+L40 private def v8263 ( v90~2 : v90 , v365 : Long ) : Option [ Boolean ] = v90~2 . m663 ( v365 ) . m1840 {
+L50 val v90~2 = v90 . m49 ( spark , v91~2 )
+L51 v8263 ( v90~2 , v90~2 . update ( ) . m65 )
+L112 assert ( v686 . m1883 ( v922 , v122 , v8264 , spark ) . isEmpty )
+L114 assert ( v686 . m1883 ( v922 , v122 , v8265 , spark ) . contains ( v922 ) )
+L147 spark . range ( INT ) . write . format ( v2696 ) . save ( v91~2 )
+L150 spark . range ( INT , INT ) . write . format ( v2696 ) . mode ( "append" ) . save ( v91~2 )
+L160 spark . range ( INT ) . write . format ( v2696 ) . save ( v91~2 )
+L169 spark . range ( INT ) . write . format ( v2696 ) . save ( v91~2 )
+L170 sql ( sql`DELETE FROM TEMPLATE . `n9` WHERE n183 < INT` )
+L178 spark . range ( INT ) . write . format ( v2696 ) . save ( v91~2 )
+L179 sql ( sql`ALTER TABLE TEMPLATE . `n9` SET TBLPROPERTIES ( "n3114" = "n3115" )` )
+L187 spark . range ( INT ) . repartition ( 1 ) . write . format ( v2696 ) . save ( v91~2 )
+L188 spark . range ( INT , INT ) . repartition ( 1 ) . write . format ( v2696 ) . mode ( "append" ) . save ( v91~2 )
+L189 val v90~2 = v90 . m49 ( spark , v91~2 )
+L190 val v8002 = v90~2 . update ( ) . m65
+L192 sql ( sql`OPTIMIZE TEMPLATE . `n9`` )
+L194 val v8266 = v90~2 . update ( ) . m65
+L195 assert ( v8266 > v8002 , s1834[letters,space] )
+L196 assert ( v8263 ( v90~2 , v8266 ) . contains ( false ) )
+L203 spark . range ( INT ) . write . format ( v2696 ) . save ( v91~2 )
+L204 val v90~2 = v90 . m49 ( spark , v91~2 )
+L205 val v93 = v90~2 . update ( ) . m328 . head ( )
+L207 v90~2 . m50 ( ) . m48 ( Seq ( v93 . m219 ( v922 = false ) ) , v908 . m630 )
+L211 assert ( v8263 ( v90~2 , v90~2 . update ( ) . m65 ) . contains ( false ) )
+L218 spark . range ( INT ) . repartition ( INT ) . write . format ( v2696 ) . save ( v91~2 )
+L219 val v90~2 = v90 . m49 ( spark , v91~2 )
+L220 val v8267 = v90~2 . update ( ) . m65
+L225 spark . read . format ( v2696 ) . load ( v91~2 ) . repartition ( 1 ) . write . format ( v2696 ) . mode ( "overwrite" ) . option ( "dataChange" , "false" ) . save ( v91~2 )
+L231 val v8268 = v90~2 . update ( ) . m65
+L232 assert ( v8268 > v8267 , s1835[letters,space] )
+L233 assert ( v8263 ( v90~2 , v8268 ) . contains ( false ) )
+L240 spark . range ( INT ) . write . format ( v2696 ) . save ( v91~2 )
+L241 val v90~2 = v90 . m49 ( spark , v91~2 )
+L242 val v8269 = v90~2 . update ( ) . m65
+L244 spark . range ( INT , INT ) . write . format ( v2696 ) . mode ( "overwrite" ) . save ( v91~2 )
+L246 val v8270 = v90~2 . update ( ) . m65
+L247 assert ( v8270 > v8269 , s1836[letters,space] )
+L248 assert ( v8263 ( v90~2 , v8270 ) . contains ( true ) )
+L256 v1117 ( sql`CONVERT TO DELTA n3116 n1973 = TRUE` )
+L259 spark . range ( INT ) . write . format ( "parquet" ) . save ( v91~2 )
+L260 sql ( sql`CONVERT TO DELTA parquet . `n9`` )
+L270 spark . range ( INT ) . write . format ( "parquet" ) . save ( v91~2 )
+L271 sql ( sql`CONVERT TO DELTA parquet . `n9`` )
+L283 spark . range ( INT ) . write . format ( v2696 ) . save ( v2697 )
+L285 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE . `n9`` + sql`SHALLOW CLONE TEMPLATE . `n9`` )

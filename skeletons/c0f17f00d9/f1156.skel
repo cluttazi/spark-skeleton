@@ -1,0 +1,36 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L24 import org.apache.spark.SparkConf
+L25 import org.apache.spark.sql.star
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER
+L31 import org.apache.spark.sql.types.star
+L32 import org.apache.spark.util.OTHER
+L35 protected def v1257 ( spark : SparkSession , v90~2 : v90 , v748 : String ) : Seq [ v855 ] =
+L41 val v1258 = spark . read . format ( "delta" ) . load ( v90~2 . m223 . m10 ) . where ( v748 )
+L44 val v9611 = v1258 . queryExecution . m612
+L48 val v12456 = v9611 . m1840 {
+L51 v9611
+L53 v12456 . m359 . flatMap ( v1259 )
+L68 protected def v746 ( spark : SparkSession , v90~2 : v90 , v748 : String , v749 : Boolean ) : Int = v747 ( spark , v90~2 , v748 , v749 ) . m33
+L84 protected def v747 ( spark : SparkSession , v90~2 : v90 , v748 : String , v749 : Boolean ) : Seq [ v94 ] =
+L89 val v1261 = v1257 ( spark , v90~2 , v748 )
+L90 val v1262 = v90~2 . m64 . m613 ( v1261 )
+L91 assert ( v1262 . m614 . m615 . m26 == v90~2 . m64 . m430 )
+L92 assert ( v1262 . m614 . m616 . m26 == v90~2 . m64 . m251 )
+L93 assert ( v1262 . m617 . m615 . m26 == v1262 . m615 . m33 )
+L94 assert ( v1262 . m617 . m616 . m26 == v1262 . m615 . map ( _ . m33 ) . m27 )
+L95 assert ( ! v749 || v1262 . m618 . isEmpty )
+L96 v1262 . m615
+L133 override protected def v9792 ( v90~2 : v90 , v1567 : Column * ) : DataFrame =
+L134 v12418 ( v90~2 . m64 ) . m368 . select ( "n1341.*" ) . select ( v12457 ( v1567 , v90~2 ) : _ * )
+L152 override protected def v82 : SparkConf =
+L153 super . m45 . setAll ( Seq ( v489 . m3267 . m226 -> v8075 . m1424 . m19 , v142 . m70 . m71 -> v3049 . m1417 . m608~2 . m19 ) )
+L164 override protected def v82 : SparkConf =
+L165 super . m45 . setAll ( Seq ( v489 . m3267 . m226 -> v8075 . m1424 . m19 , v142 . m70 . m71 -> v3049 . m1417 . m3266 . m19 ) )

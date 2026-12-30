@@ -1,0 +1,81 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.star
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER
+L27 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.OTHER.star
+L30 import org.apache.spark.internal.OTHER
+L31 import org.apache.spark.sql.star
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.expressions.OTHER
+L35 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L36 import org.apache.spark.sql.functions.expr
+L37 import org.apache.spark.sql.internal.OTHER
+L153 class v1583 private ( private val v2169 : DeltaTable , private val v166 : DataFrame , private val v2170 : Column , private val v2850 : Seq [ v2851 ] , private val v2175 : Boolean )
+L163 def this ( v2169 : DeltaTable , v166 : DataFrame , v2170 : Column , v2850 : Seq [ v2851 ] ) = this ( v2169 , v166 , v2170 , v2850 , v2175 = false )
+L176 def v2852 ( ) : v2176 =
+L177 v2176 ( this , None )
+L189 def v2852 ( v208 : String ) : v2176 =
+L190 v2852 ( expr ( v208 ) )
+L202 def v2852 ( v208 : Column ) : v2176 =
+L203 v2176 ( this , Some ( v208 ) )
+L212 def v2853 ( ) : v2177 =
+L213 v2177 ( this , None )
+L224 def v2853 ( v208 : String ) : v2177 =
+L225 v2853 ( expr ( v208 ) )
+L236 def v2853 ( v208 : Column ) : v2177 =
+L237 v2177 ( this , Some ( v208 ) )
+L246 def v2854 ( ) : v2178 =
+L247 v2178 ( this , None )
+L258 def v2854 ( v208 : String ) : v2178 =
+L259 v2854 ( expr ( v208 ) )
+L270 def v2854 ( v208 : Column ) : v2178 =
+L271 v2178 ( this , Some ( v208 ) )
+L281 new v1583 ( this . m1070 , this . m739 , this . m1071 , this . m1358 , v2175 = true )
+L294 def v2179 ( ) : DataFrame = v2855
+L295 val v345 = v2169 . toDF . sparkSession
+L296 v2856 ( v345 )
+L306 val v2857 = v2858 . m1359 ( v2859 , v345 . sessionState . conf ) ( v2860 ( v345 ) )
+L310 val v2861 = v2857 . copy ( v1285 = v2862 . m1360 ( v2857 . m717 , v777 . m26 ) )
+L314 var v2863 = v2864 ( v345 . sessionState . conf ) ( v2861 )
+L317 v2863 = v2865 ( v345 ) . apply ( v2863 )
+L318 v345 . sessionState . m1156 . m1361 ( v2863 )
+L319 v2866 ( v345 , v2863 )
+L330 new v1583 ( this . m1070 , this . m739 , this . m1071 , this . m1358 : + v2187 , this . m1090 )
+L339 var v2867 = v2169 . toDF . queryExecution . m367
+L340 var v2868 = v166 . queryExecution . m367
+L341 var v208 = v2170 . m1362
+L342 var v2869 = v2850
+L349 val v2870 = v2867 . m1259 . intersect ( v2868 . m1259 )
+L350 if ( v2870 . m23 )
+L351 val v2871 = ( v208 + : v2869 ) . map ( _ . transform { case v112 : v2872 if v2870 . contains ( v112 ) => v2873 ( v112 . m1363 : + v112 . m19 ) } )
+L363 val v2874 = v2875 . m1364 ( v2871 , Seq ( v2868 , v2867 ) )
+L364 val v2876 = org . apache . spark . sql . m609 . m1365 . m1366 ( v2874 ) . m212 [ v2875 . m1364 ]
+L366 v2868 = v2876 . m1328 ( 0 )
+L367 v2867 = v2876 . m1328 ( 1 )
+L368 v208 = v2876 . m1367 . head
+L369 v2869 = v2876 . m1367 . m1368 ( v2869 . m33 ) . m212 [ Seq [ v2851 ] ]
+L379 val v2180 = v2877 ( v2867 , v2868 , v208 , v2869 , v2878 = v2175 )
+L381 v2879 ( s1413[letters,space,backslash] + v2180 )
+L382 v2180
+L393 private [ v691 ] def v2188 ( v2169 : DeltaTable , v166 : DataFrame , v2170 : Column ) : v1583 =
+L397 new v1583 ( v2169 , v166 , v2170 , v96 )
+L463 val v2880 = v2881 ( v2190 . map ( _ . m1362 ) , v2851 . m1369 ( v96 , v96 ) )
+L466 v2189 . m1370 ( v2880 )
+L484 val v2882 = v2851 . m1369 ( v2883 = v2884 . map ( v6 => v2873 . m1371 ( v6 . m3 ) ) , v2871 = v2884 . map ( v6 => v6 . m4 . m1362 ) , v2885 = false )
+L488 val v2880 = v2881 ( v2190 . map ( _ . m1362 ) , v2882 )
+L491 v2189 . m1370 ( v2880 )
+L506 private [ v691 ] def v2188 ( v2189 : v1583 , v2190 : Option [ Column ] ) : v2176 =
+L578 val v2886 = v2887 ( v2191 . map ( _ . m1362 ) , v2851 . m1369 ( v96 , v96 ) )
+L581 v2189 . m1370 ( v2886 )
+L586 val v2888 = v2851 . m1369 ( v2883 = v704 . map ( v6 => v2873 . m1371 ( v6 . m3 ) ) , v2871 = v704 . map ( v6 => v6 . m4 . m1362 ) , v2885 = false )
+L590 val v2886 = v2887 ( v2191 . map ( _ . m1362 ) , v2888 )
+L593 v2189 . m1370 ( v2886 )
+L607 private [ v691 ] def v2188 ( v2189 : v1583 , v2191 : Option [ Column ] ) : v2177 =
+L686 val v2882 = v2851 . m1369 ( v2883 = v2884 . map ( v6 => v2873 . m1371 ( v6 . m3 ) ) , v2871 = v2884 . map ( v6 => v6 . m4 . m1362 ) , v2885 = false )
+L690 val v2880 = v2889 ( v2192 . map ( _ . m1362 ) , v2882 )
+L693 v2189 . m1370 ( v2880 )
+L708 private [ v691 ] def v2188 ( v2189 : v1583 , v2192 : Option [ Column ] ) : v2178 =

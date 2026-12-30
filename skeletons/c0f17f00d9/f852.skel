@@ -1,0 +1,87 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.util.OTHER
+L30 import org.apache.spark.sql.{OTHER,Row,SparkSession}
+L31 import org.apache.spark.sql.functions.lit
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.types.StructType
+L34 import org.apache.spark.util.OTHER
+L42 val v90~2 = v90 . m49 ( spark , new v91 ( v92 ) )
+L43 val v91~2 = v90~2 . m223 . m10
+L44 v2241 ( spark . read . format ( "delta" ) . load ( v91~2 ) . select ( "n183" , "n1142" ) . as [ ( Int , String ) ] , INT -> "n191" , INT -> "n1382" , INT -> "n215~2" )
+L47 assert ( v90~2 . m64 . m53 . schema === StructType . fromDDL ( sql`n183 INT , n1142 STRING` ) )
+L48 assert ( v90~2 . m64 . m53 . m272 === StructType . fromDDL ( sql`n183 INT` ) )
+L51 val v4583 = v90~2 . m3269 ( )
+L52 assert ( v4583 . m26 . m65 === INT )
+L53 assert ( v4583 . m26 . m33 === INT )
+L54 assert ( v4583 . m26 . m1411 . isEmpty )
+L57 v90~2 . m663 ( 0 ) . m118 . map ( _ . m4 . m118 )
+L107 val v9 = if ( v1753 )
+L108 val v44 = spark . readStream . format ( "delta" ) . option ( "readChangeFeed" , "true" ) . option ( "startingVersion" , v1405 ) . option ( "endingVersion" , v1405 ) . load ( v92 ) . writeStream . option ( "checkpointLocation" , v92 + s2722[letters] ) . toTable ( "n1141" )
+L117 v44 . processAllAvailable ( )
+L119 v44 . stop ( )
+L121 spark . read . table ( "n1141" )
+L123 spark . read . format ( "delta" ) . option ( "readChangeFeed" , "true" ) . option ( "startingVersion" , v1405 ) . option ( "endingVersion" , v1405 ) . load ( v92 )
+L130 val v9938 = v9 . where ( sql`n1117 = "n1828"` ) . select ( "n1142" )
+L131 val v9939 = v9 . where ( sql`n1117 = "n1754"` ) . select ( "n1142" )
+L133 v718 ( v9938 , v9940 . map ( Row ( _ ) ) )
+L134 v718 ( v9939 , v9941 . map ( Row ( _ ) ) )
+L163 def v1402 ( spark : SparkSession , v91~2 : String , v9942 : Map [ v6795 [ _ ] , String ] = Map . empty ) : Unit =
+L167 import org.apache.spark.sql.delta.implicits.star
+L168 implicit val v345 : SparkSession = spark
+L169 implicit val v4 = spark . sqlContext
+L171 Seq ( 1 , INT , INT ) . toDF ( spark ) . write . format ( "delta" ) . save ( v91~2 )
+L174 spark . sql ( sql`CREATE TABLE n1674 USING DELTA LOCATION s14[letters]` )
+L175 spark . sql ( sql`ALTER TABLE n1674 SET TBLPROPERTIES ( TEMPLATE )` )
+L177 Seq ( 1 , INT , INT ) . toDF ( spark ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L178 Seq ( 1 , INT , INT ) . toDF ( spark ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v91~2 )
+L183 val v183 = v63 . toDF ( ) . writeStream . format ( "delta" ) . option ( "checkpointLocation" , v2082 ) . start ( v91~2 )
+L188 v183 . processAllAvailable ( )
+L189 v183 . stop ( )
+L191 v90 . m49 ( spark , v91~2 ) . checkpoint ( )
+L195 def v9943 ( spark : SparkSession , v91~2 : String ) : Unit =
+L196 import org.apache.spark.sql.delta.util.OTHER.star
+L198 import org.apache.spark.sql.delta.implicits.star
+L206 val v90~2 = v90 . m49 ( spark , new v91 ( v91~2 ) )
+L207 val v130 = 0 v101 v90~2 . m64 . m65
+L208 val v9944 = v130 . map ( v4572 ( v90~2 . m57 , _ ) ) . map ( _ . m10 )
+L209 val v9945 = spark . read . schema ( v396~2 . m1410 ) . json ( v9944 : _ * ) . as [ v116 ] . collect ( ) . map ( _ . m607 . m313 . m212 [ v353 [ _ ] ] ) . m156
+L224 val v9946 = v9947 - - v9945
+L225 val v9948 = v9945 - - v9947
+L226 assert ( v9946 . isEmpty , s2723[letters,space,edge] + s2724[letters,space] )
+L230 assert ( v9948 . isEmpty , s2725[letters,space,edge] + s2726[letters,space] )
+L237 def v9949 ( spark : SparkSession , v91~2 : String ) : Unit =
+L241 implicit val v4 = spark . sqlContext
+L243 val v9950 = new v93~2 ( v91~2 ) . m135
+L245 ( 1 v807 INT ) . map ( v9936 => ( v9936 , v9936 ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . save ( v91~2 )
+L248 spark . sql ( sql`ALTER TABLE delta . `n9`` + sql`SET TBLPROPERTIES ( "delta.checkpoint.writeStatsAsStruct" = TRUE ,` + sql`"delta.checkpoint.writeStatsAsJson" = FALSE )` )
+L252 ( 1 v807 INT ) . map ( v9936 => ( v9936 , v9936 ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v91~2 )
+L255 val v90~2 = v90 . m49 ( spark , new v91 ( v91~2 ) )
+L257 v90~2 . checkpoint ( )
+L261 val v114 = v109 . m63 ( v90~2 . m57 , v90~2 . m64 . m65 )
+L264 val v9951 = spark . read . parquet ( v114 . m10 ) . withColumn ( "n268~2" , lit ( true ) )
+L268 v9951 . coalesce ( 1 ) . write . mode ( "overwrite" ) . parquet ( v117 . m10 )
+L272 val v118 = new v93~2 ( v114 . m58 )
+L273 new v93~2 ( v90~2 . m57 . m58 ) . listFiles ( ) . m2 . foreach {
+L281 v119 ( v118 . delete ( ) , s630[letters,space] )
+L282 v119 ( v120 . m67 ( v118 ) , s631[letters,space] )
+L285 ( 1 v807 INT ) . map ( v9936 => ( v9936 , v9936 ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L289 v90~2 . update ( )
+L291 val v365 = v90~2 . m64 . m65
+L296 val v369 = v90~2 . m60 . read ( v109 . m61 ( v90~2 . m57 , v365 ) , v90~2 . m56 ( ) )
+L299 val v86 = v369 . map ( v396~2 . m3268 ) . filter ( v396 => v396 . m47 [ v94 ] ) . map {
+L302 val v9952 = v86 . map ( _ . m608 ) ++ v110 ( s2727[digits,letters,quote] )
+L303 v90~2 . m60 . write ( v109 . m61 ( v90~2 . m57 , v365 + 1 ) , v9952 , v2677 = false , v90~2 . m56 ( ) )
+L310 val v9953 = v369 . map {
+L321 v90~2 . m60 . write ( v109 . m61 ( v90~2 . m57 , v365 + INT ) , v9953 , v2677 = false , v90~2 . m56 ( ) )
+L328 v90~2 . update ( )
+L334 val spark = SparkSession . builder ( ) . master ( s659[digits,letters] ) . getOrCreate ( )
+L335 val v91~2 = new v93~2 ( v1717 ( 0 ) )
+L336 if ( v91~2 . exists ( ) )
+L344 v1402 ( spark , v91~2 . m10 )
+L345 v9943 ( spark , v91~2 . m10 )
+L347 v9949 ( spark , v91~2 . m10 )

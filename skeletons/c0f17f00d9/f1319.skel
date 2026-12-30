@@ -1,0 +1,29 @@
+language java
+L25 import org.apache.spark.SparkConf
+L26 import org.apache.spark.sql.*
+L27 import org.apache.spark.sql.delta.OTHER
+L28 import org.apache.spark.sql.streaming.StreamingQuery
+L29 import org.apache.spark.sql.types.DataTypes
+L30 import org.apache.spark.sql.types.StructType
+L44 protected SparkSession spark
+L58 SparkConf v2 = new SparkConf ( ) . set ( "spark.sql.catalog.OTHER" , "n1162.n1163.n1165.n1277.n1109~2.n568~2.n301.n1799" ) . set ( "spark.sql.catalog.OTHER.OTHER" , v1288 . m135 ( ) ) . set ( "spark.sql.extensions" , "n1176.n1109~2.n1277.n1797" ) . set ( "spark.sql.catalog.spark_catalog" , "n1162.n1163.n1165.n1277.n1109~2.n301.n1798" ) . setMaster ( s636[letters] ) . setAppName ( v8019 ( ) . m314 ( ) )
+L68 spark = SparkSession . builder ( ) . config ( v2 ) . getOrCreate ( )
+L73 if ( spark != null )
+L79 spark . stop ( )
+L80 spark = null
+L99 Dataset < Row > v51 = spark . sql ( sql )
+L100 List < Row > v2447 = v51 . collectAsList ( )
+L117 protected void v13023 ( Dataset < Row > v2656 , List < Row > v1315 )
+L118 List < Row > v2447 = v2656 . collectAsList ( )
+L133 protected List < Row > v13032 ( Dataset < Row > v182~2 , String v2414 )
+L135 StreamingQuery v1913 = null
+L137 v1913 = v182~2 . writeStream ( ) . format ( "memory" ) . queryName ( v2414 ) . outputMode ( "append" ) . start ( )
+L145 v1913 . processAllAvailable ( )
+L148 Dataset < Row > v41 = spark . sql ( sql`SELECT * FROM` + v2414 )
+L149 return v41 . collectAsList ( )
+L151 if ( v1913 != null )
+L152 v1913 . stop ( )
+L166 scala . Option < String > v2394 = spark . conf ( ) . getOption ( v140 )
+L167 spark . conf ( ) . set ( v140 , v141 )
+L172 spark . conf ( ) . set ( v140 , v2394 . get ( ) )
+L174 spark . conf ( ) . unset ( v140 )

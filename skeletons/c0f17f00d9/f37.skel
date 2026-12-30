@@ -1,0 +1,10 @@
+language scala
+L26 import org.apache.spark.sql.SparkSession
+L104 val spark = SparkSession . builder ( ) . appName ( s658[letters,space] ) . master ( s659[digits,letters] ) . config ( "spark.ui.enabled" , "false" ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "spark.sql.catalog.OTHER" , "n1176.n1177.n1165.n1178" ) . config ( "spark.sql.catalog.OTHER.OTHER" , v213 ) . config ( "spark.sql.catalog.OTHER.OTHER" , v214 ) . getOrCreate ( )
+L119 spark . sql ( sql`CREATE TABLE n1179 . n1180 . n1181 ( n183 BIGINT , n1140 STRING ) | USING DELTA | TBLPROPERTIES ( "n1109~2.n1182.n1183" = "n1184" )` . m32 )
+L124 spark . sql ( sql`INSERT INTO n1179 . n1180 . n1181 VALUES ( 1 , "n1185" ) , ( INT , "n1186" )` )
+L126 val v183 = spark . readStream . table ( "n1179.n1180.n1181" ) . writeStream . format ( "console" ) . option ( "checkpointLocation" , v114 ) . start ( )
+L133 v183 . awaitTermination ( INT )
+L134 v183 . stop ( )
+L136 spark . sql ( sql`DROP TABLE IF EXISTS n1179 . n1180 . n1181` )
+L138 spark . stop ( )

@@ -1,0 +1,7 @@
+language scala
+L18 import org.apache.spark.sql.delta.OTHER
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.SparkSession
+L22 import org.apache.spark.sql.OTHER.catalog.OTHER
+L56 def v7852 ( spark : SparkSession , v1729 : Map [ String , String ] , v445 : Option [ v446~2 ] = None ) : Map [ String , String ] =
+L61 if ( spark . sessionState . conf . getConf ( v142 . m1313 ) )

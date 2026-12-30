@@ -1,0 +1,10 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.SparkConf
+L25 import org.apache.spark.sql.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L29 override protected def v82 : SparkConf = super . m45 . set ( v489 . m1839 . m226 , "false" ) . set ( v12292 , "n1184" )
+L35 override protected def v82 : SparkConf = super . m45 . set ( v489 . m1839 . m226 , "true" )

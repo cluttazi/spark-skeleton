@@ -1,0 +1,198 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.clustering.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.stats.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.util.OTHER
+L33 import org.apache.spark.sql.{AnalysisException,OTHER,Row}
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.expressions.OTHER
+L36 import org.apache.spark.sql.functions.col
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.types.{ArrayType,IntegerType,StructField,StructType}
+L39 import org.apache.spark.util.OTHER
+L47 spark . conf . set ( v142 . m2934 . m71 , "true" )
+L113 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L132 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L142 protected def v12379 ( v2187 : String , v165 : String , v12380 : Seq [ String ] , v12381 : Int , v550 : Option [ String ] , v4905 : Seq [ String ] = Seq . empty , v131 : Option [ String ] = None , v2804 : String = "" ) : Unit =
+L164 sql ( sql`CREATE TABLE IF NOT EXISTS TEMPLATE USING DELTA TEMPLATE` )
+L166 if ( v550 . isEmpty )
+L175 v12362 ( v2187 , v165 , v550 . m26 , v12382 , v12383 . m15 , v131 )
+L180 protected def v12384 ( v550 : String , v12385 : Int ) ( v12386 : String => Unit ) : Unit =
+L220 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L231 spark . createDataFrame ( spark . sparkContext . parallelize ( v63 ) , StructType ( v88 ) ) . write . mode ( "append" ) . format ( "delta" ) . saveAsTable ( v8500 )
+L234 val ( _ , v532~2 ) = v90 . m1045 ( spark , new v719 ( v8500 ) )
+L246 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L247 sql ( sql`CREATE TABLE TEMPLATE LIKE TEMPLATE LOCATION s14[letters]` )
+L267 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L273 val v14 = v758 [ v3509 ]
+L276 val v550 = v90 . m49 ( spark , v719 ( v8500 ) ) . update ( ) . m53 . schema
+L278 val v12387 = v550 . m1749 ( v6490 ( v946 ) . fieldNames ( ) ) . map ( _ . m4 . m211 )
+L281 assert ( v12387 . m23 , s4569[letters,space,edge,quote] + s4570[letters,space] )
+L283 v1927 ( v14 , "n4758" , v1731 = Map ( "n4759" -> s4571[letters,space] ) )
+L299 val v14 = v758 [ v3509 ]
+L303 v1927 ( v14 , "n4760" , v1731 = Map ( "n4761" -> s650[digits] , "n4762" -> s961[digits] ) )
+L317 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L318 val v14 = v758 [ v3509 ]
+L322 v1927 ( v14 , "n4760" , v1731 = Map ( "n4761" -> s650[digits] , "n4762" -> s961[digits] ) )
+L334 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719~2 )
+L353 val v98 = if ( v2187 == "n2089~2" ) sql`CREATE TABLE` else s4572[letters,space]
+L355 val v550 = s4573[digits,letters,space]
+L357 v12384 ( v550 = v550 , v12385 = v12388 )
+L362 val v2806 = v90 . m49 ( spark , v719 ( v2804 ) )
+L365 val v14 = v758 [ v3509 ] ( v12379 ( v2187 , v2169 , "n1172" : : "n1075.n1258" : : "n1075.n1265" : : "n1076" : : v96 , v12388 , Some ( v550 ) ) )
+L372 v1927 ( v14 , "n4763" , v1731 = Map ( "n1552" -> s4574[digits,letters,space] , "n1319" -> s4575[digits,letters,space,newline,long] . m32 ) )
+L384 v12379 ( v2187 , v2169 , "n1172" : : "n1075.n1258" : : v96 , v12388 , Some ( v550 ) )
+L402 val v550 = s4573[digits,letters,space]
+L404 v12384 ( v550 = v550 , v12385 = v12388 )
+L409 val v2806 = v90 . m49 ( spark , v719 ( v2804 ) )
+L410 val v8234 = v90 . m49 ( spark , s14[letters] )
+L411 val v757 = new v93~2 ( v8234 . m223 . m10 . replace ( s947[letters] , "" ) )
+L412 val v12389 = if ( v757 . listFiles ( ) != null )
+L414 v757 . listFiles ( ) . m33
+L421 val v14 = v758 [ v3509 ] ( v12379 ( v2187 , v165 , "n1172" : : "n1075.n1258" : : "n1075.n1265" : : "n1076" : : v96 , v12388 , None , v131 = Some ( v361 . m150 ) , v2804 = v2804 ) )
+L430 v1927 ( v14 , "n4763" , v1731 = Map ( "n1552" -> s4574[digits,letters,space] , "n1319" -> s4575[digits,letters,space,newline,long] . m32 ) )
+L443 v12379 ( v2187 , v165 , "n1172" : : "n1075.n1258" : : v96 , v12388 , None , v2804 = v2804 )
+L463 v12384 ( v550 = v12390 , v12385 = v12388 )
+L468 val v2806 = v90 . m49 ( spark , v719 ( v2804 ) )
+L470 val v14 = v758 [ v3509 ] ( v12379 ( "n2089~2" , v2169 , "n1172" : : "n1075.n1258" : : v96 , v12388 , Some ( v12390 ) ) )
+L477 v1927 ( v14 , "n4758" , v1731 = Map ( "n4759" -> s4576[digits,letters,space] ) )
+L491 sql ( sql`CREATE TABLE TEMPLATE ( n192 INT , n18 STRING ) USING DELTA` )
+L492 spark . range ( INT ) . map ( v95 => ( v95 . m485 ( ) , s4577[letters,space] ) ) . toDF ( "n192" , "n18" ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v2804 )
+L510 sql`INSERT INTO TEMPLATE SELECT * FROM TEMPLATE`
+L526 sql ( sql`CREATE TABLE TEMPLATE ( n192 INT , n18 STRING ) USING DELTA` )
+L527 spark . range ( INT ) . map ( v95 => ( v95 . m485 ( ) , s4577[letters,space] ) ) . toDF ( "n192" , "n18" ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v2804 )
+L538 spark . table ( v2804 ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "overwriteSchema" , "true" ) . saveAsTable ( v10751 )
+L577 val v14 = v758 [ v3509 ]
+L578 sql ( sql`ALTER TABLE TEMPLATE DROP COLUMNS ( n1075 )` )
+L580 v1927 ( v14 , "n4764" , v1731 = Map ( "n3568" -> "n1075" ) )
+L586 sql ( sql`ALTER TABLE TEMPLATE DROP COLUMNS ( n1076 )` )
+L593 val v14 = v758 [ v3509 ]
+L594 sql ( sql`ALTER TABLE TEMPLATE DROP COLUMNS ( n1075 , n1076 )` )
+L596 v1927 ( v14 , "n4764" , v1731 = Map ( "n3568" -> s4578[digits,letters] ) )
+L608 val v14 = v758 [ v3509 ]
+L609 sql ( sql`ALTER TABLE TEMPLATE DROP COLUMNS ( n1075 , n1252 )` )
+L611 v1927 ( v14 , "n4764" , v1731 = Map ( "n3568" -> "n1075" ) )
+L624 val v14 = v758 [ v3509 ]
+L625 sql ( sql`ALTER TABLE TEMPLATE DROP COLUMNS ( TEMPLATE )` )
+L627 v1927 ( v14 , "n4764" , v1731 = Map ( "n3568" -> "n186.n1099" ) )
+L633 sql ( sql`ALTER TABLE TEMPLATE DROP COLUMNS ( n186 . n127 )` )
+L634 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v10751 ) )
+L650 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1076 )` )
+L654 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1252 . `n4765` , `n4766` . n1174 )` )
+L659 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1252 . n1253 , `n4766` . `n4767` , `n4768` )` )
+L663 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n1076 TO `n4769`` )
+L664 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( `n4769` )` )
+L668 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( `n4770` )` )
+L685 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( `n4771` )` )
+L706 val v14 = v758 [ v3509 ]
+L707 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n186 , n1099 , n127 , n191 , n1382 )` )
+L709 v1927 ( v14 , "n4760" , v1731 = Map ( "n4761" -> s650[digits] , "n4762" -> s961[digits] ) )
+L719 v1117 ( sql`ALTER TABLE CLUSTER BY - n4658 n4772` )
+L727 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1104 )` )
+L731 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n186 . n1099 , n183 )` )
+L736 v1117 ( sql`ALTER TABLE CLUSTER BY - n301 n4773 n3046 COLUMNS WHEN n3749` )
+L743 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1104 , n183 )` )
+L748 v1117 ( sql`ALTER TABLE CLUSTER BY - n3497 n4772` )
+L752 val v14 = v758 [ AnalysisException ]
+L753 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1590 )` )
+L755 assert ( v14 . m373 . contains ( s4579[letters,space,quote] ) )
+L759 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n183 , n183 )` )
+L766 v1117 ( sql`ALTER TABLE CLUSTER BY n1080` )
+L772 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY n1080~2` )
+L785 ( 1 v101 INT ) . map ( v95 => ( v95 , v95 . m10 ) ) . toDF ( "n186" , "n1099" ) . write . mode ( "append" ) . format ( "delta" ) . saveAsTable ( v10751 )
+L788 val ( v90~2 , v532~2 ) = v90 . m1045 ( spark , v719 ( v10751 ) )
+L802 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY n1080~2` )
+L805 ( INT v101 INT ) . map ( v95 => ( v95 , v95 . m10 ) ) . toDF ( "n186" , "n1099" ) . repartition ( INT ) . write . mode ( "append" ) . format ( "delta" ) . saveAsTable ( v10751 )
+L829 val v14 = v758 [ v2145 ]
+L830 sql ( sql`OPTIMIZE TEMPLATE WHERE n186 > 0 AND n1099 = n510` )
+L832 v1927 ( v14 , "n4774" , v1731 = Map ( "n4775" -> s4580[digits,letters,space] ) )
+L840 sql ( sql`OPTIMIZE TEMPLATE ZORDER BY ( n186 )` )
+L851 val v550 = s4581[digits,letters,space]
+L854 v12384 ( v550 = v550 , v12385 = v12388 )
+L859 v12379 ( "n2089~2" , v10751 , "n1172" : : "n1075.n1258" : : v96 , v12388 , Some ( v550 ) )
+L866 val v14 = v758 [ v3509 ]
+L873 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v10751 ) )
+L874 v1927 ( v14 , "n4763" , v1731 = Map ( "n1552" -> "n1075.n1265" , "n1319" -> v532~2 . m3953 . m2367 ) )
+L891 val v550 = s4582[digits,letters,space]
+L894 v12384 ( v550 = v550 , v12385 = v12388 )
+L898 v12379 ( "n2089~2" , v10751 , Seq ( "n1100" , "n1101" ) , v12388 , Some ( v550 ) )
+L906 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , INT , INT , INT ) , ( INT , INT , INT , INT )` )
+L909 sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN n1100 AFTER n1621` )
+L912 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719 ( v10751 ) )
+L918 val v14 = v758 [ v3509 ]
+L919 sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN n1101 AFTER n1621` )
+L921 assert ( v14 . m3954 . contains ( "n4763" ) )
+L924 sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN n1101 AFTER n1621` )
+L925 val ( _ , v2624 ) = v90 . m1045 ( spark , v719 ( v10751 ) )
+L946 sql ( sql`CREATE TABLE TEMPLATE ( n1075 INT , n1076 INT , n1252 INT )` + sql`USING n1109~2 CLUSTER BY ( n1075 , n1076 )` )
+L949 ( 1 v101 INT ) . map ( v95 => ( v95 , v95 + INT , v95 + INT ) ) . toDF ( "n1075" , "n1076" , "n1252" ) . repartitionByRange ( INT , col ( "n1075" ) ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v2282 )
+L954 val ( _ , v12391 ) = v90 . m1045 ( spark , v3365 )
+L965 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L968 val ( _ , v12392 ) = v90 . m1045 ( spark , v719 ( v12393 ) )
+L974 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY n1080~2` )
+L975 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE VERSION AS OF INT` )
+L976 val ( _ , v12394 ) = v90 . m1045 ( spark , v719 ( v12395 ) )
+L981 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L982 val ( _ , v12396 ) = v90 . m1045 ( spark , v719 ( v12397 ) )
+L989 v1117 ( sql`ALTER TABLE CLUSTER BY n1080 IS n186 NO - n4108 ON n1598 - n1517 TABLES` )
+L992 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 STRING ) USING DELTA` )
+L994 val ( _ , v2486 ) = v90 . m1045 ( spark , v719~2 )
+L998 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY n1080~2` )
+L999 v14 =>
+L1000 v14 . m3504 == v9154 . m3505 . m19 && v14 . m1296 . get ( "n3388" ) . contains ( "n1109~2.n2267.n1507~2.n2376" )
+L1006 val ( _ , v10172 ) = v90 . m1045 ( spark , v719~2 )
+L1016 v1117 ( sql`ALTER TABLE SET n545~2 PROPERTIES NOT n4516 FOR n1522` )
+L1019 val v14 = v758 [ v2145 ]
+L1025 v1927 ( v14 , "n4776" , v1731 = Map ( "n3208" -> "n1522" ) )
+L1037 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 STRING ) USING DELTA` )
+L1038 val ( _ , v2106 ) = v90 . m1045 ( spark , v719~2 )
+L1041 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n186 )` )
+L1044 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 0` )
+L1045 val ( _ , v4256 ) = v90 . m1045 ( spark , v719~2 )
+L1053 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n1099 )` )
+L1056 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 0` )
+L1064 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY n1080~2` )
+L1067 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 0` )
+L1075 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L1077 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 0` )
+L1083 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT ) USING DELTA` )
+L1084 val ( _ , v2106 ) = v90 . m1045 ( spark , v719~2 )
+L1089 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L1091 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 0` ) . collect
+L1092 val ( _ , v4256 ) = v90 . m1045 ( spark , v719~2 )
+L1100 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT ) USING DELTA` )
+L1101 val ( _ , v2106 ) = v90 . m1045 ( spark , v719~2 )
+L1106 sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n186 )` )
+L1108 sql ( sql`RESTORE TABLE TEMPLATE TO VERSION AS OF 0` )
+L1110 val ( _ , v4256 ) = v90 . m1045 ( spark , v719~2 )
+L1117 val v14 = v758 [ v3509 ]
+L1120 v1927 ( v14 , "n4758" , v1731 = Map ( "n4759" -> s4583[letters,space] ) )
+L1149 sql ( sql`CREATE TABLE TEMPLATE ( n192 INT , n18 STRING ) USING DELTA` )
+L1174 sql ( sql`CREATE TABLE TEMPLATE ( n192 INT , n18 STRING ) USING DELTA` )
+L1182 val v14 = v758 [ v3509 ]
+L1190 v1927 ( v14 , "n4777" , v1731 = Map . empty )
+L1205 sql ( sql`CREATE TABLE TEMPLATE ( n192 INT , n18 STRING ) USING DELTA` )
+L1213 sql ( sql`CREATE TABLE TEMPLATE USING DELTA PARTITIONED BY ( n192 ) TEMPLATE` + sql`SELECT 1 n192 , "n186" n18` )
+L1256 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L1285 sql ( sql`CREATE TABLE delta . `n9` ( n1075 INT , n1076 STRING ) USING DELTA` + sql`CLUSTER BY ( n1075 )` )
+L1292 sql ( sql`CREATE n3260 TABLE TEMPLATE USING DELTA` + sql`n1148 s14[letters]` )
+L1304 sql ( sql`CREATE TABLE delta . `n9` ( n1075 INT , n1076 STRING ) USING DELTA` + sql`CLUSTER BY ( n1075 )` )
+L1309 val v14 = v758 [ v3509 ]
+L1311 sql ( sql`CREATE n3260 TABLE TEMPLATE ( n1075 INT , n1076 STRING ) USING DELTA` + sql`n1148 s14[letters]` )
+L1314 v1927 ( v14 , "n4778" , v1731 = Map ( "n1131" -> v361 . m58~2 . m10 . m315 ( "/" ) , "n4779" -> "" , "n4780" -> "n1075" ) )
+L1330 sql ( sql`CREATE TABLE delta . `n9` ( n1075 INT , n1076 STRING ) USING DELTA` + sql`CLUSTER BY ( n1075 )` )
+L1335 val v14 = v758 [ v3509 ]
+L1336 sql ( sql`CREATE n3260 TABLE TEMPLATE ( n1075 INT , n1076 STRING ) USING DELTA` + sql`CLUSTER BY ( n1076 ) n1148 s14[letters]` )
+L1339 v1927 ( v14 , "n4778" , v1731 = Map ( "n1131" -> v361 . m58~2 . m10 . m315 ( "/" ) , "n4779" -> "n1076" , "n4780" -> "n1075" ) )
+L1358 sql ( sql`CREATE TABLE delta . `n9` ( n1075 INT , n1076 STRING ) USING DELTA` + sql`CLUSTER BY ( n1075 )` )
+L1363 sql ( sql`CREATE n3260 TABLE TEMPLATE ( n1075 INT , n1076 STRING ) USING DELTA` + sql`CLUSTER BY ( n1075 ) n1148 s14[letters]` )
+L1378 sql ( sql`CREATE TABLE delta . `n9` ( n1075 INT , n1076 STRING ) USING DELTA` )
+L1382 val v14 = v758 [ v3509 ]
+L1383 sql ( sql`CREATE n3260 TABLE TEMPLATE ( n1075 INT , n1076 STRING ) USING DELTA` + sql`CLUSTER BY ( n1075 ) n1148 s14[letters]` )
+L1386 v1927 ( v14 , "n4778" , v1731 = Map ( "n1131" -> v361 . m58~2 . m10 . m315 ( "/" ) , "n4779" -> "n1075" , "n4780" -> "" ) )

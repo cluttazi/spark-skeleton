@@ -1,0 +1,111 @@
+language scala
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.star
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L33 import org.apache.spark.SparkException
+L34 import org.apache.spark.sql.{OTHER,Row}
+L35 import org.apache.spark.sql.functions.col
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.util.OTHER
+L61 spark . sql ( sql`SET "spark.sql.session.OTHER" = s14[letters]` )
+L75 private def v8407 ( v90~2 : v90 , v365 : Long ) : Unit =
+L76 val v102 = v90~2 . m57 . m55 ( v90~2 . m56 ( ) )
+L77 v90~2 . m1643 ( v365 + 1 ) . filter {
+L79 . foreach ( v100 => v102 . delete ( v100 . m150 , true ) )
+L81 assert ( v90 . m49 ( spark , v90~2 . m223 ) . update ( ) . m65 === v365 )
+L91 spark . range ( v2063 = 1 , v1229 = INT , v2279 = 1 , v2284 = v8408 ) . toDF ( "n1100" ) . withColumn ( "n1101" , col ( "n1100" ) ) . withColumn ( "n1621" , col ( "n1100" ) ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L95 assert ( v90~2 . update ( ) . m65 === v365 )
+L96 assert ( v90~2 . m64 . m1951 . m26 . m328 . map ( _ . m33 ) === v8409 )
+L97 assert ( v90~2 . m1303 ( v365 ) . m26 . m328 . map ( _ . m33 ) === v8409 )
+L100 def v90~2 : v90 = v90 . m49 ( spark , v91~2 )
+L124 sql ( sql`DELETE FROM delta . `n9` WHERE n1100 != 1` ) . collect ( )
+L125 assert ( v90~2 . update ( ) . m65 === INT )
+L126 assert ( v90~2 . m64 . m1951 . m26 . m328 === None )
+L127 val v8410 = v90~2 . m64 . m1951 . m26 . m250
+L128 assert ( v8410 < INT )
+L132 v8411 ( v365 = INT , v8408 = 1 , v8409 = Some ( v8410 + 1 ) )
+L141 v8411 ( v365 = INT , v8408 = 1 , v8409 = Some ( v8410 + INT ) )
+L145 sql ( sql`DELETE FROM delta . `n9` WHERE n1100 >= 0` ) . collect ( )
+L146 assert ( v90~2 . update ( ) . m65 === INT )
+L147 assert ( v90~2 . m64 . m1951 . m26 . m328 === Some ( Seq ( ) ) )
+L164 val v9 = spark . range ( INT ) . coalesce ( 1 ) . toDF ( )
+L165 v9 . write . format ( "delta" ) . save ( v1288 . m10 ( ) )
+L166 val v90~2 = v90 . m49 ( spark , new v91 ( v1288 . m83 ) )
+L167 assert ( v90~2 . update ( ) . m328 . collect ( ) . map ( _ . m2496 ) . forall ( _ . isEmpty ) )
+L172 val v1913 = sql`DELETE FROM delta . `n9` WHERE n183 >= 0`
+L181 v90~2 . m57 . m55 ( v90~2 . m56 ( ) ) . delete ( v90~2 . m223 , true )
+L183 spark . range ( INT , INT ) . coalesce ( 1 ) . toDF ( ) . write . format ( "delta" ) . save ( v1288 . m10 ( ) )
+L225 spark . range ( 1 , INT ) . toDF ( "n1100" ) . withColumn ( "n1101" , col ( "n1100" ) ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L228 def v90~2 : v90 = v90 . m49 ( spark , v91~2 )
+L229 assert ( v90~2 . update ( ) . m1951 . m26 . m328 . m23 )
+L230 sql ( sql`ALTER TABLE delta . `n9` CHANGE COLUMN n1101 n1267~2` )
+L231 assert ( v90~2 . update ( ) . m1951 . m26 . m328 . isEmpty )
+L232 sql ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( "n186" = "n1099" )` )
+L233 assert ( v90~2 . update ( ) . m1951 . m26 . m328 . m23 )
+L241 def v90~2 : v90 = v90 . m49 ( spark , v91~2 )
+L244 val v3171 = v90~2 . update ( )
+L246 val v4612 = v90~2 . update ( )
+L256 sql ( sql`CREATE TABLE delta . `n9` USING DELTA LOCATION s14[letters]` )
+L258 assert ( v90~2 . update ( ) . m1951 . m26 . m328 == Option ( v96 ) )
+L262 spark . range ( 1 , INT ) . filter ( "false" ) . write . format ( "delta" ) . option ( "mergeSchema" , "true" ) . mode ( "append" ) . save ( v91~2 )
+L266 assert ( v90~2 . update ( ) . m65 == 1 )
+L267 assert ( v90~2 . update ( ) . m1951 . m26 . m328 == Option ( v96 ) )
+L271 spark . range ( 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L273 assert ( v90~2 . update ( ) . m1951 . m26 . m328 . m23 )
+L274 assert ( v90~2 . update ( ) . m1951 . m26 . m328 . m26 . m33 > 0 )
+L290 private def v882 ( v90~2 : v90 , v1659 : Int , v8412 : Option [ Int ] ) : Unit =
+L291 spark . range ( 1 , INT , 1 , v2284 = v1659 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v90~2 . m223 . m10 )
+L297 assert ( v90~2 . m64 . m1951 . m26 . m328 . map ( _ . m33 ) === v8412 )
+L300 private def v8413 ( v90~2 : v90 , v365 : Int ) : Unit =
+L301 val v4638 = v90~2 . m1303 ( v365 ) . m26
+L302 assert ( v4638 . m328 . m23 )
+L303 val v8414 = v4638 . m328 . m26
+L306 val v8415 = v4638 . copy ( v505 = Some ( v8414 . m1030 ( 1 ) ) , v1659 = v4638 . m250 - 1 )
+L308 val v8061 = v109 . m1304 ( v90~2 . m57 , v365 )
+L309 v90~2 . m60 . write ( v8061 , v86 = Seq ( v113 . toJson ( v8415 ) ) . m350 , v2677 = true , v451 = v90~2 . m56 ( ) )
+L316 private def v8416 ( v90~2 : v90 , v365 : Int ) : Unit =
+L317 val v4638 = v90~2 . m1303 ( v365 ) . m26
+L318 assert ( v4638 . m328 . m23 )
+L319 val v8414 = v4638 . m328 . m26
+L322 val v8415 = v4638 . copy ( v505 = Some ( v8414 . map ( _ . copy ( v521 = INT ) ) ) )
+L323 val v8061 = v109 . m1304 ( v90~2 . m57 , v365 )
+L324 v90~2 . m60 . write ( v8061 , v86 = Seq ( v113 . toJson ( v8415 ) ) . m350 , v2677 = true , v451 = v90~2 . m56 ( ) )
+L331 private def v8417 ( v90~2 : v90 , v8418 : Boolean ) : Unit =
+L334 val v4638 = v90~2 . m1303 ( v90~2 . update ( ) . m65 ) . m26
+L335 assert ( v4638 . m328 . m23 )
+L336 assert ( v4638 . m328 . m26 . count ( _ . m1294 == INT ) > 0 === v8418 )
+L345 var v90~2 = v90 . m49 ( spark , v361 . m83 )
+L349 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L353 v8416 ( v90~2 , v365 = 0 )
+L355 v90~2 = v90 . m49 ( spark , v361 . m83 )
+L360 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L361 v8417 ( v90~2 , v8418 = true )
+L370 v882 ( v90~2 , v1659 = INT , v8412 = None )
+L379 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L380 v8417 ( v90~2 , v8418 = false )
+L392 var v90~2 = v90 . m49 ( spark , v361 . m83 )
+L396 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L400 v8416 ( v90~2 , v365 = 0 )
+L402 v90~2 = v90 . m49 ( spark , v361 . m83 )
+L410 v882 ( v90~2 , v1659 = INT , v8412 = None )
+L419 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L420 v8417 ( v90~2 , v8418 = false )
+L432 var v90~2 = v90 . m49 ( spark , v361 . m83 )
+L435 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L438 v8413 ( v90~2 , v365 = 0 )
+L440 v90~2 = v90 . m49 ( spark , v361 . m83 )
+L445 v882 ( v90~2 , v1659 = INT , v8412 = None )
+L457 var v90~2 = v90 . m49 ( spark , v361 . m83 )
+L459 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L460 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L461 v8416 ( v90~2 , v365 = 1 )
+L464 v90~2 = v90 . m49 ( spark , v361 . m83 )
+L465 v90~2 . update ( )
+L471 v90~2 . checkpoint ( )
+L478 v882 ( v90~2 , v1659 = INT , v8412 = Some ( INT ) )
+L485 v90~2 . checkpoint ( )
+L498 assert ( ! v532 . m3368 ( spark ) )
+L500 assert ( v532 . m3368 ( spark ) )
+L506 assert ( ! v532 . m3368 ( spark ) )

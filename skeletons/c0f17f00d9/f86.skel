@@ -1,0 +1,18 @@
+language scala
+L30 import org.apache.spark.sql.SparkSession
+L43 def v828 ( spark : SparkSession , v131 : String , v88 : v88~2 , v138 : Seq [ Map [ String , Any ] ] , v829 : Int = 1 ) : v165~2 =
+L50 val v811 = new v536 ( spark . sessionState . m197 ( ) )
+L52 val v165 = v811 . create ( v88 , v590~2 . m396 ( ) , v131 )
+L58 v830 ( v165 , v138 , v829 )
+L59 v165
+L71 def v830 ( v165 : v165~2 , v138 : Seq [ Map [ String , Any ] ] , v829 : Int , v757 : Option [ String ] = None ) : Unit =
+L76 val v88 = v165 . schema ( )
+L78 val v831 = v832 . create ( v88 )
+L80 case ( v140 , v141 ) => v831 . m397 ( v140 , v141 )
+L82 v831
+L85 val v833 = v757 . m18 ( v165 . location ( ) + s800[letters] )
+L87 val v834 : v834~2 [ v832 ] = v835 . write ( v165 . io ( ) . m398 ( v833 ) ) . schema ( v88 ) . m399 ( v836 . m400 _ ) . overwrite ( ) . build ( )
+L94 v834 . m401 ( v369 . m166 )
+L96 v834 . m402
+L99 val v518 = v515~2 . builder ( v590~2 . m396 ( ) ) . m403 ( v165 . io ( ) . m404 ( v833 ) ) . m405 ( v834 . metrics ( ) ) . build ( )
+L104 v165 . m275 . m263 ( v518 ) . m48

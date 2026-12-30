@@ -1,0 +1,32 @@
+language scala
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.SparkConf
+L33 protected def v8168 : Boolean = spark . conf . get ( v142 . m660 )
+L123 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L124 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L125 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L157 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L180 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L213 if ( v8168 )
+L231 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L232 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L233 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L235 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L236 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L269 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L270 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L273 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L274 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L302 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L303 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L307 sql ( sql`RESTORE TABLE TEMPLATE VERSION AS OF 1` )
+L342 override protected def v82 : SparkConf = super . m45 . set ( v142 . m660 . m71 , "true" ) . set ( v142 . m1637 . m71 , "true" ) . set ( v142 . m1638 . m71 , "true" ) . set ( v142 . m1639 . m71 , "true" )
+L357 override protected def v82 : SparkConf = super . m45 . set ( v142 . m660 . m71 , "true" ) . set ( v142 . m1637 . m71 , "true" ) . set ( v142 . m1638 . m71 , "false" ) . set ( v142 . m1639 . m71 , "false" )
+L371 override protected def v82 : SparkConf = super . m45 . set ( v142 . m660 . m71 , "true" ) . set ( v142 . m1637 . m71 , "false" )
+L379 override protected def v82 : SparkConf = super . m45 . set ( v142 . m660 . m71 , "false" )
+L401 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L402 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )
+L403 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )

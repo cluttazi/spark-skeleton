@@ -1,0 +1,20 @@
+language scala
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER=>OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.util.OTHER.OTHER
+L29 import io.delta.tables.{DeltaTable=>OTHER}
+L31 import org.apache.spark.sql.{OTHER,Row}
+L32 import org.apache.spark.sql.functions.lit
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.util.{OTHER,OTHER}
+L81 val v881 = v8275 ( s790[letters,quote] )
+L82 spark . sql ( v881 ) . collect ( )
+L185 var v9 = v138 . toDF ( v8276 )
+L187 v9 = v9 . withColumn ( v1228 , lit ( v1088 ) )
+L189 v9 . write . format ( "delta" ) . mode ( "append" ) . save ( v2839 . m194 . m223 . m10 )
+L205 sql`DELETE FROM TEMPLATE WHERE TEMPLATE IN TEMPLATE`
+L213 v51 = v8277 ( spark , v90~2 )
+L231 sql`UPDATE TEMPLATE SET TEMPLATE = TEMPLATE WHERE TEMPLATE IN TEMPLATE`
+L239 v51 = v8278 ( spark , v90~2 )
+L269 v51 = v8279 ( spark , v90~2 )

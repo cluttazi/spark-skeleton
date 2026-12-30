@@ -1,0 +1,34 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,DeltaTable,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L30 import org.apache.spark.sql.{AnalysisException,DataFrame}
+L31 import org.apache.spark.sql.OTHER.OTHER
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.sql.types.star
+L34 import org.apache.spark.util.OTHER
+L102 spark . sql ( sql`CREATE TABLE TEMPLATE ( n183 LONG ) USING DELTA` )
+L121 spark . sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA n1487` + sql`( s1170[letters] = "n1184" )` )
+L133 v90 . m49 ( spark , v719 ( v169 ) ) . update ( )
+L147 val v90~2 = v90 . m49 ( spark , v719 ( v169 ) )
+L148 v12532 ( v90~2 . update ( ) . schema , v6445 . split ( s662[backslash] ) )
+L166 v532~2 . m328 . orderBy ( "n1644" ) . collect ( ) . map ( v93 => new v1093 ( ) . m544 ( v93 . m362 ) )
+L261 sql ( sql`SELECT TEMPLATE FROM TEMPLATE` )
+L270 def v12533 ( v169 : String , v748 : String , v191 : Int , v12534 : Int ) : Unit =
+L275 val v1913 = sql ( sql`SELECT * FROM TEMPLATE WHERE TEMPLATE` )
+L276 v12533 ( v1913 , v191 , v12534 )
+L283 def v12533 ( v1913 : DataFrame , v191 : Int , v12534 : Int ) : Unit =
+L287 assert ( v1913 . count ( ) === v191 , s4840[letters,space] )
+L288 val v746 = v12535 ( v1913 )
+L289 assert ( v746 === v12534 , s4904[letters,space] )
+L293 def v12535 ( v12536 : String ) : Int =
+L294 v12535 ( sql ( v12536 ) )
+L298 def v12535 ( v9 : DataFrame ) : Int =
+L299 val v12537 = v9 . queryExecution . m612 . collect {
+L300 case DeltaTable ( v4314 : v1877 ) => v4314 . m1308
+L302 assert ( v12537 . m33 == 1 )
+L303 v12537 . head . m615 . m24
+L308 sql ( sql`ALTER TABLE TEMPLATE DROP n1196 TEMPLATE` )
+L314 sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN TEMPLATE TYPE TEMPLATE` )
+L341 sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 `n9`` )

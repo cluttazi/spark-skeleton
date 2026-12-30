@@ -1,0 +1,25 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.Row
+L28 import org.apache.spark.sql.functions.{col,lit}
+L29 import org.apache.spark.util.OTHER
+L526 spark . range ( 0 , INT , INT ) . write . format ( "delta" ) . save ( v166 )
+L527 spark . range ( INT ) . write . format ( "delta" ) . save ( v1285 )
+L541 spark . range ( 0 , INT , INT ) . write . format ( "delta" ) . save ( v166 )
+L542 spark . range ( INT ) . write . format ( "delta" ) . save ( v1285 )
+L558 Seq ( ( - 1 , - INT ) , ( 0 , 0 ) , ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) ) . toDF ( "n1171" , "n1142" ) . coalesce ( 1 ) . write . format ( "delta" ) . partitionBy ( "n1171" ) . save ( v1285 )
+L564 Seq ( ( 1 , INT ) , ( INT , INT ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . save ( v166 )
+L581 val v10401 = spark . conf . get ( v142 . m2551 ) && v3962 . m1774 ( v90 . m49 ( spark , v1285 ) . update ( ) )
+L585 if ( ! v10401 )
+L586 v718 ( spark . sql ( sql`DESCRIBE HISTORY delta . `n9` LIMIT 1` ) . select ( "n1515" , "n3590.n2316" ) , Seq ( ( "n1401~2" , s650[digits] ) ) . toDF ( ) )
+L619 spark . range ( INT ) . withColumn ( "n1083" , col ( "n183" ) % INT ) . coalesce ( 1 ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v1285 )
+L626 spark . range ( 0 ) . withColumn ( "n1083" , lit ( 0 ) ) . write . format ( "delta" ) . save ( v166 )
+L635 var v9 = spark . sql ( sql`DESCRIBE HISTORY delta . `n9` LIMIT 1` )
+L636 assert ( v9 . select ( "n1515" ) . collect ( ) . head . getString ( 0 ) == "n1247~2" )
+L645 v9 = spark . sql ( sql`DESCRIBE HISTORY delta . `n9` LIMIT 1` )
+L646 v718 ( v9 . select ( "n1515" , "n3590.n2316" , "n3590.n2317" ) , Seq ( ( "n1401~2" , s663[digits] , s702[digits] ) ) . toDF ( ) )
+L659 spark . range ( INT ) . withColumn ( "n1083" , col ( "n183" ) % INT ) . coalesce ( 1 ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v1285 )
+L666 spark . range ( 0 ) . withColumn ( "n1083" , lit ( 0 ) ) . write . format ( "delta" ) . save ( v166 )

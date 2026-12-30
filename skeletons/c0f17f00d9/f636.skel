@@ -1,0 +1,3 @@
+language scala
+L19 import org.apache.spark.sql.Column
+L20 import org.apache.spark.sql.functions.col

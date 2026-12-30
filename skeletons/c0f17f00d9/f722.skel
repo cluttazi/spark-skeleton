@@ -1,0 +1,24 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L24 import org.apache.spark.sql.delta.util.OTHER
+L26 import org.apache.spark.util.OTHER
+L49 val v90~2 = v90 . m49 ( spark , v361 , v481 )
+L50 val v102 = v90~2 . m57 . m55 ( v90~2 . m56 ( ) )
+L60 sql ( sql`CREATE TABLE delta . `n9` ( n183 BIGINT ) USING DELTA | TBLPROPERTIES ( | n1109~2 . n1182 . TEMPLATE = "n1184" , | TEMPLATE | TEMPLATE | TEMPLATE = TEMPLATE | )` . m32 )
+L68 if ( v8056 . contains ( 0 ) ) v90~2 . checkpoint ( v90~2 . update ( ) )
+L69 v8057 ( v90~2 , v479 = v8058 , v365 = 0 , v8059 = 0 , v102 )
+L73 sql ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( TEMPLATE )` )
+L75 sql ( sql`ALTER TABLE delta . `n9` | DROP n1182~2 TEMPLATE |` . m32 )
+L80 spark . range ( v365 , v365 + 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 . m83 )
+L86 if ( v8056 . contains ( v365 ) ) v90~2 . checkpoint ( v90~2 . update ( ) )
+L92 v8057 ( v90~2 , v479 = v8058 , v365 = v1086 , v8059 = 0 , v102 )
+L106 v8057 ( v90~2 , v479 = v8058 , v365 = v2410 , v8059 = v8060 - 1 , v102 )
+L116 val v8061 = v109 . m1304 ( v90~2 . m57 , v365 )
+L117 v8062 ( v8061 )
+L121 val v8061 = v109 . m1304 ( v90~2 . m57 , v365 )
+L122 ( new v93~2 ( v8061 . m58 ) ) . delete ( )
+L125 v90~2 . m2709 ( v90~2 . update ( ) )
+L127 val v613 = new v93~2 ( v90~2 . m57 . m58 )
+L128 assert ( v8063 ( v613 ) . m2 . m34 === v8064 . m34 )
+L129 assert ( v8065 ( v613 ) === v8066 )

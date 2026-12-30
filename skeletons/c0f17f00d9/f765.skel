@@ -1,0 +1,15 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.storage.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L25 import org.apache.spark.OTHER
+L26 import org.apache.spark.sql.{OTHER,SparkSession}
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.catalog.OTHER
+L29 import org.apache.spark.sql.internal.OTHER
+L30 import org.apache.spark.util.OTHER
+L35 val v90~2 = v90 . m49 ( spark , v91~2 )
+L36 val v84 = v90~2 . m50 ( )
+L37 assert ( v84 . m3404 == v217 )
+L41 spark = SparkSession . builder ( ) . config ( "spark.OTHER.OTHER.OTHER" , v778 [ v7802 ] . m66 ) . master ( s659[digits,letters] ) . config ( v777 . m380 . m71 , v778 [ v779 ] . m66 ) . getOrCreate ( )
+L62 spark = SparkSession . builder ( ) . config ( "spark.OTHER.OTHER.OTHER" , v778 [ v7825 ] . m66 ) . master ( s659[digits,letters] ) . config ( v777 . m380 . m71 , v778 [ v779 ] . m66 ) . getOrCreate ( )

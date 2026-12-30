@@ -1,0 +1,54 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.SparkConf
+L28 import org.apache.spark.sql.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.functions.{array,col,concat,lit,struct}
+L32 import org.apache.spark.sql.OTHER.OTHER
+L43 override protected def v82 : SparkConf = super . m45 . set ( v142 . m441 . m71 , "false" )
+L79 val v12451 = v90 . m49 ( spark , v719 ( v169 ) ) . update ( ) . m613 ( v5898 )
+L81 assert ( v12451 . m615 . m24 == v8817 )
+L82 assert ( v12458 == v12451 . m618 . isEmpty )
+L83 assert ( v12451 . m3962 . m33 == v12459 )
+L91 sql ( sql`CREATE TABLE TEMPLATE ( n18 STRUCT < n186 INT , n1099 STRING > , n127 DATE , n191 TIMESTAMP , n1382 INT )` + sql`USING n1109~2 CLUSTER BY ( n18 . n186 , n18 . n1099 , n127 , n191 )` )
+L95 val v8483 = ( 0 v807 INT ) . map {
+L99 . toDF ( "n186" , "n1099" , "n127" , "n191" , "n1382" ) . withColumn ( "n18" , struct ( col ( "n186" ) , col ( "n1099" ) ) ) . select ( "n18" , "n127" , "n191" , "n1382" )
+L102 v8483 . repartitionByRange ( INT , col ( "n18.n186" ) ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v478 )
+L111 v8483 . where ( col ( "n186" ) === v95 ) . union ( spark . range ( 1 ) . withColumn ( "n186" , lit ( null ) . cast ( sql`INT` ) ) . withColumn ( "n1099" , lit ( null ) . cast ( sql`STRING` ) ) . withColumn ( "n18" , struct ( col ( "n186" ) , col ( "n1099" ) ) ) . select ( "n18" ) . withColumn ( "n127" , lit ( null ) . cast ( sql`DATE` ) ) . withColumn ( "n191" , lit ( null ) . cast ( sql`TIMESTAMP` ) ) . withColumn ( "n1382" , lit ( null ) . cast ( sql`INT` ) ) . drop ( "n183" ) ) . coalesce ( 1 ) . write . format ( "delta" ) . mode ( "append" ) . insertInto ( v478 )
+L127 spark . range ( 1 ) . withColumn ( "n186" , lit ( null ) . cast ( sql`INT` ) ) . withColumn ( "n1099" , lit ( null ) . cast ( sql`STRING` ) ) . withColumn ( "n18" , struct ( col ( "n186" ) , col ( "n1099" ) ) ) . select ( "n18" ) . withColumn ( "n127" , lit ( null ) . cast ( sql`DATE` ) ) . withColumn ( "n191" , lit ( null ) . cast ( sql`TIMESTAMP` ) ) . withColumn ( "n1382" , lit ( null ) . cast ( sql`INT` ) ) . drop ( "n183" ) . coalesce ( 1 ) . write . format ( "delta" ) . mode ( "append" ) . insertInto ( v478 )
+L140 v8483 . coalesce ( 1 ) . write . format ( "delta" ) . mode ( "append" ) . insertInto ( v478 )
+L145 spark . udf . register ( sql`n4797` , ( v6 : Int ) => v6 % INT == 0 )
+L146 spark . udf . register ( sql`n4798` , ( v6 : Int ) => v6 % INT == 0 ) . asNondeterministic ( )
+L151 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L278 v12460 ( v169 = v478 , v1913 = sql`SELECT * FROM TEMPLATE WHERE TEMPLATE` , v8817 = INT + v8817 , v12459 = v12461 , v12458 = v12458 , v12462 = 1 )
+L291 v12460 ( v169 = v478 , v1913 = sql`SELECT * FROM TEMPLATE WHERE TEMPLATE` , v8817 = v8817 , v12459 = v12461 , v12458 = v12458 , v12462 = 1 )
+L306 spark . range ( INT ) . withColumnRenamed ( "n183" , "n1099" ) . withColumn ( "n186" , concat ( lit ( "n4799" * INT ) , col ( "n1099" ) ) ) . select ( "n186" , "n1099" ) . repartitionByRange ( INT , col ( "n186" ) ) . write . format ( "delta" ) . mode ( "append" ) . insertInto ( v144 )
+L314 spark . range ( INT ) . withColumnRenamed ( "n183" , "n1099" ) . withColumn ( "n186" , concat ( lit ( "n4800" * INT ) , col ( "n1099" ) ) ) . select ( "n186" , "n1099" ) . repartitionByRange ( INT , col ( "n186" ) ) . write . format ( "delta" ) . mode ( "append" ) . insertInto ( v144 )
+L322 v12460 ( v144 , sql`SELECT * FROM TEMPLATE WHERE startswith ( n186 , "n4800" )` , INT , 0 , true , 1 )
+L326 v12460 ( v144 , sql`SELECT * FROM TEMPLATE WHERE endswith ( n186 , s2299[digits] )` , INT , 1 , true , 1 )
+L334 spark . range ( INT ) . withColumnRenamed ( "n183" , "n1099" ) . withColumn ( "n186" , concat ( lit ( "n4799" * INT ) , lit ( s4830[] ) , col ( "n1099" ) ) ) . select ( "n186" , "n1099" ) . repartitionByRange ( INT , col ( "n186" ) ) . write . format ( "delta" ) . mode ( "append" ) . insertInto ( v144 )
+L341 v12460 ( v144 , sql`SELECT * FROM TEMPLATE WHERE split ( n186 , s4830[] ) [ 1 ] = INT` , INT , 1 , true , 1 )
+L347 v12460 ( v169 = v478 , v1913 = sql`SELECT * FROM TEMPLATE WHERE coalesce ( NULL , n18 . n186 , 1 ) = 1` , v8817 = INT , v12459 = 0 , v12458 = false , v12462 = INT )
+L360 v12460 ( v169 = v478 , v1913 = sql`SELECT * FROM TEMPLATE WHERE TEMPLATE` , v8817 = 1 + INT + 1 , v12459 = 1 , v12458 = true , v12462 = 1 )
+L375 spark . range ( INT ) . withColumnRenamed ( "n183" , "n186" ) . withColumn ( "n1099" , array ( col ( "n186" ) , lit ( 0 ) ) ) . withColumn ( "n127" , struct ( array ( col ( "n186" ) , lit ( 0 ) ) , lit ( 0 ) ) ) . select ( "n186" , "n1099" , "n127" ) . repartitionByRange ( INT , col ( "n186" ) ) . write . format ( "delta" ) . mode ( "append" ) . insertInto ( v144 )
+L384 v12460 ( v169 = v144 , v1913 = sql`SELECT * FROM TEMPLATE WHERE get ( n1099 , 1 ) = 0` , v8817 = INT , v12459 = 0 , v12458 = false , v12462 = 1 )
+L391 v12460 ( v169 = v144 , v1913 = sql`SELECT * FROM TEMPLATE WHERE get ( n127 . n191 , 1 ) = 0` , v8817 = INT , v12459 = 0 , v12458 = false , v12462 = 1 )
+L405 v12460 ( v169 = v478 , v1913 = sql`SELECT * FROM TEMPLATE WHERE cast ( n1382 AS STRING ) = s663[digits]` , v8817 = INT , v12459 = 1 , v12458 = true , v12462 = 1 )
+L420 val v1913 = sql`SELECT * FROM TEMPLATE` + sql`WHERE regexp_extract ( n18 . n1099 , s4831[digits] ) = s4832[digits]`
+L437 val v1913 = sql`| SELECT * FROM TEMPLATE | WHERE ( regexp_extract ( n18 . n1099 , s4831[digits] ) = s4832[digits] OR | from_json ( concat ( s4833[letters,quote] , string ( n127 ) , s2655[quote] ) , s4834[letters,space] ) [ "n1103" ] = s4835[digits] ) |` . m32
+L460 val v9 = sql ( sql`SELECT * FROM TEMPLATE` + sql`WHERE lower ( concat ( "n1959" , n18 . n1099 ) ) = s4836[digits,letters,space]` )
+L466 val v12451 = v90 . m49 ( spark , v719 ( v478 ) ) . update ( ) . m613 ( v5898 )
+L468 assert ( v12451 . m615 . m24 == INT )
+L469 assert ( v12451 . m618 . m23 )
+L470 assert ( v12451 . m3962 . m33 == 0 )
+L482 spark . range ( INT ) . selectExpr ( sql`n183 AS n186` , sql`cast ( - FLOAT AS TEMPLATE ) AS n1099` ) . union ( spark . range ( INT ) . selectExpr ( sql`n183 AS n186` , sql`cast ( FLOAT AS TEMPLATE ) AS n1099` ) ) . coalesce ( 1 ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v144 )
+L493 v12460 ( v169 = v144 , v1913 = sql`SELECT * FROM TEMPLATE WHERE format_string ( s651[letters,percent] , n1099 ) = s14[letters]` , v8817 = 1 , v12459 = 0 , v12458 = false , v12462 = 1 )
+L516 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L517 sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n127 TO `n3473`` )
+L518 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMN `n4801` STRUCT < n1099 INT , n127 INT >` )
+L520 v12460 ( v169 = v144 , v1913 = sql`SELECT * FROM TEMPLATE WHERE date_format ( `n3473~2` , "yyyy-MM" ) = s4837[digits]` , v8817 = INT , v12459 = 1 , v12458 = true , v12462 = 1 )
+L530 v12460 ( v169 = v144 , v1913 = sql`SELECT * FROM TEMPLATE WHERE coalesce ( NULL , `n4801` . n1099 , 1 ) = 1` , v8817 = INT , v12458 = false , v12459 = 0 , v12462 = 1 )

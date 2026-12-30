@@ -1,0 +1,28 @@
+language java
+L22 import org.apache.spark.sql.Dataset
+L23 import org.apache.spark.sql.Row
+L24 import org.apache.spark.sql.RowFactory
+L25 import org.apache.spark.sql.api.java.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.types.DataTypes
+L30 import org.apache.spark.sql.util.OTHER
+L59 v716 ( v92 , ( ) -> { v13548 ( v92 ) ; v13549 ( v92 , s5382[digits,letters,space,quote] ) ; v13550 ( v92 , s5383[letters,space,quote] ) ; Dataset < Row > v13551 = spark . read ( ) . json ( v92 + s5364[letters] ) ; Dataset < Row > v13552 = v13551 . where ( sql`n1078 IS NOT NULL` ) . selectExpr ( sql`n1078 . n1131 AS n1131` , sql`cast ( get_json_object ( n1078 . n1341 , s5384[letters] ) AS BIGINT ) AS n1356` ) ; Dataset < Row > v13553 = v13551 . where ( sql`n1338 IS NOT NULL` ) . selectExpr ( sql`n1338 . n1131 AS n1131` , sql`cast ( get_json_object ( n1338 . n1341 , s5384[letters] ) AS BIGINT )` + sql`AS n1356` ) ; v1107 ( v13553 . isEmpty ( ) ) ; v332 ( 0 , v13553 . where ( sql`n1356 IS NULL` ) . count ( ) ) ; v1105 ( v13553 . exceptAll ( v13552 ) . isEmpty ( ) ) ; } )
+L91 v716 ( v92 , ( ) -> { v13548 ( v92 ) ; v13549 ( v92 , sql`( 1 , "n186" ) , ( INT , "n1099" )` ) ; v2416 ( v13554 , "n1846" , ( ) -> { String sql = String . format ( sql`DELETE FROM % n18 WHERE n1083 = "n186"` , v13555 ( v92 ) ) ; boolean v13556 = v13557 ( sql ) . m154 ( ) . m450 ( v1556 -> v1556 . exists ( v1088 -> v1088 instanceof v13558 ) ) ; v1107 ( v13556 , s5385[digits,letters,space] ) ; } ) ; v13559 ( v92 , s5386[letters,space] , RowFactory . create ( INT , "n1099" ) ) ; } )
+L117 v716 ( v92 , ( ) -> { v13548 ( v92 ) ; v13549 ( v92 , sql`( 1 , "n186" ) , ( INT , "n1099" )` ) ; v2428 ( v964 . class , ( ) -> spark . sql ( String . format ( sql`DELETE FROM % n18 WHERE n1083 = "n186" OR n183 = INT` , v13339 ( v92 ) ) ) ) ; v13559 ( v92 , s5386[letters,space] , RowFactory . create ( 1 , "n186" ) , RowFactory . create ( INT , "n1099" ) ) ; } )
+L138 v716 ( v92 , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 INT , n1083 STRING ) USING DELTA` + sql`PARTITIONED BY ( n1083 )` + sql`TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` , v92 ) ) ; v13549 ( v92 , sql`( 1 , "n186" ) , ( INT , "n1099" )` ) ; v13550 ( v92 , sql`n1083 = "n186"` ) ; v13559 ( v92 , s5386[letters,space] , RowFactory . create ( INT , "n1099" ) ) ; } )
+L310 v716 ( v92 , ( ) -> { spark . udf ( ) . register ( sql`n5439` , ( v12634 < String , Boolean > ) v4 -> v4 != null && v4 . m20 ( "n186" ) , DataTypes . BooleanType ) ; v13548 ( v92 ) ; v13549 ( v92 , s5387[digits,letters,space,quote] ) ; v13550 ( v92 , s5388[letters] ) ; v13559 ( v92 , s5386[letters,space] , RowFactory . create ( INT , "n5440" ) ) ; } )
+L331 v716 ( v92 , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 INT , n5441 INT ) USING DELTA PARTITIONED BY ( n5441 )` , v92 ) ) ; spark . sql ( String . format ( sql`INSERT INTO delta . `n1114` VALUES ( 1 , 1 ) , ( INT , INT ) , ( INT , INT )` , v92 ) ) ; v13550 ( v92 , sql`n5441 + 1 = INT` ) ; v13559 ( v92 , s5389[letters,space] , RowFactory . create ( 1 , 1 ) , RowFactory . create ( INT , INT ) ) ; } )
+L368 v716 ( v92 , ( ) -> { spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 INT , n5442 STRING , n1615 STRING ) USING DELTA` + sql`PARTITIONED BY ( n5442 , n1615 )` , v92 ) ) ; spark . sql ( String . format ( sql`INSERT INTO delta . `n1114` n1110` + sql`( 1 , "n186" , "n184" ) , ( INT , "n186" , "n84" ) , ( INT , "n1099" , "n184" )` , v92 ) ) ; v13550 ( v92 , sql`n5442 = "n186" AND n1615 = "n184"` ) ; v13559 ( v92 , s5390[digits,letters,space] , RowFactory . create ( INT , "n186" , "n84" ) , RowFactory . create ( INT , "n1099" , "n184" ) ) ; } )
+L440 spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 INT , n1083 STRING ) USING DELTA PARTITIONED BY ( n1083 )` , v92 ) )
+L451 spark . sql ( String . format ( sql`INSERT INTO delta . `n1114` n1110 % n18` , v92 , v13560 ) )
+L455 return spark . sql ( String . format ( sql`SELECT n183 , n10 . n11 AS n11 FROM delta . `n1114` ORDER BY n183` , v92 ) ) . collectAsList ( )
+L464 List < Row > v2447 = spark . sql ( String . format ( sql`SELECT % n18 FROM delta . `n1114` ORDER BY n183` , v1567 , v92 ) ) . collectAsList ( )
+L473 v332 ( spark . sql ( String . format ( sql`SELECT % n18 FROM % n18 ORDER BY n183` , v1567 , v13339 ( v92 ) ) ) . collectAsList ( ) , v2447 , sql`n3157 AND n227 n3870 n1523 n5443 n1439 n1318 n5444 n1322` )
+L496 ? String . format ( sql`DELETE FROM % n18` , v165 )
+L497 : String . format ( sql`DELETE FROM % n18 WHERE % n18` , v165 , v8363 )
+L525 spark . m3585 ( ) . register ( v9617 )
+L527 spark . sql ( sql )
+L528 spark . sparkContext ( ) . m3583 ( ) . m3584 ( INT )
+L532 spark . m3585 ( ) . m3586 ( v9617 )

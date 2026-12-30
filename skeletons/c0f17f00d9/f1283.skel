@@ -1,0 +1,29 @@
+language scala
+L28 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L33 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L52 import org.apache.spark.sql.OTHER.catalog.OTHER
+L53 import org.apache.spark.util.{OTHER,OTHER}
+L88 override def v3033 ( ) : v149 = spark . sessionState . m197 ( )
+L179 v119 ( v556 . m65 >= v4303 , s5134[letters,space,edge] + s5135[letters,space] )
+L222 val v1370 = v2581 . m1229 ( v8427 ) . m65
+L223 if ( v12891 > v1370 )
+L226 v12892 ( v12891 , v1370 )
+L241 override protected def v12893 ( v278~2 : v278 ) : v3242~2 =
+L243 val ( v86 , v12894 ) = v12895 ( v278~2 )
+L244 new v3242~2 ( v86 , v278~2 , v12894 )
+L250 private def v12895 ( v278~2 : v278 ) : ( Seq [ v396~2 ] , Long ) =
+L252 val v365 = v109 . m3389 ( v278~2 )
+L253 val v86 = v12892 ( v365 , v365 )
+L257 ( v86 , v12894 )
+L271 val v86 = v888~2 . m319
+L274 v86 . foreach {
+L311 val v102 = v4556~2 . m55 ( v3033 ( ) )
+L312 val v278~2 = v102 . m1668 ( v4556~2 )
+L313 ( None , new v3514~2 ( v4303 , v278~2 , v278~2 . m1661 ) , v888~2 )

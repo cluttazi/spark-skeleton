@@ -1,0 +1,39 @@
+language java
+L37 import org.apache.spark.SparkConf
+L38 import org.apache.spark.sql.Dataset
+L39 import org.apache.spark.sql.Row
+L40 import org.apache.spark.sql.SparkSession
+L41 import org.apache.spark.sql.delta.catalog.OTHER
+L65 return org . apache . spark . package $ . m1198 $ . m2852 ( )
+L131 private SparkSession v345
+L141 SparkConf v2 = new SparkConf ( ) . setAppName ( s5109[letters,space] ) . setMaster ( s659[digits,letters] ) . set ( "spark.ui.enabled" , "false" ) . set ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . set ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" )
+L153 v2 = v12722 ( v2 )
+L155 v345 = SparkSession . builder ( ) . config ( v2 ) . getOrCreate ( )
+L158 private SparkConf v12722 ( SparkConf v2 )
+L161 v2 . set ( "spark.hadoop.fs.OTHER.OTHER" , "n1162.n1163.n1292.n1664.n1665.n1666" )
+L163 v2 . set ( "spark.hadoop.fs.OTHER.OTHER" , v12723 . class . m66 ( ) )
+L170 v2 = v2 . set ( v12724 , "n1176.n1177.n1165.n1178" ) . set ( v12724 + s5110[letters] , v12694 . m4021 ( ) )
+L177 v2 = v2 . set ( v12724 + s5111[letters] , "n4537" ) . set ( v12724 + s5112[letters] , v12694 . m4022 ( ) ) . set ( v12724 + s5113[letters] , v12694 . m4023 ( ) ) . set ( v12724 + s5114[letters] , v12694 . m4024 ( ) )
+L183 v2 = v2 . set ( v12724 + s5115[letters] , v12694 . m4025 ( ) )
+L187 v2 = v2 . set ( "spark.sql.catalog.OTHER" + v5394 + "." + v6834 . m4026 , "false" )
+L192 return v2
+L248 if ( v345 != null )
+L249 v345 . stop ( )
+L250 v345 = null
+L256 protected SparkSession spark ( )
+L257 return v345
+L262 return new v12725 ( v345 )
+L297 v12726 ( ) . m4027 ( sql`SELECT * FROM` + v169 + sql`ORDER BY 1` , v217 )
+L365 v12727 = sql`TBLPROPERTIES (` + v12728 + s679[]
+L367 v12727 = ""
+L372 v360 ( ( v91 v361 ) -> { v91 v92 = new v91 ( v361 , v169 ) ; sql ( sql`DROP TABLE IF EXISTS % n18` , v65 ) ; sql ( sql`CREATE TABLE % n18 ( % n18 ) USING DELTA % n18 % n18 LOCATION s651[letters,percent]` , v65 , v550 , v12729 . m10 ( ) , v12727 , v92 . m10 ( ) ) ; try { v8567 . m375 ( v65 ) ; } finally { sql ( sql`DROP TABLE IF EXISTS % n18` , v65 ) ; } } )
+L393 sql ( sql`DROP TABLE IF EXISTS % n18` , v65 )
+L394 sql ( sql`CREATE TABLE % n18 ( % n18 ) USING DELTA % n18 % n18` , v65 , v550 , v12729 . m10 ( ) , v12727 )
+L401 sql ( sql`DROP TABLE IF EXISTS % n18` , v65 )
+L453 return Long . m4028 ( sql ( sql`DESCRIBE HISTORY % n18 LIMIT 1` , v169 ) . get ( 0 ) . get ( 0 ) )
+L458 return sql ( sql`DESCRIBE HISTORY % n18 LIMIT 1` , v169 ) . get ( 0 ) . get ( 1 )
+L565 private final SparkSession spark
+L567 public v12725 ( SparkSession spark )
+L568 this . spark = spark
+L573 Dataset < Row > v9 = spark . sql ( sql )
+L574 Row [ ] v138 = ( Row [ ] ) v9 . collect ( )

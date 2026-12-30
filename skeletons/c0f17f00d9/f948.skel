@@ -1,0 +1,14 @@
+language scala
+L24 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.util.OTHER
+L30 import org.apache.spark.sql.Row
+L31 import org.apache.spark.sql.OTHER.catalog.OTHER
+L122 v2979 . m1449 ( spark , v90~2 , v3010 , v446 )
+L139 private def v11294 ( v2264 : String , v169 : String ) ( v2417 : v10981 => Unit ) : Unit = v10875 ( v2264 , v169 ) ( v1718 = v1000 => ( 1 v101 INT ) . foreach ( v95 => sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` ) ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` ) ) ) ( v2417 )
+L160 v718 ( spark . read . table ( v239 . m1533 ) , ( 1 v101 INT ) . map ( Row ( _ ) ) )
+L184 v718 ( spark . read . table ( v169 ) , ( 0 v807 v165 . m3806 ) . map ( Row ( _ ) ) )
+L195 sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "delta.enableTypeWidening" = "true" )` )
+L200 sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 n2145 TRUNCATE n3634` )
+L208 v718 ( spark . read . table ( v169 ) , ( 1 v101 INT ) . map ( Row ( _ ) ) )

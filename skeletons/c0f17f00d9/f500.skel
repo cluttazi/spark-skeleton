@@ -1,0 +1,109 @@
+language scala
+L25 import org.apache.spark.sql.delta.star
+L26 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.sql.delta.OTHER.star
+L28 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.schema.{OTHER,OTHER,OTHER}
+L34 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER
+L38 import org.apache.spark.sql.star
+L39 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.catalog.OTHER
+L41 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER}
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.OTHER.util.{OTHER,OTHER}
+L44 import org.apache.spark.sql.OTHER.command.OTHER
+L45 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L47 import org.apache.spark.sql.functions.{array,col,explode,lit,struct}
+L48 import org.apache.spark.sql.internal.OTHER
+L49 import org.apache.spark.sql.types.{StringType,StructType}
+L84 case class v3341 ( override val v90~2 : v90 , v98 : SaveMode , v1729 : v1742 , v2260 : Seq [ String ] , override val v149~2 : Map [ String , String ] , override val v63 : DataFrame , val v445 : Option [ v446~2 ] = None , v5423 : Option [ StructType ] = None , v5931 : Boolean = false , v5956 : Option [ v1203 ] = None )
+L98 with v5652
+L108 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L109 v90~2 . m2671 ( v445 )
+L110 if ( v5676 ( v84 , v345 , Some ( v1729 ) ) )
+L114 val v5664~2 = v5925 ( v84 , v345 )
+L130 v84 . m2549 ( v5664~2 . m1505 , v940 , v1249 = v5664~2 . m2455 )
+L136 override def v5925 ( v84 : v85 , v345 : SparkSession , v5926 : Option [ v5435 ] = None , v5666 : Boolean = false ) : v5664 [ v396~2 ] =
+L141 import org.apache.spark.sql.delta.implicits.star
+L145 throw v1155 . m2672 ( v90~2 . m223 )
+L170 val v6334 = v345 . conf . get ( v777 . m2673 )
+L171 val v6335 = v345 . conf . get ( v777 . m2674 )
+L172 val v765 = if ( ! v6335 && v6334 )
+L173 v63 . schema
+L177 v4105 . m2675 ( v4105 . m2676 ( v4105 . m2677 ( v63 . schema ) ) . m212 [ StructType ] )
+L181 val v6336 = v5423 . m18 ( v765 )
+L185 v4079 . m2678 ( v84 . m53 . schema , v63 . queryExecution . m367 )
+L193 v4091 ( v63 . sparkSession , v84 , v6336 , v2260 , v149~2 , v6337 , v5976 )
+L203 val v6338 = v345 . conf . get ( v142 . m2679 )
+L239 val v6339 ( v6340 , v6341 ) = v6342 ( v345 = v345 , v84 = v84 , v1729 = v1729 , v6338 = v6338 , v98 = v98 )
+L249 Some ( Seq ( v6343 ( v345 , v84 , v1729 , v5931 ) ) )
+L264 v90~2 . m2435 ( )
+L272 val ( v4142 , v318 , v6344 ) = ( v98 , v6345 ) match
+L274 if v1729 . m2476 . m296 && ! v6338 =>
+L276 val v4142 = v84 . m2557 ( v63 , Some ( v1729 ) )
+L277 val v318 = v4142 . collect {
+L280 val v6346 = v6347 ( v345 = v345 , v2871 = v6348 , v6349 = v1729 . m2538 )
+L286 val v6350 = v90 . m1510 ( v494 = v84 . m53 . m272 , v25~2 = v318 . toDF ( v345 ) , v1576 = v6346 ) . as [ v94 ] . collect ( )
+L292 val v6351 = v318 . m156 - - v6350
+L293 if ( v6351 . m23 )
+L294 val v6352 = v6351 . map ( _ . m114 ) . map {
+L298 throw v1155 . m2680 ( v1729 . m2476 . m26 , v6352 )
+L300 ( v4142 , v318 , v84 . m2459 ( v6346 ) . map ( _ . m165 ) )
+L306 v6353 ( v345 = v345 , v2871 = v6347 ( v345 = v345 , v2871 = v6354 , v6349 = v1729 . m2538 ) )
+L316 val v4172 = v1820 . m1870 ( v84 . m53 , v345 ) && ( v1729 . m1601 || v345 . conf . get ( v142 . m2681 ) )
+L320 v6083 ( v345 , v84 , v6354 )
+L328 val v6355 = if ( v6356 && v4172 && v6357 )
+L332 var v6358 = v63
+L336 val v3222 = v3223 ( v63 . schema . map ( v100 => v100 . m19 -> v100 ) . m15 )
+L338 if ( v3589 . m1788 ( v100 ) && ! v3222 . contains ( v100 . m19 ) )
+L344 v608 . m1495 ( v100 ) . alias ( v100 . m19 )
+L349 v6358 = v63 . select ( v3231 : _ * )
+L355 val v6359 = v6358 . schema . map ( v608 . m1495 ( _ ) )
+L356 val v6360 = v6359 : + lit ( v1820 . m2682 ) . as ( v1820 . m2683 )
+L358 val v6361 = v6359 : + Column ( v1820 . m2684 ) . as ( v1820 . m2683 )
+L361 val v6362 = array ( struct ( v6360 : _ * ) , struct ( v6361 : _ * ) ) . m1362
+L366 v6358 . select ( explode ( Column ( v6362 ) ) . as ( "n2361" ) ) . select ( ( v6358 . schema . map ( _ . m19 ) : + v1820 . m2683 ) . map { v1086 => col ( s1629[letters,quote] ) . as ( v1086 ) } : _ * )
+L372 v63
+L374 val v4142 = v6363 . insert {
+L375 try v84 . m2557 ( v6355 , Some ( v1729 ) , v2788~2 ) catch
+L383 ( v4142 , v4142 . collect { case v112 : v94 => v112 } , v6364 )
+L387 val v4142 = v6003 ( v84 , v63 , v1729 )
+L390 val v318 = v4142 . collect {
+L410 v318 . collect {
+L415 v318
+L421 ( v4142 , v318 , v6344 )
+L423 val v4142 = v6003 ( v84 , v63 , v1729 )
+L426 ( v4142 , v4142 . collect { case v112 : v94 => v112 } , v96 )
+L429 val v6365 = v6340 . m23 && v6338 && v345 . conf . get ( v142 . m1700 )
+L432 val v6366 = v6365 || v6367 . m296
+L434 if ( v6366 )
+L435 v6368 ( v345 , v84 , v4142 , v6344 )
+L436 else if ( v98 == SaveMode . m1558 && v345 . conf . get ( v142 . m1701 ) )
+L438 v6369 ( v345 , v84 , v6344 )
+L442 val v5854 = v4142 . collect {
+L443 if ( v5854 . m23 )
+L444 throw v1155 . m2685 ( v5854 . m5 ( "\\n" ) )
+L446 v318 . map ( _ . copy ( v922 = ! v5976 ) ) ++ v6344 . map {
+L453 v4142 ++ v6344
+L455 val v4223 = v5669 ++ v5875 ( v345 , v90~2 , Some ( v1729 ) ) . m2 ++ v6370
+L459 v5664 ( v4223 )
+L462 private def v6003 ( v84 : v85 , v63 : DataFrame , v1729 : v1742 ) : Seq [ v699 ] =
+L467 v84 . m2557 ( v63 , Some ( v1729 ) )
+L470 private def v6083 ( spark : SparkSession , v84 : v85 , v6354 : Seq [ v855 ] ) : Seq [ v396~2 ] =
+L480 val v6371 = spark . m2686 ( )
+L482 v6371 . conf . set ( v140 = v142 . m2687 . m71 , v141 = v6372 )
+L485 val v1557 = v6371 . sessionState . m1156 . execute ( v3372 ( v1558 , v6373 . m18 ( v251 . m611 ) ) )
+L487 v6371 . sessionState . m1156 . m1361 ( v1557 )
+L488 val v6374 = if ( v6371 . conf . get ( v142 . m2541 ) )
+L491 v6375 ( v1557 . m212 [ v5895 ] , v5956 )
+L494 v1557 . m212 [ v5895 ]
+L496 val ( v5825 , v5826 ) = v6374 . m2688 ( v6371 , v84 . m194 , v84 )
+L498 v447 ( v90~2 , "n1109~2.n2294.n1247.n2368.n1341" , v63 = v5826 . copy ( v6376 = true ) )
+L507 : v5652 = this . m2394 ( v149~2 = v6377 )

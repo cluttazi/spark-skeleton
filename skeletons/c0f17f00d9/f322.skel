@@ -1,0 +1,25 @@
+language scala
+L24 import org.apache.spark.sql.SaveMode
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.catalog.{
+L32 import org.apache.spark.sql.OTHER.catalog.{OTHER,Table,OTHER,OTHER,OTHER,OTHER}
+L33 import org.apache.spark.sql.delta.{
+L41 import org.apache.spark.sql.delta.OTHER.OTHER
+L42 import org.apache.spark.sql.delta.catalog.OTHER
+L43 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L44 import org.apache.spark.sql.delta.OTHER.{
+L48 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L85 val v2803 = v2804 . m1339 . m53
+L86 new v446~2 ( v657~2 = v719 ( v2804 . m76 . m66 ) , v2625 = v2626 . m1272 , v912 = v2627 . empty . copy ( v2628 = Some ( v2804 . m76 . m58 ) ) , v88 = v2803 . schema , v366 = v2803 . m1193 , v2805 = v2803 . m281 , v1094 = Some ( "n1109~2" ) , v1568 = Option ( v2803 . m638 ) )
+L134 val v2806 = v1797 ( spark , new v91 ( v2804 . m332 ) )
+L135 val v532~2 = v2806 . m1339
+L136 val v2803 = v532~2 . m53
+L137 val v2807 = v2803 . m1193 . filter {
+L148 v532~2 . m360
+L150 v532~2 . m360 . m1340 ( v2808 = v2809 )
+L153 ( new v446~2 ( v657~2 = v2810 , v2625 = v2625 , v912 = v2811 , v88 = v2803 . schema , v366 = v2807 ++ v2812 , v2805 = v2803 . m281 , v1094 = Some ( "n1109~2" ) , v1568 = Option ( v2803 . m638 ) ) , Some ( v2813 ) )
+L184 v2814 ( v165 = v2815 , v2816 = v2816 , v98 = SaveMode . m1341 , v1913 = None , v940 = v2817 . m400~2 , v121~2 = v121~2 , v2818 = v2819 ) . m375 ( spark )
+L223 val v2820 = spark . sessionState . conf . getConf ( v142 . m1214 )
+L227 if ( v2820 != v2821 )
+L234 val v2822 = new v2370 ( spark . sessionState . conf ) . m1203 ( )
+L235 if ( v2820 && ! v2822 )

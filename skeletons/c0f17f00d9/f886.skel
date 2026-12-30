@@ -1,0 +1,202 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L22 import org.apache.spark.sql.functions.star
+L23 import org.apache.spark.sql.functions.expr
+L24 import org.apache.spark.sql.OTHER.OTHER
+L234 private def v10382 ( v5729 : DataFrame , v6664~2 : DataFrame , v10383 : v10384 , v10385 : Map [ String , Int ] , v8349 : v10386 , v10387 : Seq [ ( ( Boolean , Boolean ) , ( String , Int ) ) ] = Seq . empty ) : Unit =
+L248 def v10388 ( v6177 : DataFrame ) : DataFrame =
+L251 val v191 = v6177 . count ( )
+L252 val v2284 = v6177 . rdd . m2880
+L253 val v8351 = if ( v191 > 0 ) v191 / v2284 else 1
+L254 v6177 . withColumn ( "n1387" , expr ( sql`floor ( n183 / TEMPLATE )` ) ) . withColumn ( "n1786~2" , expr ( sql`TEMPLATE - n183` ) )
+L261 val v10389 = v10388 ( v5729 )
+L262 v10389 . write . partitionBy ( v5701 : _ * ) . format ( "delta" ) . save ( v7927 )
+L267 val v2169 = v198 . m72 . m82 . DeltaTable . forPath ( v7927 )
+L270 val v10390 = v10388 ( v6664~2 )
+L273 val v10391 = v10383 ( v2169 , v10390 )
+L275 v10392 ( v10391 , v10385 )
+L278 val v1247 : Map [ String , String ] = v4198 ( v2169 . history ( 1 ) )
+L293 for ( ( v10393 , v10394 ) <- v1247 )
+L299 v9863 ( v10395 , v1247 , v3753 . m1707 )
+L305 v10396 ( v1247 )
+L307 v10397 ( v1247 )
+L309 v9865 ( v10398 , v1247 )
+L311 v10399 ( v1247 , v8349 . m3364 )
+L316 private def v10392 ( v10391 : DataFrame , v1688 : Map [ String , Int ] ) : Unit =
+L327 assert ( v10391 . collect ( ) === Array ( Row ( v10400 , v6022 , v5884 , v6021 ) ) )
+L339 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L340 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L341 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L342 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L353 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L363 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L364 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L365 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L366 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183 AND n17 . n1387 >= INT` ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L377 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L387 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L388 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L389 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L390 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenNotMatched ( sql`n18 . n183 >= INT` ) . insertAll ( ) . execute ( )
+L402 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L412 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L413 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L414 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L415 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L425 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L435 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L436 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L437 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L438 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenNotMatched ( sql`n18 . n183 > INT` ) . insertAll ( ) . execute ( )
+L448 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L458 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L459 val v6664~2 = spark . range ( 0 ) . toDF ( )
+L460 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L461 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L471 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L481 val v5729 = spark . range ( 0 ) . toDF ( )
+L482 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L483 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L484 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L496 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L506 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L507 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L508 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L509 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L523 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L533 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L534 val v6664~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L535 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L536 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 + n17 . n183 > INT` ) . updateAll ( ) . whenMatched ( sql`n18 . n183 + n17 . n183 < 0` ) . delete ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L555 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L569 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L570 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L571 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L572 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . delete ( ) . execute ( )
+L589 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L599 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L600 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L601 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L602 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183 AND n17 . n1387 >= INT` ) . whenMatched ( ) . delete ( ) . execute ( )
+L619 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L629 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L630 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L631 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L632 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . delete ( ) . execute ( )
+L644 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L654 val v5729 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L655 val v6664~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L656 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L657 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . delete ( ) . execute ( )
+L674 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L684 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L685 val v6664~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L686 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L687 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 + n17 . n183 < INT` ) . delete ( ) . execute ( )
+L704 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L714 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L715 val v6664~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L716 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L717 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 + n17 . n183 > INT` ) . updateAll ( ) . whenMatched ( sql`n18 . n183 + n17 . n183 < INT` ) . delete ( ) . execute ( )
+L737 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L748 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L749 val v6664~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L750 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L751 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 + n17 . n183 < INT` ) . delete ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L771 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L782 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L783 val v6664~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L784 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L785 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 + n17 . n183 > INT` ) . delete ( ) . execute ( )
+L797 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L807 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L808 val v6664~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L809 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L810 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n17 . n183 >= INT` ) . delete ( ) . execute ( )
+L827 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L837 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L838 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L839 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L840 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 >= INT` ) . delete ( ) . execute ( )
+L857 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L867 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L868 val v6664~2 = spark . range ( 0 ) . toDF ( )
+L869 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L870 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n17 . n183 > INT` ) . delete ( ) . execute ( )
+L882 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L892 val v5729 = spark . range ( 0 ) . toDF ( )
+L893 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L894 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L895 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . delete ( ) . execute ( )
+L909 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L919 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L920 val v6664~2 = spark . range ( 0 ) . toDF ( )
+L921 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L922 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n17 . n183 >= INT` ) . whenMatched ( ) . delete ( ) . execute ( )
+L934 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L944 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L945 val v6664~2 = spark . range ( v2063 = 0 , v1229 = 1 , v2279 = 1 , v2284 = 1 ) . toDF ( )
+L946 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L947 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n17 . n183 >= INT` ) . whenMatched ( ) . delete ( ) . execute ( )
+L964 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L974 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L975 val v6664~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L976 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L977 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n17 . n183 >= INT` ) . whenMatched ( ) . delete ( ) . execute ( )
+L994 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1004 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1006 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( ) . select ( floor ( $ "n183" / INT ) . as ( "n183" ) )
+L1010 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1011 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . delete ( ) . execute ( )
+L1028 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 , v10387 = Seq ( ( ( false , true ) , ( "n2317" , 1 ) ) , ( ( false , false ) , ( "n2317" , 1 ) ) ) )
+L1053 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1054 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1055 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1056 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . updateAll ( ) . execute ( )
+L1071 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1081 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1082 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1083 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1084 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183 AND n17 . n1387 >= INT` ) . whenMatched ( ) . updateAll ( ) . execute ( )
+L1099 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1109 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1110 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1111 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1112 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 + n17 . n183 > INT` ) . delete ( ) . whenMatched ( sql`n18 . n183 + n17 . n183 < INT` ) . updateAll ( ) . whenNotMatched ( sql`n18 . n183 > INT` ) . insertAll ( ) . execute ( )
+L1131 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1141 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1142 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1143 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1144 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 + n17 . n183 > INT` ) . updateAll ( ) . execute ( )
+L1155 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1168 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1169 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1170 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1171 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenNotMatchedBySource ( sql`n17 . n183 < INT` ) . updateExpr ( Map ( "n17.n1786~2" -> sql`n17 . n1786~2 + 1` ) ) . execute ( )
+L1186 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1199 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1200 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1201 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1202 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . execute ( )
+L1220 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1230 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1231 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1232 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1233 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( ) . updateAll ( ) . whenNotMatched ( ) . insertAll ( ) . whenNotMatchedBySource ( ) . delete ( ) . execute ( )
+L1255 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1265 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1266 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1267 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1268 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n17 . n183 >= INT AND n17 . n183 < INT` ) . updateAll ( ) . whenMatched ( sql`n17 . n183 < INT` ) . delete ( ) . whenNotMatched ( ) . insertAll ( ) . whenNotMatchedBySource ( sql`n17 . n183 < INT` ) . updateExpr ( Map ( "n17.n1786~2" -> sql`n17 . n1786~2 + 1` ) ) . whenNotMatchedBySource ( sql`n17 . n183 >= INT` ) . delete ( ) . execute ( )
+L1296 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1308 val v5729 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1309 val v6664~2 = spark . range ( v2063 = INT , v1229 = INT , v2279 = 1 , v2284 = INT ) . toDF ( )
+L1310 val v10383 : v10384 = ( v2169 , v6664~2 ) =>
+L1311 v2169 . as ( "n17" ) . merge ( v6664~2 . as ( "n18" ) , sql`n18 . n183 = n17 . n183` ) . whenMatched ( sql`n18 . n183 + n17 . n183 > INT` ) . delete ( ) . whenNotMatchedBySource ( sql`n17 . n183 > INT` ) . delete ( ) . whenNotMatchedBySource ( sql`n17 . n183 < INT` ) . updateExpr ( Map ( "n17.n1786~2" -> sql`n17 . n1786~2 + 1` ) ) . whenNotMatched ( sql`n18 . n183 > INT` ) . insertAll ( ) . execute ( )
+L1332 v10382 ( v5729 = v5729 , v6664~2 = v6664~2 , v10383 = v10383 , v10385 = v10385 , v8349 = v8349 )
+L1343 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L1344 spark . range ( INT , INT ) . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L1346 val v88 = spark . sql ( sql`MERGE INTO n1120 n17 USING n1112 n18 ON n17 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET n17 . n183 = n18 . n183` + sql`WHEN NOT MATCHED THEN INSERT ( n183 ) VALUES ( n18 . n183 )` ) . schema
+L1351 assert ( v88 . forall ( ! _ . m848 ) )
+L1403 type v10384 = ( v198 . m72 . m82 . DeltaTable , DataFrame ) => DataFrame

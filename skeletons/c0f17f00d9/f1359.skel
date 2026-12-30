@@ -1,0 +1,19 @@
+language java
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.write.OTHER
+L27 import org.apache.spark.sql.OTHER.write.OTHER
+L28 import org.apache.spark.sql.OTHER.write.OTHER
+L29 import org.apache.spark.sql.delta.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.types.DataTypes
+L34 import org.apache.spark.sql.types.StructField
+L35 import org.apache.spark.sql.types.StructType
+L36 import org.apache.spark.sql.util.OTHER
+L118 v317 . write ( v13501 . row ( v13510 [ v95 ] , v13510 [ v95 + 1 ] ) )
+L124 v2587 v2581 = v13477 . m4246 ( spark , v91~2 )
+L125 v532 v532~2 = v13477 . m4245 ( v2581 )
+L128 v13503 v882 = new v13503 ( v1374 , spark . sessionState ( ) . m197 ( ) , v91~2 , v532~2 , v261 . empty ( ) , v2581 , v13511 , new StructType ( ) , v73 , false )
+L141 v882 . m1232 ( ) . m4247 ( v13477 . m4248 ( 1 ) )
+L146 spark . sql ( String . format ( sql`CREATE TABLE % n18 ( n183 INT , n1104 STRING ) USING DELTA LOCATION s651[letters,percent]` , v169 , v91~2 ) )

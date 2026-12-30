@@ -1,0 +1,33 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.SparkConf
+L28 import org.apache.spark.sql.{AnalysisException,OTHER,Row}
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.catalog.OTHER
+L31 import org.apache.spark.sql.OTHER.OTHER
+L46 override def v82 : SparkConf = super . m45 . set ( s1037[letters] , v778 [ v7978 ] . m66 )
+L53 sql ( sql`CREATE n1319~2 TEMPLATE ;` )
+L54 sql ( sql`CREATE n1319~2 TEMPLATE . TEMPLATE ;` )
+L55 sql ( sql`CREATE n1319~2 TEMPLATE . TEMPLATE ;` )
+L58 v7979 ( v5394 , v7980 , v7981 )
+L59 v7979 ( v5394 , v7980 , v7982 )
+L61 v7979 ( v5394 , v7983 , v7981 )
+L62 v7979 ( v5394 , v7983 , v7984 )
+L65 v7979 ( v7985 , v7980 , v7981 )
+L66 v7979 ( v7985 , v7980 , v7982 )
+L68 v7979 ( v7985 , v7986 , v7981 )
+L69 v7979 ( v7985 , v7986 , v7984 )
+L73 sql ( sql`DROP n1319~2 TEMPLATE . TEMPLATE CASCADE ;` )
+L74 sql ( sql`DROP n1319~2 TEMPLATE . TEMPLATE CASCADE ;` )
+L75 sql ( sql`DROP n1319~2 TEMPLATE . TEMPLATE CASCADE ;` )
+L88 private def v7979 ( v655 : String , v88 : String , v165 : String ) : Unit =
+L91 sql ( sql`CREATE OR REPLACE TABLE TEMPLATE ( n183 INT ) USING DELTA LOCATION s14[letters] ;` )
+L92 v7987 + = ( v169 -> v90 . m49 ( spark , v7988 ( v169 ) ) . m1024 )
+L99 val v165 = DeltaTable . forName ( spark , v169 )
+L100 v718 ( v165 . detail ( ) . select ( "n183" ) , Seq ( Row ( v2125 . m18 ( v7987 ( v169 ) ) ) ) )
+L134 for ( v165 <- Seq ( v7981 , v7984 ) )
+L139 DeltaTable . forName ( spark , s1429[letters] )
+L158 DeltaTable . forName ( spark , "n3047.n1180.n545~2" )
+L165 DeltaTable . forName ( spark , s1429[letters] )
+L173 DeltaTable . forName ( spark , s1714[letters] )

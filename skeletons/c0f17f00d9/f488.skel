@@ -1,0 +1,38 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.merge.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.star
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.star
+L29 import org.apache.spark.sql.OTHER.catalog.OTHER
+L30 import org.apache.spark.sql.OTHER.expressions.star
+L31 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L32 import org.apache.spark.sql.types.{LongType,StructType}
+L85 protected def v39 ( spark : SparkSession ) : Seq [ Row ] =
+L89 if ( v5676 ( v4782 , spark ) )
+L90 v5628 ( spark , v1688 )
+L109 v4091 ( spark , v4782 , v5974 . m18 ( v1285 . schema ) , v4782 . m53 . m281 , v4782 . m53 . m1193 , v5975 = false , v5976 = false )
+L119 v5940 ( spark , v166 , v208 , v5941 , v5942 , v5943 )
+L128 if ( v5943 && spark . conf . get ( v142 . m2545 ) )
+L131 v5977 ( spark , v4782 , v5978 = true , v5979 = "n2303" )
+L134 val ( v5849 , v5980 ) = v5727 ( spark , v4782 )
+L136 val v5981 = v5842 ( spark , v4782 )
+L137 if ( v5981 )
+L139 v5982 ( spark , v4782 , v5849 , v5980 , v5983 = false )
+L150 v5984 ( spark , v4782 , v5849 )
+L156 v5982 ( spark , v4782 , v5849 , v5980 , v5983 = true )
+L167 v5977 ( spark , v4782 , v5978 = false , v5979 = "n2304" )
+L175 v5985 ( spark , v4782 , v5986 , v479 , v5944 . m2546 )
+L182 spark . sharedState . m2412 . m2413 ( spark , v1285 )
+L184 v5628 ( spark , v1688 )
+L203 private def v5985 ( spark : SparkSession , v4782 : v85 , v5986 : Seq [ v699 ] , v479 : Long , v5987 : v5988 . m2547 ) : Unit =
+L210 v5989 ( spark )
+L215 v4782 . m2524 ( spark , v1688 )
+L217 val v4169 = v5875 ( spark , v5591 ) . m2 ++ v5986
+L218 val v5990 = v5990~2 . m2548 ( v4169 )
+L226 v5991 ( v4169 , v5990 , v940 , v4782 . m194 )
+L227 val v1405 = v4782 . m2549 ( v86 = v4169 , v907 = v940 , v1249 = v3261 . m2550 ( v4782 . m64 ) )
+L231 val v523 = v5992 ( v4782 , v5987 , v1405 , v5990 )
+L232 v447 ( v5591 , "n1109~2.n2294.n1401.n1341" , v63 = v523 )

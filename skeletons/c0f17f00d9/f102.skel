@@ -1,0 +1,3 @@
+language java
+L113 v964 v965 = new v964 ( sql`CREATE TABLE ON n1439 n1440 n1441 IS n1249 - n1442 ;` + s840[letters,space] )
+L132 throw new v964 ( sql`n1443 . n1444 ( . . . ) IS NOT n1184 .` + sql`CREATE TABLE ON n1439 n1440 n1441 IS n1249 - n1442 .` )

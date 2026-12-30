@@ -1,0 +1,10 @@
+language scala
+L18 import org.apache.spark.sql.{Column,DataFrame,Encoders,SparkSession}
+L19 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L20 import org.apache.spark.sql.OTHER.OTHER.star
+L21 import org.apache.spark.sql.OTHER.Dataset
+L22 import org.apache.spark.sql.OTHER.OTHER
+L25 def v3305 ( spark : SparkSession , v1556 : v1883 ) : DataFrame = Dataset . m1158 ( spark , v1556 )
+L26 def v3305 ( v2718~2 : v2718 ) : DataFrame =
+L27 val v2240 = new Dataset ( v2718~2 , Encoders . row ( v2718~2 . m367 . schema ) )
+L28 v2240 . m212 [ DataFrame ]

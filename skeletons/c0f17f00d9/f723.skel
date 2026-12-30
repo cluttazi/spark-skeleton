@@ -1,0 +1,21 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.{OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.OTHER.star
+L24 import org.apache.spark.sql.OTHER.OTHER
+L38 spark . range ( INT ) . write . format ( "delta" ) . save ( v1288 . m135 )
+L39 val v90~2 = v90 . m49 ( spark , v1288 . m135 )
+L41 spark . range ( INT ) . write . mode ( "append" ) . format ( "delta" ) . save ( v1288 . m135 )
+L43 v90~2 . checkpoint ( )
+L44 val v532~2 = v90~2 . update ( )
+L46 v90~2 . m3261 ( v532~2 , new v90~2 . m3262 )
+L49 val v102 = v90~2 . m57 . m55 ( v90~2 . m56 ( ) )
+L50 val v8067 = v102 . m1668 ( v8068 ( v90~2 . m57 , v532~2 . m1051 . m65 ) )
+L53 val v8069 = v532~2 . m1051 . m212 [ v8070 ] . m3263 . m212 [ v2988 ]
+L57 val v8071 = v2974 ( spark , v90~2 . m64 , None , v3001 ( INT , v8067 , v90~2 . m57 , v90~2 . m56 ( ) , v90~2 . m1006 , v90~2 . m60 , None ) ) . m212 [ v8070 ] . m3263 . m212 [ v2988 ]
+L74 assert ( v8071 . m1468 . m156 === v8069 . m1468 . m156 )
+L75 assert ( v8071 . m3264 === v8069 . m3264 )
+L77 val v8072 = v90~2 . m1396 ( v8071 . m3265 . m26 , v396~2 . m1410 )
+L80 val v8073 = v90~2 . m1396 ( v8069 . m3265 . m26 , v396~2 . m1410 )
+L82 assert ( v8073 . sort ( ) . collect ( ) === v8072 . sort ( ) . collect ( ) )

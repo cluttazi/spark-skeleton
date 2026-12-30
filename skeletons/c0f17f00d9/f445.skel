@@ -1,0 +1,11 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L31 import org.apache.spark.sql.SparkSession
+L53 def v4004~2 ( spark : SparkSession ) : v4004 =
+L54 v4004 ( v4798 = spark . conf . get ( v142 . m2105 ) , v4799 = spark . conf . get ( v142 . m2106 ) )
+L73 def v4800 ( v1729 : v4004 , v4801 : Array [ v1200 ] ) : v3157 [ v4802 , String ] =
+L88 private [ v3016 ] def v4800 ( spark : SparkSession , v4801 : Array [ v1200 ] ) : v3157 [ v4802 , String ] =
+L91 v4800 ( v4004~2 ( spark ) , v4801 )
+L292 v4800 ( v1729 , v4801 ) match

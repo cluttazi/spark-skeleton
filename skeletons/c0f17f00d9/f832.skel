@@ -1,0 +1,9 @@
+language scala
+L19 import io.delta.tables.OTHER.{
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.SparkConf
+L28 import org.apache.spark.sql.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER
+L43 override protected def v82 : SparkConf =
+L44 super . m45 . set ( v142 . m2724 . m71 , "true" ) . set ( v142 . m1215 . m71 , v9604 )

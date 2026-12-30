@@ -1,0 +1,58 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.OTHER.OTHER
+L30 import org.apache.spark.sql.types.StructType
+L39 val v140 = v2722 . from ( spark , v757 . m83 , Map . empty [ String , String ] . m166 )
+L41 assert ( v140 . m76 . m1309 )
+L42 assert ( v140 . m76 . m10 . m1310 ( "n1601" ) )
+L43 val v2723 = v140 . m76 . m605 . m58
+L45 assert ( v2723 . normalize ( ) . m150 === v2724 . m150 , s1385[letters,space] )
+L53 val v2725 = v2722 . from ( spark , v757 . m83 , v1729 . m166 )
+L54 val v2726 = v2722 . from ( spark , v757 . m83 , v1729 . m166 )
+L55 assert ( v2725 === v2726 )
+L64 v2416 ( v142 . m1311 . m71 -> "true" )
+L65 val v140 = v2722 . from ( spark , v757 . m83 , Map . empty [ String , String ] . m166 )
+L66 assert ( v140 . m76 . m1309 )
+L67 assert ( v140 . m76 . m10 . m1310 ( "n1601" ) )
+L82 val v2725 = v2722 . from ( spark , v91~2 , v2727 . m166 )
+L83 val v2726 = v2722 . from ( spark , v91~2 , v2728 . m166 )
+L85 assert ( v2725 . m1312 === v2727 . filter { case ( v140 , _ ) => v140 . m20 ( s1386[letters] ) || v140 . m20 ( s1387[letters] ) } )
+L88 assert ( ! v2725 . m1312 . contains ( "n1954.n1955" ) )
+L89 assert ( v2725 != = v2726 )
+L97 val v140 = v2722 . from ( spark , v757 . m83 , Map ( v2729 -> v2730 ) . m166 )
+L99 val v2731 = v140 . m10
+L101 assert ( ! v2731 . contains ( v2729 ) )
+L102 assert ( ! v2731 . contains ( v2730 ) )
+L103 assert ( v2731 . contains ( s1388[letters] ) )
+L113 val v2732 = v2722 . from ( spark , v91~2 + "/" , v1096 )
+L114 val v2733 = v2722 . from ( spark , v91~2 , v1096 )
+L115 assert ( v2732 === v2733 )
+L124 val v2734 = v2722 . from ( spark , v2735 , v1096 )
+L125 val v2736 = v2722 . from ( spark , v2737 , v1096 )
+L126 assert ( v2734 === v2736 )
+L133 val v2738 = v2722 . from ( spark , v91~2 , Map ( "n1664.n1674" -> "n186" ) . m166 )
+L134 val v2739 = v2722 . from ( spark , v91~2 , Map ( "n1664.n1674" -> "n1099" ) . m166 )
+L135 assert ( v2738 != = v2739 )
+L144 val v2740 = v142 . m1313 . m71
+L145 v2416 ( v2740 -> "false" )
+L146 val v2741 = v2722 . from ( spark , v91~2 , Map ( "n1664.n1674" -> "n1187" , "n1956.n1674" -> "n184" ) . m166 )
+L148 val v2742 = v2722 . from ( spark , v91~2 , Map . empty [ String , String ] . m166 )
+L149 assert ( v2741 === v2742 , s1389[letters,space] )
+L150 assert ( v2741 . m1312 . isEmpty )
+L158 val v2740 = v142 . m1313 . m71
+L165 v2416 ( v2740 -> "false" )
+L166 val v2743 = v2722 . from ( spark , v91~2 , Map ( "n1664.n1957" -> s1390[letters] ) . m166 , Some ( v446 ) )
+L169 val v2742 = v2722 . from ( spark , v91~2 , Map . empty [ String , String ] . m166 )
+L170 assert ( v2743 != = v2742 , s1391[letters,space] )
+L171 assert ( v2743 . m1312 . contains ( "n1664.n301.n1171" ) )
+L172 assert ( ! v2743 . m1312 . contains ( "n1664.n1957" ) )
+L184 val v140 = v2722 . from ( spark , v2744 , Map . empty [ String , String ] . m166 )
+L190 val v451 = spark . sessionState . m1314 ( Map . empty )
+L192 val v2745 = v2746 . m55 ( v451 ) . m1315 ( v2746 )
+L194 assert ( v140 . m76 === v2745 , s1392[letters,space] )
+L195 assert ( v140 . m76 . m58 . m1316 != null , s1393[letters,space] )
+L196 assert ( v140 . m76 . m58 . m1317 != null || v140 . m76 . m58 . m1316 == "n1886" , s1394[letters,space] )

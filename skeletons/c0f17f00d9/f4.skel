@@ -1,0 +1,11 @@
+language scala
+L19 import org.apache.spark.sql.Row
+L60 assert ( v66 . head . getAs [ Long ] ( "n15" ) == 0 )
+L61 assert ( v66 . head . getAs [ Long ] ( "n16" ) == 0 )
+L78 sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n17 . n12 = n18 . n12 AND n17 . n13 = n18 . n13 | WHEN NOT MATCHED THEN INSERT *` . m32
+L97 sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n17 . n12 = n18 . n12 AND n17 . n13 = n18 . n13 | WHEN NOT MATCHED AND n18 . n13 % INT = 0 THEN INSERT * | WHEN NOT MATCHED THEN INSERT *` . m32
+L122 sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n17 . n12 = n18 . n12 AND n17 . n13 = n18 . n13 | WHEN MATCHED THEN DELETE` . m32
+L130 assert ( v66 . head . getAs [ Long ] ( "n15" ) == 0 )
+L131 assert ( v66 . head . getAs [ Long ] ( "n19" ) == 0 )
+L154 sql`MERGE INTO TEMPLATE n17 | USING TEMPLATE n18 | ON n17 . n12 = n18 . n12 AND n17 . n13 = n18 . n13 | WHEN MATCHED THEN UPDATE SET * | WHEN NOT MATCHED THEN INSERT *` . m32
+L163 assert ( v66 . head . getAs [ Long ] ( "n16" ) == 0 )

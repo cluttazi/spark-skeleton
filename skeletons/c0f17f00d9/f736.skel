@@ -1,0 +1,52 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.OTHER
+L28 import org.apache.spark.SparkConf
+L29 import org.apache.spark.sql.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER
+L42 override protected def v82 : SparkConf =
+L43 super . m45 . set ( v142 . m1865 . m71 , "true" ) . set ( v142 . m1867 . m71 , "true" )
+L49 sql ( sql`CREATE TABLE delta . `n9`` + sql`( n183 LONG , n1142 STRING ) USING n1109~2` )
+L51 v90 . m49 ( spark , v1288 . m83 )
+L58 sql ( sql`CREATE TABLE delta . `n9`` + sql`( n1083 STRING NOT NULL , n1142 INT ) USING n1109~2 PARTITIONED BY ( n1083 )` )
+L60 v90 . m49 ( spark , v1288 . m83 ( ) )
+L63 private def v3514 ( v90~2 : v90 , v94~2 : v94 , v8271 : Boolean ) : Unit =
+L65 v3514 ( v90~2 , Seq ( v94~2 ) , v8271 )
+L68 private def v3514 ( v90~2 : v90 , v318 : Seq [ v94 ] , v8271 : Boolean ) : Unit =
+L70 val v84 = v90~2 . m50 ( )
+L72 v84 . m1976 ( spark , v318 . m350 , v4214 = None , v907 = v908 . m630 , v239 = Map . empty , v1688 = Map . empty , v922 = true )
+L82 v84 . m48 ( v318 , v908 . m630 )
+L93 val v90~2 = v2917~2 ( v1288 )
+L95 val v94~2 = v94 ( v91~2 = s877[digits,letters] , v252 = Map . empty , v1250 = 0 , v521 = v480 . m218 ( ) , v922 = true , v523 = s1837[digits,letters,space,quote] )
+L105 v3514 ( v90~2 , v94~2 , v8271 )
+L114 val v90~2 = v2917~2 ( v1288 )
+L116 val v94~2 = v94 ( v91~2 = s877[digits,letters] , v252 = Map . empty , v1250 = INT , v521 = v480 . m218 ( ) , v922 = true , v523 = s1838[digits,letters,space,quote] )
+L126 v3514 ( v90~2 , v94~2 , v8271 )
+L134 val v90~2 = v2917~2 ( v1288 )
+L136 val v94~2 = v94 ( v91~2 = s877[digits,letters] , v252 = Map . empty , v1250 = 0 , v521 = v480 . m218 ( ) , v922 = true , v523 = s1837[digits,letters,space,quote] )
+L147 v3514 ( v90~2 , v94~2 , v8271 )
+L168 sql ( sql`CREATE TABLE delta . `n9`` + sql`( n1083 STRING NOT NULL , n1142 INT ) USING n1109~2 PARTITIONED BY ( n1083 )` + sql`TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` )
+L171 val v90~2 = v90 . m49 ( spark , v1288 . m83 ( ) )
+L172 val v8272 = v90~2 . m64 . m53 . m3312 . head
+L174 val v94~2 = v94 ( v91~2 = s1839[letters] , v252 = Map ( v8272 -> null ) , v1250 = INT , v521 = v480 . m218 ( ) , v922 = true , v523 = s1838[digits,letters,space,quote] )
+L184 v3514 ( v90~2 , v94~2 , v8271 )
+L193 val v90~2 = v8273 ( v1288 )
+L196 val v94~2 = v94 ( v91~2 = s1840[letters] , v252 = Map ( "n1083" -> null ) , v1250 = INT , v521 = v480 . m218 ( ) , v922 = true , v523 = s1838[digits,letters,space,quote] )
+L206 v3514 ( v90~2 , v94~2 , v8271 )
+L215 val v90~2 = v8273 ( v1288 )
+L218 val v94~2 = v94 ( v91~2 = s1841[letters] , v252 = Map ( "n1083" -> "n3117" ) , v1250 = INT , v521 = v480 . m218 ( ) , v922 = true , v523 = s1838[digits,letters,space,quote] )
+L228 v3514 ( v90~2 , v94~2 , v8271 )
+L236 val v90~2 = v8273 ( v1288 )
+L239 val v94~2 = v94 ( v91~2 = s1840[letters] , v252 = Map ( "n1083" -> null ) , v1250 = INT , v521 = v480 . m218 ( ) , v922 = true , v523 = s1838[digits,letters,space,quote] )
+L250 v3514 ( v90~2 , v94~2 , v8271 )
+L275 val v90~2 = v2917~2 ( v1288 )
+L289 v3514 ( v90~2 , v318 , v8271 )
+L303 val v90~2 = v8273 ( v1288 )
+L317 v3514 ( v90~2 , v318 , v8271 )
+L331 val v90~2 = v2917~2 ( v1288 )
+L345 v3514 ( v90~2 , v6351 ( "n1267" ) , v8271 )
+L348 v3514 ( v90~2 , v6351 ( "n1268" ) , v8271 )

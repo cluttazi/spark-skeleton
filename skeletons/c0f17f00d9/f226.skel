@@ -1,0 +1,9 @@
+language scala
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.util.OTHER
+L47 import org.apache.spark.SparkEnv
+L48 import org.apache.spark.storage.OTHER
+L55 private [ spark ] class v2149 ( v1791 : v1848 , v2150 : Int = INT , v2151 : Int = INT , v2152 : Long = Long . m1044 , v2153 : Long = INT , v2154 : Boolean = false , v1807 : Boolean = false , v1801 : String = v1812 . m974 , v1814 : String = "" , v2155 : Boolean = false , v2156 : Int = INT , v2157 : Boolean = false , v2158 : Boolean = false , v2159 : Long = INT , v2160 : Long = INT , v2161 : Int = INT , v2162 : Int = INT , v2163 : Int = INT , v1808 : String = "" , v2164 : Boolean = false )
+L276 v1777~2 ( v365 = v2165 ( v165 ) , v1783 = v2149 . m1067 ( v2166 . m1068 ( ) , v1776 ) , v1994 = v1812 . m974 )
+L346 v1777~2 ( v365 = v2165 ( v165 ) , v1783 = v2149 . m1067 ( v2166 . m1068 ( ) , v1776 ) , v1994 = v1812 . m974 )
+L380 private [ spark ] def v2167 ( v1783 : Seq [ String ] , v1776 : Boolean ) : Seq [ String ] =

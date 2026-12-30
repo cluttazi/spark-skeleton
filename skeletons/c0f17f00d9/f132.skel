@@ -1,0 +1,6 @@
+language scala
+L40 import org.apache.spark.sql.delta.OTHER
+L309 val v532~2 = v90 . m49 ( spark , v92 ) . m431 ( v365 )
+L310 assert ( v532~2 . m328 . count ( ) == v1251 . m33 )
+L311 val v1252 = v532~2 . m328 . collect ( ) . map {
+L336 assert ( v1252 == v1251 . map ( _ . copy ( v922 = false ) ) )

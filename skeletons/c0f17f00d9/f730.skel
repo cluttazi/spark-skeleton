@@ -1,0 +1,81 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.{AnalysisException,Row}
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L30 import org.apache.spark.util.OTHER
+L40 v8207 ( spark . conf )
+L45 v8208 ( v144 , v1285 , sql`CREATE TABLE delta . `n9` TEMPLATE CLONE TEMPLATE VERSION AS OF 0` , v1578 )
+L56 v8208 ( v144 , v2206 , sql`CREATE OR REPLACE TABLE delta . `n9` TEMPLATE CLONE TEMPLATE` , v1578 )
+L67 v8208 ( v144 , v8209 , sql`CREATE OR REPLACE TABLE IF NOT EXISTS delta . `n9` SHALLOW CLONE TEMPLATE` )
+L81 sql ( sql`CREATE TABLE TEMPLATE` + sql`USING n1315 n1148 s14[letters] TBLPROPERTIES ( "n1077" = "n3092" , "n3092" = "n3093" ) AS SELECT 1` )
+L83 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v2804 )
+L85 sql ( sql`CREATE TABLE IF NOT EXISTS` + sql`TEMPLATE TEMPLATE n2054 TEMPLATE` )
+L88 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE` ) , Row ( 1 ) )
+L93 spark . range ( INT ) . write . format ( "delta" ) . save ( v1285 )
+L96 sql ( sql`CREATE TABLE IF NOT EXISTS` + sql`n1109~2 . `n9` TEMPLATE n2054 delta . `n9`` )
+L114 sql ( sql`CREATE TABLE delta . `n9` SHALLOW CLONE n3094` )
+L120 sql ( sql`CREATE TABLE delta . `n9` SHALLOW CLONE n3094 VERSION AS OF 0` )
+L128 sql ( sql`CREATE OR REPLACE n3095 VIEW n827 AS SELECT * FROM n1188 ( INT )` )
+L130 sql ( sql`CREATE TABLE delta . `n9` SHALLOW CLONE n827` )
+L139 sql ( sql`CREATE TABLE n3096 ( n3097 LONG , n1100 LONG , n1101 LONG ) USING DELTA` + sql`TBLPROPERTIES ( "delta.dataSkippingStatsColumns" = s1820[digits,letters] ,` + sql`"delta.columnMapping.mode" = "n1104" ,` + sql`"delta.minReaderVersion" = s786[digits] ,` + sql`"delta.minWriterVersion" = s961[digits] )` )
+L146 sql ( sql`CREATE TABLE n3098 SHALLOW CLONE n3096 LOCATION s14[letters]` )
+L147 var v8210 = sql ( sql`SHOW TBLPROPERTIES n3098` ) . collect ( ) . map {
+L159 sql ( sql`CREATE TABLE n3096 ( n3097 LONG , n1100 LONG , n1101 STRUCT < n186 : INT , n1099 INT > ) USING DELTA` + sql`TBLPROPERTIES ( "delta.dataSkippingStatsColumns" = s1821[digits,letters] ,` + sql`"delta.columnMapping.mode" = "n1104" ,` + sql`"delta.minReaderVersion" = s786[digits] ,` + sql`"delta.minWriterVersion" = s961[digits] )` )
+L166 sql ( sql`CREATE TABLE n3098 SHALLOW CLONE n3096 LOCATION s14[letters]` )
+L167 var v8210 = sql ( sql`SHOW TBLPROPERTIES n3098` ) . collect ( ) . map {
+L180 sql ( sql`CREATE TABLE n3096 USING DELTA AS SELECT * FROM n1188 ( INT )` )
+L181 sql ( sql`CREATE VIEW n827 AS SELECT * FROM n3096` )
+L183 sql ( sql`CREATE TABLE delta . `n9` SHALLOW CLONE n827` )
+L198 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v166 )
+L200 val v1262 = sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE` )
+L216 assert ( v8211 . getAs [ Long ] ( "n3099" ) != 0 )
+L217 assert ( v8211 . getAs [ Long ] ( "n3100" ) != 0 )
+L219 assert ( v8211 . getAs [ Long ] ( "n3101" ) == 0 )
+L220 assert ( v8211 . getAs [ Long ] ( "n3102" ) == 0 )
+L227 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v2804 )
+L246 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( v166 )
+L247 sql ( sql`CREATE TABLE TEMPLATE SHALLOW CLONE TEMPLATE TBLPROPERTIES ( "n1077" = s653[digits] )` )
+L248 val v4323 = spark . sessionState . catalog . m370 ( v719 ( v1285 ) )
+L250 v4323 . m284 . get ( "n1077" ) . contains ( s653[digits] )
+L366 v8157 ( spark . conf )
+L375 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( INT , INT )` )
+L392 spark . sql ( sql`CREATE OR REPLACE TABLE delta . `n9` SHALLOW CLONE delta . `n9`` )
+L394 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( INT , INT )` )
+L412 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( INT , INT )` )
+L413 val v8212 = v198 . m72 . m82 . DeltaTable . forPath ( spark , v8213 )
+L414 spark . sql ( sql`CREATE OR REPLACE TABLE delta . `n9` SHALLOW CLONE delta . `n9`` )
+L416 v718 ( spark . read . format ( "delta" ) . load ( v166 ) , v1224 = v8212 . toDF )
+L436 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( INT , INT )` )
+L446 spark . sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( INT , INT )` )
+L460 spark . range ( v2063 = v8214 . m850 , v1229 = v8214 . m3301 , v2279 = 1 , v2284 = 1 ) . toDF ( "n183" ) . write . format ( "delta" ) . mode ( "append" ) . save ( v166 )
+L477 assert ( v8215 . map ( _ . m1296 ( v8216 ) ) . m156 . m33 === v8215 . m33 )
+L486 val v8217 = v90 . m49 ( spark , v166 )
+L490 v8218 ( v8217 , v8219 )
+L492 val v5591 = v90 . m49 ( spark , v1285 )
+L493 val v8220 = v2494 ( v8217 )
+L494 assert ( v8220 . m33 === v8221 )
+L495 val v8222 = v8220 . map ( _ . m433 . m3302 ) . m156 . m33
+L505 val v8223 = v2494 ( v5591 )
+L506 val v8224 = v8223 . map ( _ . m433 . m3302 ) . m156 . m33
+L511 assert ( v8222 === v8224 )
+L513 val v8225 = v8223 . map ( v94~2 => v94~2 . m1296 ( v8219 ) -> v94~2 ) . m15
+L517 val v451 = spark . sessionState . m197 ( )
+L519 for ( v8226 <- v8220 )
+L520 val v770 = v8225 ( v8226 . m1296 ( v8219 ) )
+L522 assert ( v770 . m433 . m1847 )
+L523 assert ( v8226 . m433 . m3303 === v770 . m433 . m3303 )
+L526 val v102 = v91~2 . m55 ( v451 )
+L527 val v1250 = v102 . m1668 ( v91~2 ) . m1464
+L528 val v63 = new Array [ v1200 ] ( v1250 . m35 )
+L529 v78 . m2506 ( v102 . m94 ( v91~2 ) )
+L530 v1437 . m3304 ( v63 )
+L532 v63
+L534 val v8227 = v8226 . m433 . m1039 ( v8217 . m223 )
+L535 val v8228 = v770 . m433 . m1039 ( v5591 . m223 )
+L536 val v1400 = v8229 ( v8227 )
+L537 val v8230 = v8229 ( v8228 )
+L538 assert ( v1400 === v8230 )

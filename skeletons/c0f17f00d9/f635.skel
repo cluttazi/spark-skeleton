@@ -1,0 +1,52 @@
+language scala
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.internal.OTHER
+L33 import org.apache.spark.sql.SparkSession
+L34 import org.apache.spark.sql.OTHER.catalog.OTHER
+L35 import org.apache.spark.sql.OTHER.expressions.star
+L36 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L37 import org.apache.spark.sql.OTHER.OTHER.OTHER.star
+L38 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L39 import org.apache.spark.sql.OTHER.trees.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.catalog.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.types.StructType
+L86 v7692 . m2845 ( v745 . m194 . m1667 , _ => v745 . m3149 )
+L101 v1877 ( spark , v1837 . m194 , v1837 . m76 , v1837 . m3150 , v1878 , v1837 . m2896 )
+L131 val v7693 = if ( ! v3226 . m3151 ( spark ) )
+L135 val v7694 = v3226 . m3152 ( spark , v7695 . m3153 , v3773 , v691 )
+L137 v3773 ++ v7694
+L140 v7695 . m613 ( v7693 )
+L177 if ( ! v3226 . m3151 ( spark ) )
+L180 val v7694 = v3226 . m3152 ( spark , v1876 , v3773 , v691 )
+L182 val v7696 = if ( v7694 . m23 )
+L185 case v691 @ DeltaTable ( _ : v1861 ) =>
+L186 v289~2 ( v7694 . m634 ( v875 ) , v691 )
+L191 v1811 . m1011 ( v7696 , v1876 )
+L198 val v7697 = ( spark . sessionState . conf . getConf ( v142 . m3129 ) )
+L201 val v7698 = if ( v7697 )
+L212 if ( spark . sessionState . conf . getConf ( v142 . m3154 ) )
+L219 v7698
+L249 case DeltaTable ( v1837 : v3688 ) =>
+L250 v1837 . m194
+L252 if ( v7699 . exists ( _ . m2895 ( v84 . m194 ) ) )
+L267 override def v1882 ( v1556 : v1883 ) : Boolean = spark . conf . get ( v142 . m1012 )
+L309 if v1882 ( v1556 ) && v7700 ( v3773 , v1837 ) =>
+L334 val v6584~2 = spark . conf . get ( v142 . m3155 )
+L337 ! v3820 ( v1591 ) && ( ! v6584~2 || v1591 . m1742 ) && v3810 ( v1591 , v2260 , spark )
+L343 protected def v1882 ( v1556 : v1883 ) : Boolean
+L351 class v1874 ( protected val spark : SparkSession )
+L386 case class v1877 ( override val spark : SparkSession , override val v90~2 : v90 , override val v91~2 : v91 , v445 : Option [ v446~2 ] , v1878 : v1879~2 , v1880 : Option [ Long ] )
+L393 extends v6567 ( spark , v90~2 , v91~2 , v1878 . m3156 )
+L437 v447 ( v90~2 , v652 = "n1109~2.n2469.n2470" , v63 = v3026 )
+L447 override def v3747 : Array [ String ] = v1878 . m615 . map ( v100 => v6171 ( v100 . m76 ) . m10 ) . m14
+L454 override def v3036 : Long = v1878 . m617 . m616 . m18 ( spark . sessionState . conf . m3157 )
+L460 v1088 . m194 == v90~2 && v1088 . m76 == v91~2 && v1088 . m1308 == v1878 && v1088 . m272 == v494 && v1088 . m3158 == v1880
+L466 v235 . hash ( v90~2 , v91~2 , v1878 , v494 , v1880 )

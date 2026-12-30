@@ -1,0 +1,22 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L30 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.sql.delta.util.OTHER.{OTHER,OTHER}
+L35 import org.apache.spark.SparkConf
+L36 import org.apache.spark.sql.OTHER
+L37 import org.apache.spark.sql.OTHER.util.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER
+L39 import org.apache.spark.OTHER.types.OTHER
+L40 import org.apache.spark.util.OTHER
+L47 protected override def v82 : SparkConf = super . m45 . set ( "spark.databricks.delta.properties.defaults.OTHER" , "false" )
+L206 val v345 = spark
+L232 v2600 . map ( _ . m62 ) . toDF . repartition ( 1 ) . write . mode ( "overwrite" ) . parquet ( v361 . m135 )
+L259 val v3094 = spark . conf . getOption ( v142 . m70 . m71 )
+L261 v3094 match
+L270 val v345 = spark
+L275 v2979 . m1415 ( spark , v3106 , v2085 , v451 , v2981 = false )

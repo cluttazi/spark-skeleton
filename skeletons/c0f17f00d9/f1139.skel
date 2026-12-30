@@ -1,0 +1,98 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER}
+L27 import org.apache.spark.sql.delta.catalog.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L35 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L37 import org.apache.spark.sql.star
+L38 import org.apache.spark.sql.OTHER.OTHER
+L39 import org.apache.spark.sql.streaming.StreamingQueryException
+L40 import org.apache.spark.sql.OTHER.OTHER
+L41 import org.apache.spark.sql.types.star
+L53 val v90~2 = v90 . m49 ( spark , v1288 )
+L54 val v84 = v90~2 . m50 ( )
+L55 v84 . m48 ( Metadata ( v87 = v88 . m608 ) : : v96 , v908 . m630 )
+L56 spark . read . format ( "delta" ) . load ( v1288 . m135 ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v1288 . m135 )
+L66 private def v12307 ( v5889 : v3221 , v88 : StructType , v9 : Dataset [ _ ] , v12308 : String * ) : Unit =
+L71 v91~2 =>
+L73 v9 . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L88 private def v12309 [ v185~2 : Encoder ] ( v5889 : v3221 , v88 : StructType , toDF : v7933 [ v185~2 ] => DataFrame , v63 : Seq [ v185~2 ] , v12308 : String * ) : Unit =
+L95 val v90~2 = v90 . m49 ( spark , v361 )
+L96 val v84 = v90~2 . m50 ( )
+L97 v84 . m48 ( Metadata ( v87 = v88 . m608 ) : : v96 , v908 . m630 )
+L99 val v183 = toDF ( v9937 ) . writeStream . outputMode ( "append" ) . format ( "delta" ) . option ( "checkpointLocation" , new v93~2 ( v361 , "n3475" ) . m135 ) . start ( v361 . m135 )
+L107 v183 . processAllAvailable ( )
+L117 v183 . stop ( )
+L126 v12307 ( v12310 ( Seq ( "n1171" ) ) , v88 , Seq [ ( String , Int ) ] ( ( "n186" , 1 ) , ( null , INT ) ) . toDF ( "n1171" , "n1142" ) , "n1171" )
+L132 v12309 [ ( String , Int ) ] ( v12310 ( Seq ( "n1171" ) ) , v88 , _ . toDF ( ) . toDF ( "n1171" , "n1142" ) , Seq [ ( String , Int ) ] ( ( "n186" , 1 ) , ( null , INT ) ) , "n1171" )
+L145 v12307 ( v12310 ( Seq ( "n1171" ) ) , v88 , Seq [ Int ] ( 1 , INT ) . toDF ( "n1142" ) , "n1171" )
+L151 v12309 [ Int ] ( v12310 ( Seq ( "n1171" ) ) , v88 , _ . toDF ( ) . toDF ( "n1142" ) , Seq [ Int ] ( 1 , INT ) , "n1171" )
+L164 v91~2 =>
+L165 spark . createDataFrame ( Seq . empty [ Row ] . m166 , v88 . m1459 ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L174 v12307 ( v12310 ( Seq ( "n1171" ) ) , v88 , Seq [ Int ] ( 1 , INT ) . toDF ( "n1142" ) . drop ( "n1142" ) , "n1171" )
+L180 v12309 [ Int ] ( v12310 ( Seq ( "n1171" ) ) , v88 , _ . toDF ( ) . toDF ( "n1142" ) . drop ( "n1142" ) , Seq [ Int ] ( 1 , INT ) , "n1171" )
+L194 v12307 ( v12310 ( Seq ( "n1171" ) ) , v88 , spark . createDataFrame ( Seq ( Row ( Row ( "n186" , 1 ) ) , Row ( Row ( null , INT ) ) ) . m166 , v88 . m1459 ) , "n4714.n1171" )
+L200 v12307 ( v12310 ( Seq ( "n1171" ) ) , v88 , spark . createDataFrame ( Seq ( Row ( Row ( "n186" , 1 ) ) , Row ( null ) ) . m166 , v88 . m1459 ) , "n4714.n1171" )
+L213 v12307 ( v12310 ( Seq ( "n4714" , "n1142" ) ) , v88 , spark . createDataFrame ( Seq ( Row ( Seq ( Seq ( Row ( "n186" , 1 ) ) ) ) , Row ( null ) ) . m166 , v88 . m1459 ) , "n4714" )
+L223 val v2373~2 = v2788 . m2762 ( "" , spark . sessionState . m1152 . m1336 ( v1591 ) )
+L230 v12307 ( v2373~2 , v88 , Seq [ ( String , Int ) ] ( ( "n186" , 1 ) , ( null , INT ) ) . toDF ( "n1171" , "n1142" ) , "n1142" , s961[digits] )
+L236 v12309 [ ( String , Int ) ] ( v2373~2 , v88 , _ . toDF ( ) . toDF ( "n1171" , "n1142" ) , Seq [ ( String , Int ) ] ( ( "n186" , 1 ) , ( null , INT ) ) , "n1142" )
+L247 val v2373~2 = v2788 . m2762 ( "" , spark . sessionState . m1152 . m1336 ( v1591 ) )
+L255 v12307 ( v2373~2 , v88 , spark . createDataFrame ( Seq ( Row ( Row ( "n186" , 1 ) ) , Row ( Row ( null , INT ) ) ) . m166 , v88 . m1459 ) , "n4714.n1142" , s961[digits] )
+L265 val v2373~2 = v2788 . m2762 ( "" , spark . sessionState . m1152 . m1336 ( v1591 ) )
+L272 v12307 ( v2373~2 , v88 , Seq [ String ] ( "n186" , "n1099" ) . toDF ( "n1171" ) , s4528[letters,space,edge] )
+L278 v12307 ( v2373~2 , v88 , Seq [ ( String , v264 ) ] ( ( "n186" , 1 ) , ( "n1099" , null ) ) . toDF ( "n1171" , "n1142" ) , s4528[letters,space,edge] )
+L291 val v2373~2 = v2788 . m2762 ( "" , spark . sessionState . m1152 . m1336 ( v1591 ) )
+L296 v12307 ( v2373~2 , v88 , spark . createDataFrame ( Seq ( Row ( Row ( "n186" , 1 ) ) , Row ( Row ( "n1099" , null ) ) ) . m166 , v88 . m1459 ) , s4529[letters,space,edge] )
+L305 v12307 ( v2373~2 , v88 , spark . createDataFrame ( Seq ( Row ( Row ( "n186" ) ) , Row ( Row ( "n1099" ) ) ) . m166 , v10120 . m1459 ) , s4529[letters,space,edge] )
+L321 v91~2 =>
+L322 Seq [ String ] ( "n186" , "n1099" ) . toDF ( "n1171" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L324 Seq [ ( String , v264 ) ] ( ( "n186" , 1 ) , ( "n1099" , null ) ) . toDF ( "n1171" , "n1142" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L341 v91~2 =>
+L342 spark . createDataFrame ( Seq ( Row ( Row ( "n186" , 1 ) ) , Row ( Row ( "n1099" , null ) ) ) . m166 , v88 . m1459 ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L344 spark . createDataFrame ( Seq ( Row ( Row ( "n186" ) ) , Row ( Row ( "n1099" ) ) ) . m166 , v10120 . m1459 ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L357 v91~2 =>
+L358 Seq ( 1 , INT ) . toDF ( "n1142" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L360 Seq ( 1 , INT ) . toDF ( "n1142" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L363 Seq ( - 1 , INT ) . toDF ( "n1142" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v91~2 )
+L377 Seq ( "n186" , "n1099" ) . toDF ( "n1171" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v1288 )
+L379 Seq ( "n186" , "n191" ) . toDF ( "n1171" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v1288 )
+L382 Seq ( "n1382" ) . toDF ( "n1171" ) . write . mode ( "append" ) . format ( "delta" ) . save ( v1288 )
+L389 spark . range ( INT ) . write . format ( "delta" ) . saveAsTable ( "n4715" )
+L391 spark . sql ( sql`ALTER TABLE n4715 SET TBLPROPERTIES ( "n1109~2.n1511.n4716" = s663[digits] )` )
+L394 assert ( v2427 . m373 . contains ( sql`ALTER TABLE n1078~2 n1629` ) )
+L403 spark . range ( INT ) . selectExpr ( sql`n183 AS n4717` , sql`n183 AS n4718` , sql`n183 AS n4719` ) . write . format ( "delta" ) . saveAsTable ( "n1629~2" )
+L405 val v165 = v1797 ( spark , v719 ( "n1629~2" , None ) )
+L406 val v84 = v165 . m3257 ( )
+L407 val v604 = v84 . m53 . copy ( v149~2 = v84 . m53 . m1193 + ( "n1109~2.n1511.n4716" -> s4530[letters,space] ) )
+L410 v84 . m48 ( Seq ( v604 ) , v908 . m630 )
+L411 val v121~2 = v165 . m194 . update ( ) . m360
+L412 assert ( v121~2 . m2090 . contains ( v2076 ) )
+L414 spark . sql ( sql`INSERT INTO n1629~2 VALUES ( INT , INT , NULL )` )
+L416 spark . sql ( sql`INSERT INTO n1629~2 VALUES ( INT , INT , NULL )` )
+L425 spark . sql ( sql`INSERT INTO n1629~2 VALUES ( INT , NULL , NULL )` )
+L439 spark . range ( INT ) . selectExpr ( sql`n183 AS n4717` , sql`n183 AS n4718` ) . write . format ( "delta" ) . saveAsTable ( "n1629~2" )
+L441 val v165 = v1797 ( spark , v719 ( "n1629~2" , None ) )
+L442 val v84 = v165 . m3257 ( )
+L443 val v604 = v84 . m53 . copy ( v149~2 = v84 . m53 . m1193 + ( "n1109~2.n1511.n4716" -> s4530[letters,space] ) )
+L446 v84 . m48 ( Seq ( v604 ) , v908 . m630 )
+L447 spark . sql ( sql`ALTER TABLE n1629~2 n1078~2 COLUMN n4719 INT` )
+L464 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L469 sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING DELTA` )
+L473 spark . createDataFrame ( Seq ( v63 ) . m166 , spark . table ( v12311 ) . schema ) . write . mode ( "append" ) . format ( "delta" ) . saveAsTable ( v12311 )
+L532 val v2373~2 = v2788 . m2762 ( "" , spark . sessionState . m1152 . m1336 ( v3887 ) )
+L539 v12307 ( v2373~2 , v88 , spark . createDataFrame ( v138 . m118 . m166 , v88 ) , s2758[letters,space] )
+L545 v12309 [ v185~2 ] ( v2373~2 , v88 , _ . toDF ( ) . toDF ( "n1142" ) , Seq [ v185~2 ] ( v10580 ) , s2758[letters,space] )
+L667 v718 ( sql ( sql`SELECT count ( * ) FROM TEMPLATE WHERE n1621 IS NULL` ) , Row ( 1 ) )
+L752 val v91~2 = v90 . m49 ( spark , v719 ( v1694 ) ) . m223 . m10
+L753 val v183 = v7933 [ Int ]
+L754 val v44 = v183 . toDF ( ) . map ( _ => v7926~2 ( 1 , "n186" ) ) . toDF ( "n1100" , "n1101" ) . writeStream . option ( "checkpointLocation" , v1911 . m83 ) . format ( "delta" ) . start ( v91~2 )
+L761 v183 . m3498 ( 1 )
+L762 v44 . processAllAvailable ( )
+L763 v44 . stop ( )

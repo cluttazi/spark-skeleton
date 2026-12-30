@@ -1,0 +1,82 @@
+language scala
+L28 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L29 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L34 import org.apache.spark.sql.SaveMode
+L36 import org.apache.spark.SparkConf
+L37 import org.apache.spark.sql.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER
+L39 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L40 import org.apache.spark.sql.OTHER.catalog.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER
+L42 import org.apache.spark.sql.types.StructType
+L54 private def v11920 ( v90~2 : v90 , v446 : v446~2 , v86 : Seq [ v396~2 ] = Seq . empty ) : v677 =
+L58 v677 ( v899 = s4291[letters] , v90~2 = v90~2 , v446 = Some ( v446 ) , v897 = v90~2 . m64 , v4303 = 0 , v4369 = v86 , v556 = v90~2 . m64 , v4371 = Seq . empty , v4245 = 0 , v4339 = v4339~2 ( ) , v4237 = None , v1246 = true )
+L108 spark . conf . set ( v11921 , v11922 . m10 )
+L109 spark . conf . set ( s1037[letters] , v11923 )
+L110 spark . conf . set ( s1035[letters] , s4292[letters] )
+L112 spark . conf . set ( s4293[letters] , "true" )
+L113 spark . conf . set ( s4294[letters] , "static" )
+L114 spark . conf . set ( s4295[letters] , s4296[letters] )
+L117 spark . sessionState . m321 . catalog ( v11924 )
+L119 spark . range ( 1 ) . write . format ( "delta" ) . save ( v361 . m83 )
+L121 val v90~2 = v90 . m49 ( spark , v361 . m83 )
+L128 v11925 ( v11926 , v90~2 , v3391 )
+L131 spark . conf . set ( v11921 , "false" )
+L136 override protected def v82 : SparkConf =
+L137 super . m45 . set ( "spark.databricks.delta.properties.defaults.enableChangeDataFeed" , "false" )
+L202 ( v11926 , v90~2 , v3391 ) =>
+L203 v7100 ( Some ( v3391 ) ) . m375 ( spark , v11920 ( v90~2 , v3391 ) )
+L212 ( v11926 , v90~2 , v3391 ) =>
+L226 val v84 = v11920 ( v90~2 , v3391 , Seq ( v686~2 , v94~2 ) )
+L227 v7100 ( Some ( v3391 ) ) . m375 ( spark , v84 )
+L260 ( v11926 , v90~2 , v3391 ) =>
+L261 v7100 ( Some ( v3391 ) ) . m375 ( spark , v11920 ( v90~2 , v3391 ) )
+L276 ( v11926 , v90~2 , v3391 ) =>
+L278 v7100 ( Some ( v3391 ) ) . m375 ( spark , v11920 ( v90~2 , v3391 ) )
+L291 ( v11926 , v90~2 , _ ) =>
+L298 v7100 ( Some ( v11927 ) ) . m375 ( spark , v11920 ( v90~2 , v11927 ) )
+L307 ( v11926 , v90~2 , _ ) =>
+L319 v7100 ( Some ( v11928 ) ) . m375 ( spark , v11920 ( v90~2 , v11928 ) )
+L332 spark . conf . set ( v11921 , "true" )
+L333 spark . conf . set ( s4293[letters] , "false" )
+L334 spark . conf . set ( s1035[letters] , s4292[letters] )
+L337 spark . range ( 1 ) . write . format ( "delta" ) . save ( v361 . m83 )
+L338 val v90~2 = v90 . m49 ( spark , v361 . m83 )
+L344 v7100 ( Some ( v3391 ) ) . m375 ( spark , v11920 ( v90~2 , v3391 ) )
+L350 spark . conf . set ( v11921 , "false" )
+L357 spark . conf . set ( v11921 , "true" )
+L360 spark . range ( 1 ) . write . format ( "delta" ) . save ( v361 . m83 )
+L361 val v90~2 = v90 . m49 ( spark , v361 . m83 )
+L370 v7100 ( Some ( v3391 ) ) . m375 ( spark , v11920 ( v90~2 , v3391 ) )
+L377 spark . conf . set ( v11921 , "false" )
+L385 spark . conf . set ( s1035[letters] , s4297[letters] )
+L386 spark . conf . set ( s4293[letters] , "true" )
+L387 spark . conf . set ( s4294[letters] , "static" )
+L389 spark . conf . set ( s1035[letters] , s4298[letters] )
+L391 val v3427 = v7100 . m2942 ( spark , v9680 )
+L392 assert ( v3427 . get ( "n2406" ) == s4297[letters] )
+L393 assert ( v3427 . get ( "n4467.n1527" ) == "true" )
+L394 assert ( v3427 . get ( "n4489.n1211" ) == "n2433" )
+L395 assert ( v3427 . size ( ) == INT , s4299[letters,space,quote] )
+L398 spark . conf . unset ( s1035[letters] )
+L399 spark . conf . unset ( s4293[letters] )
+L400 spark . conf . unset ( s4294[letters] )
+L401 spark . conf . unset ( s1035[letters] )
+L406 val v3427 = v7100 . m2942 ( spark , s4300[letters] )
+L408 assert ( v3427 . isEmpty , s4301[letters,space] )
+L412 ( v11926 , v90~2 , v3391 ) =>
+L416 v5707 . m375 ( spark , v11920 ( v90~2 , v3391 ) )
+L437 spark . range ( INT ) . write . format ( "delta" ) . save ( v92 )
+L438 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )
+L440 val v90~2 = v90 . m49 ( spark , v92 )
+L441 assert ( v90~2 . m64 . m65 == 1 , s4302[digits,letters,space] )
+L454 ( v11926 , v90~2 , v3391 ) =>
+L455 v90~2 . m50 ( ) . m48 ( Seq . empty , v908 . m422 ( SaveMode . Append ) )
+L458 val v556 = v90~2 . m64
+L459 assert ( ! v556 . m3294 , s4303[letters,space] )
+L462 val v84 = v11920 ( v90~2 , v3391 )
+L463 v7100 ( Some ( v3391 ) ) . m375 ( spark , v84 )
+L468 assert ( ! v556 . m3294 , s4304[letters,space] )

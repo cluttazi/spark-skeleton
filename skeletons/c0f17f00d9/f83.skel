@@ -1,0 +1,31 @@
+language scala
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.schema.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.{AnalysisException,OTHER,Row}
+L35 import org.apache.spark.sql.OTHER.OTHER
+L36 import org.apache.spark.sql.types.star
+L82 spark . sql ( sql`CREATE TABLE TEMPLATE ( TEMPLATE ) USING ICEBERG TEMPLATE` )
+L84 v139 => spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` )
+L102 v759 ( v719~2 = v719 ( v92 , Some ( "n1164" ) ) , v494 = None , v760 = true , Some ( v176 ) ) . m375 ( spark )
+L109 v761 ( v762 ( v92 ) , v90 . m49 ( spark , new v91 ( v176 ) ) , StructType . fromDDL ( v763 ) )
+L115 v718 ( spark . sql ( sql`SELECT $ { n1343 . n1344 (` , sql`) } FROM delta . `n1345`` ) , spark . sql ( sql`SELECT * FROM TEMPLATE` ) )
+L150 v718 ( spark . sql ( sql`SELECT TEMPLATE FROM delta . `n9` | WHERE TEMPLATE` . m32 ) , spark . sql ( sql`SELECT * FROM TEMPLATE TEMPLATE` ) )
+L158 v718 ( spark . sql ( sql`SELECT * FROM parquet . `n1346` TEMPLATE` ) , spark . sql ( sql`SELECT * FROM delta . `n9` TEMPLATE` ) )
+L162 assert ( spark . sql ( sql`SELECT * FROM delta . `n9` TEMPLATE` ) . m213 . m24 == v764 )
+L178 StructType ( v765 . m120 ++ v494 . m120 . filter { v766 => ! v765 . m120 . exists ( v100 => spark . sessionState . conf . m376 ( v766 . m19 , v100 . m19 ) ) } )
+L220 v139 => spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE )` )
+L229 val v9 = spark . sql ( v767 . m5 ( s777[letters,edge] , "," , "" ) )
+L230 v9 . write . format ( "delta" ) . mode ( "append" ) . save ( v768 )
+L340 v718 ( spark . sql ( sql`SELECT n1347 , n1348 FROM delta . `n9`` ) , Row ( INT , INT ) : : Row ( - INT , - INT ) : : Row ( INT , INT ) : : Row ( - INT , - INT ) : : v96 )
+L356 spark . read . format ( "delta" ) . load ( v176 ) . m213 . foreach {
+L360 val v769 = spark . read . format ( "parquet" ) . load ( v770 . m83 ) . schema
+L363 v554 . m354 ( v769 , StructType ( v88 . m120 . filter ( _ . m19 != sql`n1140` ) ) )
+L366 v554 . m354 ( v769 , v88 )
+L395 Seq ( ( INT , "n1349" , INT , new v386~2 ( v771 . m377 . m222 ( INT ) ) , new java . sql . m378 ( v771 . m377 . m222 ( INT ) ) ) ) . toDF ( v772 : _ * ) . write . format ( "delta" ) . mode ( "append" ) . save ( v176 )
+L401 v718 ( spark . read . format ( "delta" ) . load ( v176 ) . where ( sql`n183 = INT` ) . select ( "n183" , "n1140" , "n1350" , "n1351" ) , Row ( INT , "n1349" , INT , "n1352" ) : : v96 )
+L411 Seq ( ( INT , "n127" , INT , new v386~2 ( v771 . m377 . m222 ( INT ) ) , new java . sql . m378 ( v771 . m377 . m222 ( INT ) ) ) ) . toDF ( v772 : _ * ) . write . format ( "delta" ) . save ( v773 )
+L418 spark . sql ( sql`| INSERT INTO delta . `n9` | SELECT * FROM delta . `n9` |` . m32 )
+L540 spark . sql ( sql`SELECT * FROM delta . `n9` TEMPLATE` ) . collect ( )
+L542 case v14 : v752 if v14 . m47 [ org . apache . spark . m379 ] && v14 . m373 . contains ( "spark.sql.legacy.timeParserPolicy" ) =>
+L550 v718 ( spark . sql ( sql`SELECT $ { n1319 . n1205 . n1353 ( n1354 . n1104 ) . n1344 (` , sql`) } FROM delta . `n1355`` ) , spark . sql ( sql`SELECT * FROM TEMPLATE` ) )

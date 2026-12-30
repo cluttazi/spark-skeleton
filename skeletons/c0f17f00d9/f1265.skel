@@ -1,0 +1,45 @@
+language java
+L44 import org.apache.spark.sql.OTHER.util.OTHER
+L45 import org.apache.spark.sql.errors.OTHER
+L46 import org.apache.spark.sql.types.Metadata
+L47 import org.apache.spark.OTHER.OTHER
+L61 public static org . apache . spark . sql . types . StructType v12838 ( v198 . m72 . m4077 . m4078 . m1505 . m53~3 v122 )
+L64 return ( org . apache . spark . sql . types . StructType )
+L65 org . apache . spark . sql . types . DataType . fromJson ( v122 . m4079 ( ) )
+L75 public static org . apache . spark . sql . types . StructType v12839 ( org . apache . spark . sql . types . StructType v12840 , org . apache . spark . sql . types . StructType v12831 , org . apache . spark . sql . types . StructType v494 )
+L85 v12841 < String , org . apache . spark . sql . types . StructField > v12842 = new v12841 < > ( v12831 . m120 ( ) . m24 + v494 . m120 ( ) . m24 )
+L87 for ( org . apache . spark . sql . types . StructField v100 : v12831 . m120 ( ) )
+L90 for ( org . apache . spark . sql . types . StructField v100 : v494 . m120 ( ) )
+L93 List < org . apache . spark . sql . types . StructField > v2996~2 = new v368 < > ( v12842 . size ( ) )
+L94 for ( org . apache . spark . sql . types . StructField v100 : v12840 . m120 ( ) )
+L95 org . apache . spark . sql . types . StructField v12843 = v12842 . remove ( v100 . name ( ) )
+L102 return new org . apache . spark . sql . types . StructType ( v2996~2 . toArray ( new org . apache . spark . sql . types . StructField [ 0 ] ) )
+L112 public static boolean v12844 ( org . apache . spark . sql . types . StructType v2275 , org . apache . spark . sql . types . StructType v12801 )
+L117 return org . apache . spark . sql . m72 . schema . m4080 . m1631 ( v2275 , v12801 , true )
+L126 public static v228 v12845 ( org . apache . spark . sql . types . StructType v12846 )
+L131 for ( org . apache . spark . sql . types . StructField v800 : v12846 . m120 ( ) )
+L144 public static v973~2 v12847 ( org . apache . spark . sql . types . DataType v12848 )
+L147 if ( v12848 instanceof org . apache . spark . sql . types . StringType )
+L148 org . apache . spark . sql . types . StringType v12849 = ( org . apache . spark . sql . types . StringType ) v12848
+L157 else if ( v12848 instanceof org . apache . spark . sql . types . BooleanType )
+L159 else if ( v12848 instanceof org . apache . spark . sql . types . IntegerType )
+L161 else if ( v12848 instanceof org . apache . spark . sql . types . LongType )
+L163 else if ( v12848 instanceof org . apache . spark . sql . types . BinaryType )
+L165 else if ( v12848 instanceof org . apache . spark . sql . types . ByteType )
+L167 else if ( v12848 instanceof org . apache . spark . sql . types . DateType )
+L169 else if ( v12848 instanceof org . apache . spark . sql . types . DecimalType )
+L170 org . apache . spark . sql . types . DecimalType v12850 = ( org . apache . spark . sql . types . DecimalType ) v12848
+L173 else if ( v12848 instanceof org . apache . spark . sql . types . DoubleType )
+L175 else if ( v12848 instanceof org . apache . spark . sql . types . FloatType )
+L177 else if ( v12848 instanceof org . apache . spark . sql . types . ShortType )
+L179 else if ( v12848 instanceof org . apache . spark . sql . types . TimestampType )
+L181 else if ( v12848 instanceof org . apache . spark . sql . types . TimestampNTZType )
+L183 else if ( v12848 instanceof org . apache . spark . sql . types . ArrayType )
+L184 org . apache . spark . sql . types . ArrayType v12851 = ( org . apache . spark . sql . types . ArrayType ) v12848
+L189 else if ( v12848 instanceof org . apache . spark . sql . types . MapType )
+L190 org . apache . spark . sql . types . MapType v12852 = ( org . apache . spark . sql . types . MapType ) v12848
+L193 if ( v12852 . m675 ( ) instanceof org . apache . spark . sql . types . StringType && ! ( ( org . apache . spark . sql . types . StringType ) v12852 . m675 ( ) ) . isUTF8BinaryCollation ( ) )
+L202 else if ( v12848 instanceof org . apache . spark . sql . types . StructType )
+L203 return v12845 ( ( org . apache . spark . sql . types . StructType ) v12848 )
+L205 else if ( v12848 instanceof org . apache . spark . sql . types . VariantType )
+L207 else if ( v12848 instanceof org . apache . spark . sql . types . NullType )

@@ -1,0 +1,87 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.optimize.star
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.optimize.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.stats.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L32 import org.apache.spark.sql.delta.util.OTHER
+L35 import org.apache.spark.sql.DataFrame
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.sql.OTHER.expressions.OTHER
+L38 import org.apache.spark.sql.functions.lit
+L39 import org.apache.spark.sql.OTHER.OTHER
+L40 import org.apache.spark.sql.types.StringType
+L41 import org.apache.spark.OTHER.types.OTHER
+L67 spark . sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( TEMPLATE = TEMPLATE )` )
+L74 spark . range ( 0 , 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L75 val v90~2 = v90 . m49 ( spark , v361 )
+L76 val v8042 = v6981 . m3258 ( v2 , v90~2 . m64 . m53 )
+L85 v7977 ( v90~2 , "delta.autoOptimize.autoCompact" , v8043 )
+L86 assert ( v6981 . m3258 ( v2 , v90~2 . m64 . m53 ) == v8044 )
+L95 spark . range ( 0 , 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L96 val v90~2 = v90 . m49 ( spark , v361 )
+L97 val v8042 = v6981 . m3258 ( v2 , v90~2 . m64 . m53 )
+L106 assert ( v6981 . m3258 ( v2 , v90~2 . m64 . m53 ) == v8044 )
+L167 val v90~2 = v90 . m49 ( spark , v719 ( v169 ) )
+L168 val v8045 = v90~2 . update ( ) . m65
+L174 spark . range ( INT ) . selectExpr ( sql`cast ( n183 AS INT ) AS n183` ) . write . mode ( "append" ) . insertInto ( v169 )
+L183 assert ( v90~2 . update ( ) . m65 === v8045 + 1 )
+L184 assert ( spark . table ( v169 ) . count ( ) === INT )
+L234 private def v8046 ( v361 : String , v9 : DataFrame ) : Unit =
+L235 v9 . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L236 val v90~2 = v90 . m49 ( spark , v361 )
+L237 val v4612 = v90~2 . update ( )
+L238 assert ( v4612 . m65 === 1 )
+L239 assert ( v90~2 . update ( ) . m430 === 1 )
+L242 v9 . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L246 val v8047 = v90~2 . m635 . m636 ( Some ( 1 ) ) . head
+L247 assert ( v8047 . m429 === "n1486" )
+L248 assert ( v8047 . m914 ( "n1846~2" ) === "true" )
+L250 assert ( v90~2 . update ( ) . m430 === 1 , s1759[letters,space] )
+L251 v718 ( v9 . union ( v9 ) . toDF ( ) , spark . read . format ( "delta" ) . load ( v361 ) )
+L258 v8046 ( v361 , spark . range ( INT ) . toDF ( "n183" ) )
+L262 v8046 ( v361 , spark . range ( INT ) . toDF ( "n183" ) )
+L271 v8046 ( v361 . m83 , spark . range ( INT ) . selectExpr ( sql`parse_json ( cast ( n183 AS STRING ) ) AS n1187` ) )
+L282 v8046 ( v361 . m83 , spark . range ( INT ) . selectExpr ( sql`parse_json ( cast ( n183 AS STRING ) ) AS n1187` ) )
+L291 spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L294 val v90~2 = v90 . m49 ( spark , v361 )
+L295 val v4612 = v90~2 . update ( )
+L296 assert ( v4612 . m65 === 0 )
+L297 assert ( v90~2 . update ( ) . m430 > 1 )
+L305 spark . range ( 0 , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L306 val v90~2 = v90 . m49 ( spark , v361 )
+L307 val v4612 = v90~2 . update ( )
+L308 assert ( v4612 . m65 === 0 )
+L309 assert ( v90~2 . update ( ) . m430 === INT )
+L310 spark . sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( "delta.autoOptimize.autoCompact" = TRUE )` )
+L314 sql ( sql`OPTIMIZE delta . `n9`` )
+L318 val v8047 = v90~2 . m635 . m636 ( Some ( 1 ) ) . head
+L319 assert ( v8047 . m429 === "n1486" )
+L320 assert ( v8047 . m914 ( "n1846~2" ) === "false" )
+L327 v4154 . m955~2 ( spark ) . m3113 ( )
+L328 spark . range ( INT ) . repartition ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L330 val v90~2 = v90 . m49 ( spark , v361 )
+L331 val v4612 = v90~2 . update ( )
+L332 assert ( v4612 . m65 === 0 )
+L333 assert ( v90~2 . update ( ) . m430 === INT )
+L336 spark . range ( INT ) . repartition ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v361 )
+L340 val v8047 = v90~2 . m635 . m636 ( Some ( 1 ) ) . head
+L341 assert ( v8047 . m429 === "n1486" )
+L342 assert ( v8047 . m914 ( "n1846~2" ) === "true" )
+L344 assert ( v90~2 . update ( ) . m430 === 1 , s1759[letters,space] )
+L346 v718 ( spark . read . format ( "delta" ) . load ( v361 ) , spark . range ( INT ) . union ( spark . range ( INT ) ) . toDF ( ) )
+L357 val v727 = spark . range ( INT ) . withColumn ( "n1083" , lit ( v6918 ) )
+L358 val v210 = spark . range ( INT , INT ) . withColumn ( "n1083" , lit ( s663[digits] ) )
+L361 v727 . union ( v210 ) . repartition ( INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . mode ( "append" ) . save ( v91~2 )
+L364 val v90~2 = v90 . m49 ( spark , v91~2 )
+L365 val v4612 = v90~2 . update ( )
+L366 assert ( v4612 . m65 === 1 )
+L367 assert ( v4612 . m430 === INT )
+L370 val v8047 = v90~2 . m635 . m636 ( Some ( 1 ) ) . head
+L371 assert ( v8047 . m429 === "n1486" )
+L372 assert ( v8047 . m914 ( "n1846~2" ) === "true" )
+L378 spark . range ( INT ) . repartition ( INT ) . write . format ( "delta" ) . save ( v361 )
+L388 spark . sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( TEMPLATE = TEMPLATE )` )

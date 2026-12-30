@@ -1,0 +1,24 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.SparkSession
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L35 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L36 import org.apache.spark.sql.internal.OTHER
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.types.{ByteType,StructField,StructType}
+L39 import org.apache.spark.util.OTHER
+L57 override def v3770 ( v345 : SparkSession , v1729 : Map [ String , String ] , v91~2 : v91 ) : Boolean = false
+L62 override def v3788 ( v345 : SparkSession , v3071 : v3071~2 , v1729 : Map [ String , String ] , v765 : StructType ) : v3115 =
+L67 val v3069 = super . m1460 ( v345 , v3071 , v1729 , v765 )
+L76 v3069
+L80 override def v3771 ( v345 : SparkSession , v765 : StructType , v494 : StructType , v3772 : StructType , v3773 : Seq [ v289~2 ] , v1729 : Map [ String , String ] , v451 : v149 ) : v3774 => v110 [ v2446 ] =
+L88 val v3776 = super . m1717 ( v345 , v765 , v494 , v3772 , v3773 = Seq . empty , v1729 = v1729 , v451 = v451 )
+L107 if ( v5067 . isEmpty ) return v3776
+L113 val v3783 = v345 . sessionState . conf . m1718
+L116 val v5068 = v3776 ( v3774~2 )
+L122 v3792 . m1719 ( v5068 , Some ( v4424 ) , v5067 , v3791 , v3783 , v3766 = v3791 . m296 ) . m212 [ v110 [ v2446 ] ]
+L131 v5068 match

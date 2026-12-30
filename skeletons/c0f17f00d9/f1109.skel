@@ -1,0 +1,52 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.SparkConf
+L24 import org.apache.spark.sql.{AnalysisException,Column,DataFrame,OTHER}
+L25 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.expressions.star
+L27 import org.apache.spark.sql.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.functions.star
+L30 import org.apache.spark.sql.OTHER.OTHER
+L31 import org.apache.spark.sql.types.BooleanType
+L42 spark . range ( v11929 ) . toDF ( "n186" ) . withColumn ( "n4552" , rand ( 0 ) . multiply ( INT ) . cast ( sql`INTEGER` ) ) . write . format ( "parquet" ) . mode ( "overwrite" ) . save ( s4305[letters] )
+L50 def v11930 : DataFrame = spark . read . format ( "parquet" ) . load ( s4305[letters] )
+L58 val v9 = v11930 . filter ( Column ( v10107 ) ) . groupBy ( Column ( v7863 ) . as ( "n4553" ) ) . agg ( sum ( "n186" ) . as ( "n18" ) ) . filter ( Column ( v11931 ) )
+L63 val v11932 = v9 . collect ( ) . m33
+L64 v11933 ( v9 . queryExecution . m1237 )
+L66 assert ( v5320 . m724 === INT * v11929 + v11932 )
+L80 val v9 = v11930 . filter ( Column ( v11934 ) ) . filter ( ' v112 < INT ) . filter ( Column ( v10107 ) ) . filter ( Column ( v11935 ) )
+L85 val v191 = v9 . collect ( ) . m33
+L86 v11933 ( v9 . queryExecution . m1237 )
+L89 assert ( v11936 . m724 === v191 )
+L90 assert ( v11937 . m724 + v191 === v5846~2 . m724 )
+L137 val v9 = v11930 . filter ( Column ( v11938 ) ) . filter ( Column ( v11939 ) ) . filter ( Column ( v11940 ) ) . select ( Column ( v11941 ) . as ( "n1761" ) , col ( "n186" ) ) . filter ( col ( "n186" ) >= INT )
+L146 val v41 = v9 . collect ( )
+L147 val v191 = v41 . m33
+L148 v11933 ( v9 . queryExecution . m1237 )
+L172 assert ( v191 === INT )
+L191 val v9 = v11930 . select ( Column ( v11942 ) . as ( "n4554" ) , Column ( v11943 ) . as ( "n4555" ) , Column ( v11944 ) . as ( "n4556" ) )
+L197 val v191 = v9 . collect ( ) . m33
+L198 v11933 ( v9 . queryExecution . m1237 )
+L203 assert ( v191 === v11929 )
+L210 val v9 = spark . range ( INT ) . selectExpr ( sql`n183` , sql`CASE WHEN n183 % INT = 0 THEN NULL WHEN n183 % INT = 1 THEN TRUE ELSE FALSE END AS n4557` )
+L223 val v2185 = v9 . select ( Column ( v11945 ) . as ( "n1761" ) )
+L224 val v191 = v2185 . collect ( ) . m33
+L225 v11933 ( v2185 . queryExecution . m1237 )
+L232 assert ( v191 === INT )
+L243 val v9 = v11930 . select ( Column ( v10107 ) . as ( "n1761" ) )
+L244 v9 . collect ( )
+L269 val v9 = v11930 . select ( Column ( v11946 ) . as ( "n4554" ) , Column ( v11947 ) . as ( "n4555" ) , Column ( v11948 ) . as ( "n4558" ) , Column ( v11949 ) . as ( "n4559" ) )
+L277 val v9611 = v9 . queryExecution . m612
+L280 v9611 . foreach {
+L309 v9 . collect ( )
+L311 v11933 ( v9 . queryExecution . m1237 )
+L325 val v9 = spark . range ( INT ) . selectExpr ( sql`n183` , sql`try_divide ( n183 , 0 ) < 0 AS n4560` )
+L333 val v2185 = v9 . select ( Column ( v11945 ) . as ( "n1761" ) )
+L336 val v9611 = v2185 . queryExecution . m612
+L338 v9611 . foreach {
+L349 val v191 = v2185 . collect ( ) . m33
+L350 v11933 ( v2185 . queryExecution . m1237 )
+L354 assert ( v191 === INT )

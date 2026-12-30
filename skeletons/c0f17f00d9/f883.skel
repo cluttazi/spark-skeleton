@@ -1,0 +1,34 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.SparkException
+L24 import org.apache.spark.sql.OTHER
+L25 import org.apache.spark.sql.functions.col
+L31 v8157 ( spark , v2180 = true )
+L76 val v165 = v198 . m72 . m82 . DeltaTable . forPath ( v92 )
+L77 val v10327 = v8353 . m3358 ( v165 )
+L78 assert ( v10327 . m18 ( "n2311" , - 1 ) === v5839 )
+L79 assert ( v10327 . m18 ( "n2308" , - 1 ) === v10328 )
+L80 assert ( v10327 . m18 ( "n2306" , - 1 ) === v5859 )
+L81 assert ( v10327 . m18 ( "n2316" , - 1 ) === v10329 )
+L82 assert ( v10327 . m18 ( "n2328" , - 1 ) === v4054 )
+L83 assert ( v10327 . m18 ( "n2329" , - 1 ) === v4055 )
+L85 assert ( v10327 . m18 ( "n2330" , - 1 ) === v5871 )
+L93 spark . range ( 0 , INT , INT ) . write . format ( "delta" ) . save ( v2697 )
+L94 v8373 ( spark . range ( INT ) . toDF ( ) )
+L157 spark . range ( 0 , INT ) . write . format ( "delta" ) . save ( v2697 )
+L158 v8373 ( spark . range ( INT ) . toDF ( ) )
+L185 spark . range ( 0 , INT , INT ) . write . format ( "delta" ) . save ( v2697 )
+L186 spark . range ( INT ) . write . format ( "delta" ) . save ( v3394 )
+L189 val v6664 = v198 . m72 . m82 . DeltaTable . forPath ( v2697 ) . toDF
+L190 val v5729~2 = v198 . m72 . m82 . DeltaTable . forPath ( v3394 ) . toDF
+L191 val v8234 = v90 . m49 ( spark , v3394 )
+L193 val v505 = v8234 . update ( ) . m328 . collect ( ) . m2
+L194 assert ( v505 . m33 === INT )
+L195 val v10330 = Seq ( v505 . head , v505 . last . copy ( v91~2 = "n3977" ) )
+L198 val v84 = v8234 . m50 ( v445 = None )
+L200 val v1837 = new v3684 ( spark , v3300 = "n1401" , v318 = v505 , v90~2 = v8234 , v91~2 = v8234 . m223 , v532~2 = v84 . m64 )
+L208 val v10331 = v5843 . m2518 ( spark , v5729~2 . queryExecution . m1387 , v1837 )
+L213 v5732 . m2492 ( spark , v84 , v5779 = true , v5729 = v6664 . as ( "n18" ) . join ( v10331 . as ( "n17" ) , v208 ) , v5733 = v10330 , v208 = v208 . m1362 , v5780 = Option ( col ( "n18.n10.n3978" ) ) , v3791 = Option ( col ( "n18.n10.n3979" ) ) )
+L232 v8157 ( spark , v2180 = true )

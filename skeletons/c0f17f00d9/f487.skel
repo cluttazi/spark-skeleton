@@ -1,0 +1,5 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.merge.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.SparkSession
+L32 override protected def v5973 ( spark : SparkSession ) : String = spark . conf . get ( v142 . m2544 )

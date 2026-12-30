@@ -1,0 +1,11 @@
+language scala
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.internal.OTHER
+L25 import org.apache.spark.sql.SparkSession
+L30 case class v7035 ( override val spark : SparkSession , override val v90~2 : v90 , v899 : String , v532~2 : v532 ) extends v7036
+L40 override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit =
+L47 v7035~2 ( spark , v84 )
+L50 private def v7035~2 ( spark : SparkSession , v84 : v677 ) : Unit =
+L51 v7035 ( spark , v84 . m194 , v84 . m1926 , v84 . m2917 )

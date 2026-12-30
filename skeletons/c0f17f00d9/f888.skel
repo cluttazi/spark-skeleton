@@ -1,0 +1,35 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.{AnalysisException,OTHER,Row}
+L26 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER
+L31 import org.apache.spark.sql.functions.udf
+L32 import org.apache.spark.sql.internal.OTHER
+L33 import org.apache.spark.sql.types.{IntegerType,StructField,StructType}
+L52 spark . udf . register ( sql`n3997` , v10402 . asNondeterministic ( ) )
+L54 sql ( sql`CREATE TABLE n1120 ( `n3998` INT , `n3999` INT ) USING DELTA` )
+L55 sql ( sql`INSERT INTO n1120 VALUES ( 1 , INT ) , ( INT , INT )` )
+L136 Seq ( ( 1 , 1 ) , ( 0 , INT ) ) . toDF ( "n1269" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( "n1112" )
+L139 val v2180 = v10403 ( v10404 = Some ( sql`WITH n4000 AS ( SELECT n1269 + INT AS n3315 , n1142 FROM n1112 )` ) , v1285 = sql`TEMPLATE AS n1120` , v166 = s2891[digits,letters,space] , v208 = sql`n1202 . n3315 = n1120 . n1270` , v1172 = sql`n1270 = INT + n1202 . n3315 , n1142 = INT + n1202 . n1142` , v1933 = sql`( n1270 , n1142 ) VALUES ( n1202 . n3315 - INT , n1202 . n1142 + INT )` )
+L189 Seq ( ( 1 , 1 ) , ( 0 , INT ) , ( 1 , INT ) ) . toDF ( "n1269" , "n1142" ) . createOrReplaceTempView ( "n1112" )
+L223 Seq ( ( 1 , 1 , "n186" ) , ( 0 , INT , "n1099" ) ) . toDF ( "n1269" , "n1142" , "n1075" ) . createOrReplaceTempView ( "n1112" )
+L228 val v2180 = v10403 ( v1285 = v8375 , v166 = s2892[letters,space] , v208 = sql`n1270 < 0` , v1172 = sql`n1270 = INT , n1142 = INT` , v1933 = sql`( n1270 , n1142 ) VALUES ( INT , INT )` )
+L255 Seq ( ( 1 , 1 ) , ( 0 , INT ) ) . toDF ( "n4001" , "n3706" ) . write . saveAsTable ( "n1112" )
+L475 v1117 ( sql`MERGE INTO n186 n4002 n3095~2 n3155 WITH n4003` )
+L480 sql ( sql`CREATE n3095 VIEW n1202 AS SELECT * FROM VALUES ( INT , 1 ) , ( INT , INT ) AS n17 ( n1142 , n1171 )` )
+L491 v718 ( spark . sql ( sql`SELECT * FROM n1187` ) , Seq ( Row ( 0 , 0 ) , Row ( 1 , INT ) , Row ( INT , INT ) ) )
+L498 v8382 ( ) . createOrReplaceTempView ( "n1187" )
+L503 Seq ( ( 0 , 0 ) , ( 1 , 1 ) ) . toDF ( "n1171" , "n1142" ) . write . format ( "delta" ) . saveAsTable ( "n3158" )
+L504 spark . table ( "n3158" ) . as ( "n1104" ) . createOrReplaceTempView ( "n1187" )
+L517 val v2422 = spark . table ( v2592 ) . schema . fieldNames
+L518 val v10405 = v2422 . m5 ( s1463[quote] , s2893[space,quote] , s1463[quote] )
+L535 sql ( sql`CREATE TABLE n1112 ( `n4004` STRING , `n4005` ARRAY < STRUCT < `n4006` : STRING , `n4007` : STRING , `n4008` : STRING , `n4009` : STRING , `n4010` : STRING , `n4011` : STRING , `n4012` : STRING , `n4013` : STRING , `n4014` : STRING , `n4015` : STRING , `n4016` : STRING , `n4017` : STRING , `n4018` : ARRAY < STRUCT < `n4019` : STRING , `n4020` : STRING , `n4021` : STRING , `n4022` : STRING > > , `n4023` : ARRAY < STRUCT < `n4024` : STRING , `n4025` : STRING , `n4026` : ARRAY < STRUCT < `n4027` : STRING , `n4028` : STRING , `n4029` : STRING , `n4030` : STRING , `n4031` : STRING , `n4032` : STRING > > > > , `n4033` : STRING , `n4034` : STRING , `n4035` : STRING , `n4036` : STRING , `n4037` : STRING , `n4038` : ARRAY < STRUCT < `n4039` : STRING , `n4040` : STRING , `n4041` : STRING , `n4042` : STRING , `n4043` : STRING , `n4044` : STRING , `n4045` : STRING , `n4046` : STRING , `n4047` : STRING , `n4048` : STRING , `n4049` : STRING > > , `n4050` : STRING , `n4051` : STRING , `n4052` : STRING , `n4053` : STRING , `n4054` : STRING , `n4055` : STRING , `n4056` : STRING , `n4057` : STRING , `n4058` : STRING , `n4059` : STRING , `n4060` : STRING , `n4061` : STRING , `n4062` : STRING , `n4063` : STRING , `n4064` : STRING , `n4004` : STRING , `n4065` : STRING , `n4066` : STRING , `n4067` : STRING , `n4068` : STRING , `n4069` : STRING , `n4070` : STRING , `n4071` : STRING , `n4072` : STRING , `n4073` : STRING , `n4074` : STRING , `n4075` : STRING , `n4076` : STRING , `n4077` : STRING > > , `n4078` TIMESTAMP ) USING DELTA` )
+L536 sql ( sql`CREATE TABLE n1120 ( `n4004` STRING , `n4005` ARRAY < STRUCT < `n4006` : STRING , `n4010` : STRING , `n4011` : STRING , `n4012` : STRING , `n4013` : STRING , `n4014` : STRING , `n4015` : STRING , `n4016` : STRING , `n4017` : STRING , `n4018` : ARRAY < STRUCT < `n4019` : STRING , `n4020` : STRING , `n4021` : STRING , `n4022` : STRING > > , `n4023` : ARRAY < STRUCT < `n4024` : STRING , `n4025` : STRING , `n4026` : ARRAY < STRUCT < `n4027` : STRING , `n4028` : STRING , `n4029` : STRING , `n4030` : STRING , `n4031` : STRING , `n4032` : STRING > > > > , `n4033` : STRING , `n4034` : STRING , `n4035` : STRING , `n4036` : STRING , `n4037` : STRING , `n4038` : ARRAY < STRUCT < `n4039` : STRING , `n4040` : STRING , `n4041` : STRING , `n4042` : STRING , `n4043` : STRING , `n4044` : STRING , `n4045` : STRING , `n4046` : STRING , `n4047` : STRING , `n4048` : STRING , `n4049` : STRING > > , `n4050` : STRING , `n4051` : STRING , `n4052` : STRING , `n4053` : STRING , `n4054` : STRING , `n4055` : STRING , `n4056` : STRING , `n4057` : STRING , `n4058` : STRING , `n4059` : STRING , `n4060` : STRING , `n4061` : STRING , `n4063` : STRING , `n4064` : STRING , `n4004` : STRING , `n4065` : STRING , `n4068` : STRING , `n4069` : STRING , `n4070` : STRING , `n4071` : STRING , `n4072` : STRING , `n4073` : STRING , `n4074` : STRING , `n4075` : STRING , `n4076` : STRING , `n4077` : STRING , `n4007` : STRING , `n4008` : STRING , `n4009` : STRING , `n4062` : STRING , `n4066` : STRING , `n4067` : STRING > > , `n4078` TIMESTAMP ) USING DELTA` )
+L555 sql ( sql`CREATE TABLE n1120 USING DELTA | TEMPLATE | TBLPROPERTIES ( "delta.enableChangeDataFeed" = FALSE ) | AS SELECT n183 , int ( n183 / INT ) AS n1083 , "n510" AS n1117 | FROM n1188~2 ( INT ) |` . m32 )
+L572 sql ( sql`SELECT n183 , n1117 FROM n1120` ) . collect ( ) . foreach {
+L584 sql ( sql`CREATE TABLE n1192 ( n183 INT , n4079 STRING , n4080 STRING ) USING DELTA` )
+L585 sql ( sql`CREATE TABLE n1202 ( n183 INT , n4079 STRING ) USING PARQUET` )

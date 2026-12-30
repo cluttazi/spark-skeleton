@@ -1,0 +1,88 @@
+language scala
+L29 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L35 import org.apache.spark.sql.delta.util.OTHER
+L36 import io.delta.tables.DeltaTable
+L43 import org.apache.spark.{SparkEnv,SparkException,TaskContext}
+L44 import org.apache.spark.sql.{OTHER,SparkSession}
+L45 import org.apache.spark.sql.functions.col
+L46 import org.apache.spark.sql.internal.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER
+L48 import org.apache.spark.sql.types.StructType
+L49 import org.apache.spark.util.{CollectionAccumulator,OTHER}
+L55 private class v11951 ( v11952 : CollectionAccumulator [ ( Long , String , Int , Int , Long ) ] )
+L78 v11952 . add ( ( v6896~2 , v11953 , v11954 , v11955 . m3883 , v11955 . m3884 ) )
+L106 case Some ( v5830 ) => sql ( sql`REORG TABLE delta . `n9` WHERE TEMPLATE APPLY ( PURGE )` )
+L107 case None => sql ( sql`REORG TABLE delta . `n9` APPLY ( PURGE )` )
+L112 val v5729 = spark . range ( 0 , INT , 1 , v2284 = INT ) . toDF
+L113 v8388 ( v5729 )
+L116 sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( 0 , INT )` )
+L124 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , ( 1 v101 INT ) . toDF ( ) )
+L138 val v5729 = spark . range ( 0 , INT , 1 , v2284 = INT ) . toDF ( )
+L139 v8388 ( v5729 )
+L142 sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( 0 , INT )` )
+L150 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , ( 1 v101 INT ) . toDF ( ) )
+L172 val v5729 = spark . range ( 0 , INT , 1 , v2284 = INT ) . toDF ( )
+L173 v8388 ( v5729 )
+L175 sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( 0 , INT )` )
+L177 val v11956 = SparkSession . m3885
+L178 SparkSession . clearDefaultSession ( )
+L182 v11956 . foreach ( SparkSession . m3886 )
+L187 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , ( 1 v101 INT ) . toDF ( ) )
+L194 val v5729 = spark . range ( 0 , INT , 1 , v2284 = INT ) . toDF ( )
+L195 v8388 ( v5729 , v2436~2 = false )
+L204 val v5729 = spark . range ( 0 , INT , 1 , v2284 = 1 ) . withColumn ( "n1083" , col ( "n183" ) % INT ) . toDF ( )
+L207 v8388 ( v5729 , v5701 = Seq ( "n1083" ) )
+L210 sql ( sql`DELETE FROM delta . `n9` WHERE n183 in ( INT , INT , INT , INT )` )
+L215 sql ( sql`REORG TABLE delta . `n9` WHERE n1083 in ( 0 , INT ) APPLY ( PURGE )` )
+L234 val ( v869 , v11957 , v10660 ) = DeltaTable . forPath ( v92 ) . history ( 1 ) . select ( "n1515" , "n1649" , "n3590" ) . as [ ( String , Map [ String , String ] , Map [ String , String ] ) ] . head ( )
+L280 val v5729 = spark . range ( 0 , INT , 1 , v2284 = INT ) . withColumn ( "n4562" , col ( "n183" ) % INT ) . toDF ( )
+L283 v8388 ( v5729 )
+L325 val v5729 = spark . range ( 0 , INT , 1 , v2284 = INT ) . withColumn ( "n4562" , col ( "n183" ) % INT ) . toDF ( )
+L328 v8388 ( v5729 )
+L330 sql ( sql`ALTER TABLE delta . `n9` SET TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" )` )
+L331 sql ( sql`ALTER TABLE delta . `n9` DROP n1196 n4562` )
+L333 spark . range ( INT , INT , 1 , v2284 = INT ) . toDF ( ) . write . format ( v2696 ) . mode ( "append" ) . save ( v91~2 )
+L352 v11958 . m2576 ( spark , v532~2 , v25~2 ) . map ( _ . m76 ) . m156
+L372 val v11959 = spark . sparkContext . collectionAccumulator [ ( Long , String , Int , Int , Long ) ] ( s4306[letters,space] )
+L374 val v11960 = v3761~2 ( v1511 = 1 , v6245 = 1 , v11961 = true , v11962 = INT , v11958 = new v11951 ( v11959 ) )
+L380 assert ( v11960 === v217 )
+L381 val v11952 = v11959 . m724 . m168
+L382 assert ( v11952 . map ( _ . m3 ) . distinct . m33 === INT )
+L383 assert ( v11952 . map ( _ . m4 ) . distinct . m33 === 1 )
+L384 assert ( v11952 . map ( _ . m2579 ) . distinct . m33 === 1 )
+L385 assert ( v11952 . map ( _ . m3887 ) . distinct === Seq ( v11955 . m3888 - INT ) )
+L386 assert ( v11952 . map ( _ . m2018 ) . distinct . m33 === 1 )
+L387 assert ( v11955 . m3889 - v11952 . head . m2018 >= INT * v1998 . m3890 . m3891 )
+L729 spark . range ( 1 ) . coalesce ( 1 ) . write . parquet ( v11963 . m83 )
+L731 val v2 = spark . sessionState . m197 ( )
+L734 val v3077 = v11964 . m55 ( v2 ) . m1053 ( v11964 ) . find ( _ . m150 . m66 . m1310 ( s746[letters] ) ) . m26
+L764 v1998 . m3892 ( v2 , v3077 , v11965 ( v11966 ) , v5970 )
+L774 assert ( v1998 . m3892 ( v2 , v3077 , v11965 ( v11967 ) , v5970 = true ) . isEmpty )
+L782 v1998 . m3892 ( v2 , v3077 , v11965 ( v11968 ) , v5970 = false )
+L796 spark . range ( 1 ) . coalesce ( 1 ) . write . parquet ( v11963 . m83 )
+L798 val v2 = spark . sessionState . m197 ( )
+L801 val v102 = v11964 . m55 ( v2 )
+L802 val v3077 = v102 . m1053 ( v11964 ) . find ( _ . m150 . m66 . m1310 ( s746[letters] ) ) . m26
+L811 val v1939 = v1998 . m2613 ( v2 , Seq ( "n1886" -> v3077 ) , v5970 = false , v6245 = 1 , v11955 = v11955 )
+L820 assert ( v1939 === Seq ( "n1886" ) )
+L826 v1998 . m2613 ( v2 , Seq ( "n1886" -> v3077 ) , v5970 = true , v6245 = 1 , v11955 = v11955 )
+L841 v1998 . m2613 ( v2 , Seq ( "n1886" -> v3077 ) , v5970 = true , v6245 = 1 , v11955 = v11955 )
+L856 val v11969 = v1998 . m2613 ( v2 , Seq ( "n1886" -> v3077 ) , v5970 = true , v6245 = 1 , v11955 = v11970 )
+L862 assert ( v11969 === Seq ( "n1886" ) )
+L868 val v11971 = v102 . m1668 ( new v91 ( v11972 . m58~2 ) )
+L869 val v11973 = v1998 . m2613 ( v2 , Seq ( "n4563" -> v11971 ) , v5970 = true , v6245 = 1 , v11955 = v11955 )
+L877 assert ( v11973 . isEmpty )
+L882 v1998 . m2613 ( v2 , Seq ( "n4563" -> v11971 ) , v5970 = false , v6245 = 1 , v11955 = v11955 )
+L905 assert ( spark . sessionState . conf . getConf ( v142 . m2610 ) === v1201 . m1044 . m35 )
+L910 spark . conf . set ( v142 . m2610 . m71 , ( v1201 . m1044 + 1 ) . m10 )
+L918 v8388 ( spark . range ( 0 , 1 , 1 , v2284 = 1 ) . toDF ( ) )
+L936 new v11974 ( ) . m2576 ( spark , v532~2 , v11975 )
+L946 val v5729 = spark . range ( 0 , INT , 1 , v2284 = INT ) . withColumn ( "n4564" , col ( "n183" ) % INT ) . withColumn ( "n4562" , col ( "n183" ) % INT ) . toDF ( )
+L950 v8388 ( v5729 )
+L1013 spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L1016 v1927 ( v758 [ v2145 ] { spark . sql ( sql`REORG TABLE TEMPLATE APPLY ( PURGE )` ) } , "n3267" , v1731 = Map ( "n1515" -> "n3268" ) )

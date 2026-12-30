@@ -1,0 +1,115 @@
+language scala
+L22 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.exception.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L34 import org.apache.spark.SparkConf
+L35 import org.apache.spark.sql.OTHER
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER}
+L38 import org.apache.spark.sql.OTHER.OTHER
+L39 import org.apache.spark.sql.types.StructType
+L48 override protected def v82 : SparkConf = super . m45 . set ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . set ( v13688 , v13689 )
+L73 val v2605 = v2588 . m49 ( spark , v91~2 , v422 . m178 ( ) , v445 ) . m212 [ v2754 ]
+L76 assert ( v2605 . m1319 === v445 )
+L77 v13690 ( v2605 , v445 )
+L85 spark . range ( 0 , 1 , 1 , 1 ) . write . format ( "delta" ) . save ( v91~2 )
+L86 spark . range ( 1 , INT , 1 , 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L87 spark . range ( INT , INT , 1 , 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L89 ( v2605 , v445 ) =>
+L90 val v2392~2 = v2605 . m1265
+L92 val v2636 = v2392~2 . m1262 ( )
+L93 val v13691 = v2605 . m4095 ( v445 )
+L94 val v13692 = v2605 . m4095 ( v445 )
+L95 val v13693 = v2605 . m4095 ( v445 )
+L97 assert ( v13691 v2542 v13692 )
+L98 assert ( v13692 v2542 v13693 )
+L99 assert ( v2605 . m1265 v2542 v2392~2 )
+L101 val v13694 = v2605 . m1264 ( 0 , v8427 )
+L102 assert ( v13694 . m65 == 0 )
+L103 assert ( v13694 . m328 . count ( ) == 1 )
+L105 val v13695 = v2605 . m1264 ( 1 , v8427 )
+L106 assert ( v13695 . m65 == 1 )
+L107 assert ( v13695 . m328 . count ( ) == INT )
+L109 val v8835 = v2605 . m1229 ( v8427 )
+L110 assert ( v8835 . m65 == INT )
+L111 assert ( v8835 . m328 . count ( ) == INT )
+L113 val v13643 = v2605 . m1726 ( Long . m1044 , v3828 = true , v7466 = true , v7471 = false , v8427 = v8427 )
+L119 assert ( v13643 . m597 == INT )
+L121 v2605 . m3054 ( 1 , true , false , v8427 )
+L123 v2605 . m3054 ( INT , true , false , v8427 )
+L125 v2605 . m3054 ( INT , true , true , v8427 )
+L127 val v1013 = v2605 . m4059 ( v2636 , v12798 ( 1 , Some ( 1 ) ) , v8427 )
+L131 val v441 = v1013 . m4280 ( v2636 , v13696 . m4281 ( v778 [ v13697 ] ) )
+L134 assert ( v441 . m1526 )
+L135 val v3514 = v441 . m462 ( )
+L137 assert ( v3514 . m597 == 1 )
+L139 v3514 . close ( )
+L141 assert ( ! v441 . m1526 )
+L143 v441 . close ( )
+L151 val v2605 = v2588 . m49 ( spark , v361 . m83 , v422 . m178 ( ) )
+L153 val v1664 = Seq [ ( ) => Any ] ( ( ) => v2605 . m3023 ( 0 , None , null ) , ( ) => v2605 . m1229 ( null ) , ( ) => v2605 . m1264 ( 0 , null ) , ( ) => v2605 . m1726 ( 0 , false , false , false , null ) , ( ) => v2605 . m3054 ( 0 , false , false , null ) , ( ) => v2605 . m4059 ( null , v12798 ( 0 , None ) , null ) )
+L160 v1664 . foreach {
+L176 spark . range ( 0 , 1 , 1 , 1 ) . write . format ( "delta" ) . save ( v91~2 )
+L177 spark . range ( 1 , INT , 1 , 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L178 spark . range ( INT , INT , 1 , 1 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L181 ( v2605 , v445 ) =>
+L182 val v2636 = v2605 . m1265 . m1262 ( )
+L189 v2605 . m4059 ( v2636 , v1835 , v8427 )
+L193 val v13018~2 = v2605 . m4059 ( v2636 , v1835 , v8427 )
+L196 val v13012 = v13018~2 . m4282 ( )
+L198 assert ( v13012 . m1526 )
+L199 assert ( v13012 . m462 ( ) . m597 === 0 )
+L202 v13012 . m1526
+L206 assert ( v13012 . m1526 )
+L207 assert ( v13012 . m462 ( ) . m597 === INT )
+L208 assert ( ! v13012 . m1526 )
+L211 v13012 . close ( )
+L214 v13018~2 match
+L234 spark . range ( 0 , INT , 1 , INT ) . write . format ( "delta" ) . save ( v91~2 )
+L235 spark . range ( INT , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L236 spark . range ( INT , INT , 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L238 ( v2605 , v445 ) =>
+L247 val v1013 = v2605 . m3023 ( v132 , v444 , v2583 ( v445 ) , v3640 )
+L250 val v1349 = v1013 . map {
+L250 v3514 =>
+L251 val v86 = v1741 . m3025 ( spark , v3514 )
+L252 v86 . m1649 {
+L255 v3514 . m65
+L257 assert ( v1349 === v10678 )
+L259 v1013 . close ( )
+L276 spark . range ( 1 ) . write . format ( "delta" ) . save ( v91~2 )
+L277 spark . range ( 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L278 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L280 ( v2605 , v445 ) =>
+L282 val v441 = v2605 . m3023 ( 0 , v444 , v2583 ( v445 ) , v3640 )
+L287 assert ( v441 . m462 ( ) . m65 === 0 )
+L290 v441 . m1526
+L292 v441 . m1526
+L296 val v217 = ( 0 v101 INT ) . filter ( _ != v13698 ) . m118
+L297 assert ( v441 . map ( _ . m65 ) . m118 === v217 )
+L300 v441 . close ( )
+L318 spark . range ( 1 ) . write . format ( "delta" ) . option ( v489 . m225 . m71 , v13699 . m10 ) . save ( v91~2 )
+L322 sql ( sql`ALTER TABLE delta . `n9` SET n1487` + sql`( s14[letters] = "true" )` )
+L325 spark . range ( 1 , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L326 spark . range ( INT , INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L328 val v90~2 = v90 . m49 ( spark , v91~2 )
+L329 val v451 = v90~2 . m56 ( )
+L332 v90~2 . m3490 ( v132 = 0 ) . foreach {
+L333 v3077 . m150 . m55 ( v451 ) . m2657 ( v3077 . m150 , v13700 , - 1 )
+L335 val v217 = v90~2 . m663 ( v132 = 0 ) . map {
+L335 case ( v365 , v86 ) =>
+L336 val v12927 = v86 . m1840 {
+L339 assert ( v12927 . m296 === v13701 , s5442[letters,space] )
+L340 v365 -> ( if ( v13701 ) v12927 . m26 else v13700 )
+L342 val v13391 = v90~2 . m3023 ( v132 = 0 ) . map ( v3514 => v3514 . m65 -> v3514 . m289 ) . m118
+L344 assert ( v13391 === v217 )
+L346 ( v2605 , v445 ) =>
+L347 val v13702 = v2605 . m3023 ( 0 , None , v2583 ( v445 ) ) . m1649 ( _ . map ( v3514 => v3514 . m65 -> v3514 . m289 ) . m118 )
+L350 assert ( v13702 === v217 )
+L360 val v2725 = v2588 . m49 ( spark , v361 . m83 , v422 . m178 ( ) ) . m212 [ v2754 ]
+L366 val v2726 = v2588 . m49 ( spark , v361 . m83 , v422 . m178 ( ) ) . m212 [ v2754 ]
+L373 assert ( v2725 v2542 v2726 )
+L374 assert ( v2725 . m1265 v2542 v2726 . m1265 )

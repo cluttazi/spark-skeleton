@@ -1,0 +1,15 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.OTHER.expressions.OTHER
+L26 import org.apache.spark.sql.OTHER.util.OTHER
+L27 import org.apache.spark.sql.types.star
+L37 val v7226 : ( String , String ) => Boolean = org . apache . spark . sql . m609 . m1365 . m2954
+L115 val v1074 = if ( v3590 )
+L121 if ( v1074 . distinct . m24 != v1074 . m24 )
+L122 val v7227 = v1074 . groupBy ( v2711 ) . collect {
+L125 throw new v3509 ( v3494 = s1661[letters] , v3495 = Array ( v7227 . m5 ( s489[edge] ) ) )
+L349 if org . apache . spark . sql . m1342 . m1343 . m2982 . m2983 ( v4 ) =>
+L354 StructType ( v815 . map { v800 => val v1161 = v7228 ( v91~2 , v800 , v7226 ) v1161 . copy ( v973 = v5402~2 ( v91~2 : + v800 . m19 , v1161 . m211 ) ) } )
+L429 StructType ( v6451 . map { v800 => val v7229 = v7230 . get ( v800 . m19 ) val v1161 = v7228 ( v91~2 , v800 , v7229 , v7226 ) v7229 match { case Some ( v1936 ) => v1161 . copy ( v973 = v5402~2 ( v91~2 : + v800 . m19 , v800 . m211 , v1936 . m211 ) ) case None => v1161 } } )

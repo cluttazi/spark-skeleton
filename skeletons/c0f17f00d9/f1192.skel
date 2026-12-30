@@ -1,0 +1,46 @@
+language scala
+L22 import org.apache.spark.sql.delta.star
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.catalog.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.{SparkConf,OTHER}
+L32 import org.apache.spark.sql.{DataFrame,Encoder,OTHER}
+L33 import org.apache.spark.sql.OTHER.catalog.OTHER
+L34 import org.apache.spark.sql.functions.col
+L35 import org.apache.spark.sql.internal.{OTHER,OTHER}
+L36 import org.apache.spark.sql.OTHER.OTHER
+L37 import org.apache.spark.sql.types.star
+L38 import org.apache.spark.util.OTHER
+L49 protected override def v82 : SparkConf =
+L50 super . m45 . set ( v489 . m1057 . m226 , "true" ) . set ( v142 . m1330 . m71 , "n1757" ) . set ( v2900 . m2841 ( v9672 ) , "n1184" ) . set ( v777 . m3433 . m71 , "true" ) . set ( v777 . m3982 . m71 , v12572 . m3983 . m10 ) . set ( v142 . m3418 . m71 , false . m10 )
+L70 protected def v12573 ( v165 : String = v8375 , v1904 : Boolean = true ) : Unit = sql ( sql`ALTER TABLE TEMPLATE` + sql`SET TBLPROPERTIES ( s14[letters] = s14[letters] )` )
+L112 protected def v3964~2 ( from : AtomicType , v101 : AtomicType , v91~2 : Seq [ String ] = Seq . empty ) : Metadata = new MetadataBuilder ( ) . m3708 ( "n1109~2.n4135" , Array ( v1004 ( None , from , v101 , v91~2 ) . m3984 ) ) . build ( )
+L121 def v12574 [ v185~2 : Encoder ] ( v704 : Seq [ v185~2 ] , v973 : DataType ) : Unit = v8373 ( v704 . toDF ( "n186" ) . select ( col ( "n186" ) . cast ( v973 ) ) . repartition ( 1 ) )
+L129 def v12541 ( v9795 : DataFrame , v1692~2 : DataFrame , v2784 : DataType , v12575 : Double = FLOAT )
+L137 val v2656 = v9795 . sort ( "n1142" ) . collect ( )
+L138 val v217 = v1692~2 . sort ( "n1142" ) . collect ( )
+L139 assert ( v2656 . m24 === v217 . m24 , s4960[letters,space] )
+L141 v2656 . zip ( v217 ) . foreach {
+L142 val v1345 = v14 . getAs [ Double ] ( "n1142" )
+L143 val v12576 = v112 . getAs [ Double ] ( "n1142" )
+L144 val v12577 = if ( v1345 . isNaN || v1345 . m3985 )
+L147 v12575 * v1143 . abs ( v1345 )
+L149 assert ( v12578 . m3986 ( v12576 , v1345 , v12577 ) , s4236[letters,space] )
+L155 v718 ( v9795 , v1692~2 )
+L176 val v91~2 = spark . sessionState . catalog . m1589 ( v719~2 ) . m150
+L177 v12579 : : = new v93~2 ( v91~2 )
+L193 protected override def v82 : SparkConf =
+L194 super . m45 . set ( v142 . m1215 . m71 , "n1846" )
+L215 if ( v2907 . m1542 ( spark , v719~2 ) )
+L218 Some ( spark . sessionState . catalog . m370 ( v719~2 ) )
+L235 val v5515 = v2901 ( v1797 ( spark , v90~2 . m223 ) , v2067 . m19 )
+L240 v5515 . m375 ( spark )
+L242 v1927 ( v758 [ v2343 ] { v5515 . m375 ( spark ) } , "n3626" , v1731 = Map ( "n1182" -> v2067 . m19 , "n3627" -> v489 . m246 . m71 , "n3628" -> v489 . m246 . m239 ( v532~2 . m53 ) . m10 , "n3629" -> v489 . m3981 . m239 ( v532~2 . m53 ) . m10 ) )
+L255 v1927 ( v758 [ v2343 ] { v5515 . m375 ( spark ) } , "n3630" , v1731 = Map ( "n1182" -> v2067 . m19 , "n3627" -> v489 . m246 . m71 , "n3628" -> v489 . m246 . m239 ( v532~2 . m53 ) . m10 , "n3629" -> v489 . m3981 . m239 ( v532~2 . m53 ) . m10 ) )
+L268 v1927 ( v758 [ v2343 ] { v5515 . m375 ( spark ) } , "n3052" , v1731 = Map ( "n1182" -> v2067 . m19 ) )
+L290 val v168 = v1998 . m1039 ( v90~2 . m223 . m10 , v93 . m76 )
+L291 val v63 = spark . read . parquet ( v168 . m10 )
+L293 assert ( v63 . schema ( v12580 ) . m211 === v12581 , s4961[letters,space] , s4962[letters,space,quote] )

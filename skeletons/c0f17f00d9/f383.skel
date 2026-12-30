@@ -1,0 +1,49 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.star
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.schema.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.util.OTHER.star
+L37 import org.apache.spark.internal.{OTHER,OTHER}
+L38 import org.apache.spark.sql.SparkSession
+L39 import org.apache.spark.sql.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.expressions.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L44 import org.apache.spark.sql.internal.OTHER
+L45 import org.apache.spark.sql.OTHER.star
+L46 import org.apache.spark.sql.types.{ByteType,LongType,MetadataBuilder,StringType,StructField,StructType}
+L47 import org.apache.spark.util.OTHER
+L81 v3766 =>
+L82 v119 ( v3766 || ! v3767 , s1465[letters,space] )
+L87 SparkSession . m348 . m1715 {
+L98 v119 ( SparkSession . m348 . exists ( _ . sessionState . conf . getConf ( v3768 ) ) , s1466[letters,space] )
+L101 v119 ( SparkSession . m348 . exists ( _ . sessionState . conf . getConf ( v3769 ) ) , s1466[letters,space] )
+L143 import org.apache.spark.sql.OTHER.catalog.OTHER.OTHER
+L152 override def v3770 ( v345 : SparkSession , v1729 : Map [ String , String ] , v91~2 : v91 ) : Boolean = v3767
+L159 override def v3771 ( v345 : SparkSession , v765 : StructType , v494 : StructType , v3772 : StructType , v3773 : Seq [ v289~2 ] , v1729 : Map [ String , String ] , v451 : v149 ) : v3774 => v110 [ v2446 ] =
+L169 val v3766 = v3775 . m18 ( v345 . sessionState . conf . getConf ( v142 . m1716 ) )
+L172 val v3776 : v3774 => v110 [ v2446 ] = super . m1717 ( v345 , v3777 ( v765 ) , v3777 ( v494 ) , v3777 ( v3772 ) , v3778 ( v3773 ) , v1729 , v451 )
+L193 val v3779 = if ( v3766 )
+L198 val v3780 = v3781 ( v3779 )
+L201 if ( v3782 . isEmpty && v3780 . isEmpty ) return v3776
+L205 if ( v3766 && v3782 . isEmpty ) return v3776
+L209 v119 ( v3766 || ! v3767 , s1467[letters,space] )
+L219 val v3783 = v345 . sessionState . conf . m1718
+L221 val v3784 = v3776 ( v3774~2 )
+L223 val v3785 = v3786 ( v3774~2 , v3784 , v3782 , v3780 , v3783 , v3787 , v3766 )
+L232 v3785 . m212 [ v110 [ v2446 ] ]
+L238 v3784 match
+L271 override def v3788 ( v345 : SparkSession , v3071 : v3071~2 , v1729 : Map [ String , String ] , v765 : StructType ) : v3115 =
+L276 val v3069 = super . m1460 ( v345 , v3071 , v1729 , v765 )
+L289 v3069
+L328 private def v3786 ( v3774~2 : v3774 , v110~2 : v110 [ v352 ] , v3789 : Option [ v3790 ] , v3791 : Option [ v3790 ] , v3783 : Boolean , v3787 : v3072 , v3766 : Boolean ) : v110 [ v352 ] =
+L336 v119 ( ! v3766 || v3791 . m296 , s1468[letters,space] )
+L365 v3792 . m1719 ( v110~2 , v3793 , v3789 , v3791 , v3783 , v3766 )
+L451 extends v3794 ( v3795 = v3796 ( v121~2 , v122 ) , v3797 = v3797 , v3798 = v3798 , v3767 = v3767 , v92 = v92 , v3799 = v3799 , v3775 = SparkSession . m348 . map ( _ . sessionState . conf . getConf ( v142 . m1716 ) ) )

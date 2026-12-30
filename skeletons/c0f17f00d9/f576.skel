@@ -1,0 +1,67 @@
+language scala
+L27 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L30 import org.apache.spark.sql.delta.OTHER.Metadata
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L37 import org.apache.spark.internal.OTHER
+L38 import org.apache.spark.internal.config.OTHER
+L39 import org.apache.spark.sql.SparkSession
+L40 import org.apache.spark.sql.OTHER.OTHER
+L41 import org.apache.spark.sql.OTHER.catalog.OTHER
+L42 import org.apache.spark.sql.OTHER.catalog.OTHER.OTHER
+L43 import org.apache.spark.sql.internal.OTHER
+L44 import org.apache.spark.sql.types.StructType
+L45 import org.apache.spark.util.OTHER
+L52 def v7083 ( v165 : v446~2 , spark : SparkSession ) : v7084 =
+L65 override def v1526 ( spark : SparkSession , v84 : v677 ) : Unit =
+L68 v7085 ( spark , v84 . m2917 )
+L74 def v7085 ( spark : SparkSession , v532~2 : v532 ) : Unit
+L83 def v3987 ( spark : SparkSession , v532~2 : v532 ) : Unit
+L88 protected def v7086 ( spark : SparkSession , v532~2 : v532 ) : Unit
+L94 protected def v7087 ( v532~2 : v532 , spark : SparkSession ) : Boolean
+L102 protected [ sql ] def v7088 ( v366 : Map [ String , String ] , v122 : Metadata , spark : SparkSession ) : Boolean
+L107 protected def v7089 ( spark : SparkSession , v532~2 : v532 ) : Boolean =
+L111 if ( ! spark . sessionState . conf . getConf ( v142 . m2934 ) )
+L115 if ( v7090 ( v165 , spark ) ) return false
+L121 private def v7090 ( v165 : v446~2 , spark : SparkSession ) : Boolean =
+L122 return v2907 . m1542 ( spark , v165 . m304 )
+L141 protected def v2179 ( spark : SparkSession , v532~2 : v532 ) : Unit =
+L163 if ( v7087 ( v532~2 , spark ) )
+L164 v3987 ( spark , v532~2 )
+L170 else if ( v7088 ( v366 , v532~2 . m53 , spark ) )
+L171 v7086 ( spark , v532~2 )
+L180 v7086 ( spark , v532~2 )
+L215 override def v7085 ( spark : SparkSession , v532~2 : v532 ) : Unit =
+L219 v7091 ( spark , v532~2 )
+L223 override protected def v7087 ( v532~2 : v532 , spark : SparkSession ) : Boolean =
+L227 val v4660 = spark . sessionState . conf . getConf ( v142 . m2490 )
+L229 val v7092 = v165 . schema != v5658~2 . m2491 ( v532~2 . schema , v4660 ) . m3
+L235 v7092 && spark . sessionState . catalog . tableExists ( v165 . m304 )
+L245 override protected [ sql ] def v7088 ( v366 : Map [ String , String ] , v122 : Metadata , spark : SparkSession ) : Boolean =
+L255 v7093 && spark . sessionState . catalog . tableExists ( v165 . m304 )
+L258 override def v3987 ( spark : SparkSession , v532~2 : v532 ) : Unit =
+L259 v5658~2 . m2481~2 ( spark , v532~2 , v165 )
+L262 override protected def v7086 ( spark : SparkSession , v532~2 : v532 ) : Unit =
+L263 spark . sessionState . catalog . m337 ( v165 . copy ( v366 = v5658~2 . m2935 ( v532~2 ) ) )
+L271 private def v7091 ( spark : SparkSession , v532~2 : v532 ) : Unit =
+L274 if ( ! v7089 ( spark , v532~2 ) ) return
+L277 v2179 ( spark , v532~2 )
+L278 ( v5658~2 . m2936 ( spark . sessionState . conf ) ) . m2937 {
+L280 ( v5658~2 . m2936 ( spark . sessionState . conf ) )
+L337 private def v2919~2 ( spark : SparkSession , v532~2 : v532 , v165 : v446~2 ) : Unit =
+L338 val v655 = spark . sessionState . catalog
+L339 val v7094 = v655 . m2938 ( v719 ( v165 . m304 . m324 , Some ( v165 . m323 ) ) )
+L341 val v5456 = v7094 . m323 . m26
+L342 val v1694 = v7094 . m324
+L343 val v4660 = spark . sessionState . conf . getConf ( v142 . m2490 )
+L345 val ( v88 , v3532 ) = v7095 ( v532~2 . schema , v4660 )
+L352 val v5394 = v165 . m304 . catalog . m18 ( spark . sessionState . m321 . m1221 . name ( ) )
+L354 if ( ( v5394 == v5658~2 . m2939 || v5394 == v7096 ) && v655 . m2940 . tableExists ( v5456 , v1694 ) )
+L358 v655 . m2940 . m2489 ( v5456 , v1694 , v88 )
+L366 v655 . m337 ( if ( spark . conf . get ( v142 . m2484 ) ) { v6479 . copy ( v1568 = Option ( v532~2 . m53 . m638 ) ) } else { v6479 } )
+L401 def v7095 ( v88 : StructType , v4660 : Long ) : ( StructType , Map [ String , String ] ) =
+L407 if ( v100 . m211 . catalogString . m24 > v4660 )

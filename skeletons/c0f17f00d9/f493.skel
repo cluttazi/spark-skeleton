@@ -1,0 +1,26 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.schema.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.sql.OTHER.OTHER.parquet.{OTHER,OTHER}
+L33 import org.apache.spark.sql.internal.OTHER
+L34 import org.apache.spark.sql.types.{AtomicType,StructField,StructType}
+L35 import org.apache.spark.util.OTHER
+L108 protected def v5969 ( spark : SparkSession , v25~2 : Seq [ v94 ] , v532~2 : v693 , v5970 : Boolean ) ( v6109 : StructType => Boolean ) : Seq [ v94 ] =
+L117 val v6110 = spark . sessionState . conf . getConf ( v142 . m2610 )
+L119 val v6111 = spark . sessionState . conf . getConf ( v142 . m2611 )
+L122 import org.apache.spark.sql.delta.implicits.star
+L124 v25~2 . toDF ( spark ) . as [ v94 ] . mapPartitions {
+L133 if ( v6111 > 0 )
+L135 v1211 . m196 ( v6111 ) . flatMap {
+L136 v6112 ( v777~2 , v285 , v757 , v6113 . m724 , v5970 , v6110 , Some ( v6114 ) ) ( v6109 )
+L146 v6112 ( v777~2 , v1211 . m118 , v757 , v6113 . m724 , v5970 , v6110 , None ) ( v6109 ) . m350
+L158 protected def v6112 ( v777~2 : v777 , v25~2 : Seq [ v94 ] , v757 : v91 , v149~2 : v149 , v5970 : Boolean ) ( v6109 : StructType => Boolean ) : Seq [ v94 ] =
+L165 v6112 ( v777~2 , v25~2 , v757 , v149~2 , v5970 , v1998 . m2612 , None ) ( v6109 )
+L175 protected def v6112 ( v777~2 : v777 , v25~2 : Seq [ v94 ] , v757 : v91 , v149~2 : v149 , v5970 : Boolean , v6110 : Int , v6114 : Option [ v3144 . Set [ String ] ] ) ( v6109 : StructType => Boolean ) : Seq [ v94 ] =
+L201 v1998 . m2613 ( v149~2 , v6115 , v5970 , v6110 )
+L207 v1998 . m2614 ( v149~2 , v4365 , v5970 , v6110 ) . filter ( v6116 ) . map ( v4542 => v5735 ( v4542 . m2615 . m10 ) )

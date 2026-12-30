@@ -1,0 +1,41 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.{AnalysisException,Row}
+L24 import org.apache.spark.sql.OTHER.OTHER
+L25 import org.apache.spark.sql.functions.{col,from_json}
+L26 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L36 sql ( sql`CONVERT TO DELTA TEMPLATE TEMPLATE` )
+L39 sql ( sql`CONVERT TO DELTA TEMPLATE TEMPLATE` + sql`PARTITIONED BY ( TEMPLATE )` )
+L45 val v446 = spark . sessionState . catalog . m2940 . getTable ( "n1180" , v169 )
+L47 val v8314 = v446 . m284 . m42 ( _ != "n2249" )
+L49 assert ( v8314 . isEmpty , s1867[letters,space,quote] )
+L63 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" , 1 )` )
+L65 val v446 = spark . sessionState . catalog . m370 ( v719 ( v144 ) )
+L67 val v90~2 = v90 . m49 ( spark , v446 )
+L68 val v781 = v90~2 . m52 . m328 . select ( from_json ( col ( "n1341" ) , v90~2 . m52 . m274 ) . as ( "n1341" ) ) . select ( "n1341.*" )
+L72 assert ( v781 . filter ( col ( "n1356" ) . isNull ) . count == 0 )
+L73 val v783 = v198 . m72 . m82 . DeltaTable . forPath ( v446 . m332 . m150 ) . history ( )
+L74 assert ( v783 . count == 1 )
+L88 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" , 1 )` )
+L90 val v446 = spark . sessionState . catalog . m370 ( v719 ( v144 ) )
+L92 val v90~2 = v90 . m49 ( spark , v446 )
+L93 val v781 = v90~2 . m52 . m328 . select ( from_json ( col ( "n1341" ) , v90~2 . m52 . m274 ) . as ( "n1341" ) ) . select ( "n1341.*" )
+L96 assert ( v781 . filter ( col ( "n1356" ) . isNotNull ) . count == 0 )
+L97 val v783 = v198 . m72 . m82 . DeltaTable . forPath ( v446 . m332 . m150 ) . history ( )
+L98 assert ( v783 . count == 1 )
+L113 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" , 1 )` )
+L115 val v446 = spark . sessionState . catalog . m370 ( v719 ( v144 ) )
+L116 assert ( v446 . m1544 === Some ( "n1153" ) )
+L117 assert ( v446 . m73 . m1568 . exists ( _ . contains ( "n1315~2" ) ) )
+L121 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , Row ( 1 , "n186" , s663[digits] ) )
+L126 val v6479 = spark . sessionState . catalog . m370 ( v719 ( v144 ) )
+L127 assert ( v6479 . m1544 === Some ( "n1109~2" ) )
+L142 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n186" , 1 )` )
+L144 val v446 = spark . sessionState . catalog . m370 ( v719 ( v144 ) )
+L145 assert ( v446 . m1544 === Some ( "n1153" ) )
+L146 assert ( v446 . m73 . m1568 . exists ( _ . contains ( "n1315~2" ) ) )
+L150 v718 ( sql ( sql`SELECT * FROM delta . `n9`` ) , Row ( 1 , "n186" , s663[digits] ) )
+L155 val v6479 = spark . sessionState . catalog . m370 ( v719 ( v144 ) )
+L156 assert ( v6479 . m1544 === Some ( "n1109~2" ) )

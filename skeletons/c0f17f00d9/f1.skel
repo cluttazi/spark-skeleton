@@ -1,0 +1,31 @@
+language scala
+L33 import org.apache.spark.OTHER
+L34 import org.apache.spark.sql.{Row,SparkSession}
+L35 import org.apache.spark.sql.functions.col
+L36 import org.apache.spark.sql.internal.OTHER
+L104 final protected lazy val spark =
+L105 val v4 = SparkSession . builder ( ) . config ( "spark.ui.OTHER" , "" ) . getOrCreate ( )
+L108 v5 ( s1[letters,space,backslash] + v4 . conf . m1 . m2 . sortBy ( _ . m3 ) . map ( v6 => v6 . m3 + s2[edge] + v6 . m4 ) . m5 ( "\\t" , s3[letters,backslash] , "\\n" ) )
+L110 v4 . sparkContext . setLogLevel ( "n1" )
+L112 v4
+L149 spark . sparkContext . setJobGroup ( v7 , v7 , v8 = true )
+L152 val v9 = spark . sql ( v10 )
+L153 val v11 = v9 . collect ( )
+L155 if ( v12 ) v9 . show ( false )
+L160 v11
+L179 spark . sparkContext . setJobGroup ( v7 , v7 , v8 = true )
+L193 if ( ! v13 ) throw v14 else spark . m6
+L204 private def v15 ( v16 : v17 ) : Unit = v18
+L207 val v19 = v20 ( v16 )
+L208 val v21 = if ( v22 . m7 . isEmpty ) "n2.n3" else s4[letters]
+L210 val v23 = v24 . get ( v21 ) . m8 ( )
+L211 v25 . write ( v23 , v19 . getBytes ( v26 . m9 ) )
+L213 v27 ( v23 . m10 , v2 . m11 )
+L218 v11 =>
+L222 val v21 = if ( v22 . m7 . isEmpty ) "n2.n4" else s5[letters]
+L224 val v23 = v24 . get ( v21 ) . m8 ( )
+L225 v25 . write ( v23 , v28 . getBytes ( v26 . m9 ) )
+L226 v27 ( v23 . m10 , v2 . m12 )
+L230 val v16 = v17 ( v29 = v2 . m13 + ( "n5" -> v22 ) , v30 = v30 . m14 , v31 = v31 . m15 , v32 = v33 . m16 ( spark . sparkContext ) )
+L236 v15 ( v16 )
+L256 protected def v22 : String = v34 . m17 . m18 ( "n6" , spark . conf . getOption ( "spark.OTHER" ) . m18 ( "" ) )

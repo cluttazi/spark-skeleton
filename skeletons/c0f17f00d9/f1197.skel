@@ -1,0 +1,14 @@
+language scala
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER
+L51 protected def v882 ( v2350 : String ) : DataFrame = sql ( v2350 )
+L94 val v4694 = v90 . m49 ( spark , v719 ( v169 ) ) . update ( ) . m65
+L95 val v7439 = v4694
+L99 assert ( v3026 ( "n1283" ) === v7439 , s4985[letters,space] )
+L100 assert ( v3026 ( "n1284" ) === v4694 , s4986[letters,space] )
+L104 val v532~2 = v90 . m49 ( spark , v719 ( v169 ) ) . update ( )
+L108 assert ( v3026 ( "n1301" ) === v532~2 . m65 , s4987[letters,space] )

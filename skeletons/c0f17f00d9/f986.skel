@@ -1,0 +1,27 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.sql.Row
+L27 import org.apache.spark.sql.OTHER.OTHER
+L31 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( | s14[letters] = "n1104" , | s14[letters] = "true" | ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L42 val v90~2 = v90 . m49 ( spark , v719 ( v169 = v478 ) )
+L44 val v532~2 = v90~2 . update ( )
+L45 val v8073 = spark . read . table ( v478 )
+L46 val v11669 = v8073 . select ( v11670 , v288~2 . m3794 ) . collect ( )
+L48 val v11671 = v1376~2 . m619 ( v532~2 ) . m26
+L52 v11672 ( v11669 )
+L53 v11673 ( v90~2 . update ( ) , v11671 , v11674 = v11675 )
+L56 sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( s14[letters] = "n1104" )` . m32 )
+L62 sql ( sql`UPDATE TEMPLATE SET TEMPLATE = - 1 WHERE TEMPLATE` )
+L65 v11672 ( v11669 )
+L67 v11673 ( v90~2 . update ( ) , v11671 , v11674 = v11675 * INT )
+L70 private def v11672 ( v11669 : Array [ Row ] ) =
+L71 val v11676 = spark . read . table ( v478 ) . select ( v11670 , v288~2 . m3794 )
+L73 v718 ( v11676 , v11669 )
+L76 private def v11673 ( v532~2 : v532 , v11671 : v1376~2 , v11674 : Int ) =
+L80 val v5669 = v1376~2 . m619 ( v532~2 ) . m26
+L81 assert ( v5669 . m655 === v11671 . m655 + v11674 , s4205[letters,space] )

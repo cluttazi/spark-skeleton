@@ -1,0 +1,63 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.optimize.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.OTHER
+L32 import org.apache.spark.sql.DataFrame
+L33 import org.apache.spark.sql.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.util.OTHER
+L48 def v2305 ( v165 : String ) : DataFrame =
+L49 sql ( sql`OPTIMIZE TEMPLATE` )
+L57 def v12353 ( v165 : String ) ( v12354 : v2332 => Unit ) : Unit =
+L59 val v12355 = v165 . m20 ( s4561[letters] ) || v165 . m20 ( s1668[letters] )
+L60 var ( v90~2 , v532~2 ) = if ( v12355 )
+L63 v90 . m1045 ( spark , v165 . drop ( INT ) . replace ( s1463[quote] , "" ) )
+L65 v90 . m1045 ( spark , v719 ( v165 ) )
+L69 v12354 ( v2305 ( v165 ) . select ( $ "n1698.*" ) . as [ v2332 ] . head ( ) )
+L91 v12356 ( v165 , v8026 = v8026 )
+L101 def v12357 ( v165 : String ) ( v12354 : v2332 => Unit ) : Unit =
+L102 v12354 ( sql ( sql`OPTIMIZE TEMPLATE FULL` ) . select ( $ "n1698.*" ) . as [ v2332 ] . head ( ) )
+L105 v12356 ( v165 , v8026 = Map ( v908 . m3950 -> true ) )
+L119 protected def v12356 ( v165 : String , v8026 : Map [ String , Any ] = Map . empty ) : Unit =
+L122 val v12358 = Set ( sql`CREATE TABLE` , s838[letters,space] , sql`CREATE OR REPLACE TABLE` , sql`CREATE TABLE AS SELECT` , sql`REPLACE TABLE AS SELECT` , sql`CREATE OR REPLACE TABLE AS SELECT` )
+L130 val v12355 = v165 . m20 ( s4561[letters] ) || v165 . m20 ( s1668[letters] )
+L131 val ( v90~2 , v532~2 ) = if ( v12355 )
+L133 v90 . m1045 ( spark , v165 . drop ( INT ) . replace ( s1463[quote] , "" ) )
+L135 v90 . m1045 ( spark , v719 ( v165 ) )
+L222 protected def v12359 ( v165 : String ) : Unit =
+L225 if ( v4069 . m1800 ( spark ) && v9428 )
+L227 v12360 ( v165 )
+L234 v12359 ( v1000 )
+L235 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L240 def v12361 [ v185~2 ] ( v165 : String , v88 : String , v2274 : String , v672~2 : Map [ String , String ] = Map . empty , v131 : Option [ String ] = None ) ( v100 : => v185~2 ) : v185~2 =
+L246 v12362 ( "n2089~2" , v165 , v88 , v2274 , v672~2 , v131 )
+L249 v12359 ( v165 )
+L250 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L261 def v12362 ( v2187 : String , v165 : String , v88 : String , v2274 : String , v672~2 : Map [ String , String ] = Map . empty , v131 : Option [ String ] = None ) : Unit =
+L277 spark . sql ( sql`TEMPLATE TABLE TEMPLATE ( TEMPLATE ) USING n1109~2 CLUSTER BY ( TEMPLATE )` + sql`TEMPLATE TEMPLATE` )
+L282 protected def v12363 ( v2187 : String , v165 : String , v2282 : String , v2274 : String , v131 : Option [ String ] = None ) : Unit =
+L289 spark . sql ( sql`TEMPLATE TABLE TEMPLATE USING n1109~2 CLUSTER BY ( TEMPLATE )` + sql`TEMPLATE AS SELECT * FROM TEMPLATE` )
+L298 val ( _ , v532~2 ) = v90 . m1045 ( spark , v719~2 )
+L303 v12364 ( v532~2 , v719~2 . m324 , v12365 )
+L313 val v12366 = spark . conf . get ( v142 . m2934 )
+L314 assert ( v12366 , s4562[letters,space] )
+L316 val v655 = spark . sessionState . catalog
+L317 v655 . refreshTable ( v719~2 )
+L318 val v165 = v655 . m370 ( v719~2 )
+L321 assert ( v5455 . m2447 ( v165 ) . m296 )
+L322 v332 ( v5435 . m2400 ( v12365 ) , v5455 . m2447 ( v165 ) . m26 )
+L329 val ( _ , v532~2 ) = v90 . m1045 ( spark , v757 )
+L346 v12356 ( v5566 )
+L351 val v12367 = sql ( sql`DESCRIBE n1149~2 TEMPLATE` ) . select ( "n1558" ) . first . getAs [ Map [ String , String ] ] ( 0 )
+L355 assert ( ! v12367 . contains ( v5455 . m3951 ) )
+L358 val v12368 = sql ( sql`SHOW TBLPROPERTIES TEMPLATE` ) . filter ( $ sql`n1171` === v5455 . m3951 ) . select ( "n1142" ) . first . getString ( 0 )
+L364 val v5435~2 = v5435 . m3952 ( Map ( v5455 . m3951 -> v12368 ) ) . m26
+L366 assert ( v12365 === v5435~2 . m2337 . map ( _ . m10 ) )

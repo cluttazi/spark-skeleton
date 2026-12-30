@@ -1,0 +1,4 @@
+language scala
+L130 val v1390 = sql`DELETE FROM delta . `n1114` WHERE n183 >= % n191 AND n183 < % n191` . format ( v92 , v1391 , v1392 )
+L134 spark . sql ( v1390 )
+L147 spark . range ( v1391 , v1392 ) . write . format ( "delta" ) . mode ( "append" ) . save ( v92 )

@@ -1,0 +1,60 @@
+language scala
+L19 import io.delta.tables.DeltaTable
+L21 import org.apache.spark.sql.delta.OTHER
+L22 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER
+L25 import org.apache.spark.sql.delta.OTHER
+L26 import org.apache.spark.sql.delta.schema.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L29 import org.apache.spark.sql.Row
+L30 import org.apache.spark.sql.OTHER.OTHER
+L39 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" ) | AS SELECT 1 AS n186 |` . m32 )
+L55 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "none" ) | AS SELECT 1 AS n186 |` . m32 )
+L68 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , `n9` INT , `n9` INT , | `n9` INT ) | USING DELTA | TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" ) |` . m32 )
+L82 v1117 ( sql`ALTER TABLE WITH n1633 TABLE n1558` )
+L83 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 INT , n127 INT ) | USING DELTA | TBLPROPERTIES ( "delta.columnMapping.mode" = "n1104" ) |` . m32 )
+L90 sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( "delta.columnMapping.mode" = "n1080" , s14[letters] = s14[letters] )` )
+L92 val v90~2 = v90 . m49 ( spark , v719 ( v169 = v478 ) )
+L93 assert ( v90~2 . update ( ) . m53 . m1193 . get ( v11678 . m3 ) . contains ( v11678 . m4 ) )
+L96 v1117 ( sql`ALTER TABLE n4518 COLUMN n1514` )
+L99 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n1099 INT , n127 INT ) | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" , | s14[letters] = s4206[digits] , s14[letters] = s4206[digits] ) |` . m32 )
+L105 sql ( sql`ALTER TABLE TEMPLATE UNSET n1487` + sql`( "delta.columnMapping.mode" , s14[letters] )` )
+L107 val v90~2 = v90 . m49 ( spark , v719 ( v169 = v478 ) )
+L108 assert ( ! v90~2 . update ( ) . m53 . m1193 . contains ( v489 . m245 . m71 ) )
+L110 assert ( ! v90~2 . update ( ) . m53 . m1193 . contains ( v11679 ) )
+L111 assert ( v90~2 . update ( ) . m53 . m1193 . contains ( v11680 ) )
+L114 v1117 ( sql`ALTER TABLE n4518 COLUMN n1514 WITH n1590 COLUMN n3755` )
+L120 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , `n9` INT , `n9` INT , | `n9` INT ) | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" , | s14[letters] = s4206[digits] , s14[letters] = s4206[digits] ) |` . m32 )
+L129 sql ( sql`ALTER TABLE TEMPLATE UNSET n1487` + sql`( "delta.columnMapping.mode" , s14[letters] )` )
+L134 val v90~2 = v90 . m49 ( spark , v719 ( v169 = v478 ) )
+L136 assert ( v90~2 . update ( ) . m53 . m1193 . contains ( v489 . m245 . m71 ) )
+L139 assert ( v90~2 . update ( ) . m53 . m1193 . contains ( v11679 ) )
+L140 assert ( v90~2 . update ( ) . m53 . m1193 . contains ( v11680 ) )
+L144 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L155 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "n1104" ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L166 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | PARTITIONED BY ( n1083 ) | TBLPROPERTIES ( s14[letters] = "n1104" ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE , n183 % INT AS n1083 | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L178 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | PARTITIONED BY ( n1516 , n1085 ) | TBLPROPERTIES ( s14[letters] = "n1104" ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE , n183 % INT AS n1516 , | n183 % INT AS n1085 | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L191 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "none" ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L200 sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( s14[letters] = "n1104" , "delta.minReaderVersion" = s786[digits] , "delta.minWriterVersion" = s961[digits] | )` . m32 )
+L210 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = "none" ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L219 sql ( sql`ALTER TABLE TEMPLATE | SET TBLPROPERTIES ( s14[letters] = "n1104" , "delta.minReaderVersion" = s786[digits] , "delta.minWriterVersion" = s961[digits] | )` . m32 )
+L226 sql ( sql`ALTER TABLE TEMPLATE DROP n1196 TEMPLATE` )
+L230 sql ( sql`ALTER TABLE TEMPLATE ADD COLUMN TEMPLATE n1690~2` )
+L232 assert ( sql ( sql`SELECT TEMPLATE FROM TEMPLATE WHERE TEMPLATE IS NOT NULL` ) . count ( ) == 0 )
+L237 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( | s14[letters] = "n1104" , | s14[letters] = TRUE ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L246 sql ( sql`DELETE FROM TEMPLATE WHERE TEMPLATE % INT = 0` )
+L253 DeltaTable . create ( spark ) . tableName ( v478 ) . addColumn ( v11670 , "n1498~2" ) . addColumn ( DeltaTable . columnBuilder ( v11681 ) . dataType ( "n1498~2" ) . generatedAlwaysAs ( s4207[digits,letters,space] ) . build ( ) ) . property ( v489 . m245 . m71 , "n1104" ) . execute ( )
+L264 spark . range ( v11675 ) . selectExpr ( sql`n183 AS TEMPLATE` ) . writeTo ( v478 ) . append ( )
+L268 val v90~2 = v90 . m49 ( spark , v719 ( v169 = v478 ) )
+L269 assert ( v3226 . m3854 ( v90~2 . update ( ) ) . head . m19 == v11681 )
+L272 assert ( v3226 . m3854 ( v90~2 . update ( ) ) . head . m19 == v11681 )
+L274 spark . range ( v11675 ) . selectExpr ( sql`n183 + TEMPLATE AS TEMPLATE` ) . writeTo ( v478 ) . append ( )
+L279 v718 ( sql ( sql`SELECT TEMPLATE , TEMPLATE FROM TEMPLATE` ) , ( 0 v807 v11675 * INT ) . map ( v95 => Row ( v95 , v95 + 1 ) ) )
+L286 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( | s14[letters] = "n1104" ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L296 sql ( sql`ALTER TABLE TEMPLATE ADD n1629` + sql`TEMPLATE n1631 ( TEMPLATE )` )
+L298 val v90~2 = v90 . m49 ( spark , v719 ( v169 = v478 ) )
+L299 assert ( v90~2 . update ( ) . m53 . m1193 ( s4208[letters] ) == v11682 )
+L303 assert ( v90~2 . update ( ) . m53 . m1193 ( s4208[letters] ) == v11682 )
+L307 sql ( sql`INSERT INTO TEMPLATE VALUES ( 0 , 0 )` )
+L312 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( | s14[letters] = "n183" ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )

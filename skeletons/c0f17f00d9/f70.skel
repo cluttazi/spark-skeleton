@@ -1,0 +1,10 @@
+language scala
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.stats.OTHER.star
+L30 import org.apache.spark.sql.delta.util.OTHER
+L45 import org.apache.spark.sql.SparkSession
+L87 def v528 ( spark : SparkSession ) : Set [ v501 ] =
+L89 case ( v2 , _ ) => ! spark . sessionState . conf . getConf ( v2 )
+L92 v528 ( v529 )
+L95 def v528 ( v529 : Set [ v501 ] ) : Set [ v501 ] =

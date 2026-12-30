@@ -1,0 +1,60 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.util.OTHER
+L35 import org.apache.spark.sql.OTHER
+L36 import org.apache.spark.sql.OTHER.expressions.variant.OTHER
+L37 import org.apache.spark.sql.OTHER.util.OTHER
+L38 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L39 import org.apache.spark.sql.internal.OTHER.{OTHER,OTHER,OTHER}
+L40 import org.apache.spark.sql.internal.OTHER
+L41 import org.apache.spark.sql.OTHER.OTHER
+L42 import org.apache.spark.sql.types.StructType
+L43 import org.apache.spark.types.variant.{OTHER,OTHER}
+L56 spark . conf . set ( "spark.sql.variant.writeShredding.enabled" , "true" )
+L57 spark . conf . set ( v777 . m3969 . m71 , "true" )
+L58 spark . conf . set ( v142 . m3970 . m71 , "true" )
+L59 spark . conf . set ( v142 . m3162 . m71 , s1056[digits] )
+L60 spark . conf . set ( v142 . m3971 . m71 , "true" )
+L76 val v63 = spark . sql ( v12512 ) . repartition ( v2284 )
+L78 v63 . write . format ( "delta" ) . options ( v1729 ++ Map ( "delta.enableVariantShredding" -> "true" ) ) . save ( v91~2 )
+L82 val v90~2 = v90 . m49 ( spark , v91~2 )
+L83 val v532~2 = v90~2 . update ( )
+L84 v984 = v532~2 . m328 . collect ( ) . map ( v100 => v1257 ( v100 . m362 ) ) . m2
+L87 val v9950 = v532~2 . m328 . collect ( ) . map ( v100 => v100 . m1039 ( v90~2 ) . m10 ) . head
+L89 val v1437 = v7773 . m94 ( v2 , new v91 ( v9950 ) )
+L90 val v4542 = v1437 . m3517
+L91 assert ( v4542 . m3922 . size ( ) >= v12513 )
+L92 v1437 . close ( )
+L238 val v984 = v12514 ( sql`SELECT | to_variant_object ( named_struct ( "n4832" , n183 , "n4833" , cast ( n183 AS STRING ) ) ) AS n1187 | FROM n1188 ( INT )` . m32 )
+L247 val v984 = v12514 ( sql`SELECT | struct ( to_variant_object ( | named_struct ( "n4832" , n183 , "n4833" , cast ( n183 AS STRING ) ) ) AS n1187 ) AS n18 , | array ( to_variant_object ( | named_struct ( "n4832" , n183 , "n4833" , cast ( n183 AS STRING ) ) ) ) AS n186 , | map ( n183 , to_variant_object ( | named_struct ( "n4832" , n183 , "n4833" , cast ( n183 AS STRING ) ) ) ) AS n423~2 | FROM n1188 ( INT )` . m32 )
+L266 val v984 = v12514 ( sql`SELECT | to_variant_object ( array ( n183 , n183 + 1 , n183 + INT ) ) AS n4834 , | cast ( n183 AS VARIANT ) AS n4835 | FROM n1188 ( INT )` . m32 )
+L278 val v984 = v12514 ( sql`SELECT | cast ( NULL AS VARIANT ) AS n4836 , | CASE WHEN n183 % INT = 0 THEN cast ( NULL AS VARIANT ) ELSE | to_variant_object ( named_struct ( "n4832" , n183 , "n4833" , cast ( n183 AS STRING ) ) ) | END AS n1187 | FROM n1188 ( INT )` . m32 )
+L296 val v984 = v12514 ( sql`SELECT | to_variant_object ( named_struct ( | "n4832" , n183 , | "n4837" , cast ( n183 AS LONG ) , | "n4838" , cast ( n183 AS FLOAT ) , | "n4839" , cast ( n183 AS DOUBLE ) , | "n4840" , cast ( n183 AS STRING ) , | "n4841" , n183 % INT == 0 , | "n4842" , cast ( n183 AS decimal ( 10 , 2 ) ) , | "n4843" , date_from_unix_date ( INT + n183 ) , | "n4844" , cast ( FLOAT + n183 AS TIMESTAMP ) , | "n4845" , cast ( s4889[digits,letters,space] AS TIMESTAMP_NTZ ) | + make_dt_interval ( 0 , 0 , 0 , n183 ) | ) ) AS n1187 | FROM n1188 ( INT )` . m32 )
+L337 val v984 = v12515 ( v2284 = INT , sql`SELECT | n183 n4837 , | cast ( n183 AS DOUBLE ) n4839 , | cast ( n183 AS STRING ) n4840 , | n183 % INT == 0 AS n4841 , | cast ( n183 AS decimal ( 10 , 2 ) ) n4842 , | date_from_unix_date ( INT + n183 ) n4843 , | cast ( FLOAT + n183 AS TIMESTAMP ) n4844 , | to_variant_object ( named_struct ( | "n4832" , n183 , | "n4837" , cast ( n183 AS LONG ) , | "n4839" , cast ( n183 AS DOUBLE ) , | "n4840" , cast ( n183 AS STRING ) , | "n4841" , n183 % INT == 0 , | "n4842" , cast ( n183 AS decimal ( 10 , 2 ) ) , | "n4843" , date_from_unix_date ( INT + n183 ) , | "n4844" , cast ( FLOAT + n183 AS TIMESTAMP ) | ) ) AS n1187 | FROM n1188 ( INT )` . m32 )
+L416 val v12512 = sql`to_variant_object ( named_struct ( TEMPLATE ) )`
+L418 val v984 = v12514 ( sql`SELECT | TEMPLATE AS n1187 | FROM n1188 ( INT )` . m32 )
+L427 val v12516 = spark . sessionState . conf . getConf ( v142 . m3162 )
+L429 assert ( v88 . m120 . m24 == v12516 , s4890[letters,space] )
+L432 ( 0 v807 INT ) . map ( _ . m10 ) . m34 . take ( v12516 ) . foreach {
+L442 val v1913 = sql`SELECT n183 , TEMPLATE FROM n1188 ( INT )`
+L508 val v984 = v12514 ( sql`SELECT | TEMPLATE AS n1187 | FROM n1188 ( INT )` . m32 )
+L523 val v984 = v12514 ( sql`SELECT | to_variant_object ( named_struct ( | "n4846" , named_struct ( | "n4847" , named_struct ( | "n4848" , named_struct ( | "n4832" , n183 , | "n4840" , cast ( n183 AS STRING ) | ) | ) | ) | ) ) AS n1187 | FROM n1188 ( INT )` . m32 )
+L545 val v984 = v12514 ( sql`SELECT | to_variant_object ( named_struct ( | "n4849" , array ( n183 , n183 + 1 , n183 + INT ) , | "n4840" , cast ( n183 AS STRING ) , | "n4850" , array ( cast ( n183 AS STRING ) ) | ) ) AS n1187 | FROM n1188 ( INT )` . m32 )
+L561 val v984 = v12514 ( sql`SELECT | parse_json ( s2050[] || | CASE WHEN n183 % INT = 0 THEN ( s4891[letters,edge,quote] || n183 || "," ) ELSE "" END || | CASE WHEN n183 % INT = 1 THEN ( s4892[letters,space,quote] || cast ( n183 AS STRING ) || s4893[quote] ) | ELSE "" END || | s4894[letters,space,quote] || | s758[] ) AS n1187 | FROM n1188 ( INT )` . m32 )
+L580 val v984 = v12514 ( sql`SELECT | parse_json ( | CASE WHEN n183 = 0 THEN | s4895[digits,letters,space,quote,newline] | WHEN n183 = INT THEN | s4896[digits,letters,space,quote,newline] | ELSE | s4897[digits,letters,space,quote,newline] | END | ) AS n1187 | FROM n1188 ( INT )` . m32 )
+L615 val v984 = v12514 ( sql`SELECT | to_variant_object ( named_struct ( | "n4832" , n183 , "n4851" , cast ( NULL AS STRING ) | ) ) AS n1187 , | n183 | FROM n1188 ( INT )` . m32 )
+L646 val v984 = v12514 ( sql`SELECT | to_variant_object ( named_struct ( | "n4832" , n183 , "n4833" , cast ( n183 AS STRING ) | ) ) AS n1187 , | n183 | FROM n1188 ( INT )` . m32 )
+L664 val v984 = v12514 ( sql`SELECT | to_variant_object ( named_struct ( | "n4852" , - LONG , | "n4853" , LONG , | "n4854" , - FLOAT , | "n4855" , FLOAT , | "n4856" , - FLOAT , | "n4857" , FLOAT , | "nan" , acos ( n183 ) , | "n4858" , "" , | "n4859" , repeat ( "n184" , INT ) , | "n4860" , CASE WHEN n183 % INT = 0 THEN | timestamp_micros ( - LONG ) :: VARIANT ELSE | timestamp_micros ( LONG ) :: VARIANT END , | "n4861" , CASE WHEN n183 % INT = 1 THEN | date_add ( DATE s2781[digits] , - LONG ) :: VARIANT ELSE | date_add ( DATE s2781[digits] , INT ) :: VARIANT END | ) ) AS n1187 | FROM n1188 ( INT )` . m32 )
+L730 val v63 = ( 0 v807 INT ) . zip ( v181~2 . shuffle ( ( - INT v807 INT ) . m118 ) )
+L731 val v201 = v63 . toDF ( "n183" , "n1689" )
+L779 val v9 = v201 . filter ( sql`TEMPLATE IS NOT NULL` ) . selectExpr ( sql`n183` , sql`to_variant_object ( named_struct ( "n1689" , TEMPLATE ) ) n1187` )
+L783 v9 . coalesce ( 1 ) . write . format ( "parquet" ) . saveAsTable ( "n545~2" )
+L784 val v984 = v12514 ( sql`SELECT * FROM n545~2` , v12513 = if ( v1627 == sql`TRY_CAST ( n1689 AS TINYINT )` ) { 1 } else { INT } )
+L798 val v8023 = v12514 ( sql`SELECT CASE WHEN n183 < INT THEN` + sql`to_variant_object ( named_struct ( "n192" , n183 , "n191" , n183 :: decimal ( 9 , 2 ) ) ) ELSE` + sql`to_variant_object (` + sql`named_struct ( "n192" , n183 , "n191" , n183 :: decimal ( 9 , 2 ) * LONG )` + s4898[letters,space,edge] + sql`FROM n1188 ( 0 , INT , 1 , 1 )` , v12513 = INT )
+L809 val v10257 = v12514 ( sql`SELECT CASE WHEN n183 > INT THEN` + sql`to_variant_object ( named_struct ( "n192" , n183 , "n191" , n183 :: decimal ( 9 , 2 ) ) ) ELSE` + sql`to_variant_object (` + sql`named_struct ( "n192" , n183 , "n191" , n183 :: decimal ( 22 , 2 ) * LONG )` + s4898[letters,space,edge] + sql`FROM n1188 ( 0 , INT , 1 , 1 )` , v12513 = INT )
+L833 val v984 = v12514 ( sql`SELECT` + sql`CASE WHEN n183 = 0 THEN` + sql`to_variant_object ( named_struct (` + s4899[digits,letters,space,quote] + sql`) ) WHEN n183 = 1 THEN` + sql`to_variant_object ( named_struct (` + sql`"n4862" , INT :: INT , "n4863" , FLOAT :: decimal ( 9 , 2 )` + sql`) ) ELSE to_variant_object ( named_struct (` + sql`"n4864" , - INT :: BYTE , "n4865" , INT :: SHORT , "n4863" , - FLOAT :: decimal ( 9 , 2 )` + sql`) ) END n1187 FROM n1188 ( INT )` )
+L868 val v984 = v12514 ( sql`SELECT s4900[digits] :: DATE :: VARIANT n1187` + sql`FROM n1188 ( INT )` , v1729 = Map ( "n1315~2.n1250.n4866" -> v12517 . m10 ) )
+L896 val v984 = v12514 ( sql`SELECT s4901[digits,space] :: TEMPLATE :: VARIANT n1187` + sql`FROM n1188 ( INT )` , v1729 = Map ( "n1315~2.n1250.n4866" -> v12517 . m10 ) )

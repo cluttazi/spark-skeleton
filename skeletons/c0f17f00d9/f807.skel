@@ -1,0 +1,55 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L27 import org.apache.spark.sql.delta.util.OTHER
+L31 import org.apache.spark.sql.{AnalysisException,OTHER}
+L32 import org.apache.spark.sql.functions.lit
+L33 import org.apache.spark.sql.internal.OTHER.OTHER
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.util.OTHER
+L48 spark . range ( INT ) . write . format ( "delta" ) . save ( v1288 . m10 )
+L53 val v9 = spark . read . format ( "delta" ) . load ( v1288 . m10 )
+L55 v9 . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "dataChange" , "false" ) . save ( v1288 . m10 )
+L62 val v90~2 = v90 . m49 ( spark , v1288 )
+L63 val v365 = v90~2 . m64 . m65
+L64 val v6431 = v90~2 . m60 . read ( v109 . m61 ( v90~2 . m57 , v365 ) , v90~2 . m56 ( ) ) . map ( v396~2 . m3268 )
+L67 val v6370 = v6431 . collect {
+L69 assert ( v6370 . forall ( ! _ . m1295 ) )
+L75 spark . range ( INT ) . write . format ( "delta" ) . save ( v1288 . m10 )
+L80 val v9 = spark . read . format ( "delta" ) . load ( v1288 . m10 )
+L82 v9 . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v1288 . m10 )
+L88 val v90~2 = v90 . m49 ( spark , v1288 )
+L89 val v365 = v90~2 . m64 . m65
+L90 val v6431 = v90~2 . m60 . read ( v109 . m61 ( v90~2 . m57 , v365 ) , v90~2 . m56 ( ) ) . map ( v396~2 . m3268 )
+L93 val v6370 = v6431 . collect {
+L95 assert ( v6370 . forall ( _ . m1295 ) )
+L102 spark . range ( INT ) . write . format ( "delta" ) . option ( "dataChange" , "false" ) . save ( v1288 . m135 )
+L110 spark . range ( INT ) . write . format ( "delta" ) . save ( v1288 . m135 )
+L117 val v9 = spark . read . format ( "delta" ) . load ( v1288 . m135 )
+L118 v9 . withColumn ( "n1317" , ' v136 + 1 ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "mergeSchema" , "true" ) . option ( "dataChange" , "false" ) . save ( v1288 . m135 )
+L131 spark . range ( INT ) . withColumn ( "n1685" , ' v136 + 1 ) . write . format ( "delta" ) . mode ( "overwrite" ) . option ( "dataChange" , "false" ) . option ( "overwriteSchema" , "true" ) . save ( v1288 . m135 )
+L151 spark . range ( INT ) . write . format ( "delta" ) . option ( "maxRecordsPerFile" , INT ) . save ( v91~2 )
+L165 spark . range ( INT ) . write . format ( "delta" ) . option ( "maxRecordsPerFile" , INT ) . option ( "path" , v91~2 ) . saveAsTable ( "n2408" )
+L180 spark . range ( INT ) . writeTo ( "n2408" ) . using ( "delta" ) . option ( "maxRecordsPerFile" , INT ) . tableProperty ( "n1148~2" , v91~2 ) . create ( )
+L195 spark . range ( INT ) . writeTo ( "n1639" ) . using ( "delta" ) . tableProperty ( "n1148~2" , v91~2 ) . create ( )
+L221 spark . range ( INT ) . writeTo ( s2307[letters] ) . using ( "delta" ) . option ( "compression" , v9058 ) . tableProperty ( "n1148~2" , v91~2 ) . create ( )
+L237 assert ( v758 [ java . m187 . m923 ] { spark . range ( INT ) . writeTo ( "n1639" ) . using ( "delta" ) . option ( "compression" , s2308[] ) . tableProperty ( "n1148~2" , v91~2 ) . create ( ) } . m373 . m23 )
+L258 Seq ( 1 , INT , INT ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . option ( "partitionOverwriteMode" , v9059 ) . save ( v1288 . m135 )
+L287 Seq ( 1 , INT , INT ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . option ( "partitionOverwriteMode" , v9059 ) . save ( v1288 . m135 )
+L303 Seq ( 1 , INT , INT ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . mode ( "overwrite" ) . format ( "delta" ) . partitionBy ( "n1083" ) . option ( v8922 , "true" ) . option ( v8920 , "dynamic" ) . save ( v1288 . m135 )
+L321 v1927 ( v1604 = v758 [ v7740 ] { Seq ( 1 , INT , INT ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . mode ( "overwrite" ) . format ( "delta" ) . partitionBy ( "n1083" ) . option ( v9060 , "true" ) . saveAsTable ( "n3095~2" ) } , v208 = "n3541.n3602" , v1929 = Some ( s2236[digits] ) , v1731 = Map ( "n1104" -> v9060 , "n2477" -> "true" ) )
+L346 Seq ( 1 , INT , INT ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . mode ( "overwrite" ) . format ( "delta" ) . partitionBy ( "n1083" ) . option ( v8922 , "true" ) . option ( v8920 , "dynamic" ) . saveAsTable ( "n3095~2" )
+L366 Seq ( 1 , INT , INT ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . option ( "partitionOverwriteMode" , "dynamic" ) . save ( v1288 . m135 )
+L377 Seq ( 1 , INT , INT ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v1288 . m135 )
+L394 Seq ( 0 , 1 ) . toDF . withColumn ( "n1171" , $ "n1142" % INT ) . withColumn ( "n3603" , lit ( "n1151~2" ) ) . withColumn ( "n1083" , $ "n1142" % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v1288 . m135 )
+L412 assert ( spark . read . format ( "delta" ) . load ( v1288 . m135 ) . count ( ) == 1 , s2309[letters,space] )
+L420 v1117 ( sql`CREATE OR REPLACE TABLE n568 n1523 NOT n3604 n3605 PARTITION OVERWRITE n1399` )
+L422 Seq ( 0 , 1 ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . saveAsTable ( "n3095~2" )
+L430 Seq ( 0 ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . writeTo ( "n3095~2" ) . using ( "delta" ) . createOrReplace ( )
+L435 assert ( spark . read . format ( "delta" ) . table ( "n3095~2" ) . count ( ) == 1 , s2309[letters,space] )
+L444 Seq ( 0 , 1 ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . format ( "delta" ) . partitionBy ( "n1083" ) . saveAsTable ( "n3095~2" )
+L451 Seq ( 0 ) . toDF . withColumn ( "n1083" , $ "n1142" % INT ) . write . mode ( "overwrite" ) . option ( v8920 , "dynamic" ) . partitionBy ( "n1083" ) . format ( "delta" ) . saveAsTable ( "n3095~2" )
+L459 assert ( spark . read . format ( "delta" ) . table ( "n3095~2" ) . count ( ) == INT , s2310[letters,space] )

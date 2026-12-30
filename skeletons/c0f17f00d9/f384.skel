@@ -1,0 +1,8 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.star
+L27 import org.apache.spark.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.trees.OTHER
+L30 import org.apache.spark.sql.errors.OTHER
+L31 import org.apache.spark.sql.OTHER.OTHER.parquet.{OTHER,OTHER}
+L32 import org.apache.spark.sql.types.{DataType,StructField,StructType}

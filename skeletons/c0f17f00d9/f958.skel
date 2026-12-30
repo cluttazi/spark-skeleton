@@ -1,0 +1,45 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.stats.OTHER
+L23 import org.apache.spark.sql.delta.stats.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.util.OTHER
+L27 import org.apache.spark.{SparkConf,SparkException}
+L28 import org.apache.spark.sql.Row
+L29 import org.apache.spark.sql.functions.{from_json,lit}
+L30 import org.apache.spark.sql.internal.OTHER
+L31 import org.apache.spark.sql.types.{BooleanType,IntegerType,LongType,StructType}
+L47 override protected def v82 : SparkConf = super . m45 . set ( v142 . m3740 . m71 , "true" ) . set ( v142 . m2525 . m71 , "true" ) . set ( v142 . m3159 . m71 , "false" ) . set ( v142 . m3129 . m71 , "true" )
+L113 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA` + sql`TBLPROPERTIES ( "delta.enableDeletionVectors" = "true" )` )
+L115 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L136 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` )
+L150 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` )
+L162 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` )
+L166 v718 ( sql ( sql`SELECT min ( n183 ) , max ( n183 ) , max ( n220~2 ) , count ( * ) FROM TEMPLATE` ) , Row ( 1 , INT , null , INT ) )
+L186 v10875 ( sql`count ( * ) IS n4424 FROM n1249 AND count ( n1196~2 ) n4380 ON n186 n4415 WITH n186 n4258~2` , "n4425" , v4543 = v10883 , v550 = s3795[letters,space] , v4118 = v4115 ) ( v1718 = v1000 => v10878 ( v1000 , v1659 = v10884 , v2665 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`if ( n183 = INT , NULL , cast ( n183 AS INT ) )` ) ) , v10881 = Some ( v1000 => v3186 ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` ) ) )
+L198 v11542 ( sql`SELECT count ( * ) FROM TEMPLATE` , Row ( v138 - 1 ) , v11543 = Some ( true ) )
+L201 v11542 ( sql`SELECT count ( n127 ) FROM TEMPLATE` , Row ( v138 - INT ) , v11543 = Some ( false ) )
+L206 v10875 ( sql`n1234~2 AND n1235~2 ON n186 n4415 WITH n186 n4258~2 n4190 n1439 n4179 n4297 OF n1439 n4258~2 ' n191 n1886` , "n4426" , v4543 = v10883 , v550 = s3795[letters,space] , v4118 = v4115 ) ( v1718 = v1000 => v10878 ( v1000 , v1659 = v10884 , v2665 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`if ( n183 = INT , NULL , cast ( n183 AS INT ) )` ) ) , v10881 = Some ( v1000 => v3186 ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` ) ) )
+L218 v11542 ( sql`SELECT min ( n127 ) FROM TEMPLATE` , Row ( 1 ) , v11543 = Some ( false ) )
+L220 v11542 ( sql`SELECT max ( n127 ) FROM TEMPLATE` , Row ( v138 - 1 ) , v11543 = Some ( false ) )
+L224 v10875 ( sql`count ( * ) IS n4424 FROM n1249 , AND n14~2 , n1234~2 AND n1235~2 OF n186 n1320 AND n4427` + s4018[letters,space] , "n4428" , v4543 = v10883 , v550 = s3795[letters,space] , v4118 = v4115 ) ( v1718 = v1000 => { sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "delta.enableTypeWidening" = "true" )` ) v10878 ( v1000 , v1659 = v10884 , v2665 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`if ( n183 = INT , NULL , cast ( n183 AS INT ) )` ) ) sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n127 TO n3082` ) sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN n3082 TYPE BIGINT` ) sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE , cast ( LONG AS BIGINT ) )` ) } , v10881 = Some ( v1000 => v3186 ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` ) ) )
+L243 v11542 ( sql`SELECT count ( * ) FROM TEMPLATE` , Row ( v138 . m317 ) , v11543 = Some ( true ) )
+L246 v11542 ( sql`SELECT count ( n3082 ) FROM TEMPLATE` , Row ( v138 - 1 ) , v11543 = Some ( false ) )
+L249 v11542 ( sql`SELECT min ( n3082 ) FROM TEMPLATE` , Row ( 1 ) , v11543 = Some ( false ) )
+L251 v11542 ( sql`SELECT max ( n3082 ) FROM TEMPLATE` , Row ( LONG ) , v11543 = Some ( false ) )
+L257 v10875 ( sql`n1249 - n1442 n1234~2 , n1235~2 AND count ( n1196~2 ) ON n186 n4415 OF n4265 n1412` , "n4429" , v4543 = v10883 , v550 = s3795[letters,space] , v4118 = v4115 ) ( v1718 = v1000 => v10878 ( v1000 , v1659 = v10884 , v2665 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`if ( n183 = INT , NULL , cast ( n183 AS INT ) )` ) ) , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( - 1 , - 1 )` ) ) )
+L268 v11542 ( sql`SELECT min ( n127 ) FROM TEMPLATE` , Row ( - 1 ) , v11543 = Some ( true ) )
+L270 v11542 ( sql`SELECT max ( n127 ) FROM TEMPLATE` , Row ( v138 - 1 ) , v11543 = Some ( true ) )
+L274 v11542 ( sql`SELECT count ( n127 ) FROM TEMPLATE` , Row ( v138 . m317 ) , v11543 = Some ( true ) )
+L279 v10875 ( sql`n1249 - n1442 n1234~2 , n1235~2 AND count ( n1196~2 ) OF n186 n1320 AND n4427 n1196~2 ON n186 n4415 OF` + s4019[letters,space] , "n4430" , v4543 = v10883 , v550 = s3795[letters,space] , v4118 = v4115 ) ( v1718 = v1000 => { sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "delta.enableTypeWidening" = "true" )` ) v10878 ( v1000 , v1659 = v10884 , v2665 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`if ( n183 = INT , NULL , cast ( n183 AS INT ) )` ) ) sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n127 TO n3082` ) sql ( sql`ALTER TABLE TEMPLATE ALTER COLUMN n3082 TYPE BIGINT` ) sql ( sql`INSERT INTO TEMPLATE VALUES ( TEMPLATE , cast ( LONG AS BIGINT ) )` ) } , v10881 = Some ( v1000 => v3186 ( sql`INSERT INTO TEMPLATE VALUES ( - 1 , cast ( INT AS BIGINT ) )` ) ) )
+L300 v11542 ( sql`SELECT min ( n3082 ) FROM TEMPLATE` , Row ( 0 ) , v11543 = Some ( true ) )
+L302 v11542 ( sql`SELECT max ( n3082 ) FROM TEMPLATE` , Row ( LONG ) , v11543 = Some ( true ) )
+L305 v11542 ( sql`SELECT count ( n3082 ) FROM TEMPLATE` , Row ( v11544 ) , v11543 = Some ( true ) )
+L333 sql`UPDATE % n18 SET n220~2 = INT WHERE n183 = INT`
+L335 sql`MERGE INTO % n18 AS n17 USING ( SELECT INT AS n183 , INT AS n220~2 ) AS n18 ON n17 . n183 = n18 . n183` + sql`WHEN MATCHED THEN UPDATE SET n220~2 = n18 . n220~2`
+L338 v10875 ( sql`TEMPLATE n4431 n1412 OF n186 n4415 n1729 n4432 , AND n1439 n1886 WITH n186 n4258~2 n3306 NOT` , sql`n4433 TEMPLATE` , v550 = s4020[letters,space] , v4118 = v4115 ) ( v1718 = v1000 => { v10878 ( v1000 , v1659 = INT , v2665 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`if ( n183 = 0 , INT , NULL )` ) ) sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` ) } , v10881 = Some ( v1000 => v3186 ( v2022 . format ( v1000 ) ) ) )
+L410 sql ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` )
+L575 sql ( sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA` )
+L576 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L582 v10875 ( sql`n576~2 n1966~2 n1729 n4432 AND DROP n4434 ( n4104~2 n1341 = TEMPLATE )` , s4021[letters] , v550 = s4020[letters,space] , v4118 = v4115 ) ( v1718 = { v1000 => v10878 ( v1000 , v1659 = INT , v2665 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`if ( n183 = 0 , INT , NULL )` ) ) if ( v11545 ) v11546 ( v10886 ( v1000 ) ) } , v10881 = Some ( v1000 => v3186 ( sql`DELETE FROM TEMPLATE WHERE n183 = 0` ) ) )

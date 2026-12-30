@@ -1,0 +1,27 @@
+language scala
+L50 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER}
+L52 import org.apache.spark.OTHER.types.OTHER
+L55 import org.apache.spark.sql.AnalysisException
+L56 import org.apache.spark.sql.OTHER.OTHER
+L57 import org.apache.spark.sql.OTHER.OTHER.star
+L58 import org.apache.spark.sql.OTHER.catalog.OTHER.OTHER
+L59 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L60 import org.apache.spark.sql.OTHER.types.OTHER
+L61 import org.apache.spark.sql.OTHER.util.OTHER
+L62 import org.apache.spark.sql.types.star
+L63 import org.apache.spark.util.OTHER
+L138 import org.apache.spark.sql.OTHER.catalog.OTHER.{OTHER,OTHER,OTHER}
+L496 def v7863 [ v35~2 , v36~2 ] ( v1439 : Seq [ ( v35~2 , v36~2 ) ] ) : Map [ v35~2 , v1007~2 [ v36~2 ] ] = v1439 . groupBy {
+L499 val v7864 = v7863 ( v7865 . map { case ( v91~2 , v1328 ) => v1328 . m2337 -> v91~2 } )
+L504 case ( v1074 , v745 ) =>
+L509 val v7866 = v7867 . sortBy ( _ . m24 ) . flatMap ( v7864 )
+L511 s1680[letters,space,backslash] + v7868 . m5 ( s3[letters,backslash] , s3[letters,backslash] , s1681[letters,backslash] ) + s1682[letters,space,backslash] + s1683[letters,space,backslash] + s1684[letters,space,edge] + s1685[letters,space,backslash] + v7866 . map ( "\\t" + _ ) . m5 ( "\\n" , "\\n" , "" )
+L683 org . apache . spark . sql . m609 . m1365 . m3195
+L685 org . apache . spark . sql . m609 . m1365 . m2954
+L741 val v1074 = if ( v7869 ) v7870 else v7870 . map ( _ . m563 )
+L743 if ( v1074 . distinct . m24 != v1074 . m24 )
+L744 val v7227 = v1074 . groupBy ( v2711 ) . collect {
+L747 throw v1155 . m2986 ( v7260 , v7227 . m5 ( s489[edge] ) )
+L852 val v7871 = v494 . m1853 . m156
+L854 if ( v7871 != v7872 )
+L857 if ( v7871 . map ( _ . m563 ( v1145 . m564 ) ) == v7872 . map ( _ . m563 ( v1145 . m564 ) ) )

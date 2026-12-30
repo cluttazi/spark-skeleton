@@ -1,0 +1,30 @@
+language scala
+L26 import org.apache.spark.OTHER
+L27 import org.apache.spark.sql.{DataFrame,Row,SparkSession}
+L28 import org.apache.spark.sql.types.{DataType,IntegerType,MetadataBuilder,StructField,StructType}
+L38 protected def spark : SparkSession
+L49 val v2347 = spark . m65 . split ( s1215[letters] )
+L50 val v2348 = v2347 ( 0 ) . m35
+L51 val v2349 = v2347 ( 1 ) . m35
+L52 if ( v2348 > INT || ( v2348 == INT && v2349 >= INT ) ) s1213[digits] else s1216[digits]
+L55 protected def v718 ( v9 : => DataFrame , v1224 : Seq [ Row ] ) : Unit
+L70 protected def v2344 ( v2350 : String ) : Unit = spark . sql ( v2350 )
+L72 protected def v2351 ( v2352 : String ) : Unit = spark . sql ( sql`CREATE TABLE TEMPLATE ( n183 INT , n1794 INT ) USING DELTA` )
+L75 protected def v2353 ( v2352 : String ) : Unit = spark . sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , INT )` )
+L80 v2353 ( v2352 )
+L81 v718 ( spark . sql ( sql`SELECT * FROM TEMPLATE` ) , Seq ( Row ( 1 , INT ) ) )
+L85 protected def v2354 ( v2352 : String , v1315 : Seq [ Row ] ) : Unit = v718 ( spark . sql ( sql`SELECT * FROM TEMPLATE ORDER BY n183` ) , v1315 )
+L91 v2351 ( "n17" )
+L104 spark . sql ( sql`CREATE TABLE n17 ( n183 INT , n1794 INT ) USING DELTA LOCATION s14[letters]` )
+L131 v2353 ( "n17" )
+L143 spark . sql ( sql`CREATE TABLE n17 ( n183 INT , n1794 INT ) USING DELTA` + v672~2 ( v1132~2 , v2355 ) )
+L162 spark . sql ( sql`CREATE TABLE n17 ( n183 INT , n1794 INT ) USING DELTA LOCATION s14[letters]` + v672~2 ( v1132~2 , v2355 ) )
+L236 private def v2356 ( v91~2 : String , v9 : DataFrame ) : String =
+L239 v9 . coalesce ( 1 ) . write . parquet ( s1217[letters] )
+L261 private def v2357 ( v138 : Seq [ ( Int , Int ) ] ) : DataFrame =
+L262 val v776 = spark
+L267 private def v2358 ( v138 : Seq [ ( Int , Int , Int ) ] ) : DataFrame =
+L268 val v776 = spark
+L273 protected def v2359 ( v91~2 : String , v138 : Seq [ ( Int , Int ) ] ) : Unit = v2360 ( v91~2 , Seq ( v2356 ( v91~2 , v2357 ( v138 ) ) ) )
+L277 protected def v2361 ( v91~2 : String , v138 : Seq [ ( Int , Int , Int ) ] ) : Unit = v2360 ( v91~2 , Seq ( v2356 ( v91~2 , v2358 ( v138 ) ) ) )
+L282 v2360 ( v91~2 , Seq ( v2362 ( v2363 ( v91~2 ) , v1433 ) , v2356 ( v91~2 , v2358 ( v138 ) ) ) )

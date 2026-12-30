@@ -1,0 +1,8 @@
+language scala
+L19 import org.apache.spark.OTHER.OTHER
+L20 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L21 import org.apache.spark.sql.types.{DataType,LongType,MetadataBuilder,StructField}
+L189 throw DeltaTable . m1069 ( s1187[letters,space] )
+L194 throw DeltaTable . m1069 ( s1188[letters,space] )
+L201 throw DeltaTable . m1069 ( s1189[digits,letters,space] )
+L211 throw DeltaTable . m1069 ( s1190[letters,space] )

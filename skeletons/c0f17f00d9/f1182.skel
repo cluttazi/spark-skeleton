@@ -1,0 +1,37 @@
+language scala
+L19 import org.apache.spark.sql.delta.star
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.{OTHER,Row}
+L23 import org.apache.spark.sql.functions.col
+L24 import org.apache.spark.sql.types.star
+L61 sql ( sql`INSERT INTO n17 ( n186 , n1099 ) VALUES ( INT , INT )` )
+L62 v718 ( sql ( sql`SELECT hash ( n186 ) FROM n17` ) , Row ( INT ) )
+L65 v1927 ( v758 [ v3509 ] { sql ( sql`ALTER TABLE n17 CHANGE COLUMN n186 TYPE SMALLINT` ) } , "n4875" , v1731 = Map ( "n2097" -> "n186" , "n2034" -> sql`n1378 -> hash ( n186 )` ) )
+L76 sql ( sql`ALTER TABLE n17 CHANGE COLUMN n1099 TYPE SMALLINT` )
+L77 assert ( sql ( sql`SELECT * FROM n17` ) . schema ( sql`n1099` ) . m211 === ShortType )
+L78 v718 ( sql ( sql`SELECT * FROM n17` ) , Row ( INT , INT , INT ) )
+L91 sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( named_struct ( "n184" , INT , "n84" , INT ) )` )
+L92 v718 ( sql ( sql`SELECT hash ( n186 . n184 ) FROM n17` ) , Row ( INT ) )
+L94 v1927 ( v758 [ v3509 ] { sql ( sql`ALTER TABLE n17 CHANGE COLUMN n186 . n184 TYPE SMALLINT` ) } , "n4875" , v1731 = Map ( "n2097" -> "n186.n184" , "n2034" -> sql`n1378 -> hash ( n186 . n184 )` ) )
+L105 sql ( sql`ALTER TABLE n17 CHANGE COLUMN n186 . n84 TYPE SMALLINT` )
+L106 v718 ( sql ( sql`SELECT * FROM n17` ) , Row ( Row ( INT , INT ) , INT ) : : v96 )
+L119 sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( array ( named_struct ( "n215~2" , INT , "n1432" , INT ) ) )` )
+L120 v718 ( sql ( sql`SELECT n1378 FROM n17` ) , Row ( INT ) )
+L122 sql ( sql`ALTER TABLE n17 CHANGE COLUMN n186 . n2372 . n1432 TYPE SMALLINT` )
+L123 v1927 ( v758 [ v3509 ] { sql ( sql`ALTER TABLE n17 CHANGE COLUMN n186 . n2372 . n215~2 TYPE SMALLINT` ) } , "n4875" , v1731 = Map ( "n2097" -> "n186.n2372.n215~2" , "n2034" -> sql`n1378 -> n186 [ 0 ] . n215~2` ) )
+L133 v718 ( sql ( sql`SELECT n1378 FROM n17` ) , Row ( INT ) )
+L146 sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( INT )` )
+L147 v718 ( sql ( sql`SELECT hash ( n186 ) FROM n17` ) , Row ( INT ) )
+L150 v1927 ( v758 [ v3509 ] { sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( INT )` ) } , "n4876" , v1731 = Map ( "n2097" -> "n186" , "n3933" -> "n4873" , "n3600" -> "n1150" , "n2034" -> sql`n1378 -> hash ( n186 )` ) )
+L174 sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( named_struct ( "n184" , INT , "n84" , INT ) )` )
+L175 v718 ( sql ( sql`SELECT n1378 FROM n17` ) , Row ( INT ) )
+L178 v1927 ( v758 [ v3509 ] { sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( named_struct ( "n184" , INT , "n84" , cast ( INT AS BYTE ) ) )` ) } , "n4876" , v1731 = Map ( "n2097" -> "n186.n184" , "n3933" -> "n4873" , "n3600" -> "n1150" , "n2034" -> sql`n1378 -> hash ( n186 . n184 )` ) )
+L193 sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( named_struct ( "n184" , cast ( INT AS BYTE ) , "n84" , INT ) )` )
+L194 v718 ( sql ( sql`SELECT n1378 FROM n17` ) , Seq ( Row ( INT ) , Row ( INT ) ) )
+L208 sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( array ( INT , INT ) )` )
+L209 v718 ( sql ( sql`SELECT n1378 FROM n17` ) , Row ( INT ) )
+L214 spark . createDataFrame ( Seq ( v12055 ( Array ( INT , INT ) ) ) ) . toDF ( "n186" ) . withColumn ( "n186" , col ( "n186" ) . cast ( sql`ARRAY < INT >` ) ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( "n17" )
+L219 v718 ( sql ( sql`SELECT n1378 FROM n17` ) , Row ( INT ) )
+L234 sql ( sql`INSERT INTO n17 ( n186 ) VALUES ( named_struct ( "n184" , named_struct ( "n86" , INT , "n1435" , INT ) , "n84" , INT ) )` )
+L235 v718 ( sql ( sql`SELECT n1378 FROM n17` ) , Row ( INT ) )
+L266 v718 ( sql ( sql`SELECT n1378 FROM n17` ) , Seq ( Row ( INT ) , Row ( INT ) ) )

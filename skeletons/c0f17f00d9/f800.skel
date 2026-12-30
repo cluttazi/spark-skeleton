@@ -1,0 +1,107 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.stats.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L28 import org.apache.spark.SparkConf
+L29 import org.apache.spark.sql.{DataFrame,OTHER,Row}
+L30 import org.apache.spark.sql.OTHER.OTHER
+L31 import org.apache.spark.sql.functions.col
+L32 import org.apache.spark.sql.OTHER.OTHER
+L33 import org.apache.spark.util.OTHER
+L49 val v2240 = Seq ( 1 , 1 , INT , INT , INT , INT ) . toDS ( ) . repartition ( INT , $ "n1142" )
+L50 v2240 . write . format ( "delta" ) . saveAsTable ( v169 )
+L52 val Seq ( v1879 , v8943 ) = v8944
+L53 spark . read . format ( "delta" ) . table ( v169 ) . collect ( )
+L54 val v1262 = spark . read . format ( "delta" ) . table ( v169 ) . limit ( INT ) . collect ( )
+L55 assert ( v1262 . m33 == INT )
+L58 assert ( v1879 . size ( "n683" ) . m616 === v8943 . size ( "n683" ) . m616 )
+L61 assert ( v1879 . size ( "n3581" ) . m616 != v8943 . size ( "n3581" ) . m616 )
+L70 val v63 = Seq ( 1 , 1 , INT , INT )
+L71 val v2240 = v63 . toDS ( ) . repartition ( $ "n1142" )
+L72 v2240 . write . format ( "delta" ) . saveAsTable ( v169 )
+L74 val Seq ( v1879 , v8943 ) = v8944
+L75 spark . read . format ( "delta" ) . table ( v169 ) . collect ( )
+L76 v718 ( spark . read . format ( "delta" ) . table ( v169 ) . limit ( INT ) , v63 . toDF ( ) )
+L79 assert ( v1879 . size ( "n683" ) . m616 === v8943 . size ( "n683" ) . m616 )
+L82 assert ( v1879 . size ( "n3581" ) . m616 === v8943 . size ( "n3581" ) . m616 )
+L90 val v2240 = Seq ( 1 , 1 , INT , INT , INT , INT ) . toDS ( ) . repartition ( $ "n1142" )
+L91 v2240 . write . format ( "delta" ) . saveAsTable ( v169 )
+L92 val v1262 = spark . read . format ( "delta" ) . table ( v169 ) . limit ( 0 )
+L96 v718 ( v1262 , Seq ( ) )
+L104 val v93 = Seq ( 1 , INT ) . toDS ( ) . coalesce ( 1 )
+L107 v93 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 )
+L110 v93 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 )
+L113 v93 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 )
+L115 val v90~2 = v90 . m49 ( spark , v719 ( v169 ) )
+L117 val v1879 = v90~2 . m64 . m613 ( v1584 = INT , v1576 = Seq . empty )
+L119 assert ( v1879 . m617 . m616 === v1879 . m614 . m616 )
+L127 val v93 = Seq ( 1 , INT ) . toDS ( ) . coalesce ( 1 )
+L130 v93 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 )
+L133 v93 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 )
+L136 v93 . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v169 )
+L138 val v90~2 = v90 . m49 ( spark , v719 ( v169 ) )
+L140 val v1879 = v90~2 . m64 . m613 ( v1584 = INT , v1576 = Seq . empty )
+L142 assert ( v1879 . m617 . m2107 === Some ( INT ) )
+L143 assert ( v1879 . m617 . m616 != v1879 . m614 . m616 )
+L150 val v2240 = Seq ( ( 1 , 1 ) , ( INT , 1 ) , ( INT , 1 ) ) . toDF ( "n1171" , "n1142" ) . as [ ( Int , Int ) ]
+L151 v2240 . write . format ( "delta" ) . partitionBy ( "n1171" ) . saveAsTable ( v169 )
+L153 val Seq ( v1879 ) = v8944
+L154 val v1262 = spark . read . format ( "delta" ) . table ( v169 ) . select ( "n1142" ) . limit ( 1 ) . collect ( )
+L155 assert ( v1262 === Seq ( Row ( 1 ) ) )
+L158 assert ( v1879 . size ( "n3581" ) . m2107 === Some ( 1 ) )
+L164 val v2240 = Seq ( ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) ) . toDF ( "n1171" , "n1142" ) . as [ ( Int , Int ) ]
+L165 v2240 . write . format ( "delta" ) . partitionBy ( "n1171" ) . saveAsTable ( v169 )
+L167 val Seq ( v1879 , v8943 , v8945 ) = v8944
+L168 spark . read . format ( "delta" ) . table ( v169 ) . where ( sql`n1171 > 1` ) . collect ( )
+L169 val v8946 = spark . read . format ( "delta" ) . table ( v169 ) . where ( sql`n1171 > 1` ) . limit ( 1 ) . collect ( )
+L170 assert ( v8946 === Seq ( Row ( INT , INT ) ) || v8946 === Seq ( Row ( INT , INT ) ) )
+L171 val v8947 = spark . read . format ( "delta" ) . table ( v169 ) . where ( sql`n1171 == 1` ) . limit ( INT ) . collect ( )
+L172 assert ( v8947 === Seq ( Row ( 1 , INT ) ) )
+L175 assert ( v1879 . size ( "n683" ) . m616 === v8943 . size ( "n683" ) . m616 )
+L178 assert ( v1879 . size ( "n3581" ) . m616 != v8943 . size ( "n3581" ) . m616 )
+L181 assert ( v1879 . size ( "n3581" ) . m616 . m26 < v1879 . size ( "n683" ) . m616 . m26 )
+L190 val v2240 = Seq ( ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) ) . toDF ( "n1171" , "n1142" ) . as [ ( Int , Int ) ]
+L191 v2240 . write . format ( "delta" ) . partitionBy ( "n1171" ) . saveAsTable ( v169 )
+L193 val Seq ( v1879 ) = v8944
+L194 spark . read . format ( "delta" ) . table ( v169 ) . where ( sql`n1171 > 1` ) . where ( sql`n1142 > INT` ) . limit ( 1 ) . collect ( )
+L200 assert ( v1879 . size ( "n3581" ) . m2107 === Some ( INT ) )
+L228 private val v8948 : Seq [ ( String , Boolean ) ] = Seq ( ( s2256[digits,letters,space] , true ) , ( s2257[digits,letters,space,percent] , true ) , ( s2258[digits,letters,space,percent] , true ) , ( s2259[digits,letters,space] , true ) , ( s2260[digits,letters,space,percent] , true ) , ( s2261[digits,letters,space,quote] , true ) , ( s2262[digits,letters,space,percent] , true ) , ( s2263[digits,letters,space,percent] , false ) )
+L252 spark . read . format ( "delta" ) . table ( v169 ) . where ( v748 ) . limit ( v1584 ) . collect ( )
+L258 spark . range ( INT ) . selectExpr ( sql`int ( n183 % INT ) AS n186` , sql`int ( n183 ) AS n1099` ) . write . format ( "delta" ) . partitionBy ( "n186" ) . saveAsTable ( v169 )
+L262 val v8949 = spark . sql ( sql`DESCRIBE EXTENDED TEMPLATE` ) . collect ( )
+L263 val v8950 = v8949 . m2745 ( _ . getString ( 0 ) == s2264[letters,space] )
+L264 assert ( v8950 >= 0 , sql`DESCRIBE EXTENDED TEMPLATE n3582 NOT n3583 # PARTITION n3584` )
+L266 val v1514 = v8949 . drop ( v8950 + INT ) . m3448 ( v139 => v139 . getString ( 0 ) != null && ! v139 . getString ( 0 ) . m20 ( s2265[] ) ) . map ( _ . getString ( 0 ) )
+L269 assert ( v1514 . contains ( "n186" ) , s2266[letters,space] )
+L277 v8948 . foreach {
+L278 val Seq ( v1881 ) = v8944
+L287 val Seq ( v8951 ) = v8944
+L300 v8948 . foreach {
+L301 val Seq ( v1881 ) = v8944
+L318 val v2240 = Seq ( ( 1 , INT ) , ( INT , INT ) , ( INT , INT ) ) . toDF ( "n1171" , "n1142" ) . as [ ( Int , Int ) ]
+L319 v2240 . write . format ( "delta" ) . partitionBy ( "n1171" ) . saveAsTable ( v169 )
+L321 val Seq ( v8952 , v1881 , v8953 ) = v8944
+L323 spark . read . format ( "delta" ) . table ( v169 ) . where ( sql`n1171 > 1` ) . limit ( 1 ) . collect ( )
+L326 spark . read . format ( "delta" ) . table ( v169 ) . where ( sql`n1171 > 1` ) . limit ( 1 ) . collect ( )
+L327 spark . read . format ( "delta" ) . table ( v169 ) . limit ( INT ) . collect ( )
+L338 ( 1 v101 INT ) . toDF . repartition ( INT ) . write . format ( "delta" ) . saveAsTable ( v169 )
+L339 assert ( spark . read . format ( "delta" ) . table ( v169 ) . limit ( INT ) . collect ( ) . m33 == INT )
+L345 ( 1 v101 INT ) . toDF . repartition ( INT ) . write . format ( "delta" ) . saveAsTable ( v169 )
+L346 val v8647 = spark . read . format ( "delta" ) . table ( v169 )
+L347 val v8648 = spark . read . format ( "delta" ) . table ( v169 )
+L348 val v1549~2 = v8647 . union ( v8648 )
+L351 val Seq ( v8954 , v8955 ) = v8944
+L352 v1549~2 . collect ( )
+L354 val Seq ( v8956 , v8957 ) = v8944
+L355 v1549~2 . limit ( 1 ) . collect ( )
+L378 val v5729~2 = spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = INT ) . withColumn ( "n1142" , col ( "n183" ) )
+L381 v8388 ( v5729~2 , v8389 = true )
+L385 val v5729~2 = v2169 ( ) . toDF
+L396 val v9 = v5729~2 . limit ( v1584 )
+L399 assert ( v9 . count === v1584 )
+L401 val v8958 = v7148 ( v9 )
+L404 assert ( v8958 . m617 . m615 === Some ( v8959 ) )
+L415 assert ( v8958 . m617 . m2107 === v8960 )
+L416 assert ( v8958 . m617 . m3449 === v8961 )

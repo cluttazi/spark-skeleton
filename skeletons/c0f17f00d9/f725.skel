@@ -1,0 +1,21 @@
+language scala
+L26 import org.apache.spark.sql.{OTHER,Row}
+L27 import org.apache.spark.sql.functions.{col,struct}
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.types.StructType
+L48 private def v8153 ( ) : v149 = spark . sessionState . m197 ( )
+L54 val v9 = Seq ( ( 1 , "n186" ) , ( INT , "n1099" ) ) . toDF ( "n183" , "n1104" )
+L56 v2979 . m2221 ( spark = spark , v9 = v9 , v2980 = v2980 , v451 = v8153 ( ) , v2981 = false )
+L73 v718 ( spark . read . parquet ( v2980 . m10 ) , v9 )
+L80 val v9 = Seq ( ( INT , "n184" ) , ( INT , "n84" ) ) . toDF ( "n183" , "n1104" )
+L82 v2979 . m2221 ( spark = spark , v9 = v9 , v2980 = v2980 , v451 = v8153 ( ) , v2981 = true )
+L96 v718 ( spark . read . parquet ( v2980 . m10 ) , v9 )
+L104 val v9 = spark . range ( 0 , INT ) . toDF ( "n1142" ) . withColumn ( "n1198" , struct ( col ( "n1142" ) . as ( "n186" ) , ( col ( "n1142" ) * INT ) . as ( "n1099" ) ) )
+L107 val v8154 = v2979 . m2221 ( spark = spark , v9 = v9 , v2980 = v2980 , v451 = v8153 ( ) , v2981 = false )
+L114 assert ( v8154 . fieldNames === Array ( "n1142" , "n1198" ) )
+L115 assert ( v8154 ( "n1198" ) . m211 . m47 [ StructType ] )
+L116 v718 ( spark . read . parquet ( v2980 . m10 ) , v9 )
+L123 val v451 = v8153 ( )
+L126 v451 . set ( s1185[letters] , v778 [ v8155 ] . m66 )
+L132 val v9 = Seq ( ( 1 , "n186" ) ) . toDF ( "n183" , "n1104" )
+L137 v2979 . m2221 ( spark = spark , v9 = v9 , v2980 = v2980 , v451 = v451 , v2981 = true )

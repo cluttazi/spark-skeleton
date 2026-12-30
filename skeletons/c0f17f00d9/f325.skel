@@ -1,0 +1,12 @@
+language scala
+L19 import org.apache.spark.sql.SparkSession
+L20 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L21 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L32 class v2802 ( v776 : SparkSession ) extends v2373 [ v1883 ]
+L34 private def v2826 ( v2827 : Map [ String , String ] ) : Boolean = new v1742 ( v2827 , v776 . sessionState . conf ) . m1347
+L38 if ( ! v2370 ( v776 ) . m1348 ( ) ) return v1556
+L45 case v112 : v1294~2 if ! v112 . m1349 && v2826 ( v112 . m1350 ) =>
+L48 if ! v2828 . m1349 && v2826 ( v2828 . m1350 ) =>
+L51 if ! v2828 . m1349 && v2826 ( v2828 . m1350 ) =>
+L55 case v95 : v2829 if ! v95 . m1349 && v2826 ( Map . empty ) =>
+L57 case v2410 : v2830 if ! v2410 . m1349 && v2826 ( Map . empty ) =>

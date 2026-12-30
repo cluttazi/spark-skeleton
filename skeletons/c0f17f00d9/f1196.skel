@@ -1,0 +1,27 @@
+language scala
+L21 import org.apache.spark.sql.delta.star
+L23 import org.apache.spark.sql.Row
+L24 import org.apache.spark.sql.types.star
+L53 v882 ( sql`CREATE TABLE TEMPLATE ( n1075 INT ) USING DELTA | TBLPROPERTIES ( | "delta.columnMapping.mode" = "n1104" , | s3449[letters] = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" | TEMPLATE | )` . m32 )
+L61 v12606 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` , v12607 = v12608 )
+L65 v12606 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` , v12607 = v12608 , v12609 = Some ( v12610 ( v478 , v5135 = true ) ) )
+L80 v882 ( sql`CREATE TABLE `n9` ( n1075 INT ) USING DELTA | TBLPROPERTIES ( | "delta.columnMapping.mode" = "n1104" , | s3449[letters] = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" | TEMPLATE | )` . m32 )
+L88 v882 ( sql`INSERT INTO `n9` VALUES ( INT ) , ( INT ) , ( INT ) , ( INT )` )
+L90 v882 ( sql`UPDATE `n9` SET n1075 = INT WHERE n1075 = INT` )
+L92 v882 ( sql`DELETE FROM `n9` WHERE n1075 = INT` )
+L101 v882 ( sql`CREATE TABLE n1112 ( n1075 INT ) USING DELTA TBLPROPERTIES (` + sql`"delta.columnMapping.mode" = "n1104" )` )
+L103 v882 ( sql`INSERT INTO n1112 VALUES ( 1 ) , ( INT ) , ( INT )` )
+L104 v882 ( sql`CREATE TABLE `n9` | SHALLOW CLONE SOURCE | TBLPROPERTIES ( | s3449[letters] = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" | TEMPLATE | )` . m32 )
+L113 v882 ( sql`INSERT INTO n1112 VALUES ( INT )` )
+L115 v882 ( sql`DELETE FROM `n9`` )
+L116 v882 ( sql`CREATE OR REPLACE TABLE `n9` | SHALLOW CLONE SOURCE | TBLPROPERTIES ( | s3449[letters] = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" , | "delta.enableDeletionVectors" = "false" | )` . m32 )
+L125 v882 ( sql`UPDATE `n9` SET n1075 = INT WHERE n1075 = 1` )
+L127 v882 ( sql`DELETE FROM `n9` WHERE n1075 = INT` )
+L136 v882 ( sql`CREATE TABLE TEMPLATE ( n183 INT , n1083 STRING ) USING DELTA | PARTITIONED BY ( n1083 ) | TBLPROPERTIES ( | "delta.columnMapping.mode" = "n1104" , | s3449[letters] = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" | TEMPLATE | )` . m32 )
+L145 v882 ( sql`INSERT INTO `n9` VALUES ( INT , "n1615" ) , ( INT , "n1616" ) , ( INT , "n1615" )` )
+L155 v882 ( sql`CREATE TABLE TEMPLATE | ( n1075 INT , n1076 STRUCT < n1422 : STRUCT < n1423 : INT , n1424 : STRUCT < n1425 : INT , n1426 : INT > | , n1427 : INT > , n1428 : INT > ) USING DELTA | TBLPROPERTIES ( | "delta.columnMapping.mode" = "n1104" , | s3449[letters] = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" | TEMPLATE | )` . m32 )
+L189 spark . createDataFrame ( spark . sparkContext . parallelize ( v63 ) , v88 ) . write . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v478 )
+L200 v882 ( sql`CREATE TABLE TEMPLATE ( n1075 INT ) USING DELTA | TBLPROPERTIES ( | "delta.columnMapping.mode" = "n1104" , | "n1109~2.n2992" = "true" , | "delta.universalFormat.enabledFormats" = "iceberg" | TEMPLATE | )` . m32 )
+L208 v882 ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` )
+L211 v882 ( sql`ALTER TABLE `n9` UNSET n1487` + sql`( "delta.universalFormat.enabledFormats" )` )
+L217 v882 ( sql`INSERT INTO TEMPLATE VALUES ( INT )` )

@@ -1,0 +1,58 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER
+L24 import org.apache.spark.sql.Row
+L25 import org.apache.spark.sql.OTHER.OTHER
+L26 import org.apache.spark.sql.OTHER.OTHER
+L33 v1117 ( sql`CREATE OR REPLACE TABLE WITH n1110~2 n3750` )
+L37 val ( v5 , v532~2 ) = v90 . m1045 ( spark , v719 ( "n1120" ) )
+L39 val v12103 = v12104 ( v532~2 ) . m26
+L40 v12105 ( v4445 = sql`CREATE OR REPLACE` , v1913 = sql`SELECT * FROM VALUES ( 0 , 0 ) , ( 1 , 1 )` )
+L44 v12106 ( v5 , v12103 , v12107 = INT )
+L46 v12108 ( v5 , v12103 )
+L51 v1117 ( sql`CREATE OR REPLACE TABLE WITH n3383 DELTA TABLE` )
+L57 val ( v5 , v532~2 ) = v90 . m1045 ( spark , v719 ( "n1120" ) )
+L59 val v12103 = v12104 ( v532~2 ) . m26
+L60 v12105 ( v4445 = sql`CREATE OR REPLACE` , v1913 = sql`SELECT * FROM n1112` )
+L62 v12106 ( v5 , v12103 , v12107 = v6677 )
+L64 v12108 ( v5 , v12103 )
+L73 val ( v5 , v532~2 ) = v90 . m1045 ( spark , v719 ( "n1120" ) )
+L75 val v12103 = v12104 ( v532~2 ) . m26
+L76 v12105 ( v4445 = "n1434~2" , v1913 = sql`SELECT * FROM VALUES ( 0 ) , ( 1 )` )
+L78 v12106 ( v5 , v12103 , v12107 = INT )
+L80 v12108 ( v5 , v12103 )
+L89 val v5 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L93 val v12103 = v12104 ( v5 . update ( ) ) . m26
+L94 v12105 ( v4445 = "n1434~2" , v1913 = sql`SELECT * FROM n1112` )
+L96 v12106 ( v5 , v12103 , v12107 = v6677 )
+L98 v12108 ( v5 , v12103 )
+L106 val v5 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L110 val v12103 = v12104 ( v5 . update ( ) ) . m26
+L112 v12105 ( v4445 = "n1434~2" , v1913 = sql`SELECT * FROM n1112` )
+L115 v12106 ( v5 , v12103 , v12107 = v6677 )
+L125 val v5 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L126 v12109 ( v5 )
+L129 v12105 ( v4445 = "n1434~2" , v1913 = sql`SELECT * FROM n1112` , v883 = sql`s14[letters] = "n1184"` : : sql`"delta.minWriterVersion" = TEMPLATE` : : v96 )
+L136 v11706 ( v5 )
+L138 val v9 = spark . read . table ( "n1120" ) . select ( "*" , "n10.n1814" )
+L139 v718 ( v9 , ( 0 v807 INT ) . map ( v95 => Row ( v95 , v95 ) ) )
+L148 val v5 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L149 v12109 ( v5 )
+L152 v12105 ( v4445 = sql`CREATE OR REPLACE` , v1913 = sql`SELECT * FROM VALUES ( 0 ) , ( 1 )` , v883 = sql`TEMPLATE = "true"` : : v96 )
+L158 v11706 ( v5 )
+L160 val v9 = spark . read . table ( "n1120" ) . select ( "*" , "n10.n1814" )
+L161 v718 ( v9 , Seq ( Row ( 0 , 0 ) , Row ( 1 , 1 ) ) )
+L167 v12105 ( v4445 = "n2089~2" , v1913 = sql`SELECT * FROM VALUES ( 0 ) , ( 1 )` , v883 = sql`TEMPLATE = "true"` : : v96 )
+L172 val v5 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L173 v11706 ( v5 )
+L175 val v9 = spark . read . table ( "n1120" ) . select ( "*" , "n10.n1814" )
+L176 v718 ( v9 , Seq ( Row ( 0 , 0 ) , Row ( 1 , 1 ) ) )
+L183 v12105 ( v4445 = "n2089~2" , v1913 = sql`SELECT * FROM VALUES ( 0 ) , ( 1 )` )
+L187 val v5 = v90 . m49 ( spark , v719 ( "n1120" ) )
+L188 v11706 ( v5 )
+L190 val v9 = spark . read . table ( "n1120" ) . select ( "*" , "n10.n1814" )
+L191 v718 ( v9 , Seq ( Row ( 0 , 0 ) , Row ( 1 , 1 ) ) )
+L214 spark . range ( v2063 = 0 , v1229 = INT , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . saveAsTable ( "n1120" )
+L221 spark . range ( v2063 = 0 , v1229 = v6677 , v2279 = 1 , v2284 = 1 ) . write . format ( "delta" ) . saveAsTable ( "n1112" )

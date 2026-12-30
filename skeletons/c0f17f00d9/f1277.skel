@@ -1,0 +1,11 @@
+language scala
+L22 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.write.OTHER
+L26 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER.{OTHER,OTHER}
+L29 import org.apache.spark.sql.SparkSession
+L30 import org.apache.spark.sql.OTHER.catalog.OTHER
+L31 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER,OTHER}
+L32 import org.apache.spark.sql.OTHER.expressions.filter.{OTHER,OTHER,OTHER}
+L58 v12864 . m4091 ( SparkSession . m933 , v121~2 ( ) , v122 ( ) , v2366 . m4092 ( v1004~2 . fieldNames ( ) ) , v1004~2 . m2370 ( ) )

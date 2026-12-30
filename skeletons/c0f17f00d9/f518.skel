@@ -1,0 +1,32 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.schema.OTHER
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.util.OTHER
+L27 import org.apache.spark.sql.{AnalysisException,SparkSession}
+L28 import org.apache.spark.sql.OTHER.catalog.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.OTHER.parquet.{OTHER,OTHER}
+L31 import org.apache.spark.sql.internal.OTHER
+L32 import org.apache.spark.sql.types.StructType
+L33 import org.apache.spark.util.OTHER
+L43 class v6619 ( val spark : SparkSession , val v534 : String , val v446 : Option [ v446~2 ] , val v6654 : Option [ StructType ] ) extends v533 with v565
+L50 if ( v446 . m296 && v6654 . m296 && ! v446 . m26 . m272 . m214 ( v6654 . m26 ) )
+L52 throw v1155 . m2804 ( v446 . m26 . m272 , v6654 . m26 )
+L57 val v777~2 = spark . sessionState . conf
+L59 val v451 = spark . sessionState . m197 ( )
+L65 v451 . m2223 ( v777 . m2805 . m71 , v777~2 . m2806 )
+L66 v451 . m2223 ( v777 . m2807 . m71 , v777~2 . m2808 )
+L67 v451 . m2223 ( v777 . m2809 . m71 , v777~2 . m249 )
+L68 v451 . m2223 ( v777 . m2810 . m71 , v777~2 . m2811 )
+L71 v451 . m2223 ( v777 . m2812 . m71 , v777~2 . m2813 )
+L74 new v3072 ( v451 )
+L78 v6654 . m562 ( v446 . map ( _ . m272 ) ) . m18 ( new StructType ( ) )
+L90 val v6644 = v6637~2 ( spark . sessionState . conf . m2799 )
+L91 if ( spark . sessionState . conf . getConf ( v142 . m2814 ) && v6655 . m2815 ( Seq ( v534 ) , v5597 . m724 , spark . sessionState . conf ) )
+L93 new v6653 ( spark , v534 , v494 , v6644 , v5597 )
+L94 else if ( spark . sessionState . conf . getConf ( v142 . m2816 ) && v446 . m296 )
+L96 new v6647 ( spark , v534 , v446 . m26 , v494 , v6644 , v5597 )
+L99 new v6636 ( spark , v534 , v494 , v6644 , v5597 )

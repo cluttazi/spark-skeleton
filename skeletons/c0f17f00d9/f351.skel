@@ -1,0 +1,5 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.OTHER.expressions.star
+L24 import org.apache.spark.sql.OTHER.expressions.variant.OTHER
+L25 import org.apache.spark.sql.OTHER.expressions.xml.star

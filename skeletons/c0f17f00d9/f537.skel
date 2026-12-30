@@ -1,0 +1,49 @@
+language scala
+L25 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.delta.OTHER.{Metadata,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.OTHER
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER}
+L33 import org.apache.spark.sql.delta.util.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L41 import org.apache.spark.internal.OTHER
+L42 import org.apache.spark.sql.SparkSession
+L43 import org.apache.spark.sql.OTHER.{OTHER=>OTHER}
+L44 import org.apache.spark.sql.OTHER.catalog.OTHER
+L45 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.OTHER.catalog.OTHER
+L47 import org.apache.spark.util.OTHER
+L87 def v6782 ( spark : SparkSession , v445 : Option [ v446~2 ] , v532~2 : v532 ) : Option [ v4354~2 ] =
+L98 v1733 . forPath ( spark . sparkContext , v532~2 . m57 , v451 ) match
+L112 val v6783 = v6784 ( spark , v446 . m304 ) . m18 {
+L120 v4354~2 ( v4353 = v6783 , v613 = v532~2 . m57 , v4544 = v4544 , v451 = v532~2 . m194 . m56 ( ) , v2393~2 = v532~2 . m194 . m60 )
+L136 Some ( v173 . m2837 ( spark , v6785 ) )
+L138 v6783 =>
+L139 return Some ( v4354~2 ( v6783 , v613 = v532~2 . m57 , v4544 = v532~2 . m53 . m1193 , v451 = v532~2 . m194 . m56 ( ) , v2393~2 = v532~2 . m194 . m60 ) )
+L157 def v6784 ( spark : SparkSession , v657~2 : v6786 ) : Option [ v4353~2 ] =
+L161 case spark . sessionState . m1156 . m2838 ( v655 , _ ) =>
+L162 v6787 . m2839 ( v655 . m19 ) . map ( _ . m2837 ( spark , v655 . m19 ) ) . m562 {
+L166 Some ( v6788 . m2837 ( spark , v655 . m19 ) )
+L181 def v6789 ( spark : SparkSession , v657~2 : v6786 ) : Option [ String ] =
+L185 case spark . sessionState . m1156 . m2838 ( v655 , _ ) =>
+L220 def v6790 ( spark : SparkSession , v4083 : Map [ String , String ] , v6791 : Boolean = true ) : Boolean =
+L229 val v6792 = v6791 && v4069 . m1800 ( spark )
+L232 v6793 || v6792
+L239 private def v6794 ( v347 : v6795 [ _ ] , v149~2 : Map [ String , String ] , spark : SparkSession ) : Boolean =
+L243 v149~2 . contains ( v347 . m71 ) || spark . sessionState . conf . contains ( v347 . m226 )
+L257 def v6796 ( spark : SparkSession , v122 : Metadata ) : Metadata =
+L262 ! v6794 ( v347 , v122 . m1193 , spark ) && ! ( v3023 . m1817 ( v122 . m1193 ) && v4115 . m2840 . contains ( v2067 ) ) =>
+L356 def v6797 ( spark : SparkSession , v633 : Boolean , v1913 : Option [ v1883 ] , v5645 : Map [ String , String ] , v446 : v446~2 , v5646 : Option [ v532 ] = None ) : Unit =
+L377 v6798 ( v489 . m1802 ( spark . sessionState . conf , v4083 ) )
+L429 def v6799 ( spark : SparkSession ) : Boolean =
+L430 spark . conf . getOption ( v2900 . m2841 ( v2809 ) ) . contains ( "n1184" )
+L485 v6783 =>
+L486 Map ( "n2404.n2405" -> v6783 . m313 . m66 )
+L650 val v6800 = SparkSession . m933 . sessionState . conf . getConf ( v142 . m2842 )
+L652 if ( v6800 )
+L823 def v6801 ( spark : SparkSession , v6802 : Boolean = false ) : Map [ String , String ] =
+L826 spark . conf . getOption ( v2 . m226 ) . map {
+L846 def v6803 ( spark : SparkSession , v6802 : Boolean = false ) : Map [ String , String ] =
+L849 spark . conf . getOption ( v2 . m226 ) . map {

@@ -1,0 +1,4 @@
+language scala
+L19 import org.apache.spark.sql.types.StructType
+L26 v198 . m72 . m82 . DeltaTable . convertToDelta ( spark , v657~2 , StructType . fromDDL ( v494 . m26 ) )
+L32 v198 . m72 . m82 . DeltaTable . convertToDelta ( spark , v657~2 )

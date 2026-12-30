@@ -1,0 +1,17 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.storage.OTHER
+L23 import org.apache.spark.sql.SparkSession
+L24 import org.apache.spark.sql.OTHER.OTHER
+L25 import org.apache.spark.sql.OTHER.catalog.OTHER
+L26 import org.apache.spark.sql.OTHER.expressions.OTHER
+L27 import org.apache.spark.sql.internal.OTHER
+L28 import org.apache.spark.sql.types.StructType
+L29 import org.apache.spark.OTHER.types.OTHER
+L55 def v3537 ( spark : SparkSession , v90~2 : v90 , v132 : Long , v444 : Long , v445 : Option [ v446~2 ] ) : Seq [ v3538 ] =
+L86 throw v1155 . m1621 ( spark = spark , v3498 = v441 . map ( _ . m65 ) , v132 = v132 , v444 = v444 , v1135 = v532~2 . map ( _ . m65 ) . m18 ( - 1 ) )
+L103 def v3539 ( spark : SparkSession , v441 : Seq [ v3538 ] ) : Seq [ v3540 [ v396~2 ] ] = v3541 ( spark , v441 ) ( _ . m1622 ( ) )
+L112 def v3542 ( spark : SparkSession , v441 : Seq [ v3538 ] ) : Seq [ Seq [ v396~2 ] ] = v3541 ( spark , v441 )
+L122 private [ v691 ] def v3543 ( spark : SparkSession , v441 : Seq [ v3538 ] ) : Seq [ Seq [ v396~2 ] ] = v3541 ( spark , v441 )
+L134 private [ v691 ] def v3541 [ v112~2 ] ( spark : SparkSession , v441 : Seq [ v3538 ] ) ( v100 : v3538 => v112~2 ) : Seq [ v112~2 ] = v3544 . m1623 ( spark , v441 ) ( v100 ) . m2

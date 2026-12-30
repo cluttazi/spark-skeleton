@@ -1,0 +1,9 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER
+L20 import org.apache.spark.sql.delta.OTHER
+L21 import org.apache.spark.sql.delta.OTHER
+L23 import org.apache.spark.sql.Row
+L24 import org.apache.spark.sql.OTHER.OTHER
+L201 sql ( sql`CREATE TABLE TEMPLATE | USING DELTA | TBLPROPERTIES ( s14[letters] = s14[letters] , | s14[letters] = "true" | ) | AS SELECT n183 AS TEMPLATE , n183 + 1 AS TEMPLATE , n183 + INT AS TEMPLATE | FROM n1188~2 ( 0 , TEMPLATE , 1 , TEMPLATE ) |` . m32 )
+L212 sql ( sql`INSERT INTO TEMPLATE SELECT * FROM TEMPLATE LIMIT TEMPLATE` )
+L235 sql ( sql`SELECT * FROM n1824 ( s14[letters] , TEMPLATE TEMPLATE )` ) . collect ( )

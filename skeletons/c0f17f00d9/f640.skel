@@ -1,0 +1,22 @@
+language scala
+L21 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.stats.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.SparkException
+L30 import org.apache.spark.sql.Column
+L31 import org.apache.spark.sql.functions.coalesce
+L32 import org.apache.spark.sql.types.{DataType,StructType,TimestampNTZType,TimestampType}
+L74 def v7797 ( v4945 : Column , v4929 : Column ) : Column = coalesce ( v4945 , v4929 )
+L85 case ( Some ( v4945 ) , Some ( v4929 ) ) =>
+L86 Some ( v7797 ( v4945 , v4929 ) )
+L101 def v7798 ( v1020 : v983 ) : Boolean = v7799 ( v1020 , v7635 ) . m562 ( v7799 ( v1020 , v7638 ) ) . forall ( _ . m508 ( true ) )
+L118 if ( v1020 == null || ! v1020 . m455 || v7799 ( v1020 , v7638 ) . isEmpty ) return
+L126 val v4929 = v7799 ( v1020 , v7638 ) . exists ( _ . m508 ( false ) )
+L127 val v7800 = v7799 ( v1020 , v7635 ) . exists ( ! _ . m508 ( true ) )
+L128 if ( v4929 && v7800 )
+L133 Seq ( v7598 , v7599 ) . foreach ( v4956 => v7799 ( v1020 , v4956 ) . foreach ( v7801 ( v103 , _ , v88 ) ) )
+L151 v7799 ( v523 , v540 . m556 ( v800 ) ) . foreach {
+L170 private [ v523 ] def v7710 ( v1020 : v983 ) : Boolean = v7799 ( v1020 , v7638 ) . m296
+L172 private def v7799 ( v1020 : v983 , v1000 : String ) : Option [ v983 ] = Option ( v1020 . get ( v1000 ) ) . m1439 ( _ . isNull )

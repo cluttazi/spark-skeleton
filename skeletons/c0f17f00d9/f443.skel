@@ -1,0 +1,90 @@
+language scala
+L34 import org.apache.spark.sql.delta.star
+L35 import org.apache.spark.sql.delta.OTHER.star
+L36 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L37 import org.apache.spark.sql.delta.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L39 import org.apache.spark.sql.delta.OTHER.OTHER
+L40 import org.apache.spark.sql.delta.stats.{OTHER,OTHER}
+L41 import org.apache.spark.sql.delta.stats.OTHER.{OTHER,OTHER}
+L42 import org.apache.spark.sql.delta.util.{OTHER,OTHER,OTHER,OTHER=>OTHER}
+L43 import org.apache.spark.sql.delta.util.OTHER
+L44 import org.apache.spark.sql.delta.util.OTHER
+L57 import org.apache.spark.sql.delta.OTHER.OTHER.{
+L64 import org.apache.spark.internal.OTHER
+L65 import org.apache.spark.paths.OTHER
+L66 import org.apache.spark.sql.{Column,Encoder,SparkSession}
+L67 import org.apache.spark.sql.OTHER.OTHER
+L68 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L69 import org.apache.spark.sql.OTHER.expressions.OTHER
+L70 import org.apache.spark.sql.internal.OTHER
+L71 import org.apache.spark.sql.types.{DataType,StructField,StructType}
+L72 import org.apache.spark.util.OTHER
+L374 def v4729 ( spark : SparkSession , v3152 : Option [ v122~2 ] ) : v121 =
+L377 val v2 = spark . sessionState . conf
+L378 val v4730 = v489 . m2041 ( v4543 = v2 , v4544 = v3152 . map ( _ . m1193 ) . m18 ( Map . m1908~2 ) )
+L381 val v4731 = if ( v4730 )
+L384 Map ( v4732 -> v2 . getConf ( v142 . m2084 ) . m10 , v4733 -> v2 . getConf ( v142 . m2085 ) . m10 )
+L390 val v4734 = v489 . m1802 ( v4543 = spark . sessionState . conf , v4544 = Map . m1908~2 , v4545 = Some ( v4730 ) ) . filter {
+L399 v122 = v122 . copy ( v149~2 = v4731 ++ v4734 ++ v122 . m1193 )
+L402 val ( v1572 , v1573 , v4735 ) = v4736 ( spark , v122 )
+L411 v121 ( v1572 , v1573 ) . m2086 ( v4735 ) . m2087
+L435 def v4737 ( spark : SparkSession , v122 : v122~2 , v121~2 : v121 ) : Set [ v886~2 ] =
+L446 if v100 . m2088 ( v121~2 , v122 , spark ) => v100
+L468 def v4736 ( spark : SparkSession , v122 : v122~2 ) : ( Int , Int , Set [ v886~2 ] ) =
+L477 val v4738 = v4737 ( spark , v122 , v121 ( ) . m2086 ( v4739 ) )
+L480 val v4740 = v4739 ++ v4738
+L484 val ( v4741 , v4742 ) = v4743 ( v4544 )
+L504 val v4744 = v121 ( v4745 , v4746 ) . m2086 ( v4740 ++ v4747 ) . m2089
+L509 ( v4744 . m419 , v4744 . m420 , v4744 . m2090 )
+L526 def v4748 ( spark : SparkSession , v122 : v122~2 , v2083 : v121 ) : ( Int , Int , Set [ v886~2 ] ) =
+L530 val v4735 = v4737 ( spark , v122 , v2083 )
+L532 v4735 . foreach {
+L537 ( v1572 , v1573 , v4735 )
+L549 def v4749 ( v2 : Map [ String , String ] ) : Option [ Int ] =
+L550 v2 . get ( v4732 ) . map ( v4750 ( v4732 , _ ) )
+L553 def v4751 ( v2 : Map [ String , String ] ) : Option [ Int ] =
+L554 v2 . get ( v4733 ) . map ( v4750 ( v4733 , _ ) )
+L557 def v4743 ( v2 : Map [ String , String ] ) : ( Option [ Int ] , Option [ Int ] ) =
+L558 ( v4749 ( v2 ) , v4751 ( v2 ) )
+L600 def v4752 ( spark : SparkSession , v122 : v122~2 , v2083 : v121 ) : Option [ v121 ] =
+L605 val v4753 = v121 ( v4745 , v4746 ) . m2086 ( v4737 ( spark , v122 , v2083 ) ) . m2089
+L610 if ( ! v4753 . m1641 ( v2083 ) )
+L614 v4754 ( v2083 . m2090 , v4753 . m2090 )
+L617 Some ( v4753 . merge ( v2083 ) )
+L654 def v4755 ( spark : SparkSession , v122 : v122~2 , v532~2 : v532 ) : Unit =
+L696 private [ v691 ] def v4756 ( spark : SparkSession , v121~2 : v121 , v92 : String , v4651 : v4659 ) : Unit =
+L701 v4757 ( spark , v121~2 , "n1594" , v92 , v4651 )
+L713 private [ v691 ] def v4757 ( spark : SparkSession , v4758 : v121 , v4759 : String , v92 : String , v4651 : v4659 ) : Unit =
+L719 val v4760 = if ( spark . conf . get ( v142 . m2091 ) )
+L726 val v4761 = v396~2 . m2092 ( v4762 = v4760 )
+L744 val v4763 = v4764 ( v4761 )
+L746 if ( v4765 . m601 ( v4763 ) && v4766 . contains ( v4767 ) )
+L753 val v4768 = v4765 . diff ( v4763 )
+L766 v447 ( v4651 , v652 , v63 = Map ( "n2192" -> v4766 . m1452 , v4769 -> v4767 , "n2193" -> v4763 . m5 ( "," ) , "n2194" -> v4768 . m5 ( "," ) ) )
+L782 throw v4770 ( v92 , v4768 )
+L880 private [ v691 ] def v4771 ( spark : SparkSession , v494 : StructType , v4135 : Boolean , v90~2 : v90 , v4772 : String , v638 : => Map [ String , Any ] ) : Map [ String , v251 ] =
+L887 val v1505 = spark . sessionState . conf . m1207
+L890 val v4773 = v396~2 . m1852 ( v252 , v494 , v1505 , v4135 && v494 . m23 , v4140 = true )
+L898 val v4774 = v4773 . map {
+L899 case ( v35 , v36 ) => ( v35 , v4775 . m2093 ( v36 , Some ( v1505 ) , v4776 = true ) )
+L904 if ( v4774 != v252 )
+L912 v4773
+L916 v396~2 . m2094 ( v90~2 , v652 = v4772 + s1491[letters] + v3024 , v63 = v638 ++ Map ( "n2195" -> v14 . m373 , "n2116" -> v1505 ) )
+L924 if ( spark . conf . get ( v142 . m1856 ) )
+L965 def v698 ( v122 : v122~2 , v121~2 : v121 , spark : SparkSession ) : Boolean = v3023 . m2011 ( v121~2 , v4131 = true ) || spark . conf . get ( v142 . m2095 )
+L978 def v698 ( v532~2 : v693 , spark : SparkSession ) : Boolean = v698 ( v532~2 . m53 , v532~2 . m360 , spark )
+L1032 Some ( v1020 . get ( v4777 . m2096 ) ) . m1439 ( _ . isNull ) . map ( _ . m516 ( ) ) . map ( _ - v4778 )
+L1035 def v4779 ( v1000 : String ) : Option [ Boolean ] = Option ( v1020 . get ( v1000 ) ) . m1439 ( _ . isNull ) . map ( _ . m508 ( ) )
+L1038 v4780 ( v4781 , v4779 ( v4777 . m2097 ) , v4779 ( v4777 . m2098 ) )
+L1297 def v4771 ( spark : SparkSession , v4782 : v85 ) : Map [ String , v251 ] =
+L1300 v4771 ( spark , v4782 . m53 . m1851 , v4135 = spark . conf . get ( v142 . m2099 ) , v90~2 = v4782 . m194 , v4772 = "n1109~2.n2196" , v638 = Map ( "n2113" -> v4782 . m64 . m53 , "n2114" -> v4782 . m53 , "n1970" -> v4782 . m1954 , "n2115" -> v4782 . m64 . m65 ) )
+L1321 def v4771 ( spark : SparkSession , v494 : StructType , v532~2 : v532 ) : Map [ String , v251 ] =
+L1325 v4771 ( spark , v494 , v4135 = spark . conf . get ( v142 . m2099 ) , v90~2 = v532~2 . m194 , v4772 = "n1109~2.n2196" , v638 = Map ( "n2113" -> v532~2 . m53 , "n2114" -> null , "n1970" -> null , "n2115" -> v532~2 . m65 ) )
+L1518 implicit def v4783 : Encoder [ v4784 ] = v4785 . m26
+L1913 private [ v691 ] def v4786 ( v922 : Boolean , v122 : v122~2 , v121~2 : v121 , spark : SparkSession ) : Option [ Boolean ] =
+L1918 if ( v3023 . m1846 ( v122 , v121~2 , v4131 = true ) || spark . conf . get ( v142 . m2100 ) )
+L1926 private [ v691 ] def v4786 ( v86 : v1007~2 [ v396~2 ] , v122 : v122~2 , v121~2 : v121 , spark : SparkSession ) : Option [ Boolean ] =
+L1931 v4786 ( v4787 ( v86 ) , v122 , v121~2 , spark )
+L2516 implicit def v4783 : Encoder [ v116 ] = org . apache . spark . sql . m72 . implicits . m2101
+L2519 implicit def v4788 : Encoder [ v94 ] = org . apache . spark . sql . m72 . implicits . m2102

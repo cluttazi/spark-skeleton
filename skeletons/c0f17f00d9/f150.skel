@@ -1,0 +1,5 @@
+language scala
+L39 import org.apache.spark.sql.delta.OTHER.OTHER
+L134 protected def v1253 ( v91~2 : String ) : Unit = spark . range ( INT ) . write . format ( "delta" ) . mode ( "append" ) . save ( v91~2 )
+L147 spark . sql ( sql`CREATE TABLE delta . `n9` USING DELTA AS` + sql`SELECT 0 AS n183` )
+L150 v1253 ( v91~2 )

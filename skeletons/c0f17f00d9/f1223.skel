@@ -1,0 +1,18 @@
+language java
+L19 import org.apache.spark.sql.functions.col
+L22 import io.delta.tables.DeltaTable
+L25 import org.apache.spark.sql.Dataset
+L26 import org.apache.spark.sql.Row
+L27 import org.apache.spark.sql.RowFactory
+L28 import org.apache.spark.sql.types.DataTypes
+L29 import org.apache.spark.sql.types.StructType
+L43 v3444 ( "n5123" , s3621[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 ) , ( INT ) , ( INT )` , v169 ) ; v12631 ( v2221 ( v169 ) . toDF ( ) . orderBy ( "n183" ) . collectAsList ( ) ) . m4017 ( v11 -> v11 . getInt ( 0 ) ) . m3997 ( 1 , INT , INT ) ; } )
+L57 v3444 ( "n5124" , s5081[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 , "n5049" ) , ( INT , "n5049" ) , ( INT , "n5125" )` , v169 ) ; v2221 ( v169 ) . updateExpr ( sql`n183 = 1` , Map . m91 ( "n1916" , s5108[letters,quote] ) ) ; v3951 ( v169 , List . m91 ( v139 ( s663[digits] , "n5052" ) , v139 ( s786[digits] , "n5049" ) , v139 ( s950[digits] , "n5125" ) ) ) ; } )
+L70 v3444 ( "n5126" , s5087[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 , TRUE ) , ( INT , FALSE ) , ( INT , TRUE )` , v169 ) ; v2221 ( v169 ) . delete ( col ( "n4974" ) . equalTo ( false ) ) ; v3951 ( v169 , List . m91 ( v139 ( s663[digits] , "true" ) , v139 ( s950[digits] , "true" ) ) ) ; } )
+L83 v3444 ( "n5127" , s4473[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 , "n5060" ) , ( INT , "n5061" )` , v169 ) ; Dataset < Row > v166 = spark ( ) . createDataFrame ( List . m91 ( RowFactory . create ( INT , "n5064" ) , RowFactory . create ( INT , "n3566" ) ) , new StructType ( ) . add ( "n183" , DataTypes . IntegerType ) . add ( "n1142" , DataTypes . StringType ) ) ; v2221 ( v169 ) . as ( "n1120" ) . merge ( v166 . as ( "n1112" ) , sql`n1120 . n183 = n1112 . n183` ) . whenMatched ( ) . updateExpr ( Map . m91 ( "n1142" , "n1112.n1142" ) ) . whenNotMatched ( ) . insertExpr ( Map . m91 ( "n183" , "n1112.n183" , "n1142" , "n1112.n1142" ) ) . execute ( ) ; v3951 ( v169 , List . m91 ( v139 ( s663[digits] , "n5060" ) , v139 ( s786[digits] , "n5064" ) , v139 ( s950[digits] , "n3566" ) ) ) ; } )
+L110 v3444 ( "n5128" , s3621[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 )` , v169 ) ; sql ( sql`INSERT INTO % n18 VALUES ( INT )` , v169 ) ; v12631 ( v2221 ( v169 ) . history ( ) . collectAsList ( ) ) . m4010 ( INT ) ; } )
+L124 v3444 ( "n5129" , s5080[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 , "n186~2" ) , ( INT , "n1099~2" ) , ( INT , "n186~2" )` , v169 ) ; v12631 ( v2221 ( v169 ) . optimize ( ) . executeCompaction ( ) . collectAsList ( ) ) . m4004 ( ) ; v12631 ( v2221 ( v169 ) . optimize ( ) . executeZOrderBy ( "n1334" ) . collectAsList ( ) ) . m4004 ( ) ; } )
+L139 v3444 ( "n5130" , s3621[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 ) , ( INT ) , ( INT )` , v169 ) ; long v2375 = v3519 ( v169 ) ; sql ( sql`INSERT INTO % n18 VALUES ( INT ) , ( INT )` , v169 ) ; v2221 ( v169 ) . restoreToVersion ( v2375 ) ; v3951 ( v169 , List . m91 ( v139 ( s663[digits] ) , v139 ( s786[digits] ) , v139 ( s950[digits] ) ) ) ; } )
+L154 v3444 ( "n5131" , s3621[letters,space] , v2625 , v169 -> { sql ( sql`INSERT INTO % n18 VALUES ( 1 ) , ( INT ) , ( INT )` , v169 ) ; String v135 = v11771 ( v169 ) ; sql ( sql`INSERT INTO % n18 VALUES ( INT ) , ( INT )` , v169 ) ; v2221 ( v169 ) . restoreToTimestamp ( v135 ) ; v3951 ( v169 , List . m91 ( v139 ( s663[digits] ) , v139 ( s786[digits] ) , v139 ( s950[digits] ) ) ) ; } )
+L167 private DeltaTable v2221 ( String v169 )
+L168 return DeltaTable . forName ( spark ( ) , v169 )

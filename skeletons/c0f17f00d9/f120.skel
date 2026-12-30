@@ -1,0 +1,2 @@
+language java
+L295 return new v967 ( v88 ) . m154 ( ) . m561 ( v14 -> { int v1133 = v1138 ( v14 . getField ( ) ) ? v1139 ( v14 . getField ( ) ) : 0 ; int v1140 = v1141 ( v14 . getField ( ) ) ? v1142 ( v14 . getField ( ) ) : 0 ; return v1143 . max ( v1133 , v1140 ) ; } ) . max ( ) . m562 ( 0 )

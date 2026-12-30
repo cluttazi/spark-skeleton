@@ -1,0 +1,9 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.SparkEnv
+L30 import org.apache.spark.internal.OTHER
+L31 import org.apache.spark.sql.SparkSession
+L32 import org.apache.spark.util.OTHER
+L59 SparkSession . m348 . map ( _ . sessionState . m197 ( ) ) . m18 ( v451 )

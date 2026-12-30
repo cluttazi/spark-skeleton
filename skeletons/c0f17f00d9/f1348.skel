@@ -1,0 +1,53 @@
+language java
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.OTHER.read.OTHER
+L39 import org.apache.spark.sql.delta.OTHER
+L40 import org.apache.spark.sql.delta.OTHER
+L41 import org.apache.spark.sql.delta.OTHER.OTHER
+L42 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L43 import org.apache.spark.sql.delta.OTHER.OTHER
+L44 import org.apache.spark.sql.delta.OTHER.read.OTHER
+L45 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.internal.OTHER
+L47 import org.apache.spark.sql.OTHER.OTHER
+L48 import org.apache.spark.sql.types.DataTypes
+L49 import org.apache.spark.sql.types.Decimal
+L50 import org.apache.spark.sql.types.StructField
+L51 import org.apache.spark.sql.types.StructType
+L52 import org.apache.spark.OTHER.types.OTHER
+L221 scala . Option < String > v2394 = spark . conf ( ) . getOption ( v13456 )
+L224 spark . conf ( ) . set ( v13456 , v6627 )
+L243 spark . conf ( ) . set ( v13456 , v2394 . get ( ) )
+L245 spark . conf ( ) . unset ( v13456 )
+L497 long v51 = v4775 . m4238 ( spark , v6549 , v1325 , v777~2 )
+L502 v332 ( v13457 / v13458 , v51 )
+L514 long v9959 = v4775 . m4238 ( spark , 0 , 0 , v777~2 )
+L515 v332 ( v13459 , v9959 )
+L518 long v9964 = v4775 . m4238 ( spark , INT * v13460 , 1 , v777~2 )
+L519 v332 ( v13461 , v9964 )
+L522 long v9965 = v4775 . m4238 ( spark , INT , 1 , v777~2 )
+L524 v332 ( v9967 , v9965 )
+L527 long v9968 = v4775 . m4238 ( spark , 1 * v13460 , INT , v777~2 )
+L528 v332 ( v13461 , v9968 )
+L542 long v51 = v4775 . m4238 ( spark , v6549 , v1325 , v777~2 )
+L545 v1105 ( v51 > 0 )
+L546 v1105 ( v51 >= v777~2 . m4239 ( ) )
+L547 v1105 ( v51 <= v777~2 . m4240 ( ) )
+L549 v1105 ( v51 <= v13457 )
+L581 spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 LONG , n1083 LONG , n1252 INT ) USING DELTA` + sql`PARTITIONED BY ( n1083 )` , v92 ) )
+L598 StructType v51 = v608 . m4185 ( v608 . m4241 ( ( ( v1220~2 ) v532~2 ) . m451 ( ) ) , v12831 , v494 )
+L603 v2458 ( new String [ ] { "n183" , "n1083" , "n1252" } , v51 . fieldNames ( ) )
+L609 spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 LONG , n1252 INT , n1083 LONG ) USING DELTA` + sql`PARTITIONED BY ( n1083 )` , v92 ) )
+L626 StructType v51 = v608 . m4185 ( v608 . m4241 ( ( ( v1220~2 ) v532~2 ) . m451 ( ) ) , v12831 , v494 )
+L631 v2458 ( new String [ ] { "n183" , "n1252" , "n1083" } , v51 . fieldNames ( ) )
+L637 spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 LONG , n1252 INT ) USING DELTA` , v92 ) )
+L648 StructType v51 = v608 . m4185 ( v608 . m4241 ( ( ( v1220~2 ) v532~2 ) . m451 ( ) ) , v12831 , v13462 )
+L654 v13065 ( v12831 , v51 )
+L660 spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n183 LONG , n1083 LONG , n1252 INT ) USING DELTA` + sql`PARTITIONED BY ( n1083 )` , v92 ) )
+L688 StructType v51 = v608 . m4185 ( v608 . m4241 ( ( ( v1220~2 ) v532~2 ) . m451 ( ) ) , v12831 , v494 )
+L693 v2458 ( new String [ ] { "n183" , "n1083" , "n1252" , "n10" } , v51 . fieldNames ( ) )
+L700 spark . sql ( String . format ( sql`CREATE TABLE delta . `n1114` ( n186 LONG , n1615 STRING , n1099 INT , n1616 STRING , n127 DOUBLE ) USING DELTA` + sql`PARTITIONED BY ( n1616 , n1615 )` , v92 ) )
+L721 StructType v51 = v608 . m4185 ( v608 . m4241 ( ( ( v1220~2 ) v532~2 ) . m451 ( ) ) , v12831 , v494 )
+L726 v2458 ( new String [ ] { "n186" , "n1615" , "n1099" , "n1616" , "n127" } , v51 . fieldNames ( ) )
+L733 spark . range ( INT ) . selectExpr ( sql`n183` , sql`cast ( n183 % INT AS STRING ) AS n1083` ) . write ( ) . format ( "delta" ) . partitionBy ( "n1083" ) . save ( v92 )
+L741 spark . range ( INT ) . write ( ) . format ( "delta" ) . save ( v92 )

@@ -1,0 +1,132 @@
+language scala
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.clustering.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.star
+L26 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER,OTHER}
+L28 import org.apache.spark.sql.delta.OTHER.optimize.star
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.OTHER.OTHER
+L31 import org.apache.spark.sql.delta.schema.{OTHER,OTHER}
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L35 import org.apache.spark.SparkContext
+L36 import org.apache.spark.SparkContext.OTHER
+L37 import org.apache.spark.internal.OTHER
+L38 import org.apache.spark.sql.{AnalysisException,Encoders,Row,SparkSession}
+L39 import org.apache.spark.sql.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.OTHER.{OTHER,OTHER}
+L41 import org.apache.spark.sql.OTHER.expressions.{OTHER,OTHER,OTHER}
+L42 import org.apache.spark.sql.OTHER.OTHER.OTHER.{OTHER,OTHER}
+L43 import org.apache.spark.sql.OTHER.command.OTHER
+L44 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L45 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.types.star
+L47 import org.apache.spark.util.{OTHER,OTHER}
+L48 import org.apache.spark.sql.OTHER.catalog.OTHER
+L66 def v6026 ( spark : SparkSession , v532~2 : v532 , v6027 : Seq [ v2873 ] ) : Unit =
+L75 val v9 = spark . createDataFrame ( new java . m188 . m255 [ Row ] ( ) , v765 )
+L76 val v6028 = spark . sessionState . conf . getConf ( v142 . m2564 )
+L83 if ( v6028 )
+L91 val v6029 = spark . sessionState . conf . m376
+L92 if ( v2260 . find ( v6029 ( _ , v946 ) ) . m23 )
+L95 if ( v9 . queryExecution . m367 . resolve ( v6030 . m1536 , v6029 ) . isEmpty )
+L98 val v3570 = v9 . queryExecution . m367 . resolve ( v6030 . m1536 , v6029 ) . m26
+L100 if ( v3958 . m2565 ( v3570 . m211 ) )
+L101 throw v1155 . m2566 ( s1593[letters] , v6031 ( v946 , v3570 . m211 ) )
+L107 if ( v6028 && v6032 . m23 )
+L108 throw v1155 . m2567 ( v6032 . m2 , spark )
+L157 override def v1526 ( v345 : SparkSession ) : Seq [ Row ] =
+L189 val v5898 = v5896 ( v345 , v748 )
+L190 v5897 ( v345 , v2260 , v5898 )
+L194 v5898
+L197 v6026 ( v345 , v532~2 , v2196 )
+L200 new v6033 ( v345 , v532~2 , v165 . m1212 , v5541 , v6034 , v6035 = false , v6036 ) . optimize ( )
+L225 case class v2893 ( v4407 : Option [ v6037 ] = None , v4157 : Option [ Long ] = None , v6038 : Option [ Long ] = None , v6039 : Option [ Double ] = None , v6040 : Boolean = false )
+L232 v119 ( v4157 . contains ( 0 ) && v6039 . contains ( 0 ) , s1594[digits,letters,space] )
+L263 class v6033 ( v345 : SparkSession , v532~2 : v532 , v446 : Option [ v446~2 ] , v6041 : Seq [ v855 ] , v6034 : Seq [ String ] , v6035 : Boolean , v6036 : v2893 )
+L279 private val v6042 = v6043 ( v345 , v532~2 , v6036 , v6034 )
+L287 private val v6044 = v6042 . m47 [ v6045 ] || v6042 . m47 [ v6046 ]
+L305 val v4157 = v6036 . m2568 . m18 ( v345 . sessionState . conf . getConf ( v142 . m2569 ) )
+L307 val v6038 = v6036 . m2570 . m18 ( v345 . sessionState . conf . getConf ( v142 . m2571 ) )
+L309 val v6039 = v6036 . m2572 . m18 ( v345 . sessionState . conf . getConf ( v142 . m2573 ) )
+L311 val v1511 = v345 . sessionState . conf . getConf ( v142 . m2574 )
+L317 val v6047 = v6036 . m2575 match
+L319 v6048 . m2576 ( v345 , v532~2 , v5733 )
+L321 v6049 ( v4157 , v6039 , v5733 )
+L325 val v6050 = v6047 . groupBy ( _ . m2577 ( v345 , v532~2 . m53 . m1851 , v532~2 ) ) . map {
+L333 val v6051 = v6052 ( v6050 )
+L335 val v6053 = v1511 match
+L337 val v4380 = v6054 . m2578 [ v6055 , v6055 ] ( v6051 , v6055~2 => v6055~2 . m615 . map ( _ . m33 ) . m27 , v6055~2 => v6055~2 , v1250 )
+L342 v4380 . map ( v285 => v6056 ( v285~2 ( v285 ) , v6038 ) )
+L344 Seq ( v6056 ( v285~2 ( v6051 ) , v6038 ) )
+L347 val v6057 = v6053 . map ( _ . m3 ) . m414
+L348 val v5856 = v6053 . map ( _ . m4 ) . m414
+L349 val v6058 = v6053 . map ( _ . m2579 ) . m414
+L352 v6059 . m2580 . merge ( v6057 )
+L353 v6059 . m2581 . merge ( v5856 )
+L354 v6059 . m2582 = v6051 . map ( v6060 => v6060 . m114 ) . distinct . m33
+L355 v6059 . m2583 = v6051 . m33
+L356 v6059 . m2584 = v6053 . m33
+L358 v6059 . m918 = v6059 . m919 - v5856 . m33
+L359 v6059 . m2585 = v345 . sparkContext . defaultParallelism
+L365 if ( v6058 . m33 > 0 )
+L366 v6059 . m2586 = Some ( v6061 ( v4055 = v6058 . m33 , v6062 = v6058 . map ( _ . m434 ) . m27 ) )
+L371 v6042 . m2587 ( v6059 , v5856 , v6051 )
+L381 private def v6049 ( v4157 : Long , v6039 : Double , v25~2 : Seq [ v94 ] ) : Seq [ v94 ] =
+L385 if ( v6044 ) return v25~2
+L391 ( v93 . m433 != null && v93 . m2496 . isEmpty ) || v93 . m2588 . m18 ( 0 ) > v6039
+L396 v25~2 . filter ( v94~2 => v94~2 . m33 < v4157 || v6063 ( v94~2 ) )
+L408 private def v6052 ( v6050 : Seq [ ( Map [ String , String ] , Seq [ v94 ] ) ] )
+L411 val v6064 = v6042 . m2589
+L412 v6050 . flatMap {
+L419 val v6065 = v6042 . m2590 ( v25~2 )
+L420 v6065 . foreach {
+L429 if ( v93 . m33 + v6066 > v6064 )
+L445 v6055~2 . m33 > 1 || v6055~2 . m33 == 1 && v6036 . m2575 . m23 || v6044
+L452 private def v6056 ( v285 : v285~2 , v6038 : Long ) : ( Seq [ v94 ] , Seq [ v577~2 ] , Seq [ v301 ] ) =
+L458 val v6047 = v285 . m2591 . flatMap ( _ . m615 )
+L460 v84 . m2592 ( v6047 )
+L463 val v6067 = v345 . sessionState . conf . getConf ( v142 . m2593 )
+L465 val v4713 = v4657 . m2594 ( v285 . m2591 , "n2336" , v6067 )
+L466 v6068 ( v84 , v6069 . m114 , v6069 . m615 , v6038 )
+L470 val v6057 = v4713 . collect {
+L471 val v5856 = v4713 . collect {
+L472 val v6058 = v6047 . filter ( _ . m433 != null ) . map ( _ . m433 ) . m2
+L473 if ( v6057 . m33 > 0 )
+L474 val v1688 = v5823 ( v345 . sparkContext , v6057 , v5856 , v6058 )
+L475 v6070 ( v84 , v5630 ( ) , v4713 , v1688 )
+L479 val v4843 = v699 . m349 ( v532~2 , v345 )
+L480 val v6071 = v6047 . map ( v100 => v100 . m2132 ( v532~2 . m223 , v4843 ) ) . m156
+L488 val v6072 = v6073 . m64 . m613 ( v6041 ) . m615 . map ( v100 => v100 . m2132 ( v6073 . m64 . m223 , v4843 ) ) . m156
+L497 if ( v6071 . m601 ( v6072 ) && v494 == v6074 )
+L499 v6073 . m2592 ( v6047 )
+L503 val v6075 = v6071 - - v6072
+L511 ( v6057 , v5856 , v6058 )
+L522 private def v6068 ( v84 : v85 , v402 : Map [ String , String ] , v6055~2 : Seq [ v94 ] , v6038 : Long ) : Seq [ v699 ] =
+L529 var v1212 = v84 . m194 . createDataFrame ( v84 . m64 , v6055~2 , v3683 = Some ( "n1486~3" ) )
+L530 v1212 = v3261 . m2521 ( v1212 , v84 . m64 )
+L531 val v6076 = if ( v6044 )
+L533 val v6077 = v1143 . max ( 1 , v2122 / v6038 ) . m35
+L534 v6078 . m2595 ( v1212 , v6077 , v1571 , v6042 . m2596 )
+L540 val v6079 = v345 . sessionState . conf . getConf ( v142 . m2597 )
+L542 if ( v6079 )
+L543 v1212 . repartition ( v2284 = 1 )
+L545 v1212 . coalesce ( v2284 = 1 )
+L553 v345 . sparkContext . setJobGroup ( v345 . sparkContext . getLocalProperty ( v6080 ) , v1634 )
+L557 val v6081 = v6042 . m2598
+L558 val v318 = v84 . m2557 ( v6076 , None , v6082 = true , v96 ) . collect {
+L559 case v112 : v94 => v6042 . m2599 ( v112 , v6081 )
+L566 val v4713 = v318 ++ v6083
+L567 v4713
+L578 private def v6070 ( v84 : v85 , v6084 : v940~2 , v86 : Seq [ v396~2 ] , v1688 : Map [ String , v5580 ] ) ( v100 : v85 => Boolean ) : Unit =
+L584 v84 . m2524 ( v345 , v1688 )
+L595 v6070 ( v6073 , v6084 , v86 , v1688 ) ( v100 )
+L618 private def v5823 ( v3623 : SparkContext , v6057 : Seq [ v94 ] , v5856 : Seq [ v577~2 ] , v6058 : Seq [ v301 ] ) : Map [ String , v5580 ] =
+L625 val v5320 = v5640 ( v3623 , v1634 )
+L626 v5320 . set ( v141 )
+L627 v5320
+L644 val ( v6085 , v6086 ) = v6058 . map ( v312 => ( v312 . m434 , v312 . m251 . m317 ) ) . m2600 ( ( v6087 , v6088 ) => ( v6087 . m3 + v6088 . m3 , v6087 . m4 + v6088 . m4 ) ) . m18 ( ( 0 , 0 ) )
+L649 val v6089 : Map [ String , v5580 ] = Map ( "n2292" -> v6090 ( s1595[letters,space] , v6058 . m33 ) , "n2337" -> v6090 ( s1596[letters,space] , v6085 ) , "n2338" -> v6090 ( s1597[letters,space] , v6086 ) )
+L663 val v6091 = v6092 . create ( v6057 . map ( _ . m33 ) . m34 )
+L664 Map [ String , v5580 ] ( "n2339" -> v6090 ( s1598[letters,space] , v6091 . m26 . m1789 ) , "n2340" -> v6090 ( s1599[digits,letters,space] , v6091 . m26 . m2601 ) , "n2341" -> v6090 ( s1600[digits,letters,space] , v6091 . m26 . m2602 ) , "n2342" -> v6090 ( s1601[digits,letters,space] , v6091 . m26 . m2603 ) , "n2343" -> v6090 ( s1602[letters,space] , v6091 . m26 . m1452 ) , "n2275" -> v6090 ( s1603[letters,space] , v6057 . m33 ) , "n2262" -> v6090 ( s1604[letters,space] , v5856 . m33 ) , "n2285" -> v6090 ( s1605[letters,space] , v2122 ( v6057 ) ) , "n2256" -> v6090 ( s1606[letters,space] , v2122 ( v5856 ) ) ) ++ v6089

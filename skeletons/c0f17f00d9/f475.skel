@@ -1,0 +1,27 @@
+language scala
+L23 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L27 import org.apache.spark.sql.{SaveMode,SparkSession}
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L30 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L31 import org.apache.spark.sql.OTHER.util.OTHER
+L32 import org.apache.spark.sql.OTHER.catalog.OTHER
+L33 import org.apache.spark.sql.types.StructType
+L79 protected def v5643 ( v345 : SparkSession ) : v446~2 =
+L94 val v3405 = v345 . sessionState . catalog . m1589 ( v165 . m304 )
+L95 v165 . copy ( v912 = v165 . m73 . copy ( v2628 = Some ( v3405 ) ) )
+L108 protected def v5658 ( spark : SparkSession , v165 : v446~2 , v532~2 : v532 , v1913 : Option [ v1883 ] , v5659 : Boolean , v5426 : Option [ v5427 => Unit ] = None ) : Unit =
+L116 val v5709 = v5710 ( spark , v165 , v532~2 )
+L121 val v1835 = v5427 ( v5709 , v532~2 , v5711 = v5712 ( v532~2 , v5709 ) )
+L126 v5426 . m26 . apply ( v1835 )
+L128 spark . sessionState . catalog . createTable ( v5709 , v5713 = v2816 . m296 || v98 == SaveMode . m2488 , v5714 = false )
+L138 v4073 . m1803 ( v165 , spark ) . m1805 ( spark , v532~2 )
+L148 val v1835 = v5427 ( v5709 , v532~2 , v5711 = v5712 ( v532~2 , v5709 ) )
+L150 v5715 ( v1835 )
+L152 spark . sessionState . catalog . createTable ( v5709 , v5713 = false , v5714 = false )
+L159 spark . sessionState . catalog . m2489 ( v5709 . m304 , v5709 . schema )
+L206 private def v5710 ( spark : SparkSession , v165 : v446~2 , v532~2 : v532 )
+L220 val v4660 = spark . sessionState . conf . getConf ( v142 . m2490 )
+L222 val ( v5716 , v3532 ) = v5658~2 . m2491 ( v532~2 . schema , v4660 )

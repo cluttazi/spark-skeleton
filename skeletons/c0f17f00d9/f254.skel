@@ -1,0 +1,12 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.read.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.SparkSession
+L25 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER,OTHER,OTHER}
+L26 import org.apache.spark.sql.util.OTHER
+L55 val spark = SparkSession . m933
+L56 if ( ! spark . sessionState . conf . getConf ( v142 . m1204 ) )
+L63 val v2374 = v2370 ( spark ) . m1205 ( )
+L67 case v2375 : v1797 if v2374 =>

@@ -1,0 +1,13 @@
+language scala
+L19 import org.apache.spark.OTHER
+L20 import org.apache.spark.sql.SparkSession
+L21 import org.apache.spark.sql.delta.catalog.OTHER
+L22 import org.apache.spark.sql.internal.OTHER
+L28 var spark = SparkSession . builder ( ) . master ( s659[digits,letters] ) . config ( v777 . m380 . m71 , v778 [ v779 ] . m66 ) . getOrCreate ( )
+L33 spark . range ( INT ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v91~2 )
+L34 spark . read . format ( "delta" ) . load ( v91~2 ) . count ( )
+L36 spark . stop ( )
+L37 spark = SparkSession . builder ( ) . master ( s659[digits,letters] ) . config ( v777 . m380 . m71 , v778 [ v779 ] . m66 ) . getOrCreate ( )
+L40 spark . range ( INT ) . write . format ( "delta" ) . mode ( "overwrite" ) . save ( v91~2 )
+L41 spark . read . format ( "delta" ) . load ( v91~2 ) . count ( )
+L44 spark . stop ( )

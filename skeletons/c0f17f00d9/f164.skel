@@ -1,0 +1,3 @@
+language scala
+L303 v1473 = v1473 + spark . read . parquet ( v93 . m150 ) . count ( )
+L332 spark . read . format ( "parquet" ) . parquet ( v1463 ) . to ( v796 . m666 ) . collect ( ) . map ( v1225 ( _ ) )

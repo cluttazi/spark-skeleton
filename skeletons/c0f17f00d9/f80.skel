@@ -1,0 +1,3 @@
+language scala
+L19 import org.apache.spark.sql.SparkSession
+L26 override def v710 ( spark : SparkSession , v122 : v711 ) : v712 =

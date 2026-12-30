@@ -1,0 +1,145 @@
+language scala
+L24 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.catalog.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L28 import org.apache.spark.sql.OTHER.OTHER
+L29 import org.apache.spark.sql.OTHER.OTHER.OTHER.OTHER
+L30 import org.apache.spark.sql.OTHER.catalog.OTHER
+L31 import org.apache.spark.sql.OTHER.catalog.{OTHER,OTHER}
+L32 import org.apache.spark.sql.OTHER.streaming.OTHER
+L33 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.{OTHER,OTHER}
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L37 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L39 import org.apache.spark.sql.delta.OTHER.OTHER
+L40 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L41 import org.apache.spark.sql.OTHER.catalog.OTHER
+L42 import org.apache.spark.sql.internal.OTHER
+L43 import org.apache.spark.sql.types.{StringType,StructType}
+L44 import org.apache.spark.sql.util.OTHER
+L50 private def v2531 ( v1556 : v1883 ) : v1883 =
+L51 val v2532 = new v2382 ( spark ) . apply ( v1556 )
+L52 new v2533 ( ) . apply ( v2532 )
+L55 private def v2534 ( v51 : v1883 ) : Unit =
+L56 v51 match
+L65 spark . range ( 1 ) . selectExpr ( sql`n183` ) . write . format ( "delta" ) . save ( v91~2 )
+L69 spark . range ( 1 ) . selectExpr ( sql`cast ( n183 AS INT ) AS n183` , sql`s805[digits] AS n1103` , sql`"n510" AS n1104` ) . write . format ( "delta" ) . partitionBy ( "n1103" ) . save ( v91~2 )
+L109 val v2535 = v2535~2 ( v345 = spark , v2536 = None , v2537 = "n1109~2" , v1729 = Map ( "n1131" -> v91~2 , v1742 . m1249 -> "true" ) , v446 = Some ( v446 ) )
+L115 val v1556 = v2538 ( v2535 )
+L118 val v51 = v2531 ( v1556 )
+L119 v2534 ( v51 )
+L120 val v2539 = v51 . m1250 . map ( _ . m19 ) . m156
+L121 assert ( v2540 . m601 ( v2539 ) , s1314[letters,space] )
+L132 val v2535 = v2535~2 ( v345 = spark , v2536 = None , v2537 = "n1109~2" , v1729 = Map ( "n1131" -> v91~2 ) , v446 = Some ( v446 ) )
+L138 val v1556 = v2538 ( v2535 )
+L141 val v51 = v2531 ( v1556 )
+L142 v2534 ( v51 )
+L143 val v2539 = v51 . m1250 . map ( _ . m19 ) . m156
+L144 assert ( v2540 . intersect ( v2539 ) . isEmpty , s1315[letters,space] )
+L165 val v1556 = v2384 ( v166 = None , v2385 = v2386 . m19~2 , v165 = v165 , v2387 = v2387 , v1925 = v2389 ( v165 . schema ( ) ) , v655 = None , v657~2 = Some ( v656 ) , v2390 = None )
+L176 val v51 = v2531 ( v1556 )
+L177 val v2539 = v51 . m1250 . map ( _ . m19 )
+L183 assert ( v2539 == v217 , s1316[letters,space] )
+L185 val v2541 = v51 . m1250 . take ( v1556 . m1250 . m33 )
+L186 assert ( v2541 . map ( _ . m1251 ) == v1556 . m1250 . map ( _ . m1251 ) )
+L201 val v1556 = v2384 ( v166 = None , v2385 = v2386 . m19~2 , v165 = v165 , v2387 = v2388 . empty , v1925 = v2389 ( v165 . schema ( ) ) , v655 = None , v657~2 = Some ( v656 ) , v2390 = None )
+L212 val v51 = v2531 ( v1556 )
+L213 assert ( v51 v2542 v1556 , s1317[letters,space] )
+L231 val v1556 = v2384 ( v166 = None , v2385 = v2386 . m19~2 , v165 = v165 , v2387 = v2387 , v1925 = v2389 ( v165 . schema ( ) ) , v655 = None , v657~2 = Some ( v656 ) , v2390 = None )
+L243 val v2543 = v2373~2 . apply ( v1556 )
+L244 val v2544 = v2373~2 . apply ( v2543 )
+L245 assert ( v2544 v2542 v2543 , s1318[letters,space] )
+L275 val v90~2 = v90 . m49 ( spark , v92 )
+L276 val v2438 = new v2545 ( v92 , new v2392 ( v90~2 . m1006 , v90~2 . m60 ) )
+L280 val v918 = v2438 . m1229 . m53 . m569
+L281 val v2546 = v2511 . create ( spark , v2547 , v918 , v92 , v1731 = Map . empty [ String , String ] )
+L288 val v2548 = v2510 ( v918 , v2549 = 0 , v2550 = v2551 , v2552 = v2553 , v2554 = v92 + s1319[letters] )
+L294 v2546 . m1252 ( v2548 , v2555 = false )
+L316 private def v2556 ( v1556 : v1883 ) : v1883 =
+L317 new v2533 ( ) . apply ( v1556 )
+L332 val v1556 = v2557 ( v165 , Map ( v1742 . m1253 -> v2547 ) )
+L334 val v51 = v2556 ( v1556 )
+L335 v2534 ( v51 )
+L336 val v2558 = v51 . m212 [ v2384 ] . m324 . m212 [ v2444 ]
+L338 assert ( v2558 v2559 v165 , s1320[digits,letters,space] )
+L339 assert ( v2558 . m1254 . containsKey ( v1742 . m1253 ) )
+L340 assert ( v2558 . m1254 . get ( v1742 . m1253 ) == v2547 )
+L342 assert ( ! v2558 . m1255 . m653 , s1321[letters,space] )
+L345 v2560 ( v2558 )
+L347 assert ( v51 . m1250 . map ( _ . m19 ) == v2561 )
+L348 val v2562 = v1556 . m1250 . head
+L349 assert ( v51 . m1250 . head . m1251 == v2562 . m1251 )
+L350 val v2563 = v2389 ( v2558 . schema )
+L351 val v2564 = v2533 . m1256 ( v1556 . m1250 , v2563 , spark . sessionState . conf . m376 ) . last
+L353 assert ( v2564 . m1251 == v2563 . last . m1251 )
+L355 val v2565 = v1556 . copy ( v1925 = Seq ( v2562 . m1257 ( "n183~2" ) ) )
+L357 val v2566 = v2556 ( v2565 ) . m1250 . head
+L358 assert ( v2566 . m19 == "n183" && v2566 . m1251 == v2562 . m1251 )
+L361 assert ( v2556 ( v2565 ) . m1250 . head . m1251 != v2562 . m1251 )
+L365 for ( v2567 <- Seq ( v2562 . m1257 ( "n1909" ) , v2562 . m468 ( StringType ) , v2562 . m1258 ( false ) ) )
+L367 val v2568 = v2556 ( v1556 . copy ( v1925 = Seq ( v2567 ) ) )
+L368 assert ( v2568 . schema == v51 . schema )
+L369 assert ( ! v2568 . m1259 . contains ( v2567 ) )
+L372 val v2569 = v2563 . last
+L373 val v2570 = v1556 . copy ( v1925 = Seq ( v2562 , v2569 ) )
+L374 val v2571 = v2533 . m1256 ( v2570 . m1250 , v2563 . take ( 1 ) , spark . sessionState . conf . m376 )
+L376 assert ( v2571 . map ( _ . m1251 ) == Seq ( v2562 . m1251 ) )
+L378 for ( v2572 <- Seq ( v2569 . m1257 ( "n1910" ) , v2569 . m468 ( v2562 . m211 ) , v2569 . m1258 ( false ) ) )
+L380 val v2568 = v2556 ( v1556 . copy ( v1925 = Seq ( v2562 , v2572 ) ) )
+L381 assert ( v2568 . schema == v51 . schema )
+L382 assert ( v2568 . m1250 . head . m1251 == v2562 . m1251 )
+L383 assert ( ! v2568 . m1259 . contains ( v2572 ) )
+L387 val v2573 = v2556 ( v51 ) . m212 [ v2384 ]
+L388 assert ( v2573 . m324 v2542 v2558 , s1322[letters,space] )
+L396 val v2563 = v2389 ( new StructType ( ) . add ( "n18" , "n1151~2" ) . add ( "n183" , "n1498" ) . add ( "n1789" , "n1151~2" ) )
+L398 val v2566 = v2533 . m1256 ( v2394 , v2563 , spark . sessionState . conf . m376 )
+L400 assert ( v2566 . map ( _ . m19 ) == v2563 . map ( _ . m19 ) )
+L401 assert ( v2566 . take ( INT ) . map ( _ . m1251 ) == Seq ( v2394 ( INT ) . m1251 , v2394 . head . m1251 ) )
+L402 assert ( v2566 . last . m1251 == v2563 . last . m1251 )
+L403 assert ( v2566 . map ( _ . m211 ) == v2563 . map ( _ . m211 ) )
+L410 sql ( sql`SELECT named_struct ( "n1142" , cast ( NULL AS STRING ) ) AS n1911` ) . write . format ( "delta" ) . save ( v91~2 )
+L413 val v1556 = v2557 ( v165 , Map ( v1742 . m1253 -> v2574 . m83 ) )
+L415 val v2575 = v1556 . m1250 . head . m468 ( new StructType ( ) . add ( "n1142" , StringType , v813 = false ) )
+L417 val v51 = v2556 ( v1556 . copy ( v1925 = Seq ( v2575 ) ) )
+L418 assert ( v51 . m1250 . head . m211 == new StructType ( ) . add ( "n1142" , StringType ) )
+L419 assert ( v51 . m1250 . head . m1251 != v2575 . m1251 )
+L437 val v1556 = v2557 ( v165 , Map ( v1742 . m1253 -> v2547 ) )
+L439 val v51 = v2556 ( v1556 )
+L440 v2534 ( v51 )
+L441 val v2558 = v51 . m212 [ v2384 ] . m324 . m212 [ v2444 ]
+L443 assert ( v2558 . m1254 . containsKey ( v1742 . m1253 ) )
+L444 assert ( v2558 . m1255 . m653 , s1323[letters,space] )
+L446 v2560 ( v2558 )
+L461 val v1556 = v2557 ( v165 , Map ( v1742 . m1260 -> v2547 ) )
+L463 val v51 = v2556 ( v1556 )
+L464 v2534 ( v51 )
+L465 val v2558 = v51 . m212 [ v2384 ] . m324 . m212 [ v2444 ]
+L467 assert ( v2558 . m1254 . containsKey ( v1742 . m1260 ) )
+L468 assert ( v2558 . m1254 . get ( v1742 . m1260 ) == v2547 )
+L470 v2560 ( v2558 )
+L481 val v1556 = v2557 ( v165 , Map . empty )
+L482 val v51 = v2556 ( v1556 )
+L483 assert ( v51 v2542 v1556 , s1324[letters,space] )
+L499 val v1556 = v2557 ( v165 , Map ( v1742 . m1253 -> v2547 ) )
+L501 val v51 = v2556 ( v1556 )
+L502 assert ( v51 v2542 v1556 , s1325[letters,space] )
+L547 val v2535 = v2535~2 ( v345 = spark , v2536 = None , v2537 = "n1109~2" , v1729 = Map ( "n1131" -> v92 , v1742 . m1253 -> v2547 ) , v446 = Some ( v446 ) )
+L555 val v1556 = v2538 ( v2535 )
+L559 val v51 = v2531 ( v1556 )
+L560 v2534 ( v51 )
+L561 val v2576 = v51 . m212 [ v2384 ] . m324 . m212 [ v2444 ]
+L563 assert ( v2576 . m1254 . containsKey ( v1742 . m1253 ) )
+L564 assert ( v2576 . m1254 . get ( v1742 . m1253 ) == v2547 )
+L567 v2560 ( v2576 )
+L568 assert ( v51 . m1250 . map ( _ . m19 ) == v2561 )
+L583 val v1556 = v2557 ( v165 , Map ( v1742 . m1253 -> v2547 , v1742 . m1249 -> "true" ) )
+L587 val v51 = v2556 ( v1556 )
+L588 v2534 ( v51 )
+L589 val v2577 = v51 . m212 [ v2384 ] . m324 . m212 [ v2444 ]
+L592 assert ( v2577 . m1254 . get ( v1742 . m1253 ) == v2547 )
+L593 assert ( v2577 . m1254 . get ( v1742 . m1249 ) == "true" )
+L600 assert ( v51 . m1250 . map ( _ . m19 ) == v217 , s1326[letters,space] )
+L604 val v2578 = v2556 ( v51 ) . m212 [ v2384 ]
+L605 assert ( v2578 . m324 v2542 v2577 , s1322[letters,space] )

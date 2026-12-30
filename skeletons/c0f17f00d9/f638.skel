@@ -1,0 +1,67 @@
+language scala
+L26 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L27 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata}
+L28 import org.apache.spark.sql.delta.OTHER.OTHER
+L29 import org.apache.spark.sql.delta.OTHER.OTHER
+L30 import org.apache.spark.sql.delta.stats.OTHER.star
+L31 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L32 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L42 import org.apache.spark.internal.{OTHER,OTHER}
+L43 import org.apache.spark.sql.{Dataset,SparkSession}
+L44 import org.apache.spark.sql.OTHER.util.OTHER
+L45 import org.apache.spark.sql.OTHER.OTHER.OTHER
+L46 import org.apache.spark.sql.internal.OTHER
+L47 import org.apache.spark.sql.types.{ArrayType,LongType,MapType,StructField,StructType}
+L48 import org.apache.spark.util.OTHER
+L72 def v5635 ( spark : SparkSession , v2 : v149 , v90~2 : v90 , v532~2 : v532 , v318 : Dataset [ v94 ] , v5756 : Option [ Long ] , v5738 : Int , v7756 : Boolean = true , v5757 : Boolean = false ) : Dataset [ v94 ] =
+L83 val v7757 = spark . sessionState . conf . getConf ( v142 . m3168 )
+L85 val v7758 = if ( v7757 )
+L86 v7759 ( spark , v318 , v5756 )
+L88 v318
+L91 val v7760 = spark . sessionState . conf . getConf ( v777 . m3169 ) . m10
+L94 val v7761 = spark . sessionState . conf . getConf ( v142 . m3170 )
+L97 val v7762 = spark . sessionState . conf . getConf ( v142 . m3171 )
+L100 val v7763 = v7763~2 ( v532~2 . m1274 , v532~2 . m939 , v532~2 . m274 , v7760 , v7756 , Some ( v5738 ) , v7761 , v7762 )
+L111 val v7764 = spark . sparkContext . broadcast ( v5597 )
+L115 import org.apache.spark.sql.delta.implicits.star
+L116 v7758 . mapPartitions {
+L117 val v7765 = new v91 ( v7766 ) . m55 ( v7764 . m724 . m724 )
+L118 if ( v7757 )
+L119 v7767 . m1623 ( spark , v7768 . m2 )
+L120 v7769 ( v94~2 , v7766 , v7765 , v7764 . m724 , v5757 , v7763 )
+L130 v7769 ( v94~2 , v7766 , v7765 , v7764 . m724 , v5757 , v7763 )
+L149 private def v7759 ( spark : SparkSession , v318 : Dataset [ v94 ] , v5756 : Option [ Long ] ) : Dataset [ v94 ] =
+L154 val v1659 = v5756 . m18 ( v318 . count ( ) )
+L155 val v7770 = v318 . rdd . m2880
+L156 val v7771 = spark . sessionState . conf . getConf ( v142 . m3172 )
+L160 val v7772 = v1143 . min ( spark . sparkContext . defaultParallelism , v1659 / v7771 + 1 ) . m35
+L164 if ( v7770 < v7772 )
+L165 v318 . repartition ( v7772 )
+L167 v318
+L171 private def v7769 ( v94~2 : v94 , v7766 : String , v7765 : v2168 , v347 : v3072 , v5757 : Boolean , v7763 : v7763~2 ) : v94 =
+L180 v7765 . m1668 ( v91~2 )
+L185 val ( v523 , v5320 ) = v7763 . collect ( v7773 . m3173 ( v347 . m724 , v278~2 ) )
+L208 def v4898 ( spark : SparkSession , v122 : Metadata ) : Int =
+L209 Option ( v122 ) . flatMap ( v489 . m3174 . m239 ) . m18 ( spark . sessionState . conf . getConf ( v142 . m3174 ) )
+L223 def v7774 [ v185~2 , v11~2 ] ( spark : SparkSession , v7775 : v1007~2 [ v185~2 ] ) ( v100 : v185~2 => v11~2 ) : v1007~2 [ v11~2 ] = v3558 . m1623 ( spark , v7775 ) ( v100 )
+L269 abstract class v7763~2 ( v765 : StructType , v4922 : StructType , v7760 : String , v7756 : Boolean , v5738 : Option [ Int ] , v7761 : Boolean , v7762 : Boolean )
+L302 def v2188 ( v7776 : Map [ String , Long ] ) : v7777 =
+L356 val v7778 = v7779 . m3175 ( v7780 . m3176 . m3177 . m26 , v7760 )
+L358 val v7781 = v7779 . m3178 ( v7778 . m712 , "n1315~3" )
+L360 val v7782 = v7761 && ! v7763~2 . m3179 ( v7780 . m3176 . m3180 )
+L381 val ( v7783 , v7784 ) = v760 ( Seq . empty [ String ] , v7785 , v7156 , v7786 , v7756 ) ( v7787 ( v7781 , v7788 = false , v7782 ) )
+L387 val ( v7789 , v7784 ) = v760 ( Seq . empty [ String ] , v7785 , v7156 , v7786 , v7756 ) ( v7787 ( v7781 , v7788 = true , v7782 ) )
+L498 private def v7787 ( v7781 : Int => Int , v7788 : Boolean , v7782 : Boolean ) ( v7156 : Seq [ v7790 ] , v745 : Int ) : Any =
+L510 val v7791 = v7762 && v7792 > 0
+L512 if ( v7782 && ( v7793 . m3181 == v7793~2 . m3182 . m3183 || v7793 . m3181 == v7793~2 . m3182 . m3184 ) )
+L540 case ( v2083 : v264 , v5765 : v264 ) if v7791 =>
+L542 case ( v2083 : java . m187 . Long , v5765 : java . m187 . Long ) if v7791 =>
+L578 v2369 . m3185 ( v7781 ( v1060 ) ) . m10
+L585 ( v7794 . m3186 , v7791 ) match
+L637 def v2188 ( v7311 : v7312 , v765 : StructType , v4922 : StructType , v7760 : String , v7756 : Boolean = true , v5738 : Option [ Int ] = None , v7761 : Boolean = false , v7762 : Boolean = true ) : v7763~2 =
+L648 v7795 ( v765 , v4922 , v7760 , v7756 , v5738 , v7761 , v7762 )
+L652 v7796 ( v765 , v4922 , v7760 , v7756 , v5738 , v7761 , v7762 )
+L661 private case class v7795 ( v765 : StructType , v4922 : StructType , v7760 : String , v7756 : Boolean , v5738 : Option [ Int ] , v7761 : Boolean , v7762 : Boolean )
+L669 extends v7763~2 ( v765 , v4922 , v7760 , v7756 , v5738 , v7761 , v7762 )
+L759 private case class v7796 ( v765 : StructType , v4922 : StructType , v7760 : String , v7756 : Boolean , v5738 : Option [ Int ] , v7761 : Boolean , v7762 : Boolean )
+L767 extends v7763~2 ( v765 , v4922 , v7760 , v7756 , v5738 , v7761 , v7762 )

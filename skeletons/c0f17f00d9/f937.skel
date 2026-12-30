@@ -1,0 +1,249 @@
+language scala
+L19 import org.apache.spark.sql.delta.{OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L20 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,Metadata,OTHER}
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.stats.OTHER
+L23 import org.apache.spark.sql.delta.stats.OTHER.{OTHER,OTHER}
+L24 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.sql.DataFrame
+L30 import org.apache.spark.sql.Row
+L31 import org.apache.spark.sql.OTHER.expressions.OTHER
+L32 import org.apache.spark.sql.OTHER.optimizer.OTHER
+L33 import org.apache.spark.sql.OTHER.OTHER.parquet.OTHER
+L34 import org.apache.spark.sql.functions.{col,lit}
+L35 import org.apache.spark.sql.internal.OTHER
+L36 import org.apache.spark.sql.types.{BinaryType,BooleanType,ByteType,DataType,DateType,DayTimeIntervalType,DecimalType,DoubleType,FloatType,IntegerType,LongType,ShortType,StringType,StructField,StructType,TimestampNTZType,TimestampType,VariantType,YearMonthIntervalType}
+L55 private def v11137 ( v4881 : DataFrame , v1000 : String ) : String =
+L56 val v1124 = v4881 . schema ( sql`n4204` ) . m211 . m212 [ StructType ] . fieldNames . filter ( _ . m493 ( java . m188 . m1242 . m1243 . quote ( v1000 ) + s3729[letters,backslash,regex] ) )
+L58 assert ( v1124 . m24 == 1 , s3730[letters,space] )
+L60 v1124 . head
+L64 private def v11138 ( v4881 : DataFrame ) : Seq [ String ] = v4881 . schema ( sql`n4204` ) . m211 . m212 [ StructType ] . fieldNames . m2 . map ( _ . m1058 ( s3731[letters,backslash,regex] , "" ) )
+L72 private def v11139 ( v11140 : DataFrame , v6445 : String , v11141 : Map [ String , ( DataType , String ) ] ) : Unit =
+L76 val v1009 = v11137 ( v11140 , v6445 )
+L77 val v11142 = v11140 . schema ( sql`n4204` ) . m211 . m212 [ StructType ] ( v1009 ) . m211 . m212 [ StructType ]
+L79 val v139 = v11140 . select ( s3732[letters] ) . head ( )
+L80 val v2656 = v11142 . m120 . m369 . map {
+L81 v800 . m19 -> ( v800 . m211 , String . m92 ( v139 . get ( v95 ) ) )
+L83 assert ( v2656 == v11141 , s3733[letters,space,backslash] )
+L87 private case class v11143 ( v122 : Metadata , v11144 : DataFrame , v5064 : DataFrame )
+L101 case ( v1000 , _ , v141 ) =>
+L102 v540 . m556 ( v122 . schema ( v1000 ) ) -> v141
+L106 val v429 = v4892 . m2204 ( v103 , v5215 . m3789 ( ) , v308 )
+L108 val v5365 = v4803 ( "n2038" , v4795 . m2162 , v429 . m2122 , INT , INT , v5154~2 ( v4795 . m3790 , 1 , 0 , 0 , 0 , 0 , INT , 0 , 0 , 0 , 0 , 0 , None ) , v402 = Some ( v704 ) , v11145 = v429 . m3751 )
+L113 val v86 = Seq ( v429 . m62 , v429 . copy ( v131 = s3734[letters] , v11145 = None ) . m62 , v429 . copy ( v131 = s3735[letters] , v402 = Some ( v11146 ) ) . m62 , v5365 . m62 )
+L118 val v11144 = v4896 . m2205 ( v86 . toDS ( ) . toDF ( ) , v122 . m272 )
+L119 val v5064 = v4897 . m2205 ( v11144 , v122 , v8265 )
+L120 v11143 ( v122 , v11144 , v5064 )
+L123 private def v11147 ( v217 : Any , v2656 : Any ) : Boolean = ( v217 , v2656 ) match
+L127 case _ => v217 == v2656
+L130 private def v11148 ( v141 : Any ) : String = v141 match
+L132 case _ => String . m92 ( v141 )
+L135 private def v11149 ( v1187~2 : String , v217 : Any , v11150 : Any , v3038 : Any ) : Unit =
+L140 val v11151 = v11147 ( v217 , v11150 ) && v11147 ( v217 , v3038 )
+L145 assert ( v11151 , v9422 )
+L153 val v217 = if ( v6628 == null ) v4962 else 0
+L154 assert ( v4934 == v217 , s3736[letters,space] )
+L164 val v11152 = v10501 . m3791 . where ( col ( "n2199" ) === v4795 . m2143 . m2144 . m2145 ) . alias ( "n1597" )
+L166 val v11153 = v10501 . m3792 . where ( col ( "n2199" ) === v4795 . m2143 . m2144 . m2145 ) . alias ( "n4157" )
+L168 val v7921 = v11152 . join ( v11153 , Seq ( "n1148~2" ) )
+L179 val v141 = col ( "n4157.n1657" ) . getField ( v1000 )
+L180 val v4907 = col ( "n1597.n4204" ) . getField ( v11154 )
+L181 val v3954 = v7921 . select ( col ( "n1148~2" ) , v141 , v4907 . getField ( "n4261" ) , v4907 . getField ( "n4262" ) , v4907 . getField ( "n4263" ) , col ( "n1597.n2204" ) ) . collect ( )
+L185 assert ( v3954 . m24 == INT , s3737[letters,space] )
+L186 v3954 . foreach {
+L186 v139 =>
+L187 v11149 ( v1000 , v139 . get ( 1 ) , v139 . get ( INT ) , v139 . get ( INT ) )
+L188 v11155 ( v1000 , v139 . get ( 1 ) , v139 . getLong ( INT ) , v139 . getLong ( INT ) )
+L190 assert ( v7921 . where ( col ( "n1148~2" ) === sql`n2039 - n1341` ) . select ( v4907 . isNotNull ) . head ( ) . getBoolean ( 0 ) , s3738[letters,space] )
+L193 val v4883 = v10501 . m3791 . where ( col ( "n2199" ) === v4795 . m2143 . m2144 . m3755 )
+L195 val v11156 = col ( "n4204" ) . getField ( v11154 )
+L196 assert ( v4883 . select ( v11156 . isNull ) . head ( ) . getBoolean ( 0 ) , s3739[letters,space] )
+L236 val v2656 = v11157 . map {
+L237 val v5064 = v11158 ( s3740[digits,letters,quote] , v122 , v8265 , v252 = Map ( v11159 -> null ) , v923 = v312 )
+L239 val v139 = v5064 . select ( col ( "n4264" ) , col ( s3741[letters] ) ) . head ( )
+L241 v131 -> ( Option ( v139 . get ( 0 ) ) , v139 . getLong ( 1 ) )
+L243 assert ( v2656 == Map ( "n4265" -> ( Some ( true ) , INT ) , "n4266" -> ( Some ( false ) , INT ) , "n268~2" -> ( None , INT ) ) )
+L254 val v11160 = v4897 . m2205 ( v10501 . m3792 , v10501 . m53 , v11161 )
+L255 assert ( v11160 . columns . contains ( "n1657" ) , s3742[letters,space] )
+L260 val v217 = v4897 . m2150 ( v11160 , v10501 . m53 , v11161 ) . select ( "n1148~2" , "n4204" ) . collect ( ) . map ( v139 => v139 . getString ( 0 ) -> Option ( v139 . getString ( 1 ) ) . map ( v113 . m3299 . m544 ) ) . m15
+L263 val v2656 = v4897 . m2150 ( v10501 . m3791 , v10501 . m53 , v8265 ) . select ( "n1148~2" , "n4204" ) . collect ( ) . map ( v139 => v139 . getString ( 0 ) -> Option ( v139 . getString ( 1 ) ) . map ( v113 . m3299 . m544 ) ) . m15
+L266 assert ( v2656 == v217 , s3743[letters,space] )
+L267 val v11162 = v4897 . m2150 ( v10501 . m3791 , v10501 . m53 , v8265 ) . where ( col ( "n1148~2" ) === sql`n2039 - n1341` ) . select ( "n4204" ) . as [ String ] . head ( )
+L270 assert ( v11162 == null , s3744[letters,space] )
+L272 val v11163 = v10501 . m3791 . where ( col ( "n1148~2" ) === sql`n2039 - n1341` )
+L274 val v1683 = v11164 ( v11163 . withColumn ( "n4264" , lit ( v4929 ) ) , v10501 . m53 , v8265 )
+L276 assert ( v11165 ( v1683 , v7635 ) . contains ( v4929 ) , v1683 )
+L277 assert ( v11165 ( v1683 , v7638 ) . isEmpty , v1683 )
+L280 val v11166 = v11160 . where ( col ( "n1148~2" ) === v131 )
+L281 val v11167 = v10501 . m3791 . where ( col ( "n1148~2" ) === v131 )
+L282 val v11168 = v11166 . select ( v4897 . m2161 ( spark , v10501 . m53 , v11161 ) ) . as [ String ] . head ( )
+L285 val v11169 = v11167 . select ( v4897 . m2161 ( spark , v10501 . m53 , v8265 ) ) . as [ String ] . head ( )
+L288 assert ( v113 . m3299 . m544 ( v11169 ) == v113 . m3299 . m544 ( v11168 ) , s3745[letters,space] )
+L301 val v429 = v4892 . m2204 ( v103 , v5215 . m3789 ( ) , v90~2 . m223 )
+L303 val v1212 = Seq ( v429 . m62 ) . toDS ( ) . toDF ( )
+L304 val v4881 = v4897 . m2205 ( v1212 , v122 , v121~2 )
+L306 assert ( v11138 ( v4881 ) == Seq ( "n4267" , "n4268" , "n4269" , "n4270" , "n4271" , "n156" , "n4272" , "n4273" , "n4274" , "n4275" , "n4276" , "n4277" , "n4278" , "n4279" , "n4280" ) )
+L310 def v11170 ( v1000 : String , v973 : DataType , v141 : String ) : Unit = v11139 ( v4881 , v1000 , Map ( "n4261" -> ( v973 , v141 ) , "n4262" -> ( v973 , v141 ) , "n4263" -> ( LongType , s702[digits] ) ) )
+L315 def v11171 ( v1000 : String ) : Unit = v11139 ( v4881 , v1000 , Map ( "n4263" -> ( LongType , s702[digits] ) ) )
+L318 v11170 ( "n4267" , IntegerType , s702[digits] )
+L319 v11170 ( "n4268" , LongType , s702[digits] )
+L320 v11170 ( "n4269" , ShortType , s702[digits] )
+L321 v11170 ( "n4270" , ByteType , s702[digits] )
+L322 v11170 ( "n4271" , StringType , "n4281" )
+L323 v11170 ( "n156" , DateType , s3746[digits] )
+L324 v11170 ( "n4274" , DecimalType ( 9 , 3 ) , s3747[digits] )
+L325 v11170 ( "n4276" , FloatType , s963[digits] )
+L326 v11170 ( "n4277" , DoubleType , s963[digits] )
+L327 v11170 ( "n4280" , IntegerType , s702[digits] )
+L328 v11171 ( "n4272" )
+L329 v11171 ( "n4273" )
+L330 v11171 ( "n4275" )
+L331 v11171 ( "n4278" )
+L332 v11171 ( "n4279" )
+L336 assert ( v11165 ( v103 . m362 , v7638 ) . isEmpty , v103 . m362 )
+L337 assert ( v11172 ( v4881 ) . contains ( false ) )
+L350 val v4881 = v11158 ( v11173 ( v122 , v4945 = true ) , v122 , v8265 )
+L352 val v9611 = v4881 . queryExecution . m612
+L353 val v11174 = v9611 . collect {
+L356 assert ( v11174 == 1 , s3748[letters,space,backslash] )
+L358 assert ( v4881 . columns . forall ( _ != "n4282" ) )
+L359 v11139 ( v4881 , "n186" , Map ( "n4261" -> ( LongType , s663[digits] ) , "n4262" -> ( LongType , s2299[digits] ) , "n4263" -> ( LongType , s702[digits] ) ) )
+L363 v11139 ( v4881 , "n127" , Map ( "n4261" -> ( StringType , "n4283" ) , "n4262" -> ( StringType , "n4284" ) , "n4263" -> ( LongType , s702[digits] ) ) )
+L402 val v11175 = spark . read . schema ( v11176 ) . json ( new v91 ( v90~2 . m57 , s3749[letters] ) . m10 ) . where ( col ( "n1078" ) . isNotNull ) . select ( col ( "n1078.n1341" ) ) . as [ String ] . collect ( ) . map ( v984 => v11177 ( v113 . m3299 . m544 ( v984 ) ) ) . m156
+L408 assert ( v11175 . m33 == v10884 , s3750[letters,space] )
+L413 val v11004 = v10975 ( v4284 )
+L413 v4840 =>
+L414 v4897 . m2150 ( v4840 , v122 , v121~2 ) . select ( col ( "n4204" ) ) . as [ String ] . collect ( ) . map ( v113 . m3299 . m544 ) . m156
+L422 val v11178 = v11004 == v11175
+L426 assert ( v11178 , v11179 )
+L499 def v1594 ( v141 : StructField => Option [ String ] ) : String = v1567 . flatMap ( v100 => v141 ( v100 ) . map ( v36 => s3751[letters,quote] ) ) . m5 ( "," )
+L513 private def v11158 ( v2593 : String , v122 : Metadata , v121~2 : v121 , v252 : Map [ String , String ] = Map . empty , v923 : v301 = null ) : DataFrame =
+L519 val v94~2 = v94 ( v91~2 = s877[digits,letters] , v252 = v252 , v1250 = INT , v521 = INT , v922 = true , v523 = v2593 , v923 = v923 )
+L527 val v429 = v4892 . m2204 ( v94~2 , v5215 . m3789 ( ) , v308 )
+L529 val v1212 = v4896 . m2205 ( Seq ( v429 . m62 ) . toDS ( ) . toDF ( ) , v122 . m272 )
+L530 v4897 . m2205 ( v1212 , v122 , v121~2 )
+L537 private def v11164 ( v4881 : DataFrame , v122 : Metadata , v121~2 : v121 ) : String =
+L538 val v4893 = v4896 . m2150 ( v4881 , v122 . m272 )
+L539 v4897 . m2150 ( v4893 , v122 , v121~2 ) . as [ v4795 ] . head ( ) . m607 . m212 [ v4892 ] . m3741 ( v308 ) . m362
+L561 val v5064 = v11158 ( v523 , v122 , v8265 , v252 = Map ( v540 . m556 ( v11180 ) -> s961[digits] ) )
+L563 val v11181 = v5064 . schema ( sql`n4204` ) . m211 . m212 [ StructType ]
+L564 assert ( v11181 . fieldNames . m2 == Seq ( v11182 , v11183 ) , v11181 )
+L565 val v139 = v5064 . selectExpr ( Seq ( v11182 , v11183 ) . flatMap ( v1187~2 => Seq ( "n4261" , "n4262" , "n4263" ) . map ( v4 => s3752[letters] ) ) : _ * ) . head ( )
+L569 v11149 ( "n1485" , INT , v139 . get ( 0 ) , v139 . get ( 1 ) )
+L570 v11155 ( "n1485" , INT , v139 . getLong ( INT ) , v4962 = INT )
+L571 assert ( Seq ( v139 . getLong ( INT ) , v139 . getLong ( INT ) , v139 . getLong ( INT ) ) == Seq ( 1 , INT , 0 ) , s3753[letters,space] )
+L574 val v1683 = v11164 ( v5064 , v122 , v8265 )
+L575 assert ( v113 . m3299 . m544 ( v1683 ) == v113 . m3299 . m544 ( v523 ) , s3754[letters,space] )
+L589 val v4881 = v11158 ( v11173 ( v122 , v4945 = true ) , v122 , v121~2 )
+L591 v11139 ( v4881 , "n183" , Map ( "n4261" -> ( LongType , s663[digits] ) , "n4262" -> ( LongType , s2299[digits] ) , "n4263" -> ( LongType , s702[digits] ) ) )
+L595 v11139 ( v4881 , "n1187" , Map ( "n4263" -> ( LongType , s702[digits] ) ) )
+L608 val v4881 = v11158 ( v11173 ( v122 , v4945 = true ) , v122 , v8265 )
+L610 v11139 ( v4881 , "n1156" , Map ( "n4263" -> ( LongType , s702[digits] ) ) )
+L611 v11139 ( v4881 , "n4285" , Map ( "n4263" -> ( LongType , s702[digits] ) ) )
+L613 val v11004 = v113 . m3299 . m544 ( v11164 ( v4881 , v122 , v8265 ) )
+L616 assert ( ! v11004 . get ( "n3083" ) . m3656 ( v11184 ) , s3755[letters,space] )
+L617 assert ( ! v11004 . get ( "n3084" ) . m3656 ( v11184 ) , s3756[letters,space] )
+L618 assert ( v11004 . get ( "n3236" ) . get ( v11184 ) . m516 == 0 , s3757[letters,space] )
+L638 val v4881 = v11158 ( s3758[digits,letters,quote] + s3759[letters,quote] , v122 , v8265 )
+L642 assert ( v113 . m3299 . m544 ( v11164 ( v4881 , v122 , v8265 ) ) == v113 . m3299 . m544 ( s3760[digits,letters,quote] ) )
+L660 val v4881 = if ( v7060 )
+L666 val v5064 = v11158 ( s3761[digits,letters,quote] , v122 , v121~2 , v252 = Map ( v540 . m556 ( v11180 ) -> s961[digits] ) )
+L668 val v139 = v5064 . select ( col ( "n4204" ) . getField ( v11154 ) . getField ( "n4261" ) , col ( "n4204" ) . getField ( v11154 ) . getField ( "n4262" ) , col ( "n4204" ) . getField ( v11154 ) . getField ( "n4263" ) ) . head ( )
+L672 v11149 ( "n1485" , INT , v139 . get ( 0 ) , v139 . get ( 1 ) )
+L673 v11155 ( "n1485" , INT , v139 . getLong ( INT ) , v4962 = INT )
+L675 val v11185 = v4897 . m2150 ( v5064 , v122 , v121~2 ) . select ( "n4204" ) . as [ String ] . head ( )
+L677 assert ( v11185 == null , s3762[letters,space] )
+L679 val v2593 = v5064 . select ( v4897 . m2161 ( spark , v122 , v121~2 ) ) . as [ String ] . head ( )
+L681 assert ( v113 . m3299 . m544 ( v2593 ) == v113 . m3299 . m544 ( s3763[digits,letters,quote] ) , v2593 )
+L683 v5064
+L687 val v5064 = v11158 ( s3763[digits,letters,quote] , v122 , v121~2 )
+L689 assert ( v11172 ( v5064 ) . contains ( false ) , s3764[letters,space] )
+L691 v5064
+L696 case ( v4929 , v217 ) =>
+L697 val v7799 = v4929 . map ( v7114 ) . m18 ( lit ( null ) . cast ( BooleanType ) )
+L698 val v11186 = v11164 ( v4881 . withColumn ( "n4264" , v7799 ) , v122 , v121~2 )
+L700 assert ( v113 . m3299 . m544 ( v11186 ) == v113 . m3299 . m544 ( s3765[digits,letters,quote] ) , s3766[letters,space,edge] + s3767[letters] )
+L716 val v4881 = v11158 ( v11173 ( v122 , v4945 = true ) , v122 , v121~2 )
+L719 assert ( v11138 ( v4881 ) == Seq ( "n186" , "n1099" ) , s3768[digits,letters,space,edge] + s14[letters] )
+L722 v11139 ( v4881 , "n186" , Map ( "n4261" -> ( LongType , s663[digits] ) , "n4262" -> ( LongType , s2299[digits] ) , "n4263" -> ( LongType , s702[digits] ) ) )
+L742 val v4881 = v11158 ( v11173 ( v11187 , v4945 = true ) , v11187 , v121~2 )
+L744 assert ( v11138 ( v4881 ) == Seq ( "n186" , "n1099" , "n127" ) , s3769[digits,letters,space,edge] + s14[letters] )
+L750 val v7783 = v113 . m3299 . m544 ( v11164 ( v4881 , v11188 , v121~2 ) ) . get ( "n3083" )
+L752 assert ( v7783 . m3656 ( v11184 ( "n186" ) ) && v7783 . m3656 ( v11184 ( "n1099" ) ) && ! v7783 . m3656 ( v11184 ( "n127" ) ) , s3770[digits,letters,space] )
+L765 val v4881 = v11158 ( v11173 ( v122 , v4945 = true ) , v122 , v121~2 )
+L768 assert ( v11138 ( v4881 ) == Seq ( "n1099" , "n127" ) , s3771[letters,space,edge] + s14[letters] )
+L771 v11139 ( v4881 , "n1099" , Map ( "n4261" -> ( LongType , s663[digits] ) , "n4262" -> ( LongType , s2299[digits] ) , "n4263" -> ( LongType , s702[digits] ) ) )
+L775 v11139 ( v4881 , "n127" , Map ( "n4261" -> ( LongType , s663[digits] ) , "n4262" -> ( LongType , s2299[digits] ) , "n4263" -> ( LongType , s702[digits] ) ) )
+L800 val v2593 = s3772[digits,letters,space,quote,newline,long] . m32
+L807 val v4881 = v11158 ( v2593 , v122 , v121~2 )
+L808 val v11004 = v113 . m3299 . m544 ( v11164 ( v4881 , v122 , v121~2 ) )
+L809 val v7783 = v11004 . get ( "n3083" )
+L810 val v7789 = v11004 . get ( "n3084" )
+L812 assert ( v7783 . get ( v11189 ) . m516 == 1 && v7789 . get ( v11189 ) . m516 == INT , s3773[letters,space] )
+L814 assert ( v7783 . get ( v11190 ) . get ( v11191 ) . m516 == INT && v7789 . get ( v11190 ) . get ( v11191 ) . m516 == INT , s3774[letters,space] )
+L850 val v429 = v4892 . m2204 ( v103 , v5215 . m3789 ( ) , v90~2 . m223 )
+L852 val v1212 = Seq ( v429 . m62 ) . toDS ( ) . toDF ( )
+L853 val v4881 = v4897 . m2205 ( v1212 , v532~2 . m53 , v532~2 . m360 )
+L856 val v11142 = col ( "n4204" ) . getField ( v11137 ( v4881 , v1000 ) )
+L857 v4881 . select ( v11142 . getField ( "n4263" ) ) . as [ Long ] . head ( )
+L882 v4945 . foreach ( v7799 => v1020 . put ( v7635 , v7799 ) )
+L883 v4929 . foreach ( v7799 => v1020 . put ( v7638 , v7799 ) )
+L888 private def v11165 ( v2593 : String , v1000 : String ) : Option [ Boolean ] = Option ( v113 . m3299 . m544 ( v2593 ) . get ( v1000 ) ) . map ( _ . m508 )
+L892 private def v11172 ( v4881 : DataFrame ) : Option [ Boolean ] = v4881 . select ( col ( "n4264" ) ) . as [ Option [ Boolean ] ] . head ( )
+L904 val v4881 = v11158 ( v523 , v122 , v8265 )
+L905 assert ( v11172 ( v4881 ) == v4929 , v523 )
+L906 val v1683 = v11164 ( v4881 , v122 , v8265 )
+L907 assert ( v11165 ( v1683 , v7638 ) == v4929 , v1683 )
+L911 assert ( v11165 ( v1683 , v7635 ) == v11192 , v1683 )
+L918 val v4881 = v11158 ( v11193 ( v122 , v4945 = Some ( true ) , v4929 = None ) , v122 , v8265 )
+L922 val v1683 = v11164 ( v4881 . withColumn ( "n4264" , lit ( v4929 ) ) , v122 , v8265 )
+L924 assert ( v11165 ( v1683 , v7635 ) . isEmpty , v1683 )
+L925 assert ( v11165 ( v1683 , v7638 ) . contains ( v4929 ) , v1683 )
+L937 private def v11194 ( v1659 : Int , v10879 : Seq [ String ] ) : Option [ v10989 ] = Some ( v165 => v3186 ( sql`INSERT INTO TEMPLATE SELECT $ { n4286 . n1344 (` , s3775[edge] + sql`FROM n1188 ( 0 , TEMPLATE , 1 , 1 )` ) )
+L951 v4840 =>
+L952 if ( v4840 . isEmpty ) None else Some ( v11138 ( v4840 ) )
+L971 val v11175 = v11195 ( v11010 ( v532~2 . m194 ) )
+L972 val v11004 = v11195 ( v10894 ( v532~2 ) )
+L973 assert ( v11004 . m285 == v11175 . m285 , s3776[letters,space] )
+L975 assert ( v11175 . m23 , s3777[letters,space] )
+L984 val v11196 = v11175 . values . exists ( v2645 ( _ , v4957 , v1131 ) . m296 )
+L985 assert ( v11196 , s3778[letters,space] )
+L991 ( v91~2 , v11197 ) <- v11175
+L993 val v11198 = v11004 ( v91~2 )
+L998 val v11199 = v2645 ( v11198 , "n3236" , v1131 ) == v2645 ( v11197 , "n3236" , v1131 )
+L1000 assert ( v11199 , v9422 )
+L1003 val v11200 = v2645 ( v11198 , v4957 , v1131 ) == v11201 . filter ( _ => v11202 )
+L1005 assert ( v11200 , v9422 )
+L1026 v4840 =>
+L1027 v4840 . selectExpr ( sql`n1657 . n1485` , sql`n2204` , sql`n4204 . TEMPLATE . n4261` , sql`n4204 . TEMPLATE . n4262` , sql`n4204 . TEMPLATE . n4263` ) . collect ( ) . m2
+L1035 v139 =>
+L1036 v11149 ( "n1485" , v139 . get ( 0 ) , v139 . get ( INT ) , v139 . get ( INT ) )
+L1037 v11155 ( "n1485" , v139 . get ( 0 ) , v139 . getLong ( INT ) , v139 . getLong ( 1 ) )
+L1053 v10875 ( s3779[letters,space] , "n4287" , v4543 = v10883 ++ v11203 , v550 = s3780[letters,space] ) ( v1718 = v165 => sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n4288 , n4289 , n4290 )` ) , v10881 = v11194 ( v1659 = v10884 , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`cast ( n183 AS LONG )` , sql`if ( n183 % INT < INT , NULL , concat ( "n1830" , lpad ( cast ( n183 AS STRING ) , INT , s702[digits] ) ) )` , sql`DATE s3746[digits] + cast ( n183 AS INT )` , sql`cast ( n183 AS STRING )` ) ) )
+L1083 v10875 ( s3781[letters,space] , "n4291" , v4543 = v11203 , v550 = s3782[letters,space] ) ( v1718 = v165 => sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n4292 )` ) , v10881 = v11194 ( v1659 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`if ( n183 % INT = 0 , NULL ,` + sql`TIMESTAMP s3694[digits,space] + make_interval ( 0 , 0 , 0 , cast ( n183 AS INT ) ) )` ) ) )
+L1105 v11204 ( v239 , Seq ( "n4292" ) , v11202 = false )
+L1108 v10875 ( s3783[letters,space] , "n4293" , v4543 = v11203 , v550 = s3784[letters,space] ) ( v1718 = v165 => { sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( s14[letters] = "n4294" )` ) sql ( sql`ALTER TABLE TEMPLATE CLUSTER BY ( n4294 )` ) } , v10881 = v11194 ( v1659 = INT , v10879 = Seq ( sql`cast ( n183 AS INT )` , sql`cast ( n183 AS LONG )` , sql`cast ( - n183 AS LONG )` ) ) )
+L1129 v11204 ( v239 , Seq ( "n4294" ) , v11202 = true )
+L1135 val v4881 = v11158 ( v11193 ( v122 , v4945 = Some ( false ) , v4929 = None ) , v122 , v11161 )
+L1139 case ( v4929 , v217 ) =>
+L1140 val v7799 = v4929 . map ( v7114 ) . m18 ( lit ( null ) . cast ( BooleanType ) )
+L1141 val v1683 = v11164 ( v4881 . withColumn ( "n4264" , v7799 ) , v122 , v11161 )
+L1143 assert ( v11165 ( v1683 , v7635 ) . contains ( v217 ) , v1683 )
+L1144 assert ( v11165 ( v1683 , v7638 ) . isEmpty , v1683 )
+L1184 v10875 ( sql`n1140 n3878 AND n1234~2 AND n1235~2 n4295 n1439 n4296 n4297 OF n186` + sql`decimal ( 38 , 18 ) n1196~2` , "n4298" , v4543 = v10883 ++ v11205 ++ Seq ( v142 . m3740 . m71 -> "true" , v142 . m442 . m71 -> "false" , v142 . m3129 . m71 -> "true" , v142 . m3159 . m71 -> "false" ) , v550 = sql`n183 INT , n191 decimal ( 38 , 18 )` , v4118 = v4115 ) ( v10881 = Some ( v165 => v3186 ( sql`INSERT INTO TEMPLATE SELECT cast ( n183 AS INT ) ,` + sql`cast ( concat ( s14[letters] , lpad ( cast ( n183 AS STRING ) , INT , s702[digits] ) ) AS decimal ( 38 , 18 ) )` + sql`FROM n1188 ( 0 , TEMPLATE , 1 , 1 )` ) ) )
+L1212 val v11175 = v11010 ( v90~2 )
+L1213 assert ( v11175 . m33 == v11206 )
+L1214 v11175 . foreach {
+L1221 v141 =>
+L1222 val v11207 = v11175 . exists {
+L1223 v11208 ( v103 . m362 , "n3083" , v11209 ) . exists ( _ . m3793 ( v141 ) == 0 )
+L1225 assert ( v11207 , s3785[letters,space] )
+L1234 assert ( v11210 . m285 == v11175 . map ( _ . m76 ) . m156 )
+L1235 v11175 . foreach {
+L1239 val v1124 = v11201 . zip ( v11211 ) . exists {
+L1245 assert ( v1124 , v9422 )
+L1253 val v11212 = v11175 . find ( v103 => v11208 ( v103 . m362 , "n3083" , v11209 ) . exists ( _ . m3793 ( v11213 ( v11214 ) ) == 0 ) ) . map ( _ . m76 ) . m18 ( v1918 ( s3786[letters,space] ) )
+L1261 assert ( v747 ( spark , v10886 ( v239 . m1533 ) , v748 , v749 = false ) . map ( _ . m76 ) . m156 == Set ( v11212 ) )
+L1265 v718 ( sql ( sql`SELECT n183 FROM TEMPLATE WHERE TEMPLATE` ) , Row ( v11214 ) )
+L1268 v718 ( sql ( sql`SELECT n183 FROM TEMPLATE WHERE TEMPLATE` ) , Row ( v11214 ) )
+L1272 val v11215 = sql`SELECT min ( n191 ) , max ( n191 ) FROM` + v239 . m1533

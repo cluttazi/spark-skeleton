@@ -1,0 +1,108 @@
+language scala
+L29 import org.apache.spark.sql.delta.OTHER.star
+L30 import org.apache.spark.sql.delta.OTHER.star
+L31 import org.apache.spark.sql.delta.OTHER.OTHER
+L32 import org.apache.spark.sql.delta.OTHER.OTHER
+L33 import org.apache.spark.sql.delta.OTHER.OTHER
+L34 import org.apache.spark.sql.delta.OTHER.OTHER
+L35 import org.apache.spark.sql.delta.OTHER.OTHER
+L36 import org.apache.spark.sql.delta.stats.OTHER
+L37 import org.apache.spark.sql.delta.stats.OTHER
+L38 import org.apache.spark.sql.delta.storage.OTHER
+L39 import org.apache.spark.sql.delta.util.{OTHER,OTHER}
+L40 import org.apache.spark.sql.delta.util.{OTHER=>OTHER}
+L41 import org.apache.spark.sql.util.OTHER.star
+L47 import org.apache.spark.SparkEnv
+L48 import org.apache.spark.internal.OTHER
+L49 import org.apache.spark.sql.SparkSession
+L50 import org.apache.spark.util.{OTHER,OTHER}
+L71 case class v2958 ( v899 : Option [ String ] , v3127 : Long , v1659 : Long , @ v3128 ( v3129 = v778 [ Long ] ) v3130 : Option [ Long ] , @ v3128 ( v3129 = v778 [ Long ] ) v3131 : Option [ Long ] , v3132 : Long , v3133 : Long , @ v3128 ( v3129 = v778 [ Long ] ) v3134 : Option [ Long ] , v3135 : Option [ Seq [ v3136 ] ] , v906 : Option [ Seq [ v906~2 ] ] , v122 : Metadata , v121~2 : v121 , @ v3137 ( Array ( "n1976" ) ) v3138 : Option [ v3138~2 ] , v3139 : Option [ v3140 ] , v505 : Option [ Seq [ v94 ] ] , v3022 : Option [ v3022~2 ] )
+L99 def v3141 : v3142 = v3142 ( v899 = v899 , v3127 = v3127 , v1659 = v1659 , v3130 = v3130 , v3131 = v3131 , v3132 = v3132 , v3133 = v3133 , v3134 = v3134 , v3135 = v3135 , v906 = v906 , v122 = v122 , v121~2 = v121~2 , v3143 = v3138 , v3139 = v3139 , v505 = v505 , v3022 = v3022 )
+L124 case class v3142 ( v899 : Option [ String ] , v3127 : Long , v1659 : Long , @ v3128 ( v3129 = v778 [ Long ] ) v3130 : Option [ Long ] , @ v3128 ( v3129 = v778 [ Long ] ) v3131 : Option [ Long ] , v3132 : Long , v3133 : Long , @ v3128 ( v3129 = v778 [ Long ] ) v3134 : Option [ Long ] , v3135 : Option [ Seq [ v3136 ] ] , v906 : Option [ Seq [ v906~2 ] ] , v122 : Metadata , v121~2 : v121 , v3143 : Option [ v3138~2 ] , v3139 : Option [ v3140 ] , v505 : Option [ Seq [ v94 ] ] , v3022 : Option [ v3022~2 ] )
+L150 protected def spark : SparkSession
+L158 if ( ! spark . sessionState . conf . getConf ( v142 . m660 ) )
+L168 val v3026 = v3144 . Map [ String , Any ] ( "n1977" -> false )
+L169 v3026 ( "n1978" ) = v2674 . m328 . map ( _ . m33 ) . m18 ( - 1 )
+L170 v3026 ( "n1979" ) = v2674 . m1470 . map ( _ . m33 ) . m18 ( - 1 )
+L179 v532 . m1471 ( spark , v90~2 , v365 , "n1980" , v3145 . map ( _ . m664 ) )
+L183 v532 . m1471 ( spark , v90~2 , v365 , "n1608" , v3146 . map ( _ . m650 ) )
+L189 v3026 ( "n1981" ) = v3147 - v3148
+L190 val v3149 = ( if ( spark . conf . get ( v142 . m1472 ) ) { v113 . toJson ( v2674 ) } else { v113 . toJson ( v2674 . m1473 ) } ) + "\\n"
+L196 v3026 ( "n1982" ) = v480 . m218 ( ) - v3147
+L198 v3026 ( "n1983" ) = v3149 . m24
+L203 v183 . write ( v3149 . getBytes ( v2087 ) )
+L205 v3026 ( "n1984" ) = v480 . m218 ( ) - v3148
+L206 v3026 ( "n1977" ) = true
+L218 v447 ( v90~2 , v652 = "n1109~2.n1506.n1247" , v63 = v3026 )
+L244 def v3150 ( spark : SparkSession , v90~2 : v90 , v3151 : Long , v86 : Seq [ v396~2 ] , v3152 : Option [ Metadata ] , v3153 : Option [ v121 ] , v3154 : String , v3155 : Option [ String ] , v3156 : v3157 [ v532 , v2958 ] , v3158 : Boolean , v3159 : Boolean ) : v3157 [ String , v2958 ] =
+L294 val v3160 = v3161 . m1439 ( _ . m53 == null ) . m1439 ( _ . m360 == null ) . m1439 ( _ . m1276 . isEmpty && v3158 )
+L301 val v3162 = v3160 . m18 {
+L304 v3162 -> None
+L391 val v3138 = if ( spark . conf . get ( v142 . m1474 ) )
+L392 v3163 . m1276 . map {
+L401 val v2 = spark . sessionState . conf
+L403 val v3164 = v2 . getConf ( v142 . m1475 )
+L404 val v3165 = v2 . getConf ( v142 . m1476 )
+L409 val v3166 = v3167 && v3163 . m1477 . m296 && ! v3168
+L412 val v3169 = v3164 && ( v3170 || v3166 )
+L417 var v3130 = if ( v3169 )
+L418 v3163 . m1478 . m562 ( v3171 . flatMap ( _ . m1478 ) )
+L421 var v3131 = if ( v3169 )
+L422 v3163 . m1477 . m562 ( v3171 . flatMap ( _ . m1477 ) )
+L425 val v3139 = if ( v3169 && v3165 )
+L427 v3163 . m1479 . m562 ( v3171 . flatMap ( _ . m1479 ) ) . map ( v3172 => v3140 ( v3172 . m1480 . clone ( ) ) )
+L438 v3138 . foreach ( _ . insert ( v112 . m33 ) )
+L442 v3130 = v3130 . map ( _ + v3173 )
+L443 v3131 = v3131 . map ( _ + v3174 )
+L444 v3139 . foreach ( _ . insert ( v3173 ) )
+L454 v3138 . foreach ( _ . remove ( v1250 ) )
+L458 v3130 = v3130 . map ( _ - v3173 )
+L459 v3131 = v3131 . map ( _ - v3174 )
+L460 v3139 . foreach ( _ . remove ( v3173 ) )
+L483 val v3175 = v3176 ( v3127 = v3127 , v1659 = v1659 , v3130 = v3130 , v3131 = v3131 , v3138 = v3138 , v3139 = v3139 )
+L490 if ( v3175 . m23 )
+L491 val v3177 = v2 . getConf ( v142 . m1481 )
+L493 v447 ( v90~2 , v652 = "n1109~2.n1506.n1985.n1986" , v63 = Map ( "n1987" -> v3178 , "n1988" -> v3154 , "n1989" -> v3175 , "n1990" -> v3177 , "n1991" -> v3163 . m1482 , "n1992" -> v3163 . m250 , "n1993" -> v86 . count ( _ . m47 [ v94 ] ) , "n1994" -> v86 . count ( _ . m47 [ v577~2 ] ) , "n1995" -> v3179 , "n1996" -> v3180 ) )
+L507 if ( v3177 )
+L559 val v3026 = Map ( "n1987" -> v3178 , "n1997" -> v1659 , "n1998" -> v3127 , "n1999" -> v3181 , "n2000" -> v3182 , "n2001" -> v3183 . m33 , "n2002" -> v3184 . m33 , "n2003" -> v3185 . m33 , "n1988" -> v3154 , "n2004" -> v113 . toJson ( v3183 . take ( INT ) ) , "n2005" -> v113 . toJson ( v3184 . take ( INT ) ) , "n2006" -> v113 . toJson ( v3185 . take ( INT ) ) , "n2007" -> v113 . toJson ( v25~2 . take ( INT ) ) )
+L574 v447 ( v90~2 , v652 = "n1109~2.n2008.n2009.n2010" , v63 = v3026 )
+L588 v3186 ( v2958 ( v899 = v3155 , v3127 = v3127 , v1659 = v1659 , v3130 = v3130 , v3131 = v3131 , v3132 = 1 , v3133 = 1 , v3134 = v1241 , v122 = v122 , v121~2 = v121~2 , v3135 = v3135 , v906 = v906 , v505 = v505 , v3139 = v3139 , v3138 = v3138 , v3022 = v3022 ) )
+L609 private def v3176 ( v3127 : Long , v1659 : Long , v3130 : Option [ Long ] , v3131 : Option [ Long ] , v3138 : Option [ v3138~2 ] , v3139 : Option [ v3140 ] ) : Map [ String , Any ] =
+L619 val v3187 = Seq ( "n2011" -> Some ( v3127 ) , "n1951" -> Some ( v1659 ) , "n2012" -> v3130 , "n2013" -> v3131 ) . collect {
+L625 val v3188 = Seq ( "n2014.n2015" -> v3138 . map ( _ . m1289 ) , "n2014.n2016" -> v3138 . map ( _ . m1290 ) , "n2017.n2018" -> v3139 . map ( _ . m1480 ) ) . flatMap {
+L633 ( v3187 ++ v3188 ) . m15
+L652 if ( ! spark . conf . get ( v142 . m1483 ) )
+L677 val v3189 = spark . sessionState . conf . getConf ( v142 . m1484 )
+L678 if ( v1143 . max ( v3190 . m33 , v3191 . m33 ) > v3189 ) return None
+L683 val v3192 = new v695 ( v696 = None , v697 = None , v308 = v90~2 . m223 , v698 = spark . sessionState . conf . getConf ( v142 . m1485 ) )
+L691 v3192 . append ( v3178 - 1 , v3191 . m350 )
+L692 v3192 . append ( v3178 , v3190 . m350 )
+L693 Some ( v3192 . m1486 . m2 ) . filter ( _ . m33 <= v3189 )
+L716 val v3192 = new v695 ( v696 = None , v697 = None , v308 = v90~2 . m223 , v698 = spark . sessionState . conf . getConf ( v142 . m1485 ) )
+L724 val v3189 = spark . sessionState . conf . getConf ( v142 . m1487 )
+L726 v3192 . append ( v3178 - 1 , v3193 . m341 )
+L727 v3192 . append ( v3178 , v3194 . m341 )
+L735 Some ( v3192 . m1488 . m2 ) . filter ( _ . m33 <= v3189 )
+L757 val v3195 = spark . sessionState . conf . getConf ( v142 . m1489 )
+L760 if ( v1143 . max ( v3196 , v3197 ) > v3195 )
+L788 val v3192 = new v695 ( v696 = None , v697 = None , v308 = v90~2 . m223 , v698 = spark . sessionState . conf . getConf ( v142 . m1485 ) )
+L795 v3192 . append ( v3178 - 1 , v3198 . map ( v3199 ) . m350 )
+L796 v3192 . append ( v3178 , v667 . map ( v3199 ) . m350 )
+L797 Some ( v3192 . m328 )
+L918 val v3200 = SparkSession . m348
+L934 val spark = v3200 . m18 {
+L937 if ( spark . sessionState . conf . getConf ( v142 . m1490 ) )
+L1012 val v3026 = Map ( "n1301" -> v365 , "n2019" -> v3201 , "n2020" -> v3202 . m33 , "n2021" -> v3203 . m33 , "n2022" -> v113 . toJson ( v3202 ) , "n2023" -> v3204 , "n2024" -> v3205 , "n2025" -> v3206 . m18 ( "" ) )
+L1025 v447 ( this . m194 , v652 = "n1109~2.n2008.n2009.n2026" , v63 = v3026 )
+L1062 val v3207 = v3208 . map ( _ . m664 )
+L1063 val v3209 = v3207 . m33 != v3207 . m156 . m33
+L1067 if ( v3209 || v3210 )
+L1068 val v3211 = v3207 . groupBy ( v2711 ) . filter ( _ . m4 . m33 > 1 ) . m285 . m2
+L1072 val v3026 = Map ( "n2027" -> v3212 , "n2028" -> v3213 , "n1301" -> v365 , "n2029" -> v697 , "n2030" -> v3211 , "n2031" -> v3210 )
+L1080 v3214 + = ( "n1980" -> v113 . toJson ( v3026 ) )
+L1095 val v3026 = Map ( "n2032" -> v3212~2 , "n2033" -> v3213 , "n1301" -> v365 )
+L1100 v3214 + = ( "n1608" -> v113 . toJson ( v3026 ) )
+L1126 if ( spark . sessionState . conf . getConf ( v142 . m1474 ) )
+L1127 v3215 ( v2674 . m1276 , v3216 . m1276 )
+L1132 ( v2674 . m1478 v3217 v3218 . m1478 ) . foreach {
+L1135 ( v2674 . m1477 v3217 v3218 . m1477 ) . foreach {

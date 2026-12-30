@@ -1,0 +1,15 @@
+language scala
+L19 import org.apache.spark.sql.types.star
+L20 import org.apache.spark.sql.functions.star
+L21 import org.apache.spark.sql.Row
+L22 import org.apache.spark.sql.SparkSession
+L26 val spark = SparkSession . builder ( ) . appName ( "n1152" ) . master ( s636[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . getOrCreate ( )
+L51 val v200 = spark . sparkContext . parallelize ( v63 )
+L53 val v201 = spark . createDataFrame ( v200 , v202 )
+L55 v201 . write . option ( "overwriteSchema" , "true" ) . mode ( "overwrite" ) . format ( "delta" ) . saveAsTable ( s14[letters] )
+L76 val v203 = spark . sparkContext . parallelize ( v204 )
+L78 val v205 = spark . createDataFrame ( v203 , v206 )
+L81 v205 . write . mode ( "append" ) . option ( "mergeSchema" , "true" ) . format ( "delta" ) . insertInto ( s14[letters] )
+L87 spark . sql ( sql`SELECT * FROM TEMPLATE` ) . show ( false )
+L92 spark . sql ( sql`DROP TABLE IF EXISTS TEMPLATE` )
+L94 spark . stop ( )

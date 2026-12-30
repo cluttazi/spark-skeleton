@@ -1,0 +1,8 @@
+language scala
+L19 import org.apache.spark.sql.{OTHER,SparkSession}
+L20 import org.apache.spark.sql.OTHER.OTHER
+L25 val v2748 = new v7834 ( ( ) => spark . range ( 1 , INT ) )
+L26 val v12623 = v2748 . m26
+L28 assert ( v12623 v2542 v2748 . m26 )
+L29 SparkSession . setActiveSession ( spark . newSession ( ) )
+L31 assert ( v12623 v2559 v2748 . m26 )

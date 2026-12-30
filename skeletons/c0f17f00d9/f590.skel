@@ -1,0 +1,54 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.clustering.OTHER
+L20 import org.apache.spark.sql.delta.OTHER.clustering.OTHER.OTHER
+L21 import org.apache.spark.sql.delta.star
+L22 import org.apache.spark.sql.delta.OTHER.{OTHER,Metadata,OTHER}
+L23 import org.apache.spark.sql.delta.OTHER.OTHER
+L24 import org.apache.spark.sql.delta.OTHER.OTHER
+L25 import org.apache.spark.sql.delta.OTHER.OTHER
+L26 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L27 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.internal.OTHER
+L30 import org.apache.spark.sql.SparkSession
+L31 import org.apache.spark.sql.OTHER.expressions.OTHER
+L32 import org.apache.spark.sql.OTHER.types.OTHER.OTHER
+L33 import org.apache.spark.sql.types.{ArrayType,AtomicType,DataType,MapType,StructType}
+L45 private def v7210 ( spark : SparkSession , v1514 : Seq [ String ] , v88 : StructType ) : Seq [ String ] =
+L69 protected final def v4091 ( spark : SparkSession , v84 : v85 , v88 : StructType , v2260 : Seq [ String ] , v149~2 : Map [ String , String ] , v5975 : Boolean , v5976 : Boolean ) : Unit =
+L87 val v539 = v7211 ( spark , v84 , v765 , v5975 , v5703 )
+L88 val v7212 = v7210 ( spark , v2260 , v765 )
+L91 def v7213 : Boolean = v84 . m53 . schema != v539
+L94 def v7214 : Boolean = v7212 . m23 && v84 . m53 . m281 != v7212
+L96 def v7215 : Boolean = v84 . m53 . m281 != v7212
+L97 v4775 . m2348 ( v539 , v7212 , v3590 = false )
+L116 v84 . m215 ( Metadata ( v1634 = v1634 , v87 = v765 . m608 , v2260 = v7212 , v149~2 = v7216 , v4546 = Some ( v480 . m218 ( ) ) ) )
+L124 else if ( v5975 && v5703 && ( v7213 || v7215 ) )
+L127 val v604 = v84 . m53 . copy ( v87 = v765 . m608 , v2260 = v7212 )
+L136 v84 . m2977 ( v604 )
+L137 else if ( v7213 && v2826 && ! v7214 )
+L145 val v7217 = v3964 . m2740 ( v84 , v88 = v539 , v3469 = v84 . m53 . schema )
+L151 v84 . m215 ( v84 . m53 . copy ( v87 = v7217 . m608 ) )
+L153 else if ( v7213 || v7214 )
+L157 if ( v7213 )
+L160 if ( v7214 )
+L161 v7218 . m2978 ( v84 . m53 . m281 , v7212 )
+L166 v7218 . m2979 ( spark . sessionState . conf )
+L213 private [ v691 ] def v7211 ( spark : SparkSession , v84 : v85 , v765 : StructType , v5975 : Boolean , v5703 : Boolean ) : StructType =
+L222 v6410 ( spark , v84 . m360 , v84 . m53 , v765 )
+L225 v3571~2 . m1628 ( v3585 = v679 . m336 ( v84 . m53 ) , v3586 = v3587 . m1491 ( spark . sessionState . conf ) )
+L250 private def v7219 ( spark : SparkSession , v91~2 : Seq [ String ] , v122 : Metadata , v7220 : DataType , v7221 : DataType ) : Unit =
+L256 val v6412 = v2788 . m1332 ( spark , v91~2 , v122 )
+L258 if ( v6412 . m23 )
+L259 throw v1155 . m2980 ( v91~2 , v7220 , v7221 , v6412 )
+L280 private def v7222 ( spark : SparkSession , v91~2 : Seq [ String ] , v121~2 : v121 , v122 : Metadata , v7220 : DataType , v7221 : DataType ) : Unit =
+L287 val v7223 = v608 . m1331 ( spark , v91~2 , v121~2 , v122 . schema )
+L289 if ( v7223 . m23 )
+L290 throw v1155 . m2981 ( v91~2 , v7220 , v7221 , v7223 )
+L313 private def v7224 ( spark : SparkSession , v91~2 : Seq [ String ] , v121~2 : v121 , v122 : Metadata , v7220 : DataType , v7221 : DataType ) : Unit = ( v7220 , v7221 ) match
+L323 v7224 ( spark , v91~2 : + "n2372" , v121~2 , v122 , v2083 . m674 , v1172 . m674 )
+L326 v7224 ( spark , v91~2 : + "n1171" , v121~2 , v122 , v2083 . m675 , v1172 . m675 )
+L328 v7224 ( spark , v91~2 : + "n1142" , v121~2 , v122 , v2083 . m676 , v1172 . m676 )
+L332 v7219 ( spark , v91~2 , v122 , v7220 , v7221 )
+L333 v7222 ( spark , v91~2 , v121~2 , v122 , v7220 , v7221 )
+L341 private def v6410 ( v345 : SparkSession , v121~2 : v121 , v122 : v86 . m53~3 , v765 : StructType ) : Unit = v554 . m381 ( v122 . schema , v765 )
+L352 v7224 ( spark = v345 , v91~2 = v3965 : + v1171 . m19 , v121~2 = v121~2 , v122 = v122 , v7220 = v1171 . m211 , v7221 = v7225 . m211 )

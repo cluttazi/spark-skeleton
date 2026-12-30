@@ -1,0 +1,2 @@
+language scala
+L266 assert ( v686~2 . m685 . get ( ) == sql`CREATE TABLE` )

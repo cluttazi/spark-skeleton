@@ -1,0 +1,33 @@
+language scala
+L23 import org.apache.spark.sql.delta.star
+L24 import org.apache.spark.sql.delta.OTHER.{OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.delta.OTHER.OTHER.star
+L26 import org.apache.spark.sql.delta.util.OTHER
+L29 import org.apache.spark.sql.{OTHER,Row}
+L30 import org.apache.spark.sql.OTHER.OTHER
+L86 var v2921 = sql`CREATE TABLE TEMPLATE ( n183 INT ) USING DELTA`
+L88 v2921 + = sql`CLUSTER BY ( $ { n2376 . n1344 (` , s4224[edge]
+L92 v2921 + = sql`TBLPROPERTIES ( TEMPLATE )`
+L115 spark . sql ( sql`INSERT INTO TEMPLATE n1110 1` )
+L116 spark . sql ( sql`INSERT INTO TEMPLATE n1110 INT` )
+L196 val v5 = v90 . m49 ( spark , v1288 . m83 )
+L201 sql ( sql`INSERT INTO TABLE delta . `n9` VALUES ( 1 ) , ( INT ) , ( INT )` )
+L204 v1927 ( v1605 , "n4520" , v1929 = "n4521" , v1731 = Map ( "n1131" -> v5 . m57 . m10 ) )
+L209 v5 =>
+L210 v5 . m3504 == "n4522" && v5 . m1296 . m18 ( "n3388" , null ) == v11744 . m3862
+L221 v11745 ( v8177 , v11746 = Seq ( "n1131" , "n1301" , "n2125" , "n2179" , "n2181" , "n1558" , "n4523" ) , v11747 = Seq ( "n3059.n4166" , "n3059.n4524" , "n2404.n2405" ) , v11748 = Map ( "n1131" -> v5 . m57 . m10 , "n1301" -> v2468 , "n2125" -> ( s4225[letters] + s4226[letters] ) , "n2179" -> - 1 , "n2181" -> v11749 , "n1558" -> Map ( "delta.minReaderVersion" -> s950[digits] , "delta.minWriterVersion" -> s1052[digits] , "n1109~2.n1182.n1691" -> "n1184" , "n1109~2.n1182.n1448" -> "n1184" , s1170[letters] -> "n1184" , "n1109~2.n1182.n2153" -> "n1184" , "n1109~2.n1182.n4525" -> "n1184" , "delta.enableInCommitTimestamps" -> "true" ) , "n4523" -> v2393~2 ) )
+L270 sql ( sql`CREATE TABLE n1919 SHALLOW CLONE TEMPLATE` )
+L272 sql ( sql`CREATE TABLE n1920 SHALLOW CLONE TEMPLATE n1487` + sql`( s1170[letters] = "n1184" )` )
+L280 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT ) , ( INT ) , ( INT ) , ( INT )` )
+L281 v718 ( sql ( sql`SELECT * FROM TEMPLATE` ) , Seq ( Row ( 1 ) , Row ( INT ) , Row ( INT ) , Row ( INT ) , Row ( INT ) , Row ( INT ) ) )
+L303 sql ( sql`INSERT INTO n1919 VALUES ( 1 ) , ( INT )` )
+L313 v1117 ( sql`ALTER TABLE n1523 n1560 n4128 IF n4526 TO n3079 n3958` )
+L316 spark . sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( s14[letters] = "false" )` )
+L326 v1117 ( sql`ALTER TABLE n1523 n1560 n4128 IF n4526 TO n4518~2 n3958` )
+L329 spark . sql ( sql`ALTER TABLE TEMPLATE UNSET TBLPROPERTIES ( s14[letters] )` )
+L356 v1117 ( sql`ALTER TABLE n1523 n1560 n4128 IF n4526 TO n4527 CATALOG - n1599~2` )
+L359 spark . sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 s14[letters]` )
+L375 spark . sql ( sql`ALTER TABLE TEMPLATE SET n1487` + sql`( s1170[letters] = "n1184" )` )
+L385 spark . sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 s14[letters]` )
+L396 spark . sql ( sql`ALTER TABLE TEMPLATE DROP n1182~2 s14[letters]` )
+L411 sql ( sql`INSERT INTO TEMPLATE n1110 INT` )

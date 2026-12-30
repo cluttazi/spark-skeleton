@@ -1,0 +1,46 @@
+language scala
+L21 import org.apache.spark.sql.delta.OTHER.OTHER
+L22 import org.apache.spark.sql.delta.OTHER.OTHER
+L23 import org.apache.spark.sql.delta.util.OTHER
+L24 import org.apache.spark.sql.delta.util.OTHER.OTHER
+L32 import org.apache.spark.SparkConf
+L33 import org.apache.spark.sql.{DataFrameWriter,OTHER,Row}
+L34 import org.apache.spark.sql.OTHER.OTHER
+L35 import org.apache.spark.sql.OTHER.catalog.OTHER
+L36 import org.apache.spark.sql.functions.current_timestamp
+L37 import org.apache.spark.sql.OTHER.OTHER
+L38 import org.apache.spark.sql.delta.OTHER.OTHER.OTHER
+L56 val v446 = spark . sessionState . catalog . m370 ( v719 ( v165 ) )
+L58 val v25~2 = v90 . m49 ( spark , v446 ) . update ( ) . m328 . collect ( )
+L63 assert ( v25~2 . m23 )
+L65 v25~2 . foreach {
+L92 private def v9070 : DataFrameWriter [ Row ] =
+L93 ( 1 v101 INT ) . map ( v95 => ( v95 , v95 . m10 ) ) . toDF ( "n3097" , "n1100" ) . withColumn ( "n1101" , current_timestamp ( ) ) . repartition ( INT ) . write . format ( "delta" )
+L102 private def v4517 ( v169 : String ) : Map [ String , String ] = sql ( sql`DESCRIBE n1149~2 TEMPLATE` ) . collect ( ) . head . getAs [ Map [ String , String ] ] ( "n1558" )
+L113 val v1690 = v4517 ( v165 )
+L114 case ( v35 , v36 ) => assert ( v1690 . get ( v35 ) . contains ( v36 ) )
+L115 v35 => assert ( ! v1690 . contains ( v35 ) )
+L123 val v9071 = spark . m65
+L124 v8742 ( v9071 >= s2120[digits] && ! v9071 . contains ( "n2158~3" ) && ! v9071 . contains ( "n3606" ) , s2311[digits,letters,space] )
+L137 v9070 . option ( v7888 , v7889 ( v1573 ) ) . saveAsTable ( "n1919" )
+L143 v9072 ( sql`CREATE TABLE n1473 n1896 n3607` ) ( Seq ( ( v8736 , v9073 ) , ( v8740 , v3050 ) ) )
+L148 sql ( sql`CREATE TABLE n1919 ( n3097 INT , n1100 STRING , n1101 TIMESTAMP ) USING DELTA | OPTIONS ( s14[letters] = s14[letters] )` . m32 )
+L151 v9070 . mode ( "append" ) . saveAsTable ( "n1919" )
+L158 v9072 ( sql`CREATE TABLE n1487 n1896 n3607` ) ( Seq ( v9073 , v3050 ) )
+L161 sql ( sql`CREATE TABLE n1919 ( n3097 INT , n1100 STRING , n1101 TIMESTAMP ) USING DELTA | TBLPROPERTIES ( s14[letters] = s14[letters] )` . m32 )
+L164 v9070 . mode ( "append" ) . saveAsTable ( "n1919" )
+L179 v9070 . saveAsTable ( "n1919" )
+L192 sql ( sql`CREATE TABLE n1919 ( n3097 INT , n1100 STRING , n1101 TIMESTAMP ) USING DELTA | TBLPROPERTIES ( s14[letters] = s14[letters] )` . m32 )
+L195 v9070 . mode ( "append" ) . saveAsTable ( "n1919" )
+L204 sql ( sql`CREATE TABLE n1919 ( n3097 INT , n1100 STRING , n1101 TIMESTAMP ) USING DELTA | TBLPROPERTIES ( s14[letters] = s14[letters] )` . m32 )
+L208 v9070 . option ( v7888 , v7889 ( v8736 ) ) . mode ( "append" ) . saveAsTable ( "n1919" )
+L214 v1117 ( sql`CREATE TABLE n1955 n3608` )
+L219 sql ( sql`CREATE TABLE n1919 ( n3097 INT , n1100 STRING , n1101 TIMESTAMP ) USING DELTA | OPTIONS ( s14[letters] = s14[letters] )` . m32 )
+L223 v9070 . mode ( "append" ) . saveAsTable ( "n1919" )
+L229 v1117 ( sql`CREATE TABLE n1564 n3608` )
+L235 sql ( sql`CREATE TABLE n1919 ( n3097 INT , n1100 STRING , n1101 TIMESTAMP ) USING DELTA | TBLPROPERTIES ( s14[letters] = s14[letters] )` . m32 )
+L239 v9070 . mode ( "append" ) . saveAsTable ( "n1919" )
+L245 v1117 ( sql`ALTER TABLE n1593 CHANGE n1439 PARQUET n1301` )
+L247 sql ( sql`CREATE TABLE n1919 ( n3097 INT , n1100 STRING , n1101 TIMESTAMP ) USING DELTA | TBLPROPERTIES ( s14[letters] = s14[letters] )` . m32 )
+L251 sql ( sql`ALTER TABLE n1919 SET TBLPROPERTIES ( s14[letters] = s14[letters] )` )
+L253 v9070 . mode ( "append" ) . saveAsTable ( "n1919" )

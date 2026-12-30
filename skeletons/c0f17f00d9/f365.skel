@@ -1,0 +1,9 @@
+language scala
+L19 import org.apache.spark.sql.delta.OTHER.star
+L20 import org.apache.spark.sql.util.OTHER.star
+L22 import org.apache.spark.sql.SparkSession
+L23 import org.apache.spark.sql.OTHER.expressions.OTHER
+L24 import org.apache.spark.sql.types
+L25 import org.apache.spark.sql.types.{LongType,MetadataBuilder,StructField}
+L28 def v3306 ( spark : SparkSession , v121~2 : v121 , v532~2 : v693 , v86 : v110 [ v396~2 ] , v365 : Long ) : v110 [ v396~2 ] =
+L38 if ( v3261 . m1515 ( spark , v532~2 . m53 ) )
