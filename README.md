@@ -134,6 +134,7 @@ Your project is only read, none of its code is run, and nothing is sent anywhere
 
 ## Good to know
 
+- It knows the calls of Spark, Spark ML and Delta Lake.
 - It reads Python, SQL, Scala, Java and notebooks, and queries wherever they are: in a call, in a variable, or in a `.sql` or `.txt` file.
 - **No business logic comes out.** Names, values, numbers, texts and comments are hidden, also when a column has the name of a Spark word such as `cost`, `user` or `location`. What stays is the shape, such as `SELECT n1 FROM n2 WHERE n3 > INT`.
 - The same commit always gives the same skeleton, on every computer.

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROGRAM = ROOT / "spark_skeleton.py"
 # If one of these changes, skeletons made before can no longer be compared with new ones: raise FORMAT in the program, then change it here
-EXPECTED_ID = "6d71a54564"
+EXPECTED_ID = "bc63e1bff1"
 
 FILES = {
     "jobs/load.py": '''from pyspark.sql import SparkSession, functions as F
@@ -139,6 +139,12 @@ class Skeleton(unittest.TestCase):
         r, out, private = self.run_it(); self.assertIn("AWS access key | k.py, only in the history", r.stdout)
         for text in (r.stdout, r.stderr, *(p.read_text(encoding="utf-8") for d in (out, private) for p in d.iterdir())): self.assertNotIn(key, text)
 
+    def test_every_kind_of_key_is_found(self):
+        """Also with the quick look that comes first. The keys are put together here, so that nobody takes them for real ones"""
+        x = "Q7w8" * 20; keys = ["-----BEGIN RSA PRIV" + "ATE KEY-----", "AKIA" + "Q7" * 8, "ASIA" + "Q7" * 8, "ghp_" + x[:36], "github_pat_" + x[:50], "dapi" + "a1" * 16, "xoxb-" + x[:20], "AIza" + x[:35], "accountkey=" + x[:60] + "==", 'fs.azure.account.key.a.b", "' + x + '"', "?sig=" + x[:40], "sk-" + x[:30], "eyJ" + x[:20] + ".eyJ" + x[:20] + "." + x[:20], "ftp://me:" + x[:9] + "@h", "JDBC:a:b;PASSWORD=" + x[:9]]
+        keys += [f'{n} = "{x[:9]}"' for n in ("password", "PASSWD", "pwd", "secret", "secret_key", "SecretKey", "api_key", "apikey", "access_key", "auth_token", "client_secret", "sfPassword")]
+        repo = self.make({f"k{i:02}.txt": k + "\n" for i, k in enumerate(keys)} | {"a.py": "spark.range(1)\n"}, "keys"); r, _, _ = self.run_it(repo); self.assertEqual(r.returncode, 0, r.stderr); self.assertEqual(sorted(set(re.findall(r"\| k(\d+)\.txt:1$", r.stdout, re.M))), [f"{i:02}" for i in range(len(keys))])
+
     def test_repository_is_not_changed(self):
         before = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in self.repo.rglob("*") if p.is_file()}; self.run_it()
         self.assertEqual(before, {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in self.repo.rglob("*") if p.is_file()})
@@ -174,6 +180,128 @@ class Skeleton(unittest.TestCase):
 
     def test_no_commit(self):
         empty = self.tmp / "empty"; empty.mkdir(); git(empty, "init", "-q"); r, _, _ = self.run_it(empty); self.assertEqual(r.returncode, 1); self.assertIn("STOP", r.stderr)
+
+
+class Api(unittest.TestCase):
+    """What is Spark's own is shown, and what only looks like it is not. Every example is invented"""
+    setUp, make, run_it = Skeleton.setUp, Skeleton.make, Skeleton.run_it
+
+    def skeleton(self, files):
+        """{file: its skeleton}"""
+        r, out, private = self.run_it(self.make(files, "api"), more=("--spark-version", "4.0.0")); self.assertEqual(r.returncode, 0, r.stdout + r.stderr); return {n: (out / f"{k}.skel").read_text(encoding="utf-8") for k, n in json.loads((private / "map.json").read_text(encoding="utf-8"))["files"].items()}
+
+    def parts(self, text, *parts): [self.assertIn(p, text) for p in parts]
+
+    def test_delta_in_python(self):
+        s = self.skeleton({"a.py": '''from delta.tables import DeltaTable
+t = DeltaTable.forPath(spark, "/acme/x")
+t.alias("o").merge(new.alias("w"), "o.acmeid = w.acmeid").whenMatchedUpdate(condition="w.acmeday > o.acmeday", set={"acmeprice": "w.acmeprice * 4711"}).whenNotMatchedInsertAll().execute()
+t.delete("acmeday < 'acmeold'")
+t.update("acmeid = 4712", {"acmeprice": "acmeprice + 1"})
+DeltaTable.forName(spark, "acmet").optimize().where("acmeday = 'acme'").executeZOrderBy("acmeid")
+df.write.format("delta").option("replaceWhere", "acmeday >= 'acmestart'").save(p)
+'''})["a.py"]
+        self.parts(s, "DeltaTable.forPath(spark, ", "sql`n", ".whenMatchedUpdate(condition=sql`n", ".whenNotMatchedInsertAll().execute()", "delete(sql`n", " + 1`", ".optimize().where(sql`n", '.executeZOrderBy("n', '.option("replaceWhere", sql`n')
+        self.assertNotRegex(s, r"(?i)acme|471\d|\bm\d")
+
+    def test_a_path_is_no_condition(self):
+        s = self.skeleton({"a.py": 'df = spark.table("t")\ndf.merge(o, "acmekey").delete("acme/x")\n'})["a.py"]; self.assertNotIn("sql`", s); self.assertNotIn("acme", s)
+
+    def test_delta_in_scala(self):
+        s = self.skeleton({"A.scala": '''import io.delta.tables._
+import org.apache.spark.sql.functions._
+object AcmeA {
+  val acmet = DeltaTable.forName(spark, "acmes.acmet")
+  acmet.as("o").merge(acmenew.as("w"), "o.acmeid = w.acmeid").whenMatched("w.acmeday > 4711").updateAll().whenNotMatched().insertExpr(Map("acmea" -> "w.acmea + 1")).execute()
+  acmet.toDF.show()
+  if (acmet == null || acmex >= 1) acmet.vacuum(4712)
+  val acmey = spark.read.schema(StructType.fromDDL("acmea INT, acmeb STRING")).load(p).as[AcmeRow].groupByKey(_.acmea).mapGroups { (k, i) => i.head.getAs[String]("acmeb") }
+}
+'''})["A.scala"]
+        self.parts(s, "import io.delta.tables.star", "DeltaTable . forName ( spark , ", ", sql`n", ". whenMatched ( sql`n", ". updateAll ( )", ". execute ( )", ". toDF . show ( )", " == null || ", " >= 1", ". vacuum ( INT )", "fromDDL ( sql`n", " INT , n", ". mapGroups", '. getAs [ String ] ( "n', '" -> sql`n')
+        self.assertNotRegex(s, r"(?i)acme|471\d|\bm\d+ [(]")
+
+    def test_what_the_owner_wrote_is_not_the_api(self):
+        """A function or class of the owner is hidden, also when Spark has one with this name"""
+        s = self.skeleton({"A.scala": '''import org.apache.spark.sql.functions._
+import com.acme.Metadata
+case class Trigger(a: Int)
+object Jobs {
+  def position(d: DataFrame): DataFrame = d.filter(rank(d) > 1)
+  def rank(d: DataFrame) = d.count()
+  val x = position(spark.table("t")).as[Trigger].withColumn("c", upper(col("d")))
+  val y = withMetadata(spark, Metadata(1)) + this.location(spark)
+}
+''', "B.java": '''class Reports {
+  Dataset<Row> product(SparkSession s) { return s.table("t"); }
+  Dataset<Row> x = product(spark).select(upper(col("a")));
+}
+''', "a.py": '''from pyspark.sql import DataFrame
+class Jobs:
+    def location(self, df: DataFrame): return df.count()
+    def run(self, df: DataFrame): return self.location(df.select("a")).show()
+'''}); every = "\n".join(s.values())
+        self.assertNotRegex(every, r"(?i)\b(position|rank|trigger|metadata|withMetadata|product|location)\b"); self.parts(every, "upper ( col ( ", ".count()", ". table ( ", ".show()")
+
+    def test_words_of_the_skeleton_itself(self):
+        """file, language, item and others are written by us. As a name of the owner they are hidden"""
+        s = self.skeleton({"A.scala": 'object A {\n  val file = spark.table("t")\n  val language = file.count()\n  val kept = file.join(statements, "k")\n  val other = file.select(slice(col("a"), 1, 1))\n}\n'})["A.scala"]; self.parts(s, "slice ( col ("); self.assertNotRegex(s.split("\n", 1)[1], r"\b(file|language|kept|statements|other)\b")
+
+    def test_machine_learning(self):
+        s = self.skeleton({"a.py": '''from pyspark.ml import Pipeline
+from pyspark.ml.feature import VectorAssembler
+from pyspark.ml.regression import GBTRegressor
+a = VectorAssembler(inputCols=["acmex", "acmey"], outputCol="acmef")
+m = Pipeline(stages=[a, GBTRegressor(featuresCol="acmef", labelCol="acmel", maxIter=4711)]).fit(df)
+m.transform(df).show()
+''', "M.scala": '''import org.apache.spark.ml.feature.StringIndexer
+object M { val i = new StringIndexer().setInputCol("acmea").setHandleInvalid("skip").fit(spark.table("acmet")) }
+''', "N.scala": 'object N { val p = new Pipeline(spark.table("acmet")) }\n'})
+        self.parts(s["a.py"], "import Pipeline", "VectorAssembler(inputCols=[", "GBTRegressor(featuresCol=", "maxIter=INT)", ".fit("); self.parts(s["M.scala"], "ml.feature.StringIndexer", "new StringIndexer ( ) . setInputCol ( ", ". fit ( spark")
+        self.assertNotIn("Pipeline", s["N.scala"]); self.assertNotRegex("".join(s.values()), "acme|471")
+
+    def test_settings_of_delta(self):
+        s = self.skeleton({"a.py": '''s = SparkSession.builder.config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension").config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog").config("spark.sql.catalog.acmecat", "com.acme.AcmeCatalog").getOrCreate()
+spark.conf.set("spark.databricks.delta.schema.autoMerge.enabled", "true")
+spark.conf.set("spark.databricks.delta.acmeprice.enabled", "true")
+spark.conf.set("spark.acmeapp.schema.enabled", "true")
+spark.sql("ALTER TABLE acmet SET TBLPROPERTIES ('delta.enableChangeDataFeed' = 'true', 'delta.acmeprop' = 'acmev')")
+'''})["a.py"]
+        self.parts(s, '"spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension"', '"spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog"', '"spark.sql.catalog.OTHER", "n', '"spark.databricks.delta.schema.autoMerge.enabled"', '"spark.databricks.delta.OTHER.OTHER"', '"spark.OTHER.OTHER.OTHER"', '"delta.enableChangeDataFeed" = "true"')
+        self.assertNotIn("acme", s)
+
+    def test_commands_of_delta(self):
+        s = self.skeleton({"a.sql": "VACUUM '/acme/x' RETAIN 4711 HOURS DRY RUN;\nDESC HISTORY acmet;\nRESTORE TABLE acmet TO VERSION AS OF 4712;\nCREATE TABLE acmea SHALLOW CLONE acmeb;\nREORG TABLE acmet APPLY (PURGE);\nSELECT history, retain, restore, clone FROM generate;\n",
+            "a.py": 'spark.sql("CONVERT TO DELTA parquet.`/acme/x` NO STATISTICS PARTITIONED BY (acmep INT)")\nspark.sql("GENERATE symlink_format_manifest FOR TABLE acmet")\n'}); q = s["a.sql"].splitlines()[1:]
+        self.assertRegex(q[0], r"sql`VACUUM s\d+\[.*\] RETAIN INT HOURS DRY RUN`"); self.assertRegex(q[1], r"`DESC HISTORY n\d+`"); self.assertRegex(q[2], r"`RESTORE TABLE n\d+ TO VERSION AS OF INT`"); self.assertRegex(q[3], r"`CREATE TABLE n\d+ SHALLOW CLONE n\d+`"); self.assertRegex(q[4], r"`REORG TABLE n\d+ APPLY \( PURGE \)`")
+        self.assertRegex(q[5], r"`SELECT n\d+ , n\d+ , n\d+ , n\d+ FROM n\d+`"); self.assertRegex(s["a.py"], r"sql`CONVERT TO DELTA parquet \. `n\d+` NO STATISTICS PARTITIONED BY \( n\d+ INT \)`"); self.assertRegex(s["a.py"], r"sql`GENERATE n\d+ FOR TABLE n\d+`"); self.assertNotRegex("".join(s.values()), "acme|471")
+
+    def test_names_inside_of_a_setting(self):
+        """The name of a catalog and of a variable of the system belong to the owner, also when it is a word of Spark"""
+        s = self.skeleton({"a.py": 'spark.conf.set("spark.sql.catalog.product.type", "hadoop")\nspark.conf.set("spark.sql.catalog.local", "x")\nspark.conf.set("spark.executorEnv.user", "x")\nspark.conf.set("spark.yarn.appMasterEnv.product", "x")\n'})["a.py"]
+        self.parts(s, '"spark.sql.catalog.OTHER.type"', '"spark.sql.catalog.OTHER"'); self.assertNotRegex(s, r"\b(product|local|user)\b")
+
+    def test_classes_with_ordinary_names(self):
+        """Table or Rating in Scala may be classes of the owner in another file"""
+        s = self.skeleton({"A.scala": 'object A { val x = spark.table("t").as[Table].map(r => Statistics(r)) }\n', "B.scala": 'import org.apache.spark.sql.catalog.Table\nobject B { val x: Dataset[Table] = spark.catalog.listTables() }\n'}); self.assertNotRegex(s["A.scala"], "Table|Statistics"); self.assertIn("Dataset [ Table ]", s["B.scala"])
+
+    def test_a_table_that_is_a_path(self):
+        s = self.skeleton({"a.sql": "SELECT acmea FROM delta.`/acme/x` JOIN parquet.`acmey` JOIN delta.acmet;\nSELECT delta.`acmea` FROM delta;\n"})["a.sql"]
+        self.assertRegex(s, r"FROM delta \. `n\d+` JOIN parquet \. `n\d+` JOIN n\d+ \. n\d+"); self.assertEqual(s.count("delta"), 1)
+
+    def test_data_without_a_type(self):
+        s = self.skeleton({"a.py": '''from pyspark.sql import functions as F
+def acmeone(data): return data.select("acmea").filter("acmeb > 4711")
+def acmetwo(a, b):
+    c = a.join(b, on="acmek", how="left")
+    return c.distinct()
+def acmepath(p): return os.path.join(p, "acmef")
+''', "b.py": '"""no spark here"""\ndef f(q): return q.select("acmea").where("acmeb")\n'})
+        self.parts(s["a.py"], '.select("n', ".filter(sql`n", '.join(v', 'how="left")', ".distinct()"); self.assertNotRegex(s["a.py"], "acme|471|path"); self.assertEqual(s["a.py"].count("return"), 2)
+
+    def test_a_large_notebook(self):
+        """Only the code counts, and not its results"""
+        s = self.skeleton({"a.ipynb": json.dumps({"cells": [{"cell_type": "code", "source": "df = spark.table('acmet')", "outputs": [{"data": {"image/png": "A" * 3_500_000}}]}]})}); self.assertIn('spark.table("n', s["a.ipynb"])
 
 
 class Prompt(unittest.TestCase):
