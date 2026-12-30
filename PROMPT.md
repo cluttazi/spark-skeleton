@@ -21,14 +21,16 @@ Make a new empty folder outside of the repository (`mktemp -d`), here called WOR
 - If it was pasted into the chat, write the program out character for character.
 
 Then `sha256sum WORK/spark_skeleton.py` (on a Mac `shasum -a 256`) must say
-`ffd00337b857a75e2159423d9345820507cd967b9456933465d52571df428747`
+`d420844092a3f91af6dfdf3acbb017990ee0702c48b841f75064af68422c151a`
 If it does not, the copy is wrong: do not run it, copy it again. After the second wrong copy stop, and ask the owner to save this prompt as a file.
 
 ## Step 2: make the skeleton
 
 Run in the repository, with Python 3.9 or newer:
 `python3 WORK/spark_skeleton.py . WORK/skeleton ~/spark-skeleton-private/$(date +%Y%m%d-%H%M%S)`
-It uses no network. It reads the tracked files and the whole git history (for keys only).
+It uses no network. It reads the last commit, not the files on the disk, and the whole git history (for keys only). So the same commit always gives the same skeleton.
+- "NOTE: there are changes that are not committed": tell the owner that the skeleton is that of the last commit.
+- "STOP: Python 3.x cannot read": some files need a newer Python, and without them the skeleton would be another. Run it again with Python 3.12 or newer and two new folders, for example with `uv run --no-project --python 3.12` in place of `python3`. If there is none, tell the owner, and end.
 - "SPARK VERSION: NOT CLEAR": ask the owner which version of Spark runs this code, for Databricks the runtime. Then run it again with `--spark-version X.Y.Z` and two new folders. Never guess it.
 - "STOP: the skeleton had words that are not Spark's": nothing was made. Tell the owner, and end.
 - If the history is only a short copy, say that older commits were not searched for keys.
@@ -68,16 +70,19 @@ BEGIN PROGRAM
 #!/usr/bin/env python3
 """Spark skeleton: only the calls to Apache Spark in a repository, without names, texts, numbers or comments of its owner.
 
-    python3 spark_skeleton.py REPO OUT PRIVATE [--spark-version X.Y.Z]
+    python3 spark_skeleton.py REPO [OUT PRIVATE] [--spark-version X.Y.Z]
 
-REPO is only read. OUT gets the skeleton, which may be public. PRIVATE gets map.json (what each placeholder stands for) and secrets.txt (where keys were found): never publish it.
+REPO is a local clone and is only read. The result goes to ~/spark-skeleton-results/ID/skeleton and .../ID/private, or to two new folders of yours, OUT and PRIVATE.
+The skeleton may be public. The private folder gets map.json (what each placeholder stands for) and secrets.txt (where keys were found): never publish it.
 How it stays safe: a word goes into the skeleton only if it is one of Spark's own words (WORDS below) or a word of the language. Every other word becomes a placeholder. At the end check() reads the
-skeleton again, word by word, and deletes it if anything else is in it. The same code gives the same skeleton, byte for byte. It needs Python 3.9 or newer and git, uses no network and runs none of the code that it reads.
+skeleton again, word by word, and deletes it if anything else is in it. It needs Python 3.9 or newer and git, uses no network and runs none of the code that it reads.
+How it stays the same: it reads the last commit out of git and not the files on the disk, so local changes, line ends, the system and its language do not matter. The same commit gives the same skeleton, byte for byte,
+with every version of Python. Where an old Python cannot know that, it makes no skeleton and says so.
 
 v1 variable   u1 function or class   n1 table, column or other name in a text   s1 text   m1 unknown method   k1 unknown argument   ~2 the same name in other upper and lower case
 s1[digits,space]: what kind of text it is. INT, LONG, FLOAT: a number that is not shown. L12: the line in the original file. f1.skel: map.json knows the file.
 """
-import ast, collections, hashlib, json, os, re, shutil, subprocess, sys
+import ast, collections, hashlib, json, os, re, shutil, subprocess, sys, tempfile, threading, warnings
 from pathlib import Path
 
 FORMAT = 1
@@ -368,6 +373,18 @@ def sql(s):
     return " ".join(out)
 
 
+GRAMMAR, DEEP = (3, 12), 2000  # the newest Python whose code is read, and how deeply an expression may be nested: every version of Python agrees up to here
+
+
+def parse(source):
+    """The same tree, or the same error, with every version of Python"""
+    tree = ast.parse(source, feature_version=min(GRAMMAR, sys.version_info[:2])); level, depth = [tree], 0
+    while level:
+        level, depth = [c for n in level for c in ast.iter_child_nodes(n)], depth + 1
+        if depth > DEEP: raise RecursionError
+    return tree
+
+
 class Python:
     """The statements of a Python file that touch Spark. Everything else is only counted"""
     def __init__(self, tree):
@@ -490,10 +507,10 @@ def jvm(source):
     for m in CODE.finditer(source):
         if m.lastgroup != "comment": found.append((line, m.lastgroup, m.group()))
         line += m.group().count("\n")
-    statements, now, depth = [], [], 0
-    for i, (l, kind, t) in enumerate(found):
+    statements, now, depth, nexts, following = [], [], 0, [], ""
+    for _, kind, t in reversed(found): nexts.append(following); following = t if kind != "line" else following
+    for (l, kind, t), following in zip(found, reversed(nexts)):
         if kind == "line":
-            following = next((x[2] for x in found[i + 1:] if x[1] != "line"), "")
             if depth <= 0 and now and not following.startswith(".") and now[-1][2] not in ("=", ".", ",", "+", "&&", "||"): statements.append(now); now = []
             continue
         if t in "([": depth += 1
@@ -579,9 +596,9 @@ SECRETS = [(k, re.compile(p)) for k, p in SECRETS]; HARMLESS = re.compile(r"(?i)
 
 
 def secrets(repo, files):
-    """[(kind, where)] in the files of today and in the whole history. The value itself is never shown or kept"""
+    """[(kind, where)] in the last commit and in the whole history. The value itself is never shown or kept"""
     out = [(k, f"{name}:{i}") for name, source in files for i, l in enumerate(source.splitlines(), 1) for k, p in SECRETS if p.search(l) and not HARMLESS.search(l)]; lines = dict(files); today = {(k, w.rsplit(":", 1)[0]) for k, w in out}; commit = name = ""; old = {}
-    log = subprocess.Popen(["git", "-C", str(repo), "log", "--all", "-p", "-U0", "--no-color", "--no-ext-diff", "--no-textconv", "--format=commit %h"], stdout=subprocess.PIPE, text=True, errors="replace")
+    log = subprocess.Popen(["git", "-C", str(repo), "log", "--all", "-p", "-U0", "--no-color", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/", "--format=commit %h"], stdout=subprocess.PIPE, encoding="utf-8", errors="replace")
     for l in log.stdout:
         if l.startswith("commit "): commit = l.split()[1]
         elif l.startswith("+++ "): name = l[6:].strip()
@@ -602,7 +619,7 @@ def check(folder):
     """Reads the finished skeleton again and knows nothing of how it was made. Returns every word that is neither Spark's nor a placeholder"""
     bad = set()
     for p in sorted(folder.glob("*.skel")):
-        for n, l in enumerate(p.read_text().splitlines(), 1):
+        for n, l in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             rest = re.sub(r'"spark\.[\w.]+"', lambda m: "" if all(q == "OTHER" or setting(q) == q for q in m[0][1:-1].split(".")) else m[0], re.sub(r"^L\d+ ", "", l)); rest = re.sub(r'"([^"]*)"', lambda m: "" if PATTERN.fullmatch(m[1]) else m[0], rest)
             bad |= {f"{p.name}:{n}" for w in re.findall(r"\w+", rest) if not (w in ALLOWED or re.fullmatch(r"[vunsmk]\d+|\d{1,2}", w))}
     return sorted(bad)
@@ -615,24 +632,53 @@ Only the calls to Apache Spark of one repository, made by a program for an analy
 """
 
 
+def git(top, *a, given=None):
+    x = subprocess.run(["git", "-C", str(top), *a], input=given, capture_output=True)
+    if x.returncode: raise SystemExit(f"STOP: git {' '.join(a)} failed: {x.stderr.decode(errors='replace').strip()}")
+    return x.stdout
+
+
+def committed(top):
+    """([(name, text)] of the last commit, how many files with code were too large)"""
+    found, big, out, at = [], 0, [], 0
+    for e in git(top, "ls-tree", "-r", "-z", "-l", "--full-tree", "HEAD").split(b"\0"):
+        if not e: continue
+        about, name = e.split(b"\t", 1); mode, kind, blob, size = about.split(); name = name.decode("utf-8", errors="replace")
+        if kind != b"blob" or mode == b"120000": continue  # another repository inside of this one, or a link
+        if int(size) > 3_000_000: big += Path(name).suffix in (".py", ".sql", ".scala", ".java", ".ipynb")
+        else: found.append((name, blob, int(size)))
+    found.sort(); all_ = git(top, "cat-file", "--batch", given=b"".join(b + b"\n" for _, b, _ in found))
+    for name, blob, size in found: at = all_.index(b"\n", at) + 1; out.append((name, all_[at:at + size].decode("utf-8-sig", errors="replace"))); at += size + 1
+    return out, big
+
+
+def write(path, text): path.write_bytes(text.encode("utf-8", errors="backslashreplace"))  # the same bytes on every system
+
+
 def main():
     a = sys.argv[1:]; given = ""
     if "--spark-version" in a: i = a.index("--spark-version"); given = a[i + 1]; del a[i:i + 2]
-    if len(a) != 3 or given and not re.fullmatch(r"\d+\.\d+(\.\d+)?", given): raise SystemExit(__doc__)
-    repo, out, private = (Path(x).resolve() for x in a); top = Path(subprocess.run(["git", "-C", str(repo), "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or "/nowhere")
+    if len(a) not in (1, 3) or given and not re.fullmatch(r"\d+\.\d+(\.\d+)?", given): raise SystemExit(__doc__)
+    if len(a) == 3: make(*(Path(x).resolve() for x in a), given); return
+    home = Path.home().resolve() / "spark-skeleton-results"; home.mkdir(exist_ok=True); new = Path(tempfile.mkdtemp(prefix=".new-", dir=home))
+    try:
+        last = home / make(Path(a[0]).resolve(), new / "skeleton", new / "private", given); shutil.rmtree(last, ignore_errors=True); new.rename(last)
+        print(f"\nLook at this before you publish it: {last / 'skeleton'}\nNever publish this:                 {last / 'private'}")
+    finally: shutil.rmtree(new, ignore_errors=True)
+
+
+def make(repo, out, private, given):
+    """Writes the skeleton and what belongs to it, and returns its ID"""
+    top = Path(subprocess.run(["git", "-C", str(repo), "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or "/nowhere")
     if not top.exists(): raise SystemExit("STOP: this is no git repository")
     if any(top == p or top in p.parents for p in (out, private)): raise SystemExit("STOP: OUT and PRIVATE must be outside of the repository")
-    listed = subprocess.run(["git", "-C", str(top), "ls-files", "-z"], capture_output=True, check=True).stdout.decode(errors="replace").split("\0"); files, big = [], 0
-    for name in sorted(n for n in listed if n):
-        p = top / name
-        if p.is_symlink() or not p.is_file(): continue
-        if p.stat().st_size > 3_000_000: big += p.suffix in (".py", ".sql", ".scala", ".java", ".ipynb"); continue
-        files.append((name, p.read_bytes().decode("utf-8", errors="replace")))
+    commit = git(top, "rev-parse", "--verify", "HEAD^{commit}").decode().strip(); files, big = committed(top)
+    if git(top, "--no-optional-locks", "status", "--porcelain", "--untracked-files=no"): print("NOTE: there are changes that are not committed. They were not read")
     found = versions(files); exact = [v for k in ("pyspark", "spark in sbt", "spark in a build", "spark image") for v in found.get(k, []) if v.count(".") == 2]; version = given or (exact[0] if len(set(exact)) == 1 else "")
-    for d in (out, private): shutil.rmtree(d) if (d / ".spark-skeleton").exists() else None; d.mkdir(parents=True, exist_ok=False); (d / ".spark-skeleton").write_text("")
+    for d in (out, private): shutil.rmtree(d) if (d / ".spark-skeleton").exists() else None; d.mkdir(parents=True, exist_ok=False); write(d / ".spark-skeleton", "")
     os.chmod(private, 0o700); seen = secrets(top, files); shallow = subprocess.run(["git", "-C", str(top), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true"
-    (private / "secrets.txt").write_text("".join(f"{k} | {w}\n" for k, w in seen)); print(f"KEYS AND PASSWORDS: {len(seen)} places" + (" (this is a short copy of the history: older commits were not read)" if shallow else "")); [print(f"   {k} | {w}") for k, w in seen[:40]]
-    count, paths, unread = collections.Counter(), {}, collections.Counter()
+    write(private / "secrets.txt", "".join(f"{k} | {w}\n" for k, w in seen)); print(f"KEYS AND PASSWORDS: {len(seen)} places" + (" (this is a short copy of the history: older commits were not read)" if shallow else "")); [print(f"   {k} | {w}") for k, w in seen[:40]]
+    count, paths, unread, newer = collections.Counter(), {}, collections.Counter(), []
     for name, source in files:
         p = Path(name)
         if p.suffix in (".r", ".R", ".kt", ".cs") and "spark" in source.lower(): unread["another language"] += 1
@@ -641,22 +687,37 @@ def main():
         label = f"f{len(paths) + 1}"; names.place = name; lines = []
         try:
             for language, part in pieces(p, source):
-                if language == "python": x = Python(ast.parse(part)); got, every, kept = x.out, x.all, x.kept
+                if language == "python": x = Python(parse(part)); got, every, kept = x.out, x.all, x.kept
                 else: got, every = (sql_file if language == "sql" else jvm)(part); kept = len(got)
                 if got: lines += [f"language {'PY' if language == 'python' else 'SQL' if language == 'sql' else 'scala' if p.suffix != '.java' else 'java'}", *got]; count[f"files: {language}"] += 1; count["statements kept"] += kept
                 count["statements"] += every
-        except (SyntaxError, ValueError, RecursionError, KeyError, AttributeError) as e: unread["could not be parsed"] += 1; print(f"NOT READ: {name} ({type(e).__name__})"); continue
-        if lines: paths[label] = name; (out / f"{label}.skel").write_text("\n".join(lines) + "\n")
+        except (SyntaxError, ValueError, RecursionError, MemoryError, KeyError, AttributeError) as e:
+            unread["could not be parsed"] += 1; print(f"NOT READ: {name} ({type(e).__name__})"); newer += [name] * (isinstance(e, SyntaxError) and sys.version_info < GRAMMAR); continue
+        if lines: paths[label] = name; write(out / f"{label}.skel", "\n".join(lines) + "\n")
+    if newer: shutil.rmtree(out); raise SystemExit(f"STOP: Python {sys.version_info[0]}.{sys.version_info[1]} cannot read {len(newer)} files, but a newer one may, and the skeleton would then be another. Run it again with Python {GRAMMAR[0]}.{GRAMMAR[1]} or newer")
     (out / ".spark-skeleton").unlink(); bad = check(out)
     if bad: shutil.rmtree(out); raise SystemExit("STOP: the skeleton had words that are not Spark's and was deleted. Tell the author the kind of code at: " + ", ".join(bad[:10]))
     if big: unread["larger than 3 MB"] = big
-    unknown = sorted({k for k in names.map if k[0] == "m"}, key=lambda k: int(re.sub(r"~.*|\D", "", k) or 0)); (out / "README.md").write_text(README)
-    (out / "manifest.json").write_text(json.dumps({"format": FORMAT, "spark_version": version or "unknown", "said_by": "the owner" if given else "the build files" if version else "nobody", "versions_in_build_files": found, "counts": dict(sorted(count.items())), "not_read": dict(sorted(unread.items())), "unknown_methods": len(unknown)}, indent=1, sort_keys=True) + "\n")
-    whole = hashlib.sha256(b"".join(p.name.encode() + b"\0" + p.read_bytes() for p in sorted(out.iterdir()))).hexdigest()[:10]
-    (private / "map.json").write_text(json.dumps({"skeleton": whole, "files": paths, "placeholders": names.map}, indent=1, ensure_ascii=False) + "\n")
-    print(f"SKELETON {whole}: {len(paths)} files, {count['statements kept']} of {count['statements']} statements, not read: {dict(unread) or 'nothing'}\nVERSIONS in the build files: {found or 'none'}\nSPARK VERSION: {version or 'NOT CLEAR, ask the owner and run again with --spark-version'}\nCHECK: every word is Spark's own or a placeholder")
+    unknown = sorted({k for k in names.map if k[0] == "m"}, key=lambda k: int(re.sub(r"~.*|\D", "", k) or 0)); write(out / "README.md", README)
+    write(out / "manifest.json", json.dumps({"format": FORMAT, "spark_version": version or "unknown", "said_by": "the owner" if given else "the build files" if version else "nobody", "versions_in_build_files": found, "counts": dict(sorted(count.items())), "not_read": dict(sorted(unread.items())), "unknown_methods": len(unknown)}, indent=1, sort_keys=True) + "\n")
+    whole = hashlib.sha256(b"".join(p.name.encode() + b"\0" + p.read_bytes() for p in sorted(out.iterdir(), key=lambda p: p.name))).hexdigest()[:10]
+    write(private / "map.json", json.dumps({"skeleton": whole, "commit": commit, "files": paths, "placeholders": names.map}, indent=1, ensure_ascii=False) + "\n")
+    print(f"COMMIT {commit}\nSKELETON {whole}: {len(paths)} files, {count['statements kept']} of {count['statements']} statements, not read: {dict(unread) or 'nothing'}\nVERSIONS in the build files: {found or 'none'}\nSPARK VERSION: {version or 'NOT CLEAR, ask the owner and run again with --spark-version'}\nCHECK: every word is Spark's own or a placeholder")
     if not paths: raise SystemExit("STOP: no code with Spark was found")
+    return whole
 
 
-if __name__ == "__main__": main()
+def start():
+    """main() with room for deeply nested code, which is the same on every version of Python only if the limit is ours"""
+    end = []
+
+    def run():
+        try: main()
+        except BaseException as e: end.append(e)
+    warnings.simplefilter("ignore"); [s.reconfigure(errors="backslashreplace") for s in (sys.stdout, sys.stderr)]
+    sys.setrecursionlimit(50_000); threading.stack_size(512 << 20); t = threading.Thread(target=run, daemon=True); t.start(); t.join()
+    if end: raise end[0]
+
+
+if __name__ == "__main__": start()
 END PROGRAM

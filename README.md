@@ -1,13 +1,34 @@
 # spark-skeleton
 
-Skeleton of your project for bug analysis: only the calls to Apache Spark in a repository, without its names, texts, numbers or comments.
+Skeleton of your project for bug analysis: only the calls to Apache Spark, without your names, texts, numbers or comments.
 
-    python3 spark_skeleton.py REPO OUT PRIVATE [--spark-version X.Y.Z]
+## Run it
 
-- `REPO`: a local clone of the repository to read. It is not changed, and none of its code is run.
-- `OUT`: a new folder for the skeleton, which may be made public after you have looked at it.
-- `PRIVATE`: a new folder for `map.json` (what each placeholder stands for) and `secrets.txt` (where keys were found). Never publish it.
+You need Python 3.9 or newer and git. There is nothing to install.
 
-It needs Python 3.9 or newer and git, has no dependencies and uses no network.
+```
+git clone https://github.com/cluttazi/spark-skeleton
+python3 spark-skeleton/spark_skeleton.py PATH/TO/YOUR/PROJECT
+```
 
-`PROMPT.md` holds the same program inside a prompt for Claude Code, which also shows you the skeleton and publishes it after your yes.
+At the end it prints two folders:
+
+- `skeleton`: the result. Look at it before you share it.
+- `private`: what each placeholder stands for, and where keys were found. **Never share it.**
+
+If it says `SPARK VERSION: NOT CLEAR`, add your version: `--spark-version 3.5.1`
+
+## Good to know
+
+- Your project is only read, none of its code is run, and nothing is sent anywhere.
+- It reads the last commit, so commit your changes first.
+- The same commit always gives the same skeleton, on every computer. If your Python is too old for that, it stops and says which one you need.
+- It reads Python, SQL, Scala, Java and notebooks.
+- With Claude Code you can paste `PROMPT.md` instead. It does the same, shows you the result, and publishes it only after your yes.
+
+## Change it
+
+```
+python3 make_prompt.py                 # copies the program into PROMPT.md
+python3 -m unittest discover tests
+```
