@@ -153,6 +153,21 @@ class Skeleton(unittest.TestCase):
         r, _, _ = self.run_it(env={"PATH": str(self.tmp)}); self.assertEqual(r.returncode, 1); self.assertTrue(r.stderr.startswith("STOP: git is not installed"), r.stderr)
         for folder in (self.tmp, self.tmp / "no such folder"): r, _, _ = self.run_it(folder); self.assertEqual(r.returncode, 1); self.assertTrue(r.stderr.startswith(f"STOP: git cannot read {folder.resolve()}: "), r.stderr)
 
+    def test_check_knows_every_word_that_can_be_shown(self):
+        """Else one line, such as option("lineSep", "\\r\\n"), would stop the whole skeleton"""
+        code = "import importlib.util, pathlib, sys\ns = importlib.util.spec_from_file_location('sk', sys.argv[1]); sk = importlib.util.module_from_spec(s); s.loader.exec_module(sk); out = pathlib.Path(sys.argv[2])\n" \
+            "lines = [sk.text(v, shown=k) for k in sk.KINDS.values() for v in sorted(k)] + [json for v in sorted(sk.PLAIN) for json in [sk.text(v)]] + sorted(sk.HARD | sk.COMMANDS | sk.TYPES | sk.UNITS | sk.FORMATS | sk.OPENERS | set(sk.PHRASES) | sk.PROPERTIES | sk.BARE)\n" \
+            "(out / 'f1.skel').write_text('\\n'.join('L1 ' + l for l in lines)); bad = sk.check(out); print(len(lines), [lines[int(b.split(':')[1]) - 1] for b in bad])\n" \
+            "(out / 'f1.skel').write_text('L1 v1.acme()\\nL2 \"acme\"\\nL3 sql`SELECT acme`\\nL4 v1\\n'); print(sk.check(out))"
+        r = subprocess.run([sys.executable, "-c", code, str(PROGRAM), str(self.tmp)], capture_output=True, encoding="utf-8"); shown, wrong = r.stdout.splitlines()
+        self.assertTrue(shown.endswith(" []") and int(shown.split()[0]) > 500, shown); self.assertEqual(wrong, "['f1.skel:1', 'f1.skel:2', 'f1.skel:3']")
+
+    def test_line_ends_as_an_option(self): self.assertRegex(self.id(self.make({"a.py": 'spark.read.option("lineSep", "\\r\\n").csv(x)\ndf.select(F.trunc("d", "yy"))\n'}, "ends"), more=("--spark-version", "3.5.1")), r"\w{10}")
+
+    def test_a_folder_that_is_there_is_kept(self):
+        mine = self.tmp / "mine"; mine.mkdir(); (mine / "letter").write_text("x"); r = subprocess.run([sys.executable, str(PROGRAM), str(self.repo), str(mine), str(self.tmp / "p")], capture_output=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 1); self.assertIn("is there already", r.stderr); self.assertEqual((mine / "letter").read_text(), "x")
+
     def test_deeply_nested_code(self):
         """As deep as the program allows, with the stack that it asks for"""
         deep = self.make({"deep.py": "df = spark.table('x')" + ".withColumn('a', b)" * 990 + "\nif a: b\n" + "elif a: spark.range(1)\n" * 1900}, "deep"); r, _, _ = self.run_it(deep, more=("--spark-version", "3.5.1")); self.assertEqual(r.returncode, 0, r.stderr[-300:]); self.assertIn("not read: nothing", r.stdout)

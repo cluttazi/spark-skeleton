@@ -239,7 +239,7 @@ PLACES = {m: k for k, ms in {"option": "option options tblproperties dbpropertie
 MAPS = W("options config configs from_json to_json from_csv to_csv from_xml to_xml from_avro to_avro from_protobuf to_protobuf schema_of_json schema_of_csv schema_of_xml")  # these take a map with options
 OWN = W("Row assign agg aggregate dict format rename struct named_struct observe")  # the names of their arguments are names of the owner
 SETTINGS = W("how mode format errors keep outputMode compression header sep method inclusive joinType closed label interpolation orient saveMode timeMode functionType")  # and the values of these arguments are Spark's
-PROPERTIES = W("""write writeStream read readStream rdd columns schema dtypes na stat catalog conf streams sparkContext sparkSession session builder str dt cat plot index values shape T loc iloc at iat ndim empty isStreaming storageLevel sql udf udtf tvf dataSource
+PROPERTIES = W("""write writeStream read readStream rdd columns schema dtypes na stat catalog conf streams sparkContext sparkSession builder str dt cat plot index values shape loc iloc at iat ndim empty isStreaming storageLevel sql udf udtf tvf dataSource
  lastProgress recentProgress isActive exception runId defaultParallelism defaultMinPartitions applicationId uiWebUrl functions types pandas window""")
 BARE = PROPERTIES | W("count distinct cache collect show isEmpty first head last toDF rdd persist unpersist printSchema isNull isNotNull isNaN asc desc asc_nulls_first asc_nulls_last desc_nulls_first desc_nulls_last toPandas explain awaitTermination")  # Scala needs no brackets
 # SQL: these are always grammar. All others may be the name of a column too
@@ -723,7 +723,7 @@ def secrets(repo, files):
     return sorted(set(out)) + [(k, f"{name}, only in the history, first in commit {c}") for (k, name), c in sorted(old.items())]
 
 
-ALLOWED = FUNCTIONS | API | OPTIONS | LANGUAGE | FLAGS | BUILTINS | LIBRARIES | SEEDS | SQL | {w for v in VALUES for w in re.findall(r"\w+", v)} | {"OTHER", "bytes", "x", *(u + s for u in "millisecond microsecond second minute hour day week month year".split() for s in ("", "s"))}
+ALLOWED = HARD | COMMANDS | TYPES | UNITS | FORMATS | OPENERS | set(PHRASES) | {w for v in [*PLAIN, *(v for k in KINDS.values() for v in k if "." not in v)] for w in re.findall(r"\w+", v)} | FUNCTIONS | API | OPTIONS | LANGUAGE | FLAGS | BUILTINS | LIBRARIES | SEEDS | SQL | {w for v in VALUES for w in re.findall(r"\w+", v)} | {"OTHER", "bytes", "x", *(u + s for u in "millisecond microsecond second minute hour day week month year".split() for s in ("", "s"))}
 
 
 def check(folder):
@@ -731,7 +731,7 @@ def check(folder):
     bad = set()
     for p in sorted(folder.glob("*.skel")):
         for n, l in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-            rest = re.sub(r'"spark\.[\w.]+"', lambda m: "" if all(q == "OTHER" or setting(q) == q for q in m[0][1:-1].split(".")) else m[0], re.sub(r"^L\d+ ", "", l)); rest = re.sub(r'"([^"]*)"', lambda m: "" if PATTERN.fullmatch(m[1]) else m[0], rest)
+            rest = re.sub(r'"spark\.[\w.]+"', lambda m: "" if all(q == "OTHER" or setting(q) == q for q in m[0][1:-1].split(".")) else m[0], re.sub(r"^L\d+ ", "", l)); rest = re.sub(r'"([^"]*)"', lambda m: "" if PATTERN.fullmatch(m[1]) else m[0], rest); rest = re.sub(r"\\+[nrts](?![a-z])", "", rest)  # a new line or a tab
             bad |= {f"{p.name}:{n}" for w in re.findall(r"\w+", rest) if not (w in ALLOWED or re.fullmatch(r"[vunsmk]\d+|\d{1,2}", w))}
     return sorted(bad)
 
@@ -786,7 +786,10 @@ def make(repo, out, private, given):
     commit = git(top, "rev-parse", "--verify", "HEAD^{commit}").decode().strip(); files, big = committed(top)
     if git(top, "--no-optional-locks", "status", "--porcelain", "--untracked-files=no"): print("NOTE: there are changes that are not committed. They were not read")
     found = versions(files); exact = [v for k in ("pyspark", "spark in sbt", "spark in a build", "spark image") for v in found.get(k, []) if v.count(".") == 2]; version = given or (exact[0] if len(set(exact)) == 1 else "")
-    for d in (out, private): shutil.rmtree(d) if (d / ".spark-skeleton").exists() else None; d.mkdir(parents=True, exist_ok=False); write(d / ".spark-skeleton", "")
+    for d in (out, private):
+        if (d / ".spark-skeleton").exists(): shutil.rmtree(d)
+        if d.exists(): raise SystemExit(f"STOP: {d} is there already. Choose a new folder")
+        d.mkdir(parents=True); write(d / ".spark-skeleton", "")
     os.chmod(private, 0o700); seen = secrets(top, files); shallow = subprocess.run(["git", "-C", str(top), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true"
     write(private / "secrets.txt", "".join(f"{k} | {w}\n" for k, w in seen)); print(f"KEYS AND PASSWORDS: {len(seen)} places" + (" (this is a short copy of the history: older commits were not read)" if shallow else "")); [print(f"   {k} | {w}") for k, w in seen[:40]]
     count, paths, unread, newer = collections.Counter(), {}, collections.Counter(), []
