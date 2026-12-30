@@ -786,7 +786,10 @@ def make(repo, out, private, given):
     commit = git(top, "rev-parse", "--verify", "HEAD^{commit}").decode().strip(); files, big = committed(top)
     if git(top, "--no-optional-locks", "status", "--porcelain", "--untracked-files=no"): print("NOTE: there are changes that are not committed. They were not read")
     found = versions(files); exact = [v for k in ("pyspark", "spark in sbt", "spark in a build", "spark image") for v in found.get(k, []) if v.count(".") == 2]; version = given or (exact[0] if len(set(exact)) == 1 else "")
-    for d in (out, private): shutil.rmtree(d) if (d / ".spark-skeleton").exists() else None; d.mkdir(parents=True, exist_ok=False); write(d / ".spark-skeleton", "")
+    for d in (out, private):
+        if (d / ".spark-skeleton").exists(): shutil.rmtree(d)
+        if d.exists(): raise SystemExit(f"STOP: {d} is there already. Choose a new folder")
+        d.mkdir(parents=True); write(d / ".spark-skeleton", "")
     os.chmod(private, 0o700); seen = secrets(top, files); shallow = subprocess.run(["git", "-C", str(top), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true"
     write(private / "secrets.txt", "".join(f"{k} | {w}\n" for k, w in seen)); print(f"KEYS AND PASSWORDS: {len(seen)} places" + (" (this is a short copy of the history: older commits were not read)" if shallow else "")); [print(f"   {k} | {w}") for k, w in seen[:40]]
     count, paths, unread, newer = collections.Counter(), {}, collections.Counter(), []

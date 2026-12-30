@@ -153,6 +153,10 @@ class Skeleton(unittest.TestCase):
         r, _, _ = self.run_it(env={"PATH": str(self.tmp)}); self.assertEqual(r.returncode, 1); self.assertTrue(r.stderr.startswith("STOP: git is not installed"), r.stderr)
         for folder in (self.tmp, self.tmp / "no such folder"): r, _, _ = self.run_it(folder); self.assertEqual(r.returncode, 1); self.assertTrue(r.stderr.startswith(f"STOP: git cannot read {folder.resolve()}: "), r.stderr)
 
+    def test_a_folder_that_is_there_is_kept(self):
+        mine = self.tmp / "mine"; mine.mkdir(); (mine / "letter").write_text("x"); r = subprocess.run([sys.executable, str(PROGRAM), str(self.repo), str(mine), str(self.tmp / "p")], capture_output=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 1); self.assertIn("is there already", r.stderr); self.assertEqual((mine / "letter").read_text(), "x")
+
     def test_deeply_nested_code(self):
         """As deep as the program allows, with the stack that it asks for"""
         deep = self.make({"deep.py": "df = spark.table('x')" + ".withColumn('a', b)" * 990 + "\nif a: b\n" + "elif a: spark.range(1)\n" * 1900}, "deep"); r, _, _ = self.run_it(deep, more=("--spark-version", "3.5.1")); self.assertEqual(r.returncode, 0, r.stderr[-300:]); self.assertIn("not read: nothing", r.stdout)
