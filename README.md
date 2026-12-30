@@ -1,6 +1,6 @@
 # spark-skeleton
 
-Makes a skeleton of your project for bug analysis: only the calls to Apache Spark, without your names, texts, numbers or comments.
+Makes a skeleton of your project for bug analysis: only the calls to Apache Spark and the queries, without your names, texts, numbers or comments.
 
 ## You already have Python and git?
 
