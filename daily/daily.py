@@ -7,6 +7,7 @@
     python3 daily/daily.py publish OWNER/REPO "TEXT"  the branch skeleton/ID and a line in daily/LOG.md; TEXT says what was improved
     python3 daily/daily.py skip OWNER/REPO "WHY"      never propose it again
 
+Nothing here may cost money: no GitHub Actions, no workflow file, no paid service. The tests run only on the machine of the daily run.
 Projects are only read, and none of their code is run. Everything about them stays in ~/spark-skeleton-daily, except the skeleton, the name, the commit and the license.
 """
 import ast, collections, concurrent.futures, datetime, importlib.util, json, os, re, shutil, subprocess, sys, time

@@ -22,4 +22,8 @@ class Choose(unittest.TestCase):
         for bad in ("x", "../x", "a/..", "a/b/c", "-a/b", "a/b c"): self.assertRaises(SystemExit, daily.clone, bad)
 
 
+class Costs(unittest.TestCase):
+    def test_no_github_actions(self): self.assertFalse((daily.ROOT / ".github" / "workflows").exists(), "GitHub Actions is not allowed here: it can cost money")
+
+
 if __name__ == "__main__": unittest.main()
