@@ -1,0 +1,594 @@
+#!/usr/bin/env python3
+"""Spark skeleton: only the calls to Apache Spark in a repository, without names, texts, numbers or comments of its owner.
+
+    python3 spark_skeleton.py REPO OUT PRIVATE [--spark-version X.Y.Z]
+
+REPO is only read. OUT gets the skeleton, which may be public. PRIVATE gets map.json (what each placeholder stands for) and secrets.txt (where keys were found): never publish it.
+How it stays safe: a word goes into the skeleton only if it is one of Spark's own words (WORDS below) or a word of the language. Every other word becomes a placeholder. At the end check() reads the
+skeleton again, word by word, and deletes it if anything else is in it. The same code gives the same skeleton, byte for byte. It needs Python 3.9 or newer and git, uses no network and runs none of the code that it reads.
+
+v1 variable   u1 function or class   n1 table, column or other name in a text   s1 text   m1 unknown method   k1 unknown argument   ~2 the same name in other upper and lower case
+s1[digits,space]: what kind of text it is. INT, LONG, FLOAT: a number that is not shown. L12: the line in the original file. f1.skel: map.json knows the file.
+"""
+import ast, collections, hashlib, json, os, re, shutil, subprocess, sys
+from pathlib import Path
+
+FORMAT = 1
+WORDS = {  # Spark's own words, from the source of Spark 3.5, 4.0 and 4.3
+"functions": """abs acos acosh add_months aes_decrypt aes_encrypt aggregate and any any_value approxCountDistinct approx_count_distinct approx_percentile approx_top_k approx_top_k_accumulate approx_top_k_combine approx_top_k_estimate
+array array_agg array_append array_compact array_contains array_distinct array_except array_insert array_intersect array_join array_max array_min array_position array_prepend array_remove array_repeat array_size
+array_sort array_union arrays_overlap arrays_zip arrow_udtf asc asc_nulls_first asc_nulls_last ascii asin asinh assert_true atan atan2 atanh avg base64 between bigint bin binary bit_and bit_count bit_get bit_length
+bit_or bit_xor bitmap_and_agg bitmap_bit_position bitmap_bucket_number bitmap_construct_agg bitmap_count bitmap_or_agg bitwiseNOT bitwise_not bool_and bool_or boolean broadcast bround btrim bucket call_function call_udf
+cardinality cast cbrt ceil ceiling char char_length character_length chr coalesce col collate collation collect_list collect_set collect_union concat concat_ws contains conv convert_timezone corr cos cosh cot count
+countDistinct count_distinct count_if count_min_sketch counter_diff covar_pop covar_samp crc32 create_map csc cume_dist curdate current_catalog current_database current_date current_path current_schema current_time
+current_timestamp current_timezone current_user date date_add date_diff date_format date_from_unix_date date_part date_sub date_trunc dateadd datediff datepart day dayname dayofmonth dayofweek dayofyear days decimal
+decode degrees dense_rank desc desc_nulls_first desc_nulls_last div double e element_at elt encode endswith equal_null every exists exp explode explode_outer expm1 expr extract factorial filter find_in_set first
+first_value flatten float floor forall format_number format_string from_base32 from_csv from_json from_unixtime from_utc_timestamp from_xml get get_json_object getbit greatest grouping grouping_id hash hex
+histogram_numeric hll_sketch_agg hll_sketch_estimate hll_union hll_union_agg hmac hour hours hypot if ifnull ilike in initcap inline inline_outer input_file_block_length input_file_block_start input_file_name instr int
+is_valid_utf8 is_valid_variant is_variant_null isnan isnotnull isnull jaro_winkler_similarity java_method json_array_length json_object_keys json_tuple kll_merge_agg_bigint kll_merge_agg_double kll_merge_agg_float
+kll_sketch_agg_bigint kll_sketch_agg_double kll_sketch_agg_float kll_sketch_get_n_bigint kll_sketch_get_n_double kll_sketch_get_n_float kll_sketch_get_quantile_bigint kll_sketch_get_quantile_double
+kll_sketch_get_quantile_float kll_sketch_get_rank_bigint kll_sketch_get_rank_double kll_sketch_get_rank_float kll_sketch_merge_bigint kll_sketch_merge_double kll_sketch_merge_float kll_sketch_to_string_bigint
+kll_sketch_to_string_double kll_sketch_to_string_float kurtosis lag last last_day last_value lcase lead least left len length levenshtein like listagg listagg_distinct lit ln localtime localtimestamp locate log log10
+log1p log2 lower lpad ltrim luhn_check make_date make_dt_interval make_interval make_time make_timestamp make_timestamp_ltz make_timestamp_ntz make_valid_utf8 make_ym_interval map map_concat map_contains_key map_entries
+map_filter map_from_arrays map_from_entries map_keys map_values map_zip_with mask max max_by md5 mean median min min_by minute mod mode monotonically_increasing_id month monthname months months_between named_struct nanvl
+negative next_day not now nth_value ntile nullif nullifzero nvl nvl2 octet_length or overlay parse_json parse_url percent_rank percentile percentile_approx percentile_cont percentile_disc pi pmod posexplode
+posexplode_outer position positive pow power printf product quarter quote radians raise_error rand randn random randstr rank reduce reflect regexp regexp_count regexp_extract regexp_extract_all regexp_instr regexp_like
+regexp_replace regexp_substr regr_avgx regr_avgy regr_count regr_intercept regr_r2 regr_slope regr_sxx regr_sxy regr_syy repeat replace reverse right rint rlike round row_number rpad rtrim schema_of_csv schema_of_json
+schema_of_variant schema_of_variant_agg schema_of_xml sec second sentences sequence session_user session_window sha sha1 sha2 shiftLeft shiftRight shiftRightUnsigned shiftleft shiftright shiftrightunsigned shuffle sign
+signum sin sinh size skewness slice smallint some sort_array soundex space spark_partition_id split split_part sqrt st_asbinary st_geogfromwkb st_geomfromwkb st_setsrid st_srid stack startswith std stddev stddev_pop
+stddev_samp str_to_map string string_agg string_agg_distinct struct substr substring substring_index sum sumDistinct sum_distinct tan tanh theta_difference theta_intersection theta_intersection_agg theta_sketch_agg
+theta_sketch_estimate theta_union theta_union_agg time time_bucket time_diff time_from_micros time_from_millis time_from_seconds time_to_micros time_to_millis time_to_seconds time_trunc timestamp timestamp_add
+timestamp_diff timestamp_micros timestamp_millis timestamp_nanos timestamp_seconds tinyint toDegrees toRadians to_base32 to_binary to_char to_csv to_date to_json to_number to_time to_timestamp to_timestamp_ltz
+to_timestamp_ntz to_unix_timestamp to_utc_timestamp to_varchar to_variant_object to_xml transform transform_keys transform_values translate trim trunc try_add try_aes_decrypt try_avg try_divide try_element_at
+try_make_interval try_make_timestamp try_make_timestamp_ltz try_make_timestamp_ntz try_mod try_multiply try_parse_json try_parse_url try_reflect try_subtract try_sum try_to_binary try_to_date try_to_number try_to_time
+try_to_timestamp try_url_decode try_validate_utf8 try_variant_array_append try_variant_get try_variant_insert try_variant_set tuple_difference_double tuple_difference_integer tuple_difference_theta_double
+tuple_difference_theta_integer tuple_intersection_agg_double tuple_intersection_agg_integer tuple_intersection_double tuple_intersection_integer tuple_intersection_theta_double tuple_intersection_theta_integer
+tuple_sketch_agg_double tuple_sketch_agg_integer tuple_sketch_estimate_double tuple_sketch_estimate_integer tuple_sketch_summary_double tuple_sketch_summary_integer tuple_sketch_theta_double tuple_sketch_theta_integer
+tuple_union_agg_double tuple_union_agg_integer tuple_union_double tuple_union_integer tuple_union_theta_double tuple_union_theta_integer typeof ucase udf udtf unbase64 unhex uniform unix_date unix_micros unix_millis
+unix_nanos unix_seconds unix_timestamp unwrap_udt upper url_decode url_encode user uuid validate_utf8 var_pop var_samp variance variant_array_append variant_delete variant_get variant_insert variant_set
+variant_strip_nulls vector_avg vector_cosine_similarity vector_inner_product vector_l2_distance vector_norm vector_normalize vector_sum version weekday weekofyear when width_bucket window window_time xpath xpath_boolean
+xpath_double xpath_float xpath_int xpath_long xpath_number xpath_short xpath_string xxhash64 year years zeroifnull zip_with""".split(),
+"api": """Accumulator AccumulatorParam AccumulatorServer AccumulatorTCPServer AccumulatorUnixServer AddingAccumulatorParam AnalyzeArgument AnalyzeResult AnsiIntervalType AnyTimeType ArrayType ArrowUDFType AtomicType BinaryType
+BooleanType BoundedFloat Broadcast BroadcastPickleRegistry Builder ByteType CalendarIntervalType Catalog CatalogMetadata CharType Column DataFrame DataFrameNaFunctions DataFrameReader DataFrameStatFunctions
+DataFrameWriter DataFrameWriterV2 DataStreamReader DataStreamWriter DataType DataTypeSingleton Database DateConverter DateType DatetimeConverter DatetimeNTZConverter DatetimeType DayTimeIntervalType
+DayTimeIntervalTypeConverter DecimalType DoubleType ExpiredTimerInfo FloatType FractionalType Function Geography GeographyType Geometry GeometryType GroupState GroupStateTimeout GroupedData HiveContext IntegerType
+IntegralType ListState LongType MapState MapType MergeIntoWriter NullType NumericType NumpyArrayConverter NumpyScalarConverter Observation OptionUtils OrderingColumn PandasCogroupedOps PandasConversionMixin
+PandasGroupedOpsMixin PandasMapOpsMixin PandasUDFType Partitioner PartitioningColumn PipelinedRDD PyLocalIterable PythonEvalType RDD RDDBarrier Row RuntimeConfig SQLContext SelectedColumn ShortType
+SkipRestOfInputTableException SparkConf SparkContext SparkConversionMixin SparkSession SpatialType SpecialAccumulatorIds StatefulProcessor StatefulProcessorHandle StorageLevel StreamingCheckpointManager StreamingQuery
+StreamingQueryManager StringType StructField StructType Table TablePartition TableValuedFunction TimeConverter TimeType TimerValues TimestampNTZType TimestampType UDFRegistration UDTFRegistration UpdateRequestHandler
+UserDefinedFunction UserDefinedTableFunction UserDefinedType ValueState VarcharType VariantType VariantVal WhenMatched WhenNotMatched WhenNotMatchedBySource Window WindowSpec YearMonthIntervalType a accum_param
+accum_updates accumulator active add addArchive addArtifacts addFile addInPlace addJobTag addListener addPyFile addTag add_shuffle_key agg aggregateByKey aggregatePartition alias all_of all_of_
+allowBackslashEscapingAnyCharacter allowComments allowLocal allowMissingColumns allowNonNumericNumbers allowNumericLeadingZero allowSingleQuotes allowUnquotedControlChars allowUnquotedFieldNames analyzeTable appName
+append appendList appendValue applicationId apply applyInArrow applyInPandas applyInPandasWithState approxQuantile archive args arrayElementName arrow_udf asDeterministic asDict asNondeterministic asSerde asTable
+ascending assert_acceptable_types assignments astype attributePrefix authenticate_and_accum_updates availableNow awaitAnyTermination awaitTermination b barrier batchSize batch_as bcast binaryDescriptorSet binaryFiles
+binaryRecords bitwiseAND bitwiseOR bitwiseXOR blocking bucketBy buckets builder c cache cacheTable can_convert cancelAllJobs cancelJobGroup cancelJobsWithTag cartesian cascade catalog catalogName changes
+charToEscapeQuoteEscaping checkCode check_return_code checkpoint checkpoint_location classproperty cleanShuffleDependencies clear clearCache clearJobTags clearProgressHandlers clearTags client close clusterBy cogroup
+col1 col2 colName colRegex collationName collationProvider collations collationsMap collect collectAsMap collectWithJobGroup collection cols colsMap column columnName columnNameOfCorruptRecord columns combFunc combOp
+combine combineByKey combineLocally command comment comparable compression compressionCodecClass condition conf confidence config containsKey context continuous convert convert_array convert_map convert_string
+convert_struct convert_timestamp copyFromLocalToFs correct_timestamp countApprox countApproxDistinct countByKey countByValue countPartition cov create createCombiner createDataFrame createDatabase createExternalTable
+createGlobalTempView createOrReplace createOrReplaceGlobalTempView createOrReplaceTempView createRDDServer createTable createTempView createZero create_arrow_array_from_pandas create_arrow_table_from_pandas
+create_iter_server crossJoin crosstab csv cube currentCatalog currentDatabase d data dataSource dataType data_type database databaseExists dateFormat datetimeRebaseMode datum dbName ddl declaration default
+defaultMinPartitions defaultParallelism defaultValue delayThreshold delete deleteIfExists deleteTimer depth descFilePath describe description deserialize dest_path destroy df df_varargs_api dfapi dirName direction
+distinct doesMethodExist drop dropDatabase dropDuplicates dropDuplicatesWithinWatermark dropFieldIfAllNull dropFields dropGlobalTempView dropTable dropTempTable dropTempView dropView drop_duplicates dropna dt dtypes dump
+dump_profiles durationMs eager emptyDataFrame emptyRDD emptyValue enableHiveSupport encoding end enforceSchema enforce_exactly_once_sink env eqNullSafe escape escapeQuotes eventTime eventTimeColumnName exceptAll
+exception excludeAttribute executionInfo existing expiredTimerInfo expiryTimestampMs explain extended f field fieldName fieldNames fieldPath file fill fillna filter_func flatMap flatMapValues flat_map_fn fold foldByKey
+foreach foreachBatch foreachPartition format fraction fractions frame freqItems fromDDL fromInternal fromJson fromWKB from_avro from_ddl_datatype from_ddl_schema from_protobuf fullOuterJoin func
+func_with_open_process_close func_without_process functionExists functionName functionType gateway_client geography geometry getActiveSession getAll getBytes getCheckpointDir getCheckpointFile getCollationMetadata
+getCollationsMap getConf getCreateTableString getCurrentProcessingTimeInMs getCurrentProcessingTimeMs getCurrentWatermarkInMs getCurrentWatermarkMs getDatabase getExpiryTimeInMs getField getFunction getItem getJobTags
+getListState getLocalProperty getMapState getNumPartitions getOption getOrCreate getResourceProfile getSrid getStart getStorageLevel getSystemProperty getTable getTableProperties getTags getValue getValueState
+get_batch_size glom groupBy groupByKey groupId groupWith groupby groupingSets hadoopFile hadoopRDD handle handleExpiredTimer handleInitialState handleInputRows handle_data_rows handle_expired_timers handle_pre_init
+handler hasTimedOut head header hint histogram how i id ids ifExists ifNotExists ignoreLeadingWhiteSpace ignoreNamespace ignoreNullFields ignoreSurroundingSpaces ignoreTrailingWhiteSpace indexColName indexColumn
+index_col inferSchema init initialState initialStates input inputFiles inputFormatClass inputRows insert insertAll insertInto int96RebaseMode interruptAll interruptOnCancel interruptOperation interruptTag intersect
+intersectAll intersection isActive isCached isCheckpointed isEmpty isLocal isLocallyCheckpointed isModifiable isNaN isNotNull isNull isStreaming isUTF8BinaryCollation isin it iterator javaClassName jdbc join joinType
+json jsonFormatSchema jsonValue json_str k key keyBy keyClass keyConverter keyfunc keys kind kv lastProgress lateralJoin leftOuterJoin left_counter level limit lineSep listArchives listCatalogs listColumns listDatabases
+listFiles listFunctions listPartitions listTables listTimers listViews listener load load_from_path localCheckpoint local_path locale logLevel lookup lowerBound m1 m2 mapInArrow mapInPandas mapPartition mapPartitions
+mapPartitionsWithIndex mapPartitionsWithSplit mapValues map_values_fn master maxCharsPerColumn maxColumns maxDepth maxMalformedLogPerPartition meanApprox melt merge mergeCombiners mergeCounters mergeInto mergeMaps
+mergeSchema mergeValue messageName metadata metadataColumn method method_name micros minPartitions minSplits minmax modifiedAfter modifiedBefore module msg multiLine n na name nanValue nano nearestByJoin needConversion
+negativeInf new newAPIHadoopFile newAPIHadoopRDD newSession newState newValue new_msg new_name noScan nullValue nullable num numBuckets numPartitions numResults numSlices num_partitions obj observation observe offset
+oldTimeoutTimestamp on once op op_id option options orc orderBy other otherwise out outer outputFormatClass outputMode outputStructType over overwrite overwritePartitions pair pairs pandas_api pandas_udf parallelize
+parquet parseJson partitionBy partitionFunc partitionIdCol partition_id partitionedBy partitions path pathGlobFilter paths pattern persist pickleFile pipe pipe_objs pipeline_func pivot pivot_col plot poll portable_hash
+positiveInf predicates prefersDecimal prefers_large_types prefetchPartitions prepare preservesPartitioning primitivesAsString printSchema probabilities processAllAvailable processDataType processPartition processingTime
+profile properties property provider pser purge put pyfile python_worker_logs queryName quoteAll randomSplit range rangeBetween rangePartitioner rankingExpression rdd rdds read readStream reader_func realTime
+recentProgress recordLength recoverPartitions recursive recursiveFileLookup redFunc reduceByKey reduceByKeyLocally reducePartition refreshByPath refreshTable register registerDataFrameAsTable registerFunction
+registerJavaFunction registerJavaUDAF registerProgressHandler registerTempTable registerTimer relativeError relativeSD remote remove removeCollations removeJobTag removeKey removeListener removeProgressHandler removeTag
+repartition repartitionAndSortWithinPartitions repartitionById repartitionByRange resetTerminated resources returnType rightOuterJoin right_counter rollup rootTag rowTag rowValidationXSDPath rows rowsBetween runId runJob
+s safecheck sameSemantics sample sampleBy sampleByKey sampleRatio sampleStdev sampleVariance samplingRatio save saveAsHadoopDataset saveAsHadoopFile saveAsNewAPIHadoopDataset saveAsNewAPIHadoopFile saveAsPickleFile
+saveAsSequenceFile saveAsTable saveAsTextFile saveMode sc scalaUDT scalar schema schemaCollationValue seed select selectExpr semanticHash sep seqFunc seqOp sequenceFile ser serialize series series_with_types set setAll
+setAppName setCheckpointDir setConf setCurrentCatalog setCurrentDatabase setExecutorEnv setIfMissing setInterruptOnCancel setJobDescription setJobGroup setLocalProperty setLogLevel setMaster setName setSparkHome
+setSystemProperty setTimeoutDuration setTimeoutTimestamp show show_profiles shutdown signal signal_handler simpleString sort sortBy sortByKey sortPartition sortWithinPartitions source source_name sparkContext
+sparkSession sparkUser spark_type sql sqlQuery sqlType sql_ctx sql_keywords srid start startPos startTime stat stateName stateStructType statefulProcessor statefulProcessorApiClient stats status statusTracker stdev step
+stop storageLevel streams subset subtract subtractByKey sumApprox summary support t table tableExists tableName tableNames tableProperty tables tag tail take takeOrdered takeSample takeUpToNumLeft temp_filename term text
+textFile thresh timeMode timeout timeoutConf timerValues timestampFormat timestampMs timezone to toArrow toDDL toDF toDebugString toInternal toJSON toJson toLocalIterator toNullable toPandas toPython toTable to_avro
+to_jcols to_koalas to_pandas_on_spark to_protobuf to_replace top topIterator transformWithState transformWithStateInPandas transformWithStateUDF transformWithStateWithInitStateUDF transpose treeAggregate treeReduce
+treeString trigger truncate truncateTable try_cast ts ttlDurationMs tvf typeName type_str types uiWebUrl uncacheTable unescapedQuoteHandling union unionAll unionByName unpersist unpivot unset update updateAll updateValue
+upperBound url useUnsafeRow use_unicode userKeySchema using v validateName value value1 value2 valueClass valueColumnName valueConverter valueSchema valueTag values variableColumnName variant variant_explode
+variant_explode_outer vectorized_udf verify verifySchema verify_acceptable_types verify_array verify_byte verify_default verify_geography verify_geometry verify_integer verify_long verify_map verify_nullability
+verify_short verify_struct verify_udf verify_value verify_variant vertical viewName visitRecursively weights whenMatched whenNotMatched whenNotMatchedBySource where wholeTextFiles wholetext wildcardColName withColumn
+withColumnRenamed withColumns withColumnsRenamed withField withMetadata withReplacement withResources withSchemaEvolution withWatermark wkb wrapper write writeStream writeTo x xml xs y zero zeroValue zip zipWithIndex
+zipWithUniqueId zone_id""".split(),
+"pandas": """AtIndexer CachedDataFrame DataFrameGroupBy DatetimeMethods Expanding ExpandingGroupby ExpandingLike ExponentialMoving ExponentialMovingGroupby ExponentialMovingLike Frame GroupBy IndexOpsMixin IndexerLike LocIndexer
+LocIndexerLike Rolling RollingAndExpanding RollingGroupby RollingLike Series SeriesGroupBy StringMethods accuracy add_prefix add_suffix after aggfunc align align_diff_index_ops all allow_duplicates allow_exact_matches
+alpha apply_each apply_func apply_op applymap approx arg argmax argmin argsort as_index as_json asof assign assign_columns at at_time attrs autocorr axes axis backfill before between_time bfill bins bold_rows bool
+bool_only booleanize_null border boxplot buf bw_method by byteorder calculate_columns_axis capitalize case cat center classes clip closed coerce_float col_fill col_level col_space column_dtypes column_format
+column_labels_entry column_name column_op com combine_first compare complevel complib compute_function con cond convert_dates convert_float convert_strl converters copy corrwith cumcount cummax cummin cumprod cumsum
+curnames data_columns data_label date_parser date_range day_name days_in_month daysinmonth ddof decimals deep diff displayed_only divmod dot drop_first droplevel dtype dummy_na duplicated empty end_time engine eq errors
+escapechar eval eval_func ewm excel excel_writer exclude expand expanding extract_kv_from_spark_row extractall factorize false_values ffill fill_value fillchar find findall first_series first_valid_index flags
+flatten_schema flavor float_format floordiv form formatters frac freeze_panes freq from_dict from_pandas from_records func_or_funcs ge gen_mapper_fn gen_names gen_new_column_labels_entry get_dtype_counts get_dummies
+get_group get_spark_column gt halflife hasnans hist iAtIndexer iLocIndexer iat id_vars idxmax idxmin ignore_index ignore_na iloc include include_end include_groups include_start inclusive ind index index_dtypes
+index_label index_mapper_udf index_names indices inf_rep infer_datetime_format info inplace internal interpolate into io io_or_bin is_leap_year is_monotonic is_monotonic_decreasing is_monotonic_increasing is_month_end
+is_month_start is_multi_agg_with_relabel is_quarter_end is_quarter_start is_unique is_year_end is_year_start isalnum isalpha isdecimal isdigit islower isna isnumeric isocalendar isspace istitle isupper item items
+iteritems iterrows itertuples j json_normalize justify kde keep keep_default_na keep_equal keep_shape kurt kwargs label labels last_valid_index le left_by left_index left_on left_scol_for limit_area limit_direction
+line_width lines ljust loc longtable lstrip lsuffix lt mad mangle_dupe_cols mapper mapper_fn match max_cols max_rows merge_asof merge_cells microsecond min_count min_itemsize min_periods month_name mul multicolumn
+multicolumn_format multirow na_action na_position na_rep na_sentinel na_values names nan_rep nanosecond ndim ne nlargest normalize normalize_keyword_aggregation notebook notna notnull nr nrows nsmallest nth num_files
+numeric_only numpy_column_op nunique objs orient origin os others output_func pad pandas_apply pandas_at_time pandas_between_time pandas_capitalize pandas_ceil pandas_center pandas_contains pandas_count pandas_day_name
+pandas_dayofweek pandas_dayofyear pandas_daysinmonth pandas_endswith pandas_filter pandas_find pandas_floor pandas_get pandas_groupby_apply pandas_index pandas_is_leap_year pandas_is_month_end pandas_is_month_start
+pandas_is_quarter_end pandas_is_quarter_start pandas_is_year_end pandas_is_year_start pandas_isalnum pandas_isalpha pandas_isdecimal pandas_isdigit pandas_isnumeric pandas_isocalendar pandas_isspace pandas_istitle
+pandas_join pandas_ljust pandas_lstrip pandas_match pandas_metadata pandas_microsecond pandas_month_name pandas_normalize pandas_pad pandas_quarter pandas_replace pandas_rfind pandas_rindex pandas_rjust pandas_round
+pandas_rstrip pandas_slice pandas_slice_replace pandas_startswith pandas_strftime pandas_strip pandas_swapcase pandas_title pandas_to_datetime pandas_to_timedelta pandas_transform pandas_translate pandas_wrap
+pandas_zfill parse_dates partition partition_cols pat path_or_buf pct_change pd_read_excel pdf pdf_or_pser percentiles periods pivot_table pobj pop prefix prefix_sep prod psdf pser_or_pdf psser pudf q quantile query
+quotechar radd random_state rank_axis_1 rdiv rdivmod read_clipboard read_csv read_delta read_excel read_excel_on_spark read_html read_index_metadata read_json read_orc read_parquet read_spark_io read_sql read_sql_query
+read_sql_table read_table regex reindex reindex_like rename rename_axis rename_output render_links repeats repl resample reset_index resolve resolve_func rfind rfloordiv right_by right_index right_on right_scol_for
+rindex rjust rmod rmul rolling row rpartition rpow rsd rsplit rstrip rsub rsuffix rtruediv rule sample_data scol scol_type sdf searchsorted select_dtypes sem set_index sfun shape sheet_name shift
+should_alignment_for_column_op show_counts show_dimensions show_versions side skew skip_return_type skipfooter skipna skiprows slice_replace sn sort_index sort_values span spark sparse sparsify sq squeeze start_time
+startcol startrow stat_function storage_options strftime strip style sub suffix suffixes swapaxes swapcase swaplevel table_id table_name that_column_labels this_column_labels this_index_ops thousands time_stamp
+timedelta_range timetz title to_append to_clipboard to_datetime to_delta to_dict to_excel to_feather to_frame to_hdf to_html to_latex to_list to_markdown to_numeric to_numpy to_orc to_pandas to_parquet to_records
+to_spark to_spark_io to_stata to_string to_strip to_table to_timedelta tolerance true_values truediv tz tz_convert tz_localize unique unit unpack_scalar unstack use_na_sentinel usecols value_counts value_labels
+value_name value_vars var var_name variable_labels verbose verify_integrity verify_type week width with_ansi_mode_context wrap wrapped_func write_index zfill""".split(),
+"sql": """ADD AFTER AGGREGATE ALIGN ALL ALTER ALWAYS ANALYZE AND ANTI ANY ANY_VALUE APPLY APPROX ARCHIVE ARRAY AS ASC ASENSITIVE ASOF AT ATOMIC AUTHORIZATION AUTO BEGIN BERNOULLI BETWEEN BIGINT BIN BINARY BINDING
+BIN_DISTRIBUTE_RATIO BIN_END BIN_START BOOLEAN BOTH BUCKET BUCKETS BY BYTE CACHE CALL CALLED CASCADE CASE CAST CATALOG CATALOGS CDC CHANGE CHANGES CHAR CHARACTER CHECK CLEAR CLOSE CLUSTER CLUSTERED CODEGEN COLLATE
+COLLATION COLLATIONS COLLECTION COLUMN COLUMNS COMMENT COMMIT COMPACT COMPACTIONS COMPENSATION COMPUTE CONCATENATE CONDITION CONSTRAINT CONTAINS CONTINUE COST CREATE CROSS CUBE CURRENT CURRENT_DATABASE CURRENT_DATE
+CURRENT_PATH CURRENT_SCHEMA CURRENT_TIME CURRENT_TIMESTAMP CURRENT_USER CURSOR DATA DATABASE DATABASES DATE DATEADD DATEDIFF DATE_ADD DATE_DIFF DAY DAYOFYEAR DAYS DBPROPERTIES DEC DECIMAL DECLARE DEFAULT DEFAULT_PATH
+DEFINED DEFINER DELAY DELETE DELIMITED DESC DESCRIBE DETERMINISTIC DFS DIRECTORIES DIRECTORY DISTANCE DISTINCT DISTRIBUTE DIV DO DOUBLE DROP ELSE ELSEIF END ENFORCED ERROR ESCAPE ESCAPED EVOLUTION EXACT EXCEPT EXCHANGE
+EXCLUDE EXCLUSIVE EXECUTE EXISTS EXIT EXPLAIN EXPORT EXTEND EXTENDED EXTERNAL EXTRACT FALSE FETCH FIELDS FILEFORMAT FILTER FIRST FLOAT FLOW FOLLOWING FOR FOREIGN FORMAT FORMATTED FOUND FROM FULL FUNCTION FUNCTIONS
+GENERATED GEOGRAPHY GEOMETRY GLOBAL GRANT GROUP GROUPING HANDLER HAVING HISTORY HOUR HOURS IDENTIFIED IDENTIFIER IDENTITY IF IGNORE ILIKE IMMEDIATE IMPORT IN INCLUDE INCLUSIVE INCREMENT INDEX INDEXES INNER INPATH INPUT
+INPUTFORMAT INSENSITIVE INSERT INT INTEGER INTERSECT INTERVAL INTO INVOKER IS ITEMS ITERATE JOIN JSON JSON_TABLE KEY KEYS LANGUAGE LAST LATERAL LAZY LEADING LEAVE LEFT LEVEL LIKE LIMIT LINES LIST LOAD LOCAL LOCALTIME
+LOCATION LOCK LOCKS LOGICAL LONG LOOP MACRO MAP MATCHED MATCH_CONDITION MATERIALIZED MAX MEASURE MERGE METRICS MICROSECOND MICROSECONDS MILLISECOND MILLISECONDS MINUS MINUTE MINUTES MODIFIES MONTH MONTHS MSCK NAME
+NAMESPACE NAMESPACES NANOSECOND NANOSECONDS NATURAL NEAREST NEXT NO NONE NORELY NOT NULL NULLS NUMERIC OF OFFSET ON ONLY OPEN OPTION OPTIONS OR ORDER ORDINALITY OUT OUTER OUTPUTFORMAT OVER OVERLAPS OVERLAY OVERWRITE
+PARTITION PARTITIONED PARTITIONS PATH PERCENT PERCENTILE_CONT PERCENTILE_DISC PIVOT PLACING POSITION PRECEDING PRIMARY PRINCIPALS PROCEDURE PROCEDURES PROPERTIES PURGE QUALIFY QUARTER QUERY RANGE READ READS REAL
+RECORDREADER RECORDWRITER RECOVER RECURSION RECURSIVE REDUCE REFERENCES REFRESH REGEXP RELY RENAME REPAIR REPEAT REPEATABLE REPLACE RESET RESPECT RESTRICT RETURN RETURNS REVOKE RIGHT RLIKE ROLE ROLES ROLLBACK ROLLUP ROW
+ROWS SCD SCHEMA SCHEMAS SECOND SECONDS SECURITY SELECT SEMI SEPARATED SEQUENCE SERDE SERDEPROPERTIES SESSION_USER SET SETS SHORT SHOW SIMILARITY SINGLE SKEWED SMALLINT SOME SORT SORTED SOURCE SPECIFIC SQL SQLEXCEPTION
+SQLSTATE START STATISTICS STORED STRATIFY STREAM STREAMING STRING STRUCT SUBSTR SUBSTRING SYNC SYSTEM SYSTEM_PATH SYSTEM_TIME SYSTEM_VERSION TABLE TABLES TABLESAMPLE TARGET TBLPROPERTIES TEMP TEMPORARY TERMINATED THEN
+TIME TIMEDIFF TIMESTAMP TIMESTAMPADD TIMESTAMPDIFF TIMESTAMP_LTZ TIMESTAMP_NTZ TINYINT TO TOUCH TRACK TRAILING TRANSACTION TRANSACTIONS TRANSFORM TRIM TRUE TRUNCATE TRY_CAST TYPE UNARCHIVE UNBOUNDED UNCACHE UNIFORM UNION
+UNIQUE UNKNOWN UNLOCK UNNEST UNPIVOT UNSET UNTIL UPDATE USE USER USING VALUE VALUES VAR VARCHAR VARIABLE VARIANT VERSION VIEW VIEWS VOID WATERMARK WEEK WEEKS WHEN WHERE WHILE WIDTH WINDOW WITH WITHIN WITHOUT X YEAR YEARS
+ZONE""".split(),
+"options": """EXCEPTION PERMISSIVE ROWS SaveMode.Append SaveMode.Ignore SaveMode.Overwrite allowBackslashEscapingAnyCharacter allowComments allowNonNumericNumbers allowNumericLeadingZeros allowSingleQuotes allowUnquotedControlChars
+allowUnquotedFieldNames arrayElementName attributePrefix avroSchema batchsize cascadeTruncate charToEscapeQuoteEscaping columnNameOfCorruptRecord comment compression connectionProvider createTableColumnTypes
+createTableOptions customSchema dateFormat datetimeRebaseMode dbtable declaration driver dropFieldIfAllNull emptyValue enableDateTimeParsingFallback enableStableIdentifiersForUnionType encoding enforceSchema escape
+escapeQuotes excludeAttribute explodeEmbeddedArray extension false fetchsize header hint ignoreExtension ignoreLeadingWhiteSpace ignoreNamespace ignoreNullFields ignoreSurroundingSpaces ignoreTrailingWhiteSpace indent
+inferSchema inferTimestamp isolationLevel item keytab lineSep locale maxCharsPerColumn maxColumns mergeSchema mode multiLine nanValue native negativeInf none null nullValue numPartitions positionalFieldMatching
+positiveInf preferDate preferTimestampNTZ preferTimestampNanos prefersDecimal prepareQuery pretty primitivesAsString principal pushDownAggregate pushDownLimit pushDownOffset pushDownPredicate pushDownTableSample query
+queryTimeout quote quoteAll recordName recordNamespace recursiveFieldMaxDepth rootTag rowTag rowValidationXSDPath samplingRatio sep sessionInitStatement singleVariantColumn snappy sortKeys
+spark.sql.columnNameOfCorruptRecord spark.sql.hive.convertMetastoreOrc spark.sql.hive.convertMetastoreParquet spark.sql.orc.aggregatePushdown spark.sql.orc.columnarReaderBatchSize spark.sql.orc.columnarWriterBatchSize
+spark.sql.orc.enableVectorizedReader spark.sql.orc.filterPushdown spark.sql.orc.impl spark.sql.orc.mergeSchema spark.sql.parquet.aggregatePushdown spark.sql.parquet.binaryAsString spark.sql.parquet.compression.codec
+spark.sql.parquet.enableVectorizedReader spark.sql.parquet.fieldId.read.enabled spark.sql.parquet.fieldId.write.enabled spark.sql.parquet.filterPushdown spark.sql.parquet.mergeSchema spark.sql.parquet.outputTimestampType
+spark.sql.parquet.respectSummaryFiles spark.sql.parquet.writeLegacyFormat stableIdentifierPrefixForUnionType timeFormat timeZone timestampFormat timestampNTZFormat true truncate unescapedQuoteHandling url useUnsafeRow
+validateName valueTag wholetext wildcardColName writeNonAsciiCharacterAsCodePoint zstd""".split(),
+"conf": """1 2 abort accept access accumulables accumulator accumulators accuracy accurate acl action activating active adaptive add additional address adjacent advanced advisory after agg aggregate aggregates aggregation
+aggregator ahead algorithm alias aliases all allocation allow allowed allowlist alter always ambiguity ambiguous analyze analyzed analyzer anchor and annotate annotation ansi anti any api app appended application
+applications apply archive archives arguments array arrow artifact as asof assert assign assignment assume async at attempt attempts attribute authenticate auto available avoid avro aware back backlog bang barrier base64
+based batch batches before behavior between bin binary bind binding bins bit bits block blocking blocks bloom body boolean bridging broadcast bucket bucketed bucketing buckets buffer bug build by bypass bytes cache
+cached caches calculation call caller can cancel cancelled candidate canonicalization capacity card cardinality cartesian case cast casting casts catalog cbo change char character charsets check checkpoint checkpoints
+checks checksum child children chunk cipher class classes classic classloader classpath clause clean cleaned cleaner cleanup cli cloned cluster clustered co coalesce codec codegen coding coercion collapse collapsing
+collation collect collection collections collectors column columnar columns combine command commands comments commit committer common commutative compact comparison compatible compensation compiler completed completion
+complex compress compressed compression computation concat concurrency concurrent condition conf config configs conflicts confs conn connect connection consecutive console constant constants constraint consume context
+continue continuous conversion convert coordinator copy core cores correctness correlated corrupt cost count cp cpus create creation credential credentials cross crypto csv ctas cte current cursor custom daemon
+dangerously data database databricks dataframe dataset datasource datasources date datetime datetimeoffset day db db2 debug debugging decimal decommission decompose decorrelate dedup deduplicate deduplication def default
+defaults defer deflate delay delete deletion deltas dependency deploy deprecated depth derived descriptor dest destruct detect detection deterministic dfa dfs dict diff digits dir direct directories directory disable
+disabled disallowed disc disconnection discovery disk dispatcher dist distinct distribution do dont double down download dp driver drop dsv2 dtype dual dump duplicate duplicates duration dynamic eager early efficiency
+element elements elimination elt emitting empty enable enabled encoding encryption enforce entries environment eof epoch equal equality equals erasure error escaped eval evaluator event eventqueue eviction evolution
+exact except exception exchange exclude excluded excludes exec execution executions executor executors existence exists exit expand expected expensive experimental expire explain exponent expose expr expression
+expressions extended extension extensions extra extractions factor factory fail failed failure failures fall fallback false fanout fast fatal faulthandler fetch fetching field fields file files filesource filter filters
+final finalize first flat flight flow flows flush follow for force foreach form format fraction frame from fs ft full func function functions garbage gather gc generated generation generator geospatial get global group
+grouped grouping groups growth guard hadoop handler handling hash having hdfs header heap heartbeat heavy hide higher highly hints histogram history hive holding host http huge icu id identifier identifiers idle if
+ignore ignored impl implementation implicit in include incompatible incorrect incremental independent index infer inference info ingest init initial inline inner input insert instance instances int int96 integer internal
+interrupt interval into invalid io is isolated isolation items iterable iterations ivy jars java java8 jdbc job join joins json jvm k kafka kb keep kerberos key keygen keys keytab keywords kill kubernetes lag lagging
+lambdas large lateral launch layout lazy lca leaf leak legacy length level lightweight limit line lines list listagg listener listenerbus listeners listing literal literals load local locality locals location locations
+lock locs log logging logic logical logs long look lookup loose loss lower lpad lz4 lzf main maintenance manage manager map mapper mapping mappings master materialized maven max mdc mem memory merge merger mergers
+message metadata metastore method metric metrics micro migration migrations min minimum mismatch missing mode ms mssqlserver multi multiple multiplier mysql name named nameparts names namespace nanos ndv necessary
+negative nested netty network no node non normalization not now ntz null nullability nullable nulls num number numeric object observe of off offheap offset old on one only oom op open operation operations operator
+operators ops opt optimization optimizations optimize optimizer option options or oracle orc order ordering ordinal out outer output outputs over overhead overrides overwrite packages padding page pair pandas parallel
+parallelism parameter parameterless parquet parse parser parsing part partial partially partition partitioning partitions pass passthrough path paths patterns peers per percentile period periodic permission persist
+persisted persistent pick pin pipe pipelined pipelines pivot plan planned planner plotting plugin plugins policy poll polling pool port post postgres precedence precision predicate prefer preferred prefetch prefixes
+preserve prevent principal print prioritize proactive process processing processor product profile profiler progress project projection projects propagate propagation properties property protobuf protocol provider
+providers proxy prune pruning pull purge push pushdown py pyspark python quantile queries query queue quoted racing rack radix raise range rate ratio rdd read reader readers reading real reaper reattempt rebalance rebase
+recent record records recovery recursion redaction redirect reduce reducer reduction redundant ref reference reflect refresh refs regex register registered registration rejects relation relogin remote remove removed
+renamed renewal reorder repair repartition repl replace replay replication report repositories reqs request require reserve reserved reset resolution resolve resolved resolver resource resources respect rest restart
+restricted result results retain retained retry return reuse revive rocksdb rollback rolling row rows rpad rpc rules run runtime safely sample sasl scala scalar scale scan scheduler schema schemes script scripting second
+seconds secret security segment self semi send sensitive serde serialized serializer server service session sessions set setops setting settings shadow shared shortcut show shredded shredding shuffle shuffled shutdown
+side signal simplified single sink size skew skewed skews skip slot slow small snappy snapshot sni sort sorter sorting sorts source sources space spark sparkr spec speculation spill split splits spread sql stable stack
+stacktrace stage staging standalone star start starts state stateful stateless statements static statistical statistics stats status statuses stop storage store stores strategy stream streamed streaming streamline
+streamstate strict string struct structured stub style sub subexpression submit subplan subplans subqueries subquery subset substitute substitution summary supervise support supported sustained switch symmetric sync
+syntax system systems table tag target task tasks temp tentatively termination test testing tests text thread threads three threshold thrift thriftserver through throw time timed timeout timestamp to top topology
+traceback traces track tracking transfer transform transformation transforms transpile transpilers transpose travel tree trigger trim truncate ttl tvf twolevel type types ud udf udt udtf ui un uncorrelated under
+unfinished unicode unified union unique unknown unload unmanaged unresolved unroll unsafe unschedulable unsupported untyped up upcast update updated updates upload url use user uses using v v1 v2 validate validation
+validity value valued values var varchar variable variant vector vectorized verification verify version versions view virtual visibility wait waiting warehouse warning watchdog watermark weight when where whole widening
+width window with without worker workers wrap wrapper write writer writers written xml xz yarn young zero zip zstandard zstd""".split(),
+}
+FUNCTIONS, API, OPTIONS, CONF = set(WORDS["functions"]), set(WORDS["api"]) | set(WORDS["pandas"]), set(WORDS["options"]) | set("""host port includeTimestamp path checkpointLocation triggerInterval maxFilesPerTrigger maxBytesPerTrigger latestFirst fileNameOnly maxFileAge
+ cleanSource queryName startingOffsets endingOffsets startingTimestamp startingVersion endingVersion failOnDataLoss minPartitions maxOffsetsPerTrigger subscribe subscribePattern assign includeHeaders rowsPerSecond numPartitions rampUpTime mergeSchema overwriteSchema replaceWhere
+ partitionOverwriteMode versionAsOf timestampAsOf readChangeFeed readChangeData ignoreDeletes ignoreChanges skipChangeCommits txnVersion txnAppId optimizeWrite autoCompact maxRecordsPerFile user password driver query partitionColumn lowerBound upperBound fetchsize""".split()), set(WORDS["conf"])
+SQL = set(WORDS["sql"]) | set("""INT INTEGER BIGINT LONG SMALLINT SHORT TINYINT BYTE STRING VARCHAR CHAR CHARACTER BOOLEAN BINARY DATE TIMESTAMP TIMESTAMP_NTZ TIMESTAMP_LTZ TIME DOUBLE FLOAT REAL DECIMAL DEC NUMERIC INTERVAL ARRAY MAP
+ STRUCT VARIANT VOID TRUE FALSE NULL QUALIFY OPTIMIZE ZORDER VACUUM BROADCAST BROADCASTJOIN MAPJOIN MERGE SHUFFLE_MERGE SHUFFLE_HASH SHUFFLE_REPLICATE_NL COALESCE REPARTITION REPARTITION_BY_RANGE REBALANCE DELTA PARQUET ORC CSV JSON AVRO XML TEXT ICEBERG HUDI JDBC""".split())
+VALUES = set("""parquet orc csv json avro xml text jdbc delta iceberg hudi kafka rate console memory noop binaryFile hive cloudFiles image libsvm socket overwrite append ignore error errorifexists complete update dynamic static inner cross outer full
+ fullouter full_outer left leftouter left_outer right rightouter right_outer semi leftsemi left_semi anti leftanti left_anti asof true false True False TRUE FALSE PERMISSIVE DROPMALFORMED FAILFAST LEGACY CORRECTED EXCEPTION STRICT ANSI STORE_ASSIGNMENT
+ UTC GMT utf-8 UTF-8 utf8 UTF8 ISO-8859-1 US-ASCII UTF-16 UTF-32 gzip snappy lz4 zstd bzip2 deflate brotli uncompressed none earliest latest any all ascending descending first last linear nearest pad mean median mode stddev min max approx exact
+ year quarter month week day hour minute second millisecond microsecond nanosecond yyyy mon mm dd NaN nan inf -inf Infinity -Infinity NULL null * , ; | : - _ . / \t \n \r\n""".replace("\\t", "\t").split(" ")) | {"\t", "\n", "\r\n", " ", "\\t", "\\n", "\\|", "\\s+", "\\."}
+VALUES = {v.strip(" ") if v.strip() else v for v in VALUES if v}
+LIBRARIES = {"pyspark", "delta", "pandas", "numpy", "pyarrow", "databricks", "koalas", "sedona", "graphframes", "sparknlp", "xgboost", "pandera", "ibis", "sqlframe"}
+BUILTINS = set("abs all any bool bytes dict enumerate filter float frozenset getattr hasattr int isinstance iter len list map max min next open print range repr reversed round set sorted str sum tuple type zip Exception ValueError KeyError TypeError".split())
+LANGUAGE = set("""def class if else elif for in while with as try except finally return yield raise assert del lambda not and or is None True False import from global async await pass star val var object trait extends new override case match type implicit
+ private public protected final static void null true false this super throw throws catch instanceof do package lazy sealed abstract implements interface boolean int long double float short byte char String Seq Array List Map Set Option Some Row Unit Int Long
+ Double Float Boolean Any BigDecimal java math scala spark sc org apache toDF toDS as Encoders functions types sql UDF BODY LINES DECORATOR COND PY SQL TEMPLATE INT LONG FLOAT L file language statements kept fstring other expr slice comp""".split())
+FLAGS = set("empty blank digits letters space edge unicode quote backslash percent newline regex long".split())
+SPARK_ONLY = set("""withColumn withColumns withColumnRenamed selectExpr groupBy groupby dropDuplicates dropDuplicatesWithinWatermark unionByName unionAll toPandas createOrReplaceTempView createGlobalTempView createOrReplaceGlobalTempView createTempView writeStream readStream
+ withWatermark mapInPandas mapInArrow applyInPandas applyInPandasWithState transformWithState transformWithStateInPandas repartition coalesce repartitionByRange persist unpersist crossJoin exceptAll intersectAll sampleBy approxQuantile saveAsTable insertInto foreachBatch
+ mapPartitions foreachPartition reduceByKey groupByKey rdd printSchema fillna dropna alias cast over isNotNull isNull getItem getField withField dropFields eqNullSafe rlike""".split())
+SEEDS = {"spark", "sqlContext", "SparkSession", "SparkContext", "SparkConf", "DataFrame", "Dataset", "sc", "udf", "pandas_udf"}
+SQL_ARGUMENT = set("sql expr selectExpr filter where having cast try_cast astype schema from_json from_csv from_xml from_avro udf pandas_udf arrow_udf applyInPandas applyInArrow mapInPandas mapInArrow createDataFrame register returnType outputStructType stateStructType".split())
+SHOWN_NUMBERS = set("DecimalType DECIMAL NUMERIC DEC CHAR VARCHAR CharType VarcharType round bround substring substr conv format_number make_interval TIMESTAMP TIME TimeType".split())
+START = re.compile(r"\s*(SELECT|WITH|INSERT|MERGE|CREATE|ALTER|DROP|UPDATE|DELETE|EXPLAIN|DESCRIBE|SHOW|CACHE|REFRESH|OPTIMIZE|VACUUM|USE|SET|TRUNCATE|ANALYZE|MSCK|BEGIN|FROM|VALUES)\s", re.I)
+RUN = r"(?:yyyy|yy|MMMM|MMM|MM|dd|HH|hh|mm|ss|S{1,9}|XXX|XX|EEEE|EEE|DDD|'T'|'Z'|T(?=HH))"
+PATTERN = re.compile(rf"{RUN}(?:[-/:., ]?{RUN})+(?:[-/:., ]?(?:a|z|Z|X|E))?")
+PARTS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+\d*|\d+")
+TOKEN = re.compile(r"""(?P<hint>/\*\+.*?\*/)|(?P<comment>--[^\n]*|/\*.*?\*/)|(?P<template>\{\{.*?\}\}|\{%.*?%\}|\{\#.*?\#\}|\$\{.*?\})|(?P<text>[rR]?'(?:[^'\\]|\\.|'')*'|[rR]?"(?:[^"\\]|\\.)*")|(?P<tick>`(?:[^`]|``)*`)
+ |(?P<number>\d+(?:\.\d*)?(?:[eE][+-]?\d+)?(?:BD|[LSYDF])?(?!\w)|\.\d+)|(?P<word>[^\W\d]\w*)|(?P<sign><=>|<>|!=|==|<=|>=|\|\||::|->|=>|[^\s\w])|(?P<rest>\w+)""", re.S | re.X)
+CODE = re.compile(r'''(?P<comment>//[^\n]*|/\*.*?\*/)|(?P<text>[a-z]?"""(?:.*?)"""|[a-z]*"(?:[^"\\\n]|\\.)*")|(?P<char>'(?:[^'\\\n]|\\.)')|(?P<number>\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?[LlDdFf]?)|(?P<word>[^\W\d]\w*)|(?P<line>\n)|(?P<sign>=>|<-|===|=!=|<=>|&&|\|\||[^\s\w])|(?P<rest>\w+)''', re.S)
+
+
+class Names:
+    """Numbers for everything that must not be shown, in the order in which it is met"""
+    def __init__(self): self.known, self.forms, self.map, self.place, self.hidden, self.last = {}, collections.defaultdict(list), {}, "", set(), collections.Counter()
+
+    def __call__(self, kind, text, show=True):
+        low = (kind, text.lower() if show else text)
+        if low not in self.known: self.last[kind] += 1; self.known[low] = f"{kind}{self.last[kind]}"
+        name, forms = self.known[low], self.forms[low]
+        if text not in forms: forms.append(text)
+        out = name if forms.index(text) == 0 else f"{name}~{forms.index(text) + 1}"
+        self.map.setdefault(out, {"first": self.place, **({"is": text} if show and text not in self.hidden else {})}); return out
+
+
+names = Names()
+
+
+def number(x, shown=False):
+    """0 and 1 are shown, and the sizes of types. Everything else can be a limit, a rate or a price"""
+    x = str(x).replace("_", "")
+    if x.rstrip("L") in ("0", "1") or shown and re.fullmatch(r"\d{1,2}", x): return x.rstrip("L")
+    if re.fullmatch(r"\d+[LlSY]?", x): return "INT" if int(x.rstrip("LlSY")) < 2 ** 31 else "LONG"
+    return "FLOAT"
+
+
+def setting(s):
+    """The name of a Spark setting. From the first part that Spark does not know, everything is hidden (in a catalog only its name)"""
+    out = []
+    for p in s.split("."):
+        fine = p and all(w.lower() in CONF for w in PARTS.findall(p)) and "".join(PARTS.findall(p)) == p and not ("OTHER" in out and out[:3] != ["spark", "sql", "catalog"]); out.append(p if fine else "OTHER")
+    return ".".join(out)
+
+
+def text(s, query=False):
+    """A text: a word of Spark, a date pattern, a query, names, or only its kind"""
+    if s == "": return '""'
+    if s in VALUES or s in OPTIONS and "." not in s or s in FUNCTIONS: return json.dumps(s)
+    if re.fullmatch(r"spark\.[\w.]+", s): return json.dumps(setting(s))
+    if PATTERN.fullmatch(s): return json.dumps(s)
+    m = re.fullmatch(r"(?:interval )?(\d+) ((?:milli|micro)?second|minute|hour|day|week|month|year)(s?)", s)
+    if m: return f'"{number(m[1])} {m[2]}{m[3]}"'
+    if query or START.match(s): return "sql`" + sql(s) + "`"
+    if re.fullmatch(r"[^\W\d]\w*(\.[^\W\d]\w*)*(\.\*)?", s) and len(s) < 100: return '"' + ".".join(p if p == "*" else names("n", p) for p in s.split(".")) + '"'
+    kinds = [k for k, yes in (("blank", not s.strip()), ("digits", re.search(r"\d", s)), ("letters", re.search(r"[A-Za-z]", s)), ("space", " " in s.strip()), ("edge", s != s.strip()), ("unicode", not s.isascii()), ("quote", re.search("[\"'`]", s)),
+        ("backslash", "\\" in s), ("percent", "%" in s), ("newline", "\n" in s), ("regex", re.search(r"\\[dwsb]|\[[^\]]+\][+*]|\(\?", s)), ("long", len(s) > 200)) if yes]
+    return names("s", s, show=False) + f"[{','.join(kinds)}]"
+
+
+def sql(s):
+    """A query: Spark's words stay, everything else becomes a placeholder"""
+    out, found, depth = [], [m for m in TOKEN.finditer(s) if m.lastgroup != "comment"], []
+    for i, m in enumerate(found):
+        kind, t = m.lastgroup, m.group(); after = found[i + 1].group() if i + 1 < len(found) else ""; before = found[i - 1].group() if i else ""
+        if kind == "hint": out.append("/*+ " + sql(t[3:-2]) + " */")
+        elif kind == "template": out.append("TEMPLATE")
+        elif kind == "text": body = t[2:-1] if t[0] in "rR" else t[1:-1]; out.append(text(body) if not START.match(body) else names("s", body, show=False) + "[letters,space]")
+        elif kind == "tick": out.append("`" + names("n", t[1:-1]) + "`")
+        elif kind == "number": out.append(number(t, bool(depth and depth[-1] in SHOWN_NUMBERS)))
+        elif kind == "word": out.append(t.lower() if after == "(" and before != "." and t.lower() in FUNCTIONS else t.upper() if before != "." and after != "." and t.upper() in SQL else names("n", t))
+        elif kind == "rest": out.append(names("n", t))
+        else:
+            if t == "(": depth.append(before.upper() if before.upper() in SHOWN_NUMBERS else before.lower())
+            if t == ")" and depth: depth.pop()
+            out.append(t if t.isascii() else "?")
+    return " ".join(out)
+
+
+class Python:
+    """The statements of a Python file that touch Spark. Everything else is only counted"""
+    def __init__(self, tree):
+        self.spark, self.known, self.out, self.all, self.kept, self.handed = set(SEEDS), {}, [], 0, 0, set()
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Import):
+                for a in n.names: self.learn(a.name, (a.asname or a.name.split(".")[0]), a.name if a.asname else a.name.split(".")[0])
+            elif isinstance(n, ast.ImportFrom) and n.module and not n.level:
+                for a in n.names: self.learn(n.module, a.asname or a.name, f"{n.module}.{a.name}" if a.name in ("functions", "types", "pandas", "window") else a.name)
+            elif isinstance(n, ast.Call):
+                f = self.last(n.func)
+                if f in API or f in FUNCTIONS: self.handed |= {a.id for a in [*n.args, *(k.value for k in n.keywords)] if isinstance(a, ast.Name)}
+        for _ in range(6):  # until nothing new comes in, at most six steps
+            size = len(self.spark); [self.follow(n) for n in ast.walk(tree)]
+            if len(self.spark) == size: break
+        self.block(tree.body, 0)
+
+    def learn(self, module, name, real):
+        if module.split(".")[0] not in LIBRARIES: return
+        words = real.split("."); good = all(w in API or w in FUNCTIONS or w in LIBRARIES or w in LANGUAGE for w in words)
+        self.known[name] = real if good else words[0] if words[0] in LIBRARIES else names("m", real)
+        if module.split(".")[0] in ("pyspark", "delta", "databricks", "koalas"): self.spark.add(name)
+
+    @staticmethod
+    def last(f): return f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+
+    def touches(self, n):
+        return n is not None and any(isinstance(x, ast.Name) and x.id in self.spark or isinstance(x, ast.Attribute) and x.attr in SPARK_ONLY for x in ast.walk(n))
+
+    def mark(self, target): self.spark |= {x.id for x in ast.walk(target) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store)}
+
+    def follow(self, n):
+        if isinstance(n, ast.Assign) and self.touches(n.value): [self.mark(t) for t in n.targets]
+        elif isinstance(n, (ast.AnnAssign, ast.AugAssign, ast.NamedExpr)) and (self.touches(n.value) or self.touches(getattr(n, "annotation", None))): self.mark(n.target)
+        elif isinstance(n, (ast.For, ast.AsyncFor, ast.comprehension)) and self.touches(n.iter): self.mark(n.target)
+        elif isinstance(n, (ast.With, ast.AsyncWith)): [self.mark(i.optional_vars) for i in n.items if i.optional_vars is not None and self.touches(i.context_expr)]
+        elif isinstance(n, ast.Attribute) and n.attr in SPARK_ONLY and isinstance(n.value, ast.Name): self.spark.add(n.value.id)
+        elif isinstance(n, ast.arg) and self.touches(n.annotation): self.spark.add(n.arg)
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and any(isinstance(x, ast.Return) and self.touches(x.value) for x in ast.walk(n)): self.spark.add(n.name)
+
+    def say(self, n, depth, words): self.kept += 1; self.out.append(f"L{n.lineno} " + "  " * depth + words)
+
+    def block(self, body, depth):
+        for n in body:
+            self.all += 1
+            if isinstance(n, (ast.Import, ast.ImportFrom)):
+                module = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or ""]
+                if any(m.split(".")[0] in LIBRARIES for m in module): self.say(n, depth, "import " + ", ".join(self.known.get(a.asname or (a.name.split(".")[0] if isinstance(n, ast.Import) else a.name), "star" if a.name == "*" else "OTHER") for a in n.names))
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                at, count = len(self.out), self.kept; self.out.append(""); self.block(n.body, depth + 1); marks = [self.show(d) for d in n.decorator_list if self.touches(d)]
+                if len(self.out) == at + 1 and not marks and n.name not in self.handed: self.out.pop(); continue
+                inside = "" if len(self.out) > at + 1 else f" BODY {len(n.body)} LINES"
+                head = ", ".join(self.arguments(n.args)) if not isinstance(n, ast.ClassDef) else ", ".join(self.show(b) for b in n.bases if self.touches(b))
+                back = " -> " + self.show(n.returns) if not isinstance(n, ast.ClassDef) and n.returns is not None and marks else ""
+                self.out[at] = f"L{n.lineno} " + "  " * depth + "".join(f"@{d} " for d in marks) + f"{'class' if isinstance(n, ast.ClassDef) else 'def'} {names('u', n.name)}({head}){back}:{inside}"; self.kept += 1
+            elif any(isinstance(getattr(n, f, None), list) and getattr(n, f) and isinstance(getattr(n, f)[0], (ast.stmt, ast.ExceptHandler, getattr(ast, "match_case", ast.stmt))) for f in ("body", "handlers", "cases")): self.nested(n, depth)
+            elif any(self.touches(x) for x in ast.iter_child_nodes(n)): self.say(n, depth, self.simple(n))
+
+    def nested(self, n, depth):
+        at = len(self.out); word = type(n).__name__.lower().replace("async", ""); head = getattr(n, "test", None) or getattr(n, "iter", None) or getattr(n, "subject", None)
+        shown = self.show(head) if self.touches(head) else "COND"
+        if isinstance(n, (ast.With, ast.AsyncWith)): shown = ", ".join(self.show(i.context_expr) if self.touches(i.context_expr) else "COND" for i in n.items)
+        if isinstance(n, (ast.For, ast.AsyncFor)): shown = f"{self.show(n.target)} in {shown}"
+        self.out.append(f"L{n.lineno} " + "  " * depth + (f"{word if word in LANGUAGE else 'try'} {shown}:" if word not in ("try", "trystar") else "try:")); self.block(getattr(n, "body", []), depth + 1)
+        for part in [*getattr(n, "handlers", []), *getattr(n, "cases", [])]: self.block(part.body, depth + 1)
+        for f in ("orelse", "finalbody"):
+            if getattr(n, f, None): mark = len(self.out); self.out.append(f"L{getattr(n, f)[0].lineno} " + "  " * depth + ("else:" if f == "orelse" else "finally:")); self.block(getattr(n, f), depth + 1); len(self.out) == mark + 1 and self.out.pop()
+        if len(self.out) == at + 1 and shown.count("COND") and "(" not in shown or len(self.out) == at + 1 and word.startswith("try"): self.out.pop()
+        else: self.kept += 1
+
+    def simple(self, n):
+        if isinstance(n, ast.Assign): return " = ".join(self.show(t) for t in n.targets) + " = " + self.show(n.value)
+        if isinstance(n, ast.AnnAssign): return f"{self.show(n.target)} = {self.show(n.value) if n.value is not None else 'None'}"
+        if isinstance(n, ast.AugAssign): return f"{self.show(n.target)} {SIGNS.get(type(n.op).__name__, 'other')}= {self.show(n.value)}"
+        if isinstance(n, ast.Expr): return self.show(n.value)
+        word = type(n).__name__.lower(); word = {"delete": "del"}.get(word, word); return (word if word in LANGUAGE else "other") + " " + ", ".join(self.show(x) for x in ast.iter_child_nodes(n) if isinstance(x, ast.expr))
+
+    def arguments(self, a):
+        every = [*getattr(a, "posonlyargs", []), *a.args, *([a.vararg] if a.vararg else []), *a.kwonlyargs, *([a.kwarg] if a.kwarg else [])]
+        return [names("v", x.arg) + (": " + self.show(x.annotation) if x.annotation is not None and (self.touches(x.annotation) or isinstance(x.annotation, ast.Name) and x.annotation.id in BUILTINS) else "") for x in every]
+
+    def show(self, n, method=""):
+        """An expression in our own words: Python's own printing differs between its versions"""
+        S = self.show
+        if n is None: return "None"
+        if isinstance(n, ast.Name): return self.known.get(n.id) or (n.id if n.id in BUILTINS or n.id in SEEDS else names("u" if ("u", n.id.lower()) in names.known else "v", n.id))
+        if isinstance(n, ast.Attribute): return f"{S(n.value)}.{n.attr if n.attr in API or n.attr in FUNCTIONS or n.attr in OPTIONS else names('m', n.attr)}"
+        if isinstance(n, ast.Constant):
+            v = n.value
+            if isinstance(v, str): return text(v, method in SQL_ARGUMENT)
+            if isinstance(v, bytes): return "bytes " + names("s", repr(v), show=False)
+            return str(v) if v is None or isinstance(v, bool) else "..." if v is Ellipsis else number(v, method in SHOWN_NUMBERS)
+        if isinstance(n, ast.JoinedStr):
+            whole = "".join(p.value if isinstance(p, ast.Constant) else "${x}" for p in n.values); parts = ", ".join(S(p.value) for p in n.values if isinstance(p, ast.FormattedValue)); return f"fstring({text(whole, method in SQL_ARGUMENT)}{', ' + parts if parts else ''})"
+        if isinstance(n, ast.Call):
+            f = self.last(n.func); return f"{S(n.func)}({', '.join([S(a, f) for a in n.args] + [('**' + S(k.value) if k.arg is None else (k.arg if k.arg in API or k.arg in OPTIONS or k.arg in FUNCTIONS else names('k', k.arg)) + '=' + S(k.value, k.arg if k.arg in SQL_ARGUMENT else f)) for k in n.keywords])})"
+        if isinstance(n, ast.BinOp): return f"({S(n.left, method)} {SIGNS.get(type(n.op).__name__, 'other')} {S(n.right, method)})"
+        if isinstance(n, ast.BoolOp): return "(" + (" and " if isinstance(n.op, ast.And) else " or ").join(S(v) for v in n.values) + ")"
+        if isinstance(n, ast.UnaryOp): return {"Not": "not ", "USub": "-", "UAdd": "+", "Invert": "~ "}[type(n.op).__name__] + S(n.operand, method)
+        if isinstance(n, ast.Compare): return "(" + S(n.left) + "".join(f" {SIGNS.get(type(o).__name__, 'other')} {S(c)}" for o, c in zip(n.ops, n.comparators)) + ")"
+        if isinstance(n, (ast.List, ast.Tuple, ast.Set)): a, z = {"List": "[]", "Tuple": "()", "Set": "{}"}[type(n).__name__]; return a + ", ".join(S(x, method) for x in n.elts) + z
+        if isinstance(n, ast.Dict): return "{" + ", ".join(("**" if k is None else S(k) + ": ") + S(v) for k, v in zip(n.keys, n.values)) + "}"
+        if isinstance(n, ast.Subscript): return f"{S(n.value)}[{S(n.slice)}]"
+        if isinstance(n, ast.Slice): return "slice(" + ", ".join(S(x) for x in (n.lower, n.upper, n.step)) + ")"
+        if isinstance(n, ast.Lambda): return f"lambda {', '.join(self.arguments(n.args))}: {S(n.body)}"
+        if isinstance(n, ast.Starred): return "*" + S(n.value)
+        if isinstance(n, ast.IfExp): return f"({S(n.body)} if {S(n.test)} else {S(n.orelse)})"
+        if isinstance(n, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
+            item = f"{S(n.key)}: {S(n.value)}" if isinstance(n, ast.DictComp) else S(n.elt); return f"comp({item}{''.join(f' for {S(g.target)} in {S(g.iter)}' + ''.join(f' if {S(i)}' for i in g.ifs) for g in n.generators)})"
+        return "other(" + ", ".join(S(x) for x in ast.iter_child_nodes(n) if isinstance(x, ast.expr)) + ")"
+
+
+SIGNS = {"Add": "+", "Sub": "-", "Mult": "*", "Div": "/", "FloorDiv": "//", "Mod": "%", "Pow": "**", "BitAnd": "&", "BitOr": "|", "BitXor": "^", "LShift": "<<", "RShift": ">>", "MatMult": "@",
+         "Eq": "==", "NotEq": "!=", "Lt": "<", "LtE": "<=", "Gt": ">", "GtE": ">=", "Is": "is", "IsNot": "is not", "In": "in", "NotIn": "not in"}
+
+
+def jvm(source):
+    """Scala and Java, statement by statement: those that touch Spark"""
+    line, found = 1, []
+    for m in CODE.finditer(source):
+        if m.lastgroup != "comment": found.append((line, m.lastgroup, m.group()))
+        line += m.group().count("\n")
+    statements, now, depth = [], [], 0
+    for i, (l, kind, t) in enumerate(found):
+        if kind == "line":
+            following = next((x[2] for x in found[i + 1:] if x[1] != "line"), "")
+            if depth <= 0 and now and not following.startswith(".") and now[-1][2] not in ("=", ".", ",", "+", "&&", "||"): statements.append(now); now = []
+            continue
+        if t in "([": depth += 1
+        if t in ")]": depth -= 1
+        if t in "{}" and now and now[0][2] == "import": now.append((l, kind, t)); continue
+        if t in "{};" and depth <= 0:
+            if now: statements.append(now); now = []
+            continue
+        now.append((l, kind, t))
+    if now: statements.append(now)
+    spark, out = set(SEEDS) - {"udf"}, []; touches = lambda s: any(k == "word" and (t in spark or t in SPARK_ONLY and i and s[i - 1][2] == ".") for i, (_, k, t) in enumerate(s))
+    for _ in range(6):
+        size = len(spark)
+        for s in statements:
+            if touches(s) and s[0][2] not in ("import", "package"): spark |= {s[i + 1][2] for i in range(len(s) - 1) if s[i][2] in ("val", "var", "def") and s[i + 1][1] == "word"} | ({s[1][2]} if len(s) > 2 and s[2][2] == "=" and s[1][1] == "word" else set())
+        if len(spark) == size: break
+    for s in statements:
+        if s[0][2] in ("import", "package"):
+            if [t for _, _, t in s[1:6:2]][:3] == ["org", "apache", "spark"] and s[0][2] == "import": out.append(f"L{s[0][0]} import " + "".join(t if k != "word" or t in API or t in FUNCTIONS or t in LANGUAGE else "OTHER" if t != "_" else "star" for _, k, t in s[1:]))
+            continue
+        if not touches(s): continue
+        words, call = [], []
+        for i, (_, kind, t) in enumerate(s):
+            before = s[i - 1][2] if i else ""
+            if t == "(": call.append(before)
+            elif t == ")" and call: call.pop()
+            method = call[-1] if call else ""
+            if kind == "word": words.append(t if t in LANGUAGE or t in SEEDS or (t in API or t in FUNCTIONS) and (before == "." or i + 1 < len(s) and s[i + 1][2] in "([" or t[0].isupper()) else names("m" if before == "." else "v", t))
+            elif kind == "text": body = re.sub(r'^[a-z]*"+|"+$', "", t); words.append(text(re.sub(r"\$\{[^}]*\}|\$\w+", "${x}", body) if t[0] in "sf" else body, method in SQL_ARGUMENT))
+            elif kind == "char": words.append(names("s", t, show=False) + "[letters]")
+            elif kind == "number": words.append(number(t.rstrip("lLdDfF") if "." in t else t.upper().rstrip("DF"), method in SHOWN_NUMBERS))
+            elif kind == "rest": words.append("other")
+            else: words.append(t if t.isascii() else "?")
+        out.append(f"L{s[0][0]} " + " ".join(words))
+    return out, len(statements)
+
+
+def sql_file(source):
+    """One line for each statement"""
+    out, start = [], 0
+    for m in [*(m for m in TOKEN.finditer(source) if m.group() == ";"), None]:
+        end = m.start() if m else len(source); part = source[start:end]; words = sql(part)
+        if words: out.append(f"L{source[:start + len(part) - len(part.lstrip())].count(chr(10)) + 1} sql`{words}`")
+        start = end + 1
+    return out, len(out)
+
+
+def pieces(path, source):
+    """[(language, source)]: a notebook has several"""
+    end = path.suffix
+    if end == ".ipynb":
+        out = collections.defaultdict(list)
+        for c in json.loads(source).get("cells", []):
+            if c.get("cell_type") != "code": continue
+            body = c["source"] if isinstance(c["source"], str) else "".join(c["source"]); m = re.match(r"\s*%%?(sql|scala|python|pyspark|spark)\b[^\n]*\n?", body); kind = {"sql": "sql", "scala": "jvm"}.get(m[1] if m else "", "python"); body = body[m.end():] if m else body
+            if re.match(r"\s*(%%|%(sh|md|fs|r|run|bash|html|js)\b)", body): continue
+            out[kind].append(re.sub(r"(?m)^(\s*)[%!].*$", r"\1pass", body) if kind == "python" else body)
+        return [(k, ("\n;\n" if k == "sql" else "\n").join(v)) for k, v in sorted(out.items())]
+    if end == ".py":
+        magic = "\n".join(l[len("# MAGIC"):] if l.startswith("# MAGIC") else ";" for l in source.splitlines()) if "# MAGIC %sql" in source else ""
+        blocks = [b for b in magic.split(";\n") if b.strip().startswith("%sql")]; return [("python", source)] + ([("sql", "\n;\n".join(b.strip()[4:] for b in blocks))] if blocks else [])
+    return [("sql" if end in (".sql", ".hql") else "jvm", source)]
+
+
+VERSIONS = [("pyspark", r"\bpyspark(?:\[[\w, -]*\])?[\"']?\s*(==|===|~=|>=|<=|<|>|\^|=|:|,)+\s*[\"'^~=>]*(\d+\.\d+(?:\.\d+)?)"), ("spark in sbt", r"[\"']spark-[\w-]+[\"']\s*%\s*[\"'](\d+\.\d+\.\d+)"), ("spark in a build", r"(?i)\bspark[._-]?version\b[\"'>\s:=]+(\d+\.\d+\.\d+)"), ("spark image", r"\bspark(?:-py)?:v?(\d+\.\d+\.\d+)|\bspark-(\d+\.\d+\.\d+)-bin"),
+    ("databricks runtime", r"spark_version[\"']?\s*[:=]\s*[\"']?(\d+\.\d+)\.x"), ("databricks connect", r"\bdatabricks-connect\s*[=~><\^\"': ]+\s*(\d+\.\d+(?:\.\d+)?)"), ("delta", r"\bdelta-(?:spark|core)[\w.]*[\"']?\s*[=~><%\^\"': ]+\s*(\d+\.\d+\.\d+)"), ("glue", r"(?i)glue_?version[\"']?\s*[:=]\s*[\"']?(\d+\.\d+)"), ("emr", r"\bemr-(\d+\.\d+\.\d+)"), ("pandas", r"(?m)^\s*[\"']?pandas[\"']?\s*[=~><\^\"': ]+\s*(\d+\.\d+(?:\.\d+)?)"), ("scala", r"scalaVersion\s*:?=\s*[\"'](\d+\.\d+)")]
+BUILD = re.compile(r"(requirements[\w.-]*\.txt|constraints[\w.-]*\.txt|pyproject\.toml|setup\.(py|cfg)|Pipfile(\.lock)?|poetry\.lock|uv\.lock|environment[\w.-]*\.ya?ml|build\.sbt|pom\.xml|[\w.-]*\.gradle(\.kts)?|gradle\.properties|Dependencies\.scala|Dockerfile[\w.-]*|[\w.-]*\.ya?ml|[\w.-]*\.tf|databricks\.json|[\w.-]*\.json)$")
+
+
+def versions(files):
+    """What the build files say: {kind: [version]}. No file is named"""
+    out = collections.defaultdict(set)
+    for name, source in files:
+        if BUILD.search(name):
+            for kind, p in VERSIONS: out[kind] |= {next(g for g in reversed(m.groups()) if g and g[0].isdigit()) for m in re.finditer(p, source)}
+    return {k: sorted(v) for k, v in sorted(out.items()) if v}
+
+
+SECRETS = [("private key", r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY"), ("AWS access key", r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"), ("GitHub token", r"\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_\w{50}"), ("Databricks token", r"\bdapi[0-9a-f]{32}"), ("Slack token", r"\bxox[abpr]-[\w-]{10,}"), ("Google key", r"\bAIza[\w-]{35}"),
+    ("Azure account key", r"(?i)AccountKey=[A-Za-z0-9+/=]{40,}|fs\.azure\.account\.key[^\n]{0,120}[\"'][A-Za-z0-9+/=]{60,}"), ("Azure SAS", r"[?&]sig=[\w%+/=-]{30,}"), ("API key of an AI service", r"\bsk-[A-Za-z0-9_-]{20,}"), ("token (JWT)", r"\beyJ[\w-]{15,}\.eyJ[\w-]{15,}\.[\w-]{15,}"), ("password in an address", r"\b\w+://[^\s:/@\"']+:[^\s@\"'${}<]{3,}@|(?i:jdbc:[^\s\"']*password=[^\s\"'&;${}<]{3,})"),
+    ("password or key in the code", r"(?i)[\"']?(?:password|passwd|pwd|secret|secret_?key|api_?key|access_?key|auth_?token|client_?secret|sfpassword)[\"']?\s*[,:=]\s*[\"'][^\"'\s${}<]{6,}[\"']")]
+SECRETS = [(k, re.compile(p)) for k, p in SECRETS]; HARMLESS = re.compile(r"(?i)example|changeme|change_me|your[_-]|xxxx|dummy|placeholder|\*\*\*|getenv|environ|secrets\.get")
+
+
+def secrets(repo, files):
+    """[(kind, where)] in the files of today and in the whole history. The value itself is never shown or kept"""
+    out = [(k, f"{name}:{i}") for name, source in files for i, l in enumerate(source.splitlines(), 1) for k, p in SECRETS if p.search(l) and not HARMLESS.search(l)]; lines = dict(files); today = {(k, w.rsplit(":", 1)[0]) for k, w in out}; commit = name = ""; old = {}
+    log = subprocess.Popen(["git", "-C", str(repo), "log", "--all", "-p", "-U0", "--no-color", "--no-ext-diff", "--no-textconv", "--format=commit %h"], stdout=subprocess.PIPE, text=True, errors="replace")
+    for l in log.stdout:
+        if l.startswith("commit "): commit = l.split()[1]
+        elif l.startswith("+++ "): name = l[6:].strip()
+        elif l.startswith("+") and len(l) < 20000:
+            for k, p in SECRETS:
+                if p.search(l) and not HARMLESS.search(l) and (k, name) not in today: old[(k, name)] = commit
+    for _, where in out:  # the private map may not hold them either
+        name, i = where.rsplit(":", 1)
+        for t in re.findall(r"[^\"\s]+", lines[name].splitlines()[int(i) - 1].replace("'", '"')): names.hidden |= {t, *t.split(".")}
+    if log.wait(): raise SystemExit("STOP: git could not read the history")
+    return sorted(set(out)) + [(k, f"{name}, only in the history, first in commit {c}") for (k, name), c in sorted(old.items())]
+
+
+ALLOWED = FUNCTIONS | API | OPTIONS | LANGUAGE | FLAGS | BUILTINS | LIBRARIES | SEEDS | SQL | {w for v in VALUES for w in re.findall(r"\w+", v)} | {"OTHER", "bytes", "x", *(u + s for u in "millisecond microsecond second minute hour day week month year".split() for s in ("", "s"))}
+
+
+def check(folder):
+    """Reads the finished skeleton again and knows nothing of how it was made. Returns every word that is neither Spark's nor a placeholder"""
+    bad = set()
+    for p in sorted(folder.glob("*.skel")):
+        for n, l in enumerate(p.read_text().splitlines(), 1):
+            rest = re.sub(r'"spark\.[\w.]+"', lambda m: "" if all(q == "OTHER" or setting(q) == q for q in m[0][1:-1].split(".")) else m[0], re.sub(r"^L\d+ ", "", l)); rest = re.sub(r'"([^"]*)"', lambda m: "" if PATTERN.fullmatch(m[1]) else m[0], rest)
+            bad |= {f"{p.name}:{n}" for w in re.findall(r"\w+", rest) if not (w in ALLOWED or re.fullmatch(r"[vunsmk]\d+|\d{1,2}", w))}
+    return sorted(bad)
+
+
+README = """# Spark skeleton
+
+Only the calls to Apache Spark of one repository, made by a program for an analysis of bugs in Spark. All names, texts, numbers and comments were replaced by placeholders, and code that does not touch Spark was left out.
+`manifest.json` says which version of Spark, how much code was read and what could not be read. `f1.skel` is one file: `L12` is the line in the original, `v` a variable, `u` a function, `n` a table or a column, `s` a text, `m` an unknown method, `k` an unknown argument.
+"""
+
+
+def main():
+    a = sys.argv[1:]; given = ""
+    if "--spark-version" in a: i = a.index("--spark-version"); given = a[i + 1]; del a[i:i + 2]
+    if len(a) != 3 or given and not re.fullmatch(r"\d+\.\d+(\.\d+)?", given): raise SystemExit(__doc__)
+    repo, out, private = (Path(x).resolve() for x in a); top = Path(subprocess.run(["git", "-C", str(repo), "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or "/nowhere")
+    if not top.exists(): raise SystemExit("STOP: this is no git repository")
+    if any(top == p or top in p.parents for p in (out, private)): raise SystemExit("STOP: OUT and PRIVATE must be outside of the repository")
+    listed = subprocess.run(["git", "-C", str(top), "ls-files", "-z"], capture_output=True, check=True).stdout.decode(errors="replace").split("\0"); files, big = [], 0
+    for name in sorted(n for n in listed if n):
+        p = top / name
+        if p.is_symlink() or not p.is_file(): continue
+        if p.stat().st_size > 3_000_000: big += p.suffix in (".py", ".sql", ".scala", ".java", ".ipynb"); continue
+        files.append((name, p.read_bytes().decode("utf-8", errors="replace")))
+    found = versions(files); exact = [v for k in ("pyspark", "spark in sbt", "spark in a build", "spark image") for v in found.get(k, []) if v.count(".") == 2]; version = given or (exact[0] if len(set(exact)) == 1 else "")
+    for d in (out, private): shutil.rmtree(d) if (d / ".spark-skeleton").exists() else None; d.mkdir(parents=True, exist_ok=False); (d / ".spark-skeleton").write_text("")
+    os.chmod(private, 0o700); seen = secrets(top, files); shallow = subprocess.run(["git", "-C", str(top), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true"
+    (private / "secrets.txt").write_text("".join(f"{k} | {w}\n" for k, w in seen)); print(f"KEYS AND PASSWORDS: {len(seen)} places" + (" (this is a short copy of the history: older commits were not read)" if shallow else "")); [print(f"   {k} | {w}") for k, w in seen[:40]]
+    count, paths, unread = collections.Counter(), {}, collections.Counter()
+    for name, source in files:
+        p = Path(name)
+        if p.suffix in (".r", ".R", ".kt", ".cs") and "spark" in source.lower(): unread["another language"] += 1
+        if p.suffix not in (".py", ".sql", ".hql", ".scala", ".java", ".ipynb"): continue
+        if p.suffix not in (".sql", ".hql") and not re.search(r"spark|databricks|dbutils", source, re.I): count["files without Spark"] += 1; continue
+        label = f"f{len(paths) + 1}"; names.place = name; lines = []
+        try:
+            for language, part in pieces(p, source):
+                if language == "python": x = Python(ast.parse(part)); got, every, kept = x.out, x.all, x.kept
+                else: got, every = (sql_file if language == "sql" else jvm)(part); kept = len(got)
+                if got: lines += [f"language {'PY' if language == 'python' else 'SQL' if language == 'sql' else 'scala' if p.suffix != '.java' else 'java'}", *got]; count[f"files: {language}"] += 1; count["statements kept"] += kept
+                count["statements"] += every
+        except (SyntaxError, ValueError, RecursionError, KeyError, AttributeError) as e: unread["could not be parsed"] += 1; print(f"NOT READ: {name} ({type(e).__name__})"); continue
+        if lines: paths[label] = name; (out / f"{label}.skel").write_text("\n".join(lines) + "\n")
+    (out / ".spark-skeleton").unlink(); bad = check(out)
+    if bad: shutil.rmtree(out); raise SystemExit("STOP: the skeleton had words that are not Spark's and was deleted. Tell the author the kind of code at: " + ", ".join(bad[:10]))
+    if big: unread["larger than 3 MB"] = big
+    unknown = sorted({k for k in names.map if k[0] == "m"}, key=lambda k: int(re.sub(r"~.*|\D", "", k) or 0)); (out / "README.md").write_text(README)
+    (out / "manifest.json").write_text(json.dumps({"format": FORMAT, "spark_version": version or "unknown", "said_by": "the owner" if given else "the build files" if version else "nobody", "versions_in_build_files": found, "counts": dict(sorted(count.items())), "not_read": dict(sorted(unread.items())), "unknown_methods": len(unknown)}, indent=1, sort_keys=True) + "\n")
+    whole = hashlib.sha256(b"".join(p.name.encode() + b"\0" + p.read_bytes() for p in sorted(out.iterdir()))).hexdigest()[:10]
+    (private / "map.json").write_text(json.dumps({"skeleton": whole, "files": paths, "placeholders": names.map}, indent=1, ensure_ascii=False) + "\n")
+    print(f"SKELETON {whole}: {len(paths)} files, {count['statements kept']} of {count['statements']} statements, not read: {dict(unread) or 'nothing'}\nVERSIONS in the build files: {found or 'none'}\nSPARK VERSION: {version or 'NOT CLEAR, ask the owner and run again with --spark-version'}\nCHECK: every word is Spark's own or a placeholder")
+    if not paths: raise SystemExit("STOP: no code with Spark was found")
+
+
+if __name__ == "__main__": main()
