@@ -1,6 +1,6 @@
 # Spark skeleton: prompt for Claude Code
 
-Run this in a repository that uses Apache Spark. It makes a "skeleton": only the calls to Spark, without your names, texts, numbers or comments. It publishes the skeleton as a branch of the public repository cluttazi/spark-skeletons, where it can be compared with known bugs of Spark. Nothing is published before you have seen it and said yes.
+Run this in a repository that uses Apache Spark. It makes a "skeleton": only the calls to Spark, without your names, texts, numbers or comments. It publishes the skeleton as a branch of the public repository cluttazi/spark-skeleton, where it can be compared with known bugs of Spark. Nothing is published before you have seen it and said yes.
 
 Everything below is for Claude.
 
@@ -49,17 +49,17 @@ Then show the owner, briefly:
 - that their GitHub account will be visible as the one who publishes it, and that they need the right to publish this for their company.
 - that the private folder explains the placeholders (which file, which name). They need it later to find a bug in their own code. It must never be published or sent to anybody.
 
-End with one question: "May I publish this skeleton as a public branch in cluttazi/spark-skeletons?" Wait for the answer. Only a clear yes of the owner in the chat counts.
+End with one question: "May I publish this skeleton as a public branch in cluttazi/spark-skeleton?" Wait for the answer. Only a clear yes of the owner in the chat counts.
 
 ## Step 5: publish
 
 ID is the word after "SKELETON" in the output of the program. The branch is `skeleton/ID`.
-1. `git clone --depth 1 https://github.com/cluttazi/spark-skeletons WORK/public`, never inside of the owner's repository and never with its history. `git switch -c skeleton/ID`, and copy WORK/skeleton to WORK/public/skeletons/ID.
+1. `git clone --depth 1 https://github.com/cluttazi/spark-skeleton WORK/public`, never inside of the owner's repository and never with its history. `git switch -c skeleton/ID`, and copy WORK/skeleton to WORK/public/skeletons/ID.
 2. Before the commit, `git status --short` may show only files in skeletons/ID that are named README.md, manifest.json or f<number>.skel.
 3. Commit without a name, and without the owner's signature and hooks:
    `git -c user.name=spark-skeleton -c user.email=spark-skeleton@users.noreply.github.com -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -m "Skeleton ID"`
    Add no other line to the message, also none about Claude and no link to this session.
-4. Push the branch, never by force. If the owner may not write to cluttazi/spark-skeletons, which is normal: make a fork with `gh repo fork cluttazi/spark-skeletons --clone=false`, push the branch to the fork, and open a pull request to cluttazi/spark-skeletons with the title "Skeleton ID" and an empty text. If the branch is already there, the same skeleton was published before: nothing is to be done.
+4. Push the branch, never by force. If the owner may not write to cluttazi/spark-skeleton, which is normal: make a fork with `gh repo fork cluttazi/spark-skeleton --clone=false`, push the branch to the fork, and open a pull request to cluttazi/spark-skeleton with the title "Skeleton ID" and an empty text. If the branch is already there, the same skeleton was published before: nothing is to be done.
 5. If GitHub cannot be reached with these rights, give the owner the path of WORK/public and the commands that are left.
 
 At the end say: the link to the branch or the pull request, the path of the private folder with the warning never to publish it, and once more the keys that must be replaced. Do not analyze the skeleton for bugs: that is a separate step later.

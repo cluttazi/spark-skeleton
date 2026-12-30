@@ -7,14 +7,14 @@ Makes a skeleton of your project for bug analysis: only the calls to Apache Spar
 macOS and Linux:
 
 ```
-git clone https://github.com/cluttazi/spark-skeleton
+git clone --depth 1 https://github.com/cluttazi/spark-skeleton
 python3 spark-skeleton/spark_skeleton.py PATH/TO/YOUR/PROJECT
 ```
 
 Windows:
 
 ```
-git clone https://github.com/cluttazi/spark-skeleton
+git clone --depth 1 https://github.com/cluttazi/spark-skeleton
 py spark-skeleton\spark_skeleton.py PATH\TO\YOUR\PROJECT
 ```
 
@@ -46,7 +46,7 @@ Choose your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 4. Download this tool:
 
    ```
-   git clone https://github.com/cluttazi/spark-skeleton
+   git clone --depth 1 https://github.com/cluttazi/spark-skeleton
    ```
 5. Type the next line **with a space at the end**, drag the folder of your project into the window, and press Enter:
 
@@ -75,7 +75,7 @@ Choose your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 4. Download this tool:
 
    ```
-   git clone https://github.com/cluttazi/spark-skeleton
+   git clone --depth 1 https://github.com/cluttazi/spark-skeleton
    ```
 5. Type the next line **with a space at the end**, drag the folder of your project into the window, and press Enter:
 
@@ -104,7 +104,7 @@ Choose your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 4. Download this tool:
 
    ```
-   git clone https://github.com/cluttazi/spark-skeleton
+   git clone --depth 1 https://github.com/cluttazi/spark-skeleton
    ```
 5. Run it with the folder of your project:
 
@@ -137,5 +137,6 @@ Your project is only read, none of its code is run, and nothing is sent anywhere
 - It reads Python, SQL, Scala, Java and notebooks, and queries wherever they are: in a call, in a variable, or in a `.sql` or `.txt` file.
 - **No business logic comes out.** Names, values, numbers, texts and comments are hidden, also when a column has the name of a Spark word such as `cost`, `user` or `location`. What stays is the shape, such as `SELECT n1 FROM n2 WHERE n3 > INT`.
 - The same commit always gives the same skeleton, on every computer.
+- Each day it is tried on one popular public project and improved: see [the log](daily/LOG.md).
 - With Claude Code you can paste [PROMPT.md](PROMPT.md) instead. It does the same, shows you the result, and publishes it only after your yes.
 - After you change the program: `python3 make_prompt.py` copies it into `PROMPT.md`, and `python3 -m unittest discover tests` tests it.
