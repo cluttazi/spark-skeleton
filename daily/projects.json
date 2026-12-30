@@ -1,0 +1,21 @@
+[
+ {
+  "project": "trinodb/trino",
+  "id": null,
+  "date": "2026-12-30",
+  "why": "an engine of its own that only has the topic; Spark is used in a few compatibility tests"
+ },
+ {
+  "project": "delta-io/delta",
+  "license": "Apache-2.0",
+  "stars": 9116,
+  "commit": "0fa2955e46c3bc0c1c3a37217f4ffc7ad26e8779",
+  "date": "2026-12-30",
+  "format": 3,
+  "id": "c0f17f00d9",
+  "files": 1378,
+  "statements": 223754,
+  "kept": 62878,
+  "seconds": 19
+ }
+]
