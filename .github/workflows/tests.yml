@@ -1,0 +1,43 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ["3.9", "3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover tests
+      - run: python spark_skeleton.py .
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Windows'
+        shell: powershell
+        continue-on-error: true
+        run: |
+          winget show -e --id Git.Git --accept-source-agreements
+          winget show -e --id Python.Python.3.14 --accept-source-agreements
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          py --version
+          py spark_skeleton.py .
+      - if: runner.os == 'macOS'
+        run: |
+          /usr/bin/python3 --version; ls -l /Library/Developer/CommandLineTools/usr/bin/python3 /Library/Developer/CommandLineTools/usr/bin/git
+          /Library/Developer/CommandLineTools/usr/bin/python3 --version
+          /Library/Developer/CommandLineTools/usr/bin/python3 spark_skeleton.py .
