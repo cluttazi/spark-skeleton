@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROGRAM = ROOT / "spark_skeleton.py"
 # If one of these changes, skeletons made before can no longer be compared with new ones: raise FORMAT in the program, then change it here
-EXPECTED_ID = "8ed8dd5271"
+EXPECTED_ID = "6d71a54564"
 
 FILES = {
     "jobs/load.py": '''from pyspark.sql import SparkSession, functions as F
@@ -27,6 +27,36 @@ acmehelper("acmeunrelated")
     "note.ipynb": json.dumps({"cells": [{"cell_type": "code", "source": ["%sql\n", "SELECT acmenb FROM acmenbtable"]}, {"cell_type": "code", "source": "df = spark.table('acmenb2').repartition(4715)"}, {"cell_type": "markdown", "source": "acmemarkdown spark"}]}),
     "broken.txt": "spark acmetxt\n",
     "requirements.txt": "pyspark==3.5.1\npandas==2.2.0\n",
+}
+# Names and values of the owner that are words of Spark too, and queries in every place where they are found
+BUSINESS = {
+    "a.py": '''from pyspark.sql import functions as F
+q = """SELECT cost, location AS source, user.role, sum(position) percent FROM product JOIN target USING (user) WHERE cost > 4711 AND status = 'complete' AND kind IN ('product', 'user') ORDER BY name"""
+cond = "cost > 4712 AND location = 'host'"
+df = spark.sql(q).filter(cond).groupBy("product", "user").agg(F.sum("cost"), F.max("position").alias("rank")).filter(F.col("status") == "complete")
+df.withColumn("cost", F.lit("error")).join(df, "rate").select(df.product, df.user, "location").write.format("parquet").mode("overwrite").option("header", "true").saveAsTable("product")
+x = Row(user=1, product="host", cost="console")
+def get(): return "MERGE INTO product USING source ON product.position = source.position WHEN MATCHED THEN DELETE"
+run("INSERT INTO product SELECT * FROM source")
+log.info("Drop table product")
+''',
+    "b.py": '''class Repo:
+    """Select the cost from the product"""
+    base = "SELECT cost FROM product"
+    def run(self, spark, day):
+        table = "sales.orders"; when = datetime.now()
+        q = f"SELECT user FROM {table} WHERE day = '{day}'"
+        q += " AND status = 'complete' ORDER BY cost"
+        parts = ["SELECT cost", "FROM location"]
+        return spark.sql(q), spark.sql(" ".join(parts)), spark.sql(self.base)
+''',
+    "only_queries.py": 'QUERIES = {"cost": "SELECT cost FROM product WHERE user = 4713"}\n',
+    "nothing.py": 'print("select the user")\n',
+    "q.txt": "-- the cost of a product\nSELECT cost FROM product\n",
+    "letter.txt": "Select the best user and call the host.\n",
+    "ddl.sql": "CREATE TABLE cost (user STRING COMMENT 'the user', location INT) USING DELTA PARTITIONED BY (location);\nDESCRIBE HISTORY cost;\nSHOW PARTITIONS user;\nSET spark.sql.shuffle.partitions = 4714;\n",
+    "Q.scala": 'object Jobs {\n  val q = s"""SELECT cost FROM product WHERE status = \'complete\' AND x = $y"""\n  val df = spark.sql(q).groupBy("product").agg(Map("user" -> "max")).join(o, Seq("rate"), "left").select(d.user)\n}\n',
+    "R.java": 'class Reports {\n  static final String Q = "SELECT cost "\n      + "FROM product WHERE status = \'complete\'";\n  Dataset<Row> x = spark.sql(Q).select("cost");\n}\n',
 }
 NEWER = 'df = spark.table(f"acme_{acmecfg["acmename"]}")\n'  # only Python 3.12 and newer can read it
 
@@ -90,6 +120,20 @@ class Skeleton(unittest.TestCase):
         self.assertIn("jobs/ünïcode.sql", json.loads((private / "map.json").read_text(encoding="utf-8"))["files"].values())
         self.assertIn('.groupBy("n', every); self.assertIn("spark.sql.shuffle.partitions", every); self.assertEqual(json.loads((out / "manifest.json").read_text())["spark_version"], "3.5.1")
 
+    def test_no_business_words(self):
+        """Not even if they are words of Spark"""
+        r, out, private = self.run_it(self.make(BUSINESS, "business"), more=("--spark-version", "4.0.0")); self.assertEqual(r.returncode, 0, r.stderr); every = "\n".join(p.read_text() for p in out.glob("*.skel"))
+        self.assertNotRegex(every, r"(?i)\b(cost|location|user|product|role|position|percent|target|status|complete|host|error|console|rate|name|orders|sales|best|day)\b|471\d")
+        self.assertNotRegex(every, r'"(source|rank)"')
+
+    def test_queries_are_found(self):
+        r, out, private = self.run_it(self.make(BUSINESS, "business"), more=("--spark-version", "4.0.0")); files = {n: (out / f"{k}.skel").read_text() for k, n in json.loads((private / "map.json").read_text())["files"].items()}
+        self.assertEqual(set(files), set(BUSINESS) - {"nothing.py", "letter.txt"})
+        for name, parts in {"a.py": ["sql`SELECT n", "SUM".lower() + " ( n", "> INT AND", "return sql`MERGE INTO", "(sql`INSERT INTO", '.format("parquet").mode("overwrite").option("header", "true")'], "b.py": ["fstring(sql`SELECT", "+= sql`AND n", "[sql`SELECT", " = sql`SELECT"], "only_queries.py": [": sql`SELECT"], "q.txt": ["sql`SELECT"],
+            "ddl.sql": [" STRING COMMENT s", "USING DELTA PARTITIONED BY (", "DESCRIBE HISTORY n", "SHOW PARTITIONS n", 'SET "spark.sql.shuffle.partitions" = INT'], "Q.scala": ["= sql`SELECT", '"max"', '"left"'], "R.java": ["sql`SELECT n", "+ sql`FROM n"]}.items():
+            for part in parts: self.assertIn(part, files[name], name)
+        self.assertEqual(len(files["b.py"].splitlines()), 9)  # not the time, and not the comment
+
     def test_keys_are_found_but_not_shown(self):
         key = "AKIA" + "Q7" * 8; (self.repo / "k.py").write_text(f'spark.conf.set("a", "{key}")\n'); git(self.repo, "add", "."); git(self.repo, "commit", "-qm", "1"); git(self.repo, "rm", "-q", "k.py"); git(self.repo, "commit", "-qm", "2"); git(self.repo, "config", "diff.noprefix", "true")
         r, out, private = self.run_it(); self.assertIn("AWS access key | k.py, only in the history", r.stdout)
@@ -100,7 +144,7 @@ class Skeleton(unittest.TestCase):
         self.assertEqual(before, {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in self.repo.rglob("*") if p.is_file()})
 
     def test_only_one_argument(self):
-        home = self.tmp / "home"; home.mkdir(); env = {**os.environ, "HOME": str(home), "USERPROFILE": str(home)}
+        home = self.tmp.resolve() / "home"; home.mkdir(); env = {**os.environ, "HOME": str(home), "USERPROFILE": str(home)}
         for _ in range(2): r = subprocess.run([sys.executable, str(PROGRAM), str(self.repo)], capture_output=True, encoding="utf-8", env=env); self.assertEqual(r.returncode, 0, r.stderr)
         results = home / "spark-skeleton-results"; self.assertEqual([p.name for p in results.iterdir()], [EXPECTED_ID]); self.assertEqual({p.name for p in (results / EXPECTED_ID).iterdir()}, {"skeleton", "private"})
         self.assertIn(str(results / EXPECTED_ID / "skeleton"), r.stdout); _, out, _ = self.run_it(); same = lambda d: {p.name: p.read_bytes() for p in d.iterdir()}; self.assertEqual(same(results / EXPECTED_ID / "skeleton"), same(out))

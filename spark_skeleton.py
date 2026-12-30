@@ -5,8 +5,8 @@
 
 REPO is a local clone and is only read. The result goes to ~/spark-skeleton-results/ID/skeleton and .../ID/private, or to two new folders of yours, OUT and PRIVATE.
 The skeleton may be public. The private folder gets map.json (what each placeholder stands for) and secrets.txt (where keys were found): never publish it.
-How it stays safe: a word goes into the skeleton only if it is one of Spark's own words (WORDS below) or a word of the language. Every other word becomes a placeholder. At the end check() reads the
-skeleton again, word by word, and deletes it if anything else is in it. It needs Python 3.9 or newer and git, uses no network and runs none of the code that it reads.
+How it stays safe: a word goes into the skeleton only if it is one of Spark's own words (WORDS below) or a word of the language, and only where Spark asks for it: COST is shown in EXPLAIN COST and hidden
+in SELECT cost, "user" is shown in option("user", ...) and hidden in col("user"). Every other word becomes a placeholder. At the end check() reads the skeleton again, word by word, and deletes it if anything else is in it. It needs Python 3.9 or newer and git, uses no network and runs none of the code that it reads.
 How it stays the same: it reads the last commit out of git and not the files on the disk, so local changes, line ends, the system and its language do not matter. The same commit gives the same skeleton, byte for byte,
 with every version of Python. Where an old Python cannot know that, it makes no skeleton and says so.
 
@@ -16,7 +16,7 @@ s1[digits,space]: what kind of text it is. INT, LONG, FLOAT: a number that is no
 import ast, collections, hashlib, json, os, re, shutil, subprocess, sys, tempfile, threading, warnings
 from pathlib import Path
 
-FORMAT = 1
+FORMAT = 2
 WORDS = {  # Spark's own words, from the source of Spark 3.5, 4.0 and 4.3
 "functions": """abs acos acosh add_months aes_decrypt aes_encrypt aggregate and any any_value approxCountDistinct approx_count_distinct approx_percentile approx_top_k approx_top_k_accumulate approx_top_k_combine approx_top_k_estimate
 array array_agg array_append array_compact array_contains array_distinct array_except array_insert array_intersect array_join array_max array_min array_position array_prepend array_remove array_repeat array_size
@@ -229,7 +229,42 @@ SPARK_ONLY = set("""withColumn withColumns withColumnRenamed selectExpr groupBy 
 SEEDS = {"spark", "sqlContext", "SparkSession", "SparkContext", "SparkConf", "DataFrame", "Dataset", "sc", "udf", "pandas_udf"}
 SQL_ARGUMENT = set("sql expr selectExpr filter where having cast try_cast astype schema from_json from_csv from_xml from_avro udf pandas_udf arrow_udf applyInPandas applyInArrow mapInPandas mapInArrow createDataFrame register returnType outputStructType stateStructType".split())
 SHOWN_NUMBERS = set("DecimalType DECIMAL NUMERIC DEC CHAR VARCHAR CharType VarcharType round bround substring substr conv format_number make_interval TIMESTAMP TIME TimeType".split())
-START = re.compile(r"\s*(SELECT|WITH|INSERT|MERGE|CREATE|ALTER|DROP|UPDATE|DELETE|EXPLAIN|DESCRIBE|SHOW|CACHE|REFRESH|OPTIMIZE|VACUUM|USE|SET|TRUNCATE|ANALYZE|MSCK|BEGIN|FROM|VALUES)\s", re.I)
+# Where a word of Spark is a word of Spark, and not a name or a value of the owner
+W = lambda t: set(t.split())
+PLAIN = {v for v in VALUES if not re.search("[A-Za-z]", re.sub(r"\\[A-Za-z]", "", v))} | W("true false True False TRUE FALSE null NULL NaN nan")  # these say nothing
+KINDS = {"option": OPTIONS | VALUES, "function": FUNCTIONS, "value": VALUES, "unit": W("year quarter month week day hour minute second millisecond microsecond nanosecond years quarters months weeks days hours minutes seconds milliseconds microseconds yyyy yy mon mm dd q"),
+    "charset": W("utf-8 UTF-8 utf8 UTF8 ISO-8859-1 US-ASCII UTF-16 UTF-32 hex base64 UTC GMT"), "join": W("inner cross outer full fullouter full_outer left leftouter left_outer right rightouter right_outer semi leftsemi left_semi anti leftanti left_anti asof")}
+PLACES = {m: k for k, ms in {"option": "option options tblproperties dbproperties serdeproperties", "value": "format mode outputMode set setConf config trigger using", "function": "agg aggregate", "join": "join merge joinWith", "unit": "date_trunc trunc extract date_part datepart timestampdiff timestampadd datediff dateadd date_diff date_add time_trunc timediff",
+    "charset": "encode decode to_binary try_to_binary from_utc_timestamp to_utc_timestamp convert_timezone"}.items() for m in ms.split()}
+MAPS = W("options config configs from_json to_json from_csv to_csv from_xml to_xml from_avro to_avro from_protobuf to_protobuf schema_of_json schema_of_csv schema_of_xml")  # these take a map with options
+OWN = W("Row assign agg aggregate dict format rename struct named_struct observe")  # the names of their arguments are names of the owner
+SETTINGS = W("how mode format errors keep outputMode compression header sep method inclusive joinType closed label interpolation orient saveMode timeMode functionType")  # and the values of these arguments are Spark's
+PROPERTIES = W("""write writeStream read readStream rdd columns schema dtypes na stat catalog conf streams sparkContext sparkSession session builder str dt cat plot index values shape T loc iloc at iat ndim empty isStreaming storageLevel sql udf udtf tvf dataSource
+ lastProgress recentProgress isActive exception runId defaultParallelism defaultMinPartitions applicationId uiWebUrl functions types pandas window""")
+BARE = PROPERTIES | W("count distinct cache collect show isEmpty first head last toDF rdd persist unpersist printSchema isNull isNotNull isNaN asc desc asc_nulls_first asc_nulls_last desc_nulls_first desc_nulls_last toPandas explain awaitTermination")  # Scala needs no brackets
+# SQL: these are always grammar. All others may be the name of a column too
+HARD = W("""ALL AND ANTI ANY AS ASC BETWEEN BY CASE CAST CREATE CROSS CURRENT CURRENT_CATALOG CURRENT_DATABASE CURRENT_DATE CURRENT_PATH CURRENT_SCHEMA CURRENT_TIME CURRENT_TIMESTAMP CURRENT_USER DELETE DESC DISTINCT DIV DROP ELSE END ESCAPE EXCEPT EXISTS FALSE FOLLOWING FOR FROM
+ FULL GROUP GROUPING HAVING IF ILIKE IN INNER INSERT INTERSECT INTERVAL INTO IS JOIN LATERAL LEFT LIKE LOCALTIME MATCHED MERGE MINUS NATURAL NOT NULL NULLS OF ON OR ORDER OUTER OVER OVERWRITE PARTITION PIVOT PRECEDING QUALIFY RECURSIVE REGEXP REPLACE RIGHT RLIKE SELECT SEMI
+ SESSION_USER SET SOME TABLE TABLESAMPLE THEN TO TRUE TRY_CAST UNBOUNDED UNION UNPIVOT UPDATE USING VIEW WHEN WHERE WITH WITHIN""")
+COMMANDS = W("ALTER ANALYZE CACHE CALL CLEAR COMMENT CREATE DECLARE DESC DESCRIBE DROP EXPLAIN GRANT LOAD MSCK OPTIMIZE REFRESH REPAIR RESET REVOKE SET SHOW TRUNCATE UNCACHE USE VACUUM")
+TYPES = W("INT INTEGER BIGINT LONG SMALLINT SHORT TINYINT BYTE STRING VARCHAR CHAR CHARACTER BOOLEAN BINARY DATE TIMESTAMP TIMESTAMP_NTZ TIMESTAMP_LTZ TIME DOUBLE FLOAT REAL DECIMAL DEC NUMERIC INTERVAL ARRAY MAP STRUCT VARIANT VOID")
+UNITS = W("YEAR YEARS QUARTER MONTH MONTHS WEEK WEEKS DAY DAYS HOUR HOURS MINUTE MINUTES SECOND SECONDS MILLISECOND MILLISECONDS MICROSECOND MICROSECONDS NANOSECOND NANOSECONDS DAYOFYEAR")
+FORMATS = W("DELTA PARQUET ORC CSV JSON AVRO XML TEXT ICEBERG HUDI JDBC")
+OPENERS = W("VALUES FILTER CUBE ROLLUP SETS ARRAY MAP STRUCT COLUMNS OPTIONS TBLPROPERTIES SERDEPROPERTIES DBPROPERTIES PERCENTILE_CONT PERCENTILE_DISC")  # before a bracket
+NEXT = HARD - W("ALL CURRENT EXISTS IF OF FOR") | W("COLUMN COLUMNS DATABASE SCHEMA CATALOG FUNCTION EXISTS OPTIMIZE VACUUM AFTER CONSTRAINT KEY PROCEDURE VARIABLE INDEX PARTITIONS HISTORY DETAIL EXTENDED FORMATTED")  # after these comes a name
+ENDS = W("TABLES VIEWS DATABASES SCHEMAS CATALOGS FUNCTIONS COLUMNS PARTITIONS CASCADE RESTRICT PURGE STATISTICS NOSCAN METADATA CACHE") | FORMATS  # a command may end with these, and else with a name
+PHRASES = collections.defaultdict(list)
+for t in """NULLS FIRST|NULLS LAST|IGNORE NULLS|RESPECT NULLS|INCLUDE NULLS|EXCLUDE NULLS|WITH SCHEMA EVOLUTION|VERSION AS OF|TIMESTAMP AS OF|SYSTEM_VERSION AS OF|SYSTEM_TIME AS OF|AT TIME ZONE|CURRENT ROW|ROWS BETWEEN|RANGE BETWEEN|ROWS UNBOUNDED|RANGE UNBOUNDED|ROWS CURRENT
+|RANGE CURRENT|GROUPING SETS|WITH ROLLUP|WITH CUBE|CLUSTER BY|SORT BY|DISTRIBUTE BY|ZORDER BY|PARTITIONED BY|CLUSTERED BY|SORTED BY|WITHIN GROUP|MATCHED BY SOURCE|MATCHED BY TARGET|UNION BY NAME|ALL BY NAME|BY NAME SELECT|PRIMARY KEY|FOREIGN KEY|GENERATED ALWAYS|GENERATED BY DEFAULT|AS IDENTITY
+|WITH LOCAL TIME ZONE|WITHOUT TIME ZONE|LEFT SEMI|LEFT ANTI|LAST DAY|INSERT OVERWRITE|DELETE FROM|START WITH|INCREMENT BY""".replace("\n", "").split("|"):
+    for i, w in enumerate(t.split()): PHRASES[w].append((i, t.split()))
+QUERY = re.compile(r"""SELECT\b(?=.*?\bFROM\b)|WITH\s+(?:RECURSIVE\s+)?[\w`{}$.]+\s*(?:\([^()]*\)\s*)?AS\s*\(|INSERT\s+(?:INTO|OVERWRITE)\b|MERGE\s+(?:WITH\s+SCHEMA\s+EVOLUTION\s+)?INTO\b|CREATE\s+(?:OR\s+\w+\s+)?(?:(?:GLOBAL|TEMP|TEMPORARY|EXTERNAL|MATERIALIZED|STREAMING|LIVE)\s+)*(?:TABLE|VIEW|FUNCTION|DATABASE|SCHEMA|CATALOG)\b
+ |(?:ALTER|DROP)\s+(?:TABLE|VIEW|FUNCTION|DATABASE|SCHEMA)\b|UPDATE\s+\S+\s+(?:(?:AS\s+)?\w+\s+)?SET\b|DELETE\s+FROM\b|(?:TRUNCATE|REFRESH|ANALYZE|UNCACHE)\s+TABLE\b|CACHE\s+(?:LAZY\s+)?TABLE\b|OPTIMIZE\s+\S+\s*(?:$|ZORDER|WHERE)|VACUUM\s+\S+\s*(?:$|RETAIN)|MSCK\s+REPAIR\b
+ |SHOW\s+(?:TABLES|PARTITIONS|COLUMNS|VIEWS|DATABASES|SCHEMAS|CREATE|TBLPROPERTIES)\b|(?:DESCRIBE|DESC)\s+(?:TABLE|EXTENDED|FORMATTED|HISTORY|DETAIL)\s|SET\s+spark\.|USE\s+(?:CATALOG|SCHEMA|DATABASE)\s|EXPLAIN\s+(?:\w+\s+)?(?:SELECT|WITH)\b|FROM\s+\S+\s+(?:SELECT|INSERT)\b""", re.I | re.S | re.X)
+PIECE = re.compile(r"\b(?:SELECT|FROM|WHERE|AND|OR|JOIN|GROUP\s+BY|ORDER\s+BY|PARTITION\s+BY|HAVING|UNION|LIMIT|BETWEEN|LIKE|IS\s+(?:NOT\s+)?NULL|IN\s*\(|SET|VALUES|CASE|WHEN|AS)\b|[=<>(]", re.I)
+MAYBE = re.compile(r"\b(?:SELECT|INSERT|MERGE|CREATE|ALTER|DROP|UPDATE|DELETE|TRUNCATE|OPTIMIZE|VACUUM)\s", re.I)
+SQL_CALLS, TEXT_CALLS = W("sql expr selectExpr filter where having"), W("format format_map join strip lstrip rstrip replace dedent cleandoc stripMargin formatted concat")
+LOGS = W("info debug warning warn error exception critical log print println add_argument fail skip")
 RUN = r"(?:yyyy|yy|MMMM|MMM|MM|dd|HH|hh|mm|ss|S{1,9}|XXX|XX|EEEE|EEE|DDD|'T'|'Z'|T(?=HH))"
 PATTERN = re.compile(rf"{RUN}(?:[-/:., ]?{RUN})+(?:[-/:., ]?(?:a|z|Z|X|E))?")
 PARTS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+\d*|\d+")
@@ -270,37 +305,83 @@ def setting(s):
     return ".".join(out)
 
 
-def text(s, query=False):
-    """A text: a word of Spark, a date pattern, a query, names, or only its kind"""
+def begins(s):
+    """Whether a text is a query: what stands before it, comments, templates and brackets, does not count"""
+    at = 0
+    while True:
+        m = TOKEN.search(s, at)
+        if not m or m.lastgroup not in ("comment", "template") and m.group() != "(": return bool(m and QUERY.match(s, m.start()))
+        at = m.end()
+
+
+def text(s, query=False, shown=()):
+    """A text: a date pattern, a query, names, or only its kind. Only the words in shown are Spark's own in this place"""
     if s == "": return '""'
-    if s in VALUES or s in OPTIONS and "." not in s or s in FUNCTIONS: return json.dumps(s)
+    if s in PLAIN or s in shown and "." not in s: return json.dumps(s)
     if re.fullmatch(r"spark\.[\w.]+", s): return json.dumps(setting(s))
     if PATTERN.fullmatch(s): return json.dumps(s)
     m = re.fullmatch(r"(?:interval )?(\d+) ((?:milli|micro)?second|minute|hour|day|week|month|year)(s?)", s)
     if m: return f'"{number(m[1])} {m[2]}{m[3]}"'
-    if query or START.match(s): return "sql`" + sql(s) + "`"
+    if query or begins(s): return "sql`" + sql(s) + "`"
     if re.fullmatch(r"[^\W\d]\w*(\.[^\W\d]\w*)*(\.\*)?", s) and len(s) < 100: return '"' + ".".join(p if p == "*" else names("n", p) for p in s.split(".")) + '"'
     kinds = [k for k, yes in (("blank", not s.strip()), ("digits", re.search(r"\d", s)), ("letters", re.search(r"[A-Za-z]", s)), ("space", " " in s.strip()), ("edge", s != s.strip()), ("unicode", not s.isascii()), ("quote", re.search("[\"'`]", s)),
         ("backslash", "\\" in s), ("percent", "%" in s), ("newline", "\n" in s), ("regex", re.search(r"\\[dwsb]|\[[^\]]+\][+*]|\(\?", s)), ("long", len(s) > 200)) if yes]
     return names("s", s, show=False) + f"[{','.join(kinds)}]"
 
 
-def sql(s):
-    """A query: Spark's words stay, everything else becomes a placeholder"""
-    out, found, depth = [], [m for m in TOKEN.finditer(s) if m.lastgroup != "comment"], []
+def sql(s, hint=False):
+    """A query: the words of the grammar stay, everything else becomes a placeholder"""
+    found = [m for m in TOKEN.finditer(s) if m.lastgroup != "comment"]; up = [m.group().upper() if m.lastgroup == "word" else m.group() for m in found]; n = len(found)
+    m = re.fullmatch(r"\s*SET\s+(spark\.[\w.]+)\s*(?:=\s*(.*?))?;?\s*", s, re.I | re.S)
+    if m: return f"SET {json.dumps(setting(m[1]))}" + ("" if m[2] is None else " = " + (number(m[2]) if m[2].isdigit() else text(m[2], shown=VALUES)))
+    out, depth, angle, first, command, prev = [], [], 0, 0, False, "sign"; at = lambda i: up[i] if 0 <= i < n else ""; kind_at = lambda i: found[i].lastgroup if 0 <= i < n else ""
+
+    def grammar(i):
+        """Whether the word at i belongs to the grammar here, and is no name"""
+        w, before, after, inside = up[i], at(i - 1) if i > first else "", at(i + 1), depth[-1] if depth else ""
+        if before == "." or after == ".": return False
+        if w in HARD: return True
+        if w not in SQL: return w == "ZORDER" and after == "BY"
+        if hint: return after == "(" or not depth
+        if any(up[max(i - k, 0):i - k + len(p)] == p and i >= k for k, p in PHRASES[w]) or w in OPENERS and after == "(": return True
+        if w in TYPES:
+            if angle: return before == ":" or after in (",", ">", "<", "(", "")
+            if kind_at(i + 1) == "text" or prev == "name" and before != "." or before in ("::", "TYPE") or before == "AS" and inside in ("cast", "try_cast"): return True
+            if i == first: return after in ("", "(") or after == "<" and w in ("ARRAY", "MAP", "STRUCT")
+        if w in UNITS and (prev in ("number", "text", "template") or at(i - 2) == "INTERVAL" or before == "(" and inside in PLACES and PLACES[inside] == "unit" or before == "TO" and at(i - 2) in UNITS): return True
+        if w in ("LIMIT", "OFFSET"): return prev in ("name", "number", "text", "template", "key") and before not in NEXT and (kind_at(i + 1) in ("number", "template", "text") or after in ("ALL", "{", ":", "?", "%")) or before == ")"
+        if inside == "tablesample": return w in ("PERCENT", "ROWS", "BUCKET", "OUT", "REPEATABLE")
+        if w == "COMMENT" and kind_at(i + 1) == "text": return prev != "sign" or before == ")"
+        if w == "WINDOW": return at(i + 2) == "AS" and at(i + 3) == "("
+        if i == first: return w in COMMANDS and kind_at(i + 1) in ("word", "tick", "template") or w == "VALUES"
+        if w in FORMATS and command and before in ("USING", "AS", "FILEFORMAT"): return True
+        if w == "AFTER" and command: return prev != "sign"
+        return command and not depth and (prev != "sign" or before == ")") and before not in NEXT and (w in ENDS or after not in ("", ";"))
+
     for i, m in enumerate(found):
-        kind, t = m.lastgroup, m.group(); after = found[i + 1].group() if i + 1 < len(found) else ""; before = found[i - 1].group() if i else ""
-        if kind == "hint": out.append("/*+ " + sql(t[3:-2]) + " */")
+        kind, t = m.lastgroup, m.group(); after, before = at(i + 1), at(i - 1)
+        if i == first: command = at(i) in COMMANDS
+        if up[i] in ("SELECT", "VALUES"): command = False
+        if kind == "hint": out.append("/*+ " + sql(t[3:-2], True) + " */"); kind = "key"
         elif kind == "template": out.append("TEMPLATE")
-        elif kind == "text": body = t[2:-1] if t[0] in "rR" else t[1:-1]; out.append(text(body) if not START.match(body) else names("s", body, show=False) + "[letters,space]")
-        elif kind == "tick": out.append("`" + names("n", t[1:-1]) + "`")
-        elif kind == "number": out.append(number(t, bool(depth and depth[-1] in SHOWN_NUMBERS)))
-        elif kind == "word": out.append(t.lower() if after == "(" and before != "." and t.lower() in FUNCTIONS else t.upper() if before != "." and after != "." and t.upper() in SQL else names("n", t))
-        elif kind == "rest": out.append(names("n", t))
+        elif kind == "text": body = t[2:-1] if t[0] in "rR" else t[1:-1]; out.append(text(body, shown=KINDS.get(PLACES.get(depth[-1] if depth else ""), ())) if not begins(body) else names("s", body, show=False) + "[letters,space]")
+        elif kind == "tick": out.append("`" + names("n", t[1:-1]) + "`"); kind = "name"
+        elif kind == "number": out.append(number(t, bool(depth and depth[-1].upper() in SHOWN_NUMBERS)))
+        elif kind == "word":
+            call = after == "(" and before != "." and t.lower() in FUNCTIONS and not (before in ("INTO", "TABLE", "UPDATE", "EXISTS") or before == "VIEW" and at(i - 2) != "LATERAL")
+            if call: out.append(t.lower()); kind = "key"
+            elif grammar(i): out.append(up[i]); kind = "key"
+            elif depth and PLACES.get(depth[-1]) == "option" and t in OPTIONS and after != ".": out.append(t); kind = "key"
+            else: out.append(names("n", t)); kind = "name"
+        elif kind == "rest": out.append(names("n", t)); kind = "name"
         else:
-            if t == "(": depth.append(before.upper() if before.upper() in SHOWN_NUMBERS else before.lower())
+            if t == "(": depth.append(before.lower() if kind_at(i - 1) == "word" else "")
             if t == ")" and depth: depth.pop()
+            if t == "<" and (before in ("ARRAY", "MAP", "STRUCT")): angle += 1
+            if t == ">" and angle: angle -= 1
+            if t == ";": first, depth, angle = i + 1, [], 0
             out.append(t if t.isascii() else "?")
+        prev = kind
     return " ".join(out)
 
 
@@ -319,7 +400,7 @@ def parse(source):
 class Python:
     """The statements of a Python file that touch Spark. Everything else is only counted"""
     def __init__(self, tree):
-        self.spark, self.known, self.out, self.all, self.kept, self.handed = set(SEEDS), {}, [], 0, 0, set()
+        self.spark, self.known, self.out, self.all, self.kept, self.handed, self.asked, self.inside = set(SEEDS), {}, [], 0, 0, set(), set(), False
         for n in ast.walk(tree):
             if isinstance(n, ast.Import):
                 for a in n.names: self.learn(a.name, (a.asname or a.name.split(".")[0]), a.name if a.asname else a.name.split(".")[0])
@@ -328,10 +409,68 @@ class Python:
             elif isinstance(n, ast.Call):
                 f = self.last(n.func)
                 if f in API or f in FUNCTIONS: self.handed |= {a.id for a in [*n.args, *(k.value for k in n.keywords)] if isinstance(a, ast.Name)}
+                if f in SQL_CALLS: self.asked |= {x for a in [*n.args, *(k.value for k in n.keywords)] for x in self.parts(a)}
         for _ in range(6):  # until nothing new comes in, at most six steps
             size = len(self.spark); [self.follow(n) for n in ast.walk(tree)]
             if len(self.spark) == size: break
+        given = [(x, n.value) for n in ast.walk(tree) if isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.NamedExpr)) and n.value is not None for x in [{y for t in (n.targets if isinstance(n, ast.Assign) else [n.target]) for y in self.parts(t)}]]
+        for x, value in given: self.asked |= x if self.holds(value) else set()
+        for _ in range(6):  # a query may be put together out of other variables
+            size = len(self.asked)
+            for x, value in given: self.asked |= self.parts(value) if x & self.asked and self.texty(value) else set()
+            if len(self.asked) == size: break
         self.block(tree.body, 0)
+
+    @staticmethod
+    def parts(n):
+        """The names of the variables out of which a text is put together"""
+        out, todo = set(), [n]
+        while todo:
+            n = todo.pop()
+            if isinstance(n, ast.Name): out.add(n.id)
+            elif isinstance(n, ast.Attribute): out.add(n.attr)
+            elif isinstance(n, ast.BinOp): todo += [n.left, n.right]
+            elif isinstance(n, ast.IfExp): todo += [n.body, n.orelse]
+            elif isinstance(n, (ast.FormattedValue, ast.Subscript, ast.Starred)): todo.append(n.value)
+            elif isinstance(n, ast.JoinedStr): todo += n.values
+            elif isinstance(n, (ast.List, ast.Tuple)): todo += n.elts
+            elif isinstance(n, ast.Call) and Python.last(n.func) in TEXT_CALLS: todo += [*([n.func.value] if isinstance(n.func, ast.Attribute) else []), *n.args, *(k.value for k in n.keywords)]
+        return out
+
+    def texty(self, n):
+        """Whether this is a text, or a list or a table of texts"""
+        if isinstance(n, ast.Constant): return isinstance(n.value, str)
+        if isinstance(n, ast.BinOp): return self.texty(n.left) or self.texty(n.right)
+        if isinstance(n, ast.IfExp): return self.texty(n.body) or self.texty(n.orelse)
+        if isinstance(n, (ast.List, ast.Tuple, ast.Set)): return any(self.texty(x) for x in n.elts)
+        if isinstance(n, ast.Dict): return any(self.texty(x) for x in n.values)
+        if isinstance(n, ast.Call) and self.last(n.func) in TEXT_CALLS: return isinstance(n.func, ast.Attribute) and (self.texty(n.func.value) or bool(self.parts(n.func.value) & self.asked)) or any(self.texty(x) for x in n.args)
+        return isinstance(n, ast.JoinedStr)
+
+    def joined(self, n):
+        """The whole text, with ${x} for what is not known"""
+        if isinstance(n, ast.Constant) and isinstance(n.value, str): return n.value
+        if isinstance(n, ast.JoinedStr): return "".join(self.joined(x) for x in n.values)
+        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add): return self.joined(n.left) + self.joined(n.right)
+        if isinstance(n, ast.Call) and self.last(n.func) == "join" and isinstance(n.func, ast.Attribute) and n.args and isinstance(n.args[0], (ast.List, ast.Tuple)): return self.joined(n.func.value).join(self.joined(x) for x in n.args[0].elts)
+        return "${x}"
+
+    def holds(self, n):
+        """Whether a query is written in here"""
+        todo = [n]
+        while todo:
+            n = todo.pop()
+            if n is None or isinstance(n, ast.Call) and self.last(n.func) in LOGS: continue
+            if isinstance(n, (ast.Constant, ast.JoinedStr, ast.BinOp, ast.Call)) and begins(self.joined(n)): return True
+            while isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add): todo.append(n.right); n = n.left  # these are part of the text that was just read
+            todo += ast.iter_child_nodes(n)
+        return False
+
+    def asks(self, n):
+        """Whether a statement has a query or a part of one"""
+        if isinstance(n, ast.Expr) and isinstance(n.value, (ast.Constant, ast.JoinedStr)) or isinstance(n, (ast.Raise, ast.Assert)): return False  # a comment, or a message
+        targets = n.targets if isinstance(n, ast.Assign) else [n.target] if isinstance(n, (ast.AnnAssign, ast.AugAssign)) else []
+        return bool({x for t in targets for x in self.parts(t)} & self.asked and self.texty(n.value)) or any(self.holds(x) for x in ast.iter_child_nodes(n) if isinstance(x, ast.expr))
 
     def learn(self, module, name, real):
         if module.split(".")[0] not in LIBRARIES: return
@@ -372,11 +511,14 @@ class Python:
                 back = " -> " + self.show(n.returns) if not isinstance(n, ast.ClassDef) and n.returns is not None and marks else ""
                 self.out[at] = f"L{n.lineno} " + "  " * depth + "".join(f"@{d} " for d in marks) + f"{'class' if isinstance(n, ast.ClassDef) else 'def'} {names('u', n.name)}({head}){back}:{inside}"; self.kept += 1
             elif any(isinstance(getattr(n, f, None), list) and getattr(n, f) and isinstance(getattr(n, f)[0], (ast.stmt, ast.ExceptHandler, getattr(ast, "match_case", ast.stmt))) for f in ("body", "handlers", "cases")): self.nested(n, depth)
-            elif any(self.touches(x) for x in ast.iter_child_nodes(n)): self.say(n, depth, self.simple(n))
+            else:
+                self.inside = self.asks(n)
+                if self.inside or any(self.touches(x) for x in ast.iter_child_nodes(n)): self.say(n, depth, self.simple(n))
+                self.inside = False
 
     def nested(self, n, depth):
         at = len(self.out); word = type(n).__name__.lower().replace("async", ""); head = getattr(n, "test", None) or getattr(n, "iter", None) or getattr(n, "subject", None)
-        shown = self.show(head) if self.touches(head) else "COND"
+        self.inside = self.holds(head); shown = self.show(head) if self.inside or self.touches(head) else "COND"; self.inside = False
         if isinstance(n, (ast.With, ast.AsyncWith)): shown = ", ".join(self.show(i.context_expr) if self.touches(i.context_expr) else "COND" for i in n.items)
         if isinstance(n, (ast.For, ast.AsyncFor)): shown = f"{self.show(n.target)} in {shown}"
         self.out.append(f"L{n.lineno} " + "  " * depth + (f"{word if word in LANGUAGE else 'try'} {shown}:" if word not in ("try", "trystar") else "try:")); self.block(getattr(n, "body", []), depth + 1)
@@ -397,27 +539,44 @@ class Python:
         every = [*getattr(a, "posonlyargs", []), *a.args, *([a.vararg] if a.vararg else []), *a.kwonlyargs, *([a.kwarg] if a.kwarg else [])]
         return [names("v", x.arg) + (": " + self.show(x.annotation) if x.annotation is not None and (self.touches(x.annotation) or isinstance(x.annotation, ast.Name) and x.annotation.id in BUILTINS) else "") for x in every]
 
+    def words(self, s, method):
+        """A text, in the place that the name of its method says"""
+        return text(s, method in SQL_ARGUMENT or self.inside and bool(PIECE.search(s)), KINDS.get(PLACES.get(method), ()))
+
+    def attribute(self, n, called):
+        """x.name: a word of Spark if it is called or belongs to a module of Spark. Else it may be a column, as in df.cost"""
+        root = n.value
+        while isinstance(root, ast.Attribute): root = root.value
+        known = n.attr in API or n.attr in FUNCTIONS; return f"{self.show(n.value)}.{n.attr if known and (called or n.attr in PROPERTIES or isinstance(root, ast.Name) and root.id in self.known) else names('m', n.attr)}"
+
     def show(self, n, method=""):
         """An expression in our own words: Python's own printing differs between its versions"""
         S = self.show
         if n is None: return "None"
         if isinstance(n, ast.Name): return self.known.get(n.id) or (n.id if n.id in BUILTINS or n.id in SEEDS else names("u" if ("u", n.id.lower()) in names.known else "v", n.id))
-        if isinstance(n, ast.Attribute): return f"{S(n.value)}.{n.attr if n.attr in API or n.attr in FUNCTIONS or n.attr in OPTIONS else names('m', n.attr)}"
+        if isinstance(n, ast.Attribute): return self.attribute(n, False)
         if isinstance(n, ast.Constant):
             v = n.value
-            if isinstance(v, str): return text(v, method in SQL_ARGUMENT)
+            if isinstance(v, str): return self.words(v, method)
             if isinstance(v, bytes): return "bytes " + names("s", repr(v), show=False)
             return str(v) if v is None or isinstance(v, bool) else "..." if v is Ellipsis else number(v, method in SHOWN_NUMBERS)
         if isinstance(n, ast.JoinedStr):
-            whole = "".join(p.value if isinstance(p, ast.Constant) else "${x}" for p in n.values); parts = ", ".join(S(p.value) for p in n.values if isinstance(p, ast.FormattedValue)); return f"fstring({text(whole, method in SQL_ARGUMENT)}{', ' + parts if parts else ''})"
+            whole = "".join(p.value if isinstance(p, ast.Constant) else "${x}" for p in n.values); parts = ", ".join(S(p.value) for p in n.values if isinstance(p, ast.FormattedValue)); return f"fstring({self.words(whole, method)}{', ' + parts if parts else ''})"
         if isinstance(n, ast.Call):
-            f = self.last(n.func); return f"{S(n.func)}({', '.join([S(a, f) for a in n.args] + [('**' + S(k.value) if k.arg is None else (k.arg if k.arg in API or k.arg in OPTIONS or k.arg in FUNCTIONS else names('k', k.arg)) + '=' + S(k.value, k.arg if k.arg in SQL_ARGUMENT else f)) for k in n.keywords])})"
+            f = self.last(n.func); ours = f in OWN or not (f in API or f in FUNCTIONS); out = []
+            for i, a in enumerate(n.args): out.append(S(a, "" if f == "join" and i == 1 or f == "createDataFrame" and i == 0 else f))
+            for k in n.keywords:
+                if k.arg is None: out.append("**" + S(k.value, f)); continue
+                name = k.arg if not ours and (k.arg in API or k.arg in OPTIONS or k.arg in FUNCTIONS) else names("k", k.arg)
+                if f in ("agg", "aggregate") and isinstance(k.value, ast.Tuple) and len(k.value.elts) == 2: out.append(f"{name}=({S(k.value.elts[0])}, {S(k.value.elts[1], f)})"); continue
+                out.append(f"{name}=" + S(k.value, k.arg if k.arg in SQL_ARGUMENT else "format" if not ours and (k.arg in SETTINGS or k.arg in OPTIONS) else "" if f in ("join", "createDataFrame") else f))
+            return f"{self.attribute(n.func, True) if isinstance(n.func, ast.Attribute) else S(n.func)}({', '.join(out)})"
         if isinstance(n, ast.BinOp): return f"({S(n.left, method)} {SIGNS.get(type(n.op).__name__, 'other')} {S(n.right, method)})"
         if isinstance(n, ast.BoolOp): return "(" + (" and " if isinstance(n.op, ast.And) else " or ").join(S(v) for v in n.values) + ")"
         if isinstance(n, ast.UnaryOp): return {"Not": "not ", "USub": "-", "UAdd": "+", "Invert": "~ "}[type(n.op).__name__] + S(n.operand, method)
         if isinstance(n, ast.Compare): return "(" + S(n.left) + "".join(f" {SIGNS.get(type(o).__name__, 'other')} {S(c)}" for o, c in zip(n.ops, n.comparators)) + ")"
         if isinstance(n, (ast.List, ast.Tuple, ast.Set)): a, z = {"List": "[]", "Tuple": "()", "Set": "{}"}[type(n).__name__]; return a + ", ".join(S(x, method) for x in n.elts) + z
-        if isinstance(n, ast.Dict): return "{" + ", ".join(("**" if k is None else S(k) + ": ") + S(v) for k, v in zip(n.keys, n.values)) + "}"
+        if isinstance(n, ast.Dict): key, value = ("option", "option") if method in MAPS else ("", method if method in ("agg", "aggregate") else ""); return "{" + ", ".join(("**" if k is None else S(k, key) + ": ") + S(v, value) for k, v in zip(n.keys, n.values)) + "}"
         if isinstance(n, ast.Subscript): return f"{S(n.value)}[{S(n.slice)}]"
         if isinstance(n, ast.Slice): return "slice(" + ", ".join(S(x) for x in (n.lower, n.upper, n.step)) + ")"
         if isinstance(n, ast.Lambda): return f"lambda {', '.join(self.arguments(n.args))}: {S(n.body)}"
@@ -442,7 +601,7 @@ def jvm(source):
     for _, kind, t in reversed(found): nexts.append(following); following = t if kind != "line" else following
     for (l, kind, t), following in zip(found, reversed(nexts)):
         if kind == "line":
-            if depth <= 0 and now and not following.startswith(".") and now[-1][2] not in ("=", ".", ",", "+", "&&", "||"): statements.append(now); now = []
+            if depth <= 0 and now and following != "+" and not following.startswith(".") and now[-1][2] not in ("=", ".", ",", "+", "&&", "||"): statements.append(now); now = []
             continue
         if t in "([": depth += 1
         if t in ")]": depth -= 1
@@ -458,19 +617,37 @@ def jvm(source):
         for s in statements:
             if touches(s) and s[0][2] not in ("import", "package"): spark |= {s[i + 1][2] for i in range(len(s) - 1) if s[i][2] in ("val", "var", "def") and s[i + 1][1] == "word"} | ({s[1][2]} if len(s) > 2 and s[2][2] == "=" and s[1][1] == "word" else set())
         if len(spark) == size: break
+    bare = lambda t: re.sub(r'^[a-z]*"+|"+$', "", t); asked = set()
+
+    def target(s):
+        """The variable to which this statement gives a value"""
+        words = [t for _, _, t in s[:12]]; k = next((i for i, t in enumerate(words) if t in ("val", "var", "def")), None)
+        if k is not None: return words[k + 1] if k + 1 < len(words) else ""
+        k = words.index("=") if "=" in words else 0; return words[k - 2] if k > 1 and words[k - 1] == "+" else words[k - 1] if k else ""
+
+    def holds(s): texts = [bare(t) for _, k, t in s if k == "text"]; return not any(t in LOGS for _, k, t in s if k == "word") and (any(begins(t) for t in texts) or begins("".join(texts)))
+    for s in statements:
+        call = []
+        for i, (_, kind, t) in enumerate(s):
+            if t == "(": call.append(s[i - 1][2] if i else "")
+            elif t == ")" and call: call.pop()
+            elif kind == "word" and call and call[-1] in SQL_CALLS and (i + 1 == len(s) or s[i + 1][2] not in ("(", ".")) and s[i - 1][2] != ".": asked.add(t)
     for s in statements:
         if s[0][2] in ("import", "package"):
             if [t for _, _, t in s[1:6:2]][:3] == ["org", "apache", "spark"] and s[0][2] == "import": out.append(f"L{s[0][0]} import " + "".join(t if k != "word" or t in API or t in FUNCTIONS or t in LANGUAGE else "OTHER" if t != "_" else "star" for _, k, t in s[1:]))
             continue
-        if not touches(s): continue
+        inside = holds(s) or target(s) in asked and any(k == "text" for _, k, _ in s)
+        if not inside and not touches(s): continue
         words, call = [], []
         for i, (_, kind, t) in enumerate(s):
             before = s[i - 1][2] if i else ""
             if t == "(": call.append(before)
             elif t == ")" and call: call.pop()
-            method = call[-1] if call else ""
-            if kind == "word": words.append(t if t in LANGUAGE or t in SEEDS or (t in API or t in FUNCTIONS) and (before == "." or i + 1 < len(s) and s[i + 1][2] in "([" or t[0].isupper()) else names("m" if before == "." else "v", t))
-            elif kind == "text": body = re.sub(r'^[a-z]*"+|"+$', "", t); words.append(text(re.sub(r"\$\{[^}]*\}|\$\w+", "${x}", body) if t[0] in "sf" else body, method in SQL_ARGUMENT))
+            method = call[-1] if call else ""; after = s[i + 1][2] if i + 1 < len(s) else ""
+            if kind == "word": words.append(t if t in LANGUAGE or t in SEEDS or (t in API or t in FUNCTIONS) and (before == "." and (after in "([" or t in BARE) or after and after in "([" or t[0].isupper()) else names("m" if before == "." else "v", t))
+            elif kind == "text":
+                place = next((c for c in reversed(call) if c not in ("Map", "Seq", "List", "Array", "of", "asList")), ""); place = "option" if place in MAPS else "" if place == "agg" and before not in (">", "->") else place; body = bare(t)
+                words.append(text(re.sub(r"\$\{[^}]*\}|\$\w+", "${x}", body) if t[0] in "sf" else body, method in SQL_ARGUMENT or inside and bool(PIECE.search(body)), KINDS.get(PLACES.get(place), ())))
             elif kind == "char": words.append(names("s", t, show=False) + "[letters]")
             elif kind == "number": words.append(number(t.rstrip("lLdDfF") if "." in t else t.upper().rstrip("DF"), method in SHOWN_NUMBERS))
             elif kind == "rest": words.append("other")
@@ -489,9 +666,12 @@ def sql_file(source):
     return out, len(out)
 
 
+CODE_FILES, SQL_FILES, TEXT_FILES = (".py", ".scala", ".java", ".ipynb"), (".sql", ".hql"), (".txt", ".ddl", ".dml", ".q", ".query", ".tmpl", ".tpl", ".template", ".j2", ".jinja", ".jinja2")
+
+
 def pieces(path, source):
     """[(language, source)]: a notebook has several"""
-    end = path.suffix
+    end = path.suffix if path.suffix in CODE_FILES else ".sql"
     if end == ".ipynb":
         out = collections.defaultdict(list)
         for c in json.loads(source).get("cells", []):
@@ -503,7 +683,7 @@ def pieces(path, source):
     if end == ".py":
         magic = "\n".join(l[len("# MAGIC"):] if l.startswith("# MAGIC") else ";" for l in source.splitlines()) if "# MAGIC %sql" in source else ""
         blocks = [b for b in magic.split(";\n") if b.strip().startswith("%sql")]; return [("python", source)] + ([("sql", "\n;\n".join(b.strip()[4:] for b in blocks))] if blocks else [])
-    return [("sql" if end in (".sql", ".hql") else "jvm", source)]
+    return [("sql" if end == ".sql" else "jvm", source)]
 
 
 VERSIONS = [("pyspark", r"\bpyspark(?:\[[\w, -]*\])?[\"']?\s*(==|===|~=|>=|<=|<|>|\^|=|:|,)+\s*[\"'^~=>]*(\d+\.\d+(?:\.\d+)?)"), ("spark in sbt", r"[\"']spark-[\w-]+[\"']\s*%\s*[\"'](\d+\.\d+\.\d+)"), ("spark in a build", r"(?i)\bspark[._-]?version\b[\"'>\s:=]+(\d+\.\d+\.\d+)"), ("spark image", r"\bspark(?:-py)?:v?(\d+\.\d+\.\d+)|\bspark-(\d+\.\d+\.\d+)-bin"),
@@ -577,7 +757,7 @@ def committed(top):
         if not e: continue
         about, name = e.split(b"\t", 1); mode, kind, blob, size = about.split(); name = name.decode("utf-8", errors="replace")
         if kind != b"blob" or mode == b"120000": continue  # another repository inside of this one, or a link
-        if int(size) > 3_000_000: big += Path(name).suffix in (".py", ".sql", ".scala", ".java", ".ipynb")
+        if int(size) > 3_000_000: big += Path(name).suffix in CODE_FILES + SQL_FILES
         else: found.append((name, blob, int(size)))
     found.sort(); all_ = git(top, "cat-file", "--batch", given=b"".join(b + b"\n" for _, b, _ in found))
     for name, blob, size in found: at = all_.index(b"\n", at) + 1; out.append((name, all_[at:at + size].decode("utf-8-sig", errors="replace"))); at += size + 1
@@ -613,9 +793,10 @@ def make(repo, out, private, given):
     for name, source in files:
         p = Path(name)
         if p.suffix in (".r", ".R", ".kt", ".cs") and "spark" in source.lower(): unread["another language"] += 1
-        if p.suffix not in (".py", ".sql", ".hql", ".scala", ".java", ".ipynb"): continue
-        if p.suffix not in (".sql", ".hql") and not re.search(r"spark|databricks|dbutils", source, re.I): count["files without Spark"] += 1; continue
-        label = f"f{len(paths) + 1}"; names.place = name; lines = []
+        if p.suffix not in CODE_FILES + SQL_FILES and not (p.suffix in TEXT_FILES and begins(source)): continue
+        spark = p.suffix not in CODE_FILES or bool(re.search(r"spark|databricks|dbutils", source, re.I))
+        if not spark and not MAYBE.search(source): count["files without Spark"] += 1; continue
+        label = f"f{len(paths) + 1}"; names.place = name; lines = []; before = count.copy()
         try:
             for language, part in pieces(p, source):
                 if language == "python": x = Python(parse(part)); got, every, kept = x.out, x.all, x.kept
@@ -624,6 +805,7 @@ def make(repo, out, private, given):
                 count["statements"] += every
         except (SyntaxError, ValueError, RecursionError, MemoryError, KeyError, AttributeError) as e:
             unread["could not be parsed"] += 1; print(f"NOT READ: {name} ({type(e).__name__})"); newer += [name] * (isinstance(e, SyntaxError) and sys.version_info < GRAMMAR); continue
+        if not lines and not spark: count = before; count["files without Spark"] += 1; continue
         if lines: paths[label] = name; write(out / f"{label}.skel", "\n".join(lines) + "\n")
     if newer: shutil.rmtree(out); raise SystemExit(f"STOP: Python {sys.version_info[0]}.{sys.version_info[1]} cannot read {len(newer)} files, but a newer one may, and the skeleton would then be another. Run it again with Python {GRAMMAR[0]}.{GRAMMAR[1]} or newer")
     (out / ".spark-skeleton").unlink(); bad = check(out)
