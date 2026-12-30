@@ -105,6 +105,14 @@ class Skeleton(unittest.TestCase):
         results = home / "spark-skeleton-results"; self.assertEqual([p.name for p in results.iterdir()], [EXPECTED_ID]); self.assertEqual({p.name for p in (results / EXPECTED_ID).iterdir()}, {"skeleton", "private"})
         self.assertIn(str(results / EXPECTED_ID / "skeleton"), r.stdout); _, out, _ = self.run_it(); same = lambda d: {p.name: p.read_bytes() for p in d.iterdir()}; self.assertEqual(same(results / EXPECTED_ID / "skeleton"), same(out))
 
+    def test_clear_words_when_something_is_missing(self):
+        r, _, _ = self.run_it(env={"PATH": str(self.tmp)}); self.assertEqual(r.returncode, 1); self.assertTrue(r.stderr.startswith("STOP: git is not installed"), r.stderr)
+        for folder in (self.tmp, self.tmp / "no such folder"): r, _, _ = self.run_it(folder); self.assertEqual(r.returncode, 1); self.assertTrue(r.stderr.startswith(f"STOP: git cannot read {folder.resolve()}: "), r.stderr)
+
+    def test_deeply_nested_code(self):
+        """As deep as the program allows, with the stack that it asks for"""
+        deep = self.make({"deep.py": "df = spark.table('x')" + ".withColumn('a', b)" * 990 + "\nif a: b\n" + "elif a: spark.range(1)\n" * 1900}, "deep"); r, _, _ = self.run_it(deep, more=("--spark-version", "3.5.1")); self.assertEqual(r.returncode, 0, r.stderr[-300:]); self.assertIn("not read: nothing", r.stdout)
+
     def test_no_commit(self):
         empty = self.tmp / "empty"; empty.mkdir(); git(empty, "init", "-q"); r, _, _ = self.run_it(empty); self.assertEqual(r.returncode, 1); self.assertIn("STOP", r.stderr)
 

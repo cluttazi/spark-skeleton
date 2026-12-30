@@ -1,34 +1,140 @@
 # spark-skeleton
 
-Skeleton of your project for bug analysis: only the calls to Apache Spark, without your names, texts, numbers or comments.
+Makes a skeleton of your project for bug analysis: only the calls to Apache Spark, without your names, texts, numbers or comments.
 
-## Run it
+## You already have Python and git?
 
-You need Python 3.9 or newer and git. There is nothing to install.
+macOS and Linux:
 
 ```
 git clone https://github.com/cluttazi/spark-skeleton
 python3 spark-skeleton/spark_skeleton.py PATH/TO/YOUR/PROJECT
 ```
 
-At the end it prints two folders:
+Windows:
+
+```
+git clone https://github.com/cluttazi/spark-skeleton
+py spark-skeleton\spark_skeleton.py PATH\TO\YOUR\PROJECT
+```
+
+That is all. See [what you get](#what-you-get).
+
+## Starting from zero
+
+Choose your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
+
+### Windows
+
+1. Open the Start menu, type `PowerShell` and press Enter. A window opens where you can type commands.
+2. Install git and Python. Copy each line into the window and press Enter:
+
+   ```
+   winget install -e --id Git.Git
+   winget install -e --id Python.Python.3.14
+   ```
+
+   No `winget`? Install them from [git-scm.com](https://git-scm.com/downloads) and [python.org](https://www.python.org/downloads/) instead.
+3. **Close the window and open a new one**, otherwise it does not find the new programs. Check them:
+
+   ```
+   git --version
+   py --version
+   ```
+
+   Each must answer with a number, and Python with 3.9 or higher. If `py` is not found, write `python` instead of `py` everywhere.
+4. Download this tool:
+
+   ```
+   git clone https://github.com/cluttazi/spark-skeleton
+   ```
+5. Type the next line **with a space at the end**, drag the folder of your project into the window, and press Enter:
+
+   ```
+   py spark-skeleton\spark_skeleton.py 
+   ```
+
+### macOS
+
+1. Press `Cmd` + `Space`, type `Terminal` and press Enter. A window opens where you can type commands.
+2. Install git and Python. This one command brings both. Click **Install** in the window that appears, and wait until it is done:
+
+   ```
+   xcode-select --install
+   ```
+
+   If it says that they are already installed, go on.
+3. Check them:
+
+   ```
+   git --version
+   python3 --version
+   ```
+
+   Each must answer with a number, and Python with 3.9 or higher.
+4. Download this tool:
+
+   ```
+   git clone https://github.com/cluttazi/spark-skeleton
+   ```
+5. Type the next line **with a space at the end**, drag the folder of your project into the window, and press Enter:
+
+   ```
+   python3 spark-skeleton/spark_skeleton.py 
+   ```
+
+### Linux
+
+1. Open a terminal, on most systems with `Ctrl` + `Alt` + `T`.
+2. Install git and Python. Choose the line for your system:
+
+   ```
+   sudo apt update && sudo apt install -y git python3     # Ubuntu, Debian, Mint
+   sudo dnf install -y git python3                        # Fedora, Red Hat, Rocky
+   sudo pacman -S --needed git python                     # Arch
+   ```
+3. Check them:
+
+   ```
+   git --version
+   python3 --version
+   ```
+
+   Each must answer with a number, and Python with 3.9 or higher.
+4. Download this tool:
+
+   ```
+   git clone https://github.com/cluttazi/spark-skeleton
+   ```
+5. Run it with the folder of your project:
+
+   ```
+   python3 spark-skeleton/spark_skeleton.py PATH/TO/YOUR/PROJECT
+   ```
+
+## What you get
+
+At the end it prints where two folders are:
 
 - `skeleton`: the result. Look at it before you share it.
 - `private`: what each placeholder stands for, and where keys were found. **Never share it.**
 
-If it says `SPARK VERSION: NOT CLEAR`, add your version: `--spark-version 3.5.1`
+Your project is only read, none of its code is run, and nothing is sent anywhere.
+
+## If it stops
+
+| It says | What to do |
+|---|---|
+| `SPARK VERSION: NOT CLEAR` | Run it again and add your version at the end: `--spark-version 3.5.1` |
+| `STOP: git is not installed` | Do steps 2 and 3 for your system, in a new window |
+| `STOP: git cannot read ...: not a git repository` | Give it the folder that you got with `git clone`, not a downloaded ZIP file |
+| `STOP: Python 3.x cannot read ... files` | Your project uses newer Python than your computer. Install the newest one from [python.org](https://www.python.org/downloads/), open a new window and run it again |
+| `NOTE: there are changes that are not committed` | It reads the last commit. Commit your changes first if they matter |
+| `NOT READ: ...` | That file has an error in it and was left out. The rest is fine |
 
 ## Good to know
 
-- Your project is only read, none of its code is run, and nothing is sent anywhere.
-- It reads the last commit, so commit your changes first.
-- The same commit always gives the same skeleton, on every computer. If your Python is too old for that, it stops and says which one you need.
 - It reads Python, SQL, Scala, Java and notebooks.
-- With Claude Code you can paste `PROMPT.md` instead. It does the same, shows you the result, and publishes it only after your yes.
-
-## Change it
-
-```
-python3 make_prompt.py                 # copies the program into PROMPT.md
-python3 -m unittest discover tests
-```
+- The same commit always gives the same skeleton, on every computer.
+- With Claude Code you can paste [PROMPT.md](PROMPT.md) instead. It does the same, shows you the result, and publishes it only after your yes.
+- After you change the program: `python3 make_prompt.py` copies it into `PROMPT.md`, and `python3 -m unittest discover tests` tests it.

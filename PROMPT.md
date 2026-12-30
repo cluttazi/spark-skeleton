@@ -21,7 +21,7 @@ Make a new empty folder outside of the repository (`mktemp -d`), here called WOR
 - If it was pasted into the chat, write the program out character for character.
 
 Then `sha256sum WORK/spark_skeleton.py` (on a Mac `shasum -a 256`) must say
-`d420844092a3f91af6dfdf3acbb017990ee0702c48b841f75064af68422c151a`
+`8e5dae71a81772dea690b50775fd9078e39122a9aba71b339cb22d73dcfe3e2a`
 If it does not, the copy is wrong: do not run it, copy it again. After the second wrong copy stop, and ask the owner to save this prompt as a file.
 
 ## Step 2: make the skeleton
@@ -633,8 +633,9 @@ Only the calls to Apache Spark of one repository, made by a program for an analy
 
 
 def git(top, *a, given=None):
-    x = subprocess.run(["git", "-C", str(top), *a], input=given, capture_output=True)
-    if x.returncode: raise SystemExit(f"STOP: git {' '.join(a)} failed: {x.stderr.decode(errors='replace').strip()}")
+    try: x = subprocess.run(["git", "-C", str(top), *a], input=given, capture_output=True)
+    except FileNotFoundError: raise SystemExit("STOP: git is not installed, or this window was opened before it was. How to install it: https://github.com/cluttazi/spark-skeleton#readme")
+    if x.returncode: raise SystemExit(f"STOP: git cannot read {top}: {x.stderr.decode(errors='replace').strip()}")
     return x.stdout
 
 
@@ -669,8 +670,7 @@ def main():
 
 def make(repo, out, private, given):
     """Writes the skeleton and what belongs to it, and returns its ID"""
-    top = Path(subprocess.run(["git", "-C", str(repo), "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or "/nowhere")
-    if not top.exists(): raise SystemExit("STOP: this is no git repository")
+    top = Path(git(repo, "rev-parse", "--show-toplevel").decode("utf-8", errors="replace").strip()).resolve()
     if any(top == p or top in p.parents for p in (out, private)): raise SystemExit("STOP: OUT and PRIVATE must be outside of the repository")
     commit = git(top, "rev-parse", "--verify", "HEAD^{commit}").decode().strip(); files, big = committed(top)
     if git(top, "--no-optional-locks", "status", "--porcelain", "--untracked-files=no"): print("NOTE: there are changes that are not committed. They were not read")
@@ -709,13 +709,14 @@ def make(repo, out, private, given):
 
 def start():
     """main() with room for deeply nested code, which is the same on every version of Python only if the limit is ours"""
+    if sys.version_info < (3, 9): raise SystemExit("STOP: this needs Python 3.9 or newer, and yours is %d.%d. How to install it: https://github.com/cluttazi/spark-skeleton#readme" % sys.version_info[:2])
     end = []
 
     def run():
         try: main()
         except BaseException as e: end.append(e)
     warnings.simplefilter("ignore"); [s.reconfigure(errors="backslashreplace") for s in (sys.stdout, sys.stderr)]
-    sys.setrecursionlimit(50_000); threading.stack_size(512 << 20); t = threading.Thread(target=run, daemon=True); t.start(); t.join()
+    sys.setrecursionlimit(50_000); threading.stack_size(64 << 20); t = threading.Thread(target=run, daemon=True); t.start(); t.join()
     if end: raise end[0]
 
 
