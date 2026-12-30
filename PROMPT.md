@@ -21,7 +21,7 @@ Make a new empty folder outside of the repository (`mktemp -d`), here called WOR
 - If it was pasted into the chat, write the program out character for character.
 
 Then `sha256sum WORK/spark_skeleton.py` (on a Mac `shasum -a 256`) must say
-`810be68dd04272bf31c0a42d991eda168ed99905239db82d0afa16eb9095b254`
+`6b98a5295e060107a06f32a9665fe4c9b641226fe1da645e2a7cf54b3e2ce351`
 If it does not, the copy is wrong: do not run it, copy it again. After the second wrong copy stop, and ask the owner to save this prompt as a file.
 
 ## Step 2: make the skeleton
@@ -308,7 +308,7 @@ PLACES = {m: k for k, ms in {"option": "option options tblproperties dbpropertie
 MAPS = W("options config configs from_json to_json from_csv to_csv from_xml to_xml from_avro to_avro from_protobuf to_protobuf schema_of_json schema_of_csv schema_of_xml")  # these take a map with options
 OWN = W("Row assign agg aggregate dict format rename struct named_struct observe")  # the names of their arguments are names of the owner
 SETTINGS = W("how mode format errors keep outputMode compression header sep method inclusive joinType closed label interpolation orient saveMode timeMode functionType")  # and the values of these arguments are Spark's
-PROPERTIES = W("""write writeStream read readStream rdd columns schema dtypes na stat catalog conf streams sparkContext sparkSession session builder str dt cat plot index values shape T loc iloc at iat ndim empty isStreaming storageLevel sql udf udtf tvf dataSource
+PROPERTIES = W("""write writeStream read readStream rdd columns schema dtypes na stat catalog conf streams sparkContext sparkSession builder str dt cat plot index values shape loc iloc at iat ndim empty isStreaming storageLevel sql udf udtf tvf dataSource
  lastProgress recentProgress isActive exception runId defaultParallelism defaultMinPartitions applicationId uiWebUrl functions types pandas window""")
 BARE = PROPERTIES | W("count distinct cache collect show isEmpty first head last toDF rdd persist unpersist printSchema isNull isNotNull isNaN asc desc asc_nulls_first asc_nulls_last desc_nulls_first desc_nulls_last toPandas explain awaitTermination")  # Scala needs no brackets
 # SQL: these are always grammar. All others may be the name of a column too
@@ -792,7 +792,7 @@ def secrets(repo, files):
     return sorted(set(out)) + [(k, f"{name}, only in the history, first in commit {c}") for (k, name), c in sorted(old.items())]
 
 
-ALLOWED = FUNCTIONS | API | OPTIONS | LANGUAGE | FLAGS | BUILTINS | LIBRARIES | SEEDS | SQL | {w for v in VALUES for w in re.findall(r"\w+", v)} | {"OTHER", "bytes", "x", *(u + s for u in "millisecond microsecond second minute hour day week month year".split() for s in ("", "s"))}
+ALLOWED = HARD | COMMANDS | TYPES | UNITS | FORMATS | OPENERS | set(PHRASES) | {w for v in [*PLAIN, *(v for k in KINDS.values() for v in k if "." not in v)] for w in re.findall(r"\w+", v)} | FUNCTIONS | API | OPTIONS | LANGUAGE | FLAGS | BUILTINS | LIBRARIES | SEEDS | SQL | {w for v in VALUES for w in re.findall(r"\w+", v)} | {"OTHER", "bytes", "x", *(u + s for u in "millisecond microsecond second minute hour day week month year".split() for s in ("", "s"))}
 
 
 def check(folder):
@@ -800,7 +800,7 @@ def check(folder):
     bad = set()
     for p in sorted(folder.glob("*.skel")):
         for n, l in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-            rest = re.sub(r'"spark\.[\w.]+"', lambda m: "" if all(q == "OTHER" or setting(q) == q for q in m[0][1:-1].split(".")) else m[0], re.sub(r"^L\d+ ", "", l)); rest = re.sub(r'"([^"]*)"', lambda m: "" if PATTERN.fullmatch(m[1]) else m[0], rest)
+            rest = re.sub(r'"spark\.[\w.]+"', lambda m: "" if all(q == "OTHER" or setting(q) == q for q in m[0][1:-1].split(".")) else m[0], re.sub(r"^L\d+ ", "", l)); rest = re.sub(r'"([^"]*)"', lambda m: "" if PATTERN.fullmatch(m[1]) else m[0], rest); rest = re.sub(r"\\+[nrts](?![a-z])", "", rest)  # a new line or a tab
             bad |= {f"{p.name}:{n}" for w in re.findall(r"\w+", rest) if not (w in ALLOWED or re.fullmatch(r"[vunsmk]\d+|\d{1,2}", w))}
     return sorted(bad)
 
