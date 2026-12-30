@@ -134,7 +134,8 @@ Your project is only read, none of its code is run, and nothing is sent anywhere
 
 ## Good to know
 
-- It reads Python, SQL, Scala, Java and notebooks.
+- It reads Python, SQL, Scala, Java and notebooks, and queries wherever they are: in a call, in a variable, or in a `.sql` or `.txt` file.
+- **No business logic comes out.** Names, values, numbers, texts and comments are hidden, also when a column has the name of a Spark word such as `cost`, `user` or `location`. What stays is the shape, such as `SELECT n1 FROM n2 WHERE n3 > INT`.
 - The same commit always gives the same skeleton, on every computer.
 - With Claude Code you can paste [PROMPT.md](PROMPT.md) instead. It does the same, shows you the result, and publishes it only after your yes.
 - After you change the program: `python3 make_prompt.py` copies it into `PROMPT.md`, and `python3 -m unittest discover tests` tests it.
