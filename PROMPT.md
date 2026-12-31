@@ -21,7 +21,7 @@ Make a new empty folder outside of the repository (`mktemp -d`), here called WOR
 - If it was pasted into the chat, write the program out character for character.
 
 Then `sha256sum WORK/spark_skeleton.py` (on a Mac `shasum -a 256`) must say
-`1d7e0ecbe66103c43a6a02879195d2dd121c5b90840aed92b9b30ac0ff6101e9`
+`0814bdcca2669a953c4e9edf7295e55bc02622bb57355b7040d19296da4a3237`
 If it does not, the copy is wrong: do not run it, copy it again. After the second wrong copy stop, and ask the owner to save this prompt as a file.
 
 ## Step 2: make the skeleton
@@ -47,6 +47,7 @@ Then show the owner, briefly:
 - about 20 lines of the skeleton as an example, and the path to all of it
 - what remains visible: which functions, options and settings of Spark are used, in which order, the shape of the queries, how many files, tables and columns there are, and the versions of Spark and pandas. The shape of the work can be seen, its meaning cannot.
 - that their GitHub account will be visible as the one who publishes it, and that they need the right to publish this for their company.
+- that the skeleton will have the license of that repository, Apache 2.0: everybody may use it, and that cannot be taken back.
 - that the private folder explains the placeholders (which file, which name). They need it later to find a bug in their own code. It must never be published or sent to anybody.
 
 End with one question: "May I publish this skeleton as a public branch in cluttazi/spark-skeleton?" Wait for the answer. Only a clear yes of the owner in the chat counts.
@@ -68,6 +69,7 @@ At the end say: the link to the branch or the pull request, the path of the priv
 
 BEGIN PROGRAM
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Spark skeleton: only the calls to Apache Spark in a repository, without names, texts, numbers or comments of its owner.
 
     python3 spark_skeleton.py REPO [OUT PRIVATE] [--spark-version X.Y.Z]

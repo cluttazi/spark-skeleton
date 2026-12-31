@@ -141,3 +141,9 @@ Your project is only read, none of its code is run, and nothing is sent anywhere
 - Each day it is tried on one popular public project and improved: see [the log](daily/LOG.md).
 - With Claude Code you can paste [PROMPT.md](PROMPT.md) instead. It does the same, shows you the result, and publishes it only after your yes.
 - After you change the program: `python3 make_prompt.py` copies it into `PROMPT.md`, and `python3 -m unittest discover tests` tests it.
+
+## License
+
+[Apache 2.0](LICENSE), like Apache Spark itself: you may use, change and share it, also at work.
+
+The skeletons of other public projects, on the branches `skeleton/ID`, keep the license of their project: see [the log](daily/LOG.md).

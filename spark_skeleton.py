@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Spark skeleton: only the calls to Apache Spark in a repository, without names, texts, numbers or comments of its owner.
 
     python3 spark_skeleton.py REPO [OUT PRIVATE] [--spark-version X.Y.Z]

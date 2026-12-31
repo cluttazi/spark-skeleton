@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """The daily run: one popular public project that uses Spark, its skeleton, and what it teaches us about our program.
 
     python3 daily/daily.py next                       the most popular project that was not done yet
@@ -131,6 +132,14 @@ def check(update=False):
     print(f"CHECKED {len(chosen)} of {len(usable)} projects")
 
 
+def source(at, project, commit, license):
+    """What the license of the project asks for: {name: bytes} of its own license and notice files, and a text that says where the skeleton comes from and that it was changed"""
+    git = lambda *a: subprocess.run(["git", "-C", str(at), *a], check=True, capture_output=True).stdout
+    files = {n: git("show", f"HEAD:{n}") for n in git("ls-tree", "-z", "--name-only", "HEAD").decode("utf-8", "replace").split("\0") if re.fullmatch(r"(licen[sc]e|notice|copying|copyright)([.-][\w.-]+)?", n, re.I) and git("cat-file", "-t", f"HEAD:{n}").strip() == b"blob"}
+    if not files: raise SystemExit("STOP: there is no license file in the project, so its skeleton cannot be published")
+    return {**files, "SOURCE.md": f"# Where this skeleton comes from\n\nIt was made from https://github.com/{project} at commit {commit}, which has the license {license}. The files next to this one are from there.\n\nIt was changed: names, texts, numbers and comments were replaced by placeholders, and code that does not touch Spark was left out. The license of that project applies to this skeleton. Its authors have nothing to do with this work.\n".encode("utf-8")}
+
+
 def publish(project, text):
     at, commit = clone(project); r = make(at, at.parent / "publish"); sk = program()
     if not r["id"]: raise SystemExit("STOP: no skeleton: " + r["said"].strip()[-300:])
@@ -141,8 +150,8 @@ def publish(project, text):
     else:
         git("worktree", "prune"); shutil.rmtree(tree, ignore_errors=True); git("worktree", "prune"); git("fetch", "-q", "origin", "main"); git("worktree", "add", "-q", "--detach", str(tree), "origin/main"); to = tree / "skeletons" / r["id"]
         try:
-            shutil.copytree(r["out"], to); git("add", "skeletons", at=tree); names = git("diff", "--cached", "--name-only", at=tree).splitlines()
-            if not names or not all(re.fullmatch(rf"skeletons/{r['id']}/(README\.md|manifest\.json|f\d+\.skel)", n) for n in names): raise SystemExit("STOP: there are other files in the skeleton")
+            shutil.copytree(r["out"], to); (to / "license").mkdir(); [(to / "license" / n).write_bytes(b) for n, b in source(at, project, commit, license).items()]; git("add", "skeletons", at=tree); names = git("diff", "--cached", "--name-only", at=tree).splitlines()
+            if not names or not all(re.fullmatch(rf"skeletons/{r['id']}/(README\.md|manifest\.json|f\d+\.skel|license/[\w.-]+)", n) for n in names): raise SystemExit("STOP: there are other files in the skeleton")
             git("commit", "-q", "-m", f"Skeleton {r['id']}", at=tree); git("push", "-q", "origin", f"HEAD:refs/heads/{branch}", at=tree)
         finally: git("worktree", "remove", "--force", str(tree))
     n = json.loads((r["out"] / "manifest.json").read_text())["counts"]; today = str(datetime.date.today()); kept, every = n.get("statements kept", 0), n.get("statements", 0); clean = re.sub(r"[|\n]", " ", text).strip()
