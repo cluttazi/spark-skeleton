@@ -1,0 +1,15 @@
+language scala
+L8 import org.apache.spark.ml.linalg.{SparseVector,Vector,Vectors}
+L9 import org.apache.spark.ml.util.MLReadable
+L13 case class v1464~2 ( v1772 : Vector , v1774 : Vector , v1777 : Vector )
+L15 private lazy val v55 = spark . createDataFrame ( Seq ( v1464~2 ( Vectors . dense ( Array ( FLOAT , FLOAT , FLOAT ) ) , Vectors . sparse ( INT , Array ( INT ) , Array ( FLOAT ) ) , Vectors . sparse ( INT , Array ( INT , INT ) , Array ( FLOAT , FLOAT ) ) ) ) )
+L21 private def v8765 ( v8766 : v8636 ) = v8766 . transform ( v55 ) . head ( ) . getAs [ SparseVector ] ( "n703" )
+L24 private def v8767 ( v581 : SparseVector , v15 : Array [ Double ] ) =
+L35 val v71 = v8765 ( v8766 )
+L37 v8767 ( v71 , Array ( FLOAT , INT , FLOAT ) )
+L45 val v71 = v8765 ( v8766 )
+L47 v8767 ( v71 , Array ( FLOAT , FLOAT ) )
+L55 val v71 = v8765 ( v8766 )
+L57 v8767 ( v71 , Array ( FLOAT * INT * INT , 1 * INT * FLOAT , FLOAT * INT * INT , INT * INT * FLOAT , FLOAT * INT * INT , INT * INT * FLOAT ) )
+L64 def v2069 ( ) : Seq [ v2070 [ v8636 ] ] = List ( new v2070 ( new v8636 ( ) . setInputCols ( Array ( "n545" ) ) . setOutputCol ( "n360" ) , v55 ) )
+L67 override def v1649 : MLReadable [ _ ] = v8636

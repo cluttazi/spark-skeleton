@@ -1,0 +1,24 @@
+language scala
+L7 import org.apache.spark.{TaskContext,OTHER}
+L8 import org.apache.spark.OTHER.OTHER
+L9 import org.apache.spark.sql.Row
+L10 import org.apache.spark.sql.functions.{col,udf}
+L11 import org.apache.spark.sql.types.StructType
+L23 val v1843 = new v1844 [ TaskContext ] ( )
+L32 val v1843 = TaskContext . get ( )
+L33 v1845 . m726 . set ( v1843 )
+L34 v1843 . addTaskFailureListener ( ( _ : TaskContext , v253 : v1838 ) => v1845 . m727 . set ( v253 ) )
+L35 v1843 . addTaskCompletionListener [ Unit ]
+L60 val v1464 = spark . createDataFrame ( Seq ( Row ( "n554" ) , Row ( "n555" ) ) . m704 , new StructType ( ) . add ( "n182" , "n85" ) ) . coalesce ( 1 )
+L64 val v1843 = spark . sparkContext
+L69 val v12 = v27 . transform ( v1464 ) . select ( v1846 ( col ( "n287" ) ) )
+L71 val v7 = v1847 . m728 ( new v1848 [ Unit ] { override def v638 ( ) : Unit = { v1843 . setJobGroup ( v1701 , s392[letters,space] , v1849 = false ) try v12 . collect ( ) finally v1843 . m729 ( ) } } )
+L90 v1843 . cancelJobGroup ( v1701 )
+L92 v201 . m730 ( v1845 . m726 . get ( ) . m374 ( ) ) . m725 ( v1850 => ! v1850 && v682 . m294 ( ) < v1851 ) . foreach ( _ => v1575~2 . m731 ( INT ) )
+L94 assert ( v1845 . m726 . get ( ) . m374 ( ) , s393[letters,space] )
+L99 assert ( ! v1845 . m726 . get ( ) . m732 ( ) , s394[letters,space] )
+L103 v1803 [ v1852 ] ( v7 . get ( INT , v1439 . m461 ) )
+L108 val v1853 = v969 . m375 ( v1845 . m726 . get ( ) )
+L109 assert ( v1853 . m117 && v1854 . exists ( v253 => v1853 . contains ( v253 . m733 ) ) )
+L113 v1843 . cancelJobGroup ( v1701 )
+L114 v7 . m734 ( true )

@@ -1,0 +1,15 @@
+language PY
+L29 if COND:
+L30   v7064 = spark.createDataFrame([(1, s2067[letters,space]), (INT, s2068[letters,space]), (INT, s2069[letters,space])], [sql`n2059`, sql`n435`])
+L38   v410 = v7206().transform(v7064)
+L39   assert (v410.count() == INT)
+L40   v410.select("n2059", "n287", "n96").show(truncate=False)
+L41 if COND:
+L42   v256 = v188.m89(spark, v7207)
+L43   print(v256)
+L44   v7208 = v188.m88(spark, v7207)
+L45   v7208.select("n2059", "n287", "n96").show(truncate=False)
+L50 if COND:
+L51   v1584 = v7206().m248(spark)
+L52   print(v188.m89(spark, v7207))
+L53   v1584.select("n2059", "n287", "n96").show(truncate=False)

@@ -1,0 +1,5 @@
+language scala
+L7 import org.apache.spark.ml.Transformer
+L8 import org.apache.spark.ml.param.Params
+L13 class v4343 ( v783 : Params , v19 : String , v784 : String , v785 : Transformer => Boolean ) extends v4336 [ Transformer ] ( v783 , v19 , v784 , v785 ) with v4440 [ Transformer ]
+L17 def this ( v783 : Params , v19 : String , v784 : String ) = this ( v783 , v19 , v784 , ( _ : Transformer ) => true )

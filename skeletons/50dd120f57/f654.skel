@@ -1,0 +1,14 @@
+language PY
+L15 v6921 = spark.createDataFrame(v6922, [sql`n1964`, sql`n58`])
+L16 v6921.show()
+L27 v6562 = v6923.transform(v6921).collect()
+L28 v6767(v6562)
+L29 import udf
+L30 import ArrayType, MapType, StringType
+L36 v6924 = spark.createDataFrame(v6925, [sql`n1964`, sql`n58`])
+L43 @udf(returnType=ArrayType(MapType(StringType(), StringType()))) def u565(v426: str): BODY 1 LINES
+L47 v6924 = v6924.withColumn("n59", u565("n58"))
+L57 v6562 = v6923.transform(v6924).collect()
+L58 v6767(v6562)
+L83 v6562 = v6923.transform(v6921).collect()
+L84 v6767(v6562)

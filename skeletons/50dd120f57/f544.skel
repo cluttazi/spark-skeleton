@@ -1,0 +1,2 @@
+language scala
+L149 private def v6062 ( v569 : v938~2 ) : Boolean = v569 . m1915 == "n1720" && v6063 . m1916 ( v569 . m41 ) && ( v569 . m633 == v1691~2 || v569 . m633 == s1705[letters,space] )

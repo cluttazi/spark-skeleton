@@ -1,0 +1,15 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L16 val v12 = new v1764 ( ) . m272 ( v162 . columns ) . transform ( v162 )
+L19 assert ( v5538 ( v162 , v12 ) )
+L23 val v15 = Seq ( ( "n1599" , "n1600" ) , ( "n1601" , "n1602" ) , ( "n1603" , "n1604" ) ) . toDF ( "n1558" , "n1606" )
+L28 val v12 = new v1764 ( ) . m272 ( Array ( "n1558" , "n1606" ) ) . transform ( v5705 ( ) )
+L31 assert ( v5538 ( v15 , v12 ) )
+L35 val v15 = Seq ( ( "n1599" , "n1600" ) , ( "n1601" , "n1602" ) , ( "n1603" , "n1604" ) ) . toDF ( "n1558" , s1751[letters,space] )
+L40 val v12 = new v1764 ( ) . m272 ( Array ( "n1558" , s1751[letters,space] ) ) . transform ( v5705 ( ) . withColumnRenamed ( "n1606" , s1751[letters,space] ) )
+L43 assert ( v5538 ( v15 , v12 ) )
+L47 val v15 = Seq ( "n1599" , "n1601" , "n1603" ) . toDF ( "n1558" )
+L52 val v12 = new v1764 ( ) . m272 ( Array ( "n1558" ) ) . transform ( v5705 ( ) )
+L55 assert ( v5538 ( v15 , v12 ) )
+L60 new v1764 ( ) . m67 ( "n607" ) . transform ( v5705 ( ) )
+L70 override def v1649 : MLReadable [ _ ] = v1764

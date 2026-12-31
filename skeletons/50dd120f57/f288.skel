@@ -1,0 +1,9 @@
+language scala
+L6 import org.apache.spark.ml.{Estimator,Model,OTHER,Transformer}
+L7 import org.apache.spark.sql.DataFrame
+L12 class v3675 ( val v55 : DataFrame )
+L14 def v3676 [ v59 < : Transformer ] ( v59~2 : v59 ) : DataFrame = v59~2 . transform ( v55 )
+L17 def v3676 [ v59 < : Transformer : v3677 ] ( v3678 : v59 * ) : DataFrame = v153 . m68 ( v3678 . m238 ) . transform ( v55 )
+L20 def v3679 [ v307~2 < : Estimator [ _ < : Model [ _ ] ] ] ( v307 : v307~2 ) : Model [ _ ] = v307 . fit ( v55 )
+L26 implicit def v3680 ( v55 : DataFrame ) : v3675 = new v3675 ( v55 )
+L28 implicit def v3681 ( v55 : v3675 ) : DataFrame = v55 . m562

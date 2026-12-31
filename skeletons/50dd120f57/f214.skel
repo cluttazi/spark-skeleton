@@ -1,0 +1,21 @@
+language scala
+L10 import org.apache.spark.ml.param.ParamMap
+L11 import org.apache.spark.ml.util.MLReadable
+L12 import org.apache.spark.sql.{DataFrame,Row}
+L90 private def v55 : DataFrame = Seq ( v1553 ) . toDF ( "n5" ) . coalesce ( 1 )
+L92 private def v2858 : DataFrame = Seq ( v1555 ) . toDF ( "n837" ) . coalesce ( 1 )
+L94 private def v2879 ( v27 : v2880 , v162 : DataFrame ) : Unit =
+L95 val v1 = v162 . m884 ( v27 , v2880 . m354 ( "n1175" , "n182" ) ) . head ( )
+L96 assert ( v1 . isNullAt ( v1 . fieldIndex ( "n96" ) ) , v1 . m172 )
+L97 assert ( v1 . getAs [ Row ] ( "n1175" ) . schema . m407 == v1558 . m132 . m407 )
+L98 assert ( v1 . getAs [ String ] ( "n182" ) == s1245[letters,space] )
+L108 v2879 ( v2881 , v55 )
+L116 v2879 ( v2882 , v2858 )
+L126 v2879 ( v27 , v55 )
+L131 val v1 = v2881 . m500 ( v499 + s1246[letters] ) . transform ( v55 ) . head ( )
+L132 assert ( v1 . isNullAt ( v1 . fieldIndex ( "n1175" ) ) )
+L133 val v253 = v1 . getAs [ Row ] ( "n96" )
+L134 assert ( v253 . getAs [ Row ] ( "n25" ) . getAs [ Int ] ( "n103" ) == INT )
+L135 assert ( v253 . getAs [ String ] ( "n24" ) . m156 . m743 . m72 ( "n96" ) . m743 . m72 ( "n15" ) == v258 ( "n1172" ) )
+L142 override def v2069 ( ) : Seq [ v2070 [ v2880 ] ] = Seq ( new v2070 ( v2881 , v55 ) , new v2070 ( v2882 , v2858 ) )
+L145 override def v1649 : MLReadable [ _ ] = v2880

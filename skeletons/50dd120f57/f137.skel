@@ -1,0 +1,12 @@
+language scala
+L8 import org.apache.spark.sql.Row
+L181 . toDF ( "n106" , "n182" )
+L184 val v12 = v27 . transform ( v1464 )
+L185 assert ( v12 . schema == v27 . transformSchema ( v1464 . schema ) )
+L186 val v200 = v12 . collect ( ) . sortBy ( _ . getAs [ Int ] ( "n106" ) )
+L187 v200 . take ( INT ) . foreach {
+L188 val v253 = v466 . m220 ( v1 . getAs [ Row ] ( "n96" ) . getString ( 0 ) )
+L189 assert ( v253 . m72 ( "n15" ) == v258 ( "n19" ) )
+L190 assert ( v253 . m72 ( "n16" ) == v258 ( s20[letters,space] ) )
+L192 assert ( v200 ( INT ) . getAs [ Row ] ( "n96" ) . getString ( 0 ) . contains ( "n20" ) )
+L193 assert ( v200 ( INT ) . getAs [ Row ] ( "n96" ) == null && v1573 . m722 . size ( ) == 1 )

@@ -1,0 +1,10 @@
+language scala
+L9 import org.apache.spark.TaskContext
+L420 val spark = v5732 . spark
+L421 val v1158 = spark . sparkContext . parallelize ( Seq ( 1 ) , 1 ) . mapPartitions {
+L422 val v7627 = TaskContext . get ( )
+L423 v201 ( v7566~2 . m2323 ( v7627 . taskAttemptId ( ) ) )
+L426 assert ( v1158 . m2324 . exists ( _ >= 0 ) )
+L427 assert ( v1158 . m2231 == 0 )
+L428 assert ( v1158 . m2325 . exists ( _ >= 0 ) )
+L429 assert ( v1158 . m2326 . contains ( 0 ) )

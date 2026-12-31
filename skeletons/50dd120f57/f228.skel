@@ -1,0 +1,30 @@
+language PY
+L7 import Transformer
+L8 import Param, Params
+L9 import DataFrame, pyspark.sql.functions, pyspark.sql.types
+L13 class u289(Transformer):
+L14   v3029 = Param(Params.m1082(), "n1226", s1272[letters,space])
+L20   v3030 = Param(Params.m1082(), "n1227", s1273[letters,space])
+L26   v2975 = Param(Params.m1082(), "n1222", s1274[letters,space])
+L66   def u16(v22, v55: DataFrame):
+L81     if COND:
+L82       v3031 = (([] if (v3032 is None) else [v3032]) + v3033)
+L85       return v3034.m1122(v55.select(*v3031))
+L87     if COND:
+L89       v55 = v55.withColumn(v3035, pyspark.sql.functions.lit(0)).cache()
+L91     else:
+L92       v55 = v55.cache()
+L94     v3036 = comp(v55.select(v3035, v3037).distinct().groupBy(v3035).agg(pyspark.sql.functions.min(v3037).alias(v2984.u284(v3037)), pyspark.sql.functions.max(v3037).alias(v2984.u285(v3037))).orderBy(v3035) for v3037 in v3033)
+L110     def u287(v3040):
+L111       v47 = pyspark.sql.types.ArrayType(pyspark.sql.types.StructType(comp(pyspark.sql.types.StructField(v3037, pyspark.sql.types.IntegerType()) for v3037 in v3033)))
+L121       @pyspark.sql.functions.udf(v47) def u286(v3038, v3039): BODY 1 LINES
+L137     v3041 = v55.cache()
+L139     for v3042 in v3036:
+L140       v3041 = v3041.join(v3042, v3035).cache()
+L145     v3031 = ([pyspark.sql.functions.col(v3035)] + comp(pyspark.sql.functions.col(v3037) for v3037 in v3033))
+L150     v3043 = v3041.withColumn(v2984.u288(), pyspark.sql.functions.explode(u286(pyspark.sql.functions.array(comp(pyspark.sql.functions.col(v2984.u284(v3037)) for v3037 in v3033)), pyspark.sql.functions.array(comp(pyspark.sql.functions.col(v2984.u285(v3037)) for v3037 in v3033))))).select(*([v3035] + comp(pyspark.sql.functions.col(s1275[digits].format(v2984.u288(), v3037)).alias(v3037) for v3037 in v3033))).distinct().orderBy(*v3031)
+L196     v3044 = v55.select(*v3031).distinct().orderBy(*v3031)
+L198     v3045 = v3043.join(v3044, ([v3035] + v3033), how="left_anti").select(*v3031).orderBy(*v3031)
+L208     if COND:
+L209       v3045 = v3045.drop(v3035)
+L211     return v3045

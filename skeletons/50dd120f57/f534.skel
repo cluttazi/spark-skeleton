@@ -1,0 +1,6 @@
+language scala
+L19 import org.apache.spark.sql.Row
+L20 import org.apache.spark.sql.types.StructType
+L275 val v1464 = spark . createDataFrame ( Seq ( Row ( v492 ) ) . m704 , new StructType ( ) . add ( "n1333" , v277 . m132 ) )
+L281 val v309 = transform ( v1464 ) . head ( ) . getAs [ Row ] ( "n24" )
+L282 assert ( v309 . getAs [ Row ] ( "n1695" ) . getAs [ Int ] ( "n103" ) == INT )

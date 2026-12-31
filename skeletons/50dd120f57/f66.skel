@@ -1,0 +1,60 @@
+language PY
+L23 import DataFrame, SparkSession
+L26 def u22():
+L36   spark = SparkSession.builder.getOrCreate()
+L37   v53 = spark.m26
+L38   v1565 = v53.m483.m332.m484.m485().m486()
+L40   def u21(v19):
+L41     v1566 = v53.m483.m332.m487.forName(v19, True, v1565)
+L42     return str(v1566.m488().m489().m490().m172())
+L44   v1567 = {"n273": u21("n274.n275.n276.n268.n277"), "n278": u21("n264.n265.n266.n267.n268.n269.n279.n26"), "n280": u21("n264.n265.n266.n267.n268.n269.n281.n282"), "n296": u21("n264.n265.n266.n267.n268.n269.n279.n297"), "n283": u21("n264.n265.n266.n267.n268.n269.n279.n284")}
+L57   for (v370, v15) in COND:
+L64     v1568 = v1570(v1569(v1567[v370]).m491.rsplit("/", 1)[-1])
+L65     assert (v15 and (v1568 == v15)), v1567
+L94   v1579 = v53.m509.m510.m511.m512.m491~2(v1580)
+L95   v1461~2 = v1579.m305(spark.sparkContext.m513.hadoopConfiguration())
+L98   v714 = str(v1461~2.m514(v1579))
+L99   assert v714.startswith((s167[letters], s168[letters])), (s169[letters,space], v714)
+L103   v53.m27.m28.m29.m30.m31.m32.m493.m515.m516(spark.m492)
+L106   v1571 = v198.m496(v53.m27.m28.m29.m30.m31.m32.m493.m494.m495(spark.m492))
+L111   assert (v1571 == ["n57", "n72", "n285"])
+L125   v1581 = v53.m27.m28.m29.m30.m31.m32.m493.m517
+L127   def u23():
+L128     return v53.m27.m28.m29.m30.m31.m32.m493.m499().m500(v499).m501(s166[letters]).m502("n182").m503(v198.m16(v487)).setOutputCol("n287").m66("n96").m504("n71").m505("n286").m63(INT).m518(v714).m519(INT)
+L143   v1572 = spark.conf.get("spark.driver.host")
+L144   v1573 = v1574((v1572, 0), v230~2)
+L145   v499 = fstring(s165[letters], v1572, v1573.m497)
+L146   v1575 = v1576.m484(k3=v1573.m498, k4=True)
+L147   v1575.start()
+L148   try:
+L149     v1464 = spark.createDataFrame([(1, "n288"), (INT, "n288"), (INT, None), (INT, "n289")], sql`n106 INT , n182 STRING`).repartition(INT)
+L153     v27 = u23()
+L154     v15 = v27.transformSchema(v1464.m38.schema()).json()
+L155     v53.m27.m28.m29.m30.m31.m32.m493.m515.m520(v27, v1464.m38)
+L158     v1582 = v198.m496(v1581.m521(spark.m492, v714))
+L161     assert ((v1582["n298"] == INT) and (v1582["n299"] == INT))
+L162     assert (v1582["n300"] is not None)
+L163     v412 = DataFrame(v1581.m88(spark.m492, v714), spark).collect()
+L167     assert (len(v412) == INT)
+L168     v1581.m91(spark.m492, v714, v1582["n300"], True)
+L171     v12 = DataFrame(u23().m248(spark.m492), spark)
+L172     assert (v198.m496(v12.schema.json()) == v198.m496(v15)), (v15, v12.schema.json())
+L176     assert (v12.count() == INT)
+L178     v200 = v12.collect()
+L179     assert (sum(comp((v1.m281 is not None) for v1 in v200)) == 1)
+L180     assert (sum(comp((v1.m229 == "n288") for v1 in v200)) == INT)
+L181     assert all(comp((set(v1.m506.m507) == set(v487)) for v1 in v200 if (v1.m281 is None)))
+L186     v256 = v198.m496(v1581.m521(spark.m492, v714))
+L189     v1583 = DataFrame(v1581.m88(spark.m492, v714), spark)
+L192     assert (v1583.schema == v12.schema)
+L193     assert (v1583.count() == INT)
+L194     v1584 = DataFrame(u23().m248(spark.m492), spark)
+L195     assert ((v1584.schema == v12.schema) and (v1584.count() == INT))
+L197     v1578 = {"n290": spark.sparkContext.applicationId, "n33": spark.m151, "n291": v1567, "n301": v714.split(":", 1)[0], "n292": len(v200), "n293": len(v1577), "n302": v1582["n298"], "n303": v1585, "n304": True, "n25": v256, "n305": True, "n306": True, "n307": True, "n308": v1571, "n309": True}
+L214     print((s170[digits,letters] + v198.m16(v1578, k5=True)))
+L216   finally:
+L216     v1573.shutdown()
+L217     v1573.m508()
+L218     v1575.join()
+L221 if COND:
+L222   u22()

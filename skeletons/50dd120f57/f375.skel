@@ -1,0 +1,33 @@
+language scala
+L10 import org.apache.spark.ml.star
+L11 import org.apache.spark.ml.param.star
+L12 import org.apache.spark.ml.recommendation.star
+L13 import org.apache.spark.ml.util.star
+L14 import org.apache.spark.sql.star
+L15 import org.apache.spark.sql.expressions.Window
+L16 import org.apache.spark.sql.functions.{collect_list,rank=>OTHER,star}
+L17 import org.apache.spark.sql.types.{ArrayType,FloatType,IntegerType,StructType}
+L38 val v4449 = new v4439 ( this , "n1353" , s1406[letters,space] , { _ : Estimator [ _ ] => true } )
+L41 def v4450 : Estimator [ _ < : Model [ _ ] ] = $ ( v4449 )
+L44 def v4451 ( v25 : Estimator [ _ < : Model [ _ ] ] ) : this . type = v788 ( v4449 , v25 )
+L61 def v159 ( v47 : StructType ) : StructType =
+L62 new StructType ( ) . add ( v4452 , IntegerType ) . add ( "n1354" , ArrayType ( new StructType ( ) . add ( v4453 , IntegerType ) . add ( "n1355" , FloatType ) ) )
+L70 class v4454 ( override val v125 : String ) extends Estimator [ v4455 ] with v129 with v4456 with v1614~2 with v770 with v134
+L77 override def v4451 ( v25 : Estimator [ _ < : Model [ _ ] ] ) : this . type =
+L78 val v71 = v25 . m79 [ Estimator [ _ < : Model [ _ ] ] with v4457 ]
+L79 v71 . get ( v71 . m1436 ) . map ( v4458 )
+L80 v71 . get ( v71 . m1437 ) . map ( v4459 )
+L81 v71 . get ( v71 . m1438 ) . map ( v4460 )
+L82 super . m1439 ( v71 )
+L85 def v777 ( v50 : Dataset [ _ ] ) : v4455 =
+L86 v159 ( v50 . schema )
+L87 v778 ( { new v4455 ( ) . m1440 ( v4450 . fit ( v50 ) ) . m1441 ( v4461 ) . setK ( v4412 ) . setUserCol ( v4452 ) . setItemCol ( v4453 ) . setRatingCol ( v4462 ) . setLabelCol ( v3994 ) } , v50 . columns . m69 )
+L99 override def v159 ( v47 : StructType ) : StructType =
+L103 super . transformSchema ( v47 )
+L119 class v4455 private [ v87 ] ( val v125 : String ) extends Model [ v4455 ] with v129 with v770 with v4456 with v1614~2 with v134
+L126 val v4463 = new v4343 ( this , "n1356" , "n1356" , { _ : Transformer => true } )
+L128 def v4464 ( v2918 : Model [ _ ] ) : this . type = v788 ( v4463 , v2918 )
+L130 def v4465 : Model [ _ ] = $ ( v4463 ) . m79 [ Model [ _ ] ]
+L132 def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L133 v155 [ DataFrame ] ( { v159 ( v50 . schema ) val v4466 = Window . partitionBy ( v4452 ) . orderBy ( col ( v4462 ) . desc , col ( v4453 ) ) val v4467 = v50 . withColumn ( "n564" , v774 ( ) . over ( v4466 ) . alias ( "n564" ) ) . where ( col ( "n564" ) <= v4412 ) . groupBy ( v4452 ) . agg ( col ( v4452 ) , collect_list ( col ( v4453 ) ) . as ( v3994 ) ) . select ( v4452 , v3994 ) val v4468 = v4461 match { case "n1357" => this . m1442 match { case v2987 : ALSModel => v2987 . recommendForAllUsers ( v4412 ) case v4469 : v4470 => v4469 . recommendForAllUsers ( v4412 ) } case "n1358" => v4471 . m354 ( v4465 . transform ( v50 ) , v4412 , v4453 , v4452 ) } v4468 . select ( col ( v4452 ) , col ( s1407[letters] + v4453 ) . as ( "n1359" ) ) . join ( v4467 , v4452 ) . drop ( v4452 ) } , v50 . columns . m69 )
+L165 def v4472 ( v430 : Int ) : DataFrame = v4465 . m79 [ ALSModel ] . recommendForAllUsers ( v430 )

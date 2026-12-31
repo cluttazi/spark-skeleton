@@ -1,0 +1,37 @@
+language scala
+L11 import org.apache.spark.ml.classification.LogisticRegression
+L12 import org.apache.spark.ml.feature.OTHER
+L13 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L14 import org.apache.spark.sql.star
+L21 lazy val v50 = spark . createDataFrame ( Seq ( ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , 1 , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , 0 , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) , ( FLOAT , INT , FLOAT , FLOAT , FLOAT ) ) ) . toDF ( v5086 , "n1497" , "n1498" , "n1499" , v5641 )
+L39 val v5642 = v2508~2 . m1614 ( v50 , v6446 , v5086 , v3159 . m1196 )
+L41 val v6447 = v2508~2 . m1616 ( v5642 , v6446 , v5641 , v3159 . m1196 )
+L45 val v6445 = new v5053 ( ) . transform ( v6447 )
+L46 v6467 ( v6445 )
+L54 val v6456 = new LogisticRegression ( ) . setRegParam ( FLOAT ) . setElasticNetParam ( FLOAT ) . setMaxIter ( INT ) . setLabelCol ( v5086 ) . setPredictionCol ( v5037 ) . setRawPredictionCol ( v5038 ) . setProbabilityCol ( v6468 ) . setFeaturesCol ( v3278 )
+L66 val v6457 = v3279 . transform ( v50 )
+L67 val v1686 = v6456 . fit ( v6457 )
+L68 val v5094 = v1686 . transform ( v6457 )
+L75 val v6445 = v6458 . transform ( v5094 )
+L76 v6469 ( v6445 )
+L80 val v50 = spark . createDataFrame ( Seq ( ( 0 , INT , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( 0 , 1 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( 0 , 0 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( INT , INT , FLOAT , FLOAT , INT ) ) ) . toDF ( v5086 , "n1497" , "n1498" , "n1499" , "n1500" )
+L96 val v3192 = v6453 . m1990 ( v5086 , v50 , v6454 )
+L99 val v6445 = new v5053 ( ) . transform ( v3192 )
+L100 v6467 ( v6445 )
+L104 val v50 = spark . createDataFrame ( Seq ( ( 0 , INT , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) , ( 0 , 1 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) , ( 0 , 0 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) ) ) . toDF ( v5086 , "n1497" , "n1498" , "n1499" , "n1500" )
+L120 val v3192 = v6455 . m1990 ( v5086 , v50 , v5471 )
+L121 val v6445 = new v5053 ( ) . transform ( v3192 )
+L122 v6469 ( v6445 )
+L130 val v6470 : Vector = Vectors . dense ( FLOAT , FLOAT , FLOAT )
+L131 val v5094 = spark . createDataFrame ( Seq ( ( FLOAT , v6470 , v6470 , FLOAT ) , ( FLOAT , v6470 , v6470 , FLOAT ) , ( FLOAT , v6470 , v6470 , FLOAT ) , ( FLOAT , v6470 , v6470 , FLOAT ) , ( FLOAT , v6470 , v6470 , FLOAT ) , ( FLOAT , v6470 , v6470 , FLOAT ) ) ) . toDF ( v5086 , "n1392" , "n1840" , "n1390" )
+L140 val v6445 = new v5053 ( ) . setLabelCol ( v5086 ) . m1223 ( "n1390" ) . m1224 ( "n1392" ) . m1993 ( "n1840" ) . m1226 ( v3169 . m1227 ) . transform ( v5094 )
+L149 val v200 = v6445 . select ( "n1390" , v3169 . m1603 ) . collect ( )
+L150 assert ( v200 . m69 === INT )
+L151 assert ( v200 . count ( v774 => v774 . getDouble ( 1 ) === v6471 ) === 1 )
+L152 v200 . foreach {
+L155 val v15 = if ( v5057 < INT ) - v1684~2 . m1599 ( v6470 ( v5057 ) ) else v6471
+L156 assert ( v6472 === v15 )
+L160 private def v6467 ( v6445 : DataFrame ) : Unit =
+L162 v6445 . collect ( ) . foreach ( v1 => { val v6473 = v1 ( 0 ) val v362 = v6473 match { case v569 : Int => v569 . m744 case _ => v6473 . m79 [ Double ] } val v538 = v1 . getDouble ( v1 . m69 - INT ) val v6474 = v1 . getDouble ( v1 . m69 - INT ) val v6475 = v1 . getDouble ( v1 . m69 - 1 ) val v5065 = math . abs ( v362 - v538 ) assert ( v6474 === v5065 ) assert ( v6475 === v5065 * v5065 ) } )
+L178 private def v6469 ( v6445 : DataFrame ) : Unit =
+L180 v6445 . collect ( ) . foreach ( v1 => { val v6473 = v1 ( 0 ) val v362 = v6473 match { case v569 : Int => v569 . m744 case _ => v6473 . m79 [ Double ] } val v537 = v1 . get ( v1 . m69 - INT ) . m79 [ org . apache . spark . m31 . m236 . m237 ] val v5057 = v1 . getDouble ( v1 . m69 - INT ) . m212 val v6472 = v1 . getDouble ( v1 . m69 - 1 ) val v6476 = - v1684~2 . m1599 ( v1684~2 . m1600 ( 1 , v1684~2 . m1508 ( v5053 . m1601 , v537 ( v5057 . m212 ) ) ) ) assert ( v6476 === v6472 ) } )

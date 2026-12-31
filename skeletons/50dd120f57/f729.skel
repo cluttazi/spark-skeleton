@@ -1,0 +1,10 @@
+language scala
+L7 import org.apache.spark.sql.types.star
+L53 val v47 = StructType ( Seq ( StructField ( "n2194" , DoubleType ) ) )
+L55 v7486 . m2208 ( "n2194" , v47 )
+L60 val v47 = StructType ( Seq ( StructField ( "n2194" , IntegerType ) ) )
+L61 v7486 . m2208 ( "n2194" , v47 )
+L65 val v47 = StructType ( Seq ( StructField ( "n2194" , LongType ) ) )
+L66 v7486 . m2208 ( "n2194" , v47 )
+L70 val v47 = StructType ( Seq ( StructField ( "n2194" , StringType ) ) )
+L71 v7486 . m2208 ( "n2194" , v47 )

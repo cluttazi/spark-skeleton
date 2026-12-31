@@ -1,0 +1,43 @@
+language scala
+L9 import org.apache.spark.ml.classification.LogisticRegression
+L10 import org.apache.spark.ml.feature.{OneHotEncoder,StringIndexer,VectorAssembler}
+L11 import org.apache.spark.ml.linalg.Vector
+L12 import org.apache.spark.ml.util.MLReadable
+L13 import org.apache.spark.ml.{Pipeline,PipelineModel}
+L14 import org.apache.spark.sql.DataFrame
+L15 import org.apache.spark.sql.functions.star
+L23 lazy val v5767 : DataFrame = ( 1 v2022 INT ) . flatMap ( _ => Seq ( ( - INT , "n660~2" , - INT , 0 ) , ( - INT , "n712" , - INT , 0 ) , ( INT , "n660~2" , INT , 1 ) , ( INT , "n712" , INT , 1 ) ) ) . toDF ( "n1497" , "n1498" , "n1499" , "n64" )
+L30 lazy val v1464 : DataFrame = v5767 . withColumn ( "n1500" , rand ( ) * INT )
+L32 lazy val v692 : Pipeline = new Pipeline ( ) . setStages ( Array ( new StringIndexer ( ) . setInputCol ( "n1498" ) . setOutputCol ( "n1611" ) , new OneHotEncoder ( ) . setInputCol ( "n1611" ) . setOutputCol ( "n1612" ) , new VectorAssembler ( ) . setInputCols ( Array ( "n1497" , "n1612" , "n1499" , "n1500" ) ) . setOutputCol ( "n703" ) , new LogisticRegression ( ) . setLabelCol ( "n64" ) . setFeaturesCol ( "n703" ) ) )
+L38 lazy val v1686 : PipelineModel = v692 . fit ( v1464 )
+L40 lazy val v5768 : v3732 = new v3732 ( ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1840 ( Array ( v3762 ( "n1498" , Some ( INT ) ) , v3762 ( "n1499" , Some ( INT ) ) ) ) . m1841 ( Array ( 1 ) )
+L45 lazy val v379 : DataFrame = v5768 . transform ( v1464 ) . cache ( )
+L47 lazy val v5769 : v3732 = new v3732 ( ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1840 ( Array ( v3762 ( "n1497" , Some ( INT ) ) , v3762 ( "n1498" ) , v3762 ( "n1499" ) ) ) . m1842 ( Array ( v3764 ( "n1500" , Some ( INT ) ) ) ) . m1841 ( Array ( 1 ) ) . m909 ( "n1613" )
+L55 lazy val v5770 : DataFrame = v5769 . transform ( v1464 ) . cache ( )
+L57 lazy val v5771 : v3732 = new v3732 ( ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1840 ( Array ( v3762 ( "n1497" , Some ( INT ) ) , v3762 ( "n1498" ) , v3762 ( "n1499" ) ) ) . m1842 ( Array ( v3764 ( "n1500" , Some ( INT ) ) ) ) . m1841 ( Array ( 1 ) ) . m909 ( "n620" )
+L65 lazy val v5772 : DataFrame = v5771 . transform ( v1464 ) . cache ( )
+L82 def v5773 ( v379 : DataFrame , v61 : String ) : Map [ _ , Vector ] =
+L83 v379 . select ( v61 ) . collect ( ) . map ( _ . getAs [ Map [ _ , Vector ] ] ( 0 ) ) . head
+L87 val v5774 : Map [ String , Vector ] = v5773 ( v5770 , "n1614" ) . m79 [ Map [ String , Vector ] ]
+L90 val v5775 : Double = v5774 . get ( "n660~2" ) . head . m238 . head
+L91 val v5776 : Double = v5774 . get ( "n712" ) . head . m238 . head
+L98 val v5777 : Map [ Int , Vector ] = v5773 ( v5770 , "n1615" ) . m79 [ Map [ Int , Vector ] ]
+L101 val v5778 : Double = v5777 . get ( - INT ) . head . m238 . head
+L102 val v5779 : Double = v5777 . get ( INT ) . head . m238 . head
+L108 val v5780 : Map [ Double , Vector ] = v5773 ( v5770 , "n1616" ) . m79 [ Map [ Double , Vector ] ]
+L111 assert ( v5780 . m239 == v5769 . m1843 . head . m1844 + 1 )
+L115 val v42 : Map [ Double , Vector ] = v5773 ( v379 , "n1615" ) . m79 [ Map [ Double , Vector ] ]
+L118 assert ( v42 . m239 <= v5768 . m1845 . last . m1325 )
+L123 v5768 . m501 ( v1686 ) . m1838 ( "n63" ) . m1841 ( Array ( 1 ) )
+L126 v2226 [ v1856 ] ( v5768 . transform ( v1464 ) )
+L131 v5768 . m501 ( v1686 ) . m1838 ( "n63" ) . m1840 ( Array ( v3762 ( "n1497" , Some ( INT ) ) , v3762 ( "n1498" ) , v3762 ( "n1497" ) ) ) . m1841 ( Array ( 1 ) )
+L136 v2226 [ v1856 ] ( v5768 . transform ( v1464 ) )
+L141 v5768 . m1846 ( INT ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1840 ( Array ( v3762 ( "n1498" , Some ( INT ) ) , v3762 ( "n1499" , Some ( INT ) ) ) ) . m1841 ( Array ( 1 ) )
+L146 val v379 = v5768 . transform ( v1464 )
+L147 assert ( v379 . count ( ) == INT )
+L165 v5768 . m1847 ( List ( v279 ) . m704 )
+L166 assert ( v5768 . m1845 . head == v3738 )
+L170 val v3935 = v5771 . m1845 . m239 + v5771 . m1843 . m239
+L171 assert ( v5772 . select ( "n1617" ) . collect ( ) . m69 == v3935 )
+L174 override def v2069 ( ) : Seq [ v2070 [ v3732 ] ] = Seq ( new v2070 ( v5768 , v1464 ) )
+L175 override def v1649 : MLReadable [ _ ] = v3732

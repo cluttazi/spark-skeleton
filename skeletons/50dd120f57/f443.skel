@@ -1,0 +1,25 @@
+language PY
+L8 import col
+L9 import ArrayType, MapType, StringType, StructField, StructType
+L16 spark = u224()
+L19 class u451():
+L20   def u449(v22):
+L21     v5412 = StructType([StructField("n49", StringType())])
+L22     v5413 = [v5412, ArrayType(v5412), MapType(StringType(), v5412), ArrayType(StringType())]
+L29     for v5414 in v5413:
+L30       with v22.m527(k137=v5414):
+L31         v22.m522(u339().m57(v5414).m1149(), v5414)
+L35   def u450(v22):
+L36     v5415 = StructType([StructField("n660~2", StringType())])
+L37     v5416 = StructType([StructField("n660~2", StringType()), StructField("n712", StringType())])
+L40     v339 = spark.createDataFrame([(s1481[letters,quote],)], [sql`n389`])
+L41     v339 = v339.withColumn("n24", u341(col("n389")))
+L43     with COND:
+L46       u339(k22="n24", k25="n791", k138=v5415).write().overwrite().save(v5417)
+L50       v1643 = u339.load(v5417).m57(v5416)
+L51       v22.m522(v1643.m1149(), v5416)
+L52       v22.m522(v1643.transform(v339).select("n791").first().m1735, ("n226", "n1009"))
+L56       v22.m522(v1643.m1149(), v5416)
+L58       v1643.write().overwrite().save(v5418)
+L60       v22.m522(v1732.m1149(), v5416)
+L61       v22.m522(v1732.transform(v339).select("n791").first().m1735, ("n226", "n1009"))

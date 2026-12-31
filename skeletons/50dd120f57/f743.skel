@@ -1,0 +1,40 @@
+language scala
+L8 import org.apache.spark.ml.linalg.{SparseVector,Vector,Vectors}
+L9 import org.apache.spark.ml.{Estimator,Model}
+L10 import org.apache.spark.sql.DataFrame
+L20 private type v7904 = Model [ _ ] with v7582 with v7583
+L29 private def v7905 ( v48 : Array [ Double ] ) : SparseVector = new SparseVector ( v48 . m69 , v48 . m246 . m238 , v48 )
+L31 private def v7906 ( v48 : Array [ Double ] ) : SparseVector = Vectors . dense ( v48 ) . m1374
+L33 private def v442 ( v3892 : Array [ Double ] => Vector ) : DataFrame =
+L37 . toDF ( "n106" , "n64" , "n1484" , "n703" ) . coalesce ( 1 )
+L40 private lazy val v7907 = v442 ( v48 => Vectors . dense ( v48 ) )
+L41 private lazy val v7908 = v442 ( v7906 )
+L42 private lazy val v7909 = v442 ( v7905 )
+L44 private lazy val v7910 = v442
+L46 Vectors . dense ( v48 . m246 . map ( v569 => if ( v569 < v406 ) v48 ( v569 ) else FLOAT ) . m238 )
+L49 private def v777 ( v19 : String , v1464 : DataFrame ) ( v1638 : v7480 => Unit ) : v7904 =
+L50 val v3146 : Estimator [ _ < : v7904 ] with v7480 = v19 match
+L55 v3146 . m2338 ( v7896 ( ) ) . m2327 ( 1 ) . m2107 ( 1 ) . m2106 ( INT ) . m2109 ( INT ) . m2336 ( 1 ) . m2345 ( 1 ) . setSeed ( INT ) . m2346 ( - 1 ) . m2330 ( "n2212" ) . m2331 ( "n2123" )
+L66 v1638 ( v3146 )
+L67 v3146 . fit ( v1464 )
+L71 private def v163 ( v1686 : v7904 , v1464 : DataFrame ) : Map [ String , Seq [ Any ] ] =
+L72 val v3210 = v1686 . transform ( v1464 )
+L73 val v196 = v3210 . columns . diff ( v1464 . columns ) . m71
+L74 val v172 = v3210 . orderBy ( "n106" ) . select ( v196 . map ( v3210 . m421 ) : _ * ) . collect ( )
+L75 v196 . m77 . map {
+L75 case ( v180 , v173 ) => v180 -> v172 . map ( _ . get ( v173 ) ) . m71
+L79 case v563 : Vector => v563 . m238 . m71
+L98 private def v7911 ( v1686 : v7904 , v7912 : Array [ Double ] => SparseVector ) : Map [ String , Int ] =
+L100 def v7913 ( v48 : Array [ Double ] , v6844 : SparseVector => Array [ Double ] ) : Boolean = ! v6844 ( v7912 ( v48 ) ) . m829 ( v1686 . m2347 ( v48 ) )
+L110 val v1686 = v777 ( v19 , v7907 ) ( _ => ( ) )
+L112 val v15 = v163 ( v1686 , v7907 )
+L113 assert ( Set ( "n1359" , "n2212" , "n2123" ) . m2348 ( v15 . m361 ) )
+L114 assert ( v15 ( "n1359" ) . distinct . m69 > 1 )
+L116 assert ( v7914 ( v163 ( v1686 , v7910 ) , v15 ) . values . m1231 > 0 )
+L117 val v7915 = v7914 ( v163 ( v1686 , v7908 ) , v15 ) ++ v7911 ( v1686 , v7906 )
+L119 assert ( v7915 . values . forall ( _ == 0 ) , s2159[letters,space] )
+L120 val v7916 = v7914 ( v163 ( v1686 , v7909 ) , v15 ) ++ v7911 ( v1686 , v7905 )
+L122 assert ( v7916 . values . forall ( _ == 0 ) , s2160[letters,space] )
+L124 v1686 . m569 . m2305 ( )
+L136 Seq ( v7907 -> "n698" , v7908 -> "n87" , v7909 -> "n87" ) . foreach {
+L142 val Seq ( v15 , v7917 , v7918 ) = v603 . map ( v163 ( _ , v7907 ) )

@@ -1,0 +1,40 @@
+language scala
+L6 import org.apache.spark.sql.{Column,Row,functions=>OTHER}
+L7 import org.apache.spark.sql.types.star
+L16 val v1276 : ArrayType = ArrayType ( StructType ( Seq ( StructField ( "n174" , StringType ) , StructField ( "n44" , StringType ) , StructField ( "n175" , StringType ) ) ) , containsNull = false )
+L26 val v1277 : ArrayType = ArrayType ( StructType ( Seq ( StructField ( "n174" , StringType ) , StructField ( "n39" , StringType ) , StructField ( "n25" , StringType ) ) ) , containsNull = true )
+L39 def v1278 ( v1257 : String , v183 : DataType ) : StructType = v183 match
+L40 case ArrayType ( v186 : StructType , _ ) if Seq ( "n174" , "n39" ) . forall ( v186 . fieldNames . m425 ) =>
+L48 def v1279 ( v1257 : String , v183 : DataType ) : StructType = v183 match
+L49 case ArrayType ( v186 : StructType , _ ) if Seq ( "n174" , "n44" , "n175" ) . forall ( v19 => v186 . m72 . exists ( v3 => v3 . m41 == v19 && v3 . m78 == StringType ) ) =>
+L57 private def v1280 ( v25 : Column , v183 : DataType ) : Column = v183 match
+L58 case StringType => v25
+L59 case _ : StructType | _ : MapType | _ : ArrayType => v165~2 . to_json ( v25 )
+L60 case _ => v25 . cast ( StringType )
+L64 def v1223 ( v405~2 : Column , v186 : StructType ) : Column =
+L65 val v256 = if ( v186 . fieldNames . contains ( "n25" ) )
+L66 ( v12 : Column ) => v12 . getField ( "n25" ) . cast ( StringType )
+L68 ( _ : Column ) => v165~2 . lit ( null ) . cast ( StringType )
+L70 v165~2 . transform ( v405~2 , v12 => v165~2 . when ( v12 . isNotNull , v165~2 . struct ( v1280 ( v12 . getField ( "n174" ) , v186 ( "n174" ) . m78 ) . as ( "n174" ) , v1280 ( v12 . getField ( "n39" ) , v186 ( "n39" ) . m78 ) . as ( "n39" ) , v256 ( v12 ) . as ( "n25" ) ) ) )
+L77 def v1281 ( v405~2 : Column ) : Column = v165~2 . coalesce ( v165~2 . size ( v405~2 ) > 0 , v165~2 . lit ( false ) )
+L79 private def v1282 [ v59 ] ( v1 : Row , v19 : String ) : Option [ v59 ] = Option ( v1 ) . filter ( _ . schema . fieldNames . contains ( v19 ) ) . flatMap ( v25 => Option ( v25 . getAs [ v59 ] ( v19 ) ) )
+L82 private [ v956 ] def v1283 ( v1284 : Row ) : Boolean = v1282 [ scala . m119 . Seq [ Row ] ] ( v1284 , "n39" ) . exists ( _ . exists ( v938 => v1282 [ String ] ( v938 , "n45" ) . contains ( v1200 . m426 ) ) )
+L86 private [ v956 ] def v1285 ( v1286 : Row ) : Boolean = v1282 [ scala . m119 . Seq [ Row ] ] ( v1286 , "n169" ) . flatMap ( _ . m292 ) . flatMap ( v1282 [ Row ] ( _ , "n16" ) ) . flatMap ( v1282 [ scala . m119 . Seq [ Row ] ] ( _ , "n170" ) ) . exists ( _ . m117 )
+L93 def v1287 ( v405~2 : Seq [ Row ] ) : v563~2 [ Map [ String , Any ] ] =
+L98 val v1173 = Option ( v938 . getAs [ String ] ( "n174" ) ) . map ( _ . m126 ) . m74 ( "" )
+L99 v231 ( v1173 . m117 , s148[letters,space] )
+L100 val v379 = Option ( v938 . getAs [ String ] ( "n39" ) ) . m74 {
+L103 val v256 = Option ( v938 . getAs [ String ] ( "n25" ) ) . map ( _ . m126 ) . filter ( _ . m117 )
+L104 v1288 [ String , Any ] ( "n45" -> v1200 . m427 , "n174" -> v1173 , "n39" -> v379 ) ++ v256 . map ( "n25" -> _ )
+L115 private def v1289 ( v1033 : Column ) : Column = v165~2 . when ( v165~2 . size ( v1033 ) > 0 , v1033 )
+L118 def v1290 ( v1291 : String ) : Column =
+L119 val v1033 = v165~2 . filter ( v165~2 . col ( v1291 ) . getField ( "n39" ) , v938 => v938 . getField ( "n45" ) === v1200 . m426 )
+L122 v1289 ( v165~2 . transform ( v1033 , v938 => v165~2 . struct ( v938 . getField ( "n174" ) . as ( "n174" ) , v938 . getField ( "n44" ) . as ( "n44" ) , v938 . getField ( "n175" ) . as ( "n175" ) ) ) )
+L129 def v1271~2 ( v1291 : String ) : Column =
+L130 val v1273 = v165~2 . col ( v1291 ) . getField ( "n169" )
+L131 val v1033 = v165~2 . when ( v165~2 . size ( v1273 ) > 0 , v165~2 . element_at ( v1273 , 1 ) ) . getField ( "n16" ) . getField ( "n170" )
+L133 v1289 ( v165~2 . transform ( v1033 , v638 => v165~2 . struct ( v638 . getField ( "n106" ) . as ( "n174" ) , v165~2 . coalesce ( v638 . getField ( "n176" ) . getField ( "n44" ) , v638 . getField ( "n194" ) . getField ( "n44" ) ) . as ( "n44" ) , v165~2 . coalesce ( v638 . getField ( "n176" ) . getField ( "n175" ) , v638 . getField ( "n194" ) . getField ( "n38" ) ) . as ( "n175" ) ) ) )
+L141 def v1292 ( v1291 : String ) : Column =
+L142 val v937 = v165~2 . col ( v1291 ) . getField ( "n39" )
+L143 val v1293 = v165~2 . filter ( v937 , v938 => v938 . getField ( "n45" ) =!= v1200 . m428 || v938 . getField ( v1200 . m429 ) . isNotNull )
+L148 v165~2 . to_json ( v1293 , v1294 )

@@ -1,0 +1,15 @@
+language PY
+L6 import Row
+L7 import ArrayType, StringType, StructField, StructType
+L12 spark = v1586()
+L15 class u67():
+L16   def u66(v22):
+L17     v1593 = StructType([StructField("n45", StringType(), False), StructField("n182", StringType(), True), StructField("n315", StringType(), True), StructField("n314", StringType(), True)])
+L25     u35 = StructType([StructField("n163", StringType(), False), StructField("n58", ArrayType(v1593, True), True), StructField("n44", StringType(), True)])
+L32     v47 = StructType([StructField("n59", ArrayType(u35, True), True)])
+L37     v1595 = spark.createDataFrame([Row(k6=[Row(k7="n316", k8=[Row(k10="n327", k11=None, k12=None, k14="n325")], k9=None)])], v47)
+L68     v12 = v1587.transform(v1595).select("n59", "n39", "n96").head()
+L72     v22.m522(v12.m281.m283~2, s185[digits,letters,space,quote])
+L77     v22.m524(v12.m281.m278)
+L78     v22.m524(v12.m525)
+L79     v22.m522(v12.m395[0].m109[0].m548, "n325")

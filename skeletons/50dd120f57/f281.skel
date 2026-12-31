@@ -1,0 +1,9 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L7 import org.apache.spark.sql.types.star
+L12 val v3599 = StructType ( Seq ( StructField ( "n54" , StringType , true ) , StructField ( "n188" , BinaryType , true ) ) )
+L18 val v47~2 = StructType ( StructField ( "n49" , v3599 , true ) : : v141 )
+L20 def v3600 ( v1 : Row ) : String = v1 . getString ( 0 )
+L21 def v3601 ( v1 : Row ) : Array [ v583 ] = v1 . getAs [ Array [ v583 ] ] ( 1 )
+L24 def v3602 ( v776 : DataType ) : Boolean = v776 == v3599
+L27 def v3602 ( v790 : StructField ) : Boolean = v3602 ( v790 . m78 )

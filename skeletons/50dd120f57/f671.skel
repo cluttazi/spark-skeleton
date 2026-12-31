@@ -1,0 +1,4 @@
+language PY
+L21 v7209 = spark.createDataFrame([(s2070[letters,space,quote], s990[digits,letters]), (s2071[letters,space], s988[letters]), (s2072[letters,space], s2073[letters]), (s2074[letters,space], v7210)]).toDF("n374", "n2060")
+L62 v7211 = v7212.transform(v7209)
+L64 v7211.select("n374", "n2060", "n113", "n96").show(truncate=False)

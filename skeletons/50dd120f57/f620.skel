@@ -1,0 +1,13 @@
+language PY
+L4 import MulticlassClassificationEvaluator
+L5 import SparkSession
+L16 def u527():
+L17   spark = SparkSession.builder.master(s1251[letters]).getOrCreate()
+L19   (v6681, v6682) = u526(spark)
+L29   with COND:
+L45     v6683 = v6684.fit(v6681)
+L47     v6528 = v6683.transform(v6682)
+L48     v3148 = MulticlassClassificationEvaluator(predictionCol="n1359", labelCol="n64", metricName="n1502")
+L51     v3128 = v3148.evaluate(v6528)
+L52     assert (v3128 > FLOAT)
+L54   spark.stop()

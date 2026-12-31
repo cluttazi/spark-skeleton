@@ -1,0 +1,53 @@
+language scala
+L6 import org.apache.spark.SparkException
+L7 import org.apache.spark.ml.Transformer
+L8 import org.apache.spark.ml.OTHER.{OTHER,OTHER}
+L9 import org.apache.spark.ml.linalg.{Vector,VectorUDT,Vectors}
+L10 import org.apache.spark.ml.param.ParamMap
+L11 import org.apache.spark.ml.param.OTHER.star
+L12 import org.apache.spark.ml.util.star
+L13 import org.apache.spark.sql.functions.star
+L14 import org.apache.spark.sql.types.star
+L15 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L24 class v5164 ( override val v125 : String ) extends Transformer with v4038 with v127 with DefaultParamsWritable
+L36 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L38 val v47 = v50 . schema
+L43 val v3 = v47 ( v1076 )
+L44 v3 . m78 match
+L45 case _ : NumericType | BooleanType =>
+L46 val v5165 = v352 . m1252 ( v3 )
+L47 if ( v5165 . m1630 )
+L49 throw new SparkException ( s1456[letters,space,edge] + v1076 )
+L51 Some ( v5165 . m1631 ( v1076 ) )
+L56 case _ : VectorUDT =>
+L57 val v1701 = v5166 . m1252 ( v3 )
+L58 if ( v1701 . m1632 . m47 )
+L60 v1701 . m1632 . m40 . m77 . map {
+L60 case ( v5165 , v569 ) =>
+L61 if ( v5165 . m1630 && v5165 . m41 . m47 )
+L63 throw new SparkException ( s1456[letters,space,edge] + v1076 )
+L65 v5165 . m1631 ( v1076 + "_" + v5165 . m41 . m40 )
+L66 else if ( v5165 . m1630 )
+L68 throw new SparkException ( s1456[letters,space,edge] + v1076 )
+L70 v5165 . m1631 ( v1076 + "_" + v569 )
+L75 . filter ( v5165 => v5165 != null )
+L81 throw new SparkException ( s1457[letters,space] )
+L87 v774 : Row =>
+L88 v5164 . m129 ( v774 . m71 : _ * )
+L91 v47 ( v1076 ) . m78 match
+L92 case DoubleType => v50 ( v1076 )
+L93 case _ : VectorUDT => v50 ( v1076 )
+L94 case _ : NumericType | BooleanType => v50 ( v1076 ) . cast ( DoubleType ) . as ( s1458[letters] )
+L98 v50 . select ( col ( "*" ) , v5167 ( struct ( v17 : _ * ) ) . as ( $ ( v42 ) , v427 ) )
+L102 override def v159 ( v47 : StructType ) : StructType =
+L105 val v5168 = v5169 . map ( v19 => v47 ( v19 ) . m78 )
+L106 v5168 . foreach {
+L107 case _ : NumericType | BooleanType =>
+L108 case v59~2 if v59~2 . m228 [ VectorUDT ] =>
+L112 if ( v47 . fieldNames . contains ( v961 ) )
+L115 StructType ( v47 . m72 : + StructField ( v961 , new VectorUDT , nullable = true ) )
+L126 private [ v3738 ] def v171 ( v2923 : Any * ) : Vector =
+L137 case v3545 : Vector =>
+L147 throw new SparkException ( s1459[letters,space] )
+L149 throw new SparkException ( s1460[letters,space] )
+L151 Vectors . sparse ( v5170 , v169 . m82 ( ) , v172 . m82 ( ) ) . m1310

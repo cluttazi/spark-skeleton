@@ -1,0 +1,11 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L13 val v216 = v5705 ( )
+L14 val v12 = new v4857 ( ) . setInputCol ( "n1558" ) . setOutputCol ( "n360" ) . transform ( v216 )
+L15 val v15 = v216 . withColumnRenamed ( "n1558" , "n360" )
+L16 assert ( v5538 ( v15 , v12 ) )
+L20 val v216 = v5705 ( )
+L21 val v12 = new v4857 ( ) . setInputCol ( "n1558" ) . setOutputCol ( "n582" ) . transform ( v216 )
+L22 val v15 = v216 . withColumnRenamed ( "n1558" , "n582" )
+L23 assert ( v5538 ( v15 , v12 ) )
+L29 override def v1649 : MLReadable [ _ ] = v4857

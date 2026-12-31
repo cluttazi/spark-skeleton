@@ -1,0 +1,15 @@
+language scala
+L7 import org.apache.spark.TaskContext
+L8 import org.apache.spark.sql.{DataFrame,Row,functions=>OTHER}
+L22 def v8668 ( v1 : Row ) : Boolean
+L26 override def v8668 ( v1 : Row ) : Boolean = false
+L36 class v8413 ( v55 : DataFrame , v8669 : v1991 ) extends v8412
+L42 private val v8670 = v5755 . m1834 ( v55 , v165~2 . lit ( 0 ) )
+L44 private val v8671 = v8670 . map {
+L46 private lazy val v7671 = v8670 ( TaskContext . getPartitionId ( ) )
+L50 val v426 = v8671 ( TaskContext . getPartitionId ( ) )
+L52 assert ( v426 > 1 , s2372[letters,space] )
+L54 v1684~2 . m2559 ( v426 ) . m300
+L57 private lazy val v8672 = v8673 * v8669 != v7671
+L62 override def v8668 ( v1 : Row ) : Boolean =
+L69 v8672 && v569 == v7671

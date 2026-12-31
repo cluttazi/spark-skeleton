@@ -1,0 +1,24 @@
+language scala
+L7 import org.apache.spark.ml.util.Identifiable
+L8 import org.apache.spark.sql.Row
+L9 import org.apache.spark.sql.types.{MapType,StringType,StructType}
+L26 private def v162 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , new StructType ( ) . add ( "n182" , StringType ) )
+L36 val v47 = new StructType ( ) . add ( "n182" , StringType ) . add ( "n364" , MapType ( StringType , StringType ) )
+L37 val v1464 = spark . createDataFrame ( ( v1898 . map ( v1405 => Row ( "n591" , Map ( v1405 ) ) ) : + Row ( "n592" , v1899 ) ) . m704 , v47 )
+L44 assert ( v1803 [ v179 ] ( v373 . transformSchema ( v162 . schema ) ) . m127 . contains ( s215[letters,space] ) )
+L46 v1803 [ v179 ] ( v373 . transform ( v162 ) )
+L51 val v200 = v373 . transform ( v1464 ) . collect ( )
+L52 v200 . filter ( _ . getAs [ String ] ( "n182" ) == sql`n591` ) . foreach {
+L53 val v502 = v1 . getAs [ Row ] ( "n96" ) . getString ( 0 )
+L54 assert ( v502 . contains ( "n20" ) && v502 . contains ( s215[letters,space] ) )
+L56 assert ( v200 . find ( _ . getAs [ String ] ( "n182" ) == "n592" ) . m40 . getAs [ Row ] ( "n96" ) == null )
+L75 Seq [ ( ) => Any ] ( ( ) => v373 . transformSchema ( v162 . schema ) , ( ) => v373 . transform ( v162 ) ) . foreach {
+L87 val v1464 = spark . createDataFrame ( Seq ( Row ( "n390" , s234[letters] ) , Row ( "n532" , Option . empty [ String ] . m75 ) ) . m704 , new StructType ( ) . add ( "n182" , StringType ) . add ( "n48" , StringType ) )
+L94 assert ( v373 . transformSchema ( v1464 . schema ) . fieldNames . contains ( "n287" ) )
+L95 val v200 = v373 . transform ( v1464 ) . collect ( )
+L96 assert ( v200 . find ( _ . getAs [ String ] ( "n182" ) == "n390" ) . m40 . getAs [ Row ] ( "n96" ) == null )
+L97 val v673 = v200 . find ( _ . getAs [ String ] ( "n182" ) == "n532" ) . m40
+L98 val v502 = v673 . getAs [ Row ] ( "n96" ) . getString ( 0 )
+L99 assert ( v502 . contains ( "n20" ) && v502 . contains ( s215[letters,space] ) )
+L100 assert ( ! v502 . contains ( s294[letters] ) && v673 . getAs [ String ] ( "n287" ) == null )
+L107 assert ( v546 . transform ( v162 ) . head ( ) . getAs [ Row ] ( "n96" ) == null )

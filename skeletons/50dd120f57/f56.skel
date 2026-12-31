@@ -1,0 +1,127 @@
+language scala
+L16 import org.apache.spark.OTHER.OTHER
+L17 import org.apache.spark.internal.{OTHER=>OTHER}
+L18 import org.apache.spark.ml.param.star
+L19 import org.apache.spark.ml.util.star
+L20 import org.apache.spark.ml.{OTHER,OTHER,PipelineModel}
+L21 import org.apache.spark.ml.linalg.OTHER.OTHER
+L22 import org.apache.spark.ml.functions.OTHER
+L23 import org.apache.spark.sql.functions.{col,concat,expr,forall,from_json,lit,raise_error,size,struct,to_json,to_utc_timestamp,date_format,when}
+L25 import org.apache.spark.sql.streaming.DataStreamWriter
+L26 import org.apache.spark.sql.types.star
+L27 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L106 override protected def v136 ( v47 : StructType ) : PipelineModel =
+L107 val v142 = Array ( v143 ( v55 => v55 . withColumnRenamed ( v1327 , s149[letters] ) . select ( struct ( "*" ) . alias ( "n224" ) ) ) , new v1328 ( ) . m442 ( false ) . m443 ( v1329 ) , v143 ( v55 => v55 . select ( struct ( to_json ( struct ( col ( "n224" ) . alias ( "n49" ) ) , Map ( "n225" -> "UTF-8" ) ) ) . alias ( "n38" ) ) ) , new v145 ( ) . setInputCol ( "n38" ) . setOutputCol ( v146 ) . m60 ( v117 ( v47 ) ) . m61 ( v121 ( v47 ) ) . m62 ( v147 _ ) . m63 ( v148 ) . m64 ( get ( v149 ) ) . m66 ( v151 ) )
+L129 v153 . m68 ( v142 )
+L132 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L133 v155 [ DataFrame ] ( { if ( get ( v44 ) . isEmpty ) { v1330 ( s150[letters] + s151[letters] ) } super . transform ( v50 ) } , v50 . columns . m69 )
+L142 override def v78 : Row => Option [ v79 ] = v1 =>
+L145 override def v120 : DataType = v1331 . m132
+L152 private def v1332 ( v1333 : Boolean ) ( v1334 : Row , v1335 : Row ) : Option [ Row ] =
+L154 Option ( v1334 ) . map {
+L165 private def v1336 ( v55 : DataFrame , v1337 : String ) : DataFrame =
+L166 v55 . withColumn ( v1337 , expr ( sql`filter ( TEMPLATE , n226 -> n226 IS NOT NULL )` ) )
+L169 private def v1338 ( v371 : Seq [ StructField ] , v1339 : String , v1340 : String , v1341 : Option [ Seq [ v1342 ] ] , v175 : Option [ String ] ) : Seq [ v1343 ] =
+L192 private def v1344 ( v47 : DataType , v1339 : String , v1340 : String , v1341 : Option [ Seq [ v1342 ] ] , v175 : Option [ String ] = None ) : Option [ Seq [ v1343 ] ] =
+L199 case StructType ( v371 ) => Some ( v1338 ( v371 , v1339 , v1340 , v1341 , v175 ) )
+L201 case ArrayType ( StructType ( v371 ) , _ ) => Some ( v1338 ( v371 , v1339 , v1340 , None , v175 ) )
+L217 private def v1345 ( v55 : DataFrame , v1346 : String ) : DataFrame =
+L218 import org.apache.spark.sql.functions.{date_format,when,to_utc_timestamp}
+L221 v1347 . m393 ( v55 )
+L221 ( v1089~2 , v1318 ) =>
+L222 if ( v1089~2 . columns . contains ( v1318 ) )
+L223 val v1348 = v1089~2 . schema ( v1318 ) . m78
+L224 v1348 match
+L225 case TimestampType =>
+L227 v1089~2 . withColumn ( v1318 , when ( col ( v1318 ) . isNotNull , date_format ( to_utc_timestamp ( col ( v1318 ) , "UTC" ) , "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'" ) ) )
+L232 case DateType =>
+L234 v1089~2 . withColumn ( v1318 , when ( col ( v1318 ) . isNotNull , date_format ( col ( v1318 ) , s152[digits,letters,quote] ) ) )
+L239 case StringType =>
+L241 v1089~2
+L248 v1089~2
+L283 private [ v87 ] def v1349 ( v55 : DataFrame , v1346 : String ) : DataFrame =
+L286 val v1350 = v1351 ( v1352 , None )
+L291 v1353 . m393 ( v55 )
+L291 ( v1089~2 , v1318 ) =>
+L292 if ( v1089~2 . columns . contains ( v1318 ) )
+L293 v1089~2 . schema ( v1318 ) . m78 match
+L294 case StringType =>
+L295 val v241 = from_json ( col ( v1318 ) , v1350 , v1354 )
+L296 val v1355 = v241 . getField ( "n227" )
+L297 val v1356 = v241 . getField ( "n45" ) === lit ( "n228" ) && v1355 . isNotNull && size ( v1355 ) === lit ( v1357 ) && forall ( v1355 , v1076 => v1076 . isNotNull )
+L307 v1089~2 . withColumn ( v1318 , when ( col ( v1318 ) . isNull || v1356 , v241 ) . otherwise ( v1358 . cast ( v1350 ) ) )
+L313 v1089~2
+L316 v1089~2
+L321 private def v1359 ( v47 : StructType , v1360 : String , v1339 : String , v1340 : String , v1341 : Option [ Seq [ v1342 ] ] ) : String =
+L329 val is = v1361 ( Some ( v1360 ) , v1344 ( v47 , v1339 , v1340 , v1341 ) . m40 , None , None , None , None , None , None , None , None , if ( v1341 . isEmpty ) None else v1362 )
+L335 is . m90 . m107
+L350 private def v1363 ( v1364 : Option [ String ] , v1365 : Option [ String ] , v1366 : Option [ String ] , v55 : DataFrame , v1360 : String , v1339 : Option [ String ] , v1367 : String ) : ( String , DataFrame ) =
+L360 ( v1368 , v1369 ( v1370 , v55 ) )
+L365 ( v1346 , v1369 ( v1370 , v55 ) )
+L370 val v1371 = v1369 ( v1370 , v55 )
+L371 val v1372 = v1359 ( v1371 . schema , v1360 , v1339 . m74 ( "" ) , v1367 , v1341 )
+L373 ( v1372 , v1371 )
+L378 private def v1373 ( v55 : DataFrame , v56 : Map [ String , String ] = Map ( ) ) : DataFrame =
+L407 v55 . schema . m72 . foreach {
+L407 v790 : StructField =>
+L409 case ArrayType ( ArrayType ( _ , _ ) , _ ) => throw new IllegalArgumentException ( s153[letters,space,edge] + s154[letters,space] )
+L428 val ( v1346 , v1374 ) = v1363 ( v1364 , v1365 , v1366 , v55 , v1360 , v1339 , v1367 )
+L438 val v1375 = v1345 ( v1374 , v1346 )
+L439 val v1376 = v1349 ( v1375 , v1346 )
+L442 v1377 ( v1376 . schema , v1346 , v1367 )
+L448 v1378 . m393 ( v1376 )
+L448 ( v1379 , v1076 ) => v1336 ( v1379 , v1076 )
+L450 v1376
+L469 v1380 . transform ( v1381 ) . withColumn ( "n96" , v203 . m83 ( v1332 ( v1382 ) _ , v243 . m94 ) ( col ( "n96" ) , col ( "n38" ) ) )
+L490 private def v1369 ( v1370 : Seq [ ( String , String ) ] , v55 : DataFrame ) : DataFrame =
+L492 v1370 . m393 ( v55 )
+L492 case ( v1383 , ( v61 , v1384 ) ) =>
+L493 if ( ! v1383 . columns . contains ( v61 ) )
+L496 v1383
+L499 val v1385 = v1383 . schema ( v61 ) . m78
+L500 assert ( v1385 match { case ArrayType ( v1018 , _ ) => v1018 == FloatType || v1018 == DoubleType case v1049 => true case _ => false } , s155[letters,space] )
+L505 if ( v1385 . m228 [ ArrayType ] )
+L506 v1383 . withColumn ( v61 , v1383 ( v61 ) . cast ( v1351 ( v1384 , None ) ) )
+L509 val v1386 = v1383 . withColumn ( v61 , v1387 ( v1383 ( v61 ) ) )
+L510 v1386 . withColumn ( v61 , v1386 ( v61 ) . cast ( v1351 ( v1384 , None ) ) )
+L524 private [ v87 ] val v1352 = "n229.n230"
+L529 private [ v87 ] def v1351 ( v776 : String , v371 : Option [ Seq [ v1343 ] ] ) : DataType = v776 match
+L532 ArrayType ( v1351 ( v1388 ( v59~2 ) , v371 ) , containsNull = false )
+L533 case "n229.n85~2" => StringType
+L534 case "n229.n86~2" => BooleanType
+L535 case "n229.n231" => LongType
+L536 case "n229.n232" => IntegerType
+L537 case "n229.n233" => DoubleType
+L538 case "n229.n234" => FloatType
+L539 case "n229.n235" => StringType
+L541 StructType ( Seq ( StructField ( "n45" , StringType ) , StructField ( "n227" , ArrayType ( DoubleType ) ) ) )
+L545 case "n229.n236" => StructType ( v371 . m40 . map ( v165 => StructField ( v165 . m41 , v1351 ( v165 . ` type ` , v165 . m72 ) ) ) )
+L549 private def v1389 ( v776 : DataType , v1390 : Boolean = true ) : ( String , Option [ Seq [ v1343 ] ] ) =
+L552 case ArrayType ( v1391 , _ ) if v1390 =>
+L555 case ArrayType ( v1391 , _ ) if ! v1390 =>
+L558 case StringType => ( "n229.n85~2" , None )
+L559 case BooleanType => ( "n229.n86~2" , None )
+L560 case IntegerType => ( "n229.n232" , None )
+L561 case LongType => ( "n229.n231" , None )
+L562 case DoubleType => ( "n229.n233" , None )
+L563 case FloatType => ( "n229.n234" , None )
+L564 case DateType => ( "n229.n235" , None )
+L565 case TimestampType => ( "n229.n235" , None )
+L566 case StructType ( v371 ) => ( "n229.n236" , Some ( v371 . map { v165 => val ( v1392 , v1393 ) = v1389 ( v165 . m78 ) v1343 ( v165 . m41 , v1392 , None , None , None , None , None , None , None , None , None , None , v1393 , None , None ) } ) )
+L574 private def v1394 ( v757 : DataType , v758 : DataType ) : Boolean = ( v757 , v758 ) match
+L575 case ( ArrayType ( v1395 , _ ) , ArrayType ( v1396 , _ ) ) => v1394 ( v1395 , v1396 )
+L576 case ( StructType ( v1397 ) , StructType ( v1398 ) ) =>
+L583 private def v1377 ( v47 : StructType , v1346 : String , v1340 : String ) : Unit =
+L585 val v1399 = v1361~2 . m72 . map ( v165 => ( v165 . m41 , v1351 ( v165 . ` type ` , v165 . m72 ) ) ) . m44
+L587 assert ( v47 ( v1340 ) . m78 == StringType )
+L588 v47 . m351 . filter ( _ . m41 != v1340 ) . foreach {
+L590 val v1400 = v1399 . m74 ( v3 . m41 , throw new IllegalArgumentException ( s156[letters,space] ) )
+L593 assert ( v1394 ( v1400 , v3 . m78 ) , s157[letters,space] + s158[letters,space,edge] )
+L598 def v1401 ( v55 : DataFrame , v56 : Map [ String , String ] = Map ( ) ) : DataStreamWriter [ Row ] =
+L599 v1373 ( v55 , v56 ) . writeStream . foreach ( new v1402 )
+L602 def v1059 ( v55 : DataFrame , v56 : Map [ String , String ] = Map ( ) ) : Unit =
+L603 v1373 ( v55 , v56 ) . foreach ( _ => ( ) )
+L606 def v1401 ( v55 : DataFrame , v56 : java . m204 . m444 [ String , String ] ) : DataStreamWriter [ Row ] =
+L607 v1401 ( v55 , v56 . m445 . m44 )
+L610 def v1059 ( v55 : DataFrame , v56 : java . m204 . m444 [ String , String ] ) : Unit =
+L611 v1059 ( v55 , v56 . m445 . m44 )

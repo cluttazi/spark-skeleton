@@ -1,0 +1,41 @@
+language scala
+L11 import org.apache.spark.ml.param.ParamMap
+L12 import org.apache.spark.sql.Row
+L13 import org.apache.spark.sql.functions.{col,from_json}
+L14 import org.apache.spark.sql.types.{IntegerType,StringType,StructType}
+L45 private val v2508 = new StructType ( ) . add ( "n339" , StringType ) . add ( "n66" , IntegerType )
+L191 val v517 = new v997 ( ) . m539 ( v47 , "n342" , v1624 = false )
+L192 assert ( ! v517 . hasParam ( "n336" ) )
+L193 val v1696 = v517 . copy ( ParamMap . empty )
+L194 assert ( v1696 . getOrDefault ( v517 . m537 ) == v517 . getOrDefault ( v517 . m537 ) )
+L198 v517 . write . m390 ( spark ) . save ( v39 )
+L199 assert ( v997 . m275 . m390 ( spark ) . load ( v39 ) . m602 == v517 . m602 )
+L214 val v162 = Seq ( "n311" , "n312" , "n510" ) . map ( v270 => Seq ( v1222 ( "n316" , v270 ) ) ) . toDF ( "n59" )
+L215 val v2074 = v517 . transformSchema ( v162 . schema )
+L216 val v2509 = v517 . transform ( v162 ) . schema
+L218 val v379 = v517 . transform ( v162 )
+L219 assert ( v517 . transformSchema ( v162 . schema ) == v2074 )
+L220 assert ( v379 . schema == v2509 )
+L221 val v241 = v379 . withColumn ( "n791" , from_json ( col ( "n39.n169" ) . getItem ( 0 ) . getField ( "n16" ) . getField ( "n58" ) , v2508 ) )
+L223 val v405~2 = v241 . collect ( )
+L224 assert ( v405~2 . m69 == INT )
+L225 v405~2 . foreach {
+L226 assert ( Option ( v12 . getAs [ Row ] ( "n96" ) ) . isEmpty )
+L227 assert ( v12 . getAs [ Row ] ( "n791" ) == Row ( "n901" , INT ) )
+L248 val v162 = Seq ( "n311" , "n312" , "n510" ) . map ( v270 => Seq ( v1222 ( "n316" , v270 ) ) ) . toDF ( "n59" )
+L249 val v2074 = v339 . transformSchema ( v162 . schema )
+L250 val v2509 = v339 . transform ( v162 ) . schema
+L252 val v379 = v339 . transform ( v162 )
+L253 assert ( v339 . transformSchema ( v162 . schema ) == v2074 )
+L254 assert ( v379 . schema == v2509 )
+L255 val v405~2 = v379 . collect ( )
+L256 assert ( v405~2 . m69 == INT )
+L257 assert ( v405~2 . forall ( v12 => Option ( v12 . getAs [ Row ] ( "n96" ) ) . isEmpty ) )
+L284 val v162 = Seq ( "n311" , "n312" , "n510" ) . toDF ( "n182" )
+L285 val v379 = v262 . transform ( v162 )
+L286 assert ( v379 . schema == v262 . transformSchema ( v162 . schema ) )
+L287 val v405~2 = v379 . collect ( )
+L288 assert ( v405~2 . m69 == INT )
+L289 v405~2 . foreach {
+L290 assert ( Option ( v12 . getAs [ Row ] ( "n96" ) ) . isEmpty )
+L291 assert ( v12 . getAs [ Row ] ( "n39" ) == Row ( "n901" , INT ) )

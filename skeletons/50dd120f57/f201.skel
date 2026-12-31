@@ -1,0 +1,23 @@
+language scala
+L8 import org.apache.spark.sql.Row
+L9 import org.apache.spark.sql.types.{ArrayType,DataType,IntegerType,StringType,StructField,StructType}
+L29 private def v2680 ( v1608 : DataType ) : StructType = StructType ( Seq ( StructField ( v2681 , StringType ) , StructField ( "n106" , StringType ) , StructField ( "n600" , v1608 ) ) )
+L32 private def v2007 ( v47 : StructType , v198 : String ) : Unit =
+L34 val v442 = spark . createDataFrame ( java . m204 . m226 . m140 [ Row ] ( ) , v47 )
+L35 v2672 v2682 v2683 ( v442 . schema , v198 , v2681 )
+L38 private def v371 ( v300 : String * ) : StructType = StructType ( v300 . map ( v19 => StructField ( v19 , StringType ) ) )
+L42 v2007 ( v2680 ( v371 ( "n660~2" ) ) , v1346 ( v2684 ( v1467 ) ) )
+L46 v2007 ( v2680 ( v371 ( "n660~2" , "n712" ) ) , v1346 ( v2684 ( v1467 ) ) )
+L51 v2007 ( v2680 ( ArrayType ( v371 ( "n660~2" , "n712" ) ) ) , v1346 ( v2684 ( v1467 , v2685 = true ) ) )
+L58 v2007 ( v2680 ( StructType ( Seq ( StructField ( "n704" , v371 ( "n660~2" , "n712" ) ) ) ) ) , v1346 ( v2684 ( v219 ) ) )
+L63 val v2686 = StructType ( Seq ( StructField ( "n660~2" , StringType , nullable = false ) ) )
+L64 v2007 ( v2680 ( v2686 ) , v1346 ( v2684 ( v1467 ) ) )
+L65 v2007 ( v2680 ( ArrayType ( v2686 , containsNull = false ) ) , v1346 ( v2684 ( v1467 , v2685 = true ) ) )
+L69 v2007 ( v2680 ( v371 ( "n660~2" ) ) , v1346 ( v2684 ( v1467 + "," + v496 ) ) )
+L70 v2007 ( v2680 ( ArrayType ( v371 ( "n660~2" ) ) ) , v1346 ( v2684 ( v1467 + "," + v496 , v2685 = true ) ) )
+L75 v2007 ( v2680 ( StructType ( Seq ( StructField ( "n660~2" , IntegerType ) ) ) ) , v1346 ( v2684 ( v1467 ) ) )
+L80 v2007 ( v2680 ( v371 ( "n1080" ) ) , v1346 ( v2684 ( v1467 ) ) )
+L81 v2007 ( v2680 ( v371 ( "n712" ) ) , v1346 ( v2684 ( v1467 + "," + v496 ) ) )
+L85 val v47 = StructType ( v2680 ( v371 ( "n660~2" ) ) . m72 : + StructField ( "n563" , StringType ) )
+L86 v2007 ( v47 , v1346 ( v2684 ( v1467 ) ) )
+L90 v2007 ( v2680 ( StructType ( Seq . empty ) ) , v1346 ( v2684 ( v1467 ) ) )

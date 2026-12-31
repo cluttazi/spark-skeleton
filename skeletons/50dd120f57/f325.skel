@@ -1,0 +1,28 @@
+language scala
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.ml.star
+L13 import org.apache.spark.ml.OTHER.OTHER
+L14 import org.apache.spark.ml.param.{Param,star}
+L15 import org.apache.spark.ml.util.star
+L16 import org.apache.spark.sql.star
+L17 import org.apache.spark.sql.functions.udf
+L18 import org.apache.spark.sql.types.star
+L26 def v4032 ( v47 : StructType , v42 : String ) : StructType =
+L28 if ( v47 . fieldNames . contains ( v42 ) )
+L29 val v173 = v47 . fieldIndex ( v42 )
+L30 val v371 = v47 . m72
+L31 v371 ( v173 ) = v4128
+L32 StructType ( v371 )
+L34 v47 . add ( v4128 )
+L57 class v4073 ( override val v125 : String ) extends Estimator [ v4129 ] with v4130 with v134
+L68 override def v777 ( v50 : Dataset [ _ ] ) : v4129 =
+L69 v778 ( { val v183 = v50 . schema ( v639 ) . m78 val v2066 = v50 . select ( v639 ) . distinct ( ) . collect ( ) . map ( v1 => v1 ( 0 ) ) val v4131 = v183 match { case _ : IntegerType => v4132 [ v4133 ] ( v2066 ) ( v4134 [ v4133 ] ( v3244 [ v4133 ] ) ) case _ : LongType => v4132 [ v4135 ] ( v2066 ) ( v4134 [ v4135 ] ( v3244 [ v4135 ] ) ) case _ : DoubleType => v4132 [ v4136 ] ( v2066 ) ( v4134 [ v4136 ] ( v3244 [ v4136 ] ) ) case _ : StringType => v4132 [ String ] ( v2066 ) ( v4134 [ String ] ( v3244 [ String ] ) ) case _ : BooleanType => v4132 [ v4137 ] ( v2066 ) ( v4134 [ v4137 ] ( v3244 [ v4137 ] ) ) case _ => throw new UnsupportedOperationException ( s1370[letters,space,edge] + v183 . m172 + s1371[letters,space,edge] + v639 ) } new v4129 ( ) . setInputCol ( v639 ) . setOutputCol ( v146 ) . m1395 ( v4131 ) . m57 ( v183 ) } , v50 . columns . m69 )
+L99 override def v156 ( v157 : ParamMap ) : Estimator [ v4129 ] = v158 ( v157 )
+L102 override def v159 ( v47 : StructType ) : StructType = v4073 . m1373 ( v47 , v146 )
+L107 class v4129 ( val v125 : String ) extends Model [ v4129 ] with v4130 with v129 with v134
+L143 def v3615 : DataType = if ( $ ( v183 ) == "n85" ) DataTypes . StringType else DataType . fromJson ( $ ( v183 ) )
+L146 def v4138 ( v25 : DataType ) : this . type = v788 ( v183 , v25 . m209 )
+L150 override def v156 ( v157 : ParamMap ) : v4129 = new v4129 ( v125 ) . m1395 ( v3609 ) . m57 ( v3615 ) . setInputCol ( v639 ) . setOutputCol ( v146 )
+L159 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L160 v155 [ DataFrame ] ( { val v3605 = v3609 . filter ( _ != null ) val v4139 = v3605 . map { v1453 => ( v3615 , v1453 ) match { case ( _ : IntegerType , v71 : scala . math . m1396 ) => v71 . m212 case ( _ : IntegerType , v71 : scala . math . BigDecimal ) => v71 . m212 case ( _ : IntegerType , v71 ) => v71 . m79 [ Int ] case ( _ : LongType , v71 : scala . math . BigDecimal ) => v71 . m300 case ( _ : LongType , v71 ) => v71 . m79 [ Long ] case ( _ : DoubleType , v71 : scala . math . BigDecimal ) => v71 . m744 case ( _ : DoubleType , v71 ) => v71 . m79 [ Double ] case ( _ : StringType , v71 : String ) => v71 case ( _ : StringType , v71 ) => v71 . m79 [ String ] case ( _ : BooleanType , v71 : Boolean ) => v71 case ( _ : BooleanType , v71 ) => v71 . m79 [ Boolean ] case _ => throw new UnsupportedOperationException ( s1372[letters,space] ) } } val v3614 = v3609 . m69 != v3605 . m69 val v279 = new v4140 ( v4139 , false , v3614 ) val v4141 = if ( ! v279 . m1393 ) { v279 . m1392 } else { v279 . m1392 + 1 } val v4142 = udf ( ( v4143 : Any ) => { if ( v4143 == null || ( v4143 . m228 [ Double ] && v4143 . m79 [ Double ] . isNaN ) ) { v279 . m1392 } else { v279 . m1397 ( v4143 ) . m74 ( v4141 ) } } ) val v427 = v279 . m1398 ( v279 . m1398 ( v50 . schema ( v639 ) . m200 , v4144 = true ) , v4144 = false ) val v4145 = v4142 ( v50 ( v639 ) ) v50 . withColumn ( v146 , v4145 . as ( v146 , v427 ) ) } , v50 . columns . m69 )
+L206 override def v159 ( v47 : StructType ) : StructType = v4073 . m1373 ( v47 , v146 )

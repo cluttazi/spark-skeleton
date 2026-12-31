@@ -1,0 +1,42 @@
+language PY
+L2 v1464 = spark.read.format("csv").option("inferSchema", True).option("header", True).load(s1923[letters])
+L11 import LogisticRegression
+L12 import LinearRegression
+L17 v6857 = v3320().m1258(LogisticRegression()).m1677(v6859).m1259(LinearRegression()).m1257(v6858).setMaxIter(INT)
+L26 v1686 = v6857.fit(v1464)
+L29 v1686.m1687()
+L31 v1686.m1688()
+L32 import numpy
+L33 import LinearRegression
+L38 v6860 = v1464.count()
+L39 v48 = v6861.m2085(k193=v6860)
+L40 v4888 = v6861.m2085(k193=v6860)
+L41 v4933 = ((FLOAT * v48) + v6861.m2085(k193=v6860))
+L42 v5735 = (((-FLOAT * v48) + (FLOAT * v4888)) + v6861.m2085(k193=v6860))
+L43 v3126 = (((((FLOAT * v4933) - (FLOAT * v5735)) + (FLOAT * v48)) - (FLOAT * v4888)) + v6861.m2085(k193=v6860))
+L44 v6862 = spark.createDataFrame(comp((float(u311), float(u312), float(v1076), float(v451), float(v307)) for (u311, u312, v1076, v451, v307) in zip(v48, v4888, v4933, v5735, v3126)), [sql`n226`, sql`n1630`, sql`n1416~2`, sql`n1453~2`, sql`n1009~2`])
+L52 v6863 = v3320().m1255(["n1416~2", "n1453~2"]).m1258(LinearRegression(regParam=FLOAT)).m1257("n1009~2").m1259(LinearRegression(regParam=FLOAT)).setMaxIter(INT)
+L60 v6864 = v6863.fit(v6862)
+L61 v300 = v6864.m1678()
+L62 v6865 = v6864.m1681()
+L63 v6866 = v6864.m1683()
+L64 v6867 = v6864.m1682()
+L65 v6868 = v6864.m1684()
+L66 v6869 = v6864.m1680()
+L67 assert (v300 == ["n1416~2", "n1453~2"])
+L68 assert ((len(v6868) == INT) and all(comp((len(v1) == INT) for v1 in v6868)))
+L69 assert (v6869 == comp(v25 for v1 in v6868 for v25 in v1))
+L70 for (v19, v3548, v6870, v6871) in zip(v300, v6865, v6866, v6867):
+L71   print(v19, s1924[letters,space], v3548, s1925[digits,letters,space,percent], v6870, s1926[letters,space], v6871)
+L79 def u560(v6872):
+L81   v6864.write().save(v6872)
+L83   assert (v1732.m1678() == v300)
+L84   assert (v1732.m1684() == v6868)
+L85   assert (v1732.m1681() == v6865)
+L86   assert (v1732.m1683() == v6866)
+L87   numpy.m2086.m2087(v1732.m1682(), v6867, k194=True)
+L90 if COND:
+L93   try:
+L96   finally:
+L96     v1579 = spark.m26.m509.m510.m511.m512.m491~2(v6873)
+L97     v1579.m305(spark.m513.hadoopConfiguration()).delete(v1579, True)

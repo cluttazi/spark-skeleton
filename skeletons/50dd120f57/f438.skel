@@ -1,0 +1,64 @@
+language PY
+L6 import pyspark.sql.functions, pyspark.sql.types
+L9 import SQLContext
+L12 spark = u224()
+L13 sc = SQLContext(spark.sparkContext)
+L16 class u432():
+L17   def u383(v22):
+L18     v47 = pyspark.sql.types.StructType([pyspark.sql.types.StructField("n1445", pyspark.sql.types.StringType(), nullable=True), pyspark.sql.types.StructField("n44", pyspark.sql.types.StringType(), nullable=True), pyspark.sql.types.StructField("n66", pyspark.sql.types.FloatType(), nullable=True)])
+L26     return sc.createDataFrame([("n1416", s1477[digits], FLOAT), ("n1416", s1478[digits], FLOAT), ("n1453", s797[digits], FLOAT), ("n1453", s1236[digits], FLOAT), ("n1466", s1479[digits], FLOAT)], v47)
+L37   def u427(v22):
+L40     v55 = v22.u383().cache()
+L41     v1686 = v5401.fit(v55)
+L42     v5395 = v1686.transform(v55).cache()
+L44     assert (v5395.count() == v55.count())
+L46     assert (0 == v5395.filter((pyspark.sql.functions.col("n44").cast(pyspark.sql.types.IntegerType()) != pyspark.sql.functions.col("n1467").cast(pyspark.sql.types.IntegerType()))).count())
+L54   def u428(v22):
+L57     v55 = v22.u383()
+L58     v1686 = v5401.fit(v55)
+L59     v5395 = v1686.transform(v55)
+L61     assert (v5395.count() == v55.count())
+L63     v5402 = v5395.filter((pyspark.sql.functions.col("n1445") == "n1416")).orderBy("n1467").collect()
+L64     assert (len(v5402) == INT)
+L65     assert (v5402[0]["n1467"] == FLOAT)
+L66     assert (v5402[1]["n1467"] == FLOAT)
+L68     v5403 = v5395.filter((pyspark.sql.functions.col("n1445") == "n1453")).orderBy("n1467").collect()
+L69     assert (len(v5403) == INT)
+L70     assert (v5403[0]["n1467"] == FLOAT)
+L71     assert (v5403[1]["n1467"] == FLOAT)
+L73     v5404 = v5395.filter((pyspark.sql.functions.col("n1445") == "n1466")).orderBy("n1467").collect()
+L74     assert (len(v5404) == 1)
+L76     assert (v5404[0]["n1467"] == FLOAT)
+L78   def u429(v22):
+L81     v55 = v22.u383()
+L82     v1686 = v5401.fit(v55)
+L83     v5395 = v1686.transform(v55)
+L85     assert (v5395.count() == v55.count())
+L87     v5405 = v5395.toPandas()["n1467"]
+L89     assert (v5405.to_numpy().mean() == FLOAT)
+L90     assert (abs((v5405.to_numpy().std() - FLOAT)) < FLOAT)
+L92   def u430(v22, v3051: bool):
+L94     v55 = sc.createDataFrame([("n1416", s327[digits], FLOAT), ("n1416", s323[digits], FLOAT)], v22.u383().schema)
+L101     v5405 = comp(v1["n1467"] for v1 in v5401.fit(v55).transform(v55).collect())
+L103     assert (v5405 == [FLOAT, FLOAT])
+L111   def u431(v22):
+L114     v55 = v22.u383()
+L115     v1686 = v5401.fit(v55)
+L116     v5395 = v1686.transform(v55)
+L118     assert (v5395.count() == v55.count())
+L120     for v5347 in COND:
+L121       v5405 = v5395.filter((pyspark.sql.functions.col("n1445") == v5347)).toPandas()["n1467"]
+L125       assert (v5405 is not None)
+L127       v5406 = v5405.to_numpy().mean()
+L128       v5407 = v5405.to_numpy().std()
+L129       v5408 = comp(v426 for (v5, v426) in v5405.items())
+L131       assert (v5406 == FLOAT)
+L133       if COND:
+L134         assert (abs((v5407 - FLOAT)) < FLOAT), str(v5407)
+L135         assert (len(v5408) == INT)
+L136         assert (v5408[0] == -FLOAT)
+L137         assert (v5408[1] == FLOAT)
+L139       else:
+L139         assert (v5407 == FLOAT)
+L140         assert (len(v5408) == 1)
+L141         assert (v5408[0] == FLOAT)

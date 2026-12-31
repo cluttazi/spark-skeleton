@@ -1,0 +1,24 @@
+language scala
+L6 import org.apache.spark.TaskContext
+L7 import org.apache.spark.ml.Transformer
+L8 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L9 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L10 import org.apache.spark.sql.types.StructType
+L24 trait v8483 extends Transformer with v8484
+L27 class v8485 ( v7465 : v201 [ Row ] , v8432 : Option [ Array [ v583 ] ] , v8486 : v8412 , v8427 : String , v7508 : Int ) extends v201 [ Row ]
+L69 override def v679 ( ) : Row =
+L71 val v1335 = v7465 . m1221 ( )
+L74 if ( v8486 . m2501 ( v1335 ) )
+L78 Row . fromSeq ( v1335 . m71 ++ v8487 ( v8433 , v1335 ) )
+L90 def v8487 ( v8433 : v8439 , v1 : Row ) : Seq [ Any ]
+L92 def v8488 : StructType
+L94 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L95 val v55 = v8409 ( v50 )
+L96 val v47 = v159 ( v55 . schema )
+L98 val v7508 = v55 . rdd . m1533
+L99 val v8430 = v8411 ( v55 )
+L110 if ( v7508 > 1 )
+L111 v8489 . m17~2 . m2502 ( v8427 , v7508 , v8490 )
+L117 val v3839 = ExpressionEncoder ( v47 )
+L119 v55 . mapPartitions ( v7465 => new v8485 ( v7465 , v8432 , v8430 , v17 , v7508 ) ) ( v3839 ) . toDF
+L130 override def v159 ( v47 : StructType ) : StructType = StructType ( v47 . m72 ++ v8488 . m72 )

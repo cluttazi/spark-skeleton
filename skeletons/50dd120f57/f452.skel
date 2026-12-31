@@ -1,0 +1,10 @@
+language scala
+L9 import org.apache.spark.ml.classification.LogisticRegression
+L10 import org.apache.spark.ml.feature.Tokenizer
+L11 import org.apache.spark.ml.regression.{DecisionTreeRegressor,GBTRegressor,LinearRegression,RandomForestRegressor}
+L197 assert ( v3176 . m1755 ( new LogisticRegression ( ) ) === v3159 . m1195 )
+L201 assert ( v3176 . m1755 ( new LinearRegression ( ) ) === v3159 . m1196 )
+L205 assert ( v3176 . m1755 ( new DecisionTreeRegressor ( ) ) === v3159 . m1196 )
+L209 assert ( v3176 . m1755 ( new GBTRegressor ( ) ) === v3159 . m1196 )
+L213 assert ( v3176 . m1755 ( new RandomForestRegressor ( ) ) === v3159 . m1196 )
+L218 v3176 . m1755 ( new Tokenizer ( ) )

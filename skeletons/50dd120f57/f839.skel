@@ -1,0 +1,9 @@
+language scala
+L9 import org.apache.spark.ml.param.{Param,Params}
+L10 import org.apache.spark.sql.{DataFrame,SparkSession}
+L64 def v8466 ( v71 : DataFrame ) : this . type = v788 ( v8467 , v71 )
+L65 def v8468 : DataFrame = $ ( v8467 )
+L71 def v8469 ( v71 : DataFrame ) : this . type = v788 ( v8470 , v71 )
+L72 def v8471 : DataFrame = $ ( v8470 )
+L75 val v213 = SparkSession . builder ( ) . getOrCreate ( )
+L79 v213 . createDataFrame ( Seq ( v8472 ( v165 . m153 , v2210 ) ) ) . write . mode ( "overwrite" ) . format ( v1829 [ v4277 ] . m153 ) . save ( v165 . m323 )

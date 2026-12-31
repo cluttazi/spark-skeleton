@@ -1,0 +1,19 @@
+language PY
+L1 import Transformer, Estimator, Pipeline
+L2 import LogisticRegression
+L6 v6968 = spark.read.parquet(s1970[digits,letters]).withColumnRenamed("n188", "n330").sample(FLOAT)
+L14 v6968.printSchema()
+L27 v6969 = LogisticRegression().setMaxIter(INT).setFeaturesCol("n703").setLabelCol("n657")
+L33 v6970 = Pipeline(stages=[v1391, v6971, v6972, v6969, v6973])
+L40 v6974 = LogisticRegression().setMaxIter(INT).setFeaturesCol("n703").setLabelCol("n657")
+L46 v6975 = Pipeline(stages=[v6976, v6977, v6974, v6978])
+L47 def u571(v1686, v3361, v2109):
+L49   v12 = v1686.fit(v3361).transform(v2109).toPandas()
+L51   return v12
+L52 (v3361, v2109) = v6968.randomSplit([FLOAT, FLOAT])
+L53 (v3361.count(), v2109.count())
+L54 v6979 = u571(v6970, v3361, v2109)
+L55 v6980 = u571(v6975, v3361, v2109)
+L58 import numpy
+L81 v4488(v6980, s1971[letters,space])
+L83 v4488(v6979, "n1976")

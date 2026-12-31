@@ -1,0 +1,34 @@
+language scala
+L7 import org.apache.spark.TaskContext
+L8 import org.apache.spark.internal.OTHER
+L9 import org.apache.spark.sql.star
+L10 import org.apache.spark.sql.catalyst.InternalRow
+L11 import org.apache.spark.sql.connector.catalog.{SupportsWrite,Table,TableCapability}
+L12 import org.apache.spark.sql.connector.write.star
+L13 import org.apache.spark.sql.connector.write.streaming.{OTHER,OTHER}
+L14 import org.apache.spark.sql.internal.connector.{OTHER,OTHER}
+L15 import org.apache.spark.sql.sources.{BaseRelation,CreatableRelationProvider,DataSourceRegister}
+L16 import org.apache.spark.sql.types.star
+L17 import org.apache.spark.sql.util.CaseInsensitiveStringMap
+L24 case class v5238 ( override val sqlContext : SQLContext , v1464 : DataFrame ) extends BaseRelation
+L26 override def v47 : StructType = v1464 . schema
+L30 object v5239 extends Table with SupportsWrite
+L34 override def v47 ( ) : StructType = StructType ( v141 )
+L36 override def v5240 ( ) : v5241 . Set [ TableCapability ] =
+L37 Set ( TableCapability . m1652 ) . m704
+L42 private val v298 : StructType = v3671 . schema ( )
+L47 assert ( v298 != null )
+L48 new v5242 ( v298 , v3671 . m1653 )
+L55 class v5243 extends v5244 with DataSourceRegister with CreatableRelationProvider
+L59 override def v5245 ( v56 : CaseInsensitiveStringMap ) : Table =
+L63 def v5246 ( sqlContext : SQLContext , v1614 : SaveMode , v877 : Map [ String , String ] , v1464 : DataFrame ) : BaseRelation =
+L67 v5238 ( sqlContext , v1464 )
+L74 class v5242 ( v47 : StructType , v56 : CaseInsensitiveStringMap ) extends v5247 with v3466~2
+L81 val v5211 : Int = v47 . fieldIndex ( v3101 )
+L82 val v5212 : Int = v47 . fieldIndex ( v3104 )
+L84 assert ( SparkSession . getActiveSession . m47 )
+L99 override def v5248 ( v5249 : Int , v5250 : Long , v5251 : Long ) : v5252 [ InternalRow ] =
+L105 private [ v2731 ] class v5253 ( val v5249 : Int , val v5251 : Long , val v5211 : Int , val v5212 : Int , val v19 : String ) extends v5252 [ InternalRow ] with v3466~2
+L122 override def v1059 ( v1 : InternalRow ) : Unit =
+L142 if ( TaskContext . get ( ) . m375 ( ) . contains ( s1466[letters,space] ) )
+L148 if ( TaskContext . get ( ) . m375 ( ) . contains ( s1466[letters,space] ) )

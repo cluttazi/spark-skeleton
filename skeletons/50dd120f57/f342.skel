@@ -1,0 +1,8 @@
+language scala
+L7 import org.apache.spark.TaskContext
+L8 import org.apache.spark.OTHER.OTHER
+L13 private [ v87 ] class v4284 private [ v331 ] ( val v2324 : Option [ TaskContext ] )
+L69 private def v4350 ( v2324 : TaskContext ) : Boolean = v2324 . m374 ( ) || v2324 . m732 ( )
+L78 if ( v1935 != null ) v1935 else Option ( TaskContext . get ( ) ) . fold ( v4351 ) ( v2324 => new v4284 ( Some ( v2324 ) ) )
+L84 val v2324 = TaskContext . get ( )
+L85 v2324 != null && v4350 ( v2324 )

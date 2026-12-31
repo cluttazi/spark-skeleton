@@ -1,0 +1,34 @@
+language scala
+L9 import org.apache.spark.ml.Estimator
+L10 import org.apache.spark.ml.linalg.Vectors
+L11 import org.apache.spark.ml.param.ParamMap
+L15 val v200 = ( 0 v859 INT ) . flatMap ( v7790 => ( 0 v859 INT ) . map ( v1453 => ( s1498[letters] , v1453 . m744 , Vectors . dense ( v1453 . m744 , v7790 . m744 ) ) ) )
+L17 val v1464 = spark . createDataFrame ( v200 ) . toDF ( "n1252" , "n64" , "n703" ) . coalesce ( 1 )
+L21 val v3227 = new v3228 ( ) . m1756 ( Array [ Estimator [ _ ] ] ( v3217 ) ) . setNumFolds ( INT ) . m1760 ( INT ) . setParallelism ( 1 ) . m1761 ( v708 ) . m1226 ( s2140[digits,letters] )
+L23 val v3181 = v3227 . fit ( v1464 )
+L24 assert ( v3181 . m1763 >= FLOAT && v3181 . m1763 <= FLOAT )
+L25 assert ( v3181 . m1032 . m228 [ v7616 ] )
+L26 assert ( v3181 . transform ( v1464 ) . count ( ) == v200 . m69 )
+L30 val v200 = ( 0 v859 INT ) . flatMap ( v7790 => ( 0 v859 INT ) . map ( v1453 => ( s1498[letters] , v1453 . m744 , Vectors . dense ( v1453 . m744 , v7790 . m744 ) ) ) )
+L32 val v7993 = v200 . map {
+L33 ( v608 , v362 , Vectors . dense ( v362 + FLOAT , v362 - FLOAT ) )
+L35 val v1464 = spark . createDataFrame ( v200 ) . toDF ( "n1252" , "n64" , "n703" ) . coalesce ( 1 )
+L36 val v7994 = spark . createDataFrame ( v7993 ) . toDF ( "n1252" , "n64" , "n703" ) . coalesce ( 1 )
+L39 val v212 = v3217 . fit ( v7994 )
+L43 val v3181 = new v3228 ( ) . m1756 ( Array [ Estimator [ _ ] ] ( v3217 ) ) . setNumFolds ( INT ) . m1760 ( 1 ) . setParallelism ( 1 ) . m1761 ( new v5489 ( Array ( ParamMap . empty ) ) ) . m1226 ( "n2218" ) . fit ( v1464 )
+L46 assert ( v3181 . m1763 >= FLOAT && v3181 . m1763 <= FLOAT )
+L47 assert ( v3181 . transform ( v1464 ) . count ( ) == v200 . m69 )
+L50 v3181 . m1032 . m79 [ v7616 ] . m2117 . m2305 ( )
+L53 v212 . m2117 . m2305 ( )
+L58 val v1464 = spark . createDataFrame ( Seq ( ( "n573" , FLOAT , Vectors . dense ( FLOAT ) ) ) ) . toDF ( "n1252" , "n64" , "n703" )
+L61 val v3227 = new v3228 ( ) . m1756 ( Array [ Estimator [ _ ] ] ( v3217 ) ) . setNumFolds ( INT ) . m1760 ( 1 ) . setParallelism ( 1 ) . m1761 ( new v5489 ( Array ( ParamMap . empty ) ) ) . m1226 ( "n2218" )
+L63 assert ( v1803 [ v179 ] { v3227 . fit ( v1464 ) } . m127 . contains ( s2220[letters,space] ) )
+L66 val v1464 = spark . createDataFrame ( Seq ( ( "n573" , FLOAT , Vectors . dense ( FLOAT ) ) ) ) . toDF ( "n1252" , "n64" , "n703" )
+L79 val v3227 = new v3228 ( ) . m1756 ( Array [ Estimator [ _ ] ] ( v3217 ) ) . setNumFolds ( INT ) . m1760 ( 1 ) . setParallelism ( 1 ) . m1761 ( new v5489 ( Array ( v708 ) ) ) . m1226 ( "n2218" )
+L81 v3227 . fit ( v1464 )
+L89 val v200 = ( 0 v859 INT ) . flatMap ( v7790 => ( 0 v859 INT ) . map ( v1453 => ( s1498[letters] , v1453 . m744 , Vectors . dense ( v1453 . m744 , v7790 . m744 ) , v1453 == INT ) ) )
+L91 val v1464 = spark . createDataFrame ( v200 ) . toDF ( "n1252" , "n64" , "n703" , "n1516" ) . coalesce ( 1 )
+L95 val v1900 = spark . sparkContext . m1767 . m361
+L96 val v5490 = new v3228 ( ) . m1756 ( Array [ Estimator [ _ ] ] ( v3217 ) ) . setNumFolds ( INT ) . m1760 ( 1 ) . setParallelism ( 1 ) . m1761 ( new v5489 ( Array ( ParamMap ( v3217 . m2388 -> 1 ) ) ) ) . m1226 ( "n2218" )
+L99 v5490 . fit ( v1464 )
+L101 assert ( spark . sparkContext . m1767 . m361 == v1900 )

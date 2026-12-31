@@ -1,0 +1,14 @@
+language scala
+L7 import org.apache.spark.sql.types.star
+L13 val v12 = INT . m1609 ( DoubleType )
+L14 assert ( v12 === FLOAT )
+L18 val v12 = s369[digits] . m1609 ( IntegerType )
+L19 assert ( v12 === INT )
+L23 val v12 = INT . m1609 ( StringType )
+L24 assert ( v12 . m172 === s1557[digits] )
+L28 val v12 = FLOAT . m1609 ( IntegerType )
+L29 assert ( v12 === INT )
+L33 val v12 = INT . m1609 ( DoubleType )
+L34 assert ( v12 === FLOAT )
+L39 val v12 = null . m79 [ Any ] . m1609 ( StringType )
+L40 assert ( v12 === null )

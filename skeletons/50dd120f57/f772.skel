@@ -1,0 +1,127 @@
+language scala
+L13 import org.apache.spark.SparkException
+L14 import org.apache.spark.ml.linalg.DenseVector
+L15 import org.apache.spark.sql.functions.col
+L16 import org.apache.spark.sql.types.star
+L17 import org.apache.spark.sql.{DataFrame,Row}
+L30 protected def v8122 ( v1954 : DataFrame ) : Array [ v583 ] =
+L31 v1954 . filter ( v1 => v1 . getString ( INT ) . contains ( "n902" ) && v1 . getString ( INT ) . m880 ( s2242[digits,letters] ) ) . head . getAs [ Array [ v583 ] ] ( INT )
+L35 protected def v8123 ( v1954 : DataFrame ) : DataFrame =
+L36 v1954 . select ( v1954 ( "n360.n1291" ) , v1954 ( "n360.n1292" ) , v1954 ( "n360.n208" ) , v1954 ( "n360.n93" ) , v1954 ( "n360.n1290" ) )
+L43 protected def v8124 ( v1954 : DataFrame ) : Unit =
+L44 val ( v8125 , v8126 ) = v8127 ( v1954 . count ( ) )
+L45 v1954 . collect ( ) . foreach ( ( v1 : Row ) => { val v4187 = new v3686~2 ( v1 . getInt ( 0 ) , v1 . getInt ( 1 ) , v1 . getInt ( INT ) ) v4187 . put ( 0 , 0 , v1 . getAs [ Array [ v583 ] ] ( INT ) ) val v8128 = new v8128~2 ( ) v8129 . m2424 ( s2243[letters] , v4187 , v8128 ) val v8130 = new v8131 ( v8128 . m238 ) val v362 : v8132 = new v8132 ( ) v362 . m2425 ( v8130 ) v8126 . add ( v362 ) ( ) } )
+L88 lazy val v1954 : DataFrame = spark . read . m1154 . load ( v5984 )
+L91 val v8133 = v1954 . select ( "n330" ) . collect ( ) . map ( _ . getAs [ Row ] ( 0 ) )
+L92 v8133 . foreach ( v1 => assert ( v1 === v4213 . m2426 ( v4213 . m2427 ( v1 ) . m238 . map ( _ . m212 ) , v1 . getString ( 0 ) , v1 . getInt ( 1 ) , v1 . getInt ( INT ) , v1 . getInt ( INT ) , v1 . getInt ( INT ) ) ) )
+L107 assert ( v1954 . count ( ) == INT )
+L110 val v4212 = v4199 . transform ( v1954 ) . select ( "n330.n1290" , "n8" ) . collect
+L112 v4212 . foreach ( v1 => { val v39 = new v39~2 ( v1 . getString ( 0 ) ) val v15 = v8134 ( v39 . m153 ) val v12 = v1 ( 1 ) . m79 [ DenseVector ] . m238 val v8135 = v12 . m69 if ( v8135 != INT ) throw new v1856 ( s2244[digits,letters,space,edge] ) assert ( v12 . slice ( 0 , INT ) === v15 ) } )
+L124 override def v2069 ( ) : Seq [ v2070 [ v4213 ] ] = Seq ( new v2070 ( new v4213 ( ) . setOutputCol ( "n8" ) , v1954 ) )
+L135 lazy val v1954 : DataFrame = spark . read . m1154 . load ( v5984 )
+L136 lazy val v5988 : DataFrame = spark . read . m1144 . load ( v5984 ) . withColumn ( "n330" , col ( "n49.n188" ) )
+L140 assert ( new v4213 ( ) . setOutputCol ( "n8" ) . transform ( v1954 ) . select ( "n8" ) === new v4215 ( ) . setOutputCol ( "n8" ) . transform ( v5988 ) . select ( "n8" ) )
+L150 override implicit lazy val v4423 : v2741 [ DenseVector ] = ( v1467 : DenseVector , v496 : Any ) => v496 match
+L151 case v4424 : DenseVector =>
+L158 override def v2069 ( ) : Seq [ v2070 [ v4215 ] ] = Seq ( new v2070 ( new v4215 ( ) . setOutputCol ( "n8" ) , v5988 ) )
+L166 override def v4430 ( v1381 : DataFrame , v3372 : DataFrame ) ( implicit v1891 : v2741 [ DataFrame ] ) : Unit =
+L171 lazy val v1954 : DataFrame = spark . read . m1154 . option ( "n1670" , v25 = true ) . load ( v6007 . m1901 ( v5506 , s1649[] ) . m172 )
+L174 lazy val v8136 : DataFrame = spark . read . m1154 . load ( s2245[letters] )
+L185 val v3819 = v6450 . transform ( v1954 )
+L187 val v8137 = v3819 . select ( v3819 ( "n360.n1291" ) , v3819 ( "n360.n1292" ) ) . collect
+L189 v8137 . foreach {
+L189 v1 : Row =>
+L190 assert ( v1 . getInt ( 0 ) == INT && v1 . getInt ( 1 ) == INT , s2246[letters,space] )
+L197 v4199 . transform ( v3819 ) . select ( "n2237" ) . collect ( ) . foreach ( v1 => assert ( v1 . getAs [ DenseVector ] ( 0 ) . m238 . m69 == INT * INT * INT , s2247[letters,space] ) )
+L205 val v8138 = spark . read . m1144 . load ( v6007 . m1901 ( v5506 , s1649[] ) . m172 )
+L206 assert ( v8138 . count ( ) == INT )
+L207 v8138 . printSchema ( )
+L214 val v3819 = v6450 . transform ( v8138 ) . na . m1951
+L215 assert ( v3819 . count ( ) == INT )
+L217 val v8137 = v3819 . select ( v3819 ( "n360.n1291" ) , v3819 ( "n360.n1292" ) ) . collect
+L219 v8137 . foreach ( ( v1 : Row ) => { assert ( v1 . getInt ( 0 ) == INT && v1 . getInt ( 1 ) == INT , s2246[letters,space] ) } )
+L227 val v8138 = spark . read . m1144 . load ( v6007 . m1901 ( v5506 , s1649[] ) . m172 ) . select ( "n49.n188" )
+L230 assert ( v8138 . count ( ) == INT )
+L231 v8138 . printSchema ( )
+L238 val v3819 = v6450 . transform ( v8138 ) . na . m1951
+L239 assert ( v3819 . count ( ) == INT )
+L241 val v8137 = v3819 . select ( v3819 ( "n360.n1291" ) , v3819 ( "n360.n1292" ) ) . collect
+L243 v8137 . foreach ( ( v1 : Row ) => { assert ( v1 . getInt ( 0 ) == INT && v1 . getInt ( 1 ) == INT , s2246[letters,space] ) } )
+L256 val v3819 = v6450 . transform ( v1954 )
+L258 val v8137 = v3819 . select ( v3819 ( "n360.n1291" ) , v3819 ( "n360.n1292" ) ) . collect
+L260 v8137 . foreach ( ( v1 : Row ) => { assert ( v1 . getInt ( 0 ) == INT && v1 . getInt ( 1 ) == INT , s2246[letters,space] ) } )
+L272 val v3819 = v6450 . transform ( v1954 )
+L274 val v8139 = v8123 ( v3819 )
+L280 val v8140 = v8122 ( v8139 )
+L282 assert ( v8140 ( v569 ) == v1442 ( v569 ) )
+L291 val v3819 = v6450 . transform ( v1954 )
+L293 val v8141 = v8123 ( v3819 )
+L299 val v8140 = v8122 ( v8141 )
+L301 assert ( v8140 ( v569 ) == v1442 ( v569 ) )
+L310 val v3819 = v6450 . transform ( v1954 )
+L312 val v8142 = v8123 ( v3819 )
+L317 v8142 . foreach ( ( v1 : Row ) => { if ( ! v1 . getAs [ Array [ v583 ] ] ( INT ) . forall ( v496 => v496 == INT || v496 == 0 ) ) { throw new v1856 ( s2248[letters,space] ) } } )
+L331 val v3819 = v6450 . transform ( v1954 )
+L333 val v8143 = v8123 ( v3819 )
+L337 val v8140 = v8122 ( v8143 )
+L342 assert ( v8140 ( v569 ) == v1442 ( v569 ) )
+L353 val v3819 = v6450 . transform ( v8136 )
+L354 assert ( v3819 . count ( ) == 1 )
+L355 assert ( v3819 . na . m1951 . count ( ) == 0 )
+L362 val v6745 = v1803 [ SparkException ]
+L363 v8144 . transform ( v8136 ) . collect ( )
+L365 assert ( v6745 . m127 . contains ( "n2238" ) )
+L368 override def v2069 ( ) : Seq [ v2070 [ v6575 ] ] = Seq ( new v2070 [ v6575 ] ( new v6575 ( ) . setOutputCol ( "n360" ) . m2428 ( INT , INT ) , v1954 ) )
+L377 val v1831 = spark . read . m1154 . load ( v6007 . m1901 ( v5506 , "n2239.n840" ) . m172 )
+L379 val v379 = new v6575 ( ) . setOutputCol ( "n703" ) . m2429 ( true ) . normalize ( Array ( FLOAT , FLOAT , FLOAT ) , Array ( FLOAT , FLOAT , FLOAT ) , v6751 = 1 / INT ) . m2034 ( FloatType ) . transform ( v1831 )
+L386 val v1 = v379 . select ( "n330.n1291" , "n330.n1292" , "n330.n1293" , "n330.n208" , "n703" ) . head
+L388 assert ( v1 . getAs [ Int ] ( "n1291" ) == INT )
+L389 assert ( v1 . getAs [ Int ] ( "n1292" ) == INT )
+L390 assert ( v1 . getAs [ Int ] ( "n1293" ) == INT )
+L391 assert ( v1 . getAs [ Int ] ( "n208" ) == INT )
+L393 val v6551 = v1 . getAs [ Seq [ Seq [ Seq [ Float ] ] ] ] ( "n703" )
+L395 val v8145 = v6551 . head
+L396 assert ( v8145 . m69 == INT )
+L397 assert ( v8145 . forall ( _ . m69 == INT ) )
+L398 assert ( v8145 . m354 . forall ( _ == FLOAT ) )
+L400 val v8146 = v6551 ( 1 )
+L401 assert ( v8146 . m69 == INT )
+L402 assert ( v8146 . forall ( _ . m69 == INT ) )
+L403 assert ( v8146 . m354 . forall ( _ == - FLOAT ) )
+L405 val v8147 = v6551 ( INT )
+L406 assert ( v8147 . m69 == INT )
+L407 assert ( v8147 . forall ( _ . m69 == INT ) )
+L408 assert ( v8147 . m354 . forall ( _ == - FLOAT ) )
+L413 val v1831 = spark . read . m1154 . load ( v6007 . m1901 ( v5506 , "n2240.n840" ) . m172 )
+L415 val v379 = new v6575 ( ) . setOutputCol ( "n703" ) . m2429 ( true ) . m2033 ( INT , INT ) . normalize ( Array ( FLOAT , FLOAT , FLOAT ) , Array ( FLOAT , FLOAT , FLOAT ) , v6751 = 1 / INT ) . m2034 ( DoubleType ) . transform ( v1831 )
+L423 val v1 = v379 . select ( "n330.n1293" , "n330.n208" , "n703" ) . head
+L425 assert ( v1 . getAs [ Int ] ( "n1293" ) == INT )
+L426 assert ( v1 . getAs [ Int ] ( "n208" ) == INT )
+L428 val v6551 = v1 . getAs [ Seq [ Seq [ Seq [ Double ] ] ] ] ( "n703" )
+L430 val v8145 = v6551 . head
+L431 assert ( v8145 . m69 == INT )
+L432 assert ( v8145 . forall ( _ . m69 == INT ) )
+L433 assert ( v8145 . m354 . forall ( _ == FLOAT ) )
+L435 val v8146 = v6551 ( 1 )
+L436 assert ( v8146 . m69 == INT )
+L437 assert ( v8146 . forall ( _ . m69 == INT ) )
+L438 assert ( v8146 . m354 . forall ( _ == - FLOAT ) )
+L440 val v8147 = v6551 ( INT )
+L441 assert ( v8147 . m69 == INT )
+L442 assert ( v8147 . forall ( _ . m69 == INT ) )
+L443 assert ( v8147 . m354 . forall ( _ == - FLOAT ) )
+L448 val v1831 = spark . read . m1154 . load ( v6007 . m1901 ( v5506 , "n2241.n641" ) . m172 )
+L450 val v379 = new v6575 ( ) . setOutputCol ( "n703" ) . m2429 ( true ) . normalize ( Array ( FLOAT ) , Array ( FLOAT ) , v6751 = 1 / INT ) . m2034 ( DoubleType ) . transform ( v1831 )
+L457 val v1 = v379 . select ( "n330.n1291" , "n330.n1292" , "n330.n1293" , "n330.n208" , "n703" ) . head
+L459 assert ( v1 . getAs [ Int ] ( "n1291" ) == INT )
+L460 assert ( v1 . getAs [ Int ] ( "n1292" ) == INT )
+L461 assert ( v1 . getAs [ Int ] ( "n1293" ) == 1 )
+L462 assert ( v1 . getAs [ Int ] ( "n208" ) == v8148 . m2430 )
+L464 val v6551 = v1 . getAs [ Seq [ Seq [ Seq [ Double ] ] ] ] ( "n703" )
+L465 assert ( v6551 . m69 == 1 )
+L467 val v8149 = v6551 . head
+L468 assert ( v8149 . m69 == INT )
+L469 assert ( v8149 . forall ( _ . m69 == INT ) )
+L470 assert ( v8149 . m354 . forall ( v71 => v71 >= - FLOAT && v71 <= FLOAT ) )
+L471 v8149 . foreach {
+L473 v1 => assert ( ( v1 , v1 . drop ( 1 ) ) . m353 . forall ( _ < _ ) )

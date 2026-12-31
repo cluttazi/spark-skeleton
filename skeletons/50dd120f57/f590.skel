@@ -1,0 +1,18 @@
+language scala
+L8 import org.apache.spark.ml.param.Param
+L9 import org.apache.spark.ml.util.MLReadable
+L10 import org.apache.spark.sql.DataFrame
+L21 lazy val v6334 = spark . createDataFrame ( Seq ( ( "n1821" , 1 ) , ( s1815[digits,letters,backslash] , 1 ) , ( null , 1 ) ) ) . toDF ( v41 , "n1822" )
+L27 lazy val v6374 = spark . createDataFrame ( Seq ( ( "n1821" , 1 , "n1821~2" ) , ( s1815[digits,letters,backslash] , 1 , "n1821~2" ) , ( null , 1 , null ) ) ) . toDF ( v41 , "n1822" , v42 )
+L33 lazy val v6375 = spark . createDataFrame ( Seq ( ( "n1821" , 1 , s1816[digits,letters,backslash] ) , ( s1815[digits,letters,backslash] , 1 , s1816[digits,letters,backslash] ) , ( null , 1 , null ) ) ) . toDF ( v41 , "n1822" , v42 )
+L40 private def v6376 ( v6377 : String , v15 : DataFrame ) =
+L45 val v12 = v4943~2 . transform ( v6334 )
+L46 assert ( v5538 ( v12 , v15 ) )
+L49 v6376 ( "n1823" , v6374 )
+L51 v6376 ( "n1824" , v6374 )
+L53 v6376 ( "n1825" , v6375 )
+L55 v6376 ( "n1826" , v6375 )
+L86 val v4943~2 = new v4943 ( ) . m1980 ( "n1823" ) . setInputCol ( v41 ) . setOutputCol ( v42 )
+L90 v4943~2 . write . save ( v39 . m172 )
+L121 assert ( v5538 ( v4943~2 . transform ( v6334 ) , v6374 ) )
+L131 override def v1649 : MLReadable [ _ ] = v4943

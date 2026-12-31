@@ -1,0 +1,12 @@
+language PY
+L4 import numpy
+L10 import Param, Params, TypeConverters
+L11 import col, udf
+L12 import DoubleType
+L16 class u496():
+L17   v6531 = Param(Params.m1082(), "n1859", s1837[letters,space])
+L113   def u16(v22, v55):
+L116     v6526 = v3058().m2010(v55)
+L117     v6527 = udf(lambda v71: float(numpy.argmax(v71)), returnType=DoubleType())
+L118     v6528 = v6526.withColumn(v22.getPredictionCol(), v6527(col(v22.getOutputCols()[0])))
+L121     return v6528

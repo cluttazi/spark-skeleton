@@ -1,0 +1,75 @@
+language scala
+L9 import org.apache.spark.SparkException
+L10 import org.apache.spark.ml.util.MLReadable
+L11 import org.apache.spark.sql.functions.col
+L12 import org.apache.spark.sql.{DataFrame,Row}
+L27 def v55 : DataFrame
+L29 def v2771 ( v55 : DataFrame ) : Seq [ Option [ v2772 [ v426~2 # v59 ] ] ] =
+L31 v55 . collect ( ) . map ( v1 => Option ( v1 . getAs [ Row ] ( v1686 . m261 ) ) . map ( v772 ) ) . m71 . m79 [ Seq [ Option [ v2772 [ v426~2 # v59 ] ] ] ]
+L41 override def v55 : DataFrame = Seq ( s1179[letters,space] , s870[letters,space] , s1180[letters,space,unicode] , s1181[letters,space] , s1182[digits,letters,space,unicode] ) . toDF ( "n182" )
+L55 val v405~2 = v2771 ( v1686 . transform ( v55 ) )
+L56 val v838 = v405~2 . map ( _ . m40 . m995 . m40 . m996 . m40 . m41 )
+L57 assert ( v838 . head == "n1116" )
+L58 assert ( v838 ( 1 ) == "n919" )
+L68 val v405~2 = v2771 ( v2773 . transform ( v55 ) )
+L69 val v838 = v405~2 . map ( _ . m40 . m995 . m40 . m996 . m40 . m41 )
+L70 assert ( v838 . head == "n1116" )
+L71 assert ( v838 ( 1 ) == "n919" )
+L72 assert ( v838 ( INT ) == "n1117" )
+L74 override def v1649 : MLReadable [ _ ] = v2774
+L76 override def v2069 ( ) : Seq [ v2070 [ v2774 ] ] = Seq ( new v2070 [ v2774 ] ( v1686 , v55 ) )
+L84 override def v55 : DataFrame = Seq ( ( s327[digits] , s1183[digits,letters,space] ) , ( s323[digits] , s1184[digits,letters,space] ) ) . toDF ( "n106" , "n182" )
+L96 val v405~2 = v2771 ( v1686 . transform ( v55 ) )
+L97 assert ( v405~2 . head . m40 . m995 . m40 . m997 . map ( _ . m41 ) . m59 . intersect ( Set ( s1185[digits,letters,space] , s1186[digits,letters,space] , "n265~2" ) ) . m239 == INT )
+L101 override def v1649 : MLReadable [ _ ] = v2775
+L103 override def v2069 ( ) : Seq [ v2070 [ v2775 ] ] = Seq ( new v2070 [ v2775 ] ( v1686 , v55 ) )
+L113 override def v55 : DataFrame = Seq ( ( "n896" , s1187[letters,space] ) , ( "n1114" , s870[letters,space] ) , ( "n1118" , s1180[letters,space,unicode] ) , ( null , s1188[letters,space] ) , ( null , null ) , ( "n896" , null ) , ( "n896" , s1189[letters,space] ) ) . toDF ( "n1119" , "n182" )
+L132 val v405~2 = v2771 ( v1686 . transform ( v55 ) )
+L133 assert ( v405~2 . head . m40 . m995 . m40 . m914 == "n901" && v405~2 ( INT ) . m40 . m995 . m40 . m914 == "n902" )
+L138 val v405~2 = v2771 ( v1686 . transform ( v55 . coalesce ( 1 ) ) )
+L139 assert ( List ( INT , INT ) . forall ( v405~2 ( _ ) . m40 . m995 . isEmpty ) )
+L140 assert ( v405~2 . head . m40 . m995 . m40 . m914 == "n901" && v405~2 ( INT ) . m40 . m995 . m40 . m914 == "n902" )
+L145 val v405~2 = v2771 ( v1686 . m913 ( true ) . transform ( v55 ) )
+L146 assert ( v405~2 . head . m40 . m995 . m40 . sentences ( 1 ) . m998 . m40 . head . m914 == "n901" )
+L150 val v2282 = new v1328 ( ) . m443 ( INT ) . transform ( v55 . coalesce ( 1 ) )
+L152 val v2776 = v1686 . transform ( v2282 ) . collect ( ) . map ( v1 => v1 . getSeq [ Row ] ( INT ) . map ( v772 ) ) . head
+L154 assert ( v2776 . m69 == INT )
+L155 assert ( v2776 . head . m995 . m40 . m914 == "n901" )
+L158 override def v1649 : MLReadable [ _ ] = v2770
+L160 override def v2069 ( ) : Seq [ v2070 [ v2770 ] ] = Seq ( new v2070 [ v2770 ] ( v1686 , v55 ) )
+L170 override def v55 : DataFrame = Seq ( ( "n896" , s1187[letters,space] ) , ( "n1114" , s870[letters,space] ) , ( "n1118" , s1180[letters,space,unicode] ) , ( "n896" , null ) ) . toDF ( "n1119" , "n182" )
+L184 val v405~2 = v2771 ( v1686 . transform ( v55 ) )
+L185 val v2312 = v405~2 . take ( INT ) . map ( _ . m40 . m995 . m40 . m999 . m59 )
+L186 assert ( v2312 . head === Set ( s869[letters,space] , s1190[letters,space] ) )
+L187 assert ( v2312 ( INT ) === Set ( s1191[letters,space,unicode] , "n1120" , "n1121" , "n1122" ) )
+L190 override def v1649 : MLReadable [ _ ] = v2777
+L192 override def v2069 ( ) : Seq [ v2070 [ v2777 ] ] = Seq ( new v2070 [ v2777 ] ( v1686 , v55 ) )
+L201 override def v55 : DataFrame = Seq ( ( "n896" , s1192[letters,space] ) , ( "n896" , s1193[digits,letters,space] ) ) . toDF ( "n255" , "n182" )
+L213 val v405~2 = v2771 ( v1686 . transform ( v55 ) )
+L214 val v2778 = v405~2 . head . m40 . m995 . m40 . m997 . head
+L215 assert ( v2778 . m229 === "n1123" )
+L216 assert ( v2778 . m1000 === INT )
+L217 assert ( v2778 . m69 === INT )
+L218 assert ( v2778 . m1001 > FLOAT )
+L219 assert ( v2778 . m1002 === "n1124" )
+L222 override def v1649 : MLReadable [ _ ] = v2779
+L224 override def v2069 ( ) : Seq [ v2070 [ v2779 ] ] = Seq ( new v2070 [ v2779 ] ( v1686 , v55 ) )
+L232 override def v55 : DataFrame = Seq ( ( "n896" , s850[digits,letters,space] ) , ( "n896" , s1194[digits,letters,space] ) , ( "n896" , s852[digits,letters,space] ) ) . toDF ( "n255" , "n182" )
+L245 val v405~2 = v2771 ( v1686 . transform ( v55 ) )
+L246 val v2780 = v405~2 . map ( _ . m40 . m995 . m40 ) . head
+L247 val v2778 = v2780 . m997 . head
+L248 assert ( v2780 . m1003 === s1195[letters,space] )
+L249 assert ( v2778 . m229 === s853[digits] )
+L250 assert ( v2778 . m1000 === INT )
+L251 assert ( v2778 . m69 === INT )
+L252 assert ( v2778 . m1001 > FLOAT )
+L253 assert ( v2778 . m1002 . contains ( "n141~2" ) )
+L256 override def v1649 : MLReadable [ _ ] = v2781
+L258 override def v2069 ( ) : Seq [ v2070 [ v2781 ] ] = Seq ( new v2070 [ v2781 ] ( v1686 , v55 ) )
+L267 override def v55 : DataFrame = Seq ( ( "n896" , s1196[digits,letters,space] ) , ( "n896" , s1197[digits,letters,space] ) , ( "n896" , s1198[digits,letters,space] ) , ( "n896" , null ) , ( "n896" , s1199[digits,letters,space] ) ) . toDF ( "n255" , "n182" )
+L282 val v405~2 = v2771 ( v1686 . transform ( v55 . coalesce ( 1 ) ) )
+L283 assert ( v405~2 . head . m40 . m995 . m40 . m997 . head . m1002 == "n1125" )
+L284 assert ( v405~2 ( INT ) . m40 . m995 . isEmpty )
+L285 assert ( v405~2 ( INT ) . m40 . m995 . m40 . m997 . head . m1002 == "n1125" )
+L288 override def v1649 : MLReadable [ _ ] = v2782
+L290 override def v2069 ( ) : Seq [ v2070 [ v2782 ] ] = Seq ( new v2070 [ v2782 ] ( v1686 , v55 ) )

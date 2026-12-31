@@ -1,0 +1,8 @@
+language PY
+L1 import SparkContext
+L2 import StructType
+L3 import col, udf
+L30 v3114 = StructType().fromJson(v198.m496(s1282[letters,quote,long]))
+L53 def u336(v3050):
+L54   def u335(v17): BODY 1 LINES
+L57   return udf(u335, v3114)

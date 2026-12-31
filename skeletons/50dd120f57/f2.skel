@@ -1,0 +1,22 @@
+language PY
+L6 import SparkContext
+L7 import m1, m2
+L9 v20 = v21("n1", k1=m1)
+L12 class u4():
+L19   def u3(v22):
+L20     v22.m3 = SparkContext.getOrCreate()
+L36 class u9():
+L39   def u3(v22, v23, v24):
+L40     v22.m3 = sc
+L173   def u6(v22, v25):
+L178     return v22.u5("n2", m2(v22.m3, v25))
+L180   def u7(v22):
+L184     v12 = {}
+L186     while COND:
+L188       v12[v26.m4()] = v26.m5()
+L189     return v12
+L223   def u8(v22, v27: v20):
+L235     v12 = v27.copy({})
+L236     v12.m6 = v22.m7.m8(v12.m6)
+L237     v12.m9()
+L238     return v12

@@ -1,0 +1,9 @@
+language scala
+L9 import org.apache.spark.sql.DataFrame
+L100 protected def v2077 ( v406 : Int ) : DataFrame =
+L101 val v213 = spark
+L103 ( 1 v2022 v406 ) . map ( v173 => ( s744[letters] , s745[letters] ) ) . toDF ( "n106" , "n5" )
+L115 spark . read . format ( "delta" ) . load ( new v1880 ( v723 , v572 . m846 ) . m323 ) . select ( s746[letters] ) . collect ( ) . flatMap ( v1 => Option ( v1 . getString ( 0 ) ) ) . foreach ( v1070 . m847 . m424 )
+L121 protected def v2120 ( v442 : DataFrame ) : Map [ String , String ] = v442 . select ( "n106" , "n463.n25" ) . collect ( ) . map ( v1 => v1 . getString ( 0 ) -> v1 . getString ( 1 ) ) . m44
+L127 protected def v1691 ( v723 : String ) : String = v586~2 . m89 ( spark , v723 ) . m738 . m40
+L129 protected def v737 ( v723 : String ) : Unit = v586~2 . m91 ( spark , v723 , v1691 ( v723 ) , v228 = true )

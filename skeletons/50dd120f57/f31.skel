@@ -1,0 +1,35 @@
+language scala
+L10 import org.apache.spark.OTHER.OTHER
+L11 import org.apache.spark.ml.param.ParamMap
+L12 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L13 import org.apache.spark.ml.{OTHER,OTHER,Estimator,Model}
+L14 import org.apache.spark.sql.functions.col
+L15 import org.apache.spark.sql.types.star
+L16 import org.apache.spark.sql.{DataFrame,Dataset,Encoders,Row}
+L19 private [ v87 ] def v756 ( v757 : DataType , v758 : DataType ) : DataType =
+L21 case ( v757 , v758 ) if DataType . m334 ( v757 , v758 ) => v757
+L22 case ( StringType , DoubleType ) => StringType
+L23 case ( ArrayType ( v759 , _ ) , ArrayType ( v760 , _ ) ) =>
+L24 ArrayType ( v756 ( v759 , v760 ) )
+L25 case ( v761 : StructType , v762 : StructType ) =>
+L31 StructType ( v763 . m238 . m335 . map ( v764 => StructField ( v764 , v756 ( v761 ( v764 ) . m78 , v762 ( v764 ) . m78 ) ) ) ++ v765 . map ( v761 . m336 ) ++ v766 . map ( v762 . m336 ) )
+L43 class v767 ( override val v125 : String ) extends Estimator [ v768 ] with v134 with DefaultParamsWritable with v769 with v127 with v770
+L49 private [ v87 ] def v771 ( v772 : Row => v773 ) ( v774 : Row ) : StructType =
+L50 val v775 = v772 ( v774 . getStruct ( 0 ) ) . m337 . m338 . m74 ( throw new IllegalArgumentException ( s119[letters,space,quote] + s120[letters,space,edge] ) ) . head . m72
+L54 new StructType ( v775 . mapValues ( _ . m339 . m340 ) . map ( { case ( v19 , v776 ) => StructField ( v19 , v776 ) } ) . m238 )
+L59 override def v777 ( v50 : Dataset [ _ ] ) : v768 =
+L60 v778 ( { val v772 = v773 . m301 def v779 ( v761 : StructType , v762 : StructType ) : StructType = { v767 . m341 ( v761 , v762 ) . m79 [ StructType ] } val v780 = v50 . toDF ( ) . select ( col ( v639 ) ) . map ( v771 ( v772 ) ) ( Encoders . kryo [ StructType ] ) . reduce ( v779 _ ) new v768 ( ) . setInputCol ( v639 ) . setOutputCol ( v146 ) . m342 ( v780 ) } , v50 . columns . m69 )
+L79 override def v156 ( v157 : ParamMap ) : Estimator [ v768 ] = v158 ( v157 )
+L81 override def v159 ( v47 : StructType ) : StructType =
+L82 v47 . add ( v146 , StructType ( Seq ( ) ) )
+L88 class v768 ( override val v125 : String ) extends Model [ v768 ] with v134 with v129 with v769 with v127 with v770
+L92 val v781 : v782 = new v782 ( v783 = this , v19 = "n140" , v784 = s121[letters,space] , v785 = { case _ : StructType => true case _ => false } )
+L102 def v786 : StructType = $ ( v781 ) . m79 [ StructType ]
+L104 def v787 ( v25 : StructType ) : this . type = v788 ( v781 , v25 )
+L110 private [ v87 ] def v789 ( v772 : Row => v773 ) ( v774 : Row ) : Row =
+L111 val v775 = v772 ( v774 ) . m337 . m338 . m40 . head . m72
+L112 Row . fromSeq ( v786 . map ( v790 => v775 . get ( v790 . m41 ) . map ( _ . m339 . m343 ( v790 . m78 ) ) ) )
+L117 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L118 v155 [ DataFrame ] ( { val v772 = v773 . m301 val v791 = v203 . m83 ( v789 ( v772 ) _ , v786 ) v50 . toDF ( ) . withColumn ( v146 , v791 ( col ( v639 ) ) ) } , v50 . columns . m69 )
+L127 override def v159 ( v47 : StructType ) : StructType =
+L128 v47 . add ( v146 , v786 )

@@ -1,0 +1,10 @@
+language scala
+L9 import org.apache.spark.ml.OTHER
+L10 import org.apache.spark.ml.evaluation.Evaluator
+L11 import org.apache.spark.ml.param.Params
+L12 import org.apache.spark.sql.SparkSession
+L19 class v4441 ( v783 : Params , v19 : String , v784 : String , v785 : Evaluator => Boolean ) extends v4336 [ Evaluator ] ( v783 , v19 , v784 , v785 ) with v4432 [ Evaluator ]
+L23 def this ( v783 : Params , v19 : String , v784 : String ) = this ( v783 , v19 , v784 , ( _ : Evaluator ) => true )
+L28 case ( v4442 : Evaluator , v4443 : Evaluator ) =>
+L40 def v4421 ( v1061 : SparkSession , v39 : String ) : Evaluator =
+L41 v2393 . m1306 [ Evaluator ] ( v4126~2 [ Evaluator ] . m1307 , v1061 ) . read ( new v39~2 ( v39 ) )

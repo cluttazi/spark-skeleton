@@ -1,0 +1,54 @@
+language scala
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.ml.linalg.{OTHER,Vector}
+L13 import org.apache.spark.ml.param.star
+L14 import org.apache.spark.ml.stat.Summarizer
+L15 import org.apache.spark.ml.util.Identifiable
+L16 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L17 import org.apache.spark.sql.functions.star
+L18 import org.apache.spark.sql.types.star
+L19 import org.apache.spark.sql.{Column,DataFrame,Dataset,Row}
+L125 @ org . apache . spark . m588 . m1321
+L126 class v3732 ( override val v125 : String ) extends Transformer with v3733 with v3734 with v3735 with v770 with v129 with v134
+L140 private def v3736 ( v55 : DataFrame , v3101 : String , v3737 : String , v3738 : v3739 , v172 : Array [ _ ] , v3740 : String , v3741 : String ) : DataFrame =
+L146 val v183 = v55 . schema ( v3742 ) . m78
+L147 val v3743 = explode ( array ( v172 . map ( v71 => lit ( v71 ) ) : _ * ) . cast ( ArrayType ( v183 ) ) )
+L149 val v3391 = v2210 . transform ( v55 . withColumn ( v3742 , v3743 ) )
+L150 val v3744 = v138 . m58 ( "n472" , v3391 )
+L151 val v3745 = v138 . m58 ( "n1295" , v3391 )
+L152 val v3746 = v138 . m58 ( "n1296" , v3391 )
+L154 val v3747 : Column = v3748 ( v3391 . schema , v3737 )
+L155 val v12 : DataFrame = v3391 . withColumn ( v3744 , v3747 )
+L157 val v3749 = v203 . m83 ( { ( v2886 : Vector , v2885 : Vector ) => ( ( v2886 . m1322 - v2885 . m1322 ) / FLOAT ) . m1323 } , v555 . m241 )
+L164 v12 . groupBy ( v3742 ) . agg ( Summarizer . mean ( col ( v3744 ) ) . alias ( v3740 ) ) . agg ( map_from_arrays ( collect_list ( v3742 ) , collect_list ( v3740 ) ) . alias ( v961 ) )
+L175 v12 . groupBy ( v3101 ) . agg ( map_from_arrays ( collect_list ( v3742 ) , collect_list ( v3744 ) ) . alias ( v961 ) )
+L185 val v3750 = v12 . groupBy ( v3742 ) . agg ( Summarizer . mean ( col ( v3744 ) ) . alias ( v3740 ) )
+L190 v3750 . agg ( Summarizer . std ( col ( v3740 ) ) . alias ( v961 ) ) . withColumn ( v3741 , lit ( v961 ) ) . withColumnRenamed ( v961 , v3740 )
+L194 v3750 . agg ( Summarizer . max ( col ( v3740 ) ) . alias ( v3745 ) , Summarizer . min ( col ( v3740 ) ) . alias ( v3746 ) ) . withColumn ( v961 , v3749 ( col ( v3745 ) , col ( v3746 ) ) ) . select ( v961 ) . withColumn ( v3741 , lit ( v961 ) ) . withColumnRenamed ( v961 , v3740 )
+L207 def v154 ( v1407 : Dataset [ _ ] ) : DataFrame =
+L208 v155 ( { v159 ( v1407 . schema ) val v55 = v1407 . toDF val v3101 = v138 . m58 ( "n1297" , v55 ) val v3751 = v138 . m58 ( "n1298" , v55 ) val v3752 = v55 . withColumn ( v3101 , monotonically_increasing_id ( ) ) . withColumn ( v3751 , get ( v3753 ) . map ( v1084 ) . m74 ( lit ( v3754 ) ) ) val ( v3755 , v3756 ) = ( v3757 , v3758 ) val v3759 : Dataset [ Row ] = get ( v3760 ) . map ( v3752 . orderBy ( rand ( ) ) . m1324 ) . m74 ( v3752 ) . cache val v2053 = v3755 ++ v3756 val v3761 : Seq [ DataFrame ] = v2053 . map { case v165 : v3762 => ( v165 , v3763 ( v3752 , v165 ) ) case v165 : v3764 => ( v165 , v3765 ( v3752 , v165 ) ) } . map { case ( v165 , v172 ) => v3736 ( v3759 , v3101 , v3751 , v165 , v172 , v3766 , v3767 ) } v872 . m203 match { case ` v3768 ` => v3761 . m420 ( _ . join ( _ , Seq ( v3101 ) , "inner" ) ) . map ( v3759 . join ( _ , Seq ( v3101 ) , "inner" ) . drop ( v3101 ) ) . m40 case ` v3769 ` => v3761 . reduce ( _ v3770 _ ) case ` v3771 ` => v3761 . reduce ( _ v3052~2 _ ) . orderBy ( desc ( v3766 ) ) } } , v1407 . columns . m69 )
+L252 private def v3763 [ _ ] ( v55 : DataFrame , v3738 : v3762 ) : Array [ _ ] =
+L253 val v3772 = v138 . m58 ( "n1299" , v55 )
+L254 v55 . groupBy ( col ( v3738 . m41 ) ) . agg ( count ( "*" ) . as ( v3772 ) ) . orderBy ( col ( v3772 ) . desc ) . head ( v3738 . m1325 ) . map ( v1 => v1 . get ( 0 ) )
+L267 private def v3765 ( v55 : DataFrame , v3773 : v3764 ) : Array [ Double ] =
+L270 val v3774 = v55 . schema ( v3738 )
+L277 v3774 . m78 match
+L278 case _ @ ( ByteType | IntegerType | LongType | ShortType ) =>
+L291 v3774 . m78 match
+L292 case _ @ ( ByteType | IntegerType | LongType | ShortType ) =>
+L293 val Row ( v3775 : Long , v3776 : Long ) = v55 . agg ( min ( col ( v3738 ) ) . cast ( LongType ) , max ( col ( v3738 ) ) . cast ( LongType ) ) . head
+L307 val Row ( v3775 : Double , v3776 : Double ) = v55 . agg ( min ( col ( v3738 ) ) . cast ( DoubleType ) , max ( col ( v3738 ) ) . cast ( DoubleType ) ) . head
+L320 override def v156 ( v157 : ParamMap ) : Transformer = this . m1326 ( v157 )
+L322 override def v159 ( v47 : StructType ) : StructType =
+L325 val v3777 = Array ( StringType , BooleanType , ByteType , ShortType , IntegerType , LongType )
+L328 v47 ( v165 . m41 ) . m78 match
+L329 case StringType | BooleanType | ByteType | ShortType | IntegerType | LongType =>
+L336 val v3778 = Array ( ByteType , ShortType , IntegerType , LongType , FloatType , DoubleType , DecimalType )
+L339 v47 ( v165 . m41 ) . m78 match
+L340 case ByteType | ShortType | IntegerType | LongType | FloatType | DoubleType | _ : DecimalType =>
+L347 val v3779 = ( v3755 ++ v3756 ) . map ( _ . m153 )
+L348 if ( v3779 . isEmpty )
+L354 val v3780 = v3779 . groupBy ( v1158 ) . mapValues ( _ . m69 ) . filter ( _ . m5 > 1 ) . m149 . m238
+L355 if ( v3780 . m117 )
+L359 v739 ( v47 )
+L360 v47

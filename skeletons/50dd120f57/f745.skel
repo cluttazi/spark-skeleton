@@ -1,0 +1,66 @@
+language scala
+L8 import org.apache.spark.TaskContext
+L9 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L10 import org.apache.spark.sql.{DataFrame,Encoders,Row,SparkSession}
+L11 import org.apache.spark.sql.functions.{col,first,lit,udf,when}
+L23 private def v162 ( v564 : Boolean , v3221 : Boolean , v1657 : Boolean ) : DataFrame =
+L27 val v563 : Vector = if ( v564 ) Vectors . dense ( v172 ) . m1374 else Vectors . dense ( v172 )
+L28 v563
+L30 spark . range ( 0 , v7671 , 1 , v5757 ) . select ( col ( "n106" ) , ( col ( "n106" ) % INT ) . cast ( sql`DOUBLE` ) . as ( v3569 ) , ( lit ( v3221 ) && ( col ( "n106" ) % INT === 0 || col ( "n106" ) === v7919 ) ) . as ( v7895 ) , v2053 ( col ( "n106" ) ) . as ( v3278 ) )
+L58 private def v7920 ( v3146 : v7049 , v1464 : DataFrame , v255 : String , v7921 : Boolean ) : Unit =
+L62 val v213 = spark
+L65 val v12 = v1847 . m728 ( new v1848 [ v7618 ] { override def v638 ( ) : v7618 = { SparkSession . setActiveSession ( v213 ) v213 . sparkContext . setJobGroup ( v1701 , s2161[letters,space] , v1849 = true ) try v3146 . fit ( v1464 ) finally { v213 . sparkContext . m729 ( ) SparkSession . clearActiveSession ( ) } } } )
+L77 val v328 = v1803 [ v1852 ] ( v12 . get ( INT , v1439 . m461 ) ) . m724
+L78 assert ( v328 . m127 . contains ( v255 ) )
+L80 val v1702 = v213 . sparkContext . m747
+L81 assert ( v1702 . m643 ( v1701 ) . m59 . intersect ( v1702 . m2349 ( ) . m59 ) . isEmpty )
+L85 v213 . sparkContext . cancelJobGroup ( v1701 )
+L86 v12 . m734 ( true )
+L92 private def v7922 ( v3146 : v7049 , v1464 : DataFrame , v255 : String ) : Unit =
+L95 v7920 ( v3146 , v1464 , v255 , v7921 = false )
+L107 val v1464 = v162 ( v3866~2 == "n87" , v3221 , v1657 = true ) . cache ( )
+L110 assert ( v1464 . count ( ) == v7671 )
+L112 v7922 ( v3146 , v1464 , s2162[digits,letters,space] )
+L114 val v475 = v162 ( v3866~2 == "n87" , v3221 , v1657 = false ) . coalesce ( INT )
+L115 val v1686 = v3146 . m2327 ( INT ) . fit ( v475 )
+L116 val v6506 = v1686 . transform ( v475 ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L117 assert ( v6506 . m69 == v7671 )
+L118 assert ( v6506 . forall ( v25 => ! v25 . isNaN && ! v25 . m2001 ) )
+L121 v1464 . unpersist ( )
+L129 val v1464 = v162 ( v564 = false , v3221 = v3221 , v1657 = false ) . withColumn ( v3278 , when ( col ( "n106" ) =!= v7671 - 1 , col ( v3278 ) ) )
+L131 v7922 ( v3157 ( "n698" , v3221 ) , v1464 , s2133[letters,space] )
+L136 val v475 = v162 ( v564 = false , v3221 = false , v1657 = false ) . coalesce ( INT )
+L138 v3146 . fit ( v475 )
+L140 v563 : Vector => Vectors . dense ( v563 ( 0 ) , v563 ( 0 ) )
+L141 val v732 = v475 . withColumn ( v3278 , v7923 ( col ( v3278 ) ) )
+L142 v7920 ( v3146 , v732 , s2163[digits,letters,space] , v7921 = true )
+L143 assert ( v3146 . fit ( v475 ) . transform ( v475 ) . count ( ) == v7671 )
+L147 val v475 = Row ( Vectors . sparse ( INT , Array . empty [ Int ] , Array . empty [ Double ] ) )
+L149 val v200 = v201 ( v475 , Row ( Vectors . dense ( FLOAT ) ) ) . map {
+L153 val v3401 = v7486 . m2212 ( v200 , 0 , INT )
+L155 assert ( v3401 . m1221 ( ) v1891 v475 )
+L157 val v328 = v1803 [ v179 ] ( v3401 . m1221 ( ) )
+L158 assert ( v328 . m127 . contains ( s2163[digits,letters,space] ) )
+L176 val v5756 = spark . newSession ( )
+L177 v5756 . conf . set ( "spark.sql.adaptive.enabled" , v25 = true )
+L178 v5756 . conf . set ( "spark.sql.adaptive.coalescePartitions.enabled" , v25 = true )
+L179 v5756 . conf . set ( "spark.sql.adaptive.coalescePartitions.parallelismFirst" , v25 = false )
+L180 v5756 . conf . set ( "spark.sql.adaptive.advisoryPartitionSizeInBytes" , INT * INT )
+L181 v5756 . conf . set ( "spark.sql.adaptive.coalescePartitions.minPartitionSize" , 1 )
+L182 v5756 . conf . set ( "spark.sql.shuffle.partitions" , INT )
+L185 Vectors . dense ( Array . m1831 ( v4201 ) ( v173 => math . sin ( v513 . m744 * INT + v173 ) ) )
+L187 val v1464 = v5756 . range ( 0 , INT , 1 , INT ) . select ( ( col ( "n106" ) % INT ) . as ( "n48" ) , v2053 ( col ( "n106" ) ) . as ( v3278 ) ) . groupBy ( "n48" ) . agg ( first ( v3278 ) . as ( v3278 ) ) . withColumn ( v3569 , ( col ( "n48" ) % INT ) . cast ( sql`DOUBLE` ) )
+L192 val v7924 = v1464 . mapPartitions {
+L193 v200 . map ( v1 => ( TaskContext . getPartitionId ( ) , v1 ) )
+L194 ( Encoders . tuple ( Encoders . m2278 , Encoders . row ( v1464 . schema ) ) ) . collect ( )
+L195 val v15 = v7924 . groupBy ( _ . m4 ) . m71 . sortBy ( _ . m4 ) . map ( _ . m5 . m69 . m300 ) . m238
+L196 val v5759 = v1464 . select ( lit ( 0 ) ) . mapPartitions {
+L198 ( Encoders . m2279 ) . collect ( )
+L199 val v581 = v7486 . m2217 ( v1464 , v3278 , v4201 )
+L201 assert ( v5759 . m69 < v15 . m69 , s2164[letters,space] )
+L203 assert ( v581 . m829 ( v15 ) , s2165[letters,space] , s1562[letters,space] , s134[] )
+L205 assert ( v581 . m1231 == INT )
+L206 val v1686 = v3157 ( "n698" , v3221 = false ) . m2327 ( INT ) . fit ( v1464 )
+L207 val v6506 = v1686 . transform ( v1464 ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L208 assert ( v6506 . m69 == v581 . m1231 )
+L209 assert ( v6506 . forall ( v25 => ! v25 . isNaN && ! v25 . m2001 ) )

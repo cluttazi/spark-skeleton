@@ -1,0 +1,18 @@
+language scala
+L11 import org.apache.spark.ml.OTHER
+L12 import org.apache.spark.ml.util.Identifiable
+L13 import org.apache.spark.sql.Row
+L14 import org.apache.spark.sql.types.{DataType,StructType}
+L26 import org.apache.spark.sql.{DataFrame,Dataset}
+L38 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame = v810 ( )
+L40 protected def v112 : Row => Option [ v96 ] =
+L41 v1 : Row =>
+L42 if ( v62 ( v1 ) )
+L45 val v811 = v66 ( v1 , v812 ) . m235
+L46 val v813 = String . m350 ( v66 ( v1 , v814 ) )
+L47 val v815 = String . m350 ( v66 ( v1 , v816 ) )
+L49 val v817 = s8[] + v74 . m42 ( Map ( s77[letters] -> s122[digits] , s123[letters] -> v818 , "n146" -> v811 , "n147" -> v813 , "n148" -> v815 ) )
+L55 v819 . m54 ( new v115 ( v616 + v817 ) )
+L62 protected def v117 ( v47 : StructType ) : v118 =
+L63 new v119 ( ) . m56 ( v112 )
+L71 override protected def v120 : DataType = v820 . m132

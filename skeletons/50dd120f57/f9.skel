@@ -1,0 +1,16 @@
+language scala
+L7 import org.apache.spark.sql.{DataFrame,Row,functions=>OTHER}
+L8 import org.apache.spark.sql.types.{StringType,StructType}
+L60 def v187 ( v27 : v188 , v47 : StructType ) : Unit =
+L81 case ( v19 , _ ) => v161 . m52 ( v47 , v19 )
+L156 private def v189 ( v190 : Seq [ String ] , v1 : Row , v191 : String ) : Unit =
+L158 if ( ! v1 . isNullAt ( v173 ) ) v192 ( v8 , v1 . getString ( v173 ) , v191 )
+L162 def v193 ( v27 : v188 , v194 : DataFrame , v195 : Option [ String ] = None ) : Unit =
+L165 val v196 = Seq . m80 [ org . apache . spark . sql . Column ]
+L167 val v197 = v161 . m52 ( v194 . schema , v19 )
+L169 val v180 = v161 . m81 ( v197 )
+L170 v196 + = ( if ( v198 ) v165~2 . to_json ( v180 ) else v180 )
+L178 val v183 = v194 . schema ( v161 . m52 ( v194 . schema , v19 ) ) . m78
+L179 v199 ( v19 , v191 + "n14" , v198 = v183 != StringType )
+L189 v194 . select ( v196 . m82 ( ) : _ * ) . foreachPartition {
+L189 v200 : v201 [ Row ] =>

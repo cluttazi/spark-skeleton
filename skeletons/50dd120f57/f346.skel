@@ -1,0 +1,14 @@
+language scala
+L11 import org.apache.spark.ml.param.ParamMap
+L12 import org.apache.spark.ml.util.star
+L13 import org.apache.spark.ml.{OTHER,OTHER,Estimator,Model}
+L14 import org.apache.spark.sql.types.StructType
+L15 import org.apache.spark.sql.{DataFrame,Dataset}
+L19 class v4387 ( override val v125 : String , val v4388 : v4389 ) extends Estimator [ v4390 ] with v4391 with DefaultParamsWritable with v770 with v134
+L30 override def v777 ( v50 : Dataset [ _ ] ) : v4390 =
+L31 v778 ( { val v4392 = v3319 ( v4388 ) . fit ( v50 ) new v4390 ( v125 ) . m1429 ( v4392 ) . copy ( v4392 . extractParamMap ( ) ) } , v50 . columns . m69 )
+L39 override def v159 ( v47 : StructType ) : StructType = v4388 . transformSchema ( v47 )
+L43 class v4390 ( override val v125 : String ) extends Model [ v4390 ] with v4391 with v129 with v770 with v134
+L60 override def v154 ( v1464 : Dataset [ _ ] ) : DataFrame =
+L61 v155 [ DataFrame ] ( v4393 . setPredictionCol ( v4394 ) . transform ( v1464 ) , v1464 . columns . m69 )
+L67 override def v159 ( v47 : StructType ) : StructType = v4393 . setPredictionCol ( v4394 ) . transformSchema ( v47 )

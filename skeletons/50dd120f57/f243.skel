@@ -1,0 +1,11 @@
+language PY
+L5 import SparkContext
+L11 class u349():
+L12   def u3(v22, v374, v172, v3121, v3122, v3120):
+L20     if (v3120 is None):
+L21       v22.m1160 = SparkContext.m1034.m26.com.m28.m29.m30.m31.m1161.m1162.apply(v374, v172, v3121, v3122)
+L28     else:
+L28       v22.m1160 = v3120
+L51   def u264(v288):
+L52     v3120 = SparkContext.m1034.m26.com.m28.m29.m30.m31.m1161.m1162.load(v288)
+L55     return v3123(None, None, None, None, k31=v3120)

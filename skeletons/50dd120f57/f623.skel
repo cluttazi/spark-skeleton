@@ -1,0 +1,8 @@
+language PY
+L8 import SQLContext
+L12 spark = u224()
+L13 sc = SQLContext(spark.sparkContext)
+L16 class u532():
+L17   def u3(v22, v17, v1619):
+L26     v22.m2067 = spark.createDataFrame([("n901", s1860[letters,space])]).toDF("n1883", "n59").repartition(1)
+L38     v22.m2068 = spark.createDataFrame([("n901", [{"n163": "n434", "n58": s1861[letters,space,long]}, {"n163": "n316", "n58": s1862[letters,space]}])]).toDF("n1883", "n59").repartition(1)

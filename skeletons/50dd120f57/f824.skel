@@ -1,0 +1,23 @@
+language PY
+L4 import m1031
+L5 import SparkContext, SQLContext
+L6 import DataFrame
+L8 import m1062
+L9 import m2
+L12 def u784(v23, v1686, v8375):
+L13   v3252 = m1062.m1178("n274.n275.n276.n268.n2280.n497~2")
+L14   for (v81, v25) in COND:
+L16     v2915 = m2(sc, v25)
+L17     v3252.put([v1674.m1072(v2915)])
+L18   return v3252
+L21 class u786():
+L28   def u785(v22, v50, v8377):
+L29     sc = SparkContext.m1034
+L31     v8376 = comp(u784(sc, v22, v48) for v48 in v8377)
+L32     v8378 = v22.m6.m2473(u394~2.m38, v8376)
+L33     return comp(v22.m2475(v22.m2474(v48)) for v48 in v8378)
+L36 class u788():
+L52   def u787(v22):
+L53     v2883 = SparkContext.m1034
+L54     v2884 = SQLContext.getOrCreate(v2883)
+L55     return DataFrame(v22.m6.m2198(), v2884)

@@ -1,0 +1,14 @@
+language PY
+L9 import SparkSession
+L12 def u22():
+L13   spark = SparkSession.builder.getOrCreate()
+L14   v1843 = spark.sparkContext
+L15   v264 = v1843.getConf()
+L16   v15 = v264.get("spark.OTHER.OTHER")
+L17   v389 = v264.get("spark.OTHER.OTHER")
+L18   if (not v15 or not v389):
+L20   v1578 = {"n290": v1843.applicationId, "n33": spark.m151, "n2276": v8296.m2455(), "n2277": v8296.m1639(), "n2278": v8296.m2456()}
+L27   print((s2136[digits,letters] + v198.m16(v1578)), k318=True)
+L28   v7812 = v1843.m26.m27.m28.m29.m30.m31.m2457.m2458
+L29   v1578["n2165"] = v7812.verify(spark.m492, v15, v389)
+L30   print((s170[digits,letters] + v198.m16(v1578)), k318=True)

@@ -1,0 +1,51 @@
+language PY
+L3 v6540.m491.m2146(sc.getConf().get("spark.jars").split(","))
+L5 import pandas
+L7 import IntegerType, StringType, StructType, StructField
+L10 v8360 = StructType([StructField("n1355", IntegerType(), False), StructField("n182", StringType(), False)])
+L15 v6061 = spark.createDataFrame(pandas.read_csv(v8358, sep="\t", header=None), v8360)
+L16 v6061.show(INT)
+L18 import udf
+L19 import LongType, FloatType, DoubleType
+L20 def u561(v426): BODY 1 LINES
+L22 def u562(v426):
+L23   import numpy
+L26 v6892 = udf(u562, DoubleType())
+L27 v6893 = udf(u561, IntegerType())
+L31 v6895 = u357(k22="n182", k25=u562, k145=v6892)
+L32 v6896 = u357(k22="n182", k25=u561, k145=v6893)
+L33 import Pipeline
+L34 v1464 = Pipeline(stages=[v6895, v6896]).fit(v6061).transform(v6061).withColumn("n64", (v6061["n1355"] > INT)).drop("n1355")
+L37 import Tokenizer, m2091
+L38 import VectorAssembler
+L41 v5587 = Tokenizer(inputCol="n182", outputCol="n1960")
+L43 v6897 = m2091(k22="n1960", k25="n1961", k128=v3935)
+L46 v6898 = v5587.transform(v1464)
+L47 v5589 = v6897.transform(v6898)
+L51 v3279 = VectorAssembler(inputCols=v6899, outputCol="n703")
+L54 v6900 = v3279.transform(v5589)
+L58 v5081 = v6900.select("n64", "n703").withColumn("n64", v6900.m1210.cast(IntegerType()))
+L62 import BinaryClassificationEvaluator
+L63 import LogisticRegression
+L66 (v3361, v2109, v3221) = v5081.randomSplit([FLOAT, FLOAT, FLOAT], seed=INT)
+L70 v6901 = comp(LogisticRegression(regParam=v2888~2) for v2888~2 in v6902)
+L72 v3148 = BinaryClassificationEvaluator(rawPredictionCol="n1511", metricName="n1839")
+L74 v3178 = []
+L78 for u613 in v6901:
+L79   v1686 = u613.fit(v3361)
+L80   v603.append(v1686)
+L81   v5094 = v1686.transform(v2109)
+L82   v3178.append(v3148.evaluate(v5094))
+L83 v3265 = max(v3178)
+L84 u212~2 = v603[v3178.index(v3265)]
+L87 u212~2.write().overwrite().save("n2295.n2296")
+L89 v6903 = u212~2.transform(v3221)
+L90 print(v3148.evaluate(v6903))
+L94 (v3361, v2109, v3221) = v1464.randomSplit([FLOAT, FLOAT, FLOAT], seed=INT)
+L98 v6901 = comp(LogisticRegression(regParam=v2888~2) for v2888~2 in v6902)
+L100 v6904 = comp(v3349(k21=v6905, k176="n64", k128=INT).fit(v3361) for v6905 in v6901)
+L104 u212~2 = v3163(k198="n1838", k199=v6904).fit(v2109)
+L107 u212~2.write().overwrite().save("n2297.n2296")
+L109 u626 = u212~2.transform(v3221)
+L110 v3178 = v3172().transform(u626)
+L111 print((s1941[letters,space,edge,quote] + s1942[digits,letters,percent].format((v3178.first()["n1838"] * INT))))

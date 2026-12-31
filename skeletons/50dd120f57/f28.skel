@@ -1,0 +1,11 @@
+language scala
+L6 import org.apache.spark.sql.DataFrame
+L7 import org.apache.spark.sql.types.{DataType,StructField,StructType}
+L12 def v452 ( v198 : String ) : StructType
+L15 def v429 ( v183 : DataType ) : DataType
+L18 def v440 ( v183 : DataType ) : DataType
+L26 private [ v87 ] final case class v361 ( v362 : String , v363 : String , v364 : DataType , v365 : String , v366 : v710 )
+L45 def v629 : StructType = v711 . m312 . m306 ( v298 )
+L46 def v509 : StructType = v711 . m312 . m306 ( v396 )
+L47 def v399 ( v47 : StructType ) : StructType = StructType ( StructField ( v712 , v711 . m245 ) + : v47 . m72 . m71 )
+L52 private [ v87 ] final case class v414 ( v490 : Long , v200 : DataFrame , v406 : Long )

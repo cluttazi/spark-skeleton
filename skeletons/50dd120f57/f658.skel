@@ -1,0 +1,13 @@
+language PY
+L17 import udf, col, regexp_replace
+L18 import IntegerType
+L19 import MulticlassClassificationEvaluator
+L29 def u570(v39): BODY 2 LINES
+L34 v6956 = udf(u570, IntegerType())
+L36 v6681 = spark.read.format("binaryFile").option("n1974", s1965[letters]).load((v6957 + s1964[letters])).withColumn("n330", regexp_replace("n54", s1962[letters], s1963[letters])).withColumn("n64", v6956(col("n54"))).select("n330", "n64")
+L45 v6767(v6681.limit(INT))
+L46 v6682 = spark.read.format("binaryFile").option("n1974", s1965[letters]).load((v6957 + s1650[letters])).withColumn("n330", regexp_replace("n54", s1962[letters], s1963[letters])).withColumn("n64", v6956(col("n54"))).select("n330", "n64")
+L75 v6694 = v6695.fit(v6681)
+L76 v6528 = v6694.transform(v6682)
+L77 v3148 = MulticlassClassificationEvaluator(predictionCol="n1359", labelCol="n64", metricName="n1502")
+L80 print(s1961[letters,space], v3148.evaluate(v6528))

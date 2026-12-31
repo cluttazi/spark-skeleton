@@ -1,0 +1,6 @@
+language scala
+L9 import org.apache.spark.ml.param.{IntParam,Param}
+L10 import org.apache.spark.ml.{OTHER,Estimator,Model}
+L14 trait v4957 [ v4953 < : Model [ v4953 ] ] extends Estimator [ v4953 ] with v3993 with v4038 with v129 with v4954 with v770
+L37 def v2210 : Estimator [ _ < : Model [ _ ] ] = $ ( v1686 )
+L39 def v3888 ( v25 : Estimator [ _ < : Model [ _ ] ] ) : this . type = v788 ( v1686 , v25 )

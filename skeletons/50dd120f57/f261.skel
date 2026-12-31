@@ -1,0 +1,17 @@
+language scala
+L8 import org.apache.spark.ml.OTHER.OTHER
+L9 import org.apache.spark.ml.classification.{LogisticRegression,ProbabilisticClassifier}
+L10 import org.apache.spark.ml.param.OTHER.OTHER
+L11 import org.apache.spark.ml.param.{DoubleArrayParam,DoubleParam,Params}
+L12 import org.apache.spark.ml.regression.Regressor
+L13 import org.apache.spark.ml.{Estimator,Model}
+L20 def v3329 : Estimator [ _ < : Model [ _ ] ] = $ ( v3362 )
+L29 def v3410 ( v25 : Estimator [ _ < : Model [ _ ] ] ) : this . type =
+L35 def v3330 : Estimator [ _ < : Model [ _ ] ] = $ ( v3363 )
+L44 def v3411 ( v25 : Estimator [ _ < : Model [ _ ] ] ) : this . type =
+L71 case _ : ProbabilisticClassifier [ _ , _ , _ ] =>
+L73 case _ : Regressor [ _ , _ , _ ] =>
+L108 v229 ( v3362 -> new LogisticRegression ( ) , v3363 -> new LogisticRegression ( ) , v3412 -> Array ( FLOAT , FLOAT ) , v3413 -> FLOAT , v2967 -> 1 , v3414 -> INT )
+L117 private def v3415 ( v25 : Estimator [ _ < : Model [ _ ] ] ) : Unit =
+L119 case _ : Regressor [ _ , _ , _ ] =>
+L120 case _ : ProbabilisticClassifier [ _ , _ , _ ] =>

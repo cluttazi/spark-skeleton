@@ -1,0 +1,21 @@
+language scala
+L6 import org.apache.spark.ml.linalg.{DenseVector,SparseVector,Vector}
+L7 import org.apache.spark.sql.Row
+L8 import org.apache.spark.sql.types.StructType
+L18 def v8674 ( v47 : StructType , v8675 : Int , v3031 : Seq [ String ] ) : Array [ v8676 ] = v3031 . map ( v1084 => v8677 ( v47 , v8675 , v1084 ) ) . m238
+L23 def v8677 ( v47 : StructType , v8675 : Int , v1084 : String ) : v8676 = v8676 ( v8625 . m2537 ( v1084 , v8675 ) , v1084 . m2560 ( 0 ) , v47 . fieldIndex ( v1084 ) )
+L26 def v8678 ( v8476 : Seq [ v8676 ] , v1 : Row , v3342 : v8492 ) : Unit = for ( v8643 <- v8476 )
+L30 v8678 ( v1 . getAs [ Vector ] ( v8643 . m2561 ) , v8643 , v3342 )
+L32 private def v8678 ( v2053 : Vector , v8643 : v8676 , v3342 : v8492 ) : Unit = v2053 match
+L36 case v565 : DenseVector => v3342 . m2562 ( v8643 . m2563 , v8643 . m2537 , v565 . values )
+L38 case v564 : SparseVector => v3342 . m2564 ( v8643 . m2563 , v564 . m246 , v564 . values )
+L42 private def v8679 ( v1 : Row , v8680 : Array [ v8676 ] , v8578 : v8578~2 ) : v8492 =
+L49 v8678 ( v8680 , v1 , v8681 )
+L54 def v8682 [ v59 ] ( v1 : Row , v8569 : Array [ v8676 ] , v8572 : Array [ v8676 ] , v8578 : v8578~2 , v8683 : Array [ v8492 ] => v59 ) : v59 =
+L60 val v8681 = v8679 ( v1 , v8572 , v8578 )
+L63 val v8684 = v1 . getAs [ Seq [ Vector ] ] ( v8569 . head . m2561 )
+L68 val v8685 = v8569 . map ( v8676~2 => v1 . getAs [ Seq [ Vector ] ] ( v8676~2 . m2561 ) . m238 )
+L72 val v2809 = ( for ( v8686 <- v8684 . m246 ) yield { val v8687 = v8578 . m2565 ( ) for ( ( v1711 , v8688 ) <- v8569 . m77 ) v8678 ( v8685 ( v8688 ) ( v8686 ) , v1711 , v8687 ) v8687 } ) . m238
+L82 val v8689 = v8681 + : v2809
+L86 v8683 ( v8689 )
+L90 for ( v3342 <- v8689 )

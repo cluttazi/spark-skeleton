@@ -1,0 +1,13 @@
+language scala
+L10 import org.apache.spark.ml.linalg.Vectors
+L105 val v1464 = Seq . fill ( INT ) ( Seq ( ( FLOAT , Vectors . dense ( FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT ) ) ) ) . m354 . toDF ( "n64" , "n703" )
+L107 val v8285 = Seq ( s2316[digits,letters,space] ) . toDF ( "n38" )
+L109 val v1686 = new v7457 ( ) . fit ( v1464 . repartition ( INT ) )
+L110 v2477 . m948 ( v1686 . m2452 )
+L111 assert ( v1686 . m2198 . count ( ) == INT )
+L112 val v6506 = v1686 . transform ( v1464 ) . select ( "n1359" ) . as [ Double ] . collect ( )
+L113 assert ( v6506 . m69 == INT )
+L114 assert ( v6506 . forall ( java . m332 . Double . m626~2 ) )
+L115 assert ( v6506 . distinct . m69 == INT )
+L116 assert ( v1686 . m2453 . m117 )
+L118 assert ( new v8287 ( ) . transform ( v8285 . repartition ( 1 ) ) . collect ( ) . m69 == 1 )

@@ -1,0 +1,17 @@
+language scala
+L8 import org.apache.spark.SparkException
+L9 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L10 import org.apache.spark.sql.functions.{col,lit}
+L11 import org.apache.spark.sql.types.{FloatType,IntegerType}
+L18 val v55 = Seq ( ( Array ( 1 , INT , INT ) , Vectors . dense ( 1 , INT , INT ) , Map ( 0 -> 1 , 1 -> INT , INT -> INT ) ) ) toDF ( "n525" , "n526" , "n527" )
+L24 val v637~2 = v1770 . m692 ( IntegerType )
+L25 val v1771 ( v1772 ) = v55 . select ( v637~2 ( col ( "n525" ) , lit ( v1773 ) ) ) . as [ v1771 [ Vector ] ] . head
+L26 assert ( v1772 == Vectors . dense ( 1 , INT ) )
+L31 val v1771 ( v1774 ) = v55 . select ( v1775 ( col ( "n526" ) , lit ( v1773 ) ) ) . as [ v1771 [ Vector ] ] . head
+L32 assert ( v1774 == Vectors . dense ( 1 , INT ) )
+L35 val v1776 = v1770 . m693 ( FloatType )
+L36 val v1771 ( v1777 ) = v55 . select ( v1776 ( col ( "n527" ) , lit ( v1773 ) ) ) . as [ v1771 [ Vector ] ] . head
+L37 assert ( v1777 == Vectors . dense ( 1 , INT ) )
+L39 v1467 [ SparkException ] v1778 v1779
+L40 val v1780 = v1770 . m692 ( FloatType )
+L41 v55 . select ( v1780 ( col ( "n525" ) , lit ( v1773 ) ) ) . as [ v1771 [ Vector ] ] . head

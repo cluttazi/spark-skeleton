@@ -1,0 +1,21 @@
+language scala
+L9 import org.apache.spark.OTHER.OTHER
+L10 import org.apache.spark.ml.OTHER
+L11 import org.apache.spark.ml.linalg.OTHER.OTHER
+L12 import org.apache.spark.ml.linalg.Vector
+L13 import org.apache.spark.ml.param.OTHER.OTHER
+L14 import org.apache.spark.ml.util.Identifiable
+L15 import org.apache.spark.sql.DataFrame
+L16 import org.apache.spark.sql.functions.{col,explode}
+L17 import org.apache.spark.sql.types.star
+L32 override protected def v3801 ( v55 : DataFrame , v3101 : String , v3815 : String , v3277 : String , v3753 : String ) : DataFrame =
+L37 val v3907 = v138 . m58 ( "n1303" , v55 )
+L38 val v3908 = v138 . m58 ( "n619~2" , v55 )
+L40 val v3818 = v55 . select ( col ( v3101 ) , col ( v3753 ) , col ( v639 ) . alias ( v3907 ) )
+L41 val v3883 = this . m1351 . select ( col ( v639 ) . alias ( v3908 ) )
+L46 val v3894 = v203 . m83 ( { ( v2913 : Vector , v3883 : Vector ) => val v3911 = v3923 . m1353 ( v3813 , v2913 . m239 ) val v3795 = new v3887 ( v2913 , v3883 , v3911 , v3814 ) ( 1 v2022 v3911 ) v279 { _ => implicit val v3870 : v3870~2 = v3870~2 . m1348 v3795 . m1329 } } , v3799 ( v1049 ) )
+L60 val v3805 = v138 . m58 ( "n1300" , v55 )
+L62 v3818 . crossJoin ( v3883 ) . withColumn ( v3805 , explode ( v3894 ( col ( v3907 ) , col ( v3908 ) ) ) ) . select ( col ( v3101 ) , col ( v3805 ) . getField ( v3808 ) . alias ( v639 ) , col ( v3805 ) . getField ( v3816 ) . alias ( v3815 ) , col ( v3805 ) . getField ( v3817 ) . alias ( v3277 ) , col ( v3753 ) )
+L73 protected override def v739 ( v47 : StructType ) : Unit =
+L74 super . m809 ( v47 )
+L76 v231 ( v47 ( v639 ) . m78 == v1049 , s1353[letters,space] )

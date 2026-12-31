@@ -1,0 +1,33 @@
+language scala
+L10 import org.apache.spark.OTHER.OTHER
+L11 import org.apache.spark.ml.star
+L12 import org.apache.spark.ml.param.star
+L13 import org.apache.spark.ml.util.star
+L14 import org.apache.spark.sql.star
+L15 import org.apache.spark.sql.types.star
+L25 def v4032 ( v47 : StructType , v3153 : Array [ String ] , v4033 : Array [ String ] ) : StructType =
+L28 v3153 . zip ( v4033 ) . m393 ( v47 ) ( ( v4034 , v4035 ) => { if ( v4034 . fieldNames . contains ( v4035 . m5 ) ) { val v173 = v4034 . fieldIndex ( v4035 . m5 ) val v371 = v4034 . m72 v371 ( v173 ) = StructField ( v4035 . m4 , v4034 . m72 ( v4034 . fieldIndex ( v4035 . m4 ) ) . m78 ) StructType ( v371 ) } else { v4034 . add ( v4035 . m5 , v4034 . m72 ( v4034 . fieldIndex ( v4035 . m4 ) ) . m78 ) } } )
+L51 class v4036 ( override val v125 : String ) extends Estimator [ v4037 ] with v4038 with v4039 with v770 with DefaultParamsWritable with v134
+L78 override def v777 ( v50 : Dataset [ _ ] ) : v4037 =
+L79 v778 ( { val ( v4040 , v4041 ) = v4042 ( v50 , v3896 , v4043 , v4044 ) . m71 . m1370 new v4037 ( v125 ) . m1371 ( v4040 . m238 ) . m1372 ( v4041 . m238 ) . setInputCols ( v3896 ) . setOutputCols ( v4043 ) } , v50 . columns . m69 )
+L90 override def v156 ( v157 : ParamMap ) : Estimator [ v4037 ] = v158 ( v157 )
+L93 override def v159 ( v47 : StructType ) : StructType = v4036 . m1373 ( v47 , v3896 , v4043 )
+L97 private def v4045 ( v183 : DataType ) : Boolean = v183 . m228 [ NumericType ]
+L99 private def v4046 ( v50 : Dataset [ _ ] , v4047 : Array [ String ] ) : Unit =
+L100 if ( v4047 . exists ( v19 => ! v4045 ( v50 . schema ( v19 ) . m78 ) ) )
+L104 private def v4048 ( v1 : Row ) : Array [ Double ] =
+L105 ( 0 v859 v1 . m239 ) . map {
+L106 v1 . get ( v569 ) match
+L114 private def v4042 ( v50 : Dataset [ _ ] , v4047 : Array [ String ] , v4033 : Array [ String ] , v1614 : String ) : Map [ String , Any ] =
+L118 import org.apache.spark.sql.functions.star
+L119 val v196 = v4047 . map ( v1084 => v50 ( v1084 ) )
+L123 v4046 ( v50 , v4047 )
+L124 val v1 = v50 . select ( v196 . map ( v180 => avg ( v180 ) ) : _ * ) . collect ( ) ( 0 )
+L125 v4048 ( v1 )
+L128 v4046 ( v50 , v4047 )
+L129 val v1 = v50 . select ( v196 . map ( v180 => call_udf ( "n1320" , v180 , lit ( FLOAT ) ) ) : _ * ) . collect ( ) ( 0 )
+L133 v4048 ( v1 )
+L146 class v4037 ( val v125 : String ) extends Model [ v4037 ] with v129 with v770 with v4038 with v4039 with v134
+L170 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L171 v155 [ DataFrame ] ( { val v4049 = v50 . columns . map ( v19 => v50 ( v19 ) ) . m351 val v4050 = v3896 . zip ( v4043 ) . flatMap ( v4035 => if ( v4035 . m4 == v4035 . m5 ) { None } else { Some ( v50 ( v4035 . m4 ) . as ( v4035 . m5 ) ) } ) . m351 val v4051 = v50 . select ( v4049 : : : v4050 : _ * ) v4051 . na . fill ( v4052 . zip ( v4053 ) . m44 ) } , v50 . columns . m69 )
+L185 override def v159 ( v47 : StructType ) : StructType = v4036 . m1373 ( v47 , v3896 , v4043 )

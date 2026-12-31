@@ -1,0 +1,14 @@
+language scala
+L6 import org.apache.spark.sql.{DataFrame,Row,SparkSession}
+L7 import org.apache.spark.sql.types.StructType
+L14 def v1886 ( spark : SparkSession ) : Unit =
+L15 v231 ( ! spark . sparkContext . m315 , s452[letters,space] )
+L29 v673 ( v359 . m169 ( spark , v39 ) )
+L30 val v162 = spark . createDataFrame ( v343 . m330 ( Row ( "n361" ) ) , new StructType ( ) . add ( "n182" , "n85" ) )
+L34 v673 ( v27 . transform ( v162 ) )
+L35 v673 ( v27 . m248 ( spark ) )
+L36 v673 ( v188 . m88 ( spark , v39 ) )
+L37 v673 ( v188 . m89 ( spark , v39 ) )
+L38 v673 ( v188 . m91 ( spark , v39 , s453[letters] , v228 = true ) )
+L41 def v1887 ( v262 : v188 , v162 : DataFrame ) : Unit =
+L44 v222 . m735 ( v262 , v162 , v392 => if ( v392 == "n556" ) throw v1888 )

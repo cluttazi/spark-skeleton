@@ -1,0 +1,9 @@
+language scala
+L6 import org.apache.spark.ml.linalg.Vector
+L7 import org.apache.spark.ml.param.ParamMap
+L8 import org.apache.spark.ml.regression.{RegressionModel,Regressor}
+L9 import org.apache.spark.sql.Dataset
+L11 private [ v5573 ] class v5574 extends RegressionModel [ Vector , v5574 ]
+L12 override def v5487 ( v2053 : Vector ) : Double = FLOAT
+L19 private [ v5573 ] class v5575 extends Regressor [ Vector , v5575 , v5574 ] with v770
+L22 override protected def v3361 ( v50 : Dataset [ _ ] ) : v5574 = new v5574 ( )

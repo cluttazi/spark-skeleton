@@ -1,0 +1,38 @@
+language scala
+L9 import org.apache.spark.ml.evaluation.RegressionEvaluator
+L10 import org.apache.spark.ml.util.MLReadable
+L11 import org.apache.spark.sql.{Column,DataFrame}
+L32 def v7820 ( v288~2 : String , v5506 : String ) : DataFrame =
+L33 spark . read . option ( "header" , "true" ) . option ( "inferSchema" , "true" ) . option ( "n1508" , "false" ) . option ( "n414" , if ( v288~2 . m880 ( s1500[letters] ) ) "," else "\\t" ) . csv ( v5506 )
+L49 val v8768 = v7820 ( v288~2 , v5506 ) . repartition ( v6040 )
+L52 v8768 . select ( v7887 . m40 . split ( "," ) . map ( new Column ( _ ) ) : _ * )
+L54 v8768
+L65 val v6347 = v5080 . transform ( v50 )
+L66 val v1686 = v8433 . setLabelCol ( v3569 ) . setFeaturesCol ( v5908 ) . setPredictionCol ( v6444 ) . m2575 ( INT ) . m2193 ( s2411[letters,space,edge] ) . fit ( v6347 )
+L72 val v8769 = v1686 . transform ( v6347 ) . drop ( v5908 )
+L74 val v4497 = new RegressionEvaluator ( ) . setLabelCol ( v3569 ) . setPredictionCol ( v6444 ) . setMetricName ( "n1979~2" )
+L78 val v3260 = v4497 . evaluate ( v8769 )
+L79 v6498 ( s2412[letters] , v3260 , v6495 , v8000 = false )
+L92 val v3569 = "n2379"
+L95 val v8768 = v7820 ( v288~2 , v5506 ) . repartition ( v6040 )
+L98 v8768 . select ( v7887 . m40 . split ( "," ) . map ( new Column ( _ ) ) : _ * )
+L100 v8768
+L113 val v6347 = v8748 . transform ( v5080 . transform ( v50 ) ) . repartition ( 1 )
+L119 val v1686 = v8433 . setLabelCol ( v3569 ) . setFeaturesCol ( "n660~2" ) . m2517 ( Array ( "n712" ) ) . setPredictionCol ( v6444 ) . m2193 ( s2413[letters] ) . m2576 ( Array ( "n2380" ) ) . fit ( v6347 )
+L127 val v8769 = v1686 . transform ( v6347 ) . drop ( v5908 )
+L129 val v4497 = new RegressionEvaluator ( ) . setLabelCol ( v3569 ) . setPredictionCol ( v6444 ) . setMetricName ( "n1979~2" )
+L133 val v3260 = v4497 . evaluate ( v8769 )
+L135 assert ( v3260 < INT )
+L139 val v50 = spark . read . format ( "libsvm" ) . load ( v7486 . m2334 ( "n2381.n51.n1557.n2199.n2382" ) . m172 ) . coalesce ( 1 )
+L143 val v5474 = new v7457 ( ) . m2575 ( INT ) . m2193 ( s2123[digits,letters,space] ) . fit ( v50 )
+L148 val v6506 = v5474 . transform ( v50 )
+L155 val v4990 = v3178 . transform ( v6506 ) . head ( ) . getAs [ Double ] ( "n1978" )
+L157 assert ( v4990 < FLOAT )
+L167 override def v1649 : MLReadable [ _ ] = v7457
+L169 override def v2229 : MLReadable [ _ ] = v8666
+L174 val v3569 = "n2379"
+L177 val v8768 = v7820 ( v288~2 , v5506 ) . repartition ( v6040 )
+L180 v8768 . select ( v7887 . m40 . split ( "," ) . map ( new Column ( _ ) ) : _ * )
+L182 v8768
+L194 val v6347 = v5080 . transform ( v50 )
+L196 Seq ( new v2070 ( v8433 , v6347 ) )

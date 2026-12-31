@@ -1,0 +1,10 @@
+language PY
+L4 import Param, Params, TypeConverters
+L7 class u497(Params):
+L8   v6532 = Param(Params.m1082(), "n1860", s1838[letters,space], k152=TypeConverters.m172)
+L32 class u498(Params):
+L33   v6533 = Param(Params.m1082(), "n1861", s1839[letters,space], k152=TypeConverters.m172)
+L58 class u499(Params):
+L59   v6534 = Param(Params.m1082(), "n1862", s1840[letters,space], k152=TypeConverters.m172)
+L83 class u500(Params):
+L84   v6535 = Param(Params.m1082(), "n1863", s1841[letters,space], k152=TypeConverters.m172)

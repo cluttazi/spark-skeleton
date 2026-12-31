@@ -1,0 +1,32 @@
+language scala
+L9 import org.apache.spark.OTHER.OTHER
+L10 import org.apache.spark.ml.param.StringArrayParam
+L11 import org.apache.spark.ml.param.OTHER.OTHER
+L12 import org.apache.spark.ml.util.Identifiable
+L13 import org.apache.spark.ml.{OTHER,linalg}
+L14 import org.apache.spark.sql.functions.star
+L15 import org.apache.spark.sql.types.star
+L16 import org.apache.spark.sql.{DataFrame,Row}
+L43 override protected def v3801 ( v55 : DataFrame , v3101 : String , v3802 : String , v3803 : String , v3753 : String ) : DataFrame =
+L53 val v3830 = this . m1347 ( v55 . schema )
+L55 val v3894 = v203 . m83 ( { v1 : Row => implicit val v3870 : v3870~2 = v3870~2 . m1348 val v3795 = new v3877 ( v1 , v3874 ) v3795 . m1349 + : { ( 1 v2022 v3760 ) . map { _ => val ( v3786 : Row , v3738 : v3895 . m237 , v3794 : Double ) = v3795 . sample ( v3786 , v3738 , v3794 ) } } } , v3799 ( v3830 ) )
+L73 val v3805 = v138 . m58 ( "n1300" , v55 )
+L75 v55 . withColumn ( v3805 , explode ( v3894 ( struct ( v3896 . map ( v1084 ) : _ * ) ) ) ) . select ( col ( v3101 ) , col ( v3805 ) . getField ( v3806 ) . alias ( v3803 ) , col ( v3805 ) . getField ( v3807 ) . alias ( v3802 ) , col ( v3753 ) , expr ( sql`TEMPLATE . TEMPLATE . *` ) )
+L85 private def v3897 ( v298 : StructType ) =
+L88 v298 ( v1076 )
+L90 StructField ( v1076 , DoubleType )
+L93 StructType ( v371 )
+L96 private def v3898 ( v55 : DataFrame ) : Seq [ v3874~2 [ _ ] ] =
+L99 val v3899 = v138 . m58 ( "n642" , v55 )
+L103 val v3900 = v55 . groupBy ( v3738 ) . agg ( count ( "*" ) . cast ( DoubleType ) . alias ( v3899 ) ) . sort ( col ( v3899 ) . desc ) . head ( v3901 ) . map ( v1 => ( v1 . get ( 0 ) , v1 . getDouble ( 1 ) ) ) . m44
+L110 ( v3738 , v3902 ( v3900 ) )
+L113 val v3903 = v3756 . map ( v165 => stddev ( v165 ) . cast ( DoubleType ) . alias ( v165 ) )
+L115 val v3904 = if ( v3903 . m117 )
+L116 val v1 = v55 . agg ( v3903 . head , v3903 . m817 : _ * ) . head
+L120 val v3905 = v1 . getAs [ Double ] ( v3738 )
+L121 ( v3738 , v3875 ( v3905 ) )
+L127 val v857 = ( v3906 . m238 ++ : v3904 ) . m44
+L129 this . m1350 . map ( v857 )
+L132 override protected def v739 ( v47 : StructType ) : Unit =
+L133 super . m809 ( v47 )
+L137 v231 ( v47 ( v41 ) . m78 . m228 [ NumericType ] , s1347[letters,space] )

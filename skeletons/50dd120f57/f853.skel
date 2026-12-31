@@ -1,0 +1,15 @@
+language scala
+L8 import org.apache.spark.ml.param.star
+L9 import org.apache.spark.ml.regression.RegressionModel
+L10 import org.apache.spark.ml.util.star
+L11 import org.apache.spark.ml.{OTHER,OTHER,OTHER}
+L12 import org.apache.spark.sql.star
+L13 import org.apache.spark.sql.functions.col
+L14 import org.apache.spark.sql.types.DoubleType
+L19 class v7457 ( override val v125 : String ) extends v5142 [ Row , v7457 , v8666 ] with v8549 with v129 with v134
+L29 override def v3361 ( v50 : Dataset [ _ ] ) : v8666 =
+L30 v778 ( { val v1686 = new v8666 ( v125 ) . setFeaturesCol ( v4413 ) . m2517 ( v8478 ) . setPredictionCol ( v4394 ) v3341 ( v50 , v1686 ) } , v50 . columns . m69 )
+L45 class v8666 ( override val v125 : String ) extends RegressionModel [ Row , v8666 ] with v8473 with v129 with v770 with v134
+L55 protected override def v8667 ( v50 : Dataset [ _ ] ) : DataFrame =
+L56 v8475 ( v50 ) . withColumn ( $ ( v8558 ) , col ( v8479 ) . getField ( "n1359" ) . cast ( DoubleType ) ) . withColumn ( $ ( v3392 ) , col ( $ ( v8558 ) ) )
+L62 override def v5487 ( v2053 : Row ) : Double =

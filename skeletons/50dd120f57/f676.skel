@@ -1,0 +1,25 @@
+language PY
+L5 v1954 = spark.read.m1154().load(v7246).cache()
+L6 v1954.printSchema()
+L7 print(v1954.count())
+L15 v1464 = v1954.take(INT)
+L16 v7247 = v1464[INT][0]
+L18 print(s2081[letters,space].format(type(v7247), len(v7247)))
+L19 print(s2082[letters,space].format(v7247.m2158))
+L20 print(s2083[letters,space].format(v7247.m2159, v7247.m2160, v7247.m2161))
+L22 v4951 = v7248(v7247)
+L23 print(v1954.count())
+L24 v3137.m1169(v1831~2.m2162(v4951, "n2068"))
+L34 v1941 = v6450.transform(v1954).select("n2069")
+L36 v7247 = v1941.take(INT)[INT][0]
+L37 v3137.m1169(v1831~2.m2162(v7248(v7247), "n2068"))
+L38 import udf
+L42 def u585(v1): BODY 3 LINES
+L48 v7249 = udf(u585, v2403~2)
+L50 v7250 = v1941.withColumn("n2070", v7249(v1941["n2069"])).select("n2070")
+L52 v7247 = v7250.take(INT)[INT][0]
+L53 v3137.m1169(v1831~2.m2162(v7248(v7247), "n2068"))
+L58 v4212 = v7251.transform(v7250).select("n2071")
+L60 v563 = v4212.take(1)[0][0]
+L61 print(type(v563))
+L62 len(v563.toArray())

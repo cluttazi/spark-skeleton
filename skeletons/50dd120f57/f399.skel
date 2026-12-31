@@ -1,0 +1,12 @@
+language scala
+L9 import org.apache.spark.ml.param.{BooleanParam,Param,ParamMap,ParamValidators}
+L10 import org.apache.spark.ml.util.Identifiable
+L11 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L12 import org.apache.spark.sql.functions.udf
+L13 import org.apache.spark.sql.types.{StringType,StructField,StructType}
+L14 import org.apache.spark.sql.{DataFrame,Dataset}
+L22 class v4943 ( val v125 : String ) extends Transformer with v769 with v127 with v770 with v129 with v134
+L48 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L49 v155 [ DataFrame ] ( { val v460 = v50 . columns . indexOf ( v639 ) v231 ( v460 != - 1 , s1441[letters,space] ) val v4944 = ( v25 : String ) => if ( v25 == null ) null else v4945 . m388 ( v25 , v4945 . m1547 . m350 ( v4946 ) ) val v165 = if ( v4947 ) ( v25 : String ) => Option ( v25 ) . map ( v426 => v4944 ( v426 . m203 ) ) . m75 else v4944 val v4922 = udf ( v165 ) v50 . withColumn ( v146 , v4922 ( v50 ( v639 ) ) . as ( v146 ) ) } , v50 . columns . m69 )
+L69 def v159 ( v47 : StructType ) : StructType =
+L70 v47 . add ( StructField ( v146 , StringType ) )

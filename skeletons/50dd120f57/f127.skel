@@ -1,0 +1,35 @@
+language scala
+L8 import org.apache.spark.sql.{DataFrame,Dataset,Encoders}
+L49 val spark = v2054 . spark
+L65 v222 . m735 ( v262 , Seq ( "n643" , "n643" , "n661" ) . toDF ( "n182" ) , v392 )
+L67 v222 . m735 ( v262 , Seq ( "n643" , "n643" ) . toDF ( "n182" ) , v392 )
+L70 v222 . m780 ( v262 , spark , v392 )
+L73 spark . stop ( )
+L78 spark . stop ( )
+L88 override private [ v160 ] def v330 ( v50 : Dataset [ _ ] , v284 : Seq [ String ] , v331 : v332 ) : DataFrame =
+L89 val v12 = super . m106 ( v50 , v284 , v331 )
+L91 if ( ! v2055 ) v12 else v12 . map {
+L95 ( Encoders . row ( v12 . schema ) )
+L196 val v1699 = v222 . m89 ( spark , v657 . m814 )
+L197 v222 . m91 ( spark , v657 . m814 , v1699 . m738 . m40 , v228 = true )
+L300 val v213 = spark
+L307 v222 . m735 ( v27 , Seq ( "n443" , "n445" , "n446" ) . toDF ( "n182" ) , v392 => if ( v392 == "n556" ) throw new v1855 ( s638[letters,space] ) )
+L310 val v1900 = v188 . m89 ( v213 , v657 . m814 )
+L311 assert ( v1900 . m736 == INT && v1900 . m737 == 1 && v1900 . m738 . m47 )
+L321 val v2056 = v1968 . m728 ( new v1848 [ Unit ] { override def v638 ( ) : Unit = { v2057 . set ( v1575~2 . m485 ( ) ) try { v188 . m91 ( v213 , v657 . m814 , v1900 . m738 . m40 , v228 = true ) } catch { case v253 : v1856 => v328 . set ( v253 ) } finally v1850 . set ( v1575~2 . m485 ( ) . m374 ) } } )
+L342 v2056 . get ( INT , v1439 . m461 )
+L348 assert ( v188 . m89 ( v213 , v657 . m814 ) == v1900 )
+L352 v188 . m91 ( v213 , v657 . m814 , v1900 . m738 . m40 , v228 = true )
+L353 assert ( v27 . m248 ( v213 ) . count ( ) == INT && v1573 . m722 . get ( ) == INT )
+L354 val v736 = v188 . m89 ( v213 , v657 . m814 )
+L355 assert ( v736 . m739 && v736 . m738 . isEmpty )
+L379 v222 . m88 ( spark , v657 . m814 )
+L399 val v1699 = v222 . m89 ( spark , v657 . m814 )
+L400 assert ( v1699 . m736 == INT && v1699 . m163 != "n40" )
+L402 assert ( v222 . m88 ( spark , v657 . m814 ) . count ( ) == INT )
+L407 assert ( v222 . m88 ( spark , v657 . m814 ) . count ( ) == v745 )
+L424 assert ( v222 . m89 ( spark , v657 . m814 ) . m736 == 0 )
+L429 val v256 = v188 . m89 ( spark , v657 . m814 )
+L430 assert ( v256 . m741 && v256 . m736 == INT && v256 . m738 . isEmpty )
+L461 val v256 = v222 . m89 ( spark , v657 . m814 )
+L462 assert ( v256 . m741 && v256 . m738 . isEmpty )

@@ -1,0 +1,7 @@
+language scala
+L6 import org.apache.spark.sql.SparkSession
+L24 Option ( org . apache . spark . m1430 ) . filter ( _ . m117 )
+L46 val spark = SparkSession . getActiveSession
+L47 if ( spark . m47 )
+L48 val v4396 = spark . m40 . conf . get ( "spark.cluster.type" )
+L49 if ( v4396 == "n267" ) v4397 else v4398

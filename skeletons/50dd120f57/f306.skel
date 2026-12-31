@@ -1,0 +1,34 @@
+language scala
+L11 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L12 import org.apache.spark.sql.Row
+L35 private [ v3831 ] trait v3869 extends v3795~2 [ v3789 , Vector ]
+L38 override def v3863 ( v2913 : v3789 , v1699 : Vector ) : v3789 =
+L48 ( implicit val v3870 : v3870~2 ) extends v3871 [ v3789 ] with v3869
+L64 private [ v3831 ] trait v3872 extends v3795~2 [ Seq [ String ] , Vector ]
+L65 def v3863 ( v2913 : Seq [ String ] , v1699 : Vector ) : Seq [ String ] =
+L74 ( implicit val v3870 : v3870~2 ) extends v3871 [ Seq [ String ] ] with v3872
+L89 private [ v3831 ] class v3873 ( val v2913 : Vector , val v3874 : Seq [ v3875 ] )
+L90 ( implicit val v3870 : v3870~2 ) extends v3861 [ Vector ]
+L93 override def v3834 : Vector =
+L99 Vectors . dense ( v3876 . m238 )
+L102 override def v3863 ( v2913 : Vector , v1699 : Vector ) : Vector =
+L108 Vectors . dense ( v172 . m238 )
+L111 override def v3864 ( v1699 : Vector ) : Double =
+L127 private [ v3831 ] class v3877 ( val v2913 : Row , val v3874 : Seq [ v3874~2 [ _ ] ] )
+L128 ( implicit val v3870 : v3870~2 ) extends v3861 [ Row ]
+L131 override def v3786 : ( Row , Vector , Double ) =
+L142 ( v3862 , Vectors . dense ( v3878 . m238 ) , v3794 )
+L149 def v3879 : ( Row , Vector , Double ) =
+L159 ( Row . fromSeq ( v3880 ) , Vectors . dense ( v3881 . m238 ) , 0 )
+L162 override def v3834 : Vector =
+L171 Vectors . dense ( v3876 . m238 )
+L174 override def v3863 ( v2913 : Row , v1699 : Vector ) : Row =
+L180 Row . fromSeq ( v172 )
+L183 override def v3864 ( v1699 : Vector ) : Double =
+L202 private [ v3831 ] class v3882 ( val v2913 : Row , val v3883 : Row , val v3760 : Int , val v3811 : Double ) extends v3832 [ Row ] with v3884
+L208 override protected def v3885 : Int = v3883 . m239
+L210 override def v3863 ( v2913 : Row , v1699 : Vector ) : Row =
+L212 val v3886 = Row . fromSeq ( ( 0 v859 v3885 ) . map { v569 => val v1 = if ( v1699 ( v569 ) == FLOAT ) v2913 else v3883 v1 . get ( v569 ) } )
+L220 v3886
+L224 private [ v3831 ] class v3887 ( val v2913 : Vector , val v3883 : Vector , val v3760 : Int , val v3811 : Double ) extends v3832 [ Vector ] with v3884
+L232 override def v3863 ( v2913 : Vector , v1699 : Vector ) : Vector =

@@ -1,0 +1,32 @@
+language scala
+L10 import org.apache.spark.ml.linalg.{DenseVector,Vector}
+L11 import org.apache.spark.ml.{Estimator,Model}
+L12 import org.apache.spark.sql.functions.star
+L13 import org.apache.spark.sql.{DataFrame,Row}
+L23 def v7820 ( v5506 : String ) : DataFrame =
+L24 spark . read . option ( "header" , "true" ) . option ( "inferSchema" , "true" ) . option ( "n1508" , "false" ) . option ( "n414" , if ( v5506 . m880 ( s1500[letters] ) ) "," else "\\t" ) . csv ( v5506 )
+L31 def v7814 ( v19 : String , v7885 : String ) : DataFrame =
+L32 val v55 = v7820 ( v7486 . m2328 ( v19 ) . m172 ) . repartition ( v6040 ) . withColumnRenamed ( v7885 , v3569 )
+L34 v7824 . m2329 ( v55 , v3569 , v3278 ) . transform ( v55 )
+L37 def v7886 ( v19 : String , v7885 : String , v7887 : Option [ Seq [ String ] ] = None ) : DataFrame =
+L40 lazy val v55 = v7820 ( v7486 . m2334 ( v19 ) . m172 ) . repartition ( v6040 ) . withColumnRenamed ( v7885 , v3569 )
+L44 v55 . select ( v7887 . m40 . map ( v1084 ) : _ * )
+L46 v55
+L48 v7824 . m2329 ( v3372 , v3569 , v3278 ) . transform ( v55 )
+L51 def v7817 ( v19 : String , v7885 : String ) : DataFrame =
+L52 val v55 = v7820 ( v7486 . m2335 ( v19 ) . m172 ) . repartition ( v6040 ) . withColumnRenamed ( v7885 , v3569 )
+L54 val v7888 = v7824 . m2329 ( v55 , v3569 , v3278 ) . transform ( v55 )
+L55 val v3489~2 = new v4073 ( ) . setInputCol ( v3569 ) . setOutputCol ( v3569 ) . fit ( v7888 ) . transform ( v7888 )
+L57 v3489~2
+L60 def v7838 ( v2677 : DataFrame , v1686 : v6960 ) : Unit =
+L61 v2677 . select ( v1686 . m1225 , v1686 . m1244 ) . collect ( ) . foreach ( v1 => { val v537 = v1 . getAs [ DenseVector ] ( 1 ) . values assert ( ( v537 . m1231 - FLOAT ) . m1837 < FLOAT ) assert ( v537 . forall ( v533 => v533 >= 0 && v533 <= 1 ) ) } )
+L70 def v7844 ( v1686 : Estimator [ _ < : Model [ _ ] ] , v55 : DataFrame ) : Unit =
+L71 assert ( v1686 . fit ( v55 ) . transform ( v55 ) . collect ( ) . m69 > 0 )
+L74 def v7839 ( v3216 : Model [ _ ] with v7582 , v55 : DataFrame ) : Unit =
+L77 val v7889 = v55 . select ( v3278 ) . first ( ) . getAs [ Vector ] ( v3278 ) . m239
+L81 def v7890 ( v3216 : Model [ _ ] with v7582 , v2053 : Vector , v55 : DataFrame ) : Unit =
+L83 val v7889 = v55 . select ( v3278 ) . first ( ) . getAs [ Vector ] ( v3278 ) . m239
+L87 def v7891 ( v7892 : DataFrame , v7893 : Int ) : Unit =
+L88 val v7602 : Array [ Double ] = v7892 . select ( v7847 ) . rdd . map {
+L89 case Row ( v71 : Vector ) => v71
+L92 assert ( v7602 . m69 == v7893 )

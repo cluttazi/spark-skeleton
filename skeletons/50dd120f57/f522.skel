@@ -1,0 +1,29 @@
+language scala
+L9 import org.apache.spark.ml.util.MLReadable
+L10 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L11 import org.apache.spark.sql.types.{DoubleType,StructType}
+L12 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L29 lazy val v55 : DataFrame = ( 1 v2022 INT ) . toDF ( "n90" )
+L33 override def v2069 ( ) : Seq [ v2070 [ v4384 ] ] = Seq ( new v2070 ( new v4384 ( ) , v55 ) )
+L36 override def v1649 : MLReadable [ _ ] = v4384
+L38 def v5977 ( v55 : DataFrame ) : List [ Int ] =
+L39 v55 . rdd . mapPartitions ( v1391 => v201 ( v1391 . m69 ) ) . collect ( ) . m351
+L47 def v2248 ( v55 : DataFrame ) : v2738 =
+L48 val v5978 = v5977 ( v55 )
+L49 val v1371 = new v4384 ( ) . transform ( v55 )
+L50 val v5979 = v5977 ( v1371 )
+L51 assert ( v5978 . m1231 === v5979 . m1231 )
+L52 assert ( v5979 . m1508 >= v5978 . m1508 )
+L53 assert ( v5978 . m69 === v5979 . m69 )
+L57 v2248 ( v55 )
+L61 v2248 ( v55 . repartition ( INT ) )
+L65 val v5980 = ( 1 v2022 INT ) . toDF ( "n90" ) . cache ( )
+L66 v2665 ( v5980 . count ( ) )
+L68 def v5981 : Dataset [ Row ] = v5980 . map {
+L68 ( ExpressionEncoder ( new StructType ( ) . add ( "n90" , DoubleType ) ) )
+L71 val v4933 = v4079 ( INT ) ( v5981 . foreach ( _ => ( ) ) ) . m5
+L73 val v5735 = v4079 ( INT ) ( new v4384 ( ) . transform ( v5981 ) . foreach ( _ => ( ) ) ) . m5
+L76 v2665 ( v5735 . m744 / v4933 . m744 )
+L77 assert ( v5735 . m744 / v4933 . m744 < FLOAT )
+L81 v2248 ( v55 . repartition ( INT ) )
+L85 v2248 ( v55 . repartition ( 1 ) )

@@ -1,0 +1,17 @@
+language scala
+L14 import org.apache.spark.ml.linalg.Vectors
+L15 import org.apache.spark.sql.Row
+L16 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L17 import org.apache.spark.sql.types.star
+L76 val v3795 = new v3873 ( Vectors . dense ( FLOAT , FLOAT ) , v3874 )
+L78 _ => v3795 . m1329
+L99 val v1 = new GenericRowWithSchema ( Array [ Any ] ( FLOAT , 1 ) , StructType ( Array ( StructField ( "n1618" , DoubleType ) , StructField ( "n1619" , IntegerType ) ) ) )
+L104 val v3795 = new v3877 ( v1 , v3874 )
+L108 val ( v774 , v426 , v451 ) = v3795 . m1329
+L109 ( v3688 ( v774 . getAs [ Double ] ( 0 ) , v774 . getAs [ Double ] ( 1 ) ) , v426 . m1322 , v451 )
+L186 val v5781 = Row . fromSeq ( Seq ( 1 , INT , s328[digits] ) )
+L188 val v2913 = Row . fromSeq ( Seq ( INT , INT , s1478[digits] ) )
+L190 val v3795 = new v3882 ( v2913 , v5781 , v3760 , FLOAT )
+L194 val ( v774 , _ , _ ) = v3795 . m1329
+L195 ( v774 . getAs [ Double ] ( 0 ) , v774 . getAs [ Long ] ( 1 ) , v774 . getAs [ String ] ( INT ) )
+L211 v3795 . m1329

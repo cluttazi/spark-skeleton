@@ -1,0 +1,22 @@
+language scala
+L9 import org.apache.spark.ml.Transformer
+L10 import org.apache.spark.ml.param.star
+L11 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L12 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L13 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L14 import org.apache.spark.sql.types.star
+L15 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L19 trait v4838 extends Transformer with DefaultParamsWritable with v770 with v134
+L29 override def v159 ( v47 : StructType ) : StructType =
+L30 StructType ( v47 . map ( v165 => StructField ( v165 . m41 , ArrayType ( v165 . m78 ) ) ) )
+L33 def v4839 ( v1391 : v201 [ Row ] ) : v201 [ List [ Row ] ]
+L35 def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L36 v155 [ DataFrame ] ( { val v396 = v159 ( v50 . schema ) implicit val v3910 : ExpressionEncoder [ Row ] = ExpressionEncoder ( v396 ) v50 . toDF ( ) . mapPartitions { v1391 => if ( v1391 . isEmpty ) { v1391 } else { v4839 ( v1391 ) . map { v4840 => new GenericRowWithSchema ( v3532 ( v4840 . map ( v774 => v774 . m71 ) ) . m238 , v396 ) } } } } , v50 . columns . m69 )
+L72 override def v4839 ( v1391 : v201 [ Row ] ) : v4841 [ Row ] = new v4841 ( v1391 , v4842 )
+L105 override def v4839 ( v1391 : v201 [ Row ] ) : v4843 [ Row ] = new v4843 ( v1391 , v4844 , v4842 )
+L179 override def v4839 ( v1391 : v201 [ Row ] ) : v201 [ List [ Row ] ] = if ( v4845 )
+L189 class v1798 ( val v125 : String ) extends Transformer with v770 with DefaultParamsWritable with v134
+L215 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L216 v155 [ DataFrame ] ( { val v396 = v159 ( v50 . schema ) implicit val v3910 : ExpressionEncoder [ Row ] = ExpressionEncoder ( v396 ) v50 . toDF ( ) . mapPartitions ( v1391 => v1391 . flatMap { v4846 => val v1481 : Seq [ Seq [ Any ] ] = v3532 ( ( 0 v859 v4846 . m69 ) . map ( v569 => { if ( v4846 . isNullAt ( v569 ) ) { null } else { val v25 = v4846 . get ( v569 ) v25 match { case _ : v4088 . m1531 [ _ ] => v4846 . getSeq ( v569 ) case _ => v25 } } } ) ) v1481 . map { v172 => new GenericRowWithSchema ( v172 . m238 , v396 ) } } ) } , v50 . columns . m69 )
+L245 override def v159 ( v47 : StructType ) : StructType =
+L246 StructType ( v47 . map ( v165 => { v165 . m78 match { case _ : ArrayType => StructField ( v165 . m41 , v165 . m78 . m79 [ ArrayType ] . m111 ) case _ => StructField ( v165 . m41 , v165 . m78 ) } } ) )

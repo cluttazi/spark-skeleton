@@ -1,0 +1,26 @@
+language scala
+L13 import org.apache.spark.SparkException
+L14 import org.apache.spark.OTHER.OTHER
+L15 import org.apache.spark.ml.star
+L16 import org.apache.spark.ml.classification.ClassificationModel
+L17 import org.apache.spark.ml.param.star
+L18 import org.apache.spark.ml.regression.RegressionModel
+L19 import org.apache.spark.ml.util.star
+L20 import org.apache.spark.mllib.util.OTHER
+L21 import org.apache.spark.sql.star
+L22 import org.apache.spark.sql.types.StructType
+L38 class v3228 ( override val v125 : String ) extends Estimator [ v3229 ] with v770 with v129 with v3233 with v134
+L51 def v3166 : Array [ Estimator [ _ ] ] = $ ( v603 )
+L54 def v3167 ( v25 : Array [ Estimator [ _ ] ] ) : this . type = v788 ( v603 , v25 )
+L56 def v3167 ( v25 : java . m204 . m1051 [ Estimator [ _ ] ] ) : this . type = v788 ( v603 , v25 . m445 . m238 )
+L138 throw new SparkException ( s1296[letters,space,edge] , v59~2 )
+L149 override def v777 ( v50 : Dataset [ _ ] ) : v3229 =
+L150 if ( v3166 . exists ( _ . m228 [ v3217~2 [ _ , _ , _ ] ] ) )
+L151 v778 ( { v3234 . m1218 ( this , v50 ) } , v50 . columns . m69 )
+L152 else v778 ( { val v1061 = v50 . sparkSession val v3235 = v3236 . m1219 ( v50 . toDF . rdd , v3237 , v3238 ) val v3239 = v3240 . m1220 val v47 = v50 . schema val v3241 = v3242 val ( v3243 , v3175 ) : ( String , v3244 [ Double ] ) = v3176 . m1199 ( v3166 . head , v3171 ) val v3245 = v3246 [ ParamMap ] ( ) for ( _ <- 0 v859 v3247 ) { v3245 + = v3239 . m1221 ( ) } val v3248 = v3166 . m69 val v3178 = v3235 . m77 . map { case ( ( v3220 , v3221 ) , _ ) => val v3249 = v1061 . createDataFrame ( v3220 , v47 ) . cache ( ) val v3250 = v1061 . createDataFrame ( v3221 , v47 ) . cache ( ) val v941 = v3246 [ ParamMap ] ( ) for ( v1184 <- 0 v859 v3247 ) { val v708 = v3245 ( v1184 ) v941 + = v708 } val v3251 = v941 . m77 . map { case ( v3252 , v3253 ) => v3254 [ Double ] { val v1686 = v3166 ( v3253 % v3248 ) . fit ( v3249 , v3252 ) . m79 [ Model [ _ ] ] val v3192 = v1686 . transform ( v3250 , v3252 ) val v3148 = new v3172 ( ) v3148 . set ( v3148 . m1198 , v3171 ) v1686 match { case _ : v3255 => v3256 ( s1297[letters,space] ) case _ : v3257 => v3256 ( s1298[letters,space] ) case v3258 : ClassificationModel [ _ , _ ] => v3256 ( s1299[letters,space] ) v3148 . setLabelCol ( v3258 . m1222 ) . m1223 ( v3258 . m1211 ) . m1224 ( v3258 . m1225 ) if ( v3171 == v3169 . m1202 ) v3148 . m1226 ( v3169 . m1227 ) case v3259 : RegressionModel [ _ , _ ] => v3256 ( s1300[letters,space] ) v3148 . setLabelCol ( v3259 . m1222 ) . m1223 ( v3259 . m1211 ) if ( v3171 == v3169 . m1202 ) v3148 . m1226 ( v3169 . m1228 ) } val v3178 = v3148 . transform ( v3192 ) val v3260 = v3178 . select ( v3243 ) . first ( ) ( 0 ) . m172 . m744 v3256 ( s1301[letters,space] ) v3260 } ( v3241 ) } val v3261 = v3251 . m238 . map ( v3262 ( _ , v3263 . m1229 ) ) v3249 . unpersist ( ) v3250 . unpersist ( ) v3261 } . m1230 . map ( _ . m1231 / $ ( v3264 ) ) val ( v3265 , v3180 ) = v3178 . m77 . m481 ( _ . m4 ) ( v3175 ) val v3164~2 = v3166 ( v3180 % v3248 ) . fit ( v50 , v3245 ( v3180 ) ) . m79 [ Model [ _ ] ] new v3229 ( v125 ) . m1203 ( v3164~2 ) . m1217 ( v3265 ) } , v50 . columns . m69 )
+L224 override def v156 ( v157 : ParamMap ) : Estimator [ v3229 ] = v158 ( v157 )
+L227 override def v159 ( v47 : StructType ) : StructType = v3166 ( 0 ) . transformSchema ( v47 )
+L233 class v3229 ( val v125 : String ) extends Model [ v3229 ] with v129 with v770 with v3190 with v134
+L250 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L251 v155 [ DataFrame ] ( v3188 . transform ( v50 ) , v50 . columns . m69 )
+L256 override def v159 ( v47 : StructType ) : StructType = v3188 . transformSchema ( v47 )

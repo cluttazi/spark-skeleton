@@ -1,0 +1,21 @@
+language scala
+L7 import org.apache.spark.ml.feature.{NGram,Tokenizer}
+L8 import org.apache.spark.sql.DataFrame
+L12 def v5602 ( v2170 : DataFrame , v42 : String = "n1564" ) : Array [ List [ Any ] ] =
+L13 v2170 . select ( v2170 ( v42 ) ) . collect ( ) . map ( _ . getAs [ Seq [ Any ] ] ( 0 ) . m351 )
+L18 val v5576 = spark . createDataFrame ( Seq ( ( 0 , Array ( "n1549" , "n1262~2" , "n1550" , "n1551" , "n1552" ) ) , ( 1 , Array ( "n1262~2" ) ) , ( INT , Array ( "n1553" , "n1554" ) ) , ( INT , Array ( "n1555" , "n1556" , "n1557" ) ) ) ) . toDF ( "n64" , "n1558" )
+L24 val v5603 = new NGram ( ) . setN ( INT ) . setInputCol ( "n1558" ) . setOutputCol ( "n1564" ) . transform ( v5576 )
+L27 val v5604 = v5602 ( v5603 )
+L28 assert ( v5604 ( 0 ) === Array ( s1534[letters,space] , s1535[letters,space] , s1536[letters,space] ) )
+L29 assert ( v5604 ( 1 ) === Array ( ) )
+L30 assert ( v5604 ( INT ) === Array ( ) )
+L31 assert ( v5604 ( INT ) === Array ( s1537[letters,space] ) )
+L37 val v5576 = spark . createDataFrame ( Seq ( ( 0 , v5580 ) ) ) . toDF ( "n64" , "n1558" )
+L39 v5602 ( new NGram ( ) . setN ( v1184 ) . setInputCol ( "n1558" ) . setOutputCol ( "n1564" ) . transform ( v5576 ) )
+L50 val v5576 = spark . createDataFrame ( Seq ( ( 0 , s1530[letters,space] ) , ( 1 , "" ) ) ) . toDF ( "n64" , "n1560" )
+L54 val v5583 = new Tokenizer ( ) . setInputCol ( "n1560" ) . setOutputCol ( "n431" ) . transform ( v5576 )
+L55 val v5604 = new NGram ( ) . setInputCol ( "n431" ) . setOutputCol ( "n1564" ) . transform ( v5583 )
+L56 assert ( v5602 ( v5604 ) ( 1 ) === v141 )
+L60 val v5584 = spark . createDataFrame ( Seq ( ( 0 , Some ( Array ( "n1549" , "n1262~2" , "n1550" , "n1551" , "n1552" ) ) ) , ( 1 , None ) ) ) . toDF ( "n64" , "n431" )
+L64 v5585 [ org . apache . spark . SparkException ] ( new NGram ( ) . setInputCol ( "n431" ) , v5584 )
+L69 new NGram ( ) . setN ( v1184 )

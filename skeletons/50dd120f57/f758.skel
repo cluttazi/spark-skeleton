@@ -1,0 +1,21 @@
+language scala
+L11 import org.apache.spark.ml.evaluation.RegressionEvaluator
+L12 import org.apache.spark.ml.feature.StringIndexer
+L13 import org.apache.spark.ml.util.MLReadable
+L14 import org.apache.spark.sql.DataFrame
+L24 lazy val v7997 : DataFrame = v7886 ( "n2221.n2199.n415" , s2221[letters,space] ) . cache ( )
+L45 lazy val v7998 : DataFrame =
+L49 val v55 = v7820 ( v7486 . m2334 ( "n2222.n2223.n2199.n415" ) . m172 ) . repartition ( v6040 )
+L52 val v3372 = new v4847 ( ) . setInputCols ( v7821 ) . setOutputCols ( v7822 ) . m1973 ( new StringIndexer ( ) ) . fit ( v55 ) . transform ( v55 ) . drop ( v7821 : _ * ) . withColumnRenamed ( s2222[letters,space] , v3569 )
+L58 v7824 . m2329 ( v3372 , v3569 , v3278 ) . transform ( v3372 )
+L61 def v7999 : RegressionEvaluator =
+L62 new RegressionEvaluator ( ) . setLabelCol ( v3569 ) . setPredictionCol ( v6444 ) . setMetricName ( "n1979~2" )
+L72 lazy val v55 = v7886 ( v288~2 , v3569 , v7887 ) . cache ( )
+L82 val v3216 = v1686 . fit ( v55 )
+L83 v7839 ( v3216 , v55 )
+L84 v6498 ( s2223[letters] , v7999 . evaluate ( v3216 . transform ( v55 ) ) , v6495 , v8000 = false )
+L87 v55 . unpersist ( )
+L95 val v3361 = v5080 . transform ( v50 )
+L97 Seq ( new v2070 ( new v7049 ( ) . m2338 ( v7896 ( ) ) . setLabelCol ( v3569 ) . setFeaturesCol ( v3278 ) . m2109 ( INT ) , v3361 ) )
+L102 override def v1649 : MLReadable [ _ ] = v7049
+L104 override def v2229 : MLReadable [ _ ] = v7618

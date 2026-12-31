@@ -1,0 +1,19 @@
+language scala
+L6 import org.apache.spark.sql.{Column,Row,functions=>OTHER}
+L7 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L8 import org.apache.spark.sql.internal.OTHER
+L9 import org.apache.spark.sql.types.{ArrayType,DataType,MapType,StructField,StructType}
+L13 private [ v160 ] final case class v161 ( v162 : StructType , v163 : Seq [ StructField ] )
+L14 v161 . m70 ( v162 . fieldNames . m71 , s10[letters,space] )
+L18 private val v164 = v162 . m72 . map ( v165 => v163 . find ( v166 => v161 . m73 ( v165 . m41 , v166 . m41 ) ) )
+L20 val v47 : StructType = StructType ( v162 . m72 . zip ( v164 ) . map { case ( v167 , v168 ) => v168 . m74 ( v167 ) } ++ v163 . m53 ( v166 => v162 . m72 . exists ( v165 => v161 . m73 ( v165 . m41 , v166 . m41 ) ) ) )
+L24 private val v169 = v47 . m72 . map ( v165 => if ( v170 ( v165 . m41 ) ) - 1 else v162 . fieldIndex ( v165 . m41 ) )
+L27 def v171 ( v1 : Row , v172 : Map [ String , Any ] ) : Row = Row . fromSeq ( v47 . m72 . zip ( v169 ) . map { case ( v3 , v173 ) => if ( v173 < 0 ) v172 . m74 ( v3 . m41 , None . m75 ) else v1 . get ( v173 ) } )
+L32 def v174 ( v175 : String , v176 : String * ) : String = v161 . m76 ( v175 , v47 . fieldNames . m71 ++ v162 . fieldNames ++ v176 )
+L48 def v177 ( v47 : StructType , v19 : String ) : String = v47 . fieldNames . find ( v178 ( _ , v19 ) ) . m74 ( throw new v179 ( s11[letters,space,quote] ) )
+L56 def v180 ( v19 : String ) : Column = v165~2 . col ( s12[quote] + v19 . replace ( s12[quote] , s13[quote] ) + s12[quote] )
+L66 def v181 ( v1 : Row , v47 : StructType ) : Row = new GenericRowWithSchema ( v47 . m72 . m77 . map { case ( v3 , v173 ) => v182 ( v1 . get ( v173 ) , v3 . m78 ) } , v47 )
+L71 private def v182 ( v25 : Any , v183 : DataType ) : Any = Option ( v25 ) . map {
+L73 case v184 : StructType => v181 ( v185 . m79 [ Row ] , v184 )
+L74 case ArrayType ( v186 , _ ) =>
+L76 case MapType ( v6 , v186 , _ ) =>

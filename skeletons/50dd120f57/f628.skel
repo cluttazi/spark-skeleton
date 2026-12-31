@@ -1,0 +1,8 @@
+language scala
+L11 import org.apache.spark.ml.{Pipeline,PipelineModel}
+L12 import org.apache.spark.sql.DataFrame
+L13 import org.apache.spark.sql.types.FloatType
+L29 lazy val v6009~2 : DataFrame = spark . read . m1154 . load ( v6713 )
+L38 lazy val v6714 : PipelineModel =
+L39 val v5080 = new v6575 ( ) . setInputCol ( "n330" ) . setOutputCol ( "n703" ) . m2032 ( INT , v6715 = true ) . m2033 ( INT , INT ) . normalize ( Array ( FLOAT , FLOAT , FLOAT ) , Array ( FLOAT , FLOAT , FLOAT ) , 1 / INT ) . m2034 ( FloatType )
+L54 new Pipeline ( ) . setStages ( Array ( v5080 , v6661 ) ) . fit ( v6009~2 )

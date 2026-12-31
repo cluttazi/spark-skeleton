@@ -1,0 +1,24 @@
+language scala
+L9 import org.apache.spark.ml.classification.{ProbabilisticClassificationModel,ProbabilisticClassifier}
+L10 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L11 import org.apache.spark.ml.param.star
+L12 import org.apache.spark.ml.param.OTHER.OTHER
+L13 import org.apache.spark.ml.util.star
+L14 import org.apache.spark.ml.{OTHER,OTHER}
+L15 import org.apache.spark.sql.star
+L16 import org.apache.spark.sql.functions.{col,udf}
+L17 import org.apache.spark.sql.types.{DoubleType,StringType,StructType}
+L25 class v7455 ( override val v125 : String ) extends ProbabilisticClassifier [ Row , v7455 , v8548 ] with v8549 with v129 with v134
+L49 override protected def v8509 ( v47 : StructType ) : ( Row , v8492 ) => Unit =
+L51 super . m2516 ( v47 )
+L53 val v8495 = v47 . fieldIndex ( v3994 )
+L55 val v8494 = v8550 ( v47 )
+L58 ( v1 : Row , v3342 : v8492 ) =>
+L59 v3342 . m2504 ( v8494 ( v1 ) , v1 . getDouble ( v8495 ) . m212 )
+L63 override protected def v3361 ( v50 : Dataset [ _ ] ) : v8548 =
+L64 v778 ( { val v1686 = new v8548 ( v125 ) . setFeaturesCol ( v4413 ) . m2517 ( v8478 ) . setPredictionCol ( v4394 ) . setProbabilityCol ( v7592 ) . setRawPredictionCol ( v7590 ) . m2518 ( v7580 ) val v8551 = if ( ! v8552 ) v50 . toDF else { val v8553 = v50 . m1800 ( "n64" ) v50 . withColumnRenamed ( v3994 , v8553 ) . withColumn ( v3994 , col ( v8553 ) * INT - 1 ) . toDF } v3341 ( v8551 , v1686 ) } , v50 . columns . m69 )
+L92 class v8548 ( override val v125 : String ) extends ProbabilisticClassificationModel [ Row , v8548 ] with v8473 with v129 with v770 with v134
+L111 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L112 v155 [ DataFrame ] ( { val v55 = v8475 ( v50 ) if ( v8554 == INT ) { val v7593~2 = if ( v8427 . m2480 . contains ( s2343[letters,space] ) ) udf { ( v3129 : Double ) => Vectors . dense ( Array ( 1 - v3129 , v3129 ) ) } else udf { ( v3129 : Double ) => { val v8555 = FLOAT / ( FLOAT + exp ( - v3129 ) ) Vectors . dense ( Array ( 1 - v8555 , v8555 ) ) } } val v8556 = udf ( v8557 _ ) v55 . withColumn ( $ ( v8558 ) , col ( v8479 ) . getField ( "n1359" ) . cast ( DoubleType ) ) . withColumn ( $ ( v3394 ) , v7593~2 ( col ( $ ( v8558 ) ) ) ) . withColumn ( $ ( v3392 ) , v8556 ( col ( $ ( v3394 ) ) ) ) } else { val v8559 = v8433 . m2519 . m1543 ( s2344[letters] ) if ( v8559 ) { val v6644~2 = udf { ( v6470 : Vector ) => v6470 . m2520 . m744 } val v8560 = udf { ( v6470 : Seq [ Float ] ) => Vectors . dense ( v6470 . m238 . map ( _ . m744 ) ) } v55 . withColumn ( $ ( v8558 ) , col ( v8479 ) . getField ( "n2309" ) ) . withColumn ( $ ( v3394 ) , v8560 ( col ( $ ( v8558 ) ) ) ) . withColumn ( $ ( v3392 ) , v6644~2 ( col ( $ ( v3394 ) ) ) ) } else v55 . withColumn ( $ ( v8558 ) , col ( v8479 ) . getField ( "n1359" ) . cast ( DoubleType ) ) . withColumn ( $ ( v3392 ) , col ( $ ( v8558 ) ) ) } } , v50 . columns . m69 )
+L162 override protected def v5570 ( v5571 : Vector ) : Vector =
+L167 override def v5569 ( v2053 : Row ) : Vector =

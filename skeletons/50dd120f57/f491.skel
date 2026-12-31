@@ -1,0 +1,8 @@
+language scala
+L9 import org.apache.spark.sql.Row
+L25 def v772 ( v774 : Row ) : v5708 =
+L26 v5708 ( v774 . getString ( 0 ) , v774 . getDouble ( 1 ) , v774 . getDouble ( INT ) , v774 . getBoolean ( INT ) )
+L100 val v5709 = spark . read . option ( "header" , v25 = true ) . option ( "inferSchema" , v25 = true ) . csv ( v5710 . m814 ) . collect ( ) . map ( v5708 . m1333 )
+L106 val v5711 = v5709 . map ( v3690 => ( v3690 . m41 , v3690 ) ) . m44
+L108 assert ( Set ( v5712 . m149 ) === Set ( v5711 . m149 ) )
+L109 case ( v430 , v5713 ) => v5714 ( v5713 , v5711 ( v430 ) )

@@ -1,0 +1,24 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.functions.star
+L10 import org.apache.spark.sql.{DataFrame,Row}
+L15 def v2270 ( v1686 : v2208~2 , v55 : DataFrame ) : DataFrame =
+L16 v1686 . transform ( v55 ) . withColumn ( "n58" , col ( "n8.n865.n58" ) ) . withColumn ( "n866" , flatten ( col ( "n8.n865.n867.n866" ) ) ) . withColumn ( "n866" , col ( "n866.n58" ) )
+L22 def v2271 ( v1686 : v2208~2 , v55 : DataFrame , v2272 : Boolean ) : Array [ Row ] =
+L23 val v2273 = v1686 . transform ( v55 ) . withColumn ( "n58" , col ( "n8.n865.n58" ) ) . withColumn ( "n868" , col ( "n8.n865.n158.n868" ) )
+L27 v2273 . select ( "n705" , "n8" , "n58" , "n868" ) . collect ( )
+L29 v2273 . select ( "n837" , "n8" , "n58" , "n868" ) . collect ( )
+L33 def v2274 ( v12 : Array [ Row ] , v2275 : String , v2276 : String ) : Unit =
+L39 def v2277 ( v1686 : v2208~2 , v55 : DataFrame ) : DataFrame =
+L40 v1686 . transform ( v55 ) . withColumn ( "n58" , col ( "n8.n865.n58" ) ) . withColumn ( "n869" , col ( "n8.n865.n869" ) ) . withColumn ( "n870" , col ( "n8.n865.n870" ) ) . withColumn ( "n870" , map_from_arrays ( col ( "n870.n48.n58" ) , col ( "n870.n49.n58" ) ) )
+L55 v2208 . m881 ( s326[letters] ) . m883 ( "n705" ) . transform ( v2244 ) . collect ( ) . map ( v774 => v772 ( v774 . getAs [ Row ] ( "n8" ) ) ) . foreach ( v774 => assert ( v774 . m337 . m886 . head . m887 >= 0 && v774 . m337 . m888 . m40 . head . m109 != null ) )
+L80 val v2278 = v2279 . transform ( v2234 ) . withColumn ( "n58" , col ( "n8.n865.n58" ) ) . select ( "n705" , "n58" ) . collect ( )
+L85 val v2280 = v2281 . transform ( v2235 ) . withColumn ( "n58" , col ( "n8.n865.n58" ) ) . select ( "n837" , "n58" ) . collect ( )
+L90 for ( v12 <- Seq ( v2278 , v2280 ) )
+L104 val v2278 = v2270 ( v2214~2 , v2234 ) . select ( "n705" , "n8" , "n58" , "n866" ) . collect ( )
+L107 val v2280 = v2270 ( v2258 , v2235 ) . select ( "n837" , "n8" , "n58" , "n866" ) . collect ( )
+L111 for ( v12 <- Seq ( v2278 , v2280 ) )
+L204 for ( v12 <- Seq ( v2278 , v2280 ) )
+L205 val v309 = v772 ( v12 . select ( "n8" ) . collect ( ) . head . getStruct ( 0 ) )
+L206 assert ( v309 . m337 . m889 . m40 . map ( _ . m890 . m109 . m203 ) . m59 . contains ( "n833~2" ) )
+L215 override def v1649 : MLReadable [ _ ] = v2208~2

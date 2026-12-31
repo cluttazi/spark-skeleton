@@ -1,0 +1,65 @@
+language scala
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.sql.execution.streaming.OTHER
+L13 import org.apache.spark.sql.execution.streaming.continuous.star
+L14 import org.apache.spark.sql.functions.star
+L15 import org.apache.spark.sql.streaming.{DataStreamWriter,Trigger}
+L16 import org.apache.spark.sql.types.star
+L17 import org.apache.spark.sql.{DataFrame,Row,SparkSession}
+L41 override lazy val spark : SparkSession = v5692 ( s492[letters] , v5694 = INT ) . newSession ( )
+L43 def v5980 ( v6040 : Int = INT , v3100 : String = v3100 , v6029 : String = v6029 , v4221 : Int = v4221 , v6041 : Long = INT ) : DataFrame =
+L48 spark . readStream . format ( v1829 [ v5257 ] . m153 ) . m1640 ( v1572 , v4221 , v6029 ) . option ( "n44" , v3100 ) . option ( "n1706" , v6041 ) . option ( "numPartitions" , v6040 . m300 ) . load ( )
+L58 def v6030 ( v55 : DataFrame , v19 : String = "n1552" , v3100 : String = v3100 ) : DataStreamWriter [ Row ] =
+L61 v55 . writeStream . format ( v1829 [ v5243 ] . m153 ) . option ( "n44" , v3100 ) . queryName ( v19 ) . option ( "checkpointLocation" , new v1880 ( v5659 . m1906 , s1695[letters] ) . m172 )
+L70 def v825 ( v6040 : Int = INT , v19 : String = "n1552" , v3100 : String = v3100 , v6029 : String = v6029 , v4221 : Int = v4221 ) : DataStreamWriter [ Row ] =
+L75 v6030 ( v5980 ( v6040 , v3100 , v6029 , v4221 ) . withColumn ( "n1552" , col ( "n106.n1402" ) ) . m1143 ( "n1552" ) , v19 , v3100 )
+L84 val v1573 = v825 ( v4221 = v6042 ) . trigger ( Trigger . Continuous ( "INT seconds" ) ) . start ( )
+L87 v1462 ( v1573 )
+L97 val v1573 = v825 ( v4221 = v6042 ) . trigger ( Trigger . Continuous ( "1 seconds" ) ) . start ( )
+L101 v1462 ( v1573 )
+L113 val v1573 = v825 ( v4221 = v6042 ) . start ( )
+L116 v1462 ( v1573 )
+L129 val v1573 = v825 ( v4221 = v6042 ) . start ( )
+L132 v1462 ( v1573 )
+L133 v6031 ( v1573 )
+L139 val v6043 = v825 ( v4221 = v6042 ) . start ( )
+L142 v1462 ( v6043 )
+L143 v6031 ( v6043 )
+L153 val v1573 = v825 ( v4221 = v6042 ) . start ( )
+L156 v1462 ( v1573 )
+L157 v6031 ( v1573 )
+L171 val v6044 = v825 ( INT , v3100 = "n1707" , v4221 = v6042 ) . start ( )
+L175 val v6043 = v825 ( INT , "n1678" , v3100 = "n1707" , v4221 = v6042 ) . start ( )
+L178 throw v6043 . exception . m40 . m1911
+L182 v6044 . stop ( )
+L188 val v6044 = v825 ( v6040 = 1 , v19 = "n1708" , v6029 = "n1552" , v3100 = "n1707" , v4221 = v6045 ) . start ( )
+L190 v1462 ( v6044 )
+L193 val v6043 = v825 ( v6040 = 1 , v19 = "n1709" , v6029 = "n1678" , v3100 = "n1710" , v4221 = v6046 ) . start ( )
+L195 v6031 ( v6044 )
+L196 v1462 ( v6043 )
+L197 v6031 ( v6043 )
+L213 val v1573 = v6030 ( spark . readStream . format ( v1829 [ v5257 ] . m153 ) . m1640 ( v1572 , v6042 , v6029 ) . option ( "n44" , v3100 ) . option ( "n1706" , INT ) . option ( "numPartitions" , INT ) . option ( "n1697.n419" , true ) . option ( "n1697.n1698" , v1572 ) . option ( "n1697.n1699" , s1697[letters,space] ) . option ( "n1697.n1700" , "n1711" ) . load ( ) . withColumn ( "n1552" , col ( "n106.n1402" ) ) . m1143 ( "n1552" ) ) . start ( )
+L228 v1462 ( v1573 )
+L239 val v1573 = v6030 ( v5980 ( v4221 = v6042 ) . m1142 ( v3100 , new StructType ( ) . add ( "n49" , IntegerType ) , v3103 = "n1335" ) . m1143 ( "n49" ) ) . start ( )
+L244 v1462 ( v1573 )
+L245 v6031 ( v1573 )
+L268 val v1573 = v6030 ( v5980 ( v4221 = v6042 ) . m1142 ( v3100 , new StructType ( ) . add ( "n49" , IntegerType ) , v3103 = "n1335" ) . m1143 ( "n49" ) ) . start ( )
+L273 v1462 ( v1573 )
+L274 v6031 ( v1573 )
+L297 val v1573 = v6030 ( v5980 ( v4221 = v6042 ) . m1142 ( v3100 , new StructType ( ) . add ( "n49" , IntegerType ) ) . withColumn ( "n1336" , when ( col ( "n49" ) . isNull , v4235 . m1410 ( lit ( v3100 ) , v4235 . m1411 ( lit ( null ) , NullType , v254 = lit ( INT ) , v1853 = lit ( s1698[letters,space] ) ) , col ( "n106" ) ) ) . otherwise ( lit ( null ) ) ) . filter ( col ( "n1336" ) . isNull ) . m1143 ( "n49" ) ) . start ( )
+L312 v1462 ( v1573 )
+L313 v6031 ( v1573 )
+L338 val v6047 = v203 . m83 ( { v48 : Int => val v451 = v774 . m1912 ( ) if ( v451 < . INT && v48 == 1 ) { v2665 ( s1699[letters,space] ) throw new v6048 ( ) } else { v451 } } , DoubleType )
+L350 val v1573 = v6030 ( v5980 ( v6041 = INT , v4221 = v6042 ) . withColumn ( "n1552" , v6047 ( col ( "n106.n1403" ) ) ) . m1143 ( "n1552" ) ) . start ( )
+L355 v1462 ( v1573 )
+L356 v6031 ( v1573 )
+L372 val v3372 = ( 0 v859 INT ) . map ( v569 => ( v569 , v569 . m172 + "n1712" ) ) . toDF ( "n48" , "n49" ) . cache ( )
+L376 val v1381 = v5980 ( 1 , v4221 = v6042 ) . m1142 ( v3100 , new StructType ( ) . add ( "n93" , IntegerType ) )
+L379 v1381 . printSchema ( )
+L381 val v5893~2 = v3372 . join ( v1381 , col ( "n48" ) === col ( "n93" ) ) . m1143 ( "n49" )
+L384 v2665 ( v3372 . rdd . m1533 )
+L386 val v1573 = v6030 ( v5893~2 ) . start ( )
+L388 v1462 ( v1573 )
+L408 val v1573 = v825 ( v4221 = v6049 ) . trigger ( Trigger . Continuous ( "1 second" ) ) . start ( )
+L412 v1462 ( v1573 )
+L428 assert ( v1573 . isActive )

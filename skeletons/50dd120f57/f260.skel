@@ -1,0 +1,90 @@
+language scala
+L9 import org.apache.spark.ml.{Estimator,Model}
+L10 import org.apache.spark.ml.OTHER.{OTHER,OTHER,OTHER}
+L11 import org.apache.spark.ml.classification.{MultilayerPerceptronClassifier,ProbabilisticClassifier}
+L12 import org.apache.spark.ml.feature.VectorAssembler
+L13 import org.apache.spark.ml.param.ParamMap
+L14 import org.apache.spark.ml.param.OTHER.{OTHER,OTHER,OTHER}
+L15 import org.apache.spark.ml.regression.{GeneralizedLinearRegression,Regressor}
+L16 import org.apache.spark.ml.util.Identifiable
+L17 import org.apache.spark.sql.{Column,DataFrame,Dataset}
+L18 import org.apache.spark.sql.functions.{col,count,covar_samp,isnan,lit,sum,variance,when}
+L19 import org.apache.spark.sql.types.{DataType,DoubleType,IntegerType,LongType}
+L33 def v187 ( v3146 : v3320 , v50 : Dataset [ _ ] ) : Unit =
+L34 val v300 = v50 . columns
+L35 val v1835 = v50 . sparkSession . conf . get ( "spark.sql.caseSensitive" , "false" ) . m916
+L36 val v197 = if ( v1835 ) v300 else v300 . map ( _ . m203 ( v1412~2 . m206 ) )
+L37 v231 ( v197 . distinct . m69 == v197 . m69 , s1315[letters,space] )
+L39 v231 ( v300 . contains ( v3146 . m1250 ) , s1316[letters,space] )
+L45 v231 ( v3146 . m1251 . m228 [ Regressor [ _ , _ , _ ] ] , s1317[letters,space] )
+L48 v231 ( v50 . columns . contains ( v19 ) , s1318[letters,space,quote] )
+L49 v231 ( Set [ DataType ] ( DoubleType , LongType , IntegerType ) . contains ( v50 . schema ( v19 ) . m78 ) , s1319[letters,space,quote] )
+L51 val v352~2 = v352 . m1252 ( v50 . schema ( v19 ) )
+L52 val v3380 = v352~2 . m228 [ v3381 ] || v352~2 . m228 [ v3382 ]
+L53 v231 ( ! v3380 && ! v2508~2 . m1253 ( v50 . toDF ( ) , v19 ) , s1320[letters,space,quote] )
+L88 def v3383 ( v50 : Dataset [ _ ] , v3384 : Array [ Double ] , v3385 : Boolean ) : Array [ DataFrame ] =
+L89 val v167 = v50 . toDF ( ) . randomSplit ( v3384 )
+L90 v167 . map {
+L96 private def v3386 ( v1686 : Estimator [ _ < : Model [ _ ] ] , v1090 : Map [ String , String ] , v651 : Set [ String ] , v1835 : Boolean ) : Estimator [ _ < : Model [ _ ] ] =
+L121 def v777 ( v3146 : v3320 , v50 : Dataset [ _ ] ) : Array [ Array [ Double ] ] =
+L122 v187 ( v3146 , v50 )
+L125 val v3387 = v50 . columns . m246 . map ( v569 => Identifiable . m1254 ( s1321[letters] ) ) . m238
+L126 val v1090 = v50 . columns . zip ( v3387 ) . m44
+L127 val v3388 = v50 . toDF ( v3387 : _ * )
+L128 val v1835 = v50 . sparkSession . conf . get ( "spark.sql.caseSensitive" , "false" ) . m916
+L130 val v668 = v3146 . copy ( ParamMap . empty ) . m79 [ v3320 ] . m1255 ( v3146 . m1256 . map ( v1090 ) ) . m1257 ( v1090 ( v3146 . m1250 ) ) . m1258 ( v3386 ( v3146 . m1251 , v1090 , v651 , v1835 ) ) . m1259 ( v3386 ( v3146 . m1260 , v1090 , v651 , v1835 ) )
+L135 try v668 . m1261 ( v3388 ) catch
+L136 case v515 ( v253 ) => throw new v179 ( v253 . m127 . replace ( v668 . m1250 , v3146 . m1250 ) , v253 )
+L140 val v3202 = v3383 ( v3388 , v3146 . m1262 , v3146 . m1263 > 1 )
+L142 v3202 . foreach {
+L146 val v3376 = v3202 . m246 . map {
+L147 try v3389 ( v668 , v3202 ( 1 - v3231 ) , v3202 ( v3231 ) , v3146 . m1256 ) catch
+L152 v3376 ( 0 ) . zip ( v3376 ( 1 ) ) . map {
+L154 v3202 . foreach ( _ . unpersist ( ) )
+L159 private def v3390 ( v1686 : Estimator [ _ < : Model [ _ ] ] ) : Estimator [ _ < : Model [ _ ] ] =
+L162 case v3348 : MultilayerPerceptronClassifier if v3348 . isDefined ( v3348 . m1264 ) =>
+L169 private def v3208 ( v1686 : Estimator [ _ < : Model [ _ ] ] , v362 : String , v628 : Array [ String ] , v3361 : DataFrame , v2109 : DataFrame , v3079 : String ) : DataFrame =
+L172 val v1696 = v3390 ( v1686 )
+L176 v1696 match
+L180 v1696 match
+L184 v1696 match
+L188 val ( v692 , v3391 ) = v1696 match
+L189 case _ : Regressor [ _ , _ , _ ] =>
+L190 val v1943 = new v3351 ( ) . m501 ( v1696 ) . setLabelCol ( v362 ) . setInputCols ( v628 ) . fit ( v3361 )
+L191 ( v1943 . m569 , v3392 )
+L192 case _ : ProbabilisticClassifier [ _ , _ , _ ] =>
+L193 val v3393 = v3361 . withColumn ( v362 , col ( v362 ) . cast ( DoubleType ) )
+L194 val v1943 = new v3349 ( ) . m1265 ( false ) . m501 ( v1696 ) . setLabelCol ( v362 ) . setInputCols ( v628 ) . fit ( v3393 )
+L196 ( v1943 . m569 , v3394 )
+L200 val v3210 = v692 . transform ( v2109 )
+L201 val v1078 = new v3365 ( ) . m1247 ( v362 ) . m1248 ( v3391 ) . setOutputCol ( v3079 ) . transform ( v3210 )
+L203 v1078 . select ( ( v2109 . columns . map ( v1084 ) : + col ( v3079 ) ) : _ * )
+L206 private def v3389 ( v3146 : v3320 , v3361 : DataFrame , v2109 : DataFrame , v3395 : Array [ String ] ) : Array [ Double ] =
+L210 val v628 = v3361 . columns . m53 ( ( v3396 : + v2155 ) . m425 )
+L214 var v662 = v2109
+L217 v662 = v3208 ( v3146 . m1251 , v3314 , v628 , v3361 , v662 , v3079 )
+L223 val v442 = v3208 ( v3146 . m1260 , v2155 , v628 , v3361 , v662 , v3366 ) . cache ( )
+L225 v3397 ( v442 , v3396 , v3398 , v3366 , v3395 )
+L227 v442 . unpersist ( )
+L232 def v3399 ( v442 : DataFrame , v3396 : Array [ String ] , v3398 : Array [ String ] , v3366 : String ) : Array [ Double ] =
+L234 v3397 ( v442 , v3396 , v3398 , v3366 , v3396 )
+L237 private def v3400 ( v300 : Array [ String ] ) : Column =
+L239 val v25 = col ( v19 ) . cast ( DoubleType )
+L240 v25 . isNull || isnan ( v25 ) || v25 === lit ( Double . m721 ) || v25 === lit ( Double . m1266 )
+L255 private def v3397 ( v442 : DataFrame , v3396 : Array [ String ] , v3398 : Array [ String ] , v3366 : String , v3395 : Array [ String ] ) : Array [ Double ] =
+L260 val v329 = v3400 ( v3401 )
+L261 val v196 = Seq ( count ( lit ( 1 ) ) . as ( "n570" ) , sum ( when ( v329 , 1 ) . otherwise ( 0 ) ) . as ( "n385" ) ) ++ v3396 . map ( v19 => variance ( col ( v19 ) . cast ( DoubleType ) ) ) ++ v3398 . map ( v19 => variance ( col ( v19 ) ) ) ++ v3402 . map {
+L265 val v857 = v442 . agg ( v196 . head , v196 . m817 : _ * ) . head ( )
+L266 v231 ( v857 . getLong ( 0 ) > v566 + 1 , s1322[letters,space] )
+L267 v231 ( v857 . getLong ( 1 ) == 0 , s1323[letters,space] )
+L268 val v3403 = ( 0 v859 v566 ) . map ( v569 => v857 . getDouble ( INT + v569 ) ) . m238
+L269 val v3404 = ( 0 v859 v566 ) . map ( v569 => v857 . getDouble ( INT + v566 + v569 ) ) . m238
+L270 v3405 ( v3396 , v3395 , v3403 , v3404 )
+L273 val v3406 = v857 . getDouble ( INT + INT * v566 + v173 )
+L274 val v2391 = ( v3406 / math . sqrt ( v3404 ( v569 ) ) ) / math . sqrt ( v3404 ( v3139 ) )
+L275 v3407 ( v569 ) ( v3139 ) = v2391
+L276 v3407 ( v3139 ) ( v569 ) = v2391
+L284 val v3408 = new VectorAssembler ( ) . setInputCols ( v3398 ) . setOutputCol ( v2053 ) . transform ( v442 )
+L285 val v3376 = new GeneralizedLinearRegression ( ) . setFamily ( "n1265" ) . setLink ( "n1266" ) . setFitIntercept ( true ) . setFeaturesCol ( v2053 ) . setLabelCol ( v3366 ) . fit ( v3408 ) . m1267 . m238
+L287 v231 ( v3376 . m69 == v566 && v3376 . forall ( v3409 ) , s1324[letters,space] )
+L288 v3376

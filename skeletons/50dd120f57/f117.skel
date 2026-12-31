@@ -1,0 +1,37 @@
+language scala
+L13 import org.apache.spark.ml.param.ParamMap
+L14 import org.apache.spark.sql.{Encoders,Row}
+L15 import org.apache.spark.sql.types.{StringType,StructType}
+L26 private val v298 = new StructType ( ) . add ( "n182" , StringType )
+L37 val v162 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L60 Seq [ ( ) => Any ] ( ( ) => v27 . transformSchema ( v298 ) , ( ) => v27 . transform ( v162 ) ) . foreach {
+L80 val v162 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L96 Seq [ ( ) => Any ] ( ( ) => v27 . transformSchema ( v298 ) , ( ) => v27 . transform ( v162 ) ) . foreach {
+L111 val v162 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L128 Seq [ ( ) => Any ] ( ( ) => v27 . transformSchema ( v298 ) , ( ) => v27 . transform ( v162 ) ) . foreach {
+L160 val v1464 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L161 val v47 = v27 . transformSchema ( v1464 . schema )
+L163 assert ( v425 . transformSchema ( v1464 . schema ) == v222 . m100 ( v47 ) )
+L165 val v12 = v27 . transform ( v1464 )
+L166 assert ( v12 . schema == v47 && v1573 . m722 . isEmpty )
+L167 val v1 = v12 . head ( )
+L168 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null )
+L189 val v162 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L200 Seq [ ( ) => Any ] ( ( ) => v27 . transformSchema ( v298 ) , ( ) => v27 . transform ( v162 ) ) . foreach {
+L210 v27 . transformSchema ( v298 )
+L211 v27 . m518 ( v723 . m172 ) . transformSchema ( v298 )
+L220 val v162 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L237 val v1033 = Seq [ ( ) => Any ] ( ( ) => v27 . transformSchema ( v298 ) , ( ) => v27 . transform ( v162 ) )
+L240 v1033 . foreach {
+L270 val v47 = v27 . transformSchema ( v298 )
+L272 assert ( v27 . transformSchema ( v298 ) == v222 . m100 ( v47 ) )
+L282 val v162 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L293 val v47 = v27 . transformSchema ( v298 )
+L295 assert ( v425 . transformSchema ( v298 ) == v222 . m100 ( v47 ) )
+L307 val v12 = v27 . transform ( v162 )
+L308 assert ( v12 . schema == v47 && v27 . m678 == v499 )
+L309 val v1 = v12 . head ( )
+L310 assert ( v1 . getAs [ Row ] ( "n96" ) == null && v1 . getAs [ Any ] ( "n287" ) != null )
+L313 v1803 [ v179 ] ( v27 . transformSchema ( v298 ) )
+L315 v1803 [ v179 ] ( v27 . transform ( v162 ) )
+L318 assert ( v425 . transformSchema ( v298 ) == v222 . m100 ( v47 ) )

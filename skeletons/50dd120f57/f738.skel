@@ -1,0 +1,58 @@
+language scala
+L7 import org.apache.spark.ml.OTHER.OTHER
+L8 import org.apache.spark.ml.evaluation.BinaryClassificationEvaluator
+L9 import org.apache.spark.ml.feature.{StringIndexer,VectorAssembler}
+L10 import org.apache.spark.ml.linalg.Vector
+L11 import org.apache.spark.sql.DataFrame
+L12 import org.apache.spark.sql.functions.star
+L13 import org.apache.spark.storage.StorageLevel
+L19 def v7853 ( v50 : DataFrame ) : Seq [ String ] = v7500 ( v50 )
+L22 private def v7854 ( ) : DataFrame =
+L23 val v31 = spark . range ( 0 , INT , 1 , INT ) . withColumn ( v3569 , when ( col ( "n106" ) % INT === 0 , FLOAT ) . otherwise ( FLOAT ) ) . withColumn ( v3277 , when ( col ( v3569 ) === FLOAT , FLOAT ) . otherwise ( FLOAT ) ) . withColumn ( v5533 , lit ( FLOAT ) ) . withColumn ( "n323" , concat ( lit ( "n1090~2" ) , ( col ( "n106" ) % INT ) . cast ( sql`STRING` ) ) ) . withColumn ( "n1627" , when ( col ( "n106" ) % INT === 0 , ( col ( "n106" ) % INT ) . cast ( sql`DOUBLE` ) ) . otherwise ( FLOAT ) ) . withColumn ( "n1733" , when ( col ( v3569 ) === FLOAT , FLOAT ) . otherwise ( FLOAT ) ) . withColumn ( "n1734" , when ( col ( "n106" ) % INT === 0 , FLOAT ) . otherwise ( FLOAT ) ) . withColumn ( "n2210" , when ( col ( "n106" ) % INT === 0 , FLOAT ) . otherwise ( FLOAT ) )
+L33 val v3519 = new StringIndexer ( ) . setInputCol ( "n323" ) . setOutputCol ( "n1565" ) . fit ( v31 ) . transform ( v31 )
+L38 new VectorAssembler ( ) . setInputCols ( Array ( "n1565" , "n1627" , "n1733" , "n1734" , "n2210" ) ) . setOutputCol ( v3278 ) . transform ( v3519 ) . select ( "n106" , v3569 , v3277 , v5533 , v3278 )
+L45 private def v7855 ( ) : DataFrame = spark . range ( 0 , INT ) . select ( col ( "n106" ) ) . orderBy ( rand ( ) )
+L47 private def v7856 ( v1464 : DataFrame ) : DataFrame =
+L48 v1464 . repartition ( v6040 , col ( "n106" ) ) . sortWithinPartitions ( "n106" ) . persist ( StorageLevel . MEMORY_AND_DISK )
+L78 private def v4984 ( v1686 : v7042 , v1464 : DataFrame ) : Double =
+L79 new BinaryClassificationEvaluator ( ) . setLabelCol ( v3569 ) . setRawPredictionCol ( v7827 ) . setMetricName ( "n1839" ) . setNumBins ( 0 ) . evaluate ( v1686 . transform ( v1464 ) )
+L93 val v6104 = v7855 ( )
+L94 assert ( ! v6104 . queryExecution . m1863 . m143 )
+L98 val v7857 = v7812 . m2333 ( v6104 )
+L99 assert ( v7857 . exists ( _ . contains ( s2149[letters,space] ) ) )
+L100 assert ( v7857 . exists ( _ . contains ( s2150[letters,space] ) ) )
+L105 val v7858 = v7859 . m2333 ( v6104 )
+L106 assert ( v7858 . exists ( _ . contains ( s2149[letters,space] ) ) )
+L107 assert ( ! v7858 . exists ( _ . contains ( s2151[letters,space] ) ) )
+L112 assert ( v7860 . m2333 ( v6104 ) . exists ( _ . contains ( s2152[letters,space] ) ) )
+L117 assert ( v7861 . m2333 ( v6104 ) . exists ( _ . contains ( s2149[letters,space] ) ) )
+L123 assert ( v7862 . m2333 ( v6104 ) . isEmpty )
+L128 v7863 ( v7864 . m2333 ( v6104 ) )
+L133 v7863 ( v7865 . m2333 ( v6104 ) )
+L139 val v7866 = v7867 . m2333 ( v6104 )
+L140 assert ( v7866 . exists ( _ . contains ( s2149[letters,space] ) ) )
+L141 assert ( v7866 . exists ( _ . contains ( s2153[letters,space] ) ) )
+L146 v7863 ( v7868 . m2333 ( v6104 ) )
+L150 val v6104 = v7854 ( )
+L152 v6104 . write . mode ( "overwrite" ) . parquet ( v7869 )
+L153 val v1732 = spark . read . parquet ( v7869 )
+L156 val v7870 = v7856 ( v6104 )
+L157 val v7871 = v7856 ( v1732 )
+L159 val v7872 = v7870 . orderBy ( "n106" ) . collect ( )
+L160 val v7873 = v7871 . orderBy ( "n106" ) . collect ( )
+L161 assert ( v7872 . m69 === INT )
+L162 assert ( v7872 . m829 ( v7873 ) )
+L163 assert ( v6104 . schema . map ( v3 => v3 . m41 -> v3 . m200 . m209 ) === v1732 . schema . map ( v3 => v3 . m41 -> v3 . m200 . m209 ) )
+L165 assert ( v5166 . m1252 ( v6104 . schema ( v3278 ) ) === v5166 . m1252 ( v1732 . schema ( v3278 ) ) )
+L167 assert ( v7870 . select ( v3278 ) . collect ( ) . map ( _ . getAs [ Vector ] ( 0 ) . m152 . m153 ) . m59 === v7871 . select ( v3278 ) . collect ( ) . map ( _ . getAs [ Vector ] ( 0 ) . m152 . m153 ) . m59 )
+L171 val v7874 = Array . fill ( INT ) ( v7875 . fit ( v7870 ) )
+L172 val v7876 = Array . fill ( INT ) ( v7875 . fit ( v7871 ) )
+L173 val v7877 = ( v7874 ++ v7876 ) . map ( _ . m2307 ( ) )
+L174 assert ( v7877 . distinct . m69 === 1 )
+L177 val v6506 = ( v7874 ++ v7876 ) . map {
+L178 v1686 . transform ( v1732 ) . select ( v7878 . map ( v1084 ) : _ * ) . orderBy ( "n106" ) . collect ( )
+L180 assert ( v6506 . m817 . forall ( _ . m829 ( v6506 . head ) ) )
+L182 val v7879 = v7874 . map ( v4984 ( _ , v7870 ) ) ++ v7876 . map ( v4984 ( _ , v7871 ) )
+L183 assert ( v7879 . m1508 - v7879 . m1600 < FLOAT )
+L185 v7870 . unpersist ( )
+L186 v7871 . unpersist ( )

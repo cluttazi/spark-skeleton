@@ -1,0 +1,10 @@
+language scala
+L6 import org.apache.spark.sql.api.java.{OTHER,OTHER,OTHER}
+L7 import org.apache.spark.sql.expressions.{OTHER,UserDefinedFunction}
+L8 import org.apache.spark.sql.functions.udf
+L9 import org.apache.spark.sql.types.DataType
+L12 def v5108 ( v2922 : UserDefinedFunction ) : ( v4029 , DataType ) =
+L13 v2922 match
+L21 def v5109 [ v2881~2 , v5110 ] ( v165 : v5111 [ v5110 , v2881~2 ] , v183 : DataType ) : UserDefinedFunction =
+L27 def v5109 [ v2881~2 , v5110 , v5112 ] ( v165 : v5113 [ v5110 , v5112 , v2881~2 ] , v183 : DataType ) : UserDefinedFunction =
+L33 def v5109 [ v2881~2 , v5110 , v5112 , v5114 ] ( v165 : v5115 [ v5110 , v5112 , v5114 , v2881~2 ] , v183 : DataType ) : UserDefinedFunction =

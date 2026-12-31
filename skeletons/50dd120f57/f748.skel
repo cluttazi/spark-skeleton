@@ -1,0 +1,32 @@
+language scala
+L12 import org.apache.spark.ml.linalg.Vectors
+L13 import org.apache.spark.sql.DataFrame
+L14 import org.apache.spark.sql.functions.col
+L134 private def v6506 ( v1464 : DataFrame , v1614 : String , v3536 : String , v7508 : Int , v7935 : Boolean = false ) : Array [ Double ] =
+L141 val v1686 = v6689 . fit ( v1464 )
+L143 val v379 = v1686 . transform ( v1464 ) . orderBy ( "n106" ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L144 assert ( v379 . m69 == v200~2 )
+L145 assert ( v379 . forall ( v25 => ! v25 . isNaN && ! v25 . m2001 ) )
+L146 v379
+L148 v1686 . m569 . m2305 ( )
+L152 private def v7936 ( v3536 : String ) : DataFrame =
+L153 val v213 = spark
+L161 val v2053 = if ( v3536 == "n87" ) Vectors . dense ( v172 ) . m1374 else Vectors . dense ( v172 )
+L162 ( v173 , if ( v172 ( 0 ) > 0 ) FLOAT else FLOAT , v2053 )
+L163 . toDF ( "n106" , "n64" , "n703" )
+L166 private def v7937 ( v1464 : DataFrame , v3536 : String , v7508 : Int ) : Unit =
+L169 val v1686 = v6689 . m2193 ( s2170[digits,letters,space] ) . fit ( v1464 )
+L174 v1686 . m569 . m2305 ( )
+L227 val v1464 = v7936 ( v3536 ) . repartition ( INT ) . cache ( )
+L229 val v7938 = if ( v7939 ) Some ( v3146 ( "n2195" , v3536 , v7508 ) . fit ( v1464 . coalesce ( 1 ) ) ) else None
+L232 val v162 = v7938 . map ( _ . transform ( v1464 . coalesce ( 1 ) ) . withColumn ( "n64" , col ( "n1359" ) ) . drop ( "n1359" ) ) . m74 ( v1464 )
+L234 if ( v2154 ) v7937 ( v162 , v3536 , v7508 )
+L236 val v2731 = v6506 ( v162 , "n759" , v3536 , v7508 , v7935 )
+L237 val v7806 = v6506 ( v162 , "n2195" , v3536 , v7508 , v7935 )
+L238 val v7940 = v2731 . zip ( v7806 ) . map {
+L239 assert ( v7940 < v7941 , s2171[letters,space] )
+L240 assert ( v2731 . distinct . m69 > 1 , s2172[letters,space] )
+L243 val v1717 = v6506 ( v162 , "n759" , v3536 , v7508 )
+L244 assert ( v1717 . zip ( v7806 ) . forall { case ( v1815~2 , v65~2 ) => math . abs ( v1815~2 - v65~2 ) < v7941 } )
+L248 v7938 . foreach ( _ . m569 . m2305 ( ) )
+L251 v1464 . unpersist ( )

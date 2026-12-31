@@ -1,0 +1,7 @@
+language scala
+L9 import org.apache.spark.ml.OTHER.OTHER
+L10 import org.apache.spark.sql.Row
+L21 val v1831 = Row ( Row ( "n295" , INT , INT , INT , v8148 . m2431 , Array . fill [ v583 ] ( INT * INT * INT ) ( 0 ) ) )
+L22 val v1464 = spark . createDataFrame ( v343 . m330 ( v1831 ) , v2403~2 . m1635 )
+L24 val v8150 = v1587 . transform ( v1464 ) . select ( "n2242.n1291" , "n2242.n1292" ) . head ( )
+L25 assert ( v8150 . getInt ( 0 ) == 1 && v8150 . getInt ( 1 ) == 1 )

@@ -1,0 +1,40 @@
+language scala
+L9 import org.apache.spark.ml.OTHER.OTHER
+L10 import org.apache.spark.ml.linalg.OTHER.OTHER
+L11 import org.apache.spark.ml.param.star
+L12 import org.apache.spark.ml.util.star
+L13 import org.apache.spark.ml.{OTHER,OTHER,PredictionModel,Predictor}
+L14 import org.apache.spark.sql.star
+L15 import org.apache.spark.sql.functions.{struct,udf}
+L16 import org.apache.spark.sql.types.star
+L105 class v8562 ( override val v125 : String ) extends Predictor [ Row , v8562 , v8563 ] with v8564 with v8565 with v129 with v134
+L150 override def v159 ( v47 : StructType ) : StructType =
+L167 val v776 = v47 ( v61 ) . m78
+L168 assert ( v776 match { case ArrayType ( v1049 , _ ) => true case _ => false } , s2345[letters,space] + s2346[letters,space,edge] )
+L177 val v776 = v47 ( v61 ) . m78
+L178 assert ( v776 match { case v1049 => true case _ => false } , s2347[letters,space] )
+L184 val v8566 = v47 ( v1367 ) . m78
+L185 assert ( v8566 match { case IntegerType => true case _ => false } , s2348[letters,space,edge] )
+L190 val v8567 = v47 ( v3569 ) . m78
+L191 assert ( v8567 match { case IntegerType => true case DoubleType => true case FloatType => true case _ => false } , s2349[letters,space] )
+L198 val v8568 = v47 ( v6468 ) . m78
+L199 assert ( v8568 match { case IntegerType => true case DoubleType => true case _ => false } , s2349[letters,space] )
+L205 v47
+L209 v8425 ( v47 : StructType , v7465 : v201 [ Row ] , v2883 : v8426 ) : Unit =
+L216 val v8569 = v8477 . m2498 ( v47 , v8570 , v8571 )
+L221 val v8572 = v8477 . m2498 ( v47 , v8570 , v8573 )
+L222 val v8574 = v47 . fieldIndex ( v8575 )
+L223 val v8576 = v8423 ( v47 , v47 . fieldIndex ( v3994 ) )
+L224 val v8577 = v8423 ( v47 , v47 . fieldIndex ( v7592 ) )
+L229 v8477 . m2523 ( v1 , v8569 , v8572 , v8578 , v2809 => { val v8579 = v1 . getInt ( v8574 ) if ( v8579 == 0 ) { throw new IllegalArgumentException ( s2350[digits,letters,space] ) } val v8580 = v8576 ( v1 ) val v8581 = v8577 ( v1 ) v2809 ( v8579 ) . m2507 ( v8579 , v8580 , v8581 ) val v3129 = v2883 . m2452 . m2524 ( v2809 ) v2883 . m2525 . append ( v1 , v3129 ) val v3208 : v8582 = v2809 ( 0 ) . m2526 . m79 [ v8582 ] val v6470 = v3208 . m2527 val v8583 = v8579 - 1 v6470 . find ( v938 => v938 . m2528 == v8583 ) match { case Some ( v8584 ) => v2883 . m2529 . m2530 ( v8581 , v8580 , v8584 . m2531 ( ) ) case None => v2009 . m1242 ( s2351[letters,space,edge] + s2352[letters,space] Array ( s1285[edge] , s1285[edge] ) s2353[] ) } } )
+L266 override protected def v3361 ( v50 : Dataset [ _ ] ) : v8563 =
+L267 v778 ( { val v1686 = new v8563 ( v125 ) . setFeaturesCol ( v4413 ) . m2517 ( v8478 ) . m2532 ( v8585 ) . m2533 ( v8586 ) . setPredictionCol ( v4394 ) v3341 ( v50 , v1686 ) } , v50 . columns . m69 )
+L279 override def v777 ( v50 : Dataset [ _ ] , v8587 : Seq [ ParamMap ] ) : Seq [ v8563 ] =
+L280 v778 ( { v159 ( v50 . schema , v3466 = true ) v2009 . info ( s1308[letters,space] ) val v3241 = v3334 val v8588 = v8587 . m238 . m77 . map { case ( v3252 , v3253 ) => v3254 [ v8563 ] { v2009 . info ( s2354[letters,space] ) val v12 = v777 ( v50 , v3252 ) v2009 . info ( s2355[letters,space] ) v12 } ( v3241 ) } v3344 ( v8588 ) . map ( v1686 => v1686 . m1235 ( this ) ) } , v50 . columns . m69 )
+L299 def v8589 ( v50 : Dataset [ _ ] , v8587 : v5241 . m1051 [ ParamMap ] ) :
+L311 class v8563 ( override val v125 : String ) extends PredictionModel [ Row , v8563 ] with v8473 with v8564 with v129 with v134
+L326 override def v159 ( v47 : StructType ) : StructType =
+L327 v47 . add ( v4394 , ArrayType ( DoubleType ) )
+L330 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L331 v155 [ DataFrame ] ( { val v8571 = Seq ( v4413 ) ++ v8478 val v8573 = Seq ( v8585 ) ++ v8586 val v47 = v50 . schema val v8569 = v8477 . m2498 ( v47 , v8570 , v8571 ) val v8572 = v8477 . m2498 ( v47 , v8570 , v8573 ) val v5813~2 = udf { ( v1 : Row ) => v8477 . m2523 ( v1 , v8569 , v8572 , v8578 . m40 , v2809 => { v8433 . predict ( v2809 ) . m79 [ v8590 . m412~2 . m2534 ] . m2527 . sortBy { _ . m2528 } . map { _ . m2531 . m744 } } ) } v50 . withColumn ( $ ( v3392 ) , v5813~2 ( struct ( v50 . columns . map ( v50 ( _ ) ) : _ * ) ) ) } , v50 . columns . m69 )
+L367 override def v5487 ( v2053 : Row ) : Double =

@@ -1,0 +1,14 @@
+language scala
+L11 import org.apache.spark.ml.star
+L12 import org.apache.spark.ml.feature.star
+L13 import org.apache.spark.ml.param.star
+L14 import org.apache.spark.ml.util.star
+L15 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L16 import org.apache.spark.sql.types.star
+L17 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L25 class v4146 ( override val v125 : String ) extends Transformer with v769 with v127 with v770 with DefaultParamsWritable with v134
+L44 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L45 v155 [ DataFrame ] ( { val v55 = v50 . toDF ( ) val v4147 = v4148 . map ( v1184 => v138 . m58 ( s1373[letters] ) ( v50 . columns . m59 ) ) val v603 = v4148 . zip ( v4147 ) . map { case ( v1184 , v4149 ) => new NGram ( ) . setN ( v1184 ) . setInputCol ( v639 ) . setOutputCol ( v4149 ) } val v4150 = v153 . m68 ( v603 . m238 ) . transform ( v55 ) v4150 . map { v1 => val v4151 = v4147 . map ( v1084 => v1 . getAs [ Seq [ String ] ] ( v1084 ) ) . reduce ( _ ++ _ ) Row . fromSeq ( v1 . m71 : + v4151 ) } ( ExpressionEncoder ( v4150 . schema . add ( v146 , ArrayType ( StringType ) ) ) ) . drop ( v4147 : _ * ) } , v50 . columns . m69 )
+L67 def v159 ( v47 : StructType ) : StructType =
+L68 assert ( v47 ( v639 ) . m78 == ArrayType ( StringType ) )
+L69 v47 . add ( v146 , ArrayType ( StringType ) )

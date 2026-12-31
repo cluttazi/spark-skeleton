@@ -1,0 +1,32 @@
+language scala
+L9 import org.apache.spark.ml.linalg.Vector
+L10 import org.apache.spark.sql.Dataset
+L11 import org.apache.spark.sql.catalyst.types.OTHER
+L12 import org.apache.spark.sql.types.star
+L16 private def v5285 [ v71~2 , v1453~2 ] ( v50 : Dataset [ _ ] ) : v4400 =
+L18 val v5286 = v50 . toDF ( ) . select ( v4413 , v4404 , v3994 ) . collect ( ) . map {
+L20 val v3688~2 = new v3688 ( v1 . getAs [ Vector ] ( v4413 ) . m1432 . values )
+L21 val v25 = v1 . getAs [ v71~2 ] ( v4404 )
+L22 val v362 = v1 . getAs [ v1453~2 ] ( v3994 )
+L23 ( v3688~2 , v25 , v362 )
+L25 val v4419~2 = v3123 ( v5286 . map ( _ . m4 ) , v5286 . map ( _ . m5 ) , v5286 . map ( _ . m970 ) , v5287 )
+L27 new v4400 ( ) . setFeaturesCol ( v4413 ) . m1663 ( v4404 ) . m1664 ( v4419~2 ) . setOutputCol ( v146 ) . setLabelCol ( v3994 ) . m1665 ( v4414 ) . setK ( v4412 )
+L37 protected def v4403 ( v50 : Dataset [ _ ] ) : v4400 =
+L39 val v5288 = v5289 . apply ( v50 . schema ( v4404 ) . m78 )
+L40 val v5290 = v5289 . apply ( v50 . schema ( v3994 ) . m78 )
+L41 ( v5288 , v5290 ) match
+L42 case ( v5291 : v5289 , v5292 : v5289 ) => v5285 [ v5291 . m1666 , v5292 . m1666 ] ( v50 )
+L43 case ( v5291 : v5289 , _ ) => v5285 [ v5291 . m1666 , Any ] ( v50 )
+L44 case ( _ , v5292 : v5289 ) => v5285 [ Any , v5292 . m1666 ] ( v50 )
+L45 case _ => v5285 [ Any , Any ] ( v50 )
+L53 private def v5285 [ v71~2 ] ( v50 : Dataset [ _ ] ) : v4416 =
+L55 val v5293 = v50 . toDF ( ) . select ( v4413 , v4404 ) . collect ( ) . map {
+L57 val v3688~2 = new v3688 ( v1 . getAs [ Vector ] ( v4413 ) . m1432 . values )
+L58 val v25 = v1 . getAs [ v71~2 ] ( v4404 )
+L59 ( v3688~2 , v25 )
+L61 val v4419~2 = v4419 ( v5293 . map ( _ . m4 ) , v5293 . map ( _ . m5 ) , v5287 )
+L63 new v4416 ( ) . setFeaturesCol ( v4413 ) . m1663 ( v4404 ) . m1664 ( v4419~2 ) . setOutputCol ( v146 ) . setK ( v4412 )
+L71 protected def v4403 ( v50 : Dataset [ _ ] ) : v4416 =
+L73 v5289 . apply ( v50 . schema ( v4404 ) . m78 ) match
+L74 case v5291 : v5289 => v5285 [ v5291 . m1666 ] ( v50 )
+L75 case _ => v5285 [ Any ] ( v50 )

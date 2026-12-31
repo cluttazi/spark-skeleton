@@ -1,0 +1,9 @@
+language PY
+L4 import SparkContext
+L5 import SparseVector, DenseVector
+L6 import m2, m1031
+L11 @m1031 class u608():
+L30   def u607(v22, v563):
+L34     if not isinstance(v563, (DenseVector, SparseVector)):
+L40     v7462 = m2(SparkContext.m1034, v563)
+L41     return list(v22.m6.m2204(v7462))

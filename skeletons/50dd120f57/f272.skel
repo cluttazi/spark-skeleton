@@ -1,0 +1,15 @@
+language scala
+L8 import org.apache.spark.sql.functions.{col,lit,sum,mean=>OTHER,max=>OTHER}
+L9 import org.apache.spark.sql.types.LongType
+L10 import org.apache.spark.sql.{Encoder,Encoders,Row}
+L38 private implicit val v3506~2 : Encoder [ v3286 ] = Encoders . product [ v3286 ]
+L50 val v3530 = ( if ( v3531 ) v3532 ( v1467~2 ) else v1467~2 ) . as ( "n1275" ) . join ( v48 . as ( "n1039" ) , col ( "n1275.n1285" ) === col ( "n1039.n1262" ) , "inner" ) . groupBy ( col ( "n1275.n1262" ) ) . agg ( sum ( lit ( v2993 ) * col ( "n1275.n49" ) * col ( "n1039.n49" ) ) . as ( "n49" ) ) . as [ v3286 ]
+L58 v3533 . m1281 ( v3126 , Some ( v3530 ) , v3534 )
+L59 . m74 ( v3530 )
+L66 override def v3535 ( v3536 : v3537 ) : v3537 =
+L67 val v3538 = v3536 . groupBy ( col ( "n1285" ) ) . agg ( v3539 ( col ( "n49" ) ) . as ( "n49" ) )
+L71 v3536 . as ( "n1275" ) . join ( v3538 . as ( "n1039" ) , col ( "n1275.n1285" ) === col ( "n1039.n1285" ) , "inner" ) . m1280 ( col ( "n1275.n1262" ) , col ( "n1275.n1285" ) , col ( "n1275.n49" ) - col ( "n1039.n49" ) )
+L85 override def v3538 ( v3536 : v3537 ) : v3507 =
+L86 v3536 . groupBy ( col ( "n1285" ) ) . agg ( v3539 ( col ( "n49" ) ) . as ( "n49" ) ) . m1282 ( "n1285" , "n49" )
+L91 override def v566 ( v3536 : v3537 ) : ( Long , Long ) =
+L92 val Row ( v2918 : Long , v1184 : Long ) = v3536 . agg ( v3540 ( col ( "n1262" ) ) . cast ( LongType ) + 1 , v3540 ( col ( "n1285" ) ) . cast ( LongType ) + 1 ) . head

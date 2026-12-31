@@ -1,0 +1,13 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L7 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L8 import org.apache.spark.sql.types.star
+L33 val v207 : StructType = StructType ( Seq ( StructField ( "n163" , StringType , nullable = false ) , StructField ( "n58" , StringType ) , StructField ( "n44" , StringType ) ) )
+L39 val v2632 : ArrayType = ArrayType ( v207 , containsNull = false )
+L41 val v2633 : StructType = StructType ( Seq ( StructField ( "n174" , StringType ) , StructField ( "n39" , StringType ) , StructField ( "n25" , StringType ) ) )
+L47 val v2634 : ArrayType = ArrayType ( v2633 , containsNull = true )
+L49 def v255 ( v370 : String , v380 : String , v19 : String = null ) : Row = new GenericRowWithSchema ( Array [ Any ] ( v370 , v380 , v19 ) , v207 )
+L52 def v2635 ( v1173 : String , v379 : String , v256 : String = null ) : Row = new GenericRowWithSchema ( Array [ Any ] ( v1173 , v379 , v256 ) , v2633 )
+L55 def v2636 ( v371 : ( String , DataType , Any ) * ) : Row =
+L56 val v47 = StructType ( v371 . map { case ( v19 , v183 , _ ) => StructField ( v19 , v183 ) } )
+L59 new GenericRowWithSchema ( v371 . map ( _ . m970 ) . m238 , v47 )

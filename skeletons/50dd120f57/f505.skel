@@ -1,0 +1,23 @@
+language scala
+L11 import org.apache.spark.ml.classification.LogisticRegression
+L12 import org.apache.spark.ml.feature.{OTHER,Tokenizer}
+L13 import org.apache.spark.ml.linalg.Vector
+L14 import org.apache.spark.ml.util.MLReadable
+L15 import org.apache.spark.ml.{Pipeline,PipelineModel}
+L16 import org.apache.spark.sql.DataFrame
+L22 lazy val v1686 : PipelineModel =
+L23 val v55 : DataFrame = Seq ( ( s1564[digits,letters,space] , FLOAT ) , ( s1565[digits,letters,space] , FLOAT ) , ( s1564[digits,letters,space] , FLOAT ) , ( s1566[digits,letters,space] , FLOAT ) , ( s1564[digits,letters,space] , FLOAT ) , ( s1565[digits,letters,space] , FLOAT ) , ( s1564[digits,letters,space] , FLOAT ) , ( s1564[digits,letters,space] , FLOAT ) , ( s1564[digits,letters,space] , FLOAT ) , ( s1567[digits,letters,space] , FLOAT ) , ( s1564[digits,letters,space] , FLOAT ) ) toDF ( "n182" , "n64" )
+L37 val v5798 : Tokenizer = new Tokenizer ( ) . setInputCol ( "n182" ) . setOutputCol ( "n431" )
+L39 val v5458 : LogisticRegression = new LogisticRegression ( ) . setFeaturesCol ( "n703" ) . setLabelCol ( "n64" ) . setProbabilityCol ( "n1629" )
+L42 val v5799 : Pipeline = new Pipeline ( ) . setStages ( Array ( v5798 , v5800 , v5458 ) )
+L44 v5799 . fit ( v55 )
+L47 lazy val v5801 : v5802 = v5789~2 . m229 . m501 ( v1686 ) . setInputCol ( "n182" ) . m1838 ( "n1629" ) . m1841 ( Array ( 1 ) ) . setOutputCol ( "n699" ) . m1853 ( "n431" ) . m1846 ( INT )
+L56 lazy val v5762~2 : v5803 = v5762 . m229 . m501 ( v1686 ) . setInputCol ( "n182" ) . m1838 ( "n1629" ) . m1841 ( Array ( 1 ) ) . setOutputCol ( "n699" ) . m1853 ( "n431" ) . m1854 ( FLOAT ) . m1846 ( INT )
+L66 lazy val v330 : DataFrame = Seq ( ( s1564[digits,letters,space] , FLOAT ) , ( s1567[digits,letters,space] , FLOAT ) ) toDF ( "n182" , "n64" )
+L78 val v405~2 = v5801 . transform ( v330 ) . select ( "n431" , "n699" , "n1620" ) . as [ ( Seq [ String ] , Seq [ Vector ] , Vector ) ] . collect ( ) . map {
+L85 v405~2 . foreach {
+L91 v405~2 . foreach {
+L103 override def v1649 : MLReadable [ _ ] = v5802
+L112 val v405~2 = v5762~2 . transform ( v330 ) . select ( "n431" , "n699" , "n1620" ) . as [ ( Seq [ String ] , Seq [ Vector ] , Vector ) ] . collect ( ) . map {
+L119 v405~2 . foreach {
+L132 override def v1649 : MLReadable [ _ ] = v5803

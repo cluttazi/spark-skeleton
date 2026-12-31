@@ -1,0 +1,15 @@
+language scala
+L7 import org.apache.spark.ml.feature.VectorAssembler
+L8 import org.apache.spark.sql.functions.{abs,col,count,countDistinct,floor,isnan,lit,when}
+L57 val v162 = spark . range ( 0 , v7671 , 1 , 1 ) . withColumn ( v7810 , ( col ( "n106" ) % v7811 ) . cast ( sql`STRING` ) ) . withColumn ( v3569 , ( floor ( col ( "n106" ) / v7811 ) % INT ) . cast ( sql`DOUBLE` ) ) . withColumn ( "n2197" , col ( v3569 ) ) . withColumn ( "n617" , ( col ( "n106" ) % INT ) . cast ( sql`DOUBLE` ) )
+L62 val v1464 = new VectorAssembler ( ) . setInputCols ( Array ( "n2197" , "n617" ) ) . setOutputCol ( v3278 ) . transform ( v162 ) . select ( v7810 , v3569 , v3278 ) . cache ( )
+L87 val v1686 = v3146 . fit ( v1464 )
+L89 val v3208 = col ( v1686 . m1211 )
+L90 val v329 = v3208 . isNull || isnan ( v3208 ) || ( abs ( v3208 ) > Double . m783 )
+L91 val v11 = v1686 . transform ( v1464 ) . agg ( count ( lit ( 1 ) ) , count ( when ( v329 , 1 ) ) , countDistinct ( v3208 ) ) . head ( )
+L95 assert ( v1686 . m1992 === INT )
+L96 assert ( v11 . getLong ( 0 ) === v7671 )
+L97 assert ( v11 . getLong ( 1 ) === 0 )
+L98 assert ( v11 . getLong ( INT ) > 1 )
+L100 v1686 . m569 . m2305 ( )
+L103 v1464 . unpersist ( )

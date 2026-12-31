@@ -1,0 +1,20 @@
+language scala
+L9 import org.apache.spark.ml.PipelineModel
+L10 import org.apache.spark.sql.Dataset
+L11 import org.apache.spark.{SparkEnv,TaskContext}
+L409 def v7619 ( v50 : Dataset [ _ ] , v5086 : String , v5908 : String , v7620 : Option [ String ] = None , v7621 : Option [ String ] = None , v5070 : Boolean = true ) : PipelineModel =
+L414 val v5079 = v50 . columns . filter ( v1084 => v1084 != v5086 && ! v7620 . contains ( v1084 ) && ! v7621 . contains ( v1084 ) ) . m71
+L416 new v4083 ( ) . setOutputCol ( v5908 ) . setInputCols ( v5079 . m238 ) . m1606 ( v5070 ) . setNumFeatures ( v5104 . m1617 ) . fit ( v50 )
+L428 val v7622 = SparkEnv . m40 . m1315
+L429 val v2883 = TaskContext . m40
+L430 val v6349 = v2883 . m1975
+L432 val v513 = if ( v7622 == "n1294" ) v6349 else v7622
+L433 val v7623 = v513 . m172 . m212
+L444 val v2883 = TaskContext . m40
+L445 v2883 . m1975
+L453 SparkEnv . m40 . m1315
+L460 val v7622 = SparkEnv . m40 . m1315
+L461 v7622 == "n1294"
+L468 val v2883 = TaskContext . m40
+L469 val v5250 = v2883 . taskAttemptId ( )
+L470 v5250

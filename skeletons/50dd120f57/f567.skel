@@ -1,0 +1,84 @@
+language scala
+L7 import org.apache.spark.ml.param.ParamMap
+L8 import org.apache.spark.ml.recommendation.{ALS,ALSModel}
+L9 import org.apache.spark.ml.tuning.ParamGridBuilder
+L10 import org.apache.spark.ml.util.{Identifiable,MLReadable}
+L11 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L12 import org.apache.spark.sql.types.{DoubleType,StringType}
+L19 private def v6114 ( v1609 : Array [ DataFrame ] ) : Seq [ Seq [ Row ] ] =
+L20 v1609 . map ( _ . orderBy ( "n316" , "n697" , "n1355" ) . collect ( ) . m71 ) . m71
+L34 val v6115 = v6116 . fit ( v3431~2 )
+L36 val v1686 = v6115 . m1032 . m79 [ ALSModel ]
+L38 val v937 = v1686 . recommendForAllUsers ( INT )
+L39 assert ( v937 . collect ( ) ( 0 ) ( 0 ) == 1 )
+L41 val v2958 = v1686 . recommendForAllItems ( INT )
+L42 assert ( v2958 . collect ( ) ( 0 ) ( 0 ) == INT )
+L48 val v6117 = Seq ( ( s1484[letters] , s1724[letters] , FLOAT ) , ( s1484[letters] , s1725[letters] , FLOAT ) , ( s1487[letters] , s1724[letters] , FLOAT ) , ( s1487[letters] , s1726[letters] , FLOAT ) ) . toDF ( "n316" , "n697" , "n1355" )
+L60 val v6118 = v6119 . m1936 ( v6117 )
+L61 v6118 . foreach ( v1230 => { assert ( v1230 . schema ( sql`n316` ) . m78 == StringType ) assert ( v1230 . schema ( sql`n697` ) . m78 == StringType ) assert ( v1230 . schema ( sql`n1355` ) . m78 == DoubleType ) assert ( v1230 . filter ( v1230 ( "n697" ) . isNull ) . count ( ) == 0 ) } )
+L67 val v6120 = v6118 . reduce ( _ . unionByName ( _ ) )
+L68 assert ( v6120 . exceptAll ( v6117 ) . count ( ) == 0 )
+L69 assert ( v6117 . exceptAll ( v6120 ) . count ( ) == 0 )
+L71 val v6121 = v6117 . select ( "n316" , "n697" )
+L72 val v6122 = v6119 . m1936 ( v6121 )
+L73 v6122 . foreach ( v1230 => { assert ( v1230 . schema ( sql`n316` ) . m78 == StringType ) assert ( v1230 . schema ( sql`n697` ) . m78 == StringType ) assert ( v1230 . filter ( v1230 ( "n697" ) . isNull ) . count ( ) == 0 ) } )
+L78 val v6123 = v6122 . reduce ( _ . unionByName ( _ ) )
+L79 assert ( v6123 . exceptAll ( v6121 ) . count ( ) == 0 )
+L80 assert ( v6121 . exceptAll ( v6123 ) . count ( ) == 0 )
+L85 val v5174 = ( for { v2034 <- 1 v2022 INT v938 <- 1 v2022 INT } yield ( v2034 , v938 , v2034 . m744 + v938 ) ) . toDF ( "n316" , "n697" , "n1355" )
+L89 val v6124 = v5174 . coalesce ( 1 ) . cache ( )
+L90 val v6125 = v5174 . repartition ( INT ) . cache ( )
+L91 val v6126 = v5174 . orderBy ( $ "n697" . desc , $ "n316" . desc ) . coalesce ( 1 ) . cache ( )
+L93 Seq ( v6124 , v6125 , v6126 ) . foreach ( _ . count ( ) )
+L101 def v6127 ( v162 : DataFrame , v1609 : Array [ DataFrame ] ) : Unit =
+L102 val Array ( v3220 , v3221 ) = v1609
+L103 val v6128 = v3220 . unionByName ( v3221 )
+L104 assert ( v3220 . intersect ( v3221 ) . count ( ) == 0 )
+L105 assert ( v6128 . exceptAll ( v162 ) . count ( ) == 0 )
+L106 assert ( v162 . exceptAll ( v6128 ) . count ( ) == 0 )
+L109 val v6129 = v6119 . m1936 ( v6124 )
+L110 val v6130 = v6119 . m1936 ( v6125 )
+L111 val v6131 = v6119 . m1936 ( v6126 )
+L112 val v6132 = v6114 ( v6129 )
+L114 assert ( v6132 == v6114 ( v6119 . m1936 ( v6124 ) ) )
+L115 assert ( v6132 == v6114 ( v6130 ) )
+L116 assert ( v6132 == v6114 ( v6131 ) )
+L117 v6127 ( v6124 , v6129 )
+L118 v6127 ( v6125 , v6130 )
+L119 v6127 ( v6126 , v6131 )
+L121 val v6133 = v6119 . copy ( ParamMap . empty ) . setSeed ( - INT ) . m1936 ( v6124 )
+L123 assert ( v6114 ( v6129 ) . head != v6114 ( v6133 ) . head )
+L125 v6124 . unpersist ( )
+L126 v6125 . unpersist ( )
+L127 v6126 . unpersist ( )
+L133 val v5174 = ( 1 v2022 INT ) . map ( v6134 => ( 1 , 1 , v6134 . m744 ) ) . toDF ( "n316" , "n697" , "n1355" )
+L134 val v6124 = v5174 . coalesce ( 1 ) . cache ( )
+L135 val v6125 = v5174 . repartition ( INT ) . cache ( )
+L136 val v6126 = v5174 . orderBy ( $ "n1355" . desc ) . coalesce ( 1 ) . cache ( )
+L138 Seq ( v6124 , v6125 , v6126 ) . foreach ( _ . count ( ) )
+L147 v6119 . setSeed ( v1188 ) . m1936 ( v6124 ) ( 1 ) . select ( "n1355" ) . as [ Double ] . collect ( ) . m59
+L153 val v6132 = v6114 ( v6119 . m1936 ( v6124 ) )
+L154 assert ( v6132 == v6114 ( v6119 . m1936 ( v6125 ) ) )
+L155 assert ( v6132 == v6114 ( v6119 . m1936 ( v6126 ) ) )
+L157 v6124 . unpersist ( )
+L158 v6125 . unpersist ( )
+L159 v6126 . unpersist ( )
+L169 val v5174 = ( for { v2034 <- 0 v859 INT v938 <- 0 v859 INT if v938 < INT || v6135 . m1912 ( ) < FLOAT } yield ( v2034 , v938 , ( 1 + v6135 . m1937 ( INT ) ) . m744 ) ) . toDF ( "n316" , "n697" , "n1355" )
+L194 v6119 . fit ( v5174 )
+L200 val v2551 = v6119 . m1938 ( v5174 . dropDuplicates ( ) ) . select ( "n316" , "n697" , "n1355" ) . as [ ( Int , Int , Double ) ] . collect ( ) . m59
+L202 assert ( v2551 . m239 < v5174 . count ( ) , s1727[letters,space] )
+L206 assert ( v3220 ++ v3221 == v2551 , s1728[letters,space] )
+L209 v5174 . unpersist ( )
+L218 override def v1649 : MLReadable [ _ ] = v4490
+L220 override def v2229 : MLReadable [ _ ] = v4491
+L231 def v2 ( v6136 : v3224 [ Set [ v6134~2 ] ] , v5174 : DataFrame ) : Unit =
+L232 v6136 . add ( v5174 . select ( "n316" , "n697" , "n1355" ) . collect ( ) . map ( v1 => ( v1 . getInt ( 0 ) , v1 . getInt ( 1 ) , v1 . getDouble ( INT ) ) ) . m59 )
+L243 class v6137 ( v125 : String ) extends ALS ( v125 )
+L246 override def v777 ( v50 : Dataset [ _ ] ) : ALSModel =
+L247 v6138 . m1939 ( v6138 . m1940 , v50 . toDF ( ) )
+L248 super . fit ( v50 )
+L255 override def v4509 ( v3250 : DataFrame , v4468 : DataFrame , v430 : Int ) : Dataset [ _ ] =
+L256 v6138 . m1939 ( v6138 . m1941 , v3250 )
+L257 super . m1942 ( v3250 , v4468 , v430 )
+L265 List ( new v2070 ( v4490~2 . fit ( v3431~2 ) , v3431~2 ) )
+L268 override def v1649 : MLReadable [ _ ] = v4491

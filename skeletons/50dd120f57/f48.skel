@@ -1,0 +1,13 @@
+language scala
+L6 import org.apache.spark.sql.types.{ArrayType,CharType,DataType,MapType,StringType,StructType,VarcharType}
+L22 private def v1143 ( v183 : DataType ) : Boolean =
+L24 case StructType ( v371 ) => v371 . forall ( v3 => v1143 ( v3 . m78 ) )
+L25 case ArrayType ( v1018 , _ ) => v1143 ( v1018 )
+L26 case MapType ( StringType , v1020 , _ ) => v1143 ( v1020 )
+L27 case _ : MapType => false
+L28 case _ : CharType | _ : VarcharType => false
+L34 val v1144 = v696 ( DataType . fromDDL ( v47 ) ) . m216 . exists {
+L35 case v183 : StructType => v1143 ( v183 )
+L36 case v183 : ArrayType => v1143 ( v183 )
+L37 case v183 @ MapType ( StringType , _ , _ ) => v1143 ( v183 )
+L40 if ( ! v1144 )

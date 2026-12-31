@@ -1,0 +1,21 @@
+language scala
+L9 import org.apache.spark.TaskContext
+L10 import org.apache.spark.sql.Row
+L11 import org.apache.spark.sql.types.{LongType,StructField,StructType}
+L23 var v1573 = Option . empty [ v7548 ]
+L25 val v47 = StructType ( Seq ( StructField ( "n2213" , LongType , nullable = false ) ) )
+L26 val v7944 = spark . sparkContext . parallelize ( Seq ( Row ( 0 ) ) , 1 ) . mapPartitions {
+L27 val v1843 = TaskContext . get ( )
+L28 if ( v1843 . attemptNumber ( ) == 0 )
+L29 v1843 . addTaskCompletionListener [ Unit ]
+L33 v201 . m2259 ( Row ( v1843 . attemptNumber ( ) . m300 ) )
+L35 val v7525 = spark . createDataFrame ( v7944 , v47 )
+L36 val v7945 = v7548 . m176 ( v7525 , v1572 , 1 , v7683 , v7946 , v7686 . m2256 )
+L38 v1573 = Option ( v7945 )
+L39 val v7947 = spark . sparkContext . broadcast ( v7945 . m664 . m2215 )
+L41 val v201~2 = v7548 . m275 ( v7947 )
+L42 val v200 = v7548 . m2354 ( v201~2 ) ( v201~2 . m238 )
+L43 assert ( v200 . m69 == 1 )
+L44 assert ( v200 . head . getLong ( 0 ) > 0 , s2173[letters,space] )
+L47 v7947 . destroy ( )
+L50 try v1573 . foreach ( _ . close ( ) )

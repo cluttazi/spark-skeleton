@@ -1,0 +1,22 @@
+language scala
+L7 import org.apache.spark.ml.Estimator
+L8 import org.apache.spark.ml.classification.{LogisticRegression,DecisionTreeClassifier}
+L9 import org.apache.spark.ml.feature.StringIndexer
+L10 import org.apache.spark.ml.param.{ParamMap,Params}
+L30 v1967 . set ( v1967 . m1927 , Array . empty [ Estimator [ _ ] ] )
+L36 val v6098 = Array [ Estimator [ _ ] ] ( new LogisticRegression ( ) )
+L37 v1967 . set ( v1967 . m1927 , v6098 )
+L43 val v6098 = Array [ Estimator [ _ ] ] ( new LogisticRegression ( ) , new DecisionTreeClassifier ( ) , new StringIndexer ( ) )
+L48 v1967 . set ( v1967 . m1927 , v6098 )
+L54 val v6099 = new v6100 [ Estimator [ _ ] ] ( )
+L55 v6099 . add ( new LogisticRegression ( ) )
+L56 v6099 . add ( new DecisionTreeClassifier ( ) )
+L58 val v6101 = v1967 . m1927 . m1072 ( v6099 )
+L59 assert ( v6101 . m750 === v1967 . m1927 )
+L60 assert ( v6101 . m125 . m69 === INT )
+L66 val v6102 = new v4438 ( this , "n1728" , s1708[letters,space] , ( v4951 : Array [ Estimator [ _ ] ] ) => v4951 . m117 )
+L72 val v6098 = Array [ Estimator [ _ ] ] ( new LogisticRegression ( ) )
+L73 v1967 . set ( v1967 . m1928 , v6098 )
+L76 v1967 . set ( v1967 . m1928 , Array . empty [ Estimator [ _ ] ] )
+L82 val v6098 = Array [ Estimator [ _ ] ] ( new LogisticRegression ( ) )
+L83 v1967 . set ( v1967 . m1927 , v6098 )

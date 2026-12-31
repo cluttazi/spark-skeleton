@@ -1,0 +1,7 @@
+language scala
+L10 import org.apache.spark.sql.{DataFrame,Row}
+L11 import org.apache.spark.sql.types.{ArrayType,MapType,StringType,StructType}
+L89 def v2076 ( spark : org . apache . spark . sql . SparkSession ) : DataFrame =
+L90 val v380 = ArrayType ( MapType ( StringType , StringType ) )
+L91 val v47 = new StructType ( ) . add ( "n59" , ArrayType ( new StructType ( ) . add ( "n163" , StringType ) . add ( "n58" , v380 ) ) )
+L96 spark . createDataFrame ( v1609 . map ( v380 => Row ( Seq ( Row ( "n316" , v380 ) ) ) ) . m704 , v47 )

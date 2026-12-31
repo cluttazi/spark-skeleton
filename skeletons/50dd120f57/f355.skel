@@ -1,0 +1,33 @@
+language scala
+L8 import org.apache.spark.ml.linalg.DenseVector
+L9 import org.apache.spark.ml.param.Params
+L10 import org.apache.spark.sql.functions.col
+L11 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L19 @ v4422 implicit lazy val v4423 : v2741 [ DenseVector ] = ( v1467 : DenseVector , v496 : Any ) => v496 match
+L20 case v4424 : DenseVector =>
+L21 v1467 . values . zip ( v4424 . values ) . forall {
+L33 case v1076 if v1076 == v1829 [ DenseVector ] =>
+L34 v4425 . m79 [ DenseVector ] === v4426 . m79 [ DenseVector ]
+L46 @ v4422 implicit lazy val v4427 : v2741 [ Row ] = ( v1467 : Row , v2865 : Any ) => v2865 match
+L47 case v496 : Row =>
+L48 if ( v1467 . m69 != v496 . m69 )
+L51 ( 0 v859 v1467 . m69 ) . forall ( v3139 => { val v4428 = v1467 ( v3139 ) match { case v4425 : DenseVector => v4425 === v496 ( v3139 ) case v4425 : Seq [ _ ] => v4429 . m1030 ( v4425 , v496 ( v3139 ) . m79 [ Seq [ _ ] ] ) case v4425 : Array [ v583 ] => v4425 === v496 ( v3139 ) case v4425 : Double if v4425 . isNaN => v496 ( v3139 ) . m79 [ Double ] . isNaN case v4425 : Double => v496 ( v3139 ) . m79 [ Double ] === v4425 case v4425 => v4425 === v496 ( v3139 ) } v4428 } )
+L73 @ v4422 val v2866 : v2741 [ DataFrame ] = new v2741 [ DataFrame ]
+L74 def v2742 ( v1467 : DataFrame , v2865 : Any ) : Boolean = v2865 match
+L75 case v1407 : Dataset [ _ ] =>
+L76 val v496 = v1407 . toDF ( )
+L77 if ( v1467 . columns != = v496 . columns )
+L81 ( v1467 . sort ( v1467 . columns . m335 . map ( v1084 ) : _ * ) . collect ( ) , v496 . sort ( v496 . columns . m335 . map ( v1084 ) : _ * ) . collect ( ) )
+L84 ( v1467 . collect ( ) , v496 . collect ( ) )
+L98 @ v4422 implicit lazy val v2740 : v2741 [ DataFrame ] = v2866
+L100 def v4430 ( v1381 : DataFrame , v3372 : DataFrame ) ( implicit v1891 : v2741 [ DataFrame ] ) : Unit =
+L101 val v12 = v1891 . m1030 ( v1381 , v3372 )
+L102 if ( ! v12 )
+L104 v1381 . show ( INT , INT )
+L106 v3372 . show ( INT , INT )
+L108 assert ( v12 )
+L117 class v4431 ( v783 : Params , v19 : String , v784 : String , v785 : DataFrame => Boolean ) extends v4336 [ DataFrame ] ( v783 , v19 , v784 , v785 ) with v4432 [ DataFrame ] with v4433 with v4434 [ DataFrame ]
+L123 def this ( v783 : Params , v19 : String , v784 : String ) = this ( v783 , v19 , v784 , ( _ : DataFrame ) => true )
+L126 override def v4435 ( v71 : DataFrame ) : String =
+L134 override def v4436 ( v71 : DataFrame ) : String =
+L147 case ( v1381 : Dataset [ _ ] , v3372 : Dataset [ _ ] ) =>

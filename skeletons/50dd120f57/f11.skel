@@ -1,0 +1,171 @@
+language scala
+L16 import org.apache.spark.OTHER.OTHER
+L17 import org.apache.spark.ml.{OTHER,OTHER,OTHER,OTHER}
+L18 import org.apache.spark.ml.param.{Param,ParamMap}
+L19 import org.apache.spark.ml.util.Identifiable
+L20 import org.apache.spark.sql.{AnalysisException,Column,DataFrame,Dataset,Encoders,Row,SparkSession,functions=>OTHER}
+L21 import org.apache.spark.sql.catalyst.analysis.OTHER
+L22 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L23 import org.apache.spark.sql.catalyst.expressions.{OTHER,OTHER,OTHER,GenericRowWithSchema,OTHER,OTHER,OTHER,OTHER,OTHER,OTHER}
+L25 import org.apache.spark.sql.catalyst.plans.logical.{OTHER,OTHER,OTHER,Window}
+L26 import org.apache.spark.sql.types.star
+L27 import org.apache.spark.util.SerializableConfiguration
+L136 private [ v160 ] val v202 = v203 . m83 ( v204 . m84 ( v205 : _ * ) _ , StringType )
+L137 private [ v160 ] def v206 ( v27 : v188 ) : Boolean = ! v27 . isSet ( v27 . m85 ) && v27 . m86 ( v27 . m85 ) . contains ( v202 )
+L140 private val v207 = Encoders . product [ v208 ] . schema
+L141 private val v209 = ArrayType ( v207 , containsNull = true )
+L148 private [ v160 ] def v210 [ v59 ] ( spark : SparkSession ) ( v211 : => v59 ) : v59 =
+L149 val v212 = SparkSession . getActiveSession
+L150 SparkSession . setActiveSession ( spark )
+L152 v212 match
+L153 case Some ( v213 ) => SparkSession . setActiveSession ( v213 )
+L154 case None => SparkSession . clearActiveSession ( )
+L163 case _ : IllegalArgumentException | _ : AnalysisException =>
+L167 private [ v160 ] def v214 ( v162 : DataFrame , v215 : Column ) : Column =
+L169 val v216 = v162 . select ( v162 . columns . map ( v161 . m81 ) : _ * )
+L170 v217 ( v216 . select ( v215 ) . queryExecution . m87 ) match
+L171 case v218 ( Seq ( v197 ) , v219 ) if v219 == v216 . queryExecution . m87 => new Column ( v197 )
+L178 def v220 ( spark : SparkSession , v221 : String ) : DataFrame = v222 . m88 ( spark , v221 )
+L181 def v223 ( spark : SparkSession , v221 : String ) : v224 = v222 . m89 ( spark , v221 )
+L184 def v225 ( spark : SparkSession , v221 : String ) : String = v223 ( spark , v221 ) . m90
+L187 def v226 ( spark : SparkSession , v221 : String , v227 : String , v228 : Boolean ) : Unit = v222 . m91 ( spark , v221 , v227 , v228 )
+L214 v229 ( v230 -> v188 . m92 )
+L248 v231 ( v232 ( v230 ) . contains ( v188 . m92 ) , s14[letters,space,edge] + s15[letters,space,edge] + s16[letters,space] )
+L305 private def v233 ( v47 : StructType ) : Option [ String ] = if ( v234 . m93 ( v235 ) && ! v236 && ! v237 ( v238 ) )
+L309 Some ( v161 . m76 ( v239 , v47 . fieldNames . m71 ++ v163 ) )
+L312 private def v240 ( v47 : StructType , v241 : Boolean ) : v161 =
+L316 val v163 = Seq ( StructField ( v146 , v242 ) , StructField ( v151 , v243 . m94 ) ) ++ get ( v244 ) . map ( StructField ( _ , v245 . m95 ) ) ++ get ( v246 ) . map ( StructField ( _ , StringType ) ) ++ ( if ( v247 ) Seq ( StructField ( v248 , StringType ) ) else Seq . empty ) ++ v233 ( v47 ) . map ( StructField ( _ , v188 . m96 ) )
+L321 v161 ( v47 , v163 )
+L324 private [ v160 ] def v249 ( v47 : StructType ) : StructType = v240 ( v47 , v241 = true ) . schema
+L326 private [ v160 ] def v250 ( v47 : StructType ) : StructType =
+L327 v251 . m97 ( v47 )
+L328 val v12 = v249 ( v47 )
+L329 new v234 ( this , v47 ) . m98 ( )
+L330 v12
+L333 override def v159 ( v47 : StructType ) : StructType =
+L335 val v12 = v27 . m99 ( v47 )
+L338 v222 . m100 ( v47 )
+L339 v27 . m101 ( v47 , SparkSession . m102 )
+L340 v222 . m100 ( v12 )
+L341 else v12
+L344 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame = v188 . m103 ( v50 . sparkSession )
+L345 v155 ( { val v27 = v252 ( ) v27 . m99 ( v50 . schema ) if ( v27 . isDefined ( v221 ) ) v222 . m104 ( v27 , v50 . toDF ( ) ) else { v27 . m105 ( v50 . schema ) v27 . m106 ( v50 ) } } , v50 . columns . m69 )
+L356 private def v253 ( v254 : String , v255 : String , v256 : Option [ Row ] = None ) : Row = Row ( v257 ( "n15" -> v258 ( v254 ) , "n16" -> v258 ( v255 ) ) . m107 , v256 . m75 )
+L359 private def v259 ( v47 : StructType ) : Seq [ String ] = v260 . m71 . collect {
+L363 private def v261 ( v1 : Row , v262 : String , v169 : Map [ String , Int ] , v263 : Seq [ String ] , v264 : Option [ v265 ] ) : Seq [ Row ] =
+L366 v19 -> v1 . getString ( v169 ( v19 ) )
+L368 Option ( v266 ( v262 , v267 , v263 , v264 ) ) . map ( _ . map { v255 => new GenericRowWithSchema ( Array [ Any ] ( v255 . m108 , v255 . m109 , v255 . m41 . m75 ) , v188 . m110 ) : Row } ) . m74 ( throw new v268 ( s17[letters,space] ) )
+L374 private def v269 ( v1 : Row , v262 : Option [ String ] , v47 : StructType , v169 : Map [ String , Int ] , v263 : Seq [ String ] , v264 : Option [ v265 ] ) : Option [ Seq [ Row ] ] =
+L379 val v207~2 = v47 ( v173 ) . m78 . m79 [ ArrayType ] . m111 . m79 [ StructType ]
+L380 Some ( Option ( v1 . get ( v173 ) ) . map ( v25 => v161 . m112 ( v25 ) . m113 . map { v255 => Option ( v255 ) . map { case v184 : Row => v161 . m114 ( v184 , v207~2 ) case _ => throw new IllegalArgumentException ( s18[letters,space] ) } . m75 } . m115 ) . m74 ( throw new v268 ( s19[letters,space] ) ) )
+L388 val v270 = v262 . m116 ( get ( v41 ) . flatMap ( v19 => Option ( v1 . getString ( v169 ( v19 ) ) ) ) ) . filter ( v25 => v235 != sql`n17` || v25 . m117 ) . m74 ( throw new v268 ( if ( v235 == "n17" ) s20[letters,space] else s21[letters,space] ) )
+L393 if ( v235 == "n17" ) v271 . m118 ( v258 ( v270 ) )
+L394 Some ( v261 ( v1 , v270 , v169 , v263 , v264 ) )
+L398 private def v272 ( v1 : Row , v273 : String , v274 : String , v275 : v234 , v276 : v277 => Row ) : Row =
+L401 def v278 ( v38 : v60 [ String ] ) : Option [ String ] = v275 . value ( v1 , v38 ) . map ( _ . m79 [ String ] )
+L402 def v279 ( v38 : v60 [ Map [ String , String ] ] ) : Option [ Map [ String , String ] ] = v275 . value ( v1 , v38 ) . map ( _ . m79 [ scala . m119 . Map [ String , String ] ] . m44 )
+L404 v188 . m120 ( this , v273 , v278 , v279 , v280 = true ) . foreach {
+L426 private [ v160 ] def v281 ( v47 : StructType ) : Unit = new v234 ( this , v47 ) . m105 ( )
+L429 private def v282 ( v162 : DataFrame , v283 : String , v284 : Seq [ String ] , v285 : Boolean = true ) : DataFrame =
+L431 if ( ! v237 ( v286 ) ) v162
+L433 val v287 = if ( ! v285 ) Map . empty [ String , Column ] else
+L438 v259 ( v162 . schema ) . map {
+L439 v19 -> v288 ( v161 . m81 ( v161 . m52 ( v162 . schema , v19 ) ) )
+L442 val v215 = v188 . m121 ( v289 ( v287 ) )
+L443 val v290 = if ( v284 . isEmpty ) v162 else v162 . drop ( v284 : _ * )
+L445 val v291 = v188 . m122 ( v290 , v215 )
+L446 v188 . m121 ( v162 . withColumn ( v283 , v291 ) )
+L450 private def v289 ( v287 : Map [ String , Column ] ) : Column =
+L463 private def v292 ( v293 : DataFrame , v283 : String , v294 : String , v295 : String , v296 : String , v297 : Boolean ) : DataFrame =
+L466 val v298 = v293 . schema
+L467 val v299 = if ( v237 ( v286 ) ) Some ( v298 . fieldIndex ( v283 ) ) else None
+L470 val v169 = v300 . map ( v19 => v19 -> v298 . fieldIndex ( v161 . m52 ( v298 , v19 ) ) ) . m44
+L471 val v263 = v259 ( v298 )
+L472 val v301 = if ( v263 . m117 )
+L473 Some ( new SerializableConfiguration ( v293 . sparkSession . sessionState . m123 ( ) ) )
+L475 val v275 = new v234 ( this , v298 )
+L476 val v302 = v298 . add ( v294 , v303 . m124 ) . add ( v295 , v243 . m94 ) . add ( v296 , v188 . m96 )
+L478 v293 . mapPartitions {
+L480 val v264 = v301 . map ( _ . m125 )
+L482 val v262 = v299 . flatMap ( v173 => Option ( v1 . getString ( v173 ) ) )
+L484 lazy val v304 = v269 ( v1 , v262 , v298 , v169 , v263 , v264 )
+L486 val v305 = v263 . count ( v19 => Option ( v1 . getString ( v169 ( v19 ) ) ) . exists ( _ . m126 . m117 ) )
+L487 v275 . m124~2 ( v1 , v262 , ( ) => v304 , v305 )
+L488 else v275 . m124~2 ( v1 , v262 , v304 )
+L489 Row . fromSeq ( v1 . m71 ++ Seq ( v272 ( v1 , v273 , v274 , v275 , v306 ) , Option . empty [ Row ] . m75 , if ( v297 ) v304 . m75 else Option . empty [ Seq [ Row ] ] . m75 ) )
+L496 Row . fromSeq ( v1 . m71 ++ Seq ( Option . empty [ Row ] . m75 , v253 ( "n18" , s22[letters,space] ) , Option . empty [ Seq [ Row ] ] . m75 ) )
+L499 Row . fromSeq ( v1 . m71 ++ Seq ( Option . empty [ Row ] . m75 , v253 ( "n19" , v307 . m127 ) , Option . empty [ Seq [ Row ] ] . m75 ) )
+L502 Row . fromSeq ( v1 . m71 ++ Seq ( Option . empty [ Row ] . m75 , v253 ( "n20" , v307 . m127 ) , Option . empty [ Seq [ Row ] ] . m75 ) )
+L506 ( ExpressionEncoder ( v302 ) )
+L509 private def v308 ( v309 : v310 , v311 : v312 => Row ) : Map [ String , Any ] =
+L524 v313 + ( v151 -> v253 ( "n21" , s23[letters,space] , Some ( v311 ( v309 . m128 ) ) ) )
+L528 case ( v254 , v255 ) => v151 -> v253 ( v254 , v255 )
+L532 private def v314 ( v315 : DataFrame , v316 : v161 , v317 : String , v295 : String , v296 : String , v318 : Option [ String ] ) : DataFrame =
+L535 val v319 = v315 . schema . fieldIndex ( v317 )
+L536 val v320 = v315 . schema . fieldIndex ( v295 )
+L537 val v321 = v315 . schema . fieldIndex ( v296 )
+L538 v315 . mapPartitions {
+L542 val v269 = v318 . map ( _ -> v1 . get ( v321 ) ) . m44
+L543 val v322 = Option ( v1 . getAs [ Row ] ( v320 ) )
+L544 val v172 = if ( v322 . m47 )
+L545 Map ( v151 -> v322 . m40 )
+L546 else if ( v1 . isNullAt ( v319 ) )
+L547 Map ( v151 -> v253 ( "n22" , s24[letters,space] ) )
+L549 v308 ( v323 ( v1 . getStruct ( v319 ) ) , v311 )
+L551 v316 . m129 ( v1 , v269 ++ v172 )
+L553 ( ExpressionEncoder ( v316 . schema ) )
+L556 private def v324 ( v325 : DataFrame , v316 : v161 ) : DataFrame =
+L561 val v241 = v325 . withColumn ( v174 , v161 . m81 ( v146 ) ) . withColumn ( v146 , v326 . m130 ( v161 . m81 ( v174 ) ) . cast ( v327 ) )
+L565 v161 . m81 ( v146 ) . isNull || v198 . m131 ( v161 . m81 ( v174 ) )
+L566 case _ => v161 . m81 ( v146 ) . isNull
+L568 val v328 = v165~2 . struct ( v165~2 . lit ( v253 ( "n23" , s25[letters,space] ) . getString ( 0 ) ) . as ( "n24" ) , v165~2 . lit ( Option . empty [ String ] . m75 ) . cast ( v312 . m132 ) . as ( "n25" ) )
+L572 v241 . withColumn ( v151 , v165~2 . when ( v161 . m81 ( v174 ) . isNotNull && v329 && v161 . m81 ( v151 ) . isNull , v328 ) . otherwise ( v161 . m81 ( v151 ) ) ) . drop ( v174 )
+L575 else v325
+L578 private [ v160 ] def v330 ( v50 : Dataset [ _ ] ) : DataFrame = v188 . m103 ( v50 . sparkSession )
+L579 v330 ( v50 , v188 . m133 ( this ) )
+L582 private [ v160 ] def v330 ( v50 : Dataset [ _ ] , v331 : v332 ) : DataFrame =
+L583 v330 ( v50 , Seq . empty , v331 )
+L586 private [ v160 ] def v330 ( v50 : Dataset [ _ ] , v284 : Seq [ String ] , v331 : v332 ) : DataFrame =
+L587 v188 . m103 ( v50 . sparkSession )
+L588 val v167 = v50 . toDF ( )
+L589 val v316 = v240 ( v167 . schema , v241 = false )
+L590 val v318 = v233 ( v167 . schema )
+L591 val v333 = v249 ( v167 . schema )
+L592 new v234 ( this , v167 . drop ( v284 : _ * ) . schema ) . m98 ( )
+L593 val v283 = v316 . m134 ( s26[letters] )
+L594 val v294 = v316 . m134 ( s27[letters] , v283 )
+L595 val v295 = v316 . m134 ( s28[letters] , v283 , v294 )
+L596 val v296 = v316 . m134 ( s29[letters] , v283 , v294 , v295 )
+L597 val v317 = v316 . m134 ( s30[letters] , v283 , v294 , v295 , v296 )
+L598 if ( v284 . m117 ) v334 ( v167 , v283 , v284 )
+L599 val v293 = v282 ( v167 , v283 , v284 )
+L601 val v335 = v251 . m135 ( v293 )
+L602 val v336 = StructType ( v167 . schema . m72 . map ( v3 => v335 . schema ( v3 . m41 ) ) )
+L603 val v337 = v316 . copy ( v162 = v336 )
+L604 val v338 = v292 ( v335 , v283 , v294 , v295 , v296 , v318 . m47 )
+L606 v331 . setInputCol ( v294 ) . setOutputCol ( v317 )
+L607 val v339 = if ( v188 . m136 ( this ) ) v331 . m137 ( v338 )
+L608 else v331 . transform ( v338 )
+L609 val v325 = v314 ( v339 , v337 , v317 , v295 , v296 , v318 )
+L611 val v340 = v324 ( v325 , v316 )
+L612 v251 . m138 ( v251 . m139 ( v340 , v333 ) , v333 )
+L616 private [ v160 ] def v341 ( v47 : StructType , v213 : => SparkSession ) : Unit =
+L617 v342 . m98 ( this , v47 )
+L619 val v162 = v213 . createDataFrame ( v343 . m140 [ Row ] ( ) , v47 )
+L620 val v316 = v240 ( v162 . schema , v241 = false )
+L621 v334 ( v162 , v316 . m134 ( s26[letters] ) , Seq . empty )
+L625 private def v334 ( v162 : DataFrame , v283 : String , v284 : Seq [ String ] ) : Unit = if ( v237 ( v286 ) )
+L628 val v293 = v282 ( v162 , v283 , v284 , v285 = false )
+L629 val v344 = v188 . m121 ( v293 . queryExecution . m87 )
+L630 v231 ( ! v344 . exists { case _ : Window | _ : v345 | _ : v346 => true case _ => false } , s31[letters,space,edge] + s32[letters,space] )
+L636 val v347 = v344 . m141
+L637 v231 ( ! v347 . exists ( v348 . m142 ) , s33[letters,space] )
+L639 val v349 = v347 . exists ( _ . exists { case _ : v350 | _ : v351 => true case v215 if ! v215 . m143 => true case _ : v352 | _ : v353 | _ : v354 | _ : v355 | _ : v356 => false case _ : v357 => true case _ => false } )
+L647 v231 ( ! v349 , s34[letters,space,edge] + s35[letters,space] )
+L651 private [ v160 ] def v358 ( v194 : DataFrame ) : Unit =
+L653 val v316 = v240 ( v194 . schema , v241 = false )
+L654 val v283 = v316 . m134 ( s26[letters] )
+L655 v334 ( v194 , v283 , Seq . empty )
+L656 val v293 = v282 ( v194 , v283 , Seq . empty )
+L657 v342 . m144 ( this , v293 , Some ( v283 ) )
+L658 else v342 . m144 ( this , v194 )

@@ -1,0 +1,4 @@
+language PY
+L9 def u773(v5): BODY 3 LINES
+L16 v406 = sc.parallelize(range(1, (v1184 + 1)), v416).map(u773).reduce(v199)
+L17 print((s2341[letters,space,percent] % ((FLOAT * v406) / v1184)))

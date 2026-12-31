@@ -1,0 +1,24 @@
+language scala
+L14 import org.apache.spark.TaskContext
+L15 import org.apache.spark.sql.catalyst.InternalRow
+L16 import org.apache.spark.sql.catalyst.expressions.OTHER
+L17 import org.apache.spark.sql.execution.datasources.star
+L18 import org.apache.spark.sql.sources.star
+L19 import org.apache.spark.sql.types.star
+L20 import org.apache.spark.sql.{DataFrame,SparkSession}
+L21 import org.apache.spark.unsafe.types.UTF8String
+L22 import org.apache.spark.util.SerializableConfiguration
+L113 override def v4253 ( v1061 : SparkSession , v56 : Map [ String , String ] , v39 : v39~2 ) : Boolean = false
+L119 override def v4254 ( v1061 : SparkSession , v56 : Map [ String , String ] , v2008~2 : Seq [ v4255 ] ) : Option [ StructType ] =
+L126 override def v4256 ( v1061 : SparkSession , v7 : v7~2 , v56 : Map [ String , String ] , v4257 : StructType ) : v4258 =
+L131 override def v4259 ( v39 : String , v4257 : StructType , v1843 : v4260 ) : v4261 =
+L135 new v4262 ( v39 , v4257 . fieldIndex ( v56 . m74 ( "n1338" , "n188" ) ) , v4257 . fieldIndex ( v56 . m74 ( "n1339" , "n54" ) ) , v1843 )
+L148 override def v4263 ( v1061 : SparkSession , v4257 : StructType , v4264 : StructType , v4265 : StructType , v4266 : Seq [ v1490~2 ] , v56 : Map [ String , String ] , v4267 : v265 ) : v4268 => v201 [ InternalRow ] =
+L156 val v4269 = v1061 . sparkContext . broadcast ( new SerializableConfiguration ( v4267 ) )
+L165 val v4270 = new v4271 ( v1880~2 , v4269 . m125 . m125 , v4272 , v3112 , v1188 )
+L166 Option ( TaskContext . get ( ) ) . foreach ( _ . addTaskCompletionListener [ Unit ] ( _ => v4270 . close ( ) ) )
+L167 v4270 . map {
+L171 v1 . update ( 0 , UTF8String . m800 ( v4273 ) )
+L226 override def v1059 ( v1 : InternalRow ) : Unit =
+L246 def v4274 ( v55 : DataFrame ) : SerializableConfiguration =
+L247 new SerializableConfiguration ( v55 . sparkSession . sparkContext . m470 )

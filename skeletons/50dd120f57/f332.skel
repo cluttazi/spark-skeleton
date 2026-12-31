@@ -1,0 +1,55 @@
+language scala
+L8 import org.apache.spark.OTHER.OTHER
+L9 import org.apache.spark.ml.OTHER.OTHER
+L10 import org.apache.spark.ml.source.OTHER.OTHER
+L11 import org.apache.spark.sql.star
+L12 import org.apache.spark.sql.execution.streaming.star
+L13 import org.apache.spark.sql.execution.streaming.continuous.star
+L14 import org.apache.spark.sql.functions.star
+L15 import org.apache.spark.sql.streaming.{DataStreamReader,DataStreamWriter}
+L16 import org.apache.spark.sql.types.star
+L20 case class v4217 ( v4218 : DataStreamReader )
+L22 def v1573 : DataStreamReader =
+L26 def v4219 : DataStreamReader =
+L30 def v4220 : DataStreamReader =
+L34 def v273 ( v1572 : String , v4221 : Int , v191 : String ) : DataStreamReader =
+L38 def v1831 : DataStreamReader =
+L43 def v2111 : DataStreamReader =
+L49 case class v4222 [ v59 ] ( v4223 : DataStreamWriter [ v59 ] )
+L51 def v1573 : DataStreamWriter [ v59 ] =
+L55 def v4219 : DataStreamWriter [ v59 ] =
+L59 def v4220 : DataStreamWriter [ v59 ] =
+L63 def v4224 ( v19 : String ) : DataStreamWriter [ v59 ] =
+L67 def v1831 : DataStreamWriter [ v59 ] =
+L71 def v2111 : DataStreamWriter [ v59 ] =
+L77 case class v4225 ( v4218 : DataFrameReader )
+L79 def v1831 : DataFrameReader =
+L83 def v2111 : DataFrameReader =
+L89 case class v4226 [ v59 ] ( v4223 : DataFrameWriter [ v59 ] )
+L91 def v1831 : DataFrameWriter [ v59 ] =
+L95 def v2111 : DataFrameWriter [ v59 ] =
+L101 case class v4227 ( v55 : DataFrame )
+L103 private def v4228 ( v47 : DataType ) ( v274 : String ) : String =
+L110 case v1467 : Row => v1467 . m71 . forall ( v4229 )
+L134 def v4230 ( v3100 : String , v47 : DataType , v3101 : String = "n106" , v3102 : String = "n1333" , v3103 : String = "n940" ) : DataFrame =
+L139 assert ( v55 . schema ( v3101 ) . m78 == v4231 . m1409 && v55 . schema ( v3102 ) . m78 == v277 . m132 )
+L142 case BinaryType =>
+L143 v55 . select ( col ( v3101 ) , col ( v3102 ) . getItem ( "n1334" ) . getItem ( "n58" ) . alias ( "n188" ) )
+L145 val v4232 = v55 . withColumn ( "n389" , v303 . m1153 ( col ( v3102 ) ) ) . withColumn ( "n791" , from_json ( col ( "n389" ) , v47 ) )
+L149 v4232 . select ( v3101 , "n791.*" )
+L152 case "n1335" => v203 . m83 ( { v48 : Any => ! v4229 ( v48 ) } , BooleanType ) ( col ( "n791" ) )
+L153 case "n585" => v203 . m83 ( { v48 : Any => ! v4233 ( v48 ) } , BooleanType ) ( col ( "n791" ) )
+L158 val v1381 = v4232 . withColumn ( "n1336" , when ( v4234 , v4235 . m1410 ( lit ( v3100 ) , v4235 . m1411 ( v203 . m83 ( v4228 ( v47 ) _ , StringType ) ( col ( "n389" ) ) , StringType , v254 = lit ( INT ) , v1853 = lit ( s1387[letters,space] ) ) , col ( "n106" ) ) ) . otherwise ( lit ( null ) ) ) . filter ( col ( "n1336" ) . isNull )
+L174 v1381 . withColumn ( "n791" , v203 . m83 ( { v48 : Row => v48 } , v1381 . schema ( sql`n791` ) . m78 ) ( col ( "n791" ) ) ) . select ( v3101 , "n791.*" )
+L183 def v4236 ( v3104 : String , v19 : String = "n1337" ) : DataFrame =
+L184 v55 . withColumn ( v19 , v4235 . m1411 ( col ( v3104 ) , v55 . schema ( v3104 ) . m78 ) )
+L190 implicit def v4237 ( v4218 : DataStreamReader ) : v4217 = v4217 ( v4218 )
+L193 implicit def v4238 ( v4239 : v4217 ) : DataStreamReader = v4239 . m1412
+L196 implicit def v4240 [ v59 ] ( v4223 : DataStreamWriter [ v59 ] ) : v4222 [ v59 ] = v4222 ( v4223 )
+L199 implicit def v4241 [ v59 ] ( v4242 : v4222 [ v59 ] ) : DataStreamWriter [ v59 ] = v4242 . m1413
+L202 implicit def v4243 [ v59 ] ( v55 : DataFrame ) : v4227 = v4227 ( v55 )
+L205 implicit def v4244 [ v59 ] ( v4245 : v4227 ) : DataFrame = v4245 . m562
+L208 implicit def v4246 ( v4218 : DataFrameReader ) : v4225 = v4225 ( v4218 )
+L211 implicit def v4247 ( v4239 : v4225 ) : DataFrameReader = v4239 . m1412
+L214 implicit def v4248 [ v59 ] ( v4223 : DataFrameWriter [ v59 ] ) : v4226 [ v59 ] = v4226 ( v4223 )
+L217 implicit def v4249 [ v59 ] ( v4242 : v4226 [ v59 ] ) : DataFrameWriter [ v59 ] = v4242 . m1413

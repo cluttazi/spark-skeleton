@@ -1,0 +1,25 @@
+language PY
+L1 v1464 = spark.read.parquet(s2090[letters])
+L6 v11 = v4879().transform(v1464)
+L7 v11.toPandas()
+L9 (v3361, v2109) = v1464.randomSplit([FLOAT, FLOAT], seed=INT)
+L10 v3361.limit(INT).toPandas()
+L18 import GeneralizedLinearRegression
+L19 import Pipeline
+L22 v6449 = GeneralizedLinearRegression(k257="n1836", k252="n1555~2")
+L23 v7314 = v3351().m501(v6449).setLabelCol("n1523").setNumFeatures(INT)
+L24 v7315 = Pipeline(stages=[v7316, v7314]).fit(v3361)
+L25 v7317 = v7315.transform(v2109)
+L27 import RandomForestRegressor
+L29 v7318 = RandomForestRegressor(maxDepth=INT, maxBins=INT, numTrees=INT, minInstancesPerNode=1)
+L30 v7319 = v3351(k21=v7318, k176="n1523", k128=INT).fit(v3361)
+L33 v7320 = Pipeline(stages=[v7316, v7319]).fit(v3361)
+L34 v7321 = v7320.transform(v2109)
+L37 v7322 = v3172().transform(v7317)
+L39 v7322.toPandas()
+L40 v7323 = v3172().transform(v7321)
+L42 v7323.toPandas()
+L46 def u588(v3129):
+L47   return v5053().transform(v3129).select("n1523", "n1359", "n2097", "n2098").limit(INT).toPandas()
+L56 u588(v7317)
+L57 u588(v7321)

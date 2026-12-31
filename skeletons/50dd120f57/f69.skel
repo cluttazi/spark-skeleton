@@ -1,0 +1,12 @@
+language PY
+L8 import SQLContext
+L9 import col
+L16 spark = v1586()
+L17 sc = SQLContext(spark.sparkContext)
+L20 class u34():
+L118   def u33(v22):
+L128     v55 = spark.createDataFrame([("n317", "n318"), ("n319", "n320"), ("n321", "n322")], [sql`n182`, sql`n323`])
+L147     v405~2 = v262.transform(v55)
+L148     v405~2.select("n324").show(truncate=False)
+L149     v1596 = v405~2.filter(col("n324").isNotNull()).count()
+L150     assert (v1596 == INT)

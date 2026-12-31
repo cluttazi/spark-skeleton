@@ -1,0 +1,19 @@
+language scala
+L8 import org.apache.spark.OTHER.OTHER
+L9 import org.apache.spark.ml.OTHER
+L10 import org.apache.spark.ml.linalg.OTHER.OTHER
+L11 import org.apache.spark.ml.param.OTHER.OTHER
+L12 import org.apache.spark.ml.util.Identifiable
+L13 import org.apache.spark.sql.DataFrame
+L14 import org.apache.spark.sql.functions.{col,explode}
+L15 import org.apache.spark.sql.types.star
+L36 override protected def v3801 ( v55 : DataFrame , v3101 : String , v3815 : String , v3277 : String , v3753 : String ) : DataFrame =
+L44 val v3894 = v203 . m83 ( { ( v521 : Seq [ String ] ) => val v3911 = v3923 . m1353 ( v3810 , v521 . m239 ) val v3795 = new v3924 ( v521 , v3911 , v3814 ) ( 1 v2022 v3911 ) . map { _ => val ( v3921 , v2053 , v3812 ) = v3795 . m1329 val v3922 = v3921 . m235 ( " " ) ( v3922 , v2053 , v3812 ) } } , v3799 ( StringType ) )
+L59 val v3805 = v138 . m58 ( "n1300" , v55 )
+L61 v55 . withColumn ( v3805 , explode ( v3894 ( col ( v3919 ) ) ) ) . select ( col ( v3101 ) , col ( v3805 ) . getField ( v3808 ) . alias ( v639 ) , col ( v3805 ) . getField ( v3816 ) . alias ( v3815 ) , col ( v3805 ) . getField ( v3817 ) . alias ( v3277 ) , col ( v3753 ) )
+L71 override protected def v739 ( v47 : StructType ) : Unit =
+L72 super . m809 ( v47 )
+L74 v231 ( v47 ( v639 ) . m78 == StringType , s1351[letters,space] )
+L80 override def v159 ( v47 : StructType ) : StructType =
+L81 this . m809 ( v47 )
+L82 v47 . add ( v3919 , ArrayType ( StringType ) ) . add ( v146 , v1049 )

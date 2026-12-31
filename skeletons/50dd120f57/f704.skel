@@ -1,0 +1,9 @@
+language scala
+L8 import org.apache.spark.sql.Dataset
+L9 import org.apache.spark.sql.types.StructType
+L13 def v7495 ( v7494 : Int , v2009 : v3693 , v50 : Dataset [ _ ] , v7502 : Option [ v7572 ] ) : Unit =
+L18 def v7498 ( v7494 : Int , v2009 : v3693 , v50 : Dataset [ _ ] , v6962 : v7572 ) : Unit =
+L23 def v7607 ( v7494 : Int , v5249 : Int , v7608 : v7608~2 , v47 : StructType , v2009 : v3693 , v7535 : v7533 ) : Unit =
+L28 def v7609 ( v7494 : Int , v5249 : Int , v7608 : v7608~2 , v47 : StructType , v2009 : v3693 , v7535 : v7533 ) : Unit =
+L33 def v7610 ( v7494 : Int , v5249 : Int , v7608 : v7608~2 , v47 : StructType , v2009 : v3693 , v7535 : v7533 ) : Unit =
+L38 def v7611 ( v7494 : Int , v5249 : Int , v7608 : v7608~2 , v47 : StructType , v2009 : v3693 , v7535 : v7533 ) : Unit =

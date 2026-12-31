@@ -1,0 +1,40 @@
+language PY
+L1 import pyspark
+L2 import SparkContext
+L3 import DataFrame
+L4 import StructType, StructField
+L32 v57(pyspark.sql.m1140.DataStreamReader, "n1234", v3091)
+L39 v57(pyspark.sql.m1140.DataStreamReader, "n1235", v3092)
+L46 v57(pyspark.sql.m1140.DataStreamReader, "n1236", v3093)
+L53 v57(pyspark.sql.m1140.DataStreamReader, "n872", v3094)
+L60 v57(pyspark.sql.m1140.DataStreamWriter, "n1237", v3095)
+L67 v57(pyspark.sql.m1140.DataStreamWriter, "n1234", v3096)
+L74 v57(pyspark.sql.m1140.DataStreamWriter, "n1235", v3097)
+L81 v57(pyspark.sql.m1140.DataStreamWriter, "n1236", v3098)
+L84 def u329(v22, v3100, v47, v3101, v3102, v3103):
+L92   v2883 = SparkContext.getOrCreate()
+L93   v53 = v2883.m26
+L94   v1825 = v53.m27.m28.m29.m30.m31.m981.m1141(v22.m38)
+L95   v776 = v53.m509.m510.m673.sql.types.m78~2
+L96   v3099 = v1825.m1142(v3100, v776.fromJson(v47.json()), v3101, v3102, v3103)
+L103   v2884 = pyspark.SQLContext.getOrCreate(v2883)
+L104   return DataFrame(v3099, v2884)
+L107 v57(pyspark.sql.DataFrame, "n1238", u329)
+L110 def u330(v22, v3104, v19):
+L111   v2883 = SparkContext.getOrCreate()
+L112   v53 = v2883.m26
+L113   v1825 = v53.m27.m28.m29.m30.m31.m981.m1141(v22.m38)
+L114   v3099 = v1825.m1143(v3104, v19)
+L115   v2884 = pyspark.SQLContext.getOrCreate(v2883)
+L116   return DataFrame(v3099, v2884)
+L119 v57(pyspark.sql.DataFrame, "n1239", u330)
+L122 def u331(v22):
+L123   return v22.format(v3105).schema(StructType([StructField("n330", v2403~2, True)]))
+L128 v57(pyspark.sql.m1140.DataStreamReader, "n330", u331)
+L129 v57(pyspark.sql.DataFrameReader, "n330", u331)
+L136 v57(pyspark.sql.m1140.DataStreamWriter, "n330", v3106)
+L137 v57(pyspark.sql.DataFrameWriter, "n330", v3106)
+L144 v57(pyspark.sql.m1140.DataStreamReader, "n963", v3107)
+L145 v57(pyspark.sql.DataFrameReader, "n963", v3107)
+L152 v57(pyspark.sql.m1140.DataStreamWriter, "n963", v3108)
+L153 v57(pyspark.sql.DataFrameWriter, "n963", v3108)

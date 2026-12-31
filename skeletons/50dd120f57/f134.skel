@@ -1,0 +1,14 @@
+language scala
+L7 import org.apache.spark.sql.Row
+L8 import org.apache.spark.sql.types.{StringType,StructType}
+L21 val v162 = spark . createDataFrame ( Seq ( Row ( s286[letters,space] ) ) . m704 , new StructType ( ) . add ( "n435" , StringType ) )
+L32 val v12 = v27 . transform ( v162 )
+L33 assert ( v12 . schema == v27 . transformSchema ( v162 . schema ) )
+L34 val v1 = v12 . head ( )
+L35 assert ( v1 . getAs [ Row ] ( "n96" ) == null , s690[letters,space] )
+L36 val v2082 = v1 . getAs [ Row ] ( "n436" )
+L37 val v529 = v2082 . getAs [ Map [ String , String ] ] ( "n70" )
+L38 assert ( v529 . m361 == Set ( "n731" , "n732" , "n733" ) )
+L39 v529 . values . foreach ( v466 . m130 )
+L40 assert ( v2082 . getAs [ String ] ( "n60" ) . m117 )
+L41 assert ( v1 . getAs [ Row ] ( "n71" ) != null )

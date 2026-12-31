@@ -1,0 +1,28 @@
+language scala
+L12 import org.apache.spark.ml.OTHER
+L13 import org.apache.spark.ml.linalg.OTHER.OTHER
+L14 import org.apache.spark.ml.util.star
+L15 import org.apache.spark.ml.functions.OTHER
+L16 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L17 import org.apache.spark.sql.types.star
+L19 import org.apache.spark.sql.functions.{col,element_at,struct,when}
+L23 import org.apache.spark.ml.param.Param
+L60 override protected def v121 ( v47 : StructType ) : v123 = new v123 ( ) . m57 ( v1040 . m132 )
+L67 override protected def v72 : Row => String =
+L76 private [ this ] def v1041 ( v1 : Row ) : String =
+L83 v64 ( v1 , v917 )
+L97 override protected def v78 : Row => Option [ v79 ] =
+L111 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L112 var v12 = super . transform ( v50 )
+L114 val v309 = col ( v1042 )
+L118 val v500 = v245 . m388 ( v309 . getField ( "n71" ) , v1043 . m389 )
+L119 v12 = v12 . withColumn ( v1044 , when ( v309 . isNotNull , v500 ) )
+L123 val v518 = element_at ( v309 . getField ( "n93" ) , 1 ) . getField ( "n171" )
+L124 v12 . withColumn ( v1042 , when ( v309 . isNotNull , v1045 ( v518 ) ) )
+L127 override def v159 ( v47 : StructType ) : StructType =
+L128 val v1046 = super . transformSchema ( v47 )
+L129 val v1047 = v1046 . m72 . m53 ( _ . m41 == v146 )
+L131 val v1048 = StructField ( v146 , v1049 , nullable = true )
+L132 var v1050 = StructType ( v1047 : + v1048 )
+L135 v1050 = v1050 . add ( v1044 , v1051 )
+L138 v1050

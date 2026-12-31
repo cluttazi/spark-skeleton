@@ -1,0 +1,21 @@
+language scala
+L6 import org.apache.spark.ml.classification.{ProbabilisticClassificationModel,ProbabilisticClassifier}
+L7 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L8 import org.apache.spark.ml.{Estimator,Model,Transformer}
+L9 import org.apache.spark.ml.param.{DoubleParam,Param,ParamMap,StringArrayParam}
+L10 import org.apache.spark.sql.{DataFrame,Dataset}
+L11 import org.apache.spark.sql.types.StructType
+L17 class v5565 ( override val v125 : String = "n1544" ) extends Transformer with v770
+L84 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame = v50 . toDF ( )
+L86 override def v159 ( v47 : StructType ) : StructType = v47
+L499 class v5566 ( override val v125 : String = "n1545" ) extends Model [ v5566 ] with v770
+L504 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame = v50 . toDF ( )
+L506 override def v159 ( v47 : StructType ) : StructType = v47
+L511 class v5567 ( override val v125 : String = "n1546" ) extends Estimator [ v5566 ] with v770
+L519 override def v777 ( v50 : Dataset [ _ ] ) : v5566 = new v5566 ( )
+L521 override def v159 ( v47 : StructType ) : StructType = v47
+L526 class v5568 ( override val v125 : String = "n1547" ) extends ProbabilisticClassificationModel [ Vector , v5568 ] with v770
+L533 override def v5569 ( v2053 : Vector ) : Vector = Vectors . dense ( FLOAT , FLOAT )
+L535 override protected def v5570 ( v5571 : Vector ) : Vector = v5571
+L540 class v5572 ( override val v125 : String = "n1548" ) extends ProbabilisticClassifier [ Vector , v5572 , v5568 ] with v770
+L548 override protected def v3361 ( v50 : Dataset [ _ ] ) : v5568 = new v5568 ( )

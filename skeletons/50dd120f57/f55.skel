@@ -1,0 +1,21 @@
+language scala
+L6 import org.apache.spark.sql.Column
+L7 import org.apache.spark.sql.functions.{array,lit,map_from_arrays,struct,typedLit}
+L8 import org.apache.spark.sql.types.{LongType,MapType,StringType,StructField,StructType}
+L71 val v1051 : StructType = StructType ( Seq ( StructField ( "n220" , LongType , nullable = true ) , StructField ( "n221" , LongType , nullable = true ) , StructField ( "n78" , LongType , nullable = true ) , StructField ( "n222" , MapType ( StringType , LongType , valueContainsNull = true ) , nullable = false ) , StructField ( "n223" , MapType ( StringType , LongType , valueContainsNull = true ) , nullable = false ) ) )
+L79 private val v1309 : Column = lit ( null ) . cast ( LongType )
+L80 private val v1310 : Column = v1311 ( Map . empty [ String , Long ] )
+L82 private def v1312 ( v500 : Column , v1313 : Option [ String ] ) : Column = v1313 . map ( v19 => v500 . getField ( v19 ) . cast ( LongType ) ) . m74 ( v1309 )
+L85 private def v1314 ( v500 : Column , v1315 : Option [ ( String , Seq [ String ] ) ] , v1316 : Map [ String , Seq [ String ] ] ) : Column = v1315 match
+L89 val v1317 = v500 . getField ( v1318 )
+L92 v1316 . m74 ( v6 , Seq ( v6 ) ) . m393 ( v1317 ) ( _ . getField ( _ ) ) . cast ( LongType )
+L95 case _ => v1310
+L105 def v1082 ( v500 : Column , v1090 : v1319 ) : Column = v1082 ( v500 , v1090 , Map . empty )
+L108 private [ v956 ] def v1320 ( v500 : Column ) : Column = v1082 ( v500 , v1043 . m436 , Map ( "n199.n200" -> Seq ( "n199" , "n200" ) , "n199.n201" -> Seq ( "n199" , "n201" ) ) )
+L114 private def v1082 ( v500 : Column , v1090 : v1319 , v1321 : Map [ String , Seq [ String ] ] ) : Column =
+L116 val v1322 = v1312 ( v500 , v1090 . m437 )
+L117 val v1323 = v1312 ( v500 , v1090 . m438 )
+L118 val v1324 = v1312 ( v500 , v1090 . m439 )
+L119 val v1325 = v1314 ( v500 , v1090 . m440 , v1321 )
+L120 val v1326 = v1314 ( v500 , v1090 . m441 , Map . empty )
+L122 struct ( v1322 . alias ( "n220" ) , v1323 . alias ( "n221" ) , v1324 . alias ( "n78" ) , v1325 . alias ( "n222" ) , v1326 . alias ( "n223" ) ) . cast ( v1051 )

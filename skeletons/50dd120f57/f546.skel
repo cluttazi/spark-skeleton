@@ -1,0 +1,26 @@
+language scala
+L8 import org.apache.spark.ml.linalg.{DenseVector=>OTHER}
+L9 import org.apache.spark.sql.functions.lit
+L15 lazy val v6064 : v6065 . m1917 [ DenseVector [ Double ] ] =
+L17 yield DenseVector ( ( v48 * INT ) . m744 , ( v3126 * INT ) . m744 , ( v4888 * INT ) . m744 )
+L20 lazy val v6066 = v6067 ( v6064 , INT )
+L22 lazy val v6068 : v6065 . m1917 [ DenseVector [ Double ] ] =
+L24 yield DenseVector ( ( v48 * INT ) . m744 , ( v3126 * INT ) . m744 , ( v4888 * INT ) . m744 )
+L46 def v6069 ( v566 : Int , v6070 : Int ) : v6071 [ DenseVector [ Double ] ] =
+L48 v6071 . m1918 ( v566 ) ( DenseVector . fill ( v6070 ) ( ( scala . m204 . m1919 . m1912 - FLOAT ) * INT ) )
+L51 lazy val v6069 : v6071 [ DenseVector [ Double ] ] = v6069 ( INT , INT )
+L53 lazy val v55 = spark . createDataFrame ( v6064 . zip ( v6066 ) . map ( v38 => ( new v6072 ( v38 . m4 . m689 ) , "n1552" , v38 . m5 ) ) ) . toDF ( "n703" , "n90" , "n657" )
+L59 lazy val v6073 = spark . createDataFrame ( v6064 . zip ( v6066 ) . map ( v38 => ( new v6072 ( v38 . m4 . m689 ) . m1374 , "n1552" , v38 . m5 ) ) ) . toDF ( "n703" , "n90" , "n657" )
+L65 lazy val v6074 = spark . createDataFrame ( v6064 . zip ( v6066 ) . map ( v38 => ( new v6072 ( v38 . m4 . m689 ) , "n1552" , "n1723" ) ) ) . toDF ( "n703" , "n90" , "n657" )
+L71 lazy val v2447 = spark . createDataFrame ( v6064 . zip ( v6066 ) . take ( INT ) . map ( v38 => ( new v6072 ( v38 . m4 . m689 ) , "n1552" , v38 . m5 ) ) ) . toDF ( "n703" , "n90" , "n657" ) . withColumn ( "n1724" , lit ( Array ( 0 , 1 ) ) )
+L78 lazy val v6075 = spark . createDataFrame ( v6064 . zip ( v6066 ) . take ( INT ) . map ( v38 => ( new v6072 ( v38 . m4 . m689 ) . m1374 , "n1552" , v38 . m5 ) ) ) . toDF ( "n703" , "n90" , "n657" ) . withColumn ( "n1724" , lit ( Array ( 0 , 1 ) ) )
+L85 lazy val v6076 = spark . createDataFrame ( v6064 . zip ( v6066 ) . take ( INT ) . map ( v38 => ( new v6072 ( v38 . m4 . m689 ) , "n1552" , "n1723" ) ) ) . toDF ( "n703" , "n90" , "n657" ) . withColumn ( "n1724" , lit ( Array ( "n1723" ) ) )
+L94 def v6077 ( v6078 : v6071 [ DenseVector [ Double ] ] , v6079 : DenseVector [ Double ] , v430 : Int ) : Seq [ v6080 ] =
+L104 def v6081 ( v6078 : v6071 [ DenseVector [ Double ] ] , v430 : Int , v6079 : DenseVector [ Double ] ) : Unit =
+L114 val v6079 = DenseVector ( FLOAT , FLOAT , FLOAT )
+L117 v6081 ( v6068 , v430 , v6079 )
+L122 val v374 = Seq ( DenseVector ( FLOAT , FLOAT , FLOAT ) , DenseVector ( FLOAT , FLOAT , FLOAT ) , DenseVector ( FLOAT , FLOAT , FLOAT ) )
+L125 for ( v6 <- v374 )
+L131 v6081 ( v6069 , INT , DenseVector ( v6069 ( INT ) . m238 ) )
+L135 val v6079 = DenseVector ( v6069 ( INT ) . m238 )
+L136 v6081 ( v6069 , INT , v6079 )

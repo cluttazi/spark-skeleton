@@ -1,0 +1,17 @@
+language scala
+L8 import org.apache.spark.sql.{Column,functions=>OTHER,types=>OTHER}
+L9 import org.apache.spark.sql.internal.OTHER
+L10 import org.apache.spark.sql.types.DataType
+L13 def v1130 ( v1077 : Column ) : Column
+L19 def v1130 ( v1077 : Column ) : Column = v1077
+L25 def v1130 ( v1077 : Column ) : Column = v165~2 . split ( v165~2 . trim ( v1077 ) , v1131 )
+L31 private val v1132 : Column => Column = v1084 =>
+L38 def v1130 ( v1077 : Column ) : Column = v165~2 . from_json ( v1132 ( v1077 ) , v47 , v56 )
+L41 private def v1133 : Boolean = v396 match
+L46 private [ v1038 ] def v1134 ( v1077 : Column ) : Column =
+L68 val v1135 = new v59 . StructType ( ) . add ( "n49" , v396 ) . add ( v1136 , v59 . StringType )
+L69 val v1137 = v1132 ( v1077 )
+L70 val v1138 = v1139 ( v1137 )
+L78 v1138 . isNull || v165~2 . from_json ( v1138 , v1135 , v1140 ) . getField ( v1136 ) . isNotNull
+L81 def v396 : v59 . DataType = DataType . fromDDL ( v47 )
+L85 def v1130 ( v1077 : Column ) : Column = v165~2 . regexp_extract ( v1077 , v1141 , v1142 )

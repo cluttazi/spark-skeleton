@@ -1,0 +1,32 @@
+language scala
+L10 import org.apache.spark.ml.OTHER.OTHER
+L11 import org.apache.spark.ml.feature.star
+L12 import org.apache.spark.ml.param.star
+L13 import org.apache.spark.ml.util.star
+L14 import org.apache.spark.ml.star
+L15 import org.apache.spark.sql.Dataset
+L16 import org.apache.spark.sql.types.star
+L193 class v4111 ( override val v125 : String ) extends Estimator [ PipelineModel ] with v4154 with v769 with v127 with v134
+L283 override def v777 ( v50 : Dataset [ _ ] ) : PipelineModel =
+L284 v778 ( { try { v4155 } catch { case _ : v4069 => v4156 ( v4157 ( v50 . schema ) ) } v159 ( v50 . schema ) var v603 : List [ v4102 ] = v141 if ( v4155 ) v603 : : = new RegexTokenizer ( ) . setGaps ( v4158 ) . setPattern ( v4159 ) . setMinTokenLength ( v4160 ) . setToLowercase ( v4161 ) . setOutputCol ( v125 + "n1328" ) if ( v4162 ) { val v4163 = new StopWordsRemover ( ) . setCaseSensitive ( v4164 ) . setOutputCol ( v125 + "n1329" ) if ( v4165 == "n194" ) { v603 : : = v4163 . setStopWords ( v4166 . split ( "," ) ) } else { v603 : : = v4163 . setStopWords ( StopWordsRemover . loadDefaultStopWords ( v4165 ) ) } } if ( v4167 ) v603 : : = new NGram ( ) . setN ( v4168 ) . setOutputCol ( v125 + "n1330" ) v603 : : = new v4169 ( ) . setBinary ( v4170 ) . setNumFeatures ( v4112 ) . setOutputCol ( v125 + "n1331" ) if ( v4171 ) v603 : : = new IDF ( ) . setMinDocFreq ( v4172 ) . setOutputCol ( v125 + "n1332" ) v603 = v603 . m786 val v4173 = v603 . zip ( 0 v2022 v603 . m69 ) . map ( { v570 : ( v4102 , Int ) => val v1686 = v570 . m4 val v569 = v570 . m5 if ( v569 == 0 ) { v4174 ( v1686 , "n413" , v639 ) } else if ( v569 < v603 . m69 - 1 ) { v4174 ( v603 ( v569 - 1 ) , "n113" , v4175 ( v603 ( v569 - 1 ) , "n113" ) ) v4174 ( v1686 , "n413" , v4175 ( v603 ( v569 - 1 ) , "n113" ) ) } else { v4174 ( v603 ( v569 - 1 ) , "n113" , v4175 ( v603 ( v569 - 1 ) , "n113" ) ) val v4110 = v4174 ( v1686 , "n413" , v4175 ( v603 ( v569 - 1 ) , "n113" ) ) v4174 ( v4110 , "n113" , v146 ) } } ) val v4094 = v4173 . m786 . m817 . map ( v4175 ( _ , "n113" ) . m79 [ String ] ) val v142 = v4173 ++ Seq ( new v152 ( ) . m272 ( v4094 . m238 ) ) new Pipeline ( ) . setStages ( v142 . m238 ) . fit ( v50 ) . m1235 ( this ) } , v50 . columns . m69 )
+L351 def v159 ( v47 : StructType ) : StructType =
+L352 val v629 = v47 ( $ ( v41 ) ) . m78
+L353 v4176 ( v629 )
+L354 if ( v47 . fieldNames . contains ( $ ( v42 ) ) )
+L359 v4177 ( v47 , v4178 . m1399 ( ) )
+L362 private def v4157 ( v47 : StructType ) =
+L363 val v629 = v47 ( $ ( v41 ) ) . m78
+L364 v629 == StringType
+L367 private def v4176 ( v629 : DataType ) : Unit =
+L369 if ( v629 == ArrayType ( StringType ) )
+L370 v231 ( v629 == StringType , s1374[letters,space,edge] + s1375[letters,space] )
+L375 v231 ( v629 == StringType , s1376[letters,space] )
+L378 if ( v629 == StringType )
+L379 v231 ( v629 == ArrayType ( StringType ) , s1377[letters,space,edge] + s1378[letters,space] )
+L384 v231 ( v629 == ArrayType ( StringType ) , s1379[letters,space] )
+L388 if ( v629 == StringType )
+L389 v231 ( v629 . m228 [ ArrayType ] , s1380[letters,space,edge] + s1378[letters,space] )
+L394 v231 ( v629 . m228 [ ArrayType ] , s1381[letters,space] )
+L399 private def v4177 ( v47 : StructType , v1084 : StructField ) : StructType =
+L400 v231 ( ! v47 . fieldNames . contains ( v1084 . m41 ) , s1382[letters,space] )
+L402 StructType ( v47 . m72 : + v1084 )

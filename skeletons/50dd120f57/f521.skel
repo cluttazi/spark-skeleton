@@ -1,0 +1,28 @@
+language scala
+L8 import org.apache.spark.ml.PipelineModel
+L9 import org.apache.spark.ml.feature.{NGram,Tokenizer}
+L10 import org.apache.spark.ml.util.MLReadable
+L15 lazy val v5963 = spark . createDataFrame ( Seq ( ( 0 , s1531[letters,space] ) , ( 1 , s1641[letters,space] ) , ( INT , s1642[letters,space] ) , ( INT , "" ) ) ) . toDF ( "n64" , "n1560" )
+L21 lazy val v5964 = new Tokenizer ( ) . setInputCol ( "n1560" ) . setOutputCol ( "n431" ) . transform ( v5963 )
+L25 lazy val v5965 = new NGram ( ) . setInputCol ( "n431" ) . setOutputCol ( "n1564" ) . transform ( v5964 )
+L45 val v5968 = v5969 . fit ( v5963 ) . transform ( v5963 )
+L46 val v5970 = v5971 . fit ( v5964 ) . transform ( v5964 )
+L47 val v5972 = v5973 . fit ( v5965 ) . transform ( v5965 )
+L49 val v5974 = v5968 . m1788 ( "n703" )
+L50 val v5975 = v5970 . m1788 ( "n703" )
+L51 val v5976 = v5972 . m1788 ( "n703" )
+L53 assert ( v5974 . m69 == INT )
+L54 assert ( v5975 . m69 == INT )
+L55 assert ( v5976 . m69 == INT )
+L56 assert ( v5974 ( 0 ) ( 0 ) == FLOAT )
+L57 assert ( v5975 ( 1 ) ( INT ) == FLOAT )
+L58 assert ( v5976 ( INT ) ( INT ) == FLOAT )
+L59 assert ( v5976 ( INT ) ( 1 ) == FLOAT )
+L73 v5585 [ v179 ] ( v5969 . setInputCol ( "n431" ) , v5964 )
+L74 v5585 [ v179 ] ( v5969 . setInputCol ( "n1564" ) , v5965 )
+L75 v5585 [ v179 ] ( v5971 . setInputCol ( "n1560" ) , v5963 )
+L76 v5585 [ v179 ] ( v5969 . setInputCol ( "n1669" ) , v5964 )
+L77 v5585 [ v179 ] ( v5969 . setOutputCol ( "n431" ) , v5964 )
+L80 override def v2069 ( ) : Seq [ v2070 [ v4111 ] ] = List ( new v2070 ( new v4111 ( ) . setInputCol ( "n1560" ) , v5963 ) )
+L83 override def v1649 : MLReadable [ _ ] = v4111
+L84 override def v2229 : MLReadable [ _ ] = PipelineModel

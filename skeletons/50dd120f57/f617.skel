@@ -1,0 +1,14 @@
+language scala
+L12 import org.apache.spark.TaskContext
+L13 import org.apache.spark.internal.OTHER
+L14 import org.apache.spark.sql.star
+L15 import org.apache.spark.sql.types.star
+L99 val v6660 = TaskContext . get ( ) . resources ( ) . get ( "n1881" ) . flatMap ( _ . m2053 . map ( _ . m212 ) . m292 )
+L100 v6660
+L108 private [ v6661 ] def v6637 ( v213 : v6662 , v6633 : v6634 , v6663 : Map [ String , String ] , v6664 : Map [ String , String ] , v298 : StructType ) ( v200 : v201 [ Row ] ) : v201 [ Row ] =
+L120 val v6665 : Seq [ Any ] = v1 . getAs [ Seq [ Any ] ] ( v6663 ( v4778 ) )
+L124 val v6551 = v6666 ( v6633 , v6667 , v6665 )
+L125 ( v4778 , v6551 )
+L152 val v1464 = v298 . map ( v165 => v1 . getAs [ Any ] ( v165 . m41 ) )
+L153 Row . fromSeq ( v1464 ++ v6668 )
+L156 new v6669 [ Row ] ( v405~2 , { v213 . close ( ) v6633 . close ( ) } )

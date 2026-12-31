@@ -1,0 +1,11 @@
+language scala
+L9 import org.apache.spark.SparkEnv
+L10 import org.apache.spark.sql.Row
+L22 spark . sparkContext
+L55 v7948 . m728 ( new v1848 [ Int ] { override def v638 ( ) : Int = { v401 . m779 ( ) v5197 . await ( ) val v200 = v7548 . m275 ( v1573 . m664 , SparkEnv . m40 . m313~2 . m950 ( ) ) try v200 . m393 ( 0 ) ( ( v406 , _ ) => v406 + 1 ) finally v200 . close ( ) } } )
+L84 val v2393~2 = SparkEnv . m40 . m313~2 . m950 ( )
+L85 val v7949 = v2393~2 . serialize ( Row ( Array . fill [ v583 ] ( INT * INT ) ( 1 ) ) )
+L86 val v7950 = new Array [ v583 ] ( v7949 . m2355 ( ) )
+L87 v7949 . get ( v7950 )
+L91 v379 . m2253 ( v7950 . m69 )
+L92 v379 . write ( v7950 )

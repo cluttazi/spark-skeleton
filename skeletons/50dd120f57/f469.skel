@@ -1,0 +1,2 @@
+language scala
+L22 spark . sparkContext . setLogLevel ( "n1543" )

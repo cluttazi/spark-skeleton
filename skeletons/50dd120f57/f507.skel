@@ -1,0 +1,30 @@
+language scala
+L14 import org.apache.spark.OTHER.OTHER
+L15 import org.apache.spark.ml.classification.{LogisticRegression,LogisticRegressionModel}
+L16 import org.apache.spark.ml.feature.VectorAssembler
+L17 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L18 import org.apache.spark.ml.util.MLReadable
+L19 import org.apache.spark.sql.DataFrame
+L20 import org.apache.spark.sql.functions.avg
+L21 import org.apache.spark.sql.types.DoubleType
+L40 lazy val v1464 : DataFrame = v2918 ( * , : : ) . m113 . zip ( v1453 . m1855 ) . map {
+L42 . m71 . toDF ( "n703" , "n64" )
+L44 lazy val v1686 : LogisticRegressionModel = new LogisticRegression ( ) . setFeaturesCol ( "n703" ) . setLabelCol ( "n64" ) . fit ( v1464 )
+L51 lazy val v330 : DataFrame = Seq ( v1771 ( Vectors . dense ( 1 , 1 , 1 , 1 , 1 ) ) ) toDF "n703"
+L55 lazy val v5789 : v5812 = v5789~2 . m237~2 . setInputCol ( "n703" ) . setOutputCol ( "n1626" ) . m1849 ( v1464 ) . m1846 ( INT ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1841 ( Array ( 1 ) )
+L65 val v3391 = v1686 . transform ( v330 )
+L66 val ( v533 , v5790 , v4992 ) = v5789 . transform ( v3391 ) . select ( "n63" , "n1626" , "n1620" ) . as [ ( Vector , Seq [ Vector ] , Vector ) ] . head
+L74 val v5791 = v1686 . transform ( v1464 ) . select ( avg ( "n1359" ) ) . as [ Double ] . head
+L77 assert ( v5792 ( 0 ) === v5791 )
+L94 val v5813 = v203 . m83 ( { v3545 : Vector => val ( v48 , v3126 , v4888 ) = ( v3545 ( 0 ) , v3545 ( 1 ) , v3545 ( INT ) ) INT * v48 + FLOAT * v3126 + INT * v4888 + INT - INT * v48 * v3126 + INT * v48 * v4888 - INT * v48 * v3126 * v4888 } , DoubleType )
+L100 val v1686 = new v792 ( ) . setInputCol ( "n95" ) . setOutputCol ( "n39" ) . m344 ( v5813 )
+L108 val v3279 = new VectorAssembler ( ) . setInputCols ( Array ( "n226" , "n1009" , "n1630" ) ) . setOutputCol ( "n95" )
+L109 val v5814 = v3279 . transform ( v3890 . toDF ( "n226" , "n1009" , "n1630" ) )
+L110 val v2447~2 = v3279 . transform ( v2693 . toDF ( "n226" , "n1009" , "n1630" ) )
+L112 val v5801 = v3865 . m1856 . m237~2 . setInputCol ( "n95" ) . setOutputCol ( "n1631" ) . m1838 ( "n39" ) . m1846 ( INT ) . m1849 ( v5814 ) . m501 ( v1686 )
+L115 val v581 : Seq [ ( Vector , Double ) ] = v5801 . transform ( v2447~2 ) . orderBy ( "n226" ) . collect ( ) . map {
+L117 v1 => ( v1 . getAs [ Seq [ Vector ] ] ( "n1631" ) . head , v1 . getAs [ Vector ] ( "n1620" ) ( 0 ) )
+L120 val v15 : Seq [ ( Vector , Double ) ] = Seq ( ( Vectors . dense ( - FLOAT , FLOAT , FLOAT , FLOAT ) , 1 ) , ( Vectors . dense ( - FLOAT , FLOAT , FLOAT , FLOAT ) , 1 ) , ( Vectors . dense ( - FLOAT , FLOAT , FLOAT , FLOAT ) , 1 ) , ( Vectors . dense ( - FLOAT , FLOAT , FLOAT , FLOAT ) , 1 ) , ( Vectors . dense ( - FLOAT , FLOAT , FLOAT , FLOAT ) , 1 ) )
+L128 ( v581 v5707 v15 ) v5806
+L135 override def v2069 ( ) : Seq [ v2070 [ v5812 ] ] = Seq ( new v2070 ( v5789 , v330 ) )
+L137 override def v1649 : MLReadable [ _ ] = v5812

@@ -1,0 +1,32 @@
+language PY
+L5 import DataFrame
+L6 import StructType, StructField, StringType
+L8 import Transformer
+L9 import Param, Params
+L17 import SQLContext
+L20 spark = u224()
+L21 sc = SQLContext(spark.sparkContext)
+L24 class u437():
+L25   def u383(v22):
+L26     v2170~2 = sc.createDataFrame([("n1468", "n1469"), ("n1470", "n1471"), ("n1468", "n1471"), ("n1468", "n1423")], [sql`n1445`, sql`n316`])
+L30     return v2170~2
+L32   def u433(v22, v5409, v1464):
+L37     return sc.createDataFrame(v1464, StructType(comp(StructField(v19, StringType(), nullable=True) for v19 in v5409)))
+L47   def u434(v22):
+L51     spark = u318.m1088(v55)
+L53     assert (spark is not None)
+L54     assert (spark is sc.sparkSession)
+L56   def u435(v22):
+L57     v2170~2 = v22.u383()
+L58     v12 = u318.m1092(k102=v2170~2, k104="n1445", k105="n316")
+L69     assert (v12.collect() == v15)
+L71   def u436(v22):
+L72     v2170~2 = v22.u383()
+L73     v12 = u318.m1092(k102=v2170~2, k105="n316")
+L80     assert (v12.collect() == v15)
+L83 class u439():
+L84   class u438(Transformer):
+L85     v3029 = Param(Params.m1082(), "n1226", s1480[letters,space])
+L91     v5410 = Param(Params.m1082(), "n1472", s1480[letters,space])
+L144 if COND:
+L145   v12 = v5411.m1730()

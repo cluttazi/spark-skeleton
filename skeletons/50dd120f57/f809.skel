@@ -1,0 +1,12 @@
+language PY
+L2 import m35
+L3 import SparkSession
+L5 import length, col
+L7 spark = SparkSession.builder.appName("n2293").getOrCreate()
+L8 sc = spark.sparkContext
+L9 sc.setLogLevel("n1597")
+L12 v55 = spark.readStream.m1905().m1640(s1696[digits], INT, "n1903").load().m1142(v1015~2().add("n1552", v8359()).add("n1678", v6894()))
+L19 v2776 = v55.withColumn("n2294", length(col("n1552"))).m1143("n2294")
+L22 v1573 = v2776.writeStream.m1905().trigger(continuous="1 second").m1651("n1903").queryName("n1904").option("checkpointLocation", s2340[letters])
+L31 v608 = v1573.start()
+L32 v608.awaitTermination()

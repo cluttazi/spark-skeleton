@@ -1,0 +1,29 @@
+language scala
+L9 import org.apache.spark.SparkContext
+L10 import org.apache.spark.OTHER.OTHER
+L11 import org.apache.spark.ml.param.ParamMap
+L12 import org.apache.spark.ml.util.Identifiable
+L13 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L14 import org.apache.spark.sql.expressions.UserDefinedFunction
+L15 import org.apache.spark.sql.types.{StringType,StructType}
+L16 import org.apache.spark.sql.{DataFrame,Dataset,Row,SparkSession}
+L19 def v3282 ( v165 : Dataset [ _ ] => DataFrame ) : v143 =
+L20 new v143 ( ) . m449 ( v165 )
+L24 class v143 ( val v125 : String ) extends Transformer with v770 with v129 with v134
+L31 def v4799 ( v165 : Dataset [ _ ] => DataFrame ) : this . type =
+L32 v788 ( v4800 , v203 . m83 ( v165 , StringType ) )
+L35 def v4799 ( v165 : UserDefinedFunction ) : this . type = v788 ( v4800 , v165 )
+L37 def v4801 : Dataset [ _ ] => DataFrame =
+L38 v203 . m1422 ( $ ( v4800 ) ) . m4 . m79 [ Dataset [ _ ] => DataFrame ]
+L43 def v4802 ( v165 : StructType => StructType ) : this . type =
+L44 v788 ( v4803 , v203 . m83 ( v165 , StringType ) )
+L47 def v4802 ( v165 : UserDefinedFunction ) : this . type = v788 ( v4803 , v165 )
+L49 def v4804 : StructType => StructType =
+L50 v203 . m1422 ( $ ( v4803 ) ) . m4 . m79 [ StructType => StructType ]
+L53 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L54 v155 [ DataFrame ] ( v4801 ( v50 ) , v50 . columns . m69 )
+L60 def v159 ( v47 : StructType ) : StructType =
+L62 val sc = SparkContext . getOrCreate ( )
+L63 val v55 = SparkSession . builder ( ) . getOrCreate ( ) . createDataFrame ( sc . emptyRDD [ Row ] , v47 )
+L64 v154 ( v55 ) . schema
+L66 v4804 ( v47 )

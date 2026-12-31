@@ -1,0 +1,11 @@
+language scala
+L9 import org.apache.spark.ml.param.{Param,ParamMap}
+L10 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L11 import org.apache.spark.ml.util.Identifiable
+L12 import org.apache.spark.sql.types.StructType
+L13 import org.apache.spark.sql.{DataFrame,Dataset,functions=>OTHER,types=>OTHER}
+L17 class v7446 ( override val v125 : String ) extends Transformer with v134 with v770 with v129
+L44 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L60 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L61 v155 [ DataFrame ] ( { val v8591 = v165~2 . col ( v8592 ) val v8593 = v8594 . map ( { case ( v1881 , v1084 ) => v165~2 . col ( v8592 ) . getField ( v1084 ) . alias ( v1881 ) } ) . m71 val v4570 = v50 . schema . m1913 . map ( v165~2 . m421 ) ++ Seq ( v8591 , v8591 . getField ( v8595 ) . as ( v8595 ) , v165~2 . struct ( v8593 : _ * ) . as ( v8546 ) , v8591 . getField ( v8596 ) . as ( v8532 ) , v8591 . getField ( v7635~2 ) . as ( v8597 ) ) v50 . toDF . withColumn ( v8592 , v165~2 . from_json ( v165~2 . col ( v8598 ) , v8599 ) ) . select ( v4570 : _ * ) } , v50 . columns . m69 )
+L82 override def v159 ( v47 : StructType ) : StructType = v59 . StructType ( v47 . m72 ++ Seq ( v59 . StructField ( v8592 , v8599 , false ) , v8600 , v59 . StructField ( v8546 , v59 . StructType ( v8601 ) , false ) , v59 . StructField ( v8532 , v59 . FloatType , false ) , v59 . StructField ( v8597 , v59 . IntegerType , false ) ) )

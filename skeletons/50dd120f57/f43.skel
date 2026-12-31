@@ -1,0 +1,107 @@
+language scala
+L12 import org.apache.spark.OTHER.OTHER
+L13 import org.apache.spark.ml.OTHER
+L14 import org.apache.spark.ml.param.ParamMap
+L15 import org.apache.spark.ml.util.star
+L16 import org.apache.spark.sql.{Column,DataFrame,Dataset,Row,functions=>OTHER}
+L17 import org.apache.spark.sql.types.star
+L128 override protected def v72 : Row => String =
+L136 override private [ v87 ] def v940 ( v774 : Row ) : Map [ String , Any ] =
+L138 v943 ( v774 , s130[letters,space] , v646 )
+L140 v943 ( v774 , s131[letters,space] , v970 , v971 , v972 )
+L142 v943 ( v774 , s131[letters,space] , v973 , v974 , v975 )
+L143 val v216 = super . m369 ( v774 ) ++ v64 ( v774 , v646 ) . map ( v25 => "n55" -> v25 )
+L144 val v976 = v977 ( v978 ( v979 ( v216 , "n164" ) ) , v339 = false )
+L146 v980 ( v976 , v774 )
+L149 override protected [ v956 ] def v78 : Row => Option [ v79 ] =
+L152 val v269 = v774 . getAs [ Seq [ Row ] ] ( v239 )
+L153 Some ( v981 ( v269 , v964 ( v982 , v774 ) ) )
+L158 override def v62 ( v1 : Row ) : Boolean = super . m362 ( v1 ) || v1 . get ( v1 . fieldIndex ( v239 ) ) == null
+L164 override def v120 : DataType = v983 . m376
+L166 override protected def v984 ( v42 : String ) : Column = v985 . m377 ( v42 )
+L175 private def v986 ( v47 : StructType ) : Unit =
+L177 v987 ( v47 )
+L181 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L184 v986 ( v50 . schema )
+L185 val v55 = v50 . toDF ( )
+L187 case None => v988 ( v55 )
+L190 val v632 = v55 . columns . m59 ++ Set ( v151 , v146 ) ++ v989
+L191 val v46 = v990 . m58 ( "n165" ) ( v632 )
+L192 val v991 = v990 . m58 ( v239 + "n166" ) ( v632 + v46 )
+L193 val v992 = v990 . m378 ( v55 , v239 )
+L194 val v993 = v165~2 . lit ( null ) . cast ( v55 . schema ( v992 ) . m78 )
+L195 val v994 = v165~2 . when ( v165~2 . col ( v46 ) . isNull , v165~2 . col ( v992 ) ) . otherwise ( v993 )
+L196 val v293 = v55 . withColumn ( v46 , v995 ) . withColumn ( v991 , v994 )
+L197 val v996 = v156 ( ParamMap . empty ) . m79 [ v997 ] . m379 ( v991 )
+L198 v998 . m380 ( v996 . m381 ( v293 ) , v151 , v46 ) . drop ( v46 , v991 )
+L204 private def v988 ( v55 : DataFrame ) : DataFrame =
+L205 v155 [ DataFrame ] ( { val v999 = v55 . schema . fieldNames . m59 ++ Set ( v151 , v146 ) val v1000 = v990 . m58 ( "n167" ) ( v999 ) val v1001 = v990 . m58 ( "n168" ) ( v999 + v1000 ) val v1002 = v990 . m378 ( v55 , v239 ) val v1003 = v55 . schema ( v1002 ) . m78 val v1004 = v203 . m83 ( ( v269 : v1005 [ Row ] ) => v1006 ( v269 ) . map ( v255 => Row ( v255 , null ) ) . m75 , v243 . m94 ) val v994 = v55 . withColumn ( v1000 , v165~2 . col ( v1002 ) ) . withColumn ( v1001 , v1004 ( v165~2 . col ( v1000 ) ) ) . withColumn ( v239 , v165~2 . when ( v165~2 . col ( v1001 ) . isNotNull , v165~2 . lit ( null ) . cast ( v1003 ) ) . otherwise ( v165~2 . col ( v1000 ) ) ) val v1007 = v990 . m382 ( v55 , v151 , v243 . m94 ) match { case Some ( v1008 ) => v994 . withColumn ( v151 , v165~2 . coalesce ( v165~2 . col ( v1008 ) , v165~2 . col ( v1001 ) ) ) case None => v994 . withColumn ( v151 , v165~2 . col ( v1001 ) ) } v136 ( v1007 . schema ) . transform ( v1007 ) . drop ( v1001 ) . withColumn ( v239 , v165~2 . col ( v1000 ) ) . drop ( v1000 ) } , v55 . columns . m69 )
+L248 override def v159 ( v47 : StructType ) : StructType =
+L250 v986 ( v47 )
+L251 v1009 ( super . transformSchema ( v47 ) )
+L254 private [ v956 ] def v981 ( v269 : Seq [ Row ] , v982 : Map [ String , Any ] ) : v619 =
+L258 private def v1010 ( v269 : v1005 [ Row ] , v982 : Map [ String , Any ] ) : v619 =
+L268 override private [ v956 ] def v960 ( v961 : String ) : org . apache . spark . sql . Column =
+L269 v165~2 . element_at ( v165~2 . col ( v961 ) . getField ( "n169" ) , 1 ) . getField ( "n16" ) . getField ( "n58" )
+L273 override private [ v956 ] def v957 ( v958 : Row ) : Boolean =
+L274 val v12 = v1011 . m301 ( v958 )
+L275 val v1012 = v12 . m383 . head
+L277 Option ( v1012 . m384 . m109 ) . isEmpty && ! v985 . m385 ( v958 )
+L280 override private [ v956 ] def v959 ( v958 : Row ) : String =
+L281 val v12 = v1011 . m301 ( v958 )
+L282 v12 . m383 . head . m386
+L291 private def v1013 ( v1014 : Row , v1015 : StructType ) : Map [ String , Any ] =
+L292 if ( v1014 . m69 != v1015 . m69 )
+L295 v1015 . m72 . m77 . flatMap {
+L296 if ( v1014 . isNullAt ( v173 ) )
+L299 Some ( v3 . m41 -> v1016 ( v1014 . get ( v173 ) , v3 . m78 ) )
+L304 private def v1017 ( v25 : Any , v1018 : DataType ) : Seq [ Any ] =
+L314 private def v1019 ( v25 : Any , v1020 : DataType ) : Map [ String , Any ] =
+L327 private def v1016 ( v25 : Any , v183 : DataType ) : Any =
+L332 case v1015 : StructType =>
+L334 case v1014 : Row => v1013 ( v1014 , v1015 )
+L339 case ArrayType ( v1018 , _ ) => v1017 ( v25 , v1018 )
+L340 case MapType ( StringType , v1020 , _ ) => v1019 ( v25 , v1020 )
+L341 case _ : MapType =>
+L487 private def v1021 ( v25 : Any , v1018 : StructType , v1022 : Int , v1023 : Int ) : Map [ String , Any ] =
+L498 v1016 ( v25 , v1018 )
+L516 private def v1024 ( v255 : Row , v1022 : Int ) : String =
+L517 val v1025 = v255 . schema . fieldNames . indexOf ( "n163" )
+L518 if ( v1025 < 0 || v1025 >= v255 . m69 )
+L522 v255 . schema . m72 ( v1025 ) . m78 match
+L523 case StringType =>
+L527 if ( v255 . isNullAt ( v1025 ) )
+L531 v255 . get ( v1025 ) match
+L537 private def v1026 ( v255 : Row , v1022 : Int ) : ( Int , DataType ) =
+L538 val v1027 = v255 . schema . fieldNames . indexOf ( "n58" )
+L539 if ( v1027 < 0 || v1027 >= v255 . m69 )
+L543 v1027 -> v255 . schema . m72 ( v1027 ) . m78
+L546 private def v1028 ( v255 : Row , v1022 : Int , v1027 : Int ) : String =
+L547 if ( v255 . isNullAt ( v1027 ) )
+L550 v255 . get ( v1027 ) match
+L558 private def v1029 ( v269 : v1005 [ Row ] ) : Unit =
+L572 private def v1030 ( v255 : Row , v1022 : Int ) : Unit = try v1031 ( v255 ) catch
+L579 private def v1032 ( v255 : Row ) : Boolean =
+L580 val v371 = v255 . schema . fieldNames
+L581 val v1033 = v371 . indexOf ( "n170" )
+L582 val v380 = v371 . indexOf ( "n58" )
+L583 v1033 >= 0 && ! v255 . isNullAt ( v1033 ) && ( v380 < 0 || v255 . isNullAt ( v380 ) )
+L586 private def v1034 ( v255 : Row , v1022 : Int ) : Any =
+L587 if ( v1032 ( v255 ) )
+L590 val ( v1027 , v183 ) = v1026 ( v255 , v1022 )
+L592 case StringType =>
+L593 v1028 ( v255 , v1022 , v1027 )
+L594 case ArrayType ( v1018 : StructType , _ ) =>
+L595 v1035 ( v255 . get ( v1027 ) , v1022 ) . m77 . map {
+L599 case ArrayType ( _ : MapType , _ ) =>
+L600 v1036 ( v255 . get ( v1027 ) , v1022 )
+L601 case ArrayType ( v467 , _ ) =>
+L610 private def v1037 ( v269 : v1005 [ Row ] ) : Seq [ Map [ String , Any ] ] =
+L627 private def v1031 ( v255 : Row ) : Seq [ ( String , Any ) ] = v1031~2 . m387 {
+L629 val v173 = v255 . schema . fieldNames . indexOf ( v19 )
+L630 if ( v173 < 0 || v173 >= v255 . m69 || v255 . isNullAt ( v173 ) )
+L633 Some ( v19 -> v1016 ( v255 . get ( v173 ) , v255 . schema . m72 ( v173 ) . m78 ) )
+L637 private def v1006 ( v269 : v1005 [ Row ] ) : Option [ String ] =
+L648 private [ v1038 ] def v1039 ( v269 : Seq [ Row ] ) : Seq [ Map [ String , Any ] ] =
+L651 val ( v1027 , v183 ) = v1026 ( v255 , v1022 )
+L653 case ArrayType ( _ : MapType , _ ) =>

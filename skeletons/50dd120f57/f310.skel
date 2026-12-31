@@ -1,0 +1,6 @@
+language scala
+L6 import org.apache.spark.ml.feature.Tokenizer
+L7 import org.apache.spark.ml.param.OTHER.OTHER
+L8 import org.apache.spark.sql.DataFrame
+L18 protected override def v3781 ( v55 : DataFrame ) : DataFrame =
+L19 new Tokenizer ( ) . setInputCol ( v639 ) . setOutputCol ( v3919 ) . transform ( v55 )

@@ -1,0 +1,44 @@
+language scala
+L9 import org.apache.spark.ml.param.star
+L10 import org.apache.spark.ml.param.OTHER.OTHER
+L11 import org.apache.spark.ml.util.Identifiable
+L12 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L13 import org.apache.spark.sql.functions.star
+L14 import org.apache.spark.sql.types.star
+L15 import org.apache.spark.sql.{Column,DataFrame,Dataset,Row}
+L37 @ org . apache . spark . m588 . m1321
+L38 class v3992 ( override val v125 : String ) extends Transformer with v3927 with v3993 with v129 with v770 with v134
+L89 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L90 v155 [ DataFrame ] ( { v739 ( v50 . schema ) val v55 = v50 . withColumn ( v3994 , when ( col ( v3994 ) . cast ( LongType ) > lit ( 0 ) , lit ( 1 ) ) . otherwise ( lit ( 0 ) ) ) . cache val Row ( v3928 : Double , v3995 : Double ) = v55 . agg ( count ( "*" ) . cast ( DoubleType ) , sum ( v3994 ) . cast ( DoubleType ) ) . head val v3996 = v138 . m58 ( "n1315" , v55 . schema ) val v3929 = v138 . m58 ( "n1305" , v55 . schema ) val v3997 = v138 . m58 ( "n1316" , v55 . schema ) val v3930 = v138 . m58 ( "n1306" , v55 . schema ) val v3998 = "n1317" val v3999 = v3932 . map { v3948 => v55 . groupBy ( v3948 ) . agg ( sum ( v3994 ) . cast ( DoubleType ) . alias ( v3996 ) , count ( "*" ) . cast ( DoubleType ) . alias ( v3929 ) ) . withColumn ( v3997 , lit ( v3995 ) ) . withColumn ( v3930 , lit ( v3928 ) ) . withColumn ( v3767 , lit ( v3948 ) ) . withColumn ( v3998 , col ( v3948 ) ) } . reduce ( _ v3052~2 _ ) val v3178 = v4000 ( v3996 , v3929 , v3997 , v3930 ) . m1354 val v4001 = v3178 . m393 ( v3999 ) { case ( v4002 , ( v4003 , v4004 ) ) => v4002 . withColumn ( v4003 , v4004 ) } v55 . unpersist v4005 ( v4001 , v3998 ) } , v50 . columns . m69 )
+L134 private def v4005 ( v4001 : DataFrame , v3998 : String ) : DataFrame =
+L135 val v4006 = v4001 . alias ( "n660" ) . crossJoin ( v4001 . alias ( "n712~2" ) ) . filter ( col ( s1356[letters] ) === col ( s1357[letters] ) && col ( s1356[letters] ) > col ( s1357[letters] ) )
+L144 val v4007 = ( v4008 : Column , v4009 : Column ) => when ( v4008 === v4009 , lit ( 0 ) ) . otherwise ( v4008 - v4009 )
+L146 val v4010 = v4000 . m1355 . m1356 ( v2918 => v4007 ( col ( s1356[letters] ) , col ( s1357[letters] ) ) . alias ( v2918 ) )
+L147 val v3941 = if ( v3933 ) Seq ( col ( s1356[letters] ) . alias ( "n1318" ) , col ( s1357[letters] ) . alias ( "n1319" ) ) else Seq . empty
+L151 v4006 . withColumn ( v146 , struct ( v4010 ++ v3941 : _ * ) ) . select ( col ( s1356[letters] ) . alias ( v3767 ) , col ( s1356[letters] ) . alias ( v4011 ) , col ( s1357[letters] ) . alias ( v4012 ) , col ( v146 ) )
+L160 override def v739 ( v47 : StructType ) : Unit =
+L161 super . m809 ( v47 )
+L162 v47 ( v3994 ) . m78 match
+L163 case ByteType | ShortType | IntegerType | LongType | FloatType | DoubleType =>
+L168 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L170 override def v159 ( v47 : StructType ) : StructType =
+L171 v739 ( v47 )
+L173 StructType ( StructField ( v3767 , StringType , nullable = false ) : : StructField ( v4011 , StringType , nullable = true ) : : StructField ( v4012 , StringType , nullable = true ) : : StructField ( v146 , StructType ( v4000 . m1355 . m1356 ( StructField ( _ , DoubleType , nullable = true ) ) ) , nullable = false ) : : v141 )
+L210 val v4013 : Column = col ( v3997 ) / col ( v4014 )
+L211 val v4015 : Column = col ( v3929 ) / col ( v4014 )
+L212 val v4016 : Column = col ( v3996 ) / col ( v4014 )
+L214 def v3942 : Map [ String , Column ] = Map ( v4017 -> v4017~2 , v4018 -> v4018~2 , v4019 -> v4019~2 , v4020 -> v4020~2 , v4021 -> v4021~2 , v4022 -> v4022~2 , v4023 -> v4023~2 , v4024 -> v4024~2 , v4025 -> v4025~2 , v4026 -> v4026~2 )
+L228 def v4017~2 : Column = v4016 / v4015
+L231 def v4018~2 : Column = v4016 / ( v4015 + v4013 )
+L234 def v4019~2 : Column = v4016 / ( v4015 + v4013 - v4016 )
+L237 def v4020~2 : Column = log ( v4016 / v4013 )
+L241 def v4021~2 : Column = when ( v4017~2 === lit ( 0 ) , lit ( Double . m1266 ) ) . otherwise ( log ( v4017~2 ) )
+L245 def v4022~2 : Column = when ( v4013 === lit ( 0 ) , lit ( 0 ) ) . otherwise ( v4021~2 / log ( v4013 ) )
+L248 def v4023~2 : Column = when ( v4016 === lit ( 0 ) , lit ( 0 ) ) . otherwise ( v4021~2 / log ( v4016 ) )
+L251 def v4024~2 : Column = when ( v4015 * v4013 === lit ( 0 ) , lit ( 0 ) ) . otherwise ( log ( pow ( v4016 , INT ) / ( v4015 * v4013 ) ) )
+L255 def v4025~2 : Column =
+L256 val v1467 = pow ( v4014 , INT ) * ( lit ( 1 ) - lit ( INT ) * v4015 - lit ( INT ) * v4013 + lit ( INT ) * v4016 + lit ( INT ) * v4015 * v4013 )
+L259 val v496 = col ( v4014 ) * ( lit ( INT ) * v4015 + lit ( INT ) * v4013 - lit ( INT ) * v4016 - lit ( 1 ) )
+L260 val v1076 = pow ( v4014 , INT ) * sqrt ( ( v4015 - pow ( v4015 , INT ) ) * ( v4013 - pow ( v4013 , INT ) ) )
+L261 ( v1467 + v496 ) / v1076
+L265 def v4026~2 : Column = ( v4016 - ( v4015 * v4013 ) ) / sqrt ( v4015 * v4013 )

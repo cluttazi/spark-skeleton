@@ -1,0 +1,13 @@
+language scala
+L7 import org.apache.spark.ml.feature.Tokenizer
+L8 import org.apache.spark.ml.util.MLReadable
+L12 lazy val v5963 = spark . createDataFrame ( Seq ( ( 0 , s1531[letters,space] ) , ( 1 , s1641[letters,space] ) , ( INT , s1642[letters,space] ) , ( INT , "" ) , ( INT , ( 1 v2022 INT ) . map ( _ . m172 ) . m235 ( " " ) ) ) ) . toDF ( "n64" , "n1560" )
+L21 lazy val v5964 = new Tokenizer ( ) . setInputCol ( "n1560" ) . setOutputCol ( "n431" ) . transform ( v5963 )
+L28 lazy val v5965 = v59~2 . transform ( v5964 )
+L31 val v5966 = v5965 . collect ( ) . last . getAs [ Seq [ String ] ] ( "n1564" ) . m59
+L32 assert ( v5966 ( s1643[digits,space] ) )
+L33 assert ( v5966 ( s1581[digits] ) )
+L34 assert ( v5966 ( s1644[digits,space] ) )
+L35 assert ( v5966 . m239 == INT )
+L38 override def v2069 ( ) : Seq [ v2070 [ v4146 ] ] = List ( new v2070 ( v59~2 , v5964 ) )
+L41 override def v1649 : MLReadable [ _ ] = v4146

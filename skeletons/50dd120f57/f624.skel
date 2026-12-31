@@ -1,0 +1,9 @@
+language PY
+L8 import DataFrame, SQLContext
+L10 spark = u224()
+L11 sc = SQLContext(spark.sparkContext)
+L14 class u534():
+L15   def u3(v22, v17, v1619):
+L36     v22.m2069 = sc.createDataFrame([(1, "n1884"), (INT, "n592~2"), (INT, "n1885"), (INT, s1863[letters,space]), (INT, "n553~2"), (INT, "n1886"), (INT, "n591~2"), (INT, s1864[letters,space,quote]), (INT, "n1887"), (INT, s1865[letters,space])], [sql`n106`, sql`n93`])
+L71   def u533(v22, v162):
+L74     assert isinstance(v2447~2, DataFrame), s1866[letters,space]

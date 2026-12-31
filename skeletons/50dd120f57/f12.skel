@@ -1,0 +1,3 @@
+language scala
+L7 import org.apache.spark.sql.types.LongType
+L10 private [ v160 ] object v359 extends v360 ( v361 ( v362 = "n26" , v363 = "n27" , v364 = LongType , v365 = s36[letters] , v366 = v367 ) )

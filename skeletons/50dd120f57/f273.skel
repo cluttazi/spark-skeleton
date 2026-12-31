@@ -1,0 +1,15 @@
+language scala
+L9 import org.apache.spark.sql.functions.{
+L12 import org.apache.spark.sql.{Encoder,Encoders,Row,SparkSession}
+L46 private implicit val v3506~2 : Encoder [ v3286 ] = Encoders . product [ v3286 ]
+L51 def v3541 ( v563 : v3507 ) : Double =
+L52 val Row ( v3542 : Double ) = v563 . agg ( v3543 ( col ( "n49" ) * col ( "n49" ) ) ) . head
+L77 def v3544 ( v3545 : v3507 ) : Double =
+L78 val Row ( v25 : Double ) = v3545 . agg ( v3540 ( v3546 ( col ( "n49" ) ) ) ) . head
+L84 def v3547 ( v3545 : v3507 ) : Double =
+L85 val Row ( v25 : Double ) = v3545 . agg ( v3543 ( col ( "n49" ) ) ) . head
+L97 val spark = SparkSession . m102
+L100 spark . sparkContext . parallelize ( v1464 ) . toDF ( "n1262" ) . withColumn ( "n49" , lit ( v25 ) ) . as [ v3286 ]
+L123 def v3548 ( v3545 : v3507 ) : Double =
+L124 val Row ( v3548 : Double ) = v3545 . agg ( v3539 ( col ( "n49" ) ) ) . head
+L129 val Row ( v3549 : Double ) = v3550 . as ( "n1275" ) . join ( v3551 . as ( "n1039" ) , col ( "n1275.n1262" ) === col ( "n1039.n1262" ) , "inner" ) . agg ( v3543 ( col ( "n1275.n49" ) * col ( "n1039.n49" ) ) . as ( "n49" ) ) . head

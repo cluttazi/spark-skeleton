@@ -1,0 +1,105 @@
+language scala
+L21 import org.apache.spark.TaskContext
+L22 import org.apache.spark.sql.api.java.OTHER
+L23 import org.apache.spark.sql.catalyst.analysis.OTHER
+L24 import org.apache.spark.ml.param.ParamMap
+L25 import org.apache.spark.ml.util.Identifiable
+L26 import org.apache.spark.ml.{OTHER,OTHER,OTHER,PipelineModel}
+L27 import org.apache.spark.sql.functions.{coalesce,col,lit,struct,udf,when}
+L28 import org.apache.spark.sql.internal.OTHER
+L29 import org.apache.spark.sql.types.{BinaryType,BooleanType,DataType,MapType,StringType,StructField,StructType}
+L30 import org.apache.spark.sql.{DataFrame,Dataset,Row,SparkSession}
+L48 def v220 ( spark : SparkSession , v221 : String ) : DataFrame = v572 . m88 ( spark , v221 )
+L51 def v223 ( spark : SparkSession , v221 : String ) : v573 = v572 . m89 ( spark , v221 )
+L55 def v226 ( spark : SparkSession , v221 : String , v227 : String , v228 : Boolean ) : Unit = v572 . m91 ( spark , v221 , v227 , v228 )
+L96 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L98 val v574 = v138 . m249 ( v50 )
+L99 v155 [ DataFrame ] ( if ( v575 ( v221 ) ) { v572 . m250 ( this , v50 . toDF ( ) ) } else { v576 ( v50 . schema , v574 ) . transform ( v50 ) } , v50 . columns . m69 )
+L110 override protected def v120 : DataType = v577 . m251
+L191 private def v578 ( v1 : Row ) : Boolean =
+L192 val ( v105 , v106 , v107 ) = ( v64 ( v1 , v89 ) , v64 ( v1 , v86 ) , v64 ( v1 , v93 ) )
+L195 val v6 = v64 ( v1 , v43 ) . m53 ( _ => v108 ( v105 , v106 , v107 ) )
+L196 Seq ( v6 -> v43 , v105 -> v89 , v106 -> v86 ) . m252 {
+L202 private def v579 ( v81 : v60 [ _ ] ) : DataType =
+L204 BinaryType
+L206 BooleanType
+L208 MapType ( StringType , StringType )
+L210 StringType
+L214 private def v580 ( v581 : DataType , v15 : DataType ) : Boolean = ( v581 , v15 ) match
+L215 case ( MapType ( StringType , StringType , _ ) , MapType ( StringType , StringType , _ ) ) => true
+L221 val v582 = ( v25 , v579 ( v81 ) ) match
+L222 case ( _ : Array [ v583 ] , BinaryType ) => true
+L223 case ( _ : Boolean , BooleanType ) => true
+L224 case ( v172 : Map [ _ , _ ] , _ : MapType ) =>
+L226 case ( _ : String , StringType ) => true
+L229 v231 ( v582 , s69[letters,space] )
+L277 private def v584 ( v81 : v60 [ _ ] , v47 : StructType , v574 : v585 ) : Unit =
+L282 val v3 = v47 . m72 . find ( _ . m41 == v19 )
+L283 v231 ( v3 . m47 , s70[letters,space] )
+L284 v231 ( v47 . m72 . count ( v3 => v574 ( v3 . m41 , v19 ) ) == 1 , s71[letters,space] )
+L286 v231 ( v580 ( v3 . m40 . m78 , v579 ( v81 ) ) , s72[letters,space] )
+L291 private [ v586 ] def v587 ( v47 : StructType , v574 : v585 = v588 . m40 . m253 ) : Unit =
+L295 if ( v575 ( v221 ) ) v572 . m254 ( this , v47 )
+L303 v589 ( v590 ) . foreach ( v584 ( _ , v47 , v574 ) )
+L307 private def v591 ( v1 : Row , v590 : Boolean ) : Unit =
+L310 v67 ( v1 , v81 ) . foreach ( v592 ( v81 , _ ) )
+L313 v593 ( v1 )
+L315 v231 ( v64 ( v1 , v594 ) . m47 , s73[letters,space] )
+L319 v231 ( v64 ( v1 , v595 ) . m47 || v64 ( v1 , v596 ) . m47 , s74[letters,space] )
+L321 v231 ( v64 ( v1 , v597 ) . m47 && v64 ( v1 , v45 ) . m47 , s75[letters,space] )
+L326 private def v598 ( v1 : Row ) : Option [ String ] =
+L328 v591 ( v1 , v599 == "n92" )
+L335 private def v600 ( v1 : Row ) : String =
+L336 val v31 = v64 ( v1 , v595 ) . map ( v25 => "n5" -> v258 ( v25 ) ) . m116 ( v64 ( v1 , v596 ) . map ( v25 => "n93" -> v258 ( v601 . m255 . m256 ( v25 ) ) ) ) . m74 ( throw new v179 ( s76[letters,space] ) )
+L340 case ( v81 , v19 ) => v64 ( v1 , v81 ) . map ( v25 => v19 -> v258 ( v25 ) )
+L341 val v162 = v257 ( ( v602 : + v31 ) . m44 )
+L342 val v603 = v64 ( v1 , v604 ) . map ( v172 => "n94" -> v257 ( v172 . map { case ( v19 , v605 ) => v19 -> v258 ( v605 ) } ) )
+L344 v606 ( v257 ( Map [ String , v449 ] ( "n95" -> v450 ( v162 ) ) ++ v603 ) )
+L355 private def v607 ( v1 : Row ) : String =
+L356 val v608 = Seq ( s77[letters] -> v66 ( v1 , v45 ) ) ++ Seq ( v609 , v610 ) . flatMap ( v81 => v64 ( v1 , v81 ) . map ( v25 => v81 . m257 -> v25 ) ) ++ v64 ( v1 , v611 ) . map ( v25 => v611 . m257 -> v611 . m43 ( v25 ) )
+L361 v612 ( s78[letters] , v608 )
+L364 override protected def v73 : Row => String = v607 _
+L366 override protected def v78 : Row => Option [ v79 ] = v1 =>
+L369 private def v613 ( v1 : Row , v590 : Boolean ) : v96 =
+L370 v591 ( v1 , v590 )
+L372 new v614 ( v615 ( v616 , v66 ( v1 , v594 ) ) )
+L374 val v617 = new v618 ( v607 ( v1 ) )
+L375 v617 . m55 ( new v619 ( v600 ( v1 ) , v84~2 . m258 ) )
+L376 v617
+L378 v94 ( v492 , v1 , v97 = ! v590 )
+L379 if ( v578 ( v1 ) )
+L386 override protected def v112 ( v47 : StructType ) : Row => Option [ v96 ] = v1 => Option ( v1 ) . map ( v613 ( _ , v599 == "n92" ) )
+L395 private def v620 ( v442 : DataFrame , v621 : String , v622 : String ) : DataFrame =
+L396 val v379 = col ( v623 ( v621 ) )
+L397 val v624 = struct ( v379 . getField ( "n96" ) . alias ( "n24" ) , struct ( struct ( lit ( "n97" ) . alias ( "n98" ) , lit ( 1 ) . alias ( "n99" ) , lit ( 1 ) . alias ( "n100" ) ) . alias ( "n101" ) , coalesce ( v379 . getField ( "n102" ) , lit ( 0 ) ) . alias ( "n103" ) , v379 . getField ( "n25" ) . alias ( "n104" ) ) . alias ( "n25" ) )
+L401 v442 . withColumn ( v622 , when ( v379 . getField ( "n96" ) . isNotNull , v624 ) . otherwise ( col ( v623 ( v622 ) ) ) )
+L405 override protected def v136 ( v47 : StructType ) : PipelineModel = v576 ( v47 , v588 . m40 . m253 )
+L408 private def v625 ( v47 : StructType , v626 : String , v627 : String ) : v143 =
+L410 val v196 = v300 . map ( v19 => col ( v623 ( v19 ) ) . alias ( v19 ) )
+L411 val v628 = if ( v196 . m117 ) v196 else Seq ( lit ( false ) . alias ( "n13" ) )
+L412 val v371 = if ( v300 . m117 ) v300 . map ( v47 ( _ ) )
+L413 else Seq ( StructField ( "n13" , BooleanType , nullable = false ) )
+L414 val v629 = StructType ( v371 )
+L415 val v187 = udf ( ( v1 : Row ) => v598 ( v1 ) )
+L416 v143 ( _ . withColumn ( v626 , struct ( v628 : _ * ) ) . withColumn ( v627 , v187 ( col ( v626 ) ) ) . withColumn ( v626 , when ( col ( v627 ) . isNull , col ( v626 ) ) ) ) . m259 ( ( v162 : StructType ) => v162 . add ( v626 , v629 , v429 = true ) . add ( v627 , StringType , v429 = true ) )
+L424 val v630 = struct ( lit ( None . m75 ) . cast ( StringType ) . alias ( "n105" ) , lit ( None . m75 ) . cast ( StringType ) . alias ( "n106" ) , lit ( "n107" ) . alias ( "n25" ) , lit ( 0 ) . alias ( "n102" ) , lit ( "" ) . alias ( "n108" ) , col ( v627 ) . alias ( "n96" ) )
+L427 v143 ( v442 => { val v12 = v442 . withColumn ( v631 , when ( col ( v627 ) . isNotNull , v630 ) . otherwise ( col ( v623 ( v631 ) ) ) ) v620 ( v12 , v631 , v622 ) . withColumnRenamed ( v631 , v146 ) . withColumnRenamed ( v622 , v151 ) } ) . m259 ( ( v162 : StructType ) => StructType ( v162 . m72 . map { v3 => if ( v3 . m41 == v631 ) v3 . copy ( v19 = v146 ) else if ( v3 . m41 == v622 ) v3 . copy ( v19 = v151 ) else v3 } ) )
+L440 private [ v586 ] def v576 ( v47 : StructType , v574 : v585 ) : PipelineModel =
+L443 v194 . m260 ( v47 , v574 )
+L444 v231 ( ! v47 . fieldNames . exists ( v19 => v574 ( v19 , v194 . m261 ) ) && ! v47 . fieldNames . exists ( v19 => v574 ( v19 , v194 . m262 ) ) , s79[letters,space] )
+L447 val v632 = v47 . fieldNames . m59 ++ Set ( v194 . m261 , v194 . m262 )
+L448 val v626 = v586~2 . m263 ( "n109" , v632 )
+L449 val v631 = v586~2 . m263 ( "n110" , v632 + v626 )
+L451 val v622 = v586~2 . m263 ( "n111" , v632 ++ Set ( v626 , v631 ) )
+L453 val v627 = v586~2 . m263 ( "n112" , v632 ++ Set ( v626 , v631 , v622 ) )
+L455 v153 . m68 ( Array ( v194 . m264 ( v47 , v626 , v627 ) , new v145 ( ) . setInputCol ( v626 ) . setOutputCol ( v631 ) . m66 ( v622 ) . m60 ( v194 . m265 ( v47 ) ) . m61 ( v194 . m266 ( v47 ) ) . m62 ( v633 ( v194 . m267 ( v574 ) , v194 . m268 ) ) . m63 ( v194 . m269 ) . m65 ( v194 . m270 ) , v194 . m271 ( v631 , v622 , v627 ) , new v152 ( ) . m272 ( Array ( v626 , v627 ) ) ) )
+L470 override protected def v121 ( v47 : StructType ) : v122 = new v577 ( )
+L474 v231 ( Option ( TaskContext . get ( ) ) . isEmpty , s80[letters,space] )
+L481 v67 ( Row . empty , v81 ) . foreach ( v592 ( v81 , _ ) )
+L487 v94 ( v492 , Row . empty , v97 = false )
+L528 v27 . m273 ( v492 , Row . empty )
+L542 val v634 : StructType = StructType ( v635 . m132 . m72 . map ( _ . copy ( v429 = true ) ) )
+L559 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame = v155 [ DataFrame ] ( { val v636 = udf ( new v637 [ String , Row ] { override def v638 ( v274 : String ) : Row = Option ( v274 ) . map { v270 => val v309 = v635 . m274 . m275 ( v270 . m156 ) Row ( v309 . m276 . m75 , v309 . m277 . m75 , v309 . m278 , v309 . m279 , v309 . m280 , v309 . m281 . m75 ) } . m75 } , v577 . m251 ) v50 . toDF ( ) . withColumn ( v146 , v636 ( v303 . m282 ( col ( s81[letters] ) ) ) ) } , v50 . columns . m69 )
+L571 override def v159 ( v47 : StructType ) : StructType =
+L572 assert ( v47 ( v639 ) . m78 == v303 . m283 )
+L573 v47 . add ( v146 , v577 . m251 )

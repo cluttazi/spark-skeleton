@@ -1,0 +1,28 @@
+language scala
+L18 val v213 = spark
+L29 val v256 = v188 . m89 ( v213 , v723 )
+L31 assert ( v256 . m191 == 1 && v256 . m736 == 1 && v256 . m737 == 0 )
+L32 assert ( v256 . m742 == ( if ( v1965 ) 0 else 1 ) )
+L33 assert ( v256 . m741 && v256 . m739 == v1965 )
+L34 assert ( v256 . m163 == "n136" && v256 . m738 . m47 )
+L35 val v198 = v188 . m521 ( v213 , v723 ) . m156 . m743 . m72
+L36 assert ( v198 ( "n438" ) == v384 ( true ) && v198 ( "n439" ) == v384 ( v1965 ) )
+L37 assert ( v198 ( "n132" ) == v258 ( "n136" ) && v198 ( "n300" ) == v258 ( v256 . m738 . m40 ) )
+L38 val v412 = v188 . m88 ( v213 , v723 ) . collect ( ) . m71
+L39 assert ( v412 . m239 == 1 && v1573 . m722 . get ( ) == 1 )
+L40 v1803 [ v179 ] ( v27 . m248 ( v213 ) )
+L41 assert ( v188 . m89 ( v213 , v723 ) == v256 && v1573 . m722 . get ( ) == 1 )
+L42 v188 . m91 ( v213 , v723 , v256 . m738 . m40 , v228 = true )
+L43 assert ( v27 . m248 ( v213 ) . collect ( ) . m71 == v412 )
+L44 val v736 = v188 . m89 ( v213 , v723 )
+L45 assert ( v736 == v256 . copy ( v1699 = "n40" , v1966 = None ) )
+L46 assert ( v736 . m741 && v736 . m739 == v1965 && v1573 . m722 . get ( ) == 1 )
+L53 val v213 = spark . newSession ( )
+L67 val v1967 = v1968 . m728 ( new v1848 [ Unit ] { override def v638 ( ) : Unit = { assert ( v1969 . await ( INT , v1439 . m461 ) ) v359 . m778 ( v359 . m167 ( v213 , v723 ) ) { v1970 . m779 ( ) assert ( v737 . await ( INT , v1439 . m461 ) ) } } } )
+L76 val v657 = v1968 . m728 ( new v1848 [ Unit ] { override def v638 ( ) : Unit = { v1971 . set ( v1575~2 . m485 ( ) ) try { v222 . m735 ( v27 , v1464 , v392 => if ( v392 == "n556" ) { v213 . udf . register ( sql`n603` , ( v270 : String ) => sql`n644 :` + v270 ) v1969 . m779 ( ) assert ( v1970 . await ( INT , v1439 . m461 ) ) } ) } catch { case v253 : v1856 => v328 . set ( v253 ) } finally v1850 . set ( v1575~2 . m485 ( ) . m374 ) } } )
+L97 v657 . get ( INT , v1439 . m461 )
+L102 val v256 = v188 . m89 ( v213 , v723 )
+L103 assert ( v256 . m736 == INT && v256 . m737 == 1 && v256 . m738 . m47 )
+L106 v1967 . get ( INT , v1439 . m461 )
+L107 v188 . m91 ( v213 , v723 , v256 . m738 . m40 , v228 = true )
+L108 assert ( v188 . m89 ( v213 , v723 ) . m738 . isEmpty )

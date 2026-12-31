@@ -1,0 +1,26 @@
+language scala
+L9 import org.apache.spark.SparkException
+L10 import org.apache.spark.sql.DataFrame
+L11 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L12 import org.apache.spark.sql.functions.{current_timestamp,lit}
+L20 lazy val v55 : DataFrame = spark . createDataFrame ( Seq ( ( Some ( 0 ) , "n660~2" ) , ( Some ( 1 ) , "n712" ) , ( Some ( INT ) , "n1090~2" ) , ( Some ( INT ) , "" ) , ( None , "n1681" ) ) ) . toDF ( "n1678" , "n1552" ) . withColumn ( "n1682" , current_timestamp ( ) )
+L29 lazy val v2668~2 : DataFrame = ( 1 v2022 INT ) . m1300 ( v55 )
+L29 case ( _ , v5892~2 ) => v5892~2 . union ( v55 )
+L29 . repartition ( INT )
+L30 lazy val v6024 : DataFrame =
+L31 v55 . collect ( )
+L32 val v3372 = spark . createDataFrame ( v200 , v55 . schema ) . coalesce ( 1 ) . cache ( )
+L35 v3372 . count ( )
+L36 v3372 . map ( { v48 => v1575~2 . m731 ( INT ) ; v48 } ) ( ExpressionEncoder ( v3372 . schema ) )
+L40 v6025 . m867 ( v55 , v44 )
+L44 v6025 . m867 ( v6024 , v44 )
+L48 v6025 . m867 ( v6024 , v44 , Map ( "n1683" -> "n12" , "n1684" -> s1689[digits] ) )
+L52 v6025 . m867 ( v6024 , v44 , Map ( "n1683" -> "n1685" ) )
+L56 v6025 . m867 ( v6024 , v44 , Map ( "n1683" -> "n1685" , "n1686" -> "true" ) )
+L62 v6025 . m867 ( v6024 , v44 , Map ( "n1687" -> "true" ) )
+L67 v2226 [ SparkException ]
+L68 v6025 . m867 ( v55 . withColumn ( "n591" , lit ( "n1552" ) ) , v44 )
+L73 v2668~2 . write . parquet ( v5659 + v1880 . m1903 + "n1688.n1689" )
+L74 val v5893~2 = spark . readStream . schema ( v55 . schema ) . parquet ( v5659 + v1880 . m1903 + "n1688.n1689" )
+L75 val v6010 = v6025 . m39 ( v5893~2 , v44 ) . start ( )
+L76 v6010 . processAllAvailable ( )

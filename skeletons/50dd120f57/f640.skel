@@ -1,0 +1,25 @@
+language PY
+L8 import SparkSession, pyspark.sql.functions
+L11 spark = SparkSession.builder.getOrCreate()
+L35 def u554(v44: str): BODY 1 LINES
+L85 for (v526, v6796) in COND:
+L99 u138 = spark.createDataFrame([(s1912[digits,letters], s1913[letters], v6797)], sql`n444 STRING , n1924 STRING , n58 BINARY`).coalesce(1)
+L178 v6799.transform(u138).select("n444", "n463", "n458").write.parquet(v6798)
+L182 v1754 = spark.read.parquet(v6798)
+L183 v1754.select("n444", "n463.n25", "n463.n102").show(truncate=False)
+L188 v410 = spark.read.parquet(v6800)
+L189 v6801 = (pyspark.sql.functions.col("n463.n105").isNotNull() & pyspark.sql.functions.col("n463.n25").isin("n780", "n136~2", "n563~2"))
+L192 v1734 = v410.where(v6801).select("n444", pyspark.sql.functions.col("n463.n105").alias("n1925"))
+L195 v6802 = pyspark.sql.functions.udf(u554, sql`STRING`)
+L196 if v1734.where(~ v6802("n1925").eqNullSafe(pyspark.sql.functions.lit(v6803))).limit(1).count():
+L205 v6804 = v410.where(~ v6801).select("n444", "n463", "n458")
+L215 v2149 = v1731.transform(v1734).select("n444", "n463", "n458")
+L216 v6804.unionByName(v2149).write.parquet(v6805)
+L218 v405~2 = spark.read.parquet(v6805)
+L219 v405~2.selectExpr(sql`n444`, sql`n463 . n25 AS n25`, sql`n463 . n102 AS n102`, sql`get_json_object ( n463 . n96 , s82[letters] ) AS n1926`).show(truncate=False)
+L240 v2576 = v405~2.where(sql`n463 . n25 = "n365"`)
+L241 v1748 = v2576.select("n444", pyspark.sql.functions.posexplode(pyspark.sql.functions.from_json(sql`n463 . n108`, v1768).getField("n8").getField("n504")).alias("n1927", "n58"))
+L249 v371 = v1748.select("n444", "n1927", "n58.n456", pyspark.sql.functions.explode("n58.n868").alias("n1928", "n1786"))
+L255 v559 = v371.select("n444", "n1927", "n1928", pyspark.sql.functions.col("n1786.n45").alias("n45"), pyspark.sql.functions.coalesce(pyspark.sql.functions.col("n1786.n1929"), pyspark.sql.functions.col("n1786.n1930").cast(sql`STRING`), pyspark.sql.functions.col("n1786.n1931")).alias("n49"), pyspark.sql.functions.col("n1786.n67").alias("n67"), pyspark.sql.functions.col("n1786.n705").alias("n705"), pyspark.sql.functions.col("n1786.n1932").alias("n1932"), pyspark.sql.functions.expr(sql`transform ( n1786 . n1932 , n1934 -> substring ( n456 , n1934 . n890 + 1 , n1934 . n891 ) )`).alias("n1933"))
+L272 v559.orderBy("n444", "n1927", "n1928").show(truncate=False)
+L273 v1748.select("n444", "n1927", "n58.n456").show(truncate=False)

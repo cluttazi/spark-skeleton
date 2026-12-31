@@ -1,0 +1,21 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L8 import org.apache.spark.sql.DataFrame
+L16 override def v1649 : MLReadable [ _ ] = v4454
+L18 override def v2229 : MLReadable [ _ ] = v4455
+L20 override def v4430 ( v1381 : DataFrame , v3372 : DataFrame ) ( implicit v1891 : v2741 [ DataFrame ] ) : Unit =
+L21 def v5552 ( v55 : DataFrame ) =
+L23 import org.apache.spark.sql.functions.star
+L28 val v6110 = v55 . orderBy ( col ( "n1359" ) )
+L29 val v6111 : DataFrame = v6110 . withColumn ( "n64" , v6112 ( col ( "n64" ) ) )
+L30 v6111
+L32 super . m1778 ( v5552 ( v1381 ) , v5552 ( v3372 ) ) ( v1891 )
+L38 List ( new v2070 ( v275 . fit ( v55 ) , v55 ) )
+L41 override def v1649 : MLReadable [ _ ] = v4455
+L43 override def v4430 ( v1381 : DataFrame , v3372 : DataFrame ) ( implicit v1891 : v2741 [ DataFrame ] ) : Unit =
+L44 def v5552 ( v55 : DataFrame ) =
+L46 import org.apache.spark.sql.functions.star
+L51 val v6110 = v55 . orderBy ( col ( "n1359" ) )
+L52 val v6111 : DataFrame = v6110 . withColumn ( "n64" , v6112 ( col ( "n64" ) ) )
+L53 v6111
+L55 super . m1778 ( v5552 ( v1381 ) , v5552 ( v3372 ) ) ( v1891 )

@@ -1,0 +1,27 @@
+language PY
+L9 import pyspark
+L10 import SparkContext
+L11 import sql
+L12 import m35
+L13 import DataFrame
+L14 import m35
+L36 def u332(v22, v39, v3110, v3111, v3112, v1188):
+L60   v2883 = SparkContext.getOrCreate()
+L61   v1649 = v2883.m26.m27.m28.m29.m30.m31.m981.m1144.m1145
+L62   v2884 = pyspark.SQLContext.getOrCreate(v2883)
+L63   v3109 = v2884.sparkSession.m492
+L64   v3099~2 = v1649.read(v39, v3110, v3109, float(v3111), v3112, v1188)
+L72   return DataFrame(v3099~2, v2884)
+L75 v57(sql.SparkSession, "n1240", v3113(u332))
+L78 def u333(v22, v39, v3111, v3112, v1188):
+L94   v2883 = SparkContext.getOrCreate()
+L95   v1649 = v2883.m26.m27.m28.m29.m30.m31.m981.m1144.m1145
+L96   v2884 = pyspark.SQLContext.getOrCreate(v2883)
+L97   v3109 = v2884.sparkSession.m492
+L98   v3099~2 = v1649.m39(v39, v3109, float(v3111), v3112, v1188)
+L99   return DataFrame(v3099~2, v2884)
+L102 v57(sql.SparkSession, "n1241", v3113(u333))
+L105 def u334(v55, v180):
+L117   v2883 = SparkContext.getOrCreate()
+L118   v47 = v2883.m26.m27.m28.m29.m30.m31.m1055.schema.m1146
+L119   return v47.m1147(v55.m38, v180)

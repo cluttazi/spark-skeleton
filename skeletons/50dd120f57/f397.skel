@@ -1,0 +1,30 @@
+language scala
+L9 import org.apache.spark.ml.star
+L10 import org.apache.spark.ml.param.{BooleanParam,ParamMap}
+L11 import org.apache.spark.ml.util.star
+L12 import org.apache.spark.sql.types.StructType
+L13 import org.apache.spark.sql.{DataFrame,Dataset}
+L56 class v4923 ( val v125 : String ) extends Estimator [ v4924 ] with v4925 with v129 with v134
+L66 override def v159 ( v47 : StructType ) : StructType = v4926 . transformSchema ( v47 )
+L68 def v4927 ( v50 : Dataset [ _ ] ) : ( v4924 , String ) =
+L69 val v4928 = if ( v4929 ) v50 else v50 . cache ( )
+L70 val v4930 = if ( v4929 ) None else Some ( v4928 . count ( ) )
+L72 case v59~2 : Transformer => ( new v4924 ( ) . m1546 ( v59~2 ) . m1235 ( this ) , "" )
+L73 case v307 : Estimator [ _ ] =>
+L75 val v4931 = v307 . fit ( v50 )
+L77 ( new v4924 ( ) . m1546 ( v4931 ) . m1235 ( this ) , v4932 ( v4933 - v4934 , false , v4930 , v307 ) )
+L82 def v777 ( v50 : Dataset [ _ ] ) : v4924 =
+L83 v778 ( { val ( v1686 , v255 ) = v4927 ( v50 ) v2009 ( v255 ) v1686 } , v50 . columns . m69 )
+L94 class v4924 ( val v125 : String ) extends Model [ v4924 ] with v4925 with v129 with v134
+L102 def v4935 : Transformer = $ ( v1587 )
+L104 def v4936 ( v71 : Transformer ) : this . type = v788 ( v1587 , v71 )
+L108 def v4937 ( v50 : Dataset [ _ ] ) : ( DataFrame , String ) =
+L109 val v4928 = if ( v4929 ) v50 else v50 . cache ( )
+L110 val v4930 = if ( v4929 ) None else Some ( v4928 . count ( ) )
+L114 val v3015 = v4935 . transform ( v4928 )
+L116 val v4938 = if ( v4929 ) v3015 else v3015 . cache ( )
+L117 val v4939 = if ( v4929 ) None else Some ( v4938 . count ( ) )
+L121 ( v4938 , v4932 ( v4933 - v4934 , true , v4939 , v4935 ) )
+L124 def v159 ( v47 : StructType ) : StructType = v4935 . transformSchema ( v47 )
+L126 def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L127 v155 [ DataFrame ] ( { val ( v1686 , v255 ) = v4937 ( v50 ) v2009 ( v255 ) v1686 } , v50 . columns . m69 )

@@ -1,0 +1,74 @@
+language scala
+L21 import org.apache.spark.ml.param.star
+L22 import org.apache.spark.ml.{OTHER,OTHER,PipelineModel,Transformer}
+L23 import org.apache.spark.sql.functions.{col,lit,struct}
+L24 import org.apache.spark.sql.types.star
+L25 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L85 protected def v58 [ v59 ] ( v1 : Row , v38 : v60 [ v59 ] ) : Boolean =
+L93 Option ( v1 . get ( v1 . fieldIndex ( v61 ) ) ) . isEmpty
+L99 protected def v62 ( v1 : Row ) : Boolean = v63 . exists {
+L100 v58 ( v1 , v38 )
+L103 protected def v64 [ v59 ] ( v1 : Row , v38 : v60 [ v59 ] ) : Option [ v59 ] =
+L105 case v65 ( v61 ) => Option ( v1 . getAs [ v59 ] ( v61 ) )
+L111 protected def v66 [ v59 ] ( v1 : Row , v38 : v60 [ v59 ] ) : v59 = v64 ( v1 , v38 ) . m40
+L114 protected def v67 ( v1 : Row , v38 : v60 [ _ ] ) : Option [ Any ] =
+L116 case v65 ( v61 ) => Option ( v1 . get ( v1 . fieldIndex ( v61 ) ) )
+L122 protected def v68 ( v1 : Row , v38 : v60 [ _ ] ) : Any = v67 ( v1 , v38 ) . m40
+L125 protected def v69 ( v1 : Row , v70 : Set [ v60 [ _ ] ] = Set ( ) ) : Map [ String , Any ] =
+L128 v64 ( v1 , v38 ) . map ( v71 => ( v38 . m41 , v71 ) )
+L487 protected def v72 : Row => String =
+L491 protected def v73 : Row => String =
+L495 v1 : Row =>
+L497 s8[] + v74 . m42 ( v75 . flatMap ( v38 => v64 ( v1 , v38 ) . map ( v71 => v76 ( v38 ) -> v38 . m43 ( v71 ) ) ) . m44 )
+L506 v72 ( v1 ) + v77
+L511 protected def v78 : Row => Option [ v79 ]
+L521 private def v80 ( v1 : Row , v81 : v60 [ String ] ) : Option [ String ] = v82 . m45 ( v67 ( v1 , v81 ) , v81 . m41 )
+L524 private def v83 ( v1 : Row , v81 : v60 [ Map [ String , String ] ] ) : Option [ Map [ String , String ] ] = v82 . m46 ( v67 ( v1 , v81 ) , v81 . m41 )
+L529 protected def v84 : Row => String =
+L531 protected def v85 ( v1 : Row ) : Option [ String ] =
+L532 v80 ( v1 , v86 )
+L543 private [ v87 ] def v88 ( v1 : Row ) : Boolean = ! Seq ( v43 , v89 , v86 ) . exists ( v81 => v80 ( v1 , v81 ) . m47 )
+L553 protected def v90 ( v1 : Row ) : Option [ String ] =
+L554 if ( v88 ( v1 ) && v91 . m48 ( ) )
+L562 protected def v92 ( v1 : Row ) : Option [ Map [ String , String ] ] =
+L563 v83 ( v1 , v93 )
+L568 protected def v94 ( v95 : v96 , v1 : Row , v97 : Boolean = true ) : Unit =
+L572 val v98 = v99 ( v1 , v97 , v90 ( v1 ) )
+L574 v98 . m49 . foreach {
+L579 if ( v98 . m50 && v100 )
+L585 protected def v101 ( v1 : Row , v97 : Boolean = true ) : Map [ String , String ] =
+L586 v102 ( v1 , v97 , v90 ( v1 ) )
+L593 private [ v87 ] def v102 ( v1 : Row , v97 : Boolean , v103 : => Option [ String ] ) : Map [ String , String ] =
+L596 v99 ( v1 , v97 , v103 ) . m49
+L606 private def v99 ( v1 : Row , v97 : Boolean , v103 : => Option [ String ] ) : v104 . m51 =
+L610 val v6 = v80 ( v1 , v43 )
+L611 val ( v105 , v106 , v107 ) = ( v80 ( v1 , v89 ) , v85 ( v1 ) , v92 ( v1 ) )
+L613 v104 . m52 ( v6 . m53 ( _ => v108 ( v105 , v106 , v107 ) ) , v109 , v110 , v105 , v106 , v107 , v103 , v83 ( v1 , v111 ) , if ( v97 ) Option ( v84 ( v1 ) ) else None )
+L618 protected def v112 ( v47 : StructType ) : Row => Option [ v96 ] =
+L619 val v113 = v73
+L620 val v114 = v78
+L621 v1 : Row =>
+L622 if ( v62 ( v1 ) )
+L626 v95 . m54 ( new v115 ( v113 ( v1 ) ) )
+L627 v94 ( v95 , v1 )
+L631 v114 ( v1 ) . foreach ( v116 . m55 )
+L639 protected def v117 ( v47 : StructType ) : v118 =
+L640 new v119 ( ) . m56 ( v112 ( v47 ) )
+L646 protected def v120 : DataType
+L648 protected def v121 ( v47 : StructType ) : v122 =
+L649 new v123 ( ) . m57 ( v120 )
+L738 abstract class v124 ( val v125 : String ) extends Transformer with v126 with v127 with v128 with v129 with v130 with v131 with v132 with v133 with v134 with v135
+L757 protected def v117 ( v47 : StructType ) : v118
+L759 protected def v121 ( v47 : StructType ) : v122
+L761 protected def v136 ( v47 : StructType ) : PipelineModel =
+L762 val v137 = v138 . m58 ( "n12" , v47 )
+L763 val v139 = v140 . values . m59 . diff ( v47 . fieldNames . m59 )
+L764 assert ( v139 . isEmpty , s9[letters,space] )
+L774 case v141 => Seq ( lit ( false ) . alias ( "n13" ) )
+L778 val v142 = Array ( v143 ( _ . withColumn ( v137 , struct ( v144 : _ * ) ) ) , new v145 ( ) . setInputCol ( v137 ) . setOutputCol ( v146 ) . m60 ( v117 ( v47 ) ) . m61 ( v121 ( v47 ) ) . m62 ( v147 _ ) . m63 ( v148 ) . m64 ( get ( v149 ) ) . m65 ( v150 ) . m66 ( v151 ) , new v152 ( ) . m67 ( v137 ) )
+L793 v153 . m68 ( v142 )
+L796 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L798 v155 [ DataFrame ] ( v136 ( v50 . schema ) . transform ( v50 ) , v50 . columns . m69 )
+L802 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L804 override def v159 ( v47 : StructType ) : StructType =
+L805 v136 ( v47 ) . transformSchema ( v47 )

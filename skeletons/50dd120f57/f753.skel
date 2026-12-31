@@ -1,0 +1,37 @@
+language scala
+L9 import org.apache.spark.ml.Transformer
+L10 import org.apache.spark.ml.OTHER.OTHER
+L11 import org.apache.spark.ml.linalg.Vectors
+L12 import org.apache.spark.ml.param.ParamMap
+L13 import org.apache.spark.ml.util.MLWritable
+L14 import org.apache.spark.sql.DataFrame
+L49 private def v1147 ( v19 : String , v27 : v7480 , v1493 : String ) : v7480 =
+L51 v27 . write . m390 ( spark ) . save ( v39 )
+L53 case "n2172" => v6960 . m275 . m390 ( spark ) . load ( v39 )
+L54 case "n2171" => v7049 . m275 . m390 ( spark ) . load ( v39 )
+L55 case "n2173" => v7615 . m275 . m390 ( spark ) . load ( v39 )
+L124 private lazy val v7524 : DataFrame =
+L127 ( v362 , v173 / INT , Vectors . dense ( v362 , ( v173 % INT ) . m744 , ( v173 % INT ) . m744 , v173 . m744 ) )
+L129 spark . createDataFrame ( v200 ) . toDF ( "n64" , "n1484" , "n703" ) . coalesce ( 1 )
+L132 private def v777 ( v27 : v7480 ) : Transformer with v7582 =
+L134 case v3348 : v6960 => v3348 . fit ( v7524 )
+L135 case v3350 : v7049 => v3350 . fit ( v7524 )
+L136 case v3217 : v7615 => v3217 . fit ( v7524 )
+L138 v1686 . m79 [ Transformer with v7582 ]
+L154 val v1686 = v777 ( v27 )
+L156 assert ( math . abs ( v7952 ( v1686 ) - v7953 ) < FLOAT )
+L157 val v15 = v1686 . transform ( v7524 ) . collect ( ) . m71
+L160 val v7954 = v777 ( v1643 )
+L162 assert ( math . abs ( v7952 ( v7954 ) - v7953 ) < FLOAT )
+L164 assert ( v7954 . transform ( v7524 ) . collect ( ) . m71 == v15 )
+L166 v7954 . m2117 . m2305 ( )
+L169 v1686 . m2117 . m2305 ( )
+L198 val v1686 = v777 ( v27 )
+L200 val v1901 = v7952 ( v1686 )
+L201 assert ( ! v1901 . isNaN && v1901 > 0 && v1901 <= 1 )
+L202 assert ( math . abs ( v1901 - v15 ) < FLOAT )
+L203 assert ( v1686 . transform ( v7524 ) . count ( ) == v7524 . count ( ) )
+L205 v1686 . m79 [ MLWritable ] . write . save ( v39 )
+L212 assert ( math . abs ( v7952 ( v1643 ) - v1901 ) < FLOAT )
+L213 assert ( v1643 . transform ( v7524 ) . collect ( ) . m71 == v1686 . transform ( v7524 ) . collect ( ) . m71 )
+L218 v1686 . m2117 . m2305 ( )

@@ -1,0 +1,69 @@
+language PY
+L1 import numpy
+L3 import Pipeline
+L4 import OneHotEncoder, StringIndexer, VectorAssembler
+L5 import m2131
+L6 import SparkSession, pyspark.sql.functions
+L10 spark = SparkSession.builder.getOrCreate()
+L11 v7013 = INT
+L12 if (v7013 <= INT):
+L17 v200 = comp((v569, (float((v569 % INT)) + (FLOAT * (v569 % INT))), float(((INT * v569) % INT)), fstring(s1978[letters], (v569 % INT)), float((((v569 % INT) + (1 if ((v569 % INT) >= INT) else 0)) % v7013))) for v569 in range(v7014))
+L27 v1464 = spark.createDataFrame(v200, sql`n106 LONG , n1987 DOUBLE , n1988 DOUBLE , n1989 STRING , n64 DOUBLE`).coalesce(1)
+L30 assert (v1464.select("n64").distinct().count() == v7013)
+L32 v5394 = StringIndexer(inputCol="n1989", outputCol="n1990", stringOrderType="n1991")
+L35 v3839 = OneHotEncoder(inputCols=["n1990"], outputCols=["n1992"], dropLast=False)
+L38 v3279 = VectorAssembler(inputCols=(v7015 + ["n1992"]), outputCol="n703")
+L41 v7016 = Pipeline(stages=[v5394, v3839, v3279]).fit(v1464)
+L42 v293 = v7016.transform(v1464)
+L44 v1686 = v6960(k221="n1993", k207="n703", k176="n64", k222="n1994", k212=INT, k211=INT, k223=1, k224=1, k225=1, k129=INT).fit(v293)
+L57 v7013 = v1686.m2132()
+L58 v7017 = v1686.m2133()
+L59 v427 = v293.schema["n703"].m200["n1325"]
+L60 v4722 = sorted(comp(v352~2 for v1701 in v427["n1995"].values() for v352~2 in v1701), k40=lambda v352~2: v352~2["n1278"])
+L64 if ((v7017 != v427["n1420"]) or (comp(v352~2["n1278"] for v352~2 in v4722) != list(range(v7017)))):
+L70 v7018 = comp(v352~2["n44"] for v352~2 in v4722)
+L71 assert (v7018[slice(None, INT, None)] == v7015)
+L72 assert ((v7013 == INT) and ((v7017 + 1) != v7013))
+L73 assert (v7017 == (len(v7015) + v7016.m668[1].m2134[0]))
+L74 print(list(enumerate(v7018)))
+L75 v6506 = v1686.transform(v293)
+L76 v7019 = v6506.withColumn("n1996", m2131("n1994"))
+L77 v7020 = (v7013 * (v7017 + 1))
+L78 v7021 = pyspark.sql.functions.exists(pyspark.sql.functions.col("n1996"), lambda v25: ((v25.isNull() | pyspark.sql.functions.isnan(v25)) | (pyspark.sql.functions.abs(v25) == pyspark.sql.functions.lit(float("n1208")))))
+L84 assert (v7019.where(((pyspark.sql.functions.col("n1996").isNull() | (pyspark.sql.functions.size("n1996") != v7020)) | v7021)).count() == 0)
+L93 v7022 = v6506.select("n106", "n1511", "n1994").orderBy("n106").limit(INT).collect()
+L99 v7023 = numpy.m2136(comp(v1.m2135.toArray() for v1 in v7022))
+L100 v7024 = numpy.m2136(comp(v1.m2137.toArray() for v1 in v7022))
+L101 v7025 = v7023.m2138(len(v7022), v7013, (v7017 + 1))
+L103 v5999 = v7025.sum(axis=INT)
+L104 v5307 = (FLOAT * numpy.m2139(FLOAT, numpy.abs(v7024)))
+L105 assert numpy.all((numpy.abs((v5999 - v7024)) <= v5307))
+L106 v3016 = v7025[(slice(None, None, None), slice(None, None, None), -1)]
+L107 assert numpy.all((numpy.abs((v3016 - v3016[slice(None, 1, None)])) <= (FLOAT * numpy.m2139(FLOAT, numpy.abs(v3016[slice(None, 1, None)])))))
+L110 v7026 = v7023.m2138(len(v7022), (v7017 + 1), v7013).transpose(0, INT, 1)
+L113 assert not numpy.all((numpy.abs((v7026.sum(axis=INT) - v7024)) <= v5307))
+L114 print(s1979[letters,space], v7025.shape)
+L116 v7027 = comp(pyspark.sql.functions.avg(pyspark.sql.functions.abs(pyspark.sql.functions.col("n1996")[((v7028 * (v7017 + 1)) + v7029)])).alias(fstring(s1980[letters], v7028, v7029)) for v7028 in range(v7013) for v7029 in range(v7017))
+L123 v7030 = v7019.agg(*v7027).first()
+L124 v7031 = comp((v7028, v7018[v7029], float(v7030[fstring(s1980[letters], v7028, v7029)])) for v7028 in range(v7013) for v7029 in range(v7017))
+L129 v7032 = spark.createDataFrame(v7031, sql`n1997 INT , n1998 STRING , n1999 DOUBLE`)
+L132 v7032.orderBy("n1997", pyspark.sql.functions.desc("n1999")).show((v7013 * v7017), truncate=False)
+L135 v7033 = {"n1987": [0], "n1988": [1], "n1989": list(range(len(v7015), v7017))}
+L140 assert v7033["n1989"]
+L142 for v7028 in range(v7013):
+L143   for (v7034, v7035) in v7033.items():
+L144     v7036 = sum(comp(pyspark.sql.functions.col("n1996")[((v7028 * (v7017 + 1)) + v7029)] for v7029 in v7035), pyspark.sql.functions.lit(FLOAT))
+L151     v7037.append(pyspark.sql.functions.avg(pyspark.sql.functions.abs(v7036)).alias(fstring(s1981[letters], v7028, v7034)))
+L154 v7038 = v7019.agg(*v7037).first()
+L155 v7039 = comp((v7028, v7034, float(v7038[fstring(s1981[letters], v7028, v7034)])) for v7028 in range(v7013) for v7034 in v7033)
+L160 spark.createDataFrame(v7039, sql`n1997 INT , n2000 STRING , n1999 DOUBLE`).orderBy("n1997", pyspark.sql.functions.desc("n1999")).show((v7013 * len(v7033)), truncate=False)
+L166 v7040 = v6506.select("n1994").limit((v7014 + 1)).collect()
+L167 assert (len(v7040) == v7014)
+L168 v3956 = numpy.m2136(comp(v1.m2135.toArray() for v1 in v7040)).m2138(v7014, v7013, (v7017 + 1))
+L171 v7041 = numpy.abs(v3956[(slice(None, None, None), slice(None, None, None), slice(None, -1, None))]).mean(axis=0)
+L172 for v7028 in range(v7013):
+L173   for v7029 in range(v7017):
+L174     numpy.m2086.m2087(v7030[fstring(s1980[letters], v7028, v7029)], v7041[(v7028, v7029)], k226=FLOAT, k227=FLOAT)
+L180   for (v7034, v7035) in v7033.items():
+L181     v15 = numpy.abs(v3956[(slice(None, None, None), v7028, v7035)].sum(axis=1)).mean()
+L182     numpy.m2086.m2087(v7038[fstring(s1981[letters], v7028, v7034)], v15, k226=FLOAT, k227=FLOAT)

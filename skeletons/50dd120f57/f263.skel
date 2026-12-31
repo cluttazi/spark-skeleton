@@ -1,0 +1,60 @@
+language scala
+L11 import org.apache.spark.ml.classification.ProbabilisticClassifier
+L12 import org.apache.spark.ml.{OTHER,OTHER,Estimator,Model,Pipeline,Transformer}
+L13 import org.apache.spark.ml.regression.{DecisionTreeRegressionModel,RandomForestRegressor,Regressor}
+L14 import org.apache.spark.ml.feature.VectorAssembler
+L15 import org.apache.spark.ml.functions.OTHER
+L16 import org.apache.spark.ml.param.OTHER.OTHER
+L17 import org.apache.spark.ml.param.{Param,ParamMap,Params}
+L18 import org.apache.spark.ml.util.Identifiable
+L19 import org.apache.spark.sql.functions.{col,udf}
+L20 import org.apache.spark.sql.{DataFrame,Dataset}
+L21 import org.apache.spark.sql.types.{DoubleType,StructField,StructType}
+L31 class v3416 ( override val v125 : String ) extends Estimator [ v3417 ] with v129 with v3418 with v770 with v134 with v3419
+L37 type v3420 = Estimator [ _ < : Model [ _ ] with v3421 ] with v3421
+L46 override def v777 ( v50 : Dataset [ _ ] ) : v3417 =
+L48 val v3422 = v50 . schema ( v3271 ) . m78
+L49 v231 ( v3422 == DoubleType , s1325[letters,space] )
+L51 val v3423 = v3341 ( v50 )
+L52 val v3345 = this . m1236 ( new v3417 ( v125 ) ) . m1268 ( v3423 )
+L53 v3345
+L56 private def v3424 ( v1686 : Estimator [ _ < : Model [ _ ] ] , v3347 : String , v3425 : String ) : v3420 =
+L59 v1686 . copy ( v1686 . extractParamMap ( ) ) match
+L60 case v774 : Regressor [ _ , _ , _ ] => v774 . setFeaturesCol ( v3425 ) . setLabelCol ( v3347 ) . m79 [ v3420 ]
+L63 case v1076 : ProbabilisticClassifier [ _ , _ , _ ] => v1076 . setFeaturesCol ( v3425 ) . setLabelCol ( v3347 ) . m79 [ v3420 ]
+L69 private def v3360 ( v3361 : Dataset [ _ ] , v2109 : Dataset [ _ ] ) : DataFrame =
+L71 val v3353 = v3424 ( v3329 , v3271 , v3426 )
+L72 val v3355 = v3424 ( v3330 , v3272 , v3426 )
+L74 val v3362 = v3353 . fit ( v3361 )
+L75 val v3363 = v3355 . fit ( v3361 )
+L77 val v3364 = new v3365 ( ) . m1247 ( v3271 ) . m1248 ( v3362 . m1211 ) . setOutputCol ( v3427 )
+L81 val v3369 = new v152 ( ) . m272 ( Array ( v3362 . m1211 ) )
+L84 val v3366 = new v3365 ( ) . m1247 ( v3272 ) . m1248 ( v3355 . m1211 ) . setOutputCol ( v3428 )
+L88 val v3371 = new v152 ( ) . m272 ( Array ( v3355 . m1211 ) )
+L91 val v692 = new Pipeline ( ) . setStages ( Array ( v3362 , v3364 , v3369 , v3363 , v3366 , v3371 ) )
+L95 v692 . fit ( v2109 ) . transform ( v2109 )
+L98 private def v3341 ( v50 : Dataset [ _ ] ) : Array [ DecisionTreeRegressionModel ] =
+L107 val v3235 = v50 . toDF ( ) . randomSplit ( v3373 )
+L108 val ( v3361 , v2109 ) = ( v3235 ( 0 ) . cache , v3235 ( 1 ) . cache )
+L109 val v3374 = v3360 ( v3361 , v2109 )
+L110 val v3375 = v3360 ( v2109 , v3361 )
+L118 def v3429 ( v3430 : DataFrame ) : Array [ DecisionTreeRegressionModel ] =
+L119 val v3431 = v3432 . transform ( v3430 )
+L121 val v3433 = new RandomForestRegressor ( ) . setFeaturesCol ( v3434 ) . setLabelCol ( v3435 . m1269 ) . setWeightCol ( v3435 . m1270 ) . setPredictionCol ( v3435 . m1271 ) . setMaxDepth ( v3436 ) . setMinInstancesPerNode ( v3437 )
+L129 val v3438 = v3433 . fit ( v3431 )
+L131 v3438 . m1272
+L134 val v3439 = Array . concat ( v3429 ( v3374 ) , v3429 ( v3375 ) )
+L137 Seq ( v3361 , v2109 ) . foreach ( _ . unpersist )
+L139 v3439
+L142 override def v156 ( v157 : ParamMap ) : Estimator [ v3417 ] =
+L146 override def v159 ( v47 : StructType ) : StructType =
+L147 v3416 . m1249 ( v47 )
+L153 def v3378 ( v47 : StructType ) : StructType =
+L154 StructType ( v47 . m72 )
+L159 class v3417 ( val v125 : String ) extends Model [ v3417 ] with v3418 with v129 with v770 with v134
+L171 private def v3440 : Array [ DecisionTreeRegressionModel ] =
+L172 $ ( v3423 ) . map ( v48 => v48 . m79 [ DecisionTreeRegressionModel ] )
+L175 def v3441 ( v71 : Array [ DecisionTreeRegressionModel ] ) : this . type = v788 ( v3423 , v71 . map ( v48 => v48 . m79 [ Transformer ] ) )
+L224 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L225 v155 [ DataFrame ] ( { val v55 = v50 . toDF ( ) val v3442 = v3440 . m69 def v3443 ( v48 : Any ) : String = { s1326[letters] } var v3444 = 1 for ( v3445 <- v3440 ) { v3445 . setPredictionCol ( v3443 ( v3444 ) ) v3444 = v3444 + 1 } val v3446 = ( 1 v2022 v3442 ) . m238 . map { v48 => v3443 ( v48 ) } val v3279 = new VectorAssembler ( ) . setInputCols ( v3446 ) . setOutputCol ( v3435 . m1273 ) val v3447 = new v152 ( ) . m272 ( v3446 ) val v692 = new Pipeline ( ) . setStages ( v3440 ++ Array ( v3279 , v3447 ) ) val v3448 = udf { v2053 : Array [ Double ] => v3449 ( v2053 ) } val v3450 = udf { v3451 : Array [ Double ] => v3451 ( 0 ) } val v3452 = udf { v3451 : Array [ Double ] => v3451 ( 1 ) } val v3453 = udf { v3451 : Array [ Double ] => v3451 ( INT ) } val v3454 = v692 . fit ( v55 ) . transform ( v55 ) . withColumn ( v3435 . m1274 , v3448 ( v1387 ( col ( v3435 . m1273 ) ) ) ) . withColumn ( v3455 , v3450 ( col ( v3435 . m1274 ) ) ) . withColumn ( v146 , v3452 ( col ( v3435 . m1274 ) ) ) . withColumn ( v3456 , v3453 ( col ( v3435 . m1274 ) ) ) . drop ( v3435 . m1273 ) . drop ( v3435 . m1274 ) . drop ( v3435 . m1269 ) . drop ( v3435 . m1270 ) v3454 } , v50 . columns . m69 )
+L276 override def v159 ( v47 : StructType ) : StructType = v47 . add ( StructField ( v146 , DoubleType , false ) ) . add ( StructField ( v3455 , DoubleType , false ) ) . add ( StructField ( v3456 , DoubleType , false ) )

@@ -1,0 +1,87 @@
+language scala
+L11 import org.apache.spark.ml.OTHER.OTHER
+L12 import org.apache.spark.ml.util.MLReadable
+L13 import org.apache.spark.sql.functions.{col,typedLit}
+L14 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L21 lazy val v55 : DataFrame = Seq ( s1241[digits,letters] , s990[digits,letters] , s1242[digits,letters] ) . toDF ( "n5" )
+L27 lazy val v2857 : DataFrame = Seq ( s988[letters] ) . toDF ( "n5" )
+L31 lazy val v2858 : DataFrame = v55 . withColumn ( "n837" , v2233 ( col ( "n5" ) ) ) . select ( "n837" )
+L67 val v405~2 = v1686 . transform ( v55 ) . collect ( )
+L68 assert ( v405~2 ( INT ) . getString ( INT ) . m777 ( s1243[digits,letters,space] ) )
+L77 val v405~2 = v1686 . transform ( v2858 ) . collect ( )
+L78 assert ( v405~2 ( INT ) . getString ( INT ) . m777 ( s1243[digits,letters,space] ) )
+L84 override def v1649 : MLReadable [ _ ] = v2859
+L93 lazy val v55 : DataFrame = Seq ( ( s1241[digits,letters] , "n896" ) , ( s990[digits,letters] , null ) , ( s1242[digits,letters] , "n896" ) ) . toDF ( "n5" , "n255" )
+L100 lazy val v2860 : DataFrame = Seq ( ( s1241[digits,letters] , "n896" ) , ( s990[digits,letters] , null ) , ( null , "n896" ) ) . toDF ( "n5" , "n255" )
+L120 lazy val v2858 : DataFrame = v55 . withColumn ( "n837" , v2233 ( col ( "n5" ) ) ) . drop ( "n5" )
+L129 v2861 . transform ( v2860 )
+L131 assert ( v160 . transform ( v2860 ) . where ( col ( "n703" ) . isNull ) . count ( ) == 1 )
+L137 val v55 = Seq ( v1 ) . toDF ( )
+L159 assert ( v2862 . transform ( v55 ) . collect ( ) . head . getAs [ Row ] ( "n703" ) != null )
+L160 assert ( v2863 . transform ( v55 ) . collect ( ) . head . getAs [ Row ] ( "n703" ) != null )
+L165 val v339 = v160 . transform ( v55 ) . select ( "n703" ) . collect ( ) . m351 . map ( v774 => v772 ( v774 . getStruct ( 0 ) ) )
+L168 assert ( v339 . head . m1029 . m40 . head . m41 === "n1173" )
+L169 assert ( v339 ( 1 ) . m1029 . m40 . head . m41 === "n1174" )
+L174 val v339 = v2864 . transform ( v2858 ) . select ( "n703" ) . collect ( ) . m351 . map ( v774 => v772 ( v774 . getStruct ( 0 ) ) )
+L176 assert ( v339 . head . m1029 . m40 . head . m41 === "n1173" )
+L177 assert ( v339 ( 1 ) . m1029 . m40 . head . m41 === "n1174" )
+L182 val v339 = v2864 . m883 ( "n5" ) . transform ( v2858 . withColumn ( "n5" , v1311 ( null : String ) ) ) . select ( "n703" ) . collect ( ) . m351 . map ( v774 => v772 ( v774 . getStruct ( 0 ) ) )
+L186 assert ( v339 . head . m1029 . m40 . head . m41 === "n1173" )
+L187 assert ( v339 ( 1 ) . m1029 . m40 . head . m41 === "n1174" )
+L190 override def v2069 ( ) : Seq [ v2070 [ v2678 ] ] = Seq ( new v2070 ( v160 , v55 ) )
+L193 override def v1649 : MLReadable [ _ ] = v2678
+L195 override implicit lazy val v2740 : v2741 [ DataFrame ] = new v2741 [ DataFrame ]
+L196 def v2742 ( v1467 : DataFrame , v2865 : Any ) : Boolean = v2865 match
+L197 case v496 : Dataset [ _ ] =>
+L198 v2866 . m1030 ( v1467 . select ( "n703.n836~2.n517" ) , v496 . select ( "n703.n836~2.n517" ) )
+L233 val v405~2 = v55 . m884 ( v2867 , v2867~2 . m354 ( "n1175" , "n1175" ) ) . select ( "n1175" ) . collect ( )
+L236 val v2255 = v405~2 . head . getString ( 0 )
+L237 v2868 ( v2255 )
+L241 val v405~2 = v2857 . m884 ( v2867 , v2867~2 . m354 ( "n1175" , "n1175" ) ) . select ( "n1175" ) . collect ( )
+L244 val v2255 = v405~2 . head . getString ( 0 )
+L248 assert ( v2255 . m777 ( v2257 ) )
+L252 val v405~2 = v2858 . m884 ( v2869 , v2867~2 . m354 ( "n1175" , "n1175" ) ) . select ( "n1175" ) . collect ( )
+L255 val v2255 = v405~2 . head . getString ( 0 )
+L256 v2868 ( v2255 )
+L262 override def v1649 : MLReadable [ _ ] = v2867~2
+L271 lazy val v55 : DataFrame = Seq ( s786[digits,letters] ) . toDF ( "n5" )
+L282 lazy val v2858 : DataFrame = v55 . withColumn ( "n837" , v2233 ( col ( "n5" ) ) ) . select ( "n837" )
+L296 val v405~2 = v1686 . transform ( v55 )
+L297 assert ( v405~2 . head ( ) . getString ( INT ) === s1244[letters,space] )
+L303 val v405~2 = v1686 . transform ( v2858 )
+L304 assert ( v405~2 . head ( ) . getString ( INT ) === s1244[letters,space] )
+L307 override implicit lazy val v2740 : v2741 [ DataFrame ] = new v2741 [ DataFrame ]
+L308 def v2742 ( v1467 : DataFrame , v2865 : Any ) : Boolean = v2865 match
+L309 case v496 : Dataset [ _ ] =>
+L311 v2866 . m1030 ( v59~2 . transform ( v1467 ) , v59~2 . transform ( v496 ) )
+L315 override def v2069 ( ) : Seq [ v2070 [ v2870 ] ] = Seq ( new v2070 ( v2871 , v55 ) )
+L318 override def v1649 : MLReadable [ _ ] = v2870
+L327 lazy val v55 : DataFrame = Seq ( s787[digits,letters] ) . toDF ( "n5" )
+L338 lazy val v2858 : DataFrame = v55 . withColumn ( "n837" , v2233 ( col ( "n5" ) ) ) . select ( "n837" )
+L350 val v405~2 = v59~2 . transform ( v55 )
+L351 assert ( v405~2 . head ( ) . getAs [ Array [ v583 ] ] ( INT ) . m69 > INT )
+L355 val v405~2 = v2872 . transform ( v2858 )
+L356 assert ( v405~2 . head ( ) . getAs [ Array [ v583 ] ] ( INT ) . m69 > INT )
+L359 override def v2069 ( ) : Seq [ v2070 [ v2873 ] ] = Seq ( new v2070 ( v59~2 , v55 ) )
+L362 override def v1649 : MLReadable [ _ ] = v2873
+L370 lazy val v55 : DataFrame = Seq ( s787[digits,letters] ) . toDF ( "n5" )
+L380 lazy val v2858 : DataFrame = v55 . withColumn ( "n837" , v2233 ( col ( "n5" ) ) ) . select ( "n837" )
+L390 private def v2874 ( v2875 : Seq [ Row ] ) : Unit =
+L397 val v405~2 = v59~2 . transform ( v55 )
+L398 val v2876 = v405~2 . head ( ) . getAs [ Row ] ( "n517" ) . getSeq [ Row ] ( 0 )
+L402 v2874 ( v2876 )
+L406 val v405~2 = v2877 . transform ( v2858 )
+L407 val v2876 = v405~2 . head ( ) . getAs [ Row ] ( "n517" ) . getSeq [ Row ] ( 0 )
+L411 v2874 ( v2876 )
+L414 override def v2069 ( ) : Seq [ v2070 [ v2853 ] ] = Seq ( new v2070 ( v59~2 , v55 ) )
+L417 override def v1649 : MLReadable [ _ ] = v2853
+L426 lazy val v55 : DataFrame = Seq ( s787[digits,letters] ) . toDF ( "n5" )
+L437 lazy val v2858 : DataFrame = v55 . withColumn ( "n837" , v2233 ( col ( "n5" ) ) ) . select ( "n837" )
+L449 val v405~2 = v59~2 . transform ( v55 )
+L450 val v2875 = v405~2 . select ( "n1176" ) . take ( 1 ) . head . getStruct ( 0 ) . getStruct ( 0 ) . getSeq [ String ] ( 0 ) . m59
+L452 assert ( v2875 ( "n1177" ) && v2875 ( "n1178" ) )
+L456 val v405~2 = v2878 . transform ( v2858 )
+L457 val v2875 = v405~2 . select ( "n1176" ) . take ( 1 ) . head . getStruct ( 0 ) . getStruct ( 0 ) . getSeq [ String ] ( 0 ) . m59
+L459 assert ( v2875 ( "n1177" ) && v2875 ( "n1178" ) )
+L462 override def v2069 ( ) : Seq [ v2070 [ v2855 ] ] = Seq ( new v2070 ( v59~2 , v55 ) )
+L465 override def v1649 : MLReadable [ _ ] = v2855

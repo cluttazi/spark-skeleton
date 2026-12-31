@@ -1,0 +1,111 @@
+language scala
+L7 import org.apache.spark.sql.{AnalysisException,Column,DataFrame,Row,SparkSession}
+L8 import org.apache.spark.sql.functions.star
+L9 import org.apache.spark.sql.types.star
+L38 def v713 ( spark : SparkSession , v39 : String ) : String =
+L40 val v714 = org . apache . spark . m31 . m313 . m314 ( spark , v39 ) . m172
+L45 def v715 ( spark : SparkSession , v39 : String ) : Unit =
+L53 v231 ( spark . conf . getOption ( "spark.sql.extensions" ) . exists ( _ . contains ( "n120" ) ) && spark . conf . getOption ( "spark.sql.catalog.spark_catalog" ) . exists ( _ . contains ( "n121" ) ) , s96[letters,space] )
+L61 v231 ( v716 != "n122" || ( spark . sparkContext . m315 && Option ( v115~2 . m316 ) . forall ( _ . isEmpty ) ) , s97[letters,space,edge] + s98[letters,space] )
+L74 def v180 ( v19 : String ) : Column = col ( s12[quote] + v19 . replace ( s12[quote] , s13[quote] ) + s12[quote] )
+L76 def v490 ( spark : SparkSession , v39 : String , v19 : String ) : Long = spark . sql ( sql`DESCRIBE HISTORY TEMPLATE LIMIT 1` ) . select ( "n123" ) . head ( ) . getLong ( 0 )
+L79 def v717 ( spark : SparkSession , v39 : String , v19 : String , v490 : Long ) : DataFrame = spark . read . format ( "delta" ) . option ( "versionAsOf" , v490 ) . load ( v219 ( v39 , v19 ) )
+L82 def v718 ( spark : SparkSession , v39 : String , v19 : String ) : ( Long , DataFrame ) =
+L83 val v719 = v490 ( spark , v39 , v19 )
+L84 v719 -> v717 ( spark , v39 , v19 , v719 )
+L90 def v720 ( spark : SparkSession , v39 : String , v389 : v390 , v721 : ( ) => Unit ) : Unit =
+L93 val v722 = v723 . m305 ( spark . sessionState . m123 ( ) )
+L94 def v724 : Boolean = ! v722 . exists ( v723 ) || ( v722 . m317 ( v723 ) . m318 && v722 . m319 ( v723 ) . forall ( v26 => v723 . m320 . m321 == "n122" && v26 . m322 && v26 . m323 . m153 == v711 . m324 ) )
+L98 v725 ( v726 ( spark , v39 ) )
+L102 val v1 = Row ( v727 , v389 . runId , v389 . m161 , v389 . m162 , v389 . m166 , v389 . m325 , v389 . m326 , v389 . m327 , v389 . m188 , v389 . m163 , v389 . m328 . map ( Long . m329 ) . m75 , v389 . m191 . map ( Long . m329 ) . m75 , v389 . m197 . m75 )
+L114 spark . createDataFrame ( v343 . m330 ( v1 ) , v728 ) . write . format ( "delta" ) . mode ( "errorifexists" ) . save ( v219 ( v39 , v729 ) )
+L116 val v412 = v726 ( spark , v39 )
+L117 v231 ( v412 . runId == v389 . runId && v412 . m197 == v389 . m197 , s99[letters,space] )
+L122 def v726 ( spark : SparkSession , v39 : String ) : v390 =
+L124 val v722 = v723 . m305 ( spark . sessionState . m123 ( ) )
+L125 v231 ( v722 . exists ( v723 ) , s100[letters,space] )
+L126 v231 ( v722 . m318 ( v723 ) && v722 . m318 ( new v39~2 ( v723 , v729 ) ) , s101[letters,space,edge] + s102[letters,space] )
+L130 v718 ( spark , v39 , v729 ) . m5 . select ( v728 . m331 . map ( v180 ) : _ * ) . take ( INT )
+L132 case v253 : AnalysisException if v253 . m214 == "n124" =>
+L137 v231 ( v1 . getAs [ Int ] ( "n125" ) == v727 , s103[letters,space] )
+L138 v231 ( Seq ( "n126" , "n32" , "n33" , "n127" , "n128" , "n129" , "n130" , "n131" ) . forall { v19 => Option ( v1 . getAs [ String ] ( v19 ) ) . exists ( _ . m126 . m117 ) } , s104[letters,space] )
+L142 val v389 = v390 ( v1 . getAs [ String ] ( "n126" ) , v1 . getAs [ String ] ( "n32" ) , v1 . getAs [ String ] ( "n33" ) , v1 . getAs [ String ] ( "n127" ) , v1 . getAs [ String ] ( "n130" ) , v1 . getAs [ String ] ( "n131" ) , v1 . getAs [ String ] ( "n128" ) , v1 . getAs [ String ] ( "n129" ) , v1 . getAs [ String ] ( "n132" ) , Option ( v1 . getAs [ java . m332 . Long ] ( "n133" ) ) . map ( _ . m333 ) , Option ( v1 . getAs [ java . m332 . Long ] ( "n134" ) ) . map ( _ . m333 ) , Option ( v1 . getAs [ String ] ( "n135" ) ) ) ( v711 )
+L149 v231 ( v389 . m197 . forall ( _ . m126 . m117 ) , s105[letters,space] )
+L151 v231 ( Set ( "n41" , "n136" , "n40" ) . contains ( v389 . m163 ) , s106[letters,space] )
+L153 v389 . m165
+L154 v389 . m180
+L155 v389
+L166 private def v730 ( spark : SparkSession , v39 : String , v731 : String , v648 : String ) : Unit =
+L168 val v732 = spark . sql ( sql`UPDATE TEMPLATE SET TEMPLATE WHERE TEMPLATE` ) . collect ( )
+L169 v231 ( v732 . m69 == 1 && v732 . head . getLong ( 0 ) == 1 , s107[letters,space] )
+L177 def v733 ( spark : SparkSession , v39 : String , v389 : v390 , v105 : String ) : Unit =
+L178 val v662 = v726 ( spark , v39 )
+L179 v231 ( v662 . runId == v389 . runId && v662 . m197 . contains ( v105 ) , s108[letters,space] )
+L184 def v401 ( spark : SparkSession , v39 : String , v389 : v390 , v105 : String , v404 : Long , v406 : Long ) : v390 =
+L186 v231 ( v490 ( spark , v39 , v734 ) == v404 , s109[letters,space] )
+L188 v730 ( spark , v39 , sql`n132 = "n136" , n133 = TEMPLATE , n134 = TEMPLATE` , v470 ( v389 , v105 ) + sql`AND n132 = "n41"` )
+L190 v726 ( spark , v39 )
+L193 def v735 ( spark : SparkSession , v39 : String , v389 : v390 ) : String =
+L198 v730 ( spark , v39 , sql`n135 = TEMPLATE , n132 = "n136"` , sql`n126 = TEMPLATE AND n135 IS NULL AND n132 = TEMPLATE` )
+L200 v733 ( spark , v39 , v389 , v105 )
+L204 def v736 ( spark : SparkSession , v39 : String , v389 : v390 , v105 : String ) : Unit = v730 ( spark , v39 , sql`n132 = "n40" , n135 = NULL` , v470 ( v389 , v105 ) )
+L207 def v737 ( spark : SparkSession , v39 : String , v389 : v390 , v105 : String ) : Unit = v730 ( spark , v39 , sql`n135 = NULL` , v470 ( v389 , v105 ) )
+L210 def v738 ( spark : SparkSession , v698 : String , v227 : String , v228 : Boolean ) : Unit =
+L214 val v39 = v713 ( spark , v698 )
+L215 v715 ( spark , v39 )
+L216 val v389 = v726 ( spark , v39 )
+L217 v737 ( spark , v39 , v389 , v227 )
+L221 def v422 ( spark : SparkSession , v698 : String ) : ( String , v390 ) =
+L222 val v39 = v713 ( spark , v698 )
+L223 v715 ( spark , v39 )
+L224 val v389 = v726 ( spark , v39 )
+L225 v725 ( v389 )
+L226 v39 -> v389
+L229 def v739 ( v442 : DataFrame , v15 : StructType ) : Unit = v231 ( v711 . m312 . nullable ( v442 . schema ) == v711 . m312 . m285 ( v15 ) , s110[letters,space] )
+L233 def v740 ( v39 : String , v194 : DataFrame ) : Unit = v194 . write . format ( "delta" ) . mode ( "errorifexists" ) . save ( v219 ( v39 , v734 ) )
+L237 def v741 ( spark : SparkSession , v39 : String , v389 : v390 ) : ( Long , DataFrame ) =
+L238 val ( v404 , v194 ) = v718 ( spark , v39 , v734 )
+L242 val v742 = spark . sql ( sql`DESCRIBE HISTORY TEMPLATE` ) . filter ( col ( "n123" ) > 0 && col ( "n123" ) <= v404 && ! col ( "n137" ) . eqNullSafe ( lit ( "n138" ) ) )
+L245 v231 ( v742 . take ( 1 ) . isEmpty , s109[letters,space] )
+L250 def v162 ( spark : SparkSession , v39 : String , v389 : v390 ) : DataFrame =
+L252 v231 ( v490 ( spark , v39 , v734 ) == v389 . m328 . m40 , s111[letters,space,edge] + s112[letters,space] )
+L255 val v442 = v717 ( spark , v39 , v734 , v389 . m328 . m40 )
+L256 v739 ( v442 , v389 . m175 ( v389 . m165 ) )
+L257 v442
+L260 def v743 ( v442 : DataFrame , v6 : String ) : Long =
+L261 val v744 = v442 . agg ( count ( lit ( 1 ) ) , count ( v180 ( v6 ) ) , countDistinct ( v180 ( v6 ) ) ) . head ( )
+L262 val v745 = v744 . getLong ( 0 )
+L263 v231 ( v745 == v744 . getLong ( 1 ) && v745 == v744 . getLong ( INT ) , s113[letters,space] )
+L265 v745
+L269 def v746 ( spark : SparkSession , v39 : String , v19 : String , v47 : StructType ) : Unit =
+L270 val v440 = v711 . m312 . m285 ( v47 ) . m79 [ StructType ]
+L271 spark . createDataFrame ( v343 . m140 [ Row ] ( ) , v440 ) . write . format ( "delta" ) . mode ( "errorifexists" ) . save ( v219 ( v39 , v19 ) )
+L276 def v413 ( spark : SparkSession , v39 : String , v389 : v390 , v19 : String , v47 : StructType , v659 : Boolean = true ) : v414 =
+L278 val v194 = v162 ( spark , v39 , v389 )
+L280 v231 ( v743 ( v194 , v389 . m188 ) == v389 . m191 . m40 , s114[letters,space] )
+L283 val ( v719 , v200 ) = v718 ( spark , v39 , v19 )
+L284 v739 ( v200 , v47 )
+L285 val v412 = v743 ( v200 , v389 . m188 )
+L287 v231 ( v200 . select ( v180 ( v6 ) ) . join ( v194 . select ( v180 ( v6 ) ) , Seq ( v6 ) , "left_anti" ) . limit ( 1 ) . count ( ) == 0 , s115[letters,space] )
+L289 v231 ( v412 <= v389 . m191 . m40 && ( v389 . m163 != "n40" || v412 == v389 . m191 . m40 ) , s116[letters,space] )
+L292 v414 ( v719 , v200 , v412 )
+L296 def v747 ( v194 : DataFrame , v412 : v414 , v6 : String , v694 : Int ) : Seq [ Any ] = v194 . select ( v180 ( v6 ) ) . join ( v412 . m190 . select ( v180 ( v6 ) ) , Seq ( v6 ) , "left_anti" ) . take ( v694 ) . map ( _ . get ( 0 ) ) . m71
+L301 def v748 ( spark : SparkSession , v39 : String , v389 : v390 , v105 : String , v19 : String , v47 : StructType , v412 : v414 , v374 : Seq [ Any ] , v293 : DataFrame , v392 : String => Unit ) : v414 =
+L304 v733 ( spark , v39 , v389 , v105 )
+L306 v293 . write . format ( "delta" ) . mode ( "append" ) . save ( v219 ( v39 , v19 ) )
+L308 val v749 = v413 ( spark , v39 , v389 , v19 , v47 , v659 = false )
+L309 v231 ( v749 . count == v412 . count + v374 . m69 && v749 . m190 . filter ( v180 ( v389 . m188 ) . isin ( v374 : _ * ) ) . count ( ) == v374 . m69 , s117[letters,space] )
+L312 v749
+L320 def v750 ( spark : SparkSession , v39 : String , v389 : v390 , v105 : String , v19 : String , v47 : StructType , v415 : Int , v392 : String => Unit )
+L322 ( v664 : ( DataFrame , Seq [ Any ] ) => DataFrame ) : Unit =
+L325 v733 ( spark , v39 , v389 , v105 )
+L326 val v194 = v162 ( spark , v39 , v389 )
+L328 v231 ( v490 ( spark , v39 , v19 ) == v412 . m151 , s118[letters,space] )
+L330 val v374 = v747 ( v194 , v412 , v389 . m188 , v415 )
+L331 if ( v374 . m117 )
+L332 val v293 = v751 ( spark , v39 , v389 , v105 ) ( v664 ( v194 , v374 ) )
+L333 v679 ( v748 ( spark , v39 , v389 , v105 , v19 , v47 , v412 , v374 , v293 , v392 ) )
+L336 v679 ( v413 ( spark , v39 , v389 , v19 , v47 ) )
+L340 def v751 [ v59 ] ( spark : SparkSession , v39 : String , v389 : v390 , v105 : String ) ( v664 : => v59 ) : v59 = try v664 catch
+L343 try v737 ( spark , v39 , v389 , v105 ) catch
+L357 val v728 : StructType = StructType ( Seq ( StructField ( "n125" , IntegerType ) , StructField ( "n126" , StringType ) , StructField ( "n32" , StringType ) , StructField ( "n33" , StringType ) , StructField ( "n127" , StringType ) , StructField ( "n130" , StringType ) , StructField ( "n131" , StringType ) , StructField ( "n128" , StringType ) , StructField ( "n129" , StringType ) , StructField ( "n132" , StringType ) , StructField ( "n133" , LongType ) , StructField ( "n134" , LongType ) , StructField ( "n135" , StringType ) ) )

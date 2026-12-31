@@ -1,0 +1,31 @@
+language scala
+L7 import org.apache.spark.TaskContext
+L8 import org.apache.spark.ml.linalg.{DenseVector,SparseVector,Vector}
+L9 import org.apache.spark.sql.{DataFrame,Encoders,Row}
+L10 import org.apache.spark.sql.types.StructType
+L18 private [ v7499 ] def v7752 ( v1 : Row , v4662 : Int , v7753 : Int ) : Vector =
+L19 v231 ( ! v1 . isNullAt ( v4662 ) , s2133[letters,space] )
+L20 val v2053 = v1 . getAs [ Vector ] ( v4662 )
+L21 v7754 ( v2053 . m239 , v7753 )
+L22 v2053
+L25 private [ v7499 ] def v7755 ( v200 : v201 [ Row ] , v4662 : Int , v7753 : Int ) : v201 [ Row ] =
+L29 v7752 ( v1 , v4662 , v7753 )
+L34 private [ v7499 ] def v7756 ( v2170~2 : DataFrame , v5908 : String , v7753 : Int ) : Array [ Long ] =
+L37 val v4662 = v2170~2 . schema . fieldIndex ( v5908 )
+L39 v2170~2 . mapPartitions {
+L40 val v406 = v7755 ( v200 , v4662 , v7753 ) . m393 ( 0 ) ( ( v406 , _ ) => v406 + 1 )
+L41 v201 . m2259 ( ( TaskContext . getPartitionId ( ) , v406 ) )
+L42 ( Encoders . tuple ( Encoders . m2278 , Encoders . m2279 ) ) . collect ( ) . sortBy ( _ . m4 ) . map ( _ . m5 )
+L80 def v7475 ( v7741 : v201 [ Row ] , v3866~2 : String , v5908 : String ) : ( v201 [ Row ] , Boolean ) =
+L82 v7757 ( v7741 , v5908 )
+L99 def v7757 ( v7741 : v201 [ Row ] , v5908 : String ) : ( v201 [ Row ] , Boolean ) =
+L102 val v7758 = v7759 . map ( v1 => v1 . getAs [ Any ] ( v5908 ) . m228 [ DenseVector ] ) . count ( v25 => v25 )
+L105 val v7760 = v7759 . m69 - v7758
+L107 ( v7759 . m1343 ++ v7741 , v7760 > v7758 )
+L110 def v7751 ( v1 : Row , v7608 : v7608~2 ) : Array [ Double ] =
+L111 v1 . getAs [ Any ] ( v7608 . m2207 ) match
+L112 case v565 : DenseVector => v565 . m238
+L113 case v564 : SparseVector => v564 . m238
+L117 def v7761 ( v1084 : String , v47 : StructType ) : Unit =
+L118 val v183~2 = v47 ( v1084 ) . m78
+L119 if ( v183~2 != org . apache . spark . sql . types . IntegerType && v183~2 != org . apache . spark . sql . types . LongType && v183~2 != org . apache . spark . sql . types . StringType )

@@ -1,0 +1,9 @@
+language PY
+L8 import Pipeline
+L9 import LogisticRegression
+L10 import VectorAssembler
+L15 spark = u224()
+L18 class u440():
+L20   def u76(v1566):
+L21     v1566.m689 = spark.createDataFrame([(-FLOAT, 0, FLOAT), (-FLOAT, 1, FLOAT), (-FLOAT, 0, FLOAT), (FLOAT, 1, FLOAT), (FLOAT, 0, FLOAT), (FLOAT, 1, FLOAT)], [sql`NUMERIC`, sql`n323`, sql`n64`])
+L32     v1566.m623 = Pipeline(stages=[VectorAssembler(inputCols=["n1421", "n323"], outputCol="n703"), LogisticRegression()]).fit(v1566.m689)

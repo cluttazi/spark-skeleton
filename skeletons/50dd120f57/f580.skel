@@ -1,0 +1,20 @@
+language scala
+L9 import org.apache.spark.ml.PipelineModel
+L10 import org.apache.spark.ml.feature.{StringIndexer,Tokenizer}
+L11 import org.apache.spark.ml.util.MLReadable
+L17 lazy val v6334 = spark . createDataFrame ( Seq ( ( 0 , s1805[letters,space] , s1806[letters,space] ) , ( 1 , s1807[letters,space] , "n1678" ) , ( INT , "n1552" , "n1678" ) , ( INT , "n1552" , s1808[letters,space] ) ) ) . toDF ( "n64" , "n1807" , "n1808" )
+L25 lazy val v27 = new StringIndexer ( )
+L26 lazy val v6335 = new v4847 ( ) . m1973 ( v27 ) . setInputCols ( v3153 ) . setOutputCols ( v4033 )
+L31 val v6336 = new Tokenizer ( )
+L32 val v1587 = new v4847 ( ) . m1973 ( v6336 ) . setInputCols ( v3153 ) . setOutputCols ( v4033 )
+L35 val v6337 = v1587 . fit ( v6334 ) . transform ( v6334 )
+L36 val v5578 = v6337 . m1791 [ Array [ String ] ] ( "n1809" )
+L43 assert ( v5578 === v5579 )
+L47 val v6338 = v6335 . fit ( v6334 ) . transform ( v6334 )
+L48 val v6339 = v6338 . m1791 [ Array [ String ] ] ( "n1810" )
+L50 assert ( v6339 === v6340 )
+L52 val v6341 = v6338 . m1791 [ Array [ String ] ] ( "n1809" )
+L54 assert ( v6341 === v6342 )
+L56 def v2069 ( ) : Seq [ v2070 [ v4847 ] ] = List ( new v2070 ( v6335 , v6334 ) )
+L58 override def v1649 : MLReadable [ _ ] = v4847
+L60 override def v2229 : MLReadable [ _ ] = PipelineModel

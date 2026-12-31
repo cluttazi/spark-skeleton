@@ -1,0 +1,13 @@
+language scala
+L8 import org.apache.spark.ml.Pipeline
+L9 import org.apache.spark.ml.param.ParamMap
+L10 import org.apache.spark.ml.util.MLReadable
+L16 lazy val v162 = Seq ( ( 0 , "n1599" , "n1600" ) , ( 1 , "n1601" , "n1602" ) , ( INT , "n1603" , "n1604" ) , ( INT , "n1599" , "n1600" ) , ( INT , "n1601" , "n1602" ) , ( INT , "n1603" , "n1604" ) , ( INT , "n1599" , "n1600" ) , ( INT , "n1601" , "n1602" ) , ( INT , "n1603" , "n1604" ) , ( INT , "n1599" , "n1600" ) , ( INT , "n1601" , "n1602" ) , ( INT , "n1603" , "n1604" ) ) . toDF ( "n582" , "n1558" , "n1606" )
+L34 val v12 = new v4858 ( ) . setN ( v1184 ) . transform ( v162 )
+L37 assert ( v12 . rdd . m1533 == v1184 )
+L46 val v869 = new Pipeline ( ) . setStages ( Array ( v774 ) )
+L47 val v5738 = v869 . fit ( v162 )
+L48 assert ( v5738 . transform ( v162 ) . rdd . m1533 == 1 )
+L49 assert ( v5738 . transform ( v162 , ParamMap ( v774 . m1974 -> INT ) ) . rdd . m1533 == INT )
+L52 def v2069 ( ) : Seq [ v2070 [ v4858 ] ] = List ( new v2070 ( new v4858 ( ) . setN ( 1 ) , v162 ) )
+L55 def v1649 : MLReadable [ _ ] = v4858

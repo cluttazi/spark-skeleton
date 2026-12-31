@@ -1,0 +1,80 @@
+language scala
+L8 import org.apache.spark.ml.{Estimator,OTHER,OTHER}
+L9 import org.apache.spark.ml.classification.LogisticRegression
+L10 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L11 import org.apache.spark.ml.param.{BooleanParam,DoubleArrayParam,DoubleParam,LongParam,Param,ParamMap}
+L12 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L13 import org.apache.spark.sql.{DataFrame,Dataset}
+L14 import org.apache.spark.sql.functions.star
+L19 class v5485 ( override val v125 : String ) extends v3217~2 [ Vector , v5485 , v5486 ] with DefaultParamsWritable
+L33 override protected def v3361 ( v50 : Dataset [ _ ] ) : v5486 =
+L66 class v5486 ( override val v125 : String ) extends v3218 [ Vector , v5486 ] with DefaultParamsWritable
+L71 override def v5487 ( v2053 : Vector ) : Double = $ ( v5488 ) * v2053 ( 0 )
+L77 def v1464 : DataFrame =
+L78 val v213 = spark
+L80 ( 0 v859 INT ) . flatMap ( v4276 => ( 0 v859 INT ) . map ( v1453 => ( s1498[letters] , v1453 . m744 , Vectors . dense ( v1453 . m744 ) ) ) ) . toDF ( "n1252" , "n64" , "n703" )
+L85 new v3228 ( ) . m1756 ( Array [ Estimator [ _ ] ] ( v1686 ) ) . m1760 ( INT ) . setNumFolds ( INT ) . setParallelism ( 1 ) . m1226 ( s1499[digits,letters] ) . m1761 ( new v5489 ( Array ( ParamMap ( v1686 . m1762 -> - FLOAT ) , ParamMap ( v1686 . m1762 -> FLOAT ) ) ) )
+L91 val v1943 = v3227 ( ) . setParallelism ( INT ) . fit ( v1464 )
+L92 assert ( math . abs ( v1943 . m1763 - FLOAT ) < FLOAT )
+L93 assert ( v1943 . m1032 . m228 [ v5486 ] )
+L94 assert ( v1943 . transform ( v1464 ) . count ( ) == v1464 . count ( ) )
+L97 val v1678 = new v3163 ( ) . m1226 ( "n1502" ) . m1756 ( Array [ org . apache . spark . m31 . m1764 ] ( v1943 . m1032 ) )
+L99 v1678 . fit ( v1464 )
+L106 val v1943 = v3227 ( v1686 ) . fit ( v1464 )
+L107 assert ( math . abs ( v1943 . m1763 - FLOAT ) < FLOAT )
+L116 val v5490 = v3227 ( v1632 ) . m1756 ( Array [ Estimator [ _ ] ] ( v1632 , v1735 ) ) . m1760 ( v5491 ) . m1761 ( new v5489 ( Array . fill ( v5491 ) ( ParamMap . empty ) ) )
+L119 v5490 . fit ( v1464 )
+L129 val v5490 = v3227 ( v1632 ) . m1756 ( Array [ Estimator [ _ ] ] ( v1632 , v1735 ) ) . m1761 ( new v5489 ( Array ( ParamMap . empty , ParamMap . empty ) ) )
+L131 val v442 = v1464
+L132 val v1943 = v5490 . fit ( v442 )
+L133 assert ( v1943 . m1032 . m574 == v1735 . m574 )
+L134 assert ( math . abs ( v1943 . m1763 - FLOAT ) < FLOAT )
+L135 assert ( v1943 . transformSchema ( v442 . schema ) . map ( v165 => ( v165 . m41 , v165 . m78 , v165 . m147 ) ) == v5490 . transformSchema ( v442 . schema ) . map ( v165 => ( v165 . m41 , v165 . m78 , v165 . m147 ) ) )
+L137 assert ( v1943 . transform ( v442 ) . select ( "n1503" , "n64" ) . collect ( ) . forall ( v1 => v1 . getDouble ( 0 ) == v1 . getDouble ( 1 ) ) )
+L142 val v3230 = v3234 . m1765 ( v1464 , "n1252" , INT , INT , "n1504" )
+L143 assert ( v3230 . groupBy ( "n1252" ) . agg ( countDistinct ( "n1504" ) . as ( "n1505" ) ) . filter ( col ( "n1505" ) =!= 1 ) . count ( ) == 0 )
+L144 val v5492 = v3230 . select ( "n1252" , "n1504" ) . distinct ( ) . groupBy ( "n1504" ) . count ( ) . collect ( ) . map ( _ . getLong ( 1 ) )
+L145 assert ( v5492 . m69 == INT && v5492 . m1508 - v5492 . m1600 <= 1 )
+L146 val v1717 = v3234 . m1765 ( v1464 , "n1252" , INT , INT , "n1504" )
+L147 assert ( v3230 . except ( v1717 ) . count ( ) == 0 )
+L148 v3234 . m1765 ( v1464 , "n1252" , INT , INT , "n1504" )
+L150 val v5493 = v1464 . withColumn ( "n1252" , lit ( Option . empty [ String ] . m75 ) . cast ( sql`STRING` ) )
+L151 v3234 . m1765 ( v5493 , "n1252" , INT , INT , "n1504" )
+L156 val v213 = spark
+L158 val v5494 = Seq ( ( "n573" , FLOAT , FLOAT ) , ( "n573" , FLOAT , FLOAT ) , ( "n1506" , FLOAT , FLOAT ) ) . toDF ( "n1252" , "n64" , "n1359" )
+L160 assert ( math . abs ( v3234 . m1766 ( v5494 , "n1252" , "n64" , "n1359" , Some ( 1 ) ) - FLOAT / FLOAT ) < FLOAT )
+L161 val v5495 = Seq ( ( "n573" , FLOAT , FLOAT ) , ( "n573" , FLOAT , FLOAT ) ) . toDF ( "n1252" , "n64" , "n1359" )
+L162 assert ( math . abs ( v3234 . m1766 ( v5495 , "n1252" , "n64" , "n1359" , Some ( 1 ) ) - FLOAT / FLOAT ) < FLOAT )
+L163 val v5496 = Seq ( ( "n573" , FLOAT , FLOAT ) ) . toDF ( "n1252" , "n64" , "n1359" )
+L164 assert ( v3234 . m1766 ( v5496 , "n1252" , "n64" , "n1359" , None ) == FLOAT )
+L167 v3234 . m1766 ( v5494 . withColumn ( "n64" , lit ( v362 ) ) , "n1252" , "n64" , "n1359" , None )
+L174 v3227 ( ) . m1756 ( Array [ Estimator [ _ ] ] ( v3157 , new LogisticRegression ( ) ) ) . fit ( v1464 )
+L178 v3227 ( v1632 ) . m1756 ( Array [ Estimator [ _ ] ] ( v1632 , v1735 ) ) . fit ( v1464 )
+L180 v3227 ( v1632 ) . m1756 ( Array [ Estimator [ _ ] ] ( v1632 , v5497 ) ) . fit ( v1464 )
+L182 v3234 . m1765 ( v1464 . withColumn ( "n1252" , lit ( FLOAT ) ) , "n1252" , INT , INT , "n1504" )
+L185 v3227 ( v1632 ) . m1760 ( 1 ) . m1761 ( v5498 ) . fit ( v1464 )
+L188 v3227 ( v5499 ) . fit ( v1464 )
+L191 v3227 ( v5500 ) . fit ( v1464 )
+L193 v3227 ( v1632 ) . m1760 ( 1 ) . m1761 ( v5501 ) . fit ( v1464 )
+L195 v3227 ( v1632 ) . m1760 ( 1 ) . m1761 ( v5502 ) . fit ( v1464 )
+L212 v5490 . fit ( v1464 )
+L221 val v1943 = v3227 ( v1686 ) . m1760 ( 1 ) . fit ( v1464 )
+L222 assert ( v1943 . m1763 >= FLOAT && v1943 . m1763 <= FLOAT )
+L228 val v1900 = spark . sparkContext . m1767 . m361
+L232 v5503 . fit ( v1464 )
+L235 assert ( spark . sparkContext . m1767 . m361 == v1900 )
+L240 val v1900 = spark . sparkContext . m1767 . m361
+L244 v5503 . fit ( v1464 )
+L246 assert ( spark . sparkContext . m1767 . m361 == v1900 )
+L254 val v1900 = spark . sparkContext . m1767 . m361
+L258 v5503 . fit ( v1464 )
+L262 assert ( spark . sparkContext . m1767 . m361 == v1900 )
+L273 val v442 = v1464
+L274 val v1900 = spark . sparkContext . m1767 . m361
+L281 val v2057 = new v1575~2 ( new v5504 { override def v657 ( ) : Unit = { try { v5503 . fit ( v442 ) } catch { case v253 : v1838 => v1901 . set ( v253 ) } finally { v1171 . set ( v1575~2 . m485 ( ) . m374 ) v5505 . m779 ( ) } } } )
+L294 v2057 . start ( )
+L296 v2057 . m1768 ( )
+L300 v2057 . m1768 ( )
+L302 v2057 . join ( INT )
+L305 assert ( ! v2057 . m462 )
+L308 assert ( spark . sparkContext . m1767 . m361 == v1900 )

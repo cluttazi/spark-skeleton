@@ -1,0 +1,19 @@
+language scala
+L12 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L13 import org.apache.spark.sql.types.BinaryType
+L14 import org.apache.spark.sql.{DataFrame,Row,SparkSession}
+L56 def v717 ( v39 : String , v3110 : Boolean , spark : SparkSession , v3111 : Double = 1 , v3112 : Boolean = true , v1188 : Long = 0 ) : DataFrame =
+L60 v4275 ( v38 . m305 ( spark . sparkContext . m470 ) , v38 , { v722 => v722 . m318 } ) . map ( v4276 => v4276 ) ++ Array ( v38 )
+L67 spark . read . format ( v1829 [ v4277 ] . m153 ) . option ( "n1340" , v3111 ) . option ( "n718" , v1188 ) . option ( "n1341" , v3112 ) . load ( v4278 . map ( v4276 => v4276 . m172 ) : _ * )
+L78 def v1401 ( v39 : String , spark : SparkSession , v3111 : Double = 1 , v3112 : Boolean = true , v1188 : Long = 0 ) : DataFrame =
+L81 spark . readStream . format ( v1829 [ v4277 ] . m153 ) . option ( "n1340" , v3111 ) . option ( "n718" , v1188 ) . option ( "n1341" , v3112 ) . schema ( v4279 . m132~2 ) . load ( v38 . m172 )
+L96 def v4280 ( v55 : DataFrame , v3116 : String , v3118 : String , v1842 : Int , v1986 : Int ) : DataFrame =
+L102 val v396 = v55 . schema . add ( v3118 , BinaryType , v429 = true )
+L103 val v3839 = ExpressionEncoder ( v396 )
+L104 val v1460 = v4281 . m1414 ( v55 )
+L106 v55 . mapPartitions {
+L107 v1 : Row =>
+L109 val v39 = new v39~2 ( v1 . getAs [ String ] ( v3116 ) )
+L110 val v1442 = v4282 ( v39 , v1460 . m125 )
+L111 Row . fromSeq ( v1 . m71 : + v1442 )
+L116 ( v3839 )

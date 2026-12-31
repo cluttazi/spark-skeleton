@@ -1,0 +1,19 @@
+language scala
+L7 import org.apache.spark.SparkException
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.DataFrame
+L10 import org.apache.spark.sql.types.{ArrayType,DoubleType,StringType,StructType}
+L29 lazy val v2222 : DataFrame = Seq ( s798[digits,letters] , s799[digits,letters] , s800[digits,letters] ) . toDF ( "n5" )
+L35 lazy val v2223 : DataFrame = Seq ( s801[digits,letters] ) . toDF ( "n5" )
+L39 lazy val v55 : DataFrame = v2224 . transform ( v2222 ) . cache ( )
+L42 val v2225 = new v2214 ( ) . m530 ( v2181 ) . m873 ( v2182 ) . m883 ( "n5" ) . setOutputCol ( "n818" ) . m63 ( INT ) . transform ( v2223 )
+L50 v2226 [ SparkException ]
+L51 new v767 ( ) . setInputCol ( "n818" ) . setOutputCol ( "n819" ) . fit ( v2225 ) . transform ( v2225 )
+L61 val v2227 = new StructType ( ) . add ( "n820" , StringType ) . add ( "n821" , DoubleType ) . add ( "n822" , StringType ) . add ( "n823" , StringType ) . add ( "n824" , StringType ) . add ( "n825" , StringType ) . add ( "n826" , StringType ) . add ( "n827" , DoubleType ) . add ( "n828" , DoubleType ) . add ( "n820" , StringType ) . add ( "n829" , StringType ) . add ( "n830" , StringType ) . add ( "n831" , StringType ) . add ( "n162~2" , ArrayType ( new StructType ( ) . add ( "n832" , StringType ) . add ( "n833" , DoubleType ) . add ( "n834" , DoubleType ) . add ( "n835" , DoubleType ) . add ( "n836" , StringType ) . add ( "n693~2" , DoubleType ) ) )
+L84 val v1371 = v2228 . fit ( v55 ) . transform ( v55 )
+L85 assert ( v1371 . select ( "n819.*" ) . schema . fieldNames . m59 === v2227 . fieldNames . m59 )
+L87 assert ( v1371 . select ( "n819.n162~2" ) . schema ( sql`n162~2` ) . m78 . m79 [ ArrayType ] . m111 . m79 [ StructType ] . fieldNames . m59 === v2227 ( "n162~2" ) . m78 . m79 [ ArrayType ] . m111 . m79 [ StructType ] . fieldNames . m59 )
+L91 assert ( v1371 . select ( "n819.*" ) . collect ( ) . head . getAs [ Double ] ( "n828" ) === FLOAT )
+L94 override def v2069 ( ) : Seq [ v2070 [ v767 ] ] = Seq ( new v2070 ( v2228 , v55 ) )
+L97 override def v1649 : MLReadable [ _ ] = v767
+L99 override def v2229 : MLReadable [ _ ] = v768

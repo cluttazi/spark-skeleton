@@ -1,0 +1,26 @@
+language scala
+L9 import org.apache.spark.ml.OTHER.OTHER
+L10 import org.apache.spark.ml.feature.star
+L11 import org.apache.spark.ml.linalg.OTHER.OTHER
+L12 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L13 import org.apache.spark.ml.param.star
+L14 import org.apache.spark.ml.util.star
+L15 import org.apache.spark.ml.{Estimator,Model}
+L16 import org.apache.spark.sql.star
+L17 import org.apache.spark.sql.functions.udf
+L18 import org.apache.spark.sql.types.star
+L29 class v4054 ( override val v125 : String ) extends Estimator [ v4055 ] with v770 with DefaultParamsWritable with v769 with v127 with v134
+L39 override def v777 ( v50 : Dataset [ _ ] ) : v4055 =
+L40 v778 ( { val v3839 = Encoders . kryo [ v4056 ] val v4057 = v50 . select ( v639 ) . map ( v1 => v4058 ( v1 . getAs [ Vector ] ( 0 ) . m1374 . m246 ) ) ( v3839 ) . reduce ( _ | _ ) . m238 new v4055 ( ) . setIndices ( v4057 ) . setInputCol ( v639 ) . setOutputCol ( v146 ) } , v50 . columns . m69 )
+L55 override def v159 ( v47 : StructType ) : StructType = v47 . add ( v146 , v1049 )
+L62 class v4055 ( val v125 : String ) extends Model [ v4055 ] with v769 with v127 with DefaultParamsWritable with v770 with v134
+L80 private def v2210 : VectorSlicer =
+L81 new VectorSlicer ( ) . setInputCol ( v639 ) . setOutputCol ( v146 ) . setIndices ( v4059 )
+L88 private def v4060 : StructField = StructField ( v146 , v1049 , nullable = true , v4061 )
+L91 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L92 v155 [ DataFrame ] ( if ( v4062 ) { v159 ( v50 . schema ) val v4063 = Vectors . sparse ( 0 , Array . empty [ Int ] , Array . empty [ Double ] ) val v4064 = udf { v563 : Vector => if ( v563 v1891 null ) null else v4063 } v50 . withColumn ( v146 , v4064 ( v50 ( v639 ) ) . as ( v146 , v4061 ) ) } else { v2210 . transform ( v50 ) } , v50 . columns . m69 )
+L107 override def v159 ( v47 : StructType ) : StructType =
+L109 v231 ( v47 ( v639 ) . m78 == v1049 , s1358[letters,space] )
+L111 v231 ( ! v47 . fieldNames . contains ( v146 ) , s1359[letters,space] )
+L113 v47 . add ( v4060 )
+L115 v2210 . transformSchema ( v47 )

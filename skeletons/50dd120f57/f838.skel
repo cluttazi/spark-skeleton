@@ -1,0 +1,80 @@
+language scala
+L8 import org.apache.spark.TaskContext
+L9 import org.apache.spark.broadcast.Broadcast
+L10 import org.apache.spark.ml.param.{Param,StringArrayParam}
+L11 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L12 import org.apache.spark.sql.functions.{col,lit,spark_partition_id}
+L13 import org.apache.spark.sql.types.star
+L14 import org.apache.spark.sql.{DataFrame,Dataset,Encoders,Row,SparkSession}
+L51 v8415 ( TaskContext . getPartitionId ( ) , v17 . m2480 , v17 . m2481 , v17 . m2482 , v17 . m2483 , v17 . m2484 , v8416 . m2485 , v8416 . m2486 , v8416 . m2487 , v8416 . m2488 , v8416 . m2489 , v8416 . m2490 , v8416 . m2491 , v8417 , v8418 , v8419 , v8420 , v8421 , v8422 )
+L100 protected def v8423 ( v47 : StructType , v2450 : Int ) : Row => Float =
+L101 v47 . m72 ( v2450 ) . m78 match
+L102 case _ : DoubleType =>
+L104 ( v1 : Row ) => v1 . getDouble ( v2450 ) . m1474
+L105 case _ : FloatType => ( v1 : Row ) => v1 . getFloat ( v2450 )
+L106 case _ : ShortType => ( v1 : Row ) => v1 . getShort ( v2450 ) . m1474
+L107 case _ : IntegerType => ( v1 : Row ) => v1 . getInt ( v2450 ) . m1474
+L108 case _ : LongType => ( v1 : Row ) => v1 . getLong ( v2450 ) . m1474
+L112 protected def v8424 ( v47 : StructType , v2450 : Int ) : Row => Int =
+L113 v47 . m72 ( v2450 ) . m78 match
+L114 case _ : DoubleType => ( v1 : Row ) => v1 . getDouble ( v2450 ) . m212
+L115 case _ : FloatType => ( v1 : Row ) => v1 . getFloat ( v2450 ) . m212
+L116 case _ : ShortType => ( v1 : Row ) => v1 . getShort ( v2450 ) . m212
+L117 case _ : IntegerType => ( v1 : Row ) => v1 . getInt ( v2450 )
+L118 case _ : LongType => ( v1 : Row ) => v1 . getLong ( v2450 ) . m212
+L123 protected def v8425 ( v47 : StructType , v7465 : v201 [ Row ] , v2883 : v8426 ) : Unit
+L135 private def v3341 ( v55 : DataFrame , v8427 : String , v8428 : => String = "" ) : Seq [ v8429 ] =
+L136 val v47 = v55 . schema
+L137 val v8430 = v8411 ( v55 )
+L139 def v8431 ( v7465 : v201 [ Row ] , v8432 : Option [ Array [ v583 ] ] ) : v201 [ v8429 ] =
+L150 val v8426~2 = v8426 ( v8433 , v8430 )
+L154 val v55 = v8425 ( v47 , v7465 , v8426~2 )
+L163 v55
+L167 val v1686 = if ( TaskContext . m40 . m1975 == 0 ) Some ( v8433 . m569 ) else None
+L168 v8426~2 . m82 ( v1686 )
+L177 val v3839 = Encoders . kryo [ v8429 ]
+L184 if ( v7568 && v55 . rdd . m1533 > 1 )
+L185 v55 . rdd . barrier ( ) . mapPartitions ( v7465 => v8431 ( v7465 , v8432 ) ) . collect ( ) . m71
+L187 v55 . mapPartitions ( v7465 => v8431 ( v7465 , v8432 ) ) ( v3839 ) . collect ( ) . m71
+L198 protected def v8434 ( v55 : DataFrame , v8427 : v8435 , v7508 : Int ) : Seq [ v8429 ] =
+L207 v3341 ( v55 , v8427 . m82 , s2342[letters,space] )
+L227 private def v8436 ( v5935 : Option [ Array [ v583 ] ] , v603 : Array [ Row ] ) : v8429 =
+L234 val v8437 = v603 . map ( { v2918 => v8438 ( v8427 , v2918 . getAs [ Array [ v583 ] ] ( 0 ) ) } )
+L240 v8439 . m2492 ( v8440 . m74 ( null ) , v8437 )
+L245 for ( v8433 <- v8437 )
+L263 private def v8441 ( v47 : StructType ) : v8399 =
+L276 new v8401 ( v8402 , v8403 , v47 , v8442 )
+L280 private def v8443 ( v7465 : v201 [ Row ] , v8444 : Broadcast [ Option [ Array [ v583 ] ] ] , v8427 : String , v8399~2 : v8399 , v47 : StructType ) : v201 [ Row ] =
+L293 v8425 ( v47 , v7465 , v8426~2 )
+L303 private def v8445 ( v55 : DataFrame ) : Array [ Any ] = if ( v575 ( v8446 ) && v8447 . m117 )
+L307 v55 . select ( v8448 ) . distinct ( ) . orderBy ( v8448 ) . collect ( ) . map ( _ . get ( 0 ) )
+L309 protected def v8449 [ v59 < : v8450 ] ( v55 : DataFrame , v1686 : v59 ) : v59 =
+L311 val v47 = v55 . schema
+L314 val v3235 = v8445 ( v55 )
+L317 val v8399~2 = v8441 ( v47 )
+L318 val v3839 = ExpressionEncoder ( v8399~2 . schema )
+L325 var v8451 = if ( v575 ( v8452 ) ) Some ( v8453 ) else None
+L326 var v8454 : Option [ v8415 ] = None
+L327 val v8455 = v3246 [ DataFrame ] ( )
+L330 for ( v4153 <- v3235 )
+L332 val v8456 = v55 . sparkSession . sparkContext . broadcast ( v8451 )
+L334 val v8457 = v55 . where ( col ( v8448 ) === lit ( v4153 ) ) . mapPartitions ( v8443 ( _ , v8456 , v8427 , v8399~2 , v47 ) ) ( v3839 ) . cache ( )
+L340 val v603 = v8457 . mapPartitions ( v1391 => v1391 . take ( 1 ) ) ( v3839 ) . collect ( )
+L341 val v6506 = v8457 . mapPartitions ( v1391 => v1391 . drop ( 1 ) ) ( v3839 )
+L343 v8455 . append ( v6506 . drop ( v8399 . m2478 ) )
+L345 val v8458 = v8436 ( v8451 , v603 )
+L346 v8451 = v8458 . m623
+L347 v8454 = Some ( v8458 . m2493 )
+L353 v1686 . m2494 ( v8455 . reduce ( ( v1453 , v774 ) => v1453 . unionAll ( v774 ) ) )
+L354 v1686 . m501 ( v8451 . m40 )
+L359 private def v8459 ( v1686 : v8450 , v8460 : Seq [ v8429 ] , v50 : Dataset [ _ ] ) : Unit =
+L375 val v8461 = v50 . sparkSession . createDataFrame ( v8460 . map { _ . m2493 } ) . withColumn ( "n2303" , v8462 / v8463 ) . withColumn ( "n2304" , v8464 / v8463 ) . withColumn ( "n2305" , v8465 / v8463 ) . withColumn ( "n2306" , ( v8463 - v8462 - v8464 - v8465 ) / v8463 )
+L384 v1686 . m2495 ( v8461 )
+L393 protected def v3341 [ v59 < : v8450 ] ( v50 : Dataset [ _ ] , v1686 : v59 ) : v59 =
+L397 v8449 ( v50 . toDF , v1686 )
+L401 val v55 = v8409 ( v50 )
+L402 val v7508 = v55 . rdd . m1533
+L407 val v8460 = if ( v7508 == 1 )
+L408 v3341 ( v55 , v8427 . m82 )
+L410 v8434 ( v55 , v8427 , v7508 )
+L413 v8459 ( v1686 , v8460 , v50 )

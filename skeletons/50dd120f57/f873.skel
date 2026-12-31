@@ -1,0 +1,93 @@
+language scala
+L8 import org.apache.spark.TaskContext
+L9 import org.apache.spark.ml.evaluation.{BinaryClassificationEvaluator,MulticlassClassificationEvaluator}
+L10 import org.apache.spark.ml.tuning.{CrossValidator,ParamGridBuilder}
+L11 import org.apache.spark.ml.util.MLReadable
+L12 import org.apache.spark.OTHER.{
+L18 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L19 import org.apache.spark.sql.functions.star
+L20 import org.apache.spark.sql.types.{DoubleType,IntegerType}
+L21 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L60 def v8728 ( v8729 : Int = v6040 ) : Dataset [ Row ] =
+L62 spark . read . format ( "libsvm" ) . load ( v5506 ) . repartition ( v8729 )
+L66 val v50 = v8728 ( )
+L70 val v1686 = v8433 . fit ( v50 )
+L73 v1686 . m2572 ( s2382[letters] )
+L74 v1686 . transform ( v50 . limit ( INT ) ) . show ( )
+L79 v1686 . m2140 ( v2697 . m172 )
+L86 val v50 = v8728 ( )
+L94 val v1686 = v8433 . fit ( v50 )
+L96 v1686 . m2198 . show
+L98 assert ( v1686 . m2198 . count == v6040 )
+L100 val v8730 = v1686 . m2198 . where ( sql`n1403 == 0` ) . collect . head
+L102 assert ( v8730 . getDouble ( v8730 . fieldIndex ( "n2355" ) ) == FLOAT )
+L103 assert ( INT + INT == v1686 . m2198 . agg ( sum ( "n2356" ) ) . collect ( ) . head . getLong ( 0 ) )
+L107 val v50 = v8728 ( )
+L116 val v1686 = v8433 . fit ( v50 )
+L118 assert ( v1686 . m2573 . m2484 == INT )
+L122 val v50 = v8728 ( )
+L127 v8433 . fit ( v50 . limit ( INT ) )
+L131 val v50 = v8728 ( )
+L142 val v8006 = new CrossValidator ( ) . setEstimator ( v8433 ) . setEvaluator ( new BinaryClassificationEvaluator ) . setEstimatorParamMaps ( v6113 ) . setNumFolds ( INT ) . setParallelism ( INT )
+L149 val v1686 = v8006 . fit ( v50 )
+L150 v1686 . transform ( v50 )
+L152 val v4984 = v1686 . avgMetrics ( 0 )
+L155 assert ( v4984 > FLOAT )
+L159 val v50 = v8728 ( )
+L161 val v55 = v50 . withColumn ( "n2357" , ( col ( "n64" ) + 1 ) / INT )
+L167 val v3348 = v8433 . fit ( v55 )
+L168 val v8731 = v3348 . transform ( v55 ) . select ( "n1359" ) . filter ( _ . getDouble ( 0 ) == FLOAT ) . count ( )
+L176 val v50 = v8728 ( v8729 )
+L177 val sparkContext = spark . sparkContext
+L188 sparkContext . addSparkListener ( v7903 )
+L190 val v7904~2 = v8433 . fit ( v50 )
+L191 sparkContext . setJobGroup ( v8732 , s2383[letters,space] )
+L192 sparkContext . parallelize ( Seq ( 1 ) , 1 ) . count ( )
+L195 v7904~2
+L197 sparkContext . m729 ( )
+L198 sparkContext . m2344 ( v7903 )
+L202 val v8731 = v3348 . transform ( v50 ) . select ( "n1359" ) . filter ( _ . getDouble ( 0 ) == FLOAT ) . count ( )
+L204 assert ( v8731 < v50 . count )
+L233 val v50 = v8728 ( INT )
+L242 val v3348 = v8433 . fit ( v50 )
+L245 assert ( v3348 . m2573 . m2484 == INT )
+L249 val v50 = v8728 ( INT )
+L257 assert ( v8433 . fit ( v50 ) . m2573 . m2484 == INT )
+L261 val v50 = v8728 ( INT )
+L268 val v5187 = ExpressionEncoder ( v50 . schema )
+L269 val v6347 = v50 . mapPartitions ( v6348 => { val v2883 = TaskContext . m40 val v6349 = v2883 . m1975 if ( v6349 == 0 ) { v201 ( ) } else { v6348 } } ) ( v5187 )
+L281 val v3348 = v8433 . fit ( v6347 )
+L282 assert ( v3348 . m569 . m69 > INT )
+L286 val v50 = v8728 ( )
+L293 val v8733 = v8734 . fit ( v50 )
+L300 val v8735 = v8736 . fit ( v50 )
+L302 val v8737 = v8733 . transform ( v50 ) . select ( "n1359" ) . filter ( _ . getDouble ( 0 ) == FLOAT ) . count ( )
+L303 val v8738 = v8735 . transform ( v50 ) . select ( "n1359" ) . filter ( _ . getDouble ( 0 ) == FLOAT ) . count ( )
+L333 val v50 = spark . createDataFrame ( Seq ( v8739 [ String ] ( 1 , s2384[letters,space] ) , v8739 [ String ] ( 0 , s2385[letters,space] ) ) ) . repartition ( 1 )
+L338 val v8740 = v5080 . transform ( v50 )
+L342 val v8733 = v8734 . fit ( v8740 )
+L347 assert ( v8733 . m2198 . select ( "n2358" ) . head . get ( 0 ) == INT )
+L352 def v8741 ( v8729 : Int ) : Dataset [ Row ] =
+L354 spark . read . format ( "libsvm" ) . load ( v5506 ) . repartition ( v8729 ) . select ( col ( "n703" ) , col ( "n64" ) . cast ( IntegerType ) . alias ( "n64" ) )
+L360 def v8742 ( v8729 : Int ) : Dataset [ Row ] =
+L362 spark . read . format ( "libsvm" ) . load ( v5506 ) . repartition ( v8729 ) . select ( col ( "n703" ) , col ( "n64" ) . cast ( IntegerType ) . alias ( "n64" ) )
+L368 v2109 ( s2386[letters,space] )
+L369 val v3361 = v8741 ( 1 )
+L370 val v2109 = v8742 ( INT )
+L380 val v1686 = v8433 . fit ( v3361 )
+L383 val v3148 = new MulticlassClassificationEvaluator ( ) . setMetricName ( "n1502" )
+L386 assert ( v3148 . evaluate ( v1686 . transform ( v3361 ) ) > FLOAT )
+L387 assert ( v3148 . evaluate ( v1686 . transform ( v2109 ) ) > FLOAT )
+L391 val v3361 = v8741 ( 1 )
+L397 val v1686 = v8433 . fit ( v3361 )
+L399 v1686 . m2572 ( s2387[letters,space] )
+L403 val v396 = v1686 . transform ( v3361 ) . schema
+L405 assert ( v396 ( "n1359" ) . m78 == DoubleType )
+L406 assert ( v396 ( "n63" ) . m78 == org . apache . spark . m31 . m236 . m2574 . m241 )
+L414 def v7820 ( v288~2 : String , v5506 : String ) : DataFrame =
+L415 spark . read . option ( "header" , "true" ) . option ( "inferSchema" , "true" ) . option ( "n1508" , "false" ) . option ( "n414" , if ( v288~2 . m880 ( s1500[letters] ) ) "," else "\\t" ) . csv ( v5506 )
+L422 override def v1649 : MLReadable [ _ ] = v7455
+L423 override def v2229 : MLReadable [ _ ] = v8548
+L426 val v50 = v8728 ( )
+L427 val v8743 = v8741 ( 1 )
+L429 Seq ( new v2070 ( new v7455 ( ) , v50 ) , new v2070 ( new v7455 ( ) . m2197 ( v7587 ) , v8743 ) )

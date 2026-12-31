@@ -1,0 +1,13 @@
+language PY
+L10 import m1031
+L11 import SparkSession, DataFrame
+L12 import SparkContext, SQLContext
+L16 @m1031 class u222():
+L49   def u220(v22):
+L50     v2883 = SparkContext.m1034
+L51     v2884 = SQLContext.getOrCreate(v2883)
+L52     return v2891.u219(v22.m6.m1040(), lambda v48: DataFrame(v48, v2884))
+L57   def u221(v22):
+L58     v2883 = SparkContext.m1034
+L59     v2884 = SQLContext.getOrCreate(v2883)
+L60     return v2891.u219(v22.m6.m1041(), lambda v48: DataFrame(v48, v2884))

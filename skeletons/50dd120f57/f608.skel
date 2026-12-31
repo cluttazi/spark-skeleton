@@ -1,0 +1,14 @@
+language PY
+L8 import SparkContext
+L31 def u501(v6536, v6537, v2735, v6538):
+L32   if (v6536 is None):
+L33     if (v6537 is None):
+L34       v6537 = v6539(v6538)
+L35     v6536 = v6541(v6537, k153=v6540.m2011, k154=v6540.m2012, k155=True, k156=v2735)
+L42   else:
+L42     if (v6537 is not None):
+L46   return v6536
+L49 def u502(v6538):
+L50   if COND:
+L52     sc = SparkContext.getOrCreate()
+L53     return (sc.m513.sc().getExecutorMemoryStatus().size() - 1)

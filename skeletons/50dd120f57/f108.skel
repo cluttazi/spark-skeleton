@@ -1,0 +1,19 @@
+language scala
+L8 import org.apache.spark.sql.Row
+L9 import org.apache.spark.sql.types.star
+L19 def v255 ( v380 : DataType ) : StructType = new StructType ( ) . add ( "n163" , StringType ) . add ( "n58" , v380 )
+L21 val v1961 = new StructType ( ) . add ( "n45" , StringType ) . add ( "n182" , StringType ) . add ( "n182" , StringType )
+L23 val v1962 = new StructType ( ) . add ( "n5" , StringType ) . add ( "n5" , StringType )
+L24 val v1963 = Seq ( v255 ( StringType ) . add ( "n58" , StringType ) , v255 ( StringType ) . add ( "n163" , StringType ) , v255 ( ArrayType ( v1961 ) ) , v255 ( ArrayType ( new StructType ( ) . add ( "n45" , StringType ) . add ( "n315" , v1962 ) ) ) , v255 ( MapType ( StringType , ArrayType ( v1961 ) ) ) )
+L36 v1963 . foreach {
+L37 val v47 = new StructType ( ) . add ( "n59" , ArrayType ( v371 ) )
+L38 val v1464 = spark . createDataFrame ( java . m204 . m226 . m140 [ Row ] ( ) , v47 )
+L39 assert ( v1803 [ IllegalArgumentException ] ( v27 . transformSchema ( v47 ) ) . m127 . contains ( "n643" ) )
+L41 assert ( v1803 [ IllegalArgumentException ] ( v27 . transform ( v1464 ) ) . m127 . contains ( "n643" ) )
+L49 val v255 = new StructType ( ) . add ( "n163" , StringType ) . add ( "n58" , StringType )
+L50 val v1964 = new StructType ( ) . add ( "n182" , StringType ) . add ( "n182" , StringType )
+L51 val v1464 = spark . createDataFrame ( Seq ( Row ( Seq ( Row ( "n316" , "n361" ) ) , Row ( "n443" , "n445" ) ) ) . m704 , new StructType ( ) . add ( "n59" , ArrayType ( v255 ) ) . add ( "n417" , v1964 ) )
+L56 val v12 = v27 . transform ( v1464 )
+L57 assert ( v1573 . m722 . isEmpty && v12 . schema == v27 . transformSchema ( v1464 . schema ) )
+L58 val v1 = v12 . head ( )
+L59 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n417" ) == Row ( "n443" , "n445" ) )

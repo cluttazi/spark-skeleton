@@ -1,0 +1,22 @@
+language scala
+L7 import org.apache.spark.sql.functions.col
+L8 import org.apache.spark.sql.{Column,Dataset}
+L11 type v3507 = Dataset [ v3286 ]
+L12 type v3537 = Dataset [ v3505 ]
+L15 private lazy val spark = org . apache . spark . sql . SparkSession . m102
+L18 def v3552 : v3537 =
+L21 . m71 . toDF ( "n1262" , "n1285" , "n49" ) . as [ v3505 ]
+L26 private lazy val spark = org . apache . spark . sql . SparkSession . m102
+L29 def v3553 : v3507 =
+L30 v563 . m113 . m71 . toDF ( "n1262" , "n49" ) . as [ v3286 ]
+L34 implicit class v3554 ( val v3536 : v3537 ) ( implicit v3518 : v3518~2 [ v3537 , v3507 ] )
+L46 implicit class v3555 ( val v563 : v3507 ) ( implicit v3556 : v3556~2 [ v3507 ] )
+L53 implicit class v3557 ( val v55 : Dataset [ _ ] )
+L56 def v3552 ( v3558 : String , v3559 : String , v3560 : String ) : v3537 =
+L57 v3552 ( col ( v3558 ) , col ( v3559 ) , col ( v3560 ) )
+L60 def v3552 ( v3558 : Column , v3559 : Column , v3560 : Column ) : v3537 =
+L61 v55 . select ( v3558 . as ( "n1262" ) , v3559 . as ( "n1285" ) , v3560 . as ( "n49" ) ) . as [ v3505 ]
+L65 def v3553 ( v3561 : String , v3560 : String ) : v3507 =
+L66 v55 . select ( col ( v3561 ) . as ( "n1262" ) , col ( v3560 ) . as ( "n49" ) ) . as [ v3286 ]
+L70 def v3553 ( v3561 : Column , v3560 : Column ) : v3507 =
+L71 v55 . select ( v3561 . as ( "n1262" ) , v3560 . as ( "n49" ) ) . as [ v3286 ]

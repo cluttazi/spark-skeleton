@@ -1,0 +1,7 @@
+language scala
+L7 import org.apache.spark.OTHER.OTHER
+L8 import org.apache.spark.sql.Row
+L9 import org.apache.spark.sql.functions.col
+L27 val v55 = v5612 . toDF ( "n1577" ) . repartition ( INT ) . withColumn ( "n1578" , v203 . m83 ( { v774 : Row => v1408 ( v774 ) } , v5613 . m132 ) ( col ( "n1577" ) ) )
+L31 val v405~2 = v55 . collect ( ) . m351
+L32 v2665 ( v405~2 . head )

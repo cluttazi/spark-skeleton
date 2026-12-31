@@ -1,0 +1,2 @@
+language scala
+L48 assert ( v1861 ( v2042 , "spark.OTHER.OTHER" ) . contains ( org . apache . spark . m1430 ) )

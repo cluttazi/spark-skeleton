@@ -1,0 +1,43 @@
+language scala
+L10 import org.apache.spark.ml.param.ParamMap
+L11 import org.apache.spark.sql.Row
+L12 import org.apache.spark.sql.types.{StringType,StructType}
+L19 private val v298 = new StructType ( ) . add ( "n182" , StringType )
+L32 val v1464 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L36 val v27 = new v188 ( ) . m531 ( v191 ) . m500 ( v1573 . m22 ) . m529 ( "n60" ) . setInputCol ( "n182" ) . setOutputCol ( "n287" ) . m66 ( "n96" )
+L39 v27 . write . m390 ( spark ) . save ( v410 )
+L40 Seq ( v27 , v27 . copy ( ParamMap . empty ) , v188 . m710 ( v410 ) ) . foreach {
+L41 val v1 = v1637 . transform ( v1464 ) . head ( )
+L42 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null )
+L46 assert ( v1637 . transform ( v1464 ) . head ( ) . getAs [ Row ] ( "n96" ) == null )
+L60 val v1464 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L69 val v1 = v27 . m614 ( v490 ) . transform ( v1464 ) . head ( )
+L70 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null )
+L80 val v1464 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L98 assert ( v27 . transformSchema ( v298 ) == v27 . transform ( v1464 ) . schema )
+L99 assert ( v27 . transform ( v1464 ) . head ( ) . getAs [ Row ] ( "n96" ) == null && v27 . m678 == v499 )
+L104 val v47 = v298 . add ( "n123" , StringType )
+L105 val v1464 = spark . createDataFrame ( Seq ( Row ( "n443" , "n545" ) , Row ( "n445" , "n546" ) , Row ( "n446" , s379[digits] ) , Row ( "n493" , Option . empty [ String ] . m75 ) ) . m704 , v47 )
+L109 val v27 = new v188 ( ) . m531 ( v191 ) . m500 ( v1573 . m22 ) . m529 ( "n60" ) . setInputCol ( "n182" ) . m614 ( "n545" ) . m717 ( "n123" ) . setOutputCol ( "n287" ) . m66 ( "n96" )
+L113 v27 . write . m390 ( spark ) . save ( v410 )
+L114 Seq ( v27 , v27 . copy ( ParamMap . empty ) , v188 . m710 ( v410 ) ) . foreach {
+L115 val v200 = v1637 . transform ( v1464 . coalesce ( 1 ) ) . collect ( )
+L116 assert ( v200 . take ( INT ) . forall ( _ . getAs [ Row ] ( "n96" ) == null ) )
+L117 assert ( v200 . last . getAs [ Row ] ( "n96" ) . getString ( 0 ) . contains ( "n19" ) )
+L124 v27 . m614 ( "n545" ) . transform ( v1464 . limit ( 1 ) ) . collect ( )
+L131 val v47 = v298 . add ( "n123" , StringType )
+L132 val v1464 = spark . createDataFrame ( Seq ( Row ( "n443" , "n545" ) , Row ( "n445" , "n546" ) ) . m704 , v47 )
+L136 assert ( v27 . transformSchema ( v47 ) == v27 . transform ( v1464 ) . schema )
+L137 val v200 = v27 . transform ( v1464 . coalesce ( 1 ) ) . collect ( )
+L138 assert ( v200 . head . getAs [ String ] ( "n287" ) == "n287" && v200 . head . getAs [ Row ] ( "n96" ) == null )
+L139 assert ( v200 . last . getAs [ Row ] ( "n96" ) . getString ( 0 ) . contains ( "n20" ) )
+L146 val v1464 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L153 assert ( v27 . transform ( v1464 ) . head ( ) . getAs [ Row ] ( "n96" ) == null )
+L169 val v1464 = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , v298 )
+L171 v27 =>
+L172 v27 . m500 ( v1573 . m22 ) . m501 ( "n60" ) . setInputCol ( "n182" ) . m503 ( v1827 . m718 ) . setOutputCol ( "n287" ) . m66 ( "n96" )
+L174 assert ( v27 . m719 ( ) . m615 == "n545" )
+L176 v27 . write . m390 ( spark ) . save ( v410 )
+L179 assert ( v1171 . transform ( v1464 ) . head ( ) . getAs [ Row ] ( "n96" ) == null )
+L183 assert ( v27 . m614 ( v490 ) . transform ( v1464 ) . head ( ) . getAs [ Row ] ( "n96" ) == null )
+L186 assert ( v27 . m717 ( "n182" ) . transform ( v1464 ) . head ( ) . getAs [ Row ] ( "n96" ) == null )

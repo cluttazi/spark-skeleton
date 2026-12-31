@@ -1,0 +1,33 @@
+language scala
+L9 import org.apache.spark.OTHER.OTHER
+L10 import org.apache.spark.ml.Transformer
+L11 import org.apache.spark.ml.util.MLReadable
+L12 import org.apache.spark.sql.functions.{col,udf}
+L13 import org.apache.spark.sql.types.{ArrayType,MapType,StringType,StructType}
+L14 import org.apache.spark.sql.{DataFrame,Row,SparkSession}
+L18 def v6019 ( spark : SparkSession ) : DataFrame =
+L19 val v55 = spark . createDataFrame ( ( 1 v2022 INT ) . map ( v1771 ( _ ) ) ) . toDF ( "n93" )
+L21 val v3372 = new v1769 ( ) . setInputCol ( "n93" ) . setOutputCol ( "n747~2" ) . m500 ( v44 ) . transform ( v55 ) . withColumn ( "n767~2" , udf ( { v48 : Int => v310 ( Array ( ) , Some ( v4295 ( s1688[letters,space,quote,backslash] . m1799 , None , None , None , false , false , false ) ) , v312 ( v6020 ( "n1552" , 1 , 1 ) , INT , "n1678" ) , "n896" ) } ) . apply ( col ( "n93" ) ) )
+L34 new v123 ( ) . m57 ( new StructType ( ) . add ( "n1552" , StringType ) ) . setInputCol ( "n767~2" ) . setOutputCol ( "n1679" ) . transform ( v3372 )
+L41 def v6013 [ v59 < : Transformer ] ( v59~2 : v59 , v213 : SparkSession ) : Seq [ v2070 [ v59 ] ] =
+L42 Seq ( new v2070 ( v59~2 , v6019 ( v213 ) ) )
+L48 override def v2069 ( ) : Seq [ v2070 [ v1769 ] ] = v6013 ( new v1769 ( ) . setInputCol ( "n93" ) . setOutputCol ( "n360" ) . m500 ( v44 ) , spark )
+L52 override def v1649 : MLReadable [ _ ] = v1769
+L57 val v6021 = new StructType ( ) . add ( "n49" , StringType , v429 = false )
+L58 val v509 = new StructType ( ) . add ( "n1552" , StringType , v429 = false ) . add ( "n162" , ArrayType ( v6021 , containsNull = false ) , v429 = false ) . add ( "n571" , MapType ( StringType , v6021 , valueContainsNull = false ) , v429 = false )
+L62 val v326 = new v123 ( ) . setInputCol ( "n767~2" ) . setOutputCol ( "n360" ) . m57 ( v509 )
+L66 val v162 = v6019 ( spark )
+L67 val v12 = v326 . transform ( v162 )
+L69 assert ( v326 . transformSchema ( v162 . schema ) == v12 . schema )
+L70 val v241 = v12 . head ( ) . getAs [ Row ] ( "n360" )
+L71 assert ( v241 . getAs [ String ] ( "n1552" ) == "n1680" )
+L72 assert ( v241 . isNullAt ( v241 . fieldIndex ( "n162" ) ) )
+L73 assert ( v241 . isNullAt ( v241 . fieldIndex ( "n571" ) ) )
+L76 override def v2069 ( ) : Seq [ v2070 [ v123 ] ] = v6013 ( new v123 ( ) . setInputCol ( "n767~2" ) . setOutputCol ( "n360" ) . m57 ( new StructType ( ) . add ( "n1552" , StringType ) ) , spark )
+L80 override def v1649 : MLReadable [ _ ] = v123
+L84 override def v2069 ( ) : Seq [ v2070 [ v6022 ] ] = v6013 ( new v6022 ( ) . setInputCol ( "n767~2" ) . setOutputCol ( "n360" ) , spark )
+L87 override def v1649 : MLReadable [ _ ] = v6022
+L94 v6013 ( new v119 ( ) . setInputCol ( "n93" ) . setOutputCol ( "n360" ) . m344 ( v6023 ) , spark )
+L99 override def v1649 : MLReadable [ _ ] = v119
+L104 override def v2069 ( ) : Seq [ v2070 [ v4385 ] ] = v6013 ( new v4385 ( ) . setInputCol ( "n767~2" ) . setOutputCol ( "n360" ) . m344 ( { v48 : v310 => v48 . m205~2 } ) , spark )
+L108 override def v1649 : MLReadable [ _ ] = v4385

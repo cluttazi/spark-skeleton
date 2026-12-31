@@ -1,0 +1,16 @@
+language scala
+L12 import org.apache.spark.ml.linalg.Vector
+L13 import org.apache.spark.ml.param.ParamMap
+L14 import org.apache.spark.ml.util.MLReadable
+L15 import org.apache.spark.sql.{DataFrame,Encoders,Row}
+L16 import org.apache.spark.sql.types.star
+L38 private def v162 : DataFrame = spark . createDataFrame ( Seq ( Row ( "n361" ) , Row ( "n604~2" ) ) . m704 , new StructType ( ) . add ( "n182" , StringType ) )
+L54 val v378 = v222 . m166 ( v167 , v162 . schema , v167 . transformSchema ( v162 . schema ) , spark )
+L59 assert ( v222 . m166 ( v393 , v162 . schema , v393 . transformSchema ( v162 . schema ) , spark ) == v378 )
+L61 val v1 = v27 . transform ( v162 . limit ( 1 ) ) . head ( )
+L62 assert ( v1 . getAs [ Row ] ( "n96" ) == null )
+L64 v27 . copy ( ParamMap . empty ) . m573 ( "n182" ) . transform ( v162 . limit ( 1 ) ) . collect ( )
+L87 v27 . copy ( ParamMap . empty ) . write . m390 ( spark ) . save ( v1659 )
+L90 val v379 = v27 . transformSchema ( v162 . schema )
+L91 assert ( v222 . m166 ( v27 , v162 . schema , v379 , spark ) == v222 . m166 ( v1643 , v162 . schema , v379 , spark ) )
+L93 assert ( v1643 . transform ( v162 . limit ( 1 ) ) . head ( ) . getAs [ String ] ( "n287" ) == "n287" )

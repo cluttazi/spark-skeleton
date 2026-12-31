@@ -1,0 +1,40 @@
+language scala
+L8 import org.apache.spark.sql.Row
+L9 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L10 import org.apache.spark.sql.types.{ArrayType,IntegerType,MapType,StringType,StructField,StructType}
+L17 private val v2349 = StructType ( Seq ( StructField ( "n163" , StringType , nullable = false ) , StructField ( "n58" , StringType , nullable = true ) , StructField ( "n44" , StringType , nullable = true ) ) )
+L23 private val v2368 = StructType ( Seq ( StructField ( "n163" , StringType , nullable = false ) , StructField ( "n58" , ArrayType ( MapType ( StringType , StringType , valueContainsNull = true ) , containsNull = false ) , nullable = true ) , StructField ( "n44" , StringType , nullable = true ) ) )
+L36 private val v2369 = StructType ( Seq ( StructField ( "n163" , StringType , nullable = false ) , StructField ( "n58" , IntegerType , nullable = false ) ) )
+L41 private def v2370 ( v370 : String , v380 : String ) : Row = new GenericRowWithSchema ( Array [ Any ] ( v370 , v380 , "" ) , v2349 )
+L44 private def v2371 ( v370 : String , v1609 : Seq [ Map [ String , String ] ] ) : Row = new GenericRowWithSchema ( Array [ Any ] ( v370 , v1609 , "" ) , v2368 )
+L47 private def v2372 ( v370 : String , v380 : Int ) : Row = new GenericRowWithSchema ( Array [ Any ] ( v370 , v380 ) , v2369 )
+L60 val v495 = v517 . m925 ( Seq ( v2370 ( "n316" , "n361" ) , v2371 ( "n388" , v2373 ) ) )
+L65 assert ( v495 . head ( "n163" ) == "n316" )
+L66 assert ( v495 . head ( "n58" ) == "n361" )
+L67 val v2374 = v495 ( 1 ) ( "n58" ) . m79 [ Seq [ Map [ String , Any ] ] ]
+L68 assert ( v2374 . head ( "n45" ) == "n182" )
+L69 assert ( v2374 ( 1 ) ( "n45" ) == "n569" )
+L75 v517 . m925 ( Seq ( v2372 ( "n316" , INT ) ) )
+L88 val v2316 = v517 . m919 ( Seq ( v2371 ( "n316" , v2375 ) ) , Map ( "n430" -> FLOAT ) )
+L93 val v1608 = v2300 ( v2316 )
+L94 val v450 ( v269 ) = v1608 . m72 ( "n59" )
+L128 val v708 = v339 . m369 ( v2370 ( "n316" , "n361" ) )
+L130 assert ( v708 ( "n60" ) == s919[digits,letters] )
+L131 assert ( v708 ( "n430" ) == FLOAT )
+L132 assert ( v708 ( "n925" ) == FLOAT )
+L133 assert ( ! v708 . contains ( "n177" ) )
+L135 val v270 = v708 ( "n182" ) . m79 [ Map [ String , Any ] ]
+L136 val v1450 = v270 ( "n31" ) . m79 [ Map [ String , Any ] ]
+L137 assert ( v1450 ( "n45" ) == "n383" )
+L138 assert ( v270 ( "n719" ) == "n714" )
+L140 val v973 = v708 ( "n214" ) . m79 [ Map [ String , Any ] ]
+L141 assert ( v973 ( "n215" ) == "n938" )
+L150 val v708 = v339 . m369 ( v2370 ( "n316" , "n361" ) )
+L152 assert ( v708 ( "n60" ) == s920[digits,letters] )
+L153 assert ( v708 ( "n430" ) == FLOAT )
+L154 assert ( v708 ( "n925" ) == FLOAT )
+L163 val v2316 = v339 . m919 ( Seq ( v2370 ( "n316" , s921[letters,space] ) , v2371 ( "n316" , v2373 ) ) , Map ( "n60" -> s920[digits,letters] ) )
+L171 val v1608 = v2300 ( v2316 )
+L172 val v450 ( v628 ) = v1608 . m72 ( "n38" )
+L174 val v450 ( v2376 ) = v628 . head . m743 . m72 ( "n58" )
+L178 val v450 ( v2374 ) = v628 ( 1 ) . m743 . m72 ( "n58" )

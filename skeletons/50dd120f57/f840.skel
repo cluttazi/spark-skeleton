@@ -1,0 +1,10 @@
+language scala
+L6 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L7 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L8 import org.apache.spark.sql.types.{StructField}
+L14 trait v8473 extends v8450 with org . apache . spark . m31 . m750 . m2496 . m2497 with org . apache . spark . m31 . m750 . m2496 . m2306 with v8474
+L28 protected def v8475 ( v50 : Dataset [ _ ] ) : DataFrame =
+L30 val v8476 = v8477 . m2498 ( v50 . schema , v8427 . m2483 , Seq ( v4413 ) ++ v8478 )
+L41 val v396 = v50 . schema . add ( StructField ( v8479 , v8480 , false ) )
+L44 val v8481 = ExpressionEncoder ( v396 )
+L46 v50 . toDF . mapPartitions ( v7465 => { v7465 . map { v1 => { v1710 . clear ( ) v8477 . m2499 ( v8476 , v1 , v1710 ) val v3208 = v1710 . m2500 Row . fromSeq ( v1 . m71 : + Row . fromSeq ( v8482 ( v3208 ) ) ) } } } ) ( v8481 ) . toDF ( )

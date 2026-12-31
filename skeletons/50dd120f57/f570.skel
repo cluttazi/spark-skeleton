@@ -1,0 +1,45 @@
+language scala
+L7 import org.apache.spark.ml.Pipeline
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.DataFrame
+L10 import org.apache.spark.sql.functions.{col,udf}
+L42 val v6139 = new Pipeline ( ) . setStages ( Array ( v4545~2 , v275 ) ) . fit ( v5174 )
+L46 val v379 = v6139 . transform ( v5174 )
+L52 assert ( v3148 . setMetricName ( "n1741" ) . evaluate ( v379 ) === FLOAT )
+L53 assert ( v3148 . setMetricName ( "n1739" ) . evaluate ( v379 ) === FLOAT || v3148 . setMetricName ( "n1739" ) . evaluate ( v379 ) === FLOAT )
+L55 assert ( v3148 . setMetricName ( "n1742" ) . evaluate ( v379 ) === FLOAT )
+L57 val v2958 : DataFrame = spark . createDataFrame ( Seq ( ( FLOAT , FLOAT ) , ( FLOAT , FLOAT ) ) ) . toDF ( v6182 , v6183 )
+L61 val v4468 = v6139 . stages ( 1 ) . m79 [ v4455 ] . m1442 . m79 [ v4470 ] . recommendForUserSubset ( v2958 , INT )
+L63 assert ( v4468 . count == INT )
+L78 private lazy val v6184 : DataFrame = spark . read . option ( "header" , "true" ) . option ( "inferSchema" , "true" ) . csv ( v6185 ) . na . m1951 . cache
+L83 v2109 ( s1736[digits,letters,space] ) ( v6186 . m1952 ( v6184 , 1 , "n1743" , v6187 , v6188 ) )
+L86 v2109 ( s1737[digits,letters,space] ) ( v6186 . m1952 ( v6184 , 1 , "n1744" , v6189 , v6188 ) )
+L89 v2109 ( s1738[digits,letters,space] ) ( v6186 . m1952 ( v6184 , 1 , "n1745" , v6190 , v6188 ) )
+L92 v2109 ( s1739[digits,letters,space] ) ( v6186 . m1952 ( v6184 , INT , "n1743" , v6191 , v6188 ) )
+L95 v2109 ( s1740[digits,letters,space] ) ( v6186 . m1952 ( v6184 , INT , "n1744" , v6192 , v6188 ) )
+L98 v2109 ( s1741[digits,letters,space] ) ( v6186 . m1952 ( v6184 , INT , "n1745" , v6193 , v6188 ) )
+L101 v2109 ( s1742[digits,letters,space] ) ( v6186 . m1953 ( v6184 , INT , "n1743" , v6191 , v6188 , v6194 ) )
+L104 v2109 ( s1743[digits,letters,space] ) ( v6186 . m1953 ( v6184 , INT , "n1744" , v6192 , v6188 , v6195 ) )
+L107 v2109 ( s1744[digits,letters,space] ) ( v6186 . m1953 ( v6184 , INT , "n1745" , v6193 , v6188 , v6196 ) )
+L115 List ( new v2070 ( new v4469~2 ( ) . setUserCol ( v4545~2 . m1934 ) . setItemCol ( v4545~2 . m1935 ) . setRatingCol ( v4537 ) . fit ( v3431~2 ) , v3431~2 ) )
+L124 override def v1649 : MLReadable [ _ ] = v4470
+L137 def v6197 ( v6184 : DataFrame , v2736 : Int , v6198 : String , v6199 : String , v6200 : String ) :
+L146 val v4546~2 = v4545~2 . fit ( v5174 )
+L147 val v3431~2 = v4546~2 . transform ( v5174 )
+L149 val v6201 = v4546~2 . m1954
+L151 val v1686 = v4469 . m1955 ( v2736 ) . m1956 ( v6198 ) . m1957 ( s1745[digits,letters] ) . m1958 ( s1746[letters,quote] ) . fit ( v3431~2 )
+L158 val v6202 = v1686 . m1948 . collect ( ) . map ( v1 => { val v6203 = v6201 . m74 ( v1 . getDouble ( 0 ) . m212 , s402[digits] ) val v6204 = v1 . getList ( 1 ) . m238 . m77 . map ( v59~2 => ( v6201 . m74 ( v59~2 . m5 , s402[digits] ) , v59~2 . m4 ) ) . m44 v6203 -> v6204 } ) . m44
+L165 val v6205 = spark . read . option ( "header" , "true" ) . csv ( v6199 )
+L166 v6205 . collect ( ) . foreach ( v1 => { val v6203 = v1 . getString ( 0 ) v6205 . drop ( "n1746" ) . schema . fieldNames . foreach ( v6206 => { val v6207 = v1 . getAs [ String ] ( v6206 ) . m1474 val v6208 = v6202 . m74 ( v6203 , Map ( ) ) . m74 ( v6206 , s1747[digits] ) assert ( v6207 == v6208 ) } ) } )
+L174 ( v1686 , v4546~2 )
+L178 def v6209 ( v6184 : DataFrame , v2736 : Int , v6198 : String , v6199 : String , v6200 : String , v6210 : String ) : Unit =
+L185 val ( v1686 , v4546~2 ) = v6197 ( v6184 , v2736 , v6198 , v6199 , v6200 )
+L192 val v6211 = v6184 . filter ( col ( "n1747" ) === sql`FLOAT` ) . select ( "n1748" ) . distinct ( ) . collect ( ) . map ( _ . getString ( 0 ) )
+L199 val v6212 = spark . sparkContext . broadcast ( v6211 )
+L201 val v6213 = spark . sparkContext . broadcast ( v4546~2 . m1954 )
+L203 val v6214 = udf ( ( v937 : Seq [ Double ] , v5174 : Seq [ Float ] ) => { v937 . m77 . filter ( v38 => { val v4562~2 = v6213 . m125 . m74 [ String ] ( v38 . m4 . m212 , s402[digits] ) val v6215 = v6212 . m125 . contains ( v4562~2 ) ! v6215 } ) . map ( v38 => ( v38 . m4 , v5174 . m351 ( v38 . m5 ) ) ) } )
+L212 val v1 = v1686 . recommendForAllUsers ( INT + v6211 . m69 ) . select ( col ( "n1749" ) , v6214 ( col ( "n1354.n1750" ) , col ( "n1354.n1355" ) ) as "n1354" ) . select ( col ( "n1749" ) , col ( "n1354.n173" ) as "n1750" , col ( "n1354.n172" ) as "n1355" ) . select ( v4558 ( col ( "n1749" ) . cast ( sql`INT` ) ) as "n1749" , v4561 ( col ( "n1750" ) ( 0 ) . cast ( sql`INT` ) ) as "n1751" , v4561 ( col ( "n1750" ) ( 1 ) . cast ( sql`INT` ) ) as "n1752" , v4561 ( col ( "n1750" ) ( INT ) . cast ( sql`INT` ) ) as "n1753" , v4561 ( col ( "n1750" ) ( INT ) . cast ( sql`INT` ) ) as "n1754" , v4561 ( col ( "n1750" ) ( INT ) . cast ( sql`INT` ) ) as "n1755" , v4561 ( col ( "n1750" ) ( INT ) . cast ( sql`INT` ) ) as "n1756" , v4561 ( col ( "n1750" ) ( INT ) . cast ( sql`INT` ) ) as "n1757" , v4561 ( col ( "n1750" ) ( INT ) . cast ( sql`INT` ) ) as "n1758" , v4561 ( col ( "n1750" ) ( INT ) . cast ( sql`INT` ) ) as "n1759" , v4561 ( col ( "n1750" ) ( INT ) . cast ( sql`INT` ) ) as "n1760" , col ( "n1355" ) ( 0 ) as "n1761" , col ( "n1355" ) ( 1 ) as "n1762" , col ( "n1355" ) ( INT ) as "n1763" , col ( "n1355" ) ( INT ) as "n1764" , col ( "n1355" ) ( INT ) as "n1765" , col ( "n1355" ) ( INT ) as "n1766" , col ( "n1355" ) ( INT ) as "n1767" , col ( "n1355" ) ( INT ) as "n1768" , col ( "n1355" ) ( INT ) as "n1769" , col ( "n1355" ) ( INT ) as "n1770" ) . filter ( col ( "n1749" ) === sql`FLOAT` ) . take ( 1 )
+L241 val v532 = spark . read . option ( "header" , "true" ) . csv ( v6210 ) . collect ( )
+L243 assert ( v1 ( 0 ) . getString ( 0 ) == s1748[digits,letters] , s1749[letters,space,quote] )
+L244 ( 0 v2022 INT ) . foreach ( v569 => assert ( v1 ( 0 ) . getString ( v569 ) == v532 ( 0 ) . getString ( v569 ) ) )
+L245 ( INT v2022 INT ) . foreach ( v569 => assert ( s1750[digits,letters,percent] . format ( v1 ( 0 ) . getFloat ( v569 ) ) == s1750[digits,letters,percent] . format ( v532 ( 0 ) . getString ( v569 ) . m1474 ) ) )

@@ -1,0 +1,20 @@
+language scala
+L12 import org.apache.spark.OTHER.OTHER
+L13 import org.apache.spark.ml.param.star
+L14 import org.apache.spark.ml.util.Identifiable
+L15 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L16 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L17 import org.apache.spark.sql.expressions.UserDefinedFunction
+L18 import org.apache.spark.sql.types.star
+L19 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L31 def v4316 ( v71 : v4317 ) : v4318 . this . type =
+L32 v788 ( v230 , v203 . m83 ( v71 , StringType ) )
+L35 def v4316 ( v71 : UserDefinedFunction ) : v4318 . this . type = v788 ( v230 , v71 )
+L97 class v332 ( val v125 : String ) extends Transformer with v126 with v769 with v127 with v4318 with v129 with v134
+L123 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame = v4319 ( v50 , v4320 = false )
+L125 private [ v87 ] def v1832 ( v50 : Dataset [ _ ] ) : DataFrame = v4319 ( v50 , v4320 = true )
+L128 private def v4319 ( v50 : Dataset [ _ ] , v4320 : Boolean ) : DataFrame =
+L129 v155 [ DataFrame ] ( { val v55 = v50 . toDF ( ) val v1458 = ExpressionEncoder ( v159 ( v55 . schema ) ) val v4321 = v55 . schema . fieldNames . indexOf ( v639 ) val v772 = v277 . m301 val v276 = v310 . m471 val v1842 = v148 val v4322 = if ( v4320 ) v4323 else v3263 . m1229 v55 . mapPartitions { v1391 => if ( ! v1391 . m1417 ) { v201 ( ) } else { val v1076 = v4324 . m40 val v1626 = v1391 . map { v1 => v1076 . m1418 ( Option ( v1 . getStruct ( v4321 ) ) . map ( v772 ) , Some ( v1 ) ) } val v4325 = if ( v4320 ) { v1076 . m1419 ( v1626 , v1842 , v4322 ) } else v1076 . m1420 ( v1626 ) v4325 . map { v4326 => Row . fromSeq ( v4326 . m726 . m40 . m79 [ Row ] . m71 : + v4326 . m283~2 . flatMap ( Option . m336 ) . map ( v276 ) . m75 ) } } } ( v1458 ) } , v50 . columns . m69 )
+L158 def v159 ( v47 : StructType ) : StructType =
+L159 assert ( v47 ( v639 ) . m78 == v303 . m124 )
+L160 v47 . add ( v146 , v303 . m283 , v429 = true )

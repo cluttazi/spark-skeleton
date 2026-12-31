@@ -1,0 +1,40 @@
+language scala
+L7 import org.apache.spark.TaskContext
+L8 import org.apache.spark.ml.feature.VectorAssembler
+L9 import org.apache.spark.sql.DataFrame
+L10 import org.apache.spark.sql.functions.{col,floor}
+L19 private def v7524 ( v7850 : Int ) : DataFrame =
+L20 val v162 = spark . range ( 0 , v3928 . m300 , 1 , v7850 ) . withColumn ( v7810 , floor ( col ( "n106" ) / INT ) . cast ( sql`LONG` ) ) . withColumn ( v3569 , ( col ( "n106" ) % INT ) . cast ( sql`DOUBLE` ) ) . withColumn ( "n2197" , col ( v3569 ) ) . withColumn ( "n617" , ( col ( "n106" ) % INT ) . cast ( sql`DOUBLE` ) )
+L26 new VectorAssembler ( ) . setInputCols ( Array ( "n2197" , "n617" ) ) . setOutputCol ( v3278 ) . transform ( v162 ) . select ( v7810 , v3569 , v3278 )
+L35 def v664 ( v1464 : DataFrame , v7508 : Int ) : DataFrame = v7507 ( v1464 , v7508 )
+L69 private def v7851 ( v55 : DataFrame ) : Array [ ( Int , Set [ Long ] ) ] =
+L72 v55 . select ( v7810 ) . as [ Long ] . mapPartitions {
+L73 v201 ( TaskContext . getPartitionId ( ) -> v3204 . m59 . m71 )
+L82 val v293 = v3348 ( Some ( INT ) ) . prepare ( v7524 ( v7850 = 1 ) , v7508 = INT )
+L84 assert ( v293 . rdd . m1533 === INT )
+L85 assert ( v293 . count ( ) === v3928 )
+L89 val v293 = v3348 ( Some ( INT ) ) . prepare ( v7524 ( v7850 = INT ) , v7508 = INT )
+L91 assert ( v293 . rdd . m1533 === INT )
+L96 val v293 = v3348 ( None ) . prepare ( v7524 ( v7850 = 1 ) , v7508 = INT )
+L98 assert ( v293 . rdd . m1533 === 1 )
+L104 val v1464 = v7524 ( v7850 = 1 )
+L105 val v1686 = v3348 ( Some ( INT ) ) . fit ( v1464 )
+L107 val v3210 = v1686 . transform ( v1464 ) . select ( v3569 , v6444 ) . collect ( )
+L108 assert ( v3210 . m69 === v3928 )
+L109 val v3128 = v3210 . count ( v1 => v1 . getDouble ( 0 ) == v1 . getDouble ( 1 ) ) . m744 / v3210 . m69
+L112 v1686 . m569 . m2305 ( )
+L117 val v416 = v7851 ( v3217 ( INT ) . m2229 ( v7524 ( v7850 = 1 ) , v7508 = INT ) )
+L119 assert ( v416 . m69 === INT )
+L120 val v7852 = v416 . flatMap {
+L122 . groupBy ( _ . m4 ) . map {
+L123 assert ( v7852 . m239 === v3928 / INT )
+L124 assert ( v7852 . values . forall ( _ . m239 === 1 ) )
+L128 val v1464 = v7524 ( v7850 = 1 )
+L129 val v1686 = v3217 ( INT ) . fit ( v1464 )
+L131 val v6506 = v1686 . transform ( v1464 ) . select ( v6444 ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L132 assert ( v6506 . m69 === v3928 )
+L133 assert ( v6506 . forall ( v38 => ! v38 . isNaN && ! v38 . m2332 ) )
+L135 v1686 . m569 . m2305 ( )
+L142 val v7508 = spark . sparkContext . defaultParallelism + 1
+L143 val v1464 = v7524 ( v7850 = v7508 )
+L145 v3348 ( Some ( v7508 ) , v7683 = INT ) . fit ( v1464 )

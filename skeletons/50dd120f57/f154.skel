@@ -1,0 +1,46 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.functions.{col,lit}
+L10 import org.apache.spark.sql.{DataFrame,Row}
+L23 lazy val v55 : DataFrame = Seq ( s786[digits,letters] ) . toDF ( "n5" )
+L37 v752~2 . transform ( v55 )
+L38 val v405~2 = v752~2 . transform ( v55 )
+L41 val v2174 = v772 ( v405~2 . select ( "n793" ) . collect ( ) . head . getSeq [ Row ] ( 0 ) . head )
+L42 assert ( v2174 . m871 . m40 . m872 . m40 . m125 != FLOAT )
+L44 v405~2 . show ( truncate = false )
+L47 override def v2069 ( ) : Seq [ v2070 [ v2175 ] ] = Seq ( new v2070 ( v752~2 , v55 ) )
+L50 override def v1649 : MLReadable [ _ ] = v2175
+L59 lazy val v55 : DataFrame = Seq ( s787[digits,letters] , s786[digits,letters] , s788[digits,letters] ) . toDF ( "n5" )
+L76 lazy val v2176 = v2177 . transform ( v55 ) . select ( col ( "n794" ) . getItem ( 0 ) . getItem ( "n795" ) . alias ( "n106" ) ) . cache ( )
+L81 lazy val v2178 = v2176 . collect ( ) . map ( v1 => v1 . getAs [ String ] ( "n106" ) )
+L84 lazy val v2179 = new v2180 ( ) . m530 ( v2181 ) . m873 ( v2182 ) . setOutputCol ( "n796" ) . m874 ( "n106" ) . m875 ( v2178 )
+L92 val v2183 = v2179 . transform ( v2176 )
+L93 val v2184 = v2183 . select ( "n796" ) . collect ( ) . map ( v1 => v1 . getSeq [ Row ] ( 0 ) . m69 )
+L96 assert ( v2184 === List ( 1 , INT , INT ) )
+L101 new v2180 ( ) . m530 ( v2181 ) . m873 ( v2182 ) . setOutputCol ( "n796" ) . transform ( v2176 ) . collect ( )
+L111 override def v2069 ( ) : Seq [ v2070 [ v2180 ] ] = Seq ( new v2070 ( v2179 , v2176 ) )
+L114 override def v1649 : MLReadable [ _ ] = v2180
+L123 lazy val v55 : DataFrame = Seq ( s787[digits,letters] , s786[digits,letters] , s788[digits,letters] ) . toDF ( "n5" )
+L140 lazy val v2176 = v2177 . transform ( v55 ) . select ( col ( "n794" ) . getItem ( 0 ) . getItem ( "n795" ) . alias ( "n106" ) ) . cache ( )
+L145 lazy val v2178 : Array [ String ] = v2176 . collect ( ) . map ( v1 => v1 . getAs [ String ] ( "n106" ) )
+L148 lazy val v1701 = new v2185 ( ) . m530 ( v2181 ) . m873 ( v2182 ) . setOutputCol ( "n797" ) . m875 ( v2178 )
+L155 val v2186 = v1701 . transform ( v2176 )
+L156 val v2184 = v2186 . select ( col ( "n797.n798" ) . getItem ( 0 ) ) . collect ( ) . map ( v1 => v1 . getSeq [ Row ] ( 0 ) . m69 )
+L159 assert ( v2184 === List ( INT , INT , INT ) )
+L164 new v2185 ( ) . m530 ( v2181 ) . m873 ( v2182 ) . setOutputCol ( "n797" ) . transform ( v2176 ) . collect ( )
+L174 override def v2069 ( ) : Seq [ v2070 [ v2185 ] ] = Seq ( new v2070 ( v1701 , v2176 ) )
+L177 override def v1649 : MLReadable [ _ ] = v2185
+L225 lazy val v2187 = v2177 . transform ( ( v2188 ++ v2189 ) . toDF ( "n5" ) ) . select ( col ( "n794" ) . getItem ( 0 ) . getItem ( "n795" ) ) . collect ( ) . map ( v774 => v774 . getString ( 0 ) ) . m71
+L257 lazy val v55 = v2187 . map ( Seq [ String ] ( _ ) ) . toDF ( "n799" )
+L261 val v178 = v513 . transform ( v55 ) . select ( col ( "n800" ) . getItem ( 0 ) . getItem ( "n801" ) . getItem ( 0 ) . getItem ( "n802" ) ) . collect ( ) . map ( _ . getString ( 0 ) )
+L264 assert ( v178 === List ( v2190 , v2191 , v2191 ) )
+L269 new v2192 ( ) . m530 ( v2181 ) . m873 ( v2182 ) . m876 ( v2193 ) . setOutputCol ( "n800" ) . transform ( v55 ) . collect ( )
+L279 override def v2069 ( ) : Seq [ v2070 [ v2192 ] ] = Seq ( new v2070 ( v513 , v55 ) )
+L329 override def v1649 : MLReadable [ _ ] = v2192
+L338 lazy val v55 : DataFrame = Seq ( s787[digits,letters] , s786[digits,letters] , s788[digits,letters] ) . toDF ( "n5" )
+L355 lazy val v2176 = v2177 . transform ( v55 ) . select ( col ( "n794" ) . getItem ( 0 ) . getItem ( "n795" ) . alias ( "n803" ) ) . cache ( )
+L359 lazy val v2194 = v2176 . withColumn ( "n804" , lit ( v2176 . take ( 1 ) . head . getString ( 0 ) ) )
+L370 val v2195 = v1821 . transform ( v2194 )
+L371 assert ( v2195 . select ( "n805.n139" ) . collect ( ) . map ( _ . getBoolean ( 0 ) ) === List ( true , false , false ) )
+L376 override def v2069 ( ) : Seq [ v2070 [ v2196 ] ] = Seq ( new v2070 ( v1821 , v2194 ) )
+L379 override def v1649 : MLReadable [ _ ] = v2196

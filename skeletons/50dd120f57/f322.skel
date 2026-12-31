@@ -1,0 +1,36 @@
+language scala
+L8 import org.apache.spark.ml.Transformer
+L9 import org.apache.spark.ml.param.{Param,ParamMap,StringArrayParam}
+L10 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L11 import org.apache.spark.sql.functions.udf
+L12 import org.apache.spark.sql.types.star
+L13 import org.apache.spark.sql.{DataFrame,Dataset}
+L22 class v4065 ( override val v125 : String ) extends Transformer with v770 with DefaultParamsWritable with v134
+L71 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L72 v155 [ DataFrame ] ( { v231 ( v50 != null , s1360[letters,space] ) v231 ( v50 . columns . m69 != 0 , s1361[letters,space] ) val v4066 = $ ( v3031 ) . map ( _ . m126 ) val v4067 = v4068 ( v50 . toDF ( ) , v4066 ) if ( v4067 . m117 ) { throw new v4069 } var v55 = v50 . toDF val v3015 : DataFrame = { for ( v4070 <- v4066 ) { v55 = $ ( v4071 ) match { case "n86" => v4072 ( v55 , BooleanType , v4070 ) case "n1321" => v4072 ( v55 , ByteType , v4070 ) case "n1322" => v4072 ( v55 , ShortType , v4070 ) case "n219" => v4072 ( v55 , IntegerType , v4070 ) case "n580" => v4072 ( v55 , LongType , v4070 ) case "n423" => v4072 ( v55 , FloatType , v4070 ) case "n233~2" => v4072 ( v55 , DoubleType , v4070 ) case "n85" => v4072 ( v55 , StringType , v4070 ) case "n1323" => val v1686 = new v4073 ( ) . setInputCol ( v4070 ) . setOutputCol ( v4070 ) . fit ( v55 ) v1686 . transform ( v55 ) case "n1324" => new v4074 ( ) . setInputCol ( v4070 ) . setOutputCol ( v4070 ) . transform ( v55 ) case "n142" => v4075 ( v55 , v4070 ) } } v55 } v3015 } , v50 . columns . m69 )
+L112 def v159 ( v47 : StructType ) : StructType =
+L114 v47
+L126 private def v4072 ( v55 : DataFrame , v4076 : DataType , v947 : String ) : DataFrame =
+L127 val v4077 = v55 . schema ( v947 ) . m78
+L128 if ( v4077 == StringType && v4076 == BooleanType ) throw new v1856 ( s1362[letters,space] )
+L129 val v3015 = v4077 match
+L130 case TimestampType => v4078 ( v55 , v4076 , v947 )
+L131 case _ => v55 . withColumn ( v947 , v55 ( v947 ) . cast ( v4076 ) . as ( v947 ) )
+L133 v3015
+L137 private def v4078 ( v55 : DataFrame , v4076 : DataType , v947 : String ) : DataFrame =
+L138 v231 ( v4076 == StringType || v4076 == LongType , s1363[letters,space] )
+L140 case LongType =>
+L142 v55 . withColumn ( v947 , v4079 ( v55 ( v947 ) ) )
+L143 case StringType =>
+L146 v55 . withColumn ( v947 , v4080 ( v55 ( v947 ) ) )
+L151 private def v4075 ( v55 : DataFrame , v947 : String ) : DataFrame =
+L152 val v4077 = v55 . schema ( v947 ) . m78
+L153 v231 ( v4077 == StringType || v4077 == LongType , s1364[letters,space] )
+L154 val v3015 = v4077 match
+L155 case StringType =>
+L158 v55 . withColumn ( v947 , v4081 ( v55 ( v947 ) ) . cast ( sql`TIMESTAMP` ) ) . as ( v947 )
+L159 case LongType =>
+L161 v55 . withColumn ( v947 , v4082 ( v55 ( v947 ) ) )
+L163 v3015
+L166 private def v4068 ( v55 : DataFrame , v95 : Array [ String ] ) : List [ String ] =
+L168 if ( v55 . columns . contains ( v774 ) ) v1453

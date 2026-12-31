@@ -1,0 +1,49 @@
+language scala
+L17 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L18 import org.apache.spark.sql.execution.streaming.OTHER
+L19 import org.apache.spark.sql.functions.{col,length}
+L20 import org.apache.spark.sql.streaming.{DataStreamReader,DataStreamWriter,StreamingQuery}
+L21 import org.apache.spark.sql.types.star
+L22 import org.apache.spark.sql.{DataFrame,Row}
+L34 def v6031 ( v1573 : StreamingQuery , v6032 : Int = INT , v6033 : Int = INT ) : Unit =
+L37 if ( ! v1573 . isActive ) throw v1573 . exception . m40
+L38 if ( v1573 . recentProgress . m69 > 1 ) return
+L67 def v1462 ( v1076 : StreamingQuery ) ( v59~2 : => Unit ) : Unit =
+L71 v1076 . stop ( )
+L166 def v6034 : DataStreamReader =
+L167 spark . readStream . m1907 . m1640 ( v1572 , v4221 , "n1552" ) . option ( "n1701" , INT )
+L172 def v6028 : DataStreamReader =
+L173 spark . readStream . m650 . m1640 ( v1572 , v4221 , "n1552" ) . option ( "n1701" , INT )
+L178 def v6035 ( v55 : DataFrame ) : DataStreamWriter [ Row ] =
+L179 v55 . writeStream . m1907 . option ( "n44" , "n1552" ) . queryName ( "n1552" ) . option ( "checkpointLocation" , new v1880 ( v5659 . m1906 , s1695[letters] ) . m172 )
+L187 def v6036 ( v55 : DataFrame ) : DataStreamWriter [ Row ] =
+L188 v55 . writeStream . m650 . option ( "n44" , "n1552" ) . queryName ( "n1552" ) . option ( "checkpointLocation" , new v1880 ( v5659 . m1906 , s1695[letters] ) . m172 )
+L196 def v6037 ( ) : DataStreamWriter [ Row ] =
+L198 v6035 ( v6034 . load ( ) . withColumn ( "n1702" , col ( "n1333.n1334.n1702" ) ) . withColumn ( "n1337" , v4301 ( col ( "n1702" ) . cast ( StringType ) ) ) )
+L205 val v1573 = v6037 ( ) . start ( )
+L206 v1462 ( v1573 )
+L207 v6031 ( v1573 )
+L224 val v1573 = v6036 ( v6028 . load ( ) . withColumn ( "n1702" , col ( "n1333.n1334.n1702" ) ) . withColumn ( "n1337" , v4301 ( col ( "n1702" ) . cast ( StringType ) ) ) ) . start ( )
+L230 v1462 ( v1573 )
+L231 v6031 ( v1573 )
+L250 val v1573 = v6036 ( v6028 . load ( ) . m1142 ( v3100 , BinaryType ) . withColumn ( "n891" , length ( col ( "n188" ) ) ) . m1143 ( "n891" ) ) . start ( )
+L257 v1462 ( v1573 )
+L258 v6031 ( v1573 )
+L272 val v1573 = v6035 ( v6034 . load ( ) . m1142 ( v3100 , BinaryType ) . withColumn ( "n891" , length ( col ( "n188" ) ) ) . m1143 ( "n891" ) ) . start ( )
+L279 v1462 ( v1573 )
+L280 v6031 ( v1573 )
+L296 val v1573 = v6037 ( ) . start ( )
+L298 v1462 ( v1573 )
+L299 v6031 ( v1573 )
+L352 val v1573 = v6037 ( ) . start ( )
+L354 v1462 ( v1573 )
+L355 v6031 ( v1573 )
+L394 val v55~2 : DataFrame = spark . sparkContext . parallelize ( Seq ( v1771 ( "n13" ) ) ) . toDF ( "n1703" ) . mapPartitions {
+L398 v201 ( Row ( v5613 . m40 . m163 ) )
+L399 ( ExpressionEncoder ( new StructType ( ) . add ( "n132" , IntegerType ) ) ) . cache ( )
+L400 val v6038 : Array [ Row ] = v55~2 . m1908 ( )
+L402 val v3372~2 : DataFrame = v55~2 . m1909 {
+L403 v201 ( Row ( v5613 . m40 . m163 ) )
+L404 ( ExpressionEncoder ( new StructType ( ) . add ( "n132" , IntegerType ) ) )
+L405 val v6039 : Array [ Row ] = v3372~2 . m1908 ( )
+L406 assert ( v6039 . m1910 ( _ . getInt ( 0 ) === v6039 . m69 ) )

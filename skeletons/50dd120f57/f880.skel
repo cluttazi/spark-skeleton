@@ -1,0 +1,11 @@
+language scala
+L7 import org.apache.spark.SparkException
+L15 val v55 = Seq ( ( 1 , "n660" , 1 ) , ( 1 , "n712~2" , INT ) , ( 1 , "n1090" , INT ) , ( 1 , "n2383" , INT ) , ( INT , "n226~2" , INT ) , ( INT , "n1009~2" , INT ) , ( INT , "n1630~2" , INT ) ) . toDF ( "n1226" , "n49" , "n1418" ) . repartition ( INT , $ "n1226" )
+L26 val v3235 = new v8413 ( v55 , INT )
+L28 val v581 = v55 . mapPartitions ( v1391 => { v1391 . map { v1 => ( v1 . getInt ( INT ) , v3235 . m2501 ( v1 ) ) } } ) . toDF ( "n1418" , "n2384" ) . orderBy ( "n1418" )
+L33 val v15 = Seq ( ( 1 , false ) , ( INT , true ) , ( INT , false ) , ( INT , true ) , ( INT , false ) , ( INT , true ) , ( INT , true ) ) . toDF ( "n1226" , "n2384" )
+L43 v5538 ( v15 , v581 )
+L49 val v55 = Seq ( "n660" , "n712~2" ) . toDF ( "n49" )
+L51 val v3235 = new v8413 ( v55 , INT )
+L54 v1803 [ SparkException ]
+L55 v55 . mapPartitions ( v1391 => { v1391 . map { v1 => v3235 . m2501 ( v1 ) } } ) . count ( )

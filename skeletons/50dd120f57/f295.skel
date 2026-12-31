@@ -1,0 +1,18 @@
+language scala
+L6 import org.apache.spark.OTHER.OTHER
+L7 import org.apache.spark.ml.linalg.OTHER.OTHER
+L8 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L9 import org.apache.spark.sql.expressions.UserDefinedFunction
+L10 import org.apache.spark.sql.types.star
+L13 private def v3723 [ v59 ] ( v172 : Int => v59 , v169 : Seq [ Int ] ) ( implicit v3724 : v3725 [ _ ] ) : Vector =
+L15 Vectors . dense ( v169 . map ( v172 . m336 ) . map ( v1184 . m744 ) . m238 )
+L18 private val v3726 : Map [ NumericType , v3725 [ _ ] ] = Map ( FloatType -> v3727 [ v3725 [ Float ] ] , DoubleType -> v3727 [ v3725 [ Double ] ] , ByteType -> v3727 [ v3725 [ v583 ] ] , ShortType -> v3727 [ v3725 [ v3728 ] ] , IntegerType -> v3727 [ v3725 [ Int ] ] , LongType -> v3727 [ v3725 [ Long ] ] )
+L31 def v3729 : UserDefinedFunction =
+L32 implicit val v3724 : v3725 [ _ ] = v3726 ( DoubleType )
+L33 v203 . m83 ( ( v71 : Vector , v169 : Seq [ Int ] ) => v3723 ( v71 . m336 , v169 ) , v1049 )
+L43 def v3730 ( v1018 : NumericType ) : UserDefinedFunction =
+L44 implicit val v3724 : v3725 [ _ ] = v3726 ( v1018 )
+L45 v203 . m83 ( ( v71 : Seq [ Any ] , v169 : Seq [ Int ] ) => v3723 ( v71 . m336 , v169 ) , v1049 )
+L55 def v3731 ( v1020 : NumericType ) : UserDefinedFunction =
+L56 implicit val v3724 : v3725 [ _ ] = v3726 ( v1020 )
+L57 v203 . m83 ( ( v2918 : Map [ Int , Any ] , v169 : Seq [ Int ] ) => v3723 ( v2918 . m336 , v169 ) , v1049 )

@@ -1,0 +1,20 @@
+language PY
+L1 v1464 = spark.read.parquet(s1977[letters]).cache()
+L4 (v7006, v2109) = v1464.randomSplit([FLOAT, FLOAT])
+L5 v7006.limit(INT).toPandas()
+L8 import LogisticRegression, RandomForestClassifier, GBTClassifier
+L14 v7007 = LogisticRegression()
+L15 v7008 = RandomForestClassifier()
+L16 v5462 = GBTClassifier()
+L17 v7009 = [v7007, v7008, v5462]
+L18 v7010 = comp(v3349(k21=v1686, k176="n64~2") for v1686 in v7009)
+L21 v7011 = u213().m2129(v7007, v7007.m1739, u215(FLOAT, FLOAT)).m2129(v7008, v7008.m2128, u214([INT, INT])).m2129(v7008, v7008.m2126, u214([INT, INT])).m2129(v5462, v5462.m2127, u215(INT, INT)).m2129(v5462, v5462.m2126, u214([INT, INT]))
+L29 v7012 = v7011.build()
+L31 print(v7012)
+L32 u217~2 = u217(v7012)
+L33 u212~2 = v3228(k198="n1502", k199=v7010, k217=INT, k218=(len(v7010) * INT), k219=1, k220=u217~2.space(), k129=0).fit(v7006)
+L42 print(u212~2.m2130())
+L43 print(u212~2.m1032())
+L46 v3208 = u212~2.transform(v2109)
+L47 v3178 = v3172().transform(v3208)
+L48 v3178.limit(INT).toPandas()

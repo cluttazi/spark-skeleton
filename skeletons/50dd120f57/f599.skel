@@ -1,0 +1,66 @@
+language scala
+L9 import org.apache.spark.ml.regression.{LinearRegression,RandomForestRegressor}
+L10 import org.apache.spark.ml.util.{MLReadable,MLWritable}
+L11 import org.apache.spark.ml.{Estimator,OTHER}
+L12 import org.apache.spark.sql.DataFrame
+L13 import org.apache.spark.sql.types.star
+L23 def v5468 : DataFrame =
+L24 spark . createDataFrame ( Seq ( ( 0 , INT , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( 0 , 1 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( 0 , 0 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( INT , INT , FLOAT , FLOAT , INT ) ) ) . toDF ( v5469 , "n1497" , "n1498" , "n1499" , "n1500" )
+L40 lazy val v6501 : DataFrame = v5468
+L41 val v1649 : MLReadable [ _ ] = v3351
+L42 val v2229 : MLReadable [ _ ] = v3255
+L43 lazy val v6502 : v4102 with MLWritable = v6453 . m1999 ( v5469 )
+L47 val v50 = v5468
+L51 v6453 . m1990 ( v5469 , v50 , v6454 )
+L55 val v50 = spark . createDataFrame ( Seq ( ( FLOAT , s1624[letters,space] , s1625[letters,space] , FLOAT ) , ( FLOAT , s1624[letters,space] , s1626[letters,space] , FLOAT ) , ( FLOAT , s1624[letters,space] , s1627[letters,space] , FLOAT ) , ( FLOAT , s1624[letters,space] , s1628[letters,space] , FLOAT ) , ( FLOAT , s1624[letters,space] , s1825[letters,space] , FLOAT ) , ( FLOAT , s1624[letters,space] , s1826[letters,space] , FLOAT ) ) ) . toDF ( v5469 , "n1659" , "n1660" , "n1421" )
+L64 val v6503 = v6453 . m1999 ( v5469 ) . setInputCols ( Array ( "n1660" , "n1421" ) ) . setNumFeatures ( INT ) . fit ( v50 )
+L69 val v5937 = v6453 . m1999 ( v5469 ) . setInputCols ( Array ( "n1659" , "n1660" , "n1421" ) ) . setNumFeatures ( INT ) . fit ( v50 )
+L74 val v6504 = v6503 . transform ( v50 ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) ) . m71
+L79 val v6505 = v5937 . transform ( v50 ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) ) . m71
+L85 assert ( v6504 . m69 == v6505 . m69 )
+L86 v6504 . zip ( v6505 ) . foreach {
+L92 val v50 = spark . createDataFrame ( Seq ( ( FLOAT , s323[digits] ) , ( FLOAT , s323[digits] ) , ( FLOAT , s323[digits] ) , ( FLOAT , s323[digits] ) ) ) . toDF ( v5469 , "n182" )
+L100 v6453 . m1999 ( v5469 ) . setInputCols ( Array ( "n182" ) ) . setNumFeatures ( INT ) . fit ( v50 )
+L111 val v50 = spark . createDataFrame ( Seq ( ( FLOAT , s323[digits] , FLOAT , FLOAT , 0 ) , ( FLOAT , s323[digits] , FLOAT , FLOAT , 1 ) , ( FLOAT , s323[digits] , FLOAT , FLOAT , INT ) , ( FLOAT , s323[digits] , FLOAT , FLOAT , INT ) , ( FLOAT , s323[digits] , FLOAT , FLOAT , 0 ) , ( FLOAT , s323[digits] , FLOAT , FLOAT , 1 ) , ( FLOAT , s323[digits] , FLOAT , FLOAT , INT ) , ( FLOAT , s323[digits] , FLOAT , FLOAT , INT ) ) ) . toDF ( v5469 , "n1497" , "n1498" , "n1499" , "n1500" )
+L122 val v1686 = v6453 . m2000 ( v5469 ) . setInputCols ( Array ( "n1497" , "n1498" , "n1499" , "n1500" ) ) . setNumFeatures ( INT ) . fit ( v50 )
+L126 val v6506 = v1686 . transform ( v50 ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L128 assert ( v6506 . m69 == v50 . count ( ) )
+L129 assert ( v6506 . forall ( v25 => ! v25 . isNaN && ! v25 . m2001 ) )
+L132 v1686 . write . overwrite ( ) . save ( v6507 . m172 )
+L134 val v6508 = v5886 . transform ( v50 ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L135 assert ( v6506 . m71 === v6508 . m71 )
+L139 val v50 : DataFrame = v5468
+L143 val v1464 = v50 . randomSplit ( Seq ( FLOAT , FLOAT ) . m238 , INT )
+L144 val v6347 = v1464 ( 0 )
+L145 val v2693 = v1464 ( 1 )
+L147 val v1686 = v6454 . fit ( v6347 )
+L149 v1686 . transform ( v2693 . drop ( v5469 ) )
+L153 val v50 = v5468
+L155 for ( v509 <- Seq ( IntegerType , LongType , ByteType , BooleanType , FloatType , DoubleType , ShortType ) )
+L157 val v6509 = v50 . withColumn ( v6510 , v50 ( v5469 ) . cast ( v509 ) )
+L159 v6453 . m1990 ( v6510 , v6509 , v6454 )
+L164 val v50 : DataFrame = v5468
+L168 val v1686 = v6454 . fit ( v50 )
+L171 v1686 . write . overwrite ( ) . save ( v6507 . m172 )
+L173 v1686 . write . overwrite ( ) . save ( v6507 . m172 )
+L181 assert ( v5886 . m1222 == v1686 . m1222 )
+L182 assert ( v5886 . m574 == v1686 . m574 )
+L183 val v5624 = v5886 . transform ( v50 )
+L184 val v6511 = v1686 . transform ( v50 )
+L185 assert ( v5538 ( v5624 , v6511 ) )
+L192 val v50 = spark . read . format ( "n264.n1507.n276.n415" ) . option ( "header" , "true" ) . option ( "inferSchema" , "true" ) . option ( "n414" , "," ) . option ( "n1508" , "false" ) . load ( v5506 )
+L201 v6453 . m1990 ( v5086 , v50 , v6454 )
+L207 val v50 = spark . read . format ( "n264.n1507.n276.n415" ) . option ( "header" , "true" ) . option ( "inferSchema" , "true" ) . option ( "n414" , "," ) . option ( "n1508" , "false" ) . load ( v5506 )
+L216 v6453 . m1990 ( v5086 , v50 , v877 )
+L219 override def v2069 ( ) : Seq [ v2070 [ v3351 ] ] = Seq ( new v2070 ( v6453 . m1999 ( v5469 ) , v5468 ) )
+L229 val v6454 = new LinearRegression ( ) . setRegParam ( FLOAT ) . setElasticNetParam ( FLOAT )
+L233 v3351~2 . m501 ( v6454 ) . set ( v3351~2 . m1991 , v5086 )
+L239 val v6454 = new RandomForestRegressor ( ) . setFeatureSubsetStrategy ( "n118" ) . setMaxBins ( INT ) . setMaxDepth ( INT ) . setMinInfoGain ( FLOAT ) . setMinInstancesPerNode ( 1 ) . setNumTrees ( INT )
+L247 v3351~2 . m501 ( v6454 ) . set ( v3351~2 . m1991 , v5086 )
+L252 def v6478 ( v5086 : String , v50 : DataFrame , v3351~2 : Estimator [ v3255 ] ) : DataFrame =
+L254 val v1464 = v50 . randomSplit ( Seq ( FLOAT , FLOAT ) . m238 , INT )
+L255 val v6347 = v1464 ( 0 )
+L256 val v2693 = v1464 ( 1 )
+L258 val v1686 = v3351~2 . fit ( v6347 )
+L259 val v5094 = v1686 . transform ( v2693 )
+L260 v5094

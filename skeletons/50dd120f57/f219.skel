@@ -1,0 +1,4 @@
+language PY
+L10 import m1031
+L11 import numpy
+L15 @m1031 class u223(): BODY 9 LINES

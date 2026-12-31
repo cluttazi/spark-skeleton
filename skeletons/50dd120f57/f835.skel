@@ -1,0 +1,21 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L7 import org.apache.spark.sql.types.{BinaryType,StructField,StructType}
+L16 protected val v8398 = StructField ( v8399 . m2478 , BinaryType , nullable = true )
+L18 def v8400 ( v1335 : Row , v3208 : v5451~2 ) : Unit
+L20 def v12 ( v1686 : Array [ v583 ] ) : Seq [ Row ]
+L22 def v47 : StructType
+L30 def v8400 ( v1335 : Row , v3208 : v5451~2 ) : Unit =
+L32 def v12 ( v1686 : Array [ v583 ] ) : Seq [ Row ] = Seq ( Row . fromTuple ( v1771 ( v1686 ) ) )
+L34 def v47 : StructType = StructType ( Seq ( v8398 ) )
+L37 class v8401 ( v8402 : StructType , v8403 : v8404 . m2479 , v298 : StructType , v8405 : String ) extends v8399
+L43 val v8406 = v298 . fieldIndex ( v8405 )
+L45 val v6506 = v3246 [ Row ] ( )
+L48 def v8400 ( v1335 : Row , v3208 : v5451~2 ) : Unit =
+L49 v6506 . append ( Row . fromSeq ( Seq ( null , v1335 . get ( v8406 ) ) ++ v8403 ( v3208 ) ) )
+L58 def v12 ( v1686 : Array [ v583 ] ) : Seq [ Row ] =
+L60 Row . fromSeq ( v1686 + : ( 0 v2022 v8402 . m69 ) . map ( { _ => null } ) ) + :
+L61 v6506
+L65 def v47 : StructType =
+L66 val v8407 = v298 ( v8406 )
+L68 StructType ( StructField ( v8399 . m2478 , BinaryType , nullable = true ) + : StructField ( v8407 . m41 , v8407 . m78 , nullable = true ) + : v8402 . m72 )

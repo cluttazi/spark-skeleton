@@ -1,0 +1,19 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L8 import org.apache.spark.sql.{DataFrame,Row}
+L14 val v405~2 = new v4415 ( ) . setOutputCol ( "n1725" ) . fit ( v55 ) . transform ( v2447 ) . select ( "n1725" ) . collect ( )
+L17 val v6082 = new v4415 ( ) . setOutputCol ( "n1725" ) . fit ( v6073 ) . transform ( v6075 ) . select ( "n1725" ) . collect ( )
+L20 val v6083 = List ( v405~2 , v6082 ) . map ( _ . map ( v774 => v774 . getSeq [ Row ] ( 0 ) . map ( v6084 => v6084 . getDouble ( 1 ) ) ) )
+L27 v6083 . map ( _ . zip ( v6085 ) . foreach { case ( v6086 , v6087 ) => assert ( v6086 === v6087 . map ( _ . m1433 ) ) } )
+L32 override def v4430 ( v1381 : DataFrame , v3372 : DataFrame ) ( implicit v1891 : v2741 [ DataFrame ] ) : Unit =
+L33 super . m1778 ( v1381 . select ( "n703" , "n90" , "n1725.n1302" ) , v3372 . select ( "n703" , "n90" , "n1725.n1302" ) ) ( v1891 )
+L44 override def v1649 : MLReadable [ _ ] = v4415
+L46 override def v2229 : MLReadable [ _ ] = v4416
+L52 val v405~2 = new v4399 ( ) . setOutputCol ( "n1725" ) . fit ( v55 ) . transform ( v2447 ) . select ( "n1725" ) . collect ( )
+L55 val v6082 = new v4399 ( ) . setOutputCol ( "n1725" ) . fit ( v6073 ) . transform ( v6075 ) . select ( "n1725" ) . collect ( )
+L59 val v6083 = List ( v405~2 , v6082 ) . map ( _ . map ( v774 => v774 . getSeq [ Row ] ( 0 ) . map ( v6084 => ( v6084 . getDouble ( 1 ) , v6084 . getInt ( INT ) ) ) ) )
+L67 v6083 . map ( _ . zip ( v6085 ) . foreach { case ( v6086 , v6087 ) => assert ( v6086 . map ( _ . m4 ) === v6087 . map ( _ . m1433 ) ) assert ( v6086 . forall ( v38 => Set ( 1 , 0 ) ( v38 . m5 ) ) ) } )
+L73 override def v4430 ( v1381 : DataFrame , v3372 : DataFrame ) ( implicit v1891 : v2741 [ DataFrame ] ) : Unit =
+L74 super . m1778 ( v1381 . select ( "n703" , "n90" , "n1725.n1302" ) , v3372 . select ( "n703" , "n90" , "n1725.n1302" ) ) ( v1891 )
+L85 override def v1649 : MLReadable [ _ ] = v4399
+L87 override def v2229 : MLReadable [ _ ] = v4400

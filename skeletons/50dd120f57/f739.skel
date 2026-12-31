@@ -1,0 +1,44 @@
+language scala
+L7 import org.apache.spark.TaskContext
+L8 import org.apache.spark.ml.feature.VectorAssembler
+L9 import org.apache.spark.sql.DataFrame
+L10 import org.apache.spark.sql.functions.{col,floor}
+L17 private def v7880 ( v7850 : Int ) : DataFrame =
+L18 val v5756 = spark . newSession ( )
+L19 v5756 . conf . set ( "spark.sql.adaptive.enabled" , "true" )
+L20 v5756 . conf . set ( "spark.sql.adaptive.coalescePartitions.enabled" , "true" )
+L21 v5756 . conf . set ( "spark.sql.adaptive.coalescePartitions.parallelismFirst" , "false" )
+L22 v5756 . conf . set ( "spark.sql.adaptive.advisoryPartitionSizeInBytes" , INT * INT * INT )
+L23 v5756 . conf . set ( "spark.sql.shuffle.partitions" , s1574[digits] )
+L25 val v162 = v5756 . range ( 0 , INT , 1 , v7850 ) . withColumn ( v7810 , floor ( col ( "n106" ) / INT ) . cast ( sql`LONG` ) ) . withColumn ( v3569 , ( col ( "n106" ) % INT ) . cast ( sql`DOUBLE` ) ) . withColumn ( "n2197" , col ( v3569 ) ) . withColumn ( "n617" , ( col ( "n106" ) % INT ) . cast ( sql`DOUBLE` ) )
+L31 new VectorAssembler ( ) . setInputCols ( Array ( "n2197" , "n617" ) ) . setOutputCol ( v3278 ) . transform ( v162 ) . select ( v7810 , v3569 , v3278 )
+L57 private def v7881 ( v3146 : v7615 , v1464 : DataFrame ) : Unit =
+L58 val v1686 = v3146 . fit ( v1464 )
+L60 val v3210 = v1686 . transform ( v1464 ) . select ( v3569 , v6444 ) . collect ( )
+L61 assert ( v3210 . m69 === INT )
+L62 val v6506 = v3210 . map ( _ . getDouble ( 1 ) )
+L63 assert ( v6506 . forall ( v38 => ! v38 . isNaN && ! v38 . m2332 ) )
+L67 val v7882 = v3210 . groupBy ( _ . getDouble ( 0 ) ) . map {
+L70 assert ( v7882 . m361 === Set ( FLOAT , FLOAT , FLOAT , FLOAT ) )
+L72 assert ( v7882 ( v362 + FLOAT ) > v7882 ( v362 . m744 ) , s2154[letters,space] )
+L76 v1686 . m569 . m2305 ( )
+L80 private def v7851 ( v55 : DataFrame ) : Array [ ( Int , Set [ Long ] ) ] =
+L83 v55 . select ( v7810 ) . as [ Long ] . mapPartitions {
+L84 v201 ( TaskContext . getPartitionId ( ) -> v3204 . m59 . m71 )
+L90 val v1464 = v7880 ( v7850 = INT )
+L92 val v416 = v7851 ( v3146 . m2229 ( v1464 , v7883 ) )
+L94 assert ( v416 . m69 === v7883 )
+L95 val v7852 = v416 . flatMap {
+L97 . groupBy ( _ . m4 ) . map {
+L100 assert ( v7852 . values . forall ( _ . m239 === 1 ) )
+L104 val v1464 = v7880 ( v7850 = INT )
+L106 val v416 = v7851 ( v3146 . m2229 ( v1464 , v7508 = INT ) )
+L108 assert ( v416 . m69 === INT )
+L113 val v1464 = v7880 ( v7850 = INT )
+L114 val v416 = v7851 ( v3217 ( v7883 ) . m2229 ( v1464 , v7883 ) )
+L116 assert ( v416 . m69 === v7883 )
+L123 val v1464 = v7880 ( v7850 = 1 )
+L125 val v416 = v7851 ( v3146 . m2229 ( v1464 , v7883 ) )
+L126 assert ( v416 . m69 === v7883 )
+L128 v7881 ( v3146 , v1464 )
+L135 v7881 ( v3217 ( v7508 = INT , v7884 = v1614 ) , v7880 ( v7850 = INT ) )

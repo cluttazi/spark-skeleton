@@ -1,0 +1,12 @@
+language scala
+L11 import org.apache.spark.ml.Transformer
+L12 import org.apache.spark.ml.param.ParamMap
+L13 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L14 import org.apache.spark.sql.star
+L15 import org.apache.spark.sql.functions.star
+L16 import org.apache.spark.sql.types.star
+L45 class v5053 ( override val v125 : String ) extends Transformer with v5054 with v134
+L51 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L52 v155 [ DataFrame ] ( { val ( v493 , v4966 , v3579 ) = v5000 . m1576 ( v50 . schema , if ( v575 ( v3569 ) ) Some ( v3994 ) else None , v3171 , v50 . sparkSession . conf . get ( "spark.sql.caseSensitive" , "false" ) . m916 ) val v2170~2 = v50 . toDF ( ) if ( v3579 == v3159 . m1195 ) { val v4967 = if ( v575 ( v5037 ) ) v5055 else v2508~2 . m1598 ( v2170~2 , v493 ) val v2066 = v3613 . m1551 ( v2170~2 . schema , v4966 ) val v4983 = if ( v2066 . m47 && v2066 . m40 != null ) { if ( v2066 . m40 . m69 > INT ) v2066 . m40 . m69 else INT } else { v50 . select ( col ( v4966 ) . cast ( DoubleType ) ) . distinct ( ) . count ( ) . m212 } val v5056 = udf ( ( v5057 : Double , v1871 : org . apache . spark . m31 . m236 . m237 ) => if ( v5057 < v4983 ) { - v1684~2 . m1599 ( v1684~2 . m1600 ( 1 , v1684~2 . m1508 ( v5053 . m1601 , v1871 ( v5057 . m212 ) ) ) ) } else { - v1684~2 . m1599 ( v5053 . m1601 ) } ) val v5058 = if ( v575 ( v5059 ) ) v5060 else v2508~2 . m1602 ( v2170~2 , v493 ) v2170~2 . withColumn ( v3169 . m1603 , v5056 ( v50 ( v4967 ) , v50 ( v5058 ) ) ) } else { val v4959 = if ( v575 ( v5038 ) ) v5061 else v2508~2 . m1598 ( v2170~2 , v493 ) val v5062 = udf ( ( v5063 : Double , v5057 : Double ) => math . abs ( v5063 - v5057 ) ) val v5064 = udf ( ( v5063 : Double , v5057 : Double ) => { val v5065 = math . abs ( v5063 - v5057 ) v5065 * v5065 } ) v2170~2 . withColumn ( v3169 . m1604 , v5062 ( v50 ( v4966 ) , v50 ( v4959 ) ) ) . withColumn ( v3169 . m1605 , v5064 ( v50 ( v4966 ) , v50 ( v4959 ) ) ) } } , v50 . columns . m69 )
+L108 override def v156 ( v157 : ParamMap ) : Transformer = new v5053 ( )
+L111 override def v159 ( v47 : StructType ) : StructType = v47 . add ( StructField ( v3169 . m1604 , DoubleType ) ) . add ( StructField ( v3169 . m1605 , DoubleType ) )

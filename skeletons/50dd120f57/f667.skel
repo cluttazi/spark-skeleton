@@ -1,0 +1,108 @@
+language PY
+L15 v55 = spark.createDataFrame([(s2045[letters,space],), (s2046[letters,space],), (s928[letters,space,edge],)]).toDF("n329")
+L34 v6767(v518.transform(v55).show(truncate=False))
+L36 import Row
+L37 import m35
+L40 def u566(v370, v380):
+L41   return Row(k7=v370, k8=v380, k9=v370)
+L44 v6921 = spark.createDataFrame([([u566("n434", s696[letters,space]), u566("n316", s697[letters,space])],), ([u566("n434", s698[letters,space]), u566("n316", s699[letters,space])],)]).toDF("n59")
+L74 v6767(v6926.transform(v6921).select("n59", "n57.n169.n16.n58").show(truncate=False))
+L79 import Row
+L80 import ArrayType, StringType, StructField, StructType
+L83 v1592 = StructType([StructField("n5", StringType(), False), StructField("n314", StringType(), True)])
+L89 v1593 = StructType([StructField("n45", StringType(), False), StructField("n182", StringType(), True), StructField("n315", v1592, True)])
+L96 u35 = StructType([StructField("n163", StringType(), False), StructField("n58", ArrayType(v1593), False), StructField("n44", StringType(), True)])
+L103 v7134 = StructType([StructField("n59", ArrayType(u35), False)])
+L107 v7135 = spark.createDataFrame([Row(k6=[Row(k7="n316", k8=[Row(k10="n182", k11=s2047[letters,space], k12=None), Row(k10="n315", k11=None, k12=Row(k13=s990[digits,letters], k14="n325"))], k9=None)])], schema=v7134)
+L146 v7136.transform(v7135).select("n59", "n2031.n169.n16.n58", "n2032").show(truncate=False)
+L169 v6767(v6926.transform(v6921).select("n59", "n57.n169.n16.n58").show(truncate=False))
+L175 import Row
+L186 v7137 = spark.createDataFrame([([Row(k7="n316", k8=s282[letters,space])],)]).toDF("n59")
+L219 v6767(v7138.transform(v7137).select("n2033.n169.n16.n58").show(truncate=False))
+L226 import pyspark.sql.functions
+L229 v7139 = spark.createDataFrame([("n428",)], [sql`n429`])
+L244 def u579(v7140, v12, v241):
+L245   v200 = v12.select("n2034", v241.alias("n791")).collect()
+L246   assert (len(v200) == 1), fstring(s2048[letters,space], v7140, len(v200))
+L247   v253 = v200[0]["n2034"]
+L248   assert (v253 is None), fstring(s2049[letters,space], v7140, v253)
+L249   v7141 = v200[0]["n791"]
+L250   assert (v7141 is not None), fstring(s2050[letters,space], v7140, v7141)
+L253   v532 = v7141["n287"]
+L254   assert (isinstance(v532, str) and v532.strip()), fstring(s2051[letters,space], v7140, v532)
+L261 for (v7142, v56) in COND:
+L266   v7143 = v7144.m379("n59").transform(v7137)
+L267   v7145 = pyspark.sql.functions.expr(sql`try_element_at ( n2035 . n169 , 1 ) . n16 . n58`)
+L268   u579(fstring(s2052[letters], v7142), v7143, pyspark.sql.functions.from_json(v7145, sql`n287 STRING`))
+L273   v7146 = v7147.m379("n59").m614(s982[digits,letters]).transform(v7137)
+L278   v7148 = pyspark.sql.functions.expr(sql`try_element_at ( filter ( flatten ( transform ( filter ( n2035 . n39 , n226 -> n226 . n58 IS NOT NULL ) , n226 -> n226 . n58 ) ) , n226 -> n226 . n45 = "n392" ) , 1 ) . n182`)
+L283   u579(fstring(s2053[letters], v7142), v7146, pyspark.sql.functions.from_json(v7148, sql`n287 STRING`))
+L289   for v1610 in COND:
+L291     v7149 = v7150.m531(v1610).m614(s982[digits,letters]).m532(s279[letters,space]).m605("n601").m606({"n393": s2011[letters,space]}).transform(v7139)
+L299     u579(fstring(s2054[letters], v1610, v7142), v7149, pyspark.sql.functions.col("n2035"))
+L305 import Row
+L307 v7137 = spark.createDataFrame([([Row(k7="n316", k8=s2055[letters,space])],)], [sql`n59`])
+L310 v7145 = v997().m530(v6).m529(v7152).m978(v7151).m379("n59").m547("n182").setOutputCol("n2036")
+L319 v6767(v7145.transform(v7137).select("n2036.n169.n16.n58").show(truncate=False))
+L324 v7137 = spark.createDataFrame([([Row(k7="n316", k8=s2056[letters,space])],)], [sql`n59`])
+L337 v6767(v7153.transform(v7137).select("n2037.n169.n16.n58").show(truncate=False))
+L350 v55 = spark.createDataFrame([("n428", "n432"), ("n2038", "n432")], [sql`n182`, sql`n323`])
+L371 v6767(v7154.transform(v55).select("n2039").show(truncate=False))
+L392 v7155 = spark.createDataFrame([(s2057[letters,space],)], [sql`n2040`])
+L393 v7156 = v7157.transform(v7155)
+L396 v6767(v7156.select("n2041", "n71").show(truncate=False))
+L408 v7158 = spark.createDataFrame([(s2058[letters,space],)], [sql`n2040`])
+L409 v7159 = v7160.transform(v7158)
+L412 v6767(v7159.select("n2042", "n71").show(truncate=False))
+L425 v7161 = spark.createDataFrame([(s2059[letters,space],)], [sql`n182`])
+L428 v7162 = v7163.transform(v7161)
+L431 v6767(v7162.select("n285", "n71").show(truncate=False))
+L433 import col, lit, array, struct, expr
+L434 import Row
+L437 v7137 = spark.createDataFrame([([Row(k7="n316", k8=s2060[letters,space])],), ([Row(k7="n316", k8=s2061[letters,space])],)], [sql`n59`])
+L457 v7164 = v339.transform(v7137).cache()
+L458 v7164.count()
+L461 v6767(v7164.select(col("n24.n106").alias("n353"), expr(sql`element_at ( filter ( element_at ( n24 . n39 , - 1 ) . n58 , n226 -> n226 . n182 IS NOT NULL ) , 1 ) . n182`).alias("n182")).show(truncate=INT))
+L471 v7097 = v7164.withColumn("n988", col("n24.n106"))
+L472 v7165 = v7097.select(col("n988"), array(struct(lit("n316").alias("n163"), lit(s2062[letters,space]).alias("n58"))).alias("n59"))
+L490 v7166 = v7167.transform(v7165).cache()
+L491 v6767(v7166.select(col("n988").alias("n356"), expr(sql`element_at ( filter ( element_at ( n2044 . n39 , - 1 ) . n58 , n226 -> n226 . n182 IS NOT NULL ) , 1 ) . n182`).alias("n2043")).show(truncate=INT))
+L500 import col
+L503 v6951 = spark.createDataFrame([("n2045",), ("n276~2",)], [sql`n2040`])
+L517 v7168 = v7169.transform(v6951).cache()
+L518 v7168.count()
+L524 v6767(v7168.select(col("n2040"), col("n39").alias("n24"), col(v7170).alias("n353")).show(truncate=INT))
+L544 v7171 = v7172.transform(v7168).cache()
+L545 v6767(v7171.select(col("n2040"), col(v7170).alias("n2018"), col("n2047").alias("n2046")).show(truncate=INT))
+L611 import pyspark.sql.functions
+L612 import ArrayType, MapType, StringType, StructField, StructType
+L615 v7173 = StructType([StructField("n45", StringType(), False), StructField("n182", StringType(), True), StructField("n944", MapType(StringType(), StringType()), True)])
+L624 v7174 = StructType([StructField("n163", StringType(), False), StructField("n58", ArrayType(v7173), False)])
+L630 v7175 = StructType([StructField("n1967", StringType(), False), StructField("n59", ArrayType(v7174), False), StructField("n943", MapType(StringType(), StringType()), True)])
+L637 v7176 = spark.createDataFrame([(v7177[0], v7178(v7177[0]), v7179), (v7177[1], v7178(v7177[1]), {"n208": "n362"})], v7175)
+L656 v7180 = v7181.transform(v7176).select("n1967", "n2048.n39", pyspark.sql.functions.col("n2048.n71.n198.n79").alias("n79"), "n2049").collect()
+L668 assert (len(v7180) == len(v7177))
+L669 for v1 in v7180:
+L670   assert (v1.m2151 is None), v1.m2151
+L671   assert v1.m525
+L672   assert ((v1.m2152 is not None) and (v1.m2152 > 0)), v1
+L673   print(v1.asDict())
+L677 v7182 = v7183.transform(v7176).select("n1967", "n943", pyspark.sql.functions.col("n2048.n71.n198.n79").alias("n79"), "n2049").collect()
+L689 assert (len(v7182) == len(v7177))
+L690 for v1 in v7182:
+L691   assert (v1.m2151 is None), v1.m2151
+L692   assert ((v1.m2152 is not None) and (v1.m2152 > 0)), v1
+L693   print(v1.asDict())
+L711 v7184 = v7176.select("n1967")
+L712 v7185 = v7186.transform(v7184).select("n2050", "n2049").collect()
+L717 assert (len(v7185) == len(v7177))
+L718 for v1 in v7185:
+L719   assert (v1.m2151 is None), v1.m2151
+L720   assert v1.m2153
+L722 v7187 = v7186.transform(v7184).select("n1967", "n2050", pyspark.sql.functions.col("n2051.n222")["n79"].alias("n79"), "n2049").collect()
+L734 assert (len(v7187) == len(v7177))
+L735 for v1 in v7187:
+L736   assert (v1.m2151 is None), v1.m2151
+L737   assert v1.m2153
+L738   assert ((v1.m2152 is not None) and (v1.m2152 > 0)), v1
+L739   print(v1.asDict())

@@ -1,0 +1,4 @@
+language PY
+L8 import SQLContext
+L11 spark = u224()
+L12 sc = SQLContext(spark.sparkContext)

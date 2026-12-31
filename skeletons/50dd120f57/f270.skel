@@ -1,0 +1,27 @@
+language scala
+L6 import org.apache.spark.sql.expressions.{UserDefinedFunction,Window}
+L7 import org.apache.spark.sql.functions.star
+L8 import org.apache.spark.sql.{DataFrame,Encoder,Encoders,Row}
+L9 import org.apache.spark.sql.types.star
+L23 implicit val v3504 : Encoder [ v3505 ] = Encoders . product [ v3505 ]
+L24 implicit val v3506 : Encoder [ v3286 ] = Encoders . product [ v3286 ]
+L62 private [ v3273 ] def v3501 ( v3497 : DataFrame , v566 : ( Long , Long ) )
+L63 ( v3478 : String , v3477 : String ) : ( v3507 , Double , Double , Seq [ Double ] ) = v571 ( "n1279" , { val v3508 = v3497 . filter ( not ( v3313 ) ) . cache val v3509 = v3508 . m1280 ( v3478 , v3477 , v3272 ) val v3510 = v3497 . filter ( v3313 ) . groupBy ( col ( v3478 ) . as ( "n1262" ) ) . agg ( avg ( col ( v3272 ) ) . as ( "n49" ) ) . as [ v3286 ] v3511 ( v3509 , v3510 , lambda = 0 , v3276 = true , v566 ) } )
+L79 private [ v3273 ] def v3503 ( v1464 : DataFrame ) : Double = v571 ( "n1280" , { val v3512 = v138 . m58 ( "n1281" , v1464 ) val Row ( v3513 : Double ) = v1464 . filter ( not ( v3314 ) and not ( v3313 ) ) . select ( ( v2155 - lag ( v2155 , 1 ) . over ( Window . partitionBy ( col ( v3308 ) ) . orderBy ( col ( v3304 ) ) ) ) . as ( v3512 ) ) . agg ( stddev_samp ( col ( v3512 ) ) ) . head val v3514 = v1464 . filter ( v3314 and v3313 ) . count val v3488 = math . pow ( v3514 , FLOAT ) * v3513 v3488 } )
+L97 private [ v3273 ] def v3486 ( v3482 : DataFrame , v3488 : Double , v3276 : Boolean , v566 : ( Long , Long ) )
+L101 ( v3478 : String , v3477 : String ) : ( v3507 , Double , Double , Seq [ Double ] ) = v571 ( "n1282" , { val v3515 = v3482 . filter ( not ( v3314 ) ) . m1280 ( v3477 , v3478 , v3272 ) val v3516 = v3482 . filter ( v3314 ) . groupBy ( col ( v3477 ) . as ( "n1262" ) ) . agg ( avg ( v2155 ) . as ( "n49" ) ) . as [ v3286 ] val lambda = if ( v3488 == 0 ) 0 else { val v3517 = v3518 . size ( v3515 ) . m4 v3488 * v3488 * v3517 } v3511 ( v3515 , v3516 , lambda , v3276 , v566 ) } )
+L119 private [ v3273 ] def v3487 ( v3519 : DataFrame , v3520 : Int )
+L120 ( v3478 : String , v3477 : String ) : DataFrame =
+L124 val v3521 = v138 . m58 ( "n1283" , v3519 )
+L125 v3519 . withColumn ( v3521 , count ( col ( v3477 ) ) . over ( Window . partitionBy ( col ( v3478 ) ) ) ) . filter ( col ( v3521 ) === lit ( v3520 ) or v3314 or v3313 ) . drop ( v3521 )
+L130 v3519
+L133 val v3522 = v3519 . filter ( not ( v3314 ) and not ( v3313 ) )
+L135 val v3523 = v3524 ( v3522 , v3520 , v3272 , v3478 , v3477 ) . withColumn ( v3271 , lit ( false ) ) . withColumn ( v3270 , lit ( false ) )
+L139 v3519 . as ( "n1275" ) . join ( v3523 . as ( "n1039" ) , col ( s1332[letters] ) === col ( s1333[letters] ) and col ( s1332[letters] ) === col ( s1333[letters] ) , "full_outer" ) . select ( coalesce ( col ( s1332[letters] ) , col ( s1333[letters] ) ) . as ( v3478 ) , coalesce ( col ( s1332[letters] ) , col ( s1333[letters] ) ) . as ( v3477 ) , coalesce ( col ( s1332[letters] ) , col ( s1333[letters] ) ) . as ( v3272 ) , coalesce ( col ( s1332[letters] ) , col ( s1333[letters] ) ) . as ( v3271 ) , coalesce ( col ( s1332[letters] ) , col ( s1333[letters] ) ) . as ( v3270 ) )
+L155 private [ v3273 ] def v3524 ( v55 : DataFrame , v3520 : Int , v3525 : String , v3478 : String , v3477 : String ) : DataFrame =
+L157 val v3526 : UserDefinedFunction = udf ( v3527 ( v3520 ) _ )
+L159 v55 . select ( col ( v3478 ) , struct ( col ( v3477 ) , col ( v3525 ) ) . as ( v3525 ) ) . groupBy ( v3478 ) . agg ( map_from_entries ( collect_set ( col ( v3525 ) ) ) . as ( v3525 ) ) . select ( col ( v3478 ) , explode ( v3526 ( col ( v3525 ) ) ) . as ( "n1284" ) ) . select ( col ( v3478 ) , col ( "n1284.n173" ) . as ( v3477 ) , col ( "n1284.n172" ) . as ( v3525 ) )
+L220 private [ v3273 ] def v3528 ( v55 : DataFrame , v61 : String ) : DataFrame =
+L221 v55 . sparkSession . createDataFrame ( v55 . rdd . m77 . map ( v186 => Row . fromSeq ( Seq ( v186 . m5 ) ++ v186 . m4 . m71 ) ) , StructType ( Array ( StructField ( v61 , LongType , nullable = false ) ) ++ v55 . schema . m72 ) )
+L231 private [ v3273 ] def v3480 ( v1464 : DataFrame , v41 : String , v3529 : String ) : DataFrame =
+L236 v3528 ( v1464 . select ( col ( v41 ) ) . distinct . orderBy ( col ( v41 ) ) , v3529 )

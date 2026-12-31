@@ -1,0 +1,53 @@
+language scala
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.internal.{OTHER=>OTHER}
+L13 import org.apache.spark.ml.Transformer
+L14 import org.apache.spark.ml.linalg.OTHER.OTHER
+L15 import org.apache.spark.ml.linalg.Vector
+L16 import org.apache.spark.ml.param.star
+L17 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L18 import org.apache.spark.sql.expressions.UserDefinedFunction
+L19 import org.apache.spark.sql.functions.star
+L20 import org.apache.spark.sql.types.star
+L21 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L42 def v3836 ( v55 : DataFrame , v3837 : String , v3838 : Seq [ String ] ) : DataFrame =
+L43 val v47 = new StructType ( v55 . schema . m72 . map { case v3 if v3838 . contains ( v3 . m41 ) => StructField ( v3 . m41 , ArrayType ( v3 . m78 ) ) case v165 => v165 } )
+L47 val v3839 = ExpressionEncoder ( v47 )
+L48 val v3840 = v3838 . map ( v55 . schema . m1342 )
+L49 v55 . mapPartitions {
+L52 ( v141 : Seq [ Row ] ) . m1343
+L56 var v3841 : Option [ Any ] = None
+L57 var v3842 : Option [ Row ] = None
+L59 def v3843 ( v3844 : List [ Seq [ Any ] ] , v3842 : Row ) : Row =
+L60 Row . fromSeq ( v3842 . m71 . m77 . map { case ( _ , v569 ) if v3840 . contains ( v569 ) => v3844 . map ( _ . apply ( v3840 . indexOf ( v569 ) ) ) case ( v71 , _ ) => v71 } )
+L67 def v3845 ( v1 : Row ) : Option [ Row ] =
+L68 val v513 = v1 . getAs [ Any ] ( v3837 )
+L69 if ( v3841 . isEmpty )
+L70 v3841 = Some ( v513 )
+L71 v3842 = Some ( v1 )
+L72 v3846 + = v3838 . map ( v1 . getAs [ Any ] )
+L74 else if ( v513 != v3841 . m40 )
+L77 v3846 + = v3838 . map ( v1 . getAs [ Any ] )
+L78 val v2037 = v3843 ( v3844 , v3842 . m40 )
+L79 v3841 = Some ( v513 )
+L80 v3842 = Some ( v1 )
+L81 Some ( v2037 )
+L83 v3842 = Some ( v1 )
+L84 v3846 + = v3838 . map ( v1 . getAs [ Any ] )
+L89 val v1395 = v1391 . flatMap ( v1 => v3845 ( v1 ) ) . map ( v774 => v1815 ( v774 ) : v3847 [ Row , v3848 ] ) . ++ ( Seq ( v65 ( null ) : v3847 [ Row , v3848 ] ) )
+L94 val v3849 = v1395 . map {
+L95 case v1815 ( v774 ) => v774 : Row
+L96 case v65 ( _ ) => v3843 ( v3846 . m351 , v3842 . m74 { v3850 ( s1344[letters,space] ) null } ) : Row
+L101 v3849
+L104 ( v3839 )
+L143 private def v3851 : UserDefinedFunction =
+L151 val v3852 = v203 . m83 ( v3853 , DoubleType )
+L152 v3852
+L155 final override def v154 ( v3818 : Dataset [ _ ] ) : DataFrame = v155 ( { import v3818 . sparkSession . implicits . _ this . m809 ( v3818 . schema ) val v3854 = this . m1344 val v55 = v3818 . toDF val v3101 = v138 . m58 ( "n106" , v55 ) val v3277 = v138 . m58 ( "n702" , v55 ) val v3802 = v138 . m58 ( "n132" , v55 ) val v3803 = v138 . m58 ( "n1302" , v55 ) val v3751 = v138 . m58 ( "n1298" , v55 ) val v3752 = v55 . withColumn ( v3101 , monotonically_increasing_id ( ) ) . withColumn ( v3751 , this . m40 ( v3753 ) . map ( v1084 ) . m74 ( lit ( v3754 ) ) ) val v3819 = v3781 ( v3752 ) . cache ( ) val v3820 = v3801 ( v3819 , v3101 , v3802 , v3803 , v3751 ) . withColumn ( v3277 , v3851 ( col ( v3803 ) ) ) . repartition ( ) val v3210 = v2210 . transform ( v3820 ) val v3855 = v138 . m58 ( "n472" , v3210 ) val v3856 = v3210 . withColumn ( v3855 , this . m1336 ( v3210 . schema , v3751 ) ) val v1943 = v3856 . groupByKey ( v1 => v1 . getAs [ Long ] ( v3101 ) ) . mapGroups { case ( v513 : Long , v200 : v201 [ Row ] ) => val ( v628 , v163 , v2039 ) = v200 . map { v1 => val v162 = v1 . getAs [ Vector ] ( v3802 ) . m1322 val v379 = v1 . getAs [ Vector ] ( v3855 ) . m1322 val v3812 = v1 . getAs [ Double ] ( v3277 ) ( v162 , v379 , v3812 ) } . m71 . m1337 val ( v3857 , v3858 , v3825 ) = ( v3823 ( v628 : _ * ) , v3823 ( v163 : _ * ) , v3688 ( v2039 : _ * ) ) val v3859 = v3858 ( : : , * ) . m1338 . map { new v3860 ( v3854 ) . fit ( v3857 , _ , v3825 , v3276 = true ) } val v3828 = v3859 . map ( _ . m1267 . m1323 ) val v3178 = v3688 ( v3859 . map ( _ . m1340 ) : _ * ) ( v513 , v3828 , v3178 . m1323 ) } . toDF ( v3101 , this . m261 , this . m1341 ) v3819 . join ( v1943 , Seq ( v3101 ) , "inner" ) . drop ( v3101 ) } , v3818 . columns . m69 )
+L205 override def v156 ( v157 : ParamMap ) : Transformer = this . m1326 ( v157 )
+L207 protected def v3801 ( v55 : DataFrame , v3101 : String , v3802 : String , v3803 : String , v3753 : String ) : DataFrame
+L213 override def v159 ( v47 : StructType ) : StructType =
+L214 this . m809 ( v47 )
+L215 v47 . add ( v146 , ArrayType ( v1049 ) ) . add ( v3829 , v1049 )
+L224 protected def v3799 ( v3830 : DataType ) : DataType =
+L225 ArrayType ( StructType ( Seq ( StructField ( v3808 , v3830 ) , StructField ( v3807 , v1049 ) , StructField ( v3806 , DoubleType ) ) ) )

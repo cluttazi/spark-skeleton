@@ -1,0 +1,22 @@
+language PY
+L1 v1464 = spark.read.parquet(s1887[letters])
+L4 v1464 = v1464.select(["n1901", s1888[letters], s1889[letters], "n1902"])
+L5 (v3361, v2109) = v1464.randomSplit([FLOAT, FLOAT], seed=INT)
+L6 v3361.limit(INT).toPandas()
+L8 import LogisticRegression
+L10 v1686 = v3349(k21=LogisticRegression(), k176="n1902", k128=INT).fit(v3361)
+L15 v3208 = v1686.transform(v2109)
+L16 v3208.printSchema()
+L17 v3178 = v3172().transform(v3208)
+L18 v3178.limit(INT).toPandas()
+L19 import m35
+L23 v6762 = spark.readStream.m650().m1640("n1404", INT, "n1903").option("n44", "n1903").load().m1142("n1903", v2109.schema)
+L31 v6763 = v1686.transform(v6762).m1143("n1359")
+L33 v1573 = v6763.writeStream.m650().m1651("n1903").queryName("n1904").option("checkpointLocation", s1890[letters].format(v397~2.m2076())).start()
+L42 v1464 = s1891[digits,letters,space,quote]
+L43 v774 = v1626.m2077(k177=v1464, k13=s1892[digits,letters])
+L44 print(s1893[letters,space].format(v774.m229))
+L47 v1464 = s1894[digits,letters,space,quote]
+L48 v774 = v1626.m2077(k177=v1464, k13=s1892[digits,letters])
+L49 print(s1893[letters,space].format(v774.m229))
+L53 v1573.stop()

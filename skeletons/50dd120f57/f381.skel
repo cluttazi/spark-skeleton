@@ -1,0 +1,11 @@
+language scala
+L8 import org.apache.spark.ml.Transformer
+L9 import org.apache.spark.ml.param.{BooleanParam,ParamMap}
+L10 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L11 import org.apache.spark.sql.types.StructType
+L12 import org.apache.spark.sql.{DataFrame,Dataset}
+L14 class v4689 ( val v125 : String ) extends Transformer with v770 with DefaultParamsWritable with v134
+L26 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L27 v155 [ DataFrame ] ( { if ( ! v4690 ) { v50 . toDF . cache ( ) } else { v50 . toDF } } , v50 . columns . m69 )
+L36 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L38 override def v159 ( v47 : StructType ) : StructType = v47

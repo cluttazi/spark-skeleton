@@ -1,0 +1,156 @@
+language scala
+L9 import org.apache.spark.ml.Transformer
+L10 import org.apache.spark.ml.linalg.OTHER.star
+L11 import org.apache.spark.ml.param.star
+L12 import org.apache.spark.ml.stat.Summarizer
+L13 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L14 import org.apache.spark.sql.catalyst.analysis.OTHER
+L15 import org.apache.spark.sql.catalyst.expressions.{OTHER,OTHER,OTHER,OTHER}
+L16 import org.apache.spark.sql.functions.star
+L17 import org.apache.spark.sql.types.star
+L18 import org.apache.spark.sql.{Column,DataFrame,Dataset,SparkSession}
+L29 private case class v4699 ( v19 : String , v4700 : Option [ DataType ] )
+L31 private case class v4701 ( v3956 : String , v4702 : Array [ String ] , v39 : Array [ v4699 ] , v4703 : Array [ Int ] , v3 : StructField )
+L38 private case class v4704 ( v4567 : Array [ v4701 ] , v170 : Array [ String ] , v4705 : Array [ v4701 ] , v4706 : Array [ StructField ] , v1835 : Boolean )
+L45 private case class v4707 ( v1318 : String , v183 : DataType , v429 : Boolean , v427 : Metadata , v3626~2 : Int , v4700 : Option [ DataType ] )
+L53 private case class v4708 ( v4709 : Boolean , v4710 : StructField => Option [ StructField ] )
+L66 private def v4711 ( v47 : StructType , v1318 : String , v3956 : String , v1835 : Boolean ) : ( StructField , Int ) =
+L72 v47 . m72 . m77 . filter {
+L84 class v4712 ( val v125 : String ) extends Transformer with v770 with DefaultParamsWritable with v134
+L152 private val v4713 : DataType => Option [ DataType ] =
+L153 case _ : DoubleType => Some ( DoubleType )
+L154 case _ : FloatType => Some ( DoubleType )
+L159 private val v4714 = ( v4715 : String , v183 : DataType ) =>
+L160 StructField ( v4715 , v183 , nullable = v183 != v1049 )
+L166 private val v4716 = v4708 ( v4709 = false , v3 => v4713 ( v3 . m78 ) . map ( v4714 ( "" , _ ) ) )
+L170 private val v4717 = ( v47 : StructType , v1318 : String , v1835 : Boolean ) =>
+L171 v47 . m72 . m77 . collect {
+L175 private val v4718 = ( v50 : Option [ Dataset [ _ ] ] ) =>
+L176 v50 . m71 . flatMap ( _ . queryExecution . m87 . m525 )
+L194 private val v4719 = ( v3 : StructField , v19 : String ) =>
+L217 private def v4720 ( v4721 : Array [ String ] , v3956 : String , v1835 : Boolean , v50 : Option [ Dataset [ _ ] ] ) : Option [ v4720~2 ] =
+L223 val v4722 = v4718 ( v50 )
+L224 val v4723 = v4724 ( v4722 , v4721 , v1835 )
+L225 if ( v4723 . isEmpty )
+L230 val v4725 = v4723 . map ( _ . m1507 . m69 ) . m1508
+L231 val v421 = v4723 . filter ( _ . m1507 . m69 == v4725 )
+L232 val v178 = v4726 ( v421 ) ( v1637 => v4722 ( v1637 . m1509 ) . m200 )
+L233 v231 ( v178 . map ( _ . m1510 ) . distinct . m69 == 1 , s1415[letters,space] )
+L236 Some ( v178 . head )
+L240 private val v4727 = ( v47 : StructType , v4721 : Array [ String ] , v1835 : Boolean ) =>
+L241 v4721 . m246 . filter ( v173 => v47 . m72 . exists ( v3 => v4728 ( v3 . m41 , v4721 ( v173 ) , v1835 ) ) )
+L250 private def v4729 ( v50 : Dataset [ _ ] , v197 : v4701 , v1835 : Boolean ) : v4701 =
+L258 val v4730 = v50 . queryExecution . m87 . m525 . m77 . filter {
+L262 val v178 = v4726 ( v4730 ) ( _ . m4 . m200 )
+L263 v178 match
+L266 case _ if v178 . map ( _ . m4 . m1510 ) . distinct . m69 == 1 =>
+L267 v197 . copy ( v4703 = v197 . m1511 . m371 ( 0 , v178 . head . m5 ) )
+L277 private val v4731 = ( v364 : DataType ) =>
+L278 v4732 . m1512 ( StringType , v364 ) && v4733 . m1513 ( v364 )
+L280 private val v4734 = ( v3956 : String , v364 : DataType ) =>
+L281 s1416[letters,space,edge] + ( if ( v4732 . m1512 ( StringType , v364 ) ) { s1417[letters,space,edge] + s1418[letters,space] } else s1419[letters,space] )
+L287 private def v4735 ( v4736 : DataType , v1318 : String , v4737 : Boolean , v3956 : String , v1835 : Boolean ) : v4707 =
+L295 case v4738 : StructType =>
+L308 case ArrayType ( v4739 : StructType , v562 ) =>
+L311 v4707 ( v3 . m41 , ArrayType ( v3 . m78 , v562 || v3 . m147 ) , v4737 , Metadata . empty , v4740 , None )
+L318 case MapType ( v364 , v1020 , _ ) if v4731 ( v364 ) =>
+L320 case MapType ( v364 , _ , _ ) =>
+L321 throw new IllegalArgumentException ( v4734 ( v3956 , v364 ) )
+L328 private def v4741 ( v4736 : DataType , v4742 : List [ String ] , v4737 : Boolean , v4703 : List [ Int ] , v3956 : String , v1835 : Boolean ) : ( StructField , List [ Int ] , List [ v4699 ] ) =
+L346 ( StructField ( v4743 . m656 , v4743 . m78 , v4743 . m147 , v4743 . m200 ) , v4703 : + v4743 . m1509 , List ( v4699~2 ) )
+L350 val ( v3 , v4744 , v4745 ) = v4741 ( v4743 . m78 , v4746 , v4743 . m147 , v4703 : + v4743 . m1509 , v3956 , v1835 )
+L361 private def v4747 ( v47 : StructType , v4748 : Array [ String ] , v3626~2 : Int , v3956 : String , v1835 : Boolean , v370 : v4708 ) : Option [ Option [ StructField ] ] =
+L369 v696 ( v4749 ( v47 , Array . empty [ String ] , v4748 , v3626~2 , v3956 , v1835 ) ) . m216 . map ( v197 => v370 . m1514 ( v197 . m1515 ) )
+L374 private val v4750 = ( v47 : StructType , v178 : Array [ Int ] , v4748 : Array [ String ] , v3956 : String , v1835 : Boolean , v370 : v4708 ) =>
+L381 v178 . map ( v3626~2 => v4747 ( v47 , v4748 , v3626~2 , v3956 , v1835 , v370 ) ) . distinct . m69 <= 1
+L386 private def v4751 ( v47 : StructType , v178 : Array [ Int ] , v4748 : Array [ String ] , v3956 : String , v1835 : Boolean , v370 : v4708 ) : Unit =
+L394 v231 ( v4750 ( v47 , v178 , v4748 , v3956 , v1835 , v370 ) , s1420[letters,space] )
+L404 private def v4752 ( v47 : StructType , v4702 : Array [ String ] , v4748 : Array [ String ] , v3956 : String , v1835 : Boolean , v370 : v4708 , v50 : Option [ Dataset [ _ ] ] ) : v4701 =
+L413 val v4730 = v4717 ( v47 , v4748 . head , v1835 )
+L415 v4753 ( v47 , v4730 , v4748 , v3956 , v1835 , v370 , v50 )
+L416 else if ( v4730 . isEmpty )
+L417 v4754 ( v47 , v4702 , v4748 , v3956 , v1835 )
+L421 v4751 ( v47 , v4730 , v4748 , v3956 , v1835 , v370 )
+L422 v4749 ( v47 , v4702 , v4748 , v4730 . head , v3956 , v1835 )
+L426 private def v4753 ( v47 : StructType , v4730 : Array [ Int ] , v4748 : Array [ String ] , v3956 : String , v1835 : Boolean , v370 : v4708 , v50 : Option [ Dataset [ _ ] ] ) : v4701 =
+L435 val v178 = v4726 ( v4730 . m71 ) ( v47 ( _ ) . m200 ) . m238
+L436 val v4755 = v4730 . m69 > 1 && ( v178 . m69 == 1 || ( ( v50 . isEmpty || v4756 ( v4718 ( v50 ) , v178 ) ) && v696 ( v4751 ( v47 , v178 , v4748 , v3956 , v1835 , v370 ) ) . m781 ) )
+L441 if ( ! v4755 )
+L442 v4754 ( v47 , Array . empty [ String ] , v4748 , v3956 , v1835 )
+L444 v4751 ( v47 , v178 , v4748 , v3956 , v1835 , v370 )
+L445 v4749 ( v47 , Array . empty [ String ] , v4748 , v178 . head , v3956 , v1835 )
+L449 private def v4754 ( v47 : StructType , v4702 : Array [ String ] , v4748 : Array [ String ] , v3956 : String , v1835 : Boolean ) : v4701 =
+L456 val ( v3 , v4703 , v4757 ) = v4741 ( v47 , v4748 . m351 , false , v141 , v3956 , v1835 )
+L458 v4701 ( v3956 , v4702 , v4757 . m238 , v4703 . m238 , v4719 ( v3 , v4748 . last ) )
+L461 private def v4758 ( v47 : StructType , v4702 : Array [ String ] , v4748 : Array [ String ] , v3626~2 : Int , v3956 : String , v1835 : Boolean , v370 : v4708 ) : v4701 =
+L470 val v178 = v4717 ( v47 , v4748 . head , v1835 )
+L471 v4751 ( v47 , v178 , v4748 , v3956 , v1835 , v370 )
+L472 v4749 ( v47 , v4702 , v4748 , v3626~2 , v3956 , v1835 )
+L475 private def v4749 ( v47 : StructType , v4702 : Array [ String ] , v4748 : Array [ String ] , v3626~2 : Int , v3956 : String , v1835 : Boolean ) : v4701 =
+L483 val v4759 = v47 ( v3626~2 )
+L484 val v4760 = v4699 ( v4759 . m41 , None )
+L486 case v141 => ( v4759 , List ( v3626~2 ) , List ( v4760 ) )
+L488 val ( v4761 , v4762 , v4763 ) = v4741 ( v4759 . m78 , v4746 , v4759 . m147 , List ( v3626~2 ) , v3956 , v1835 )
+L495 ( v4761 , v4762 , v4760 + : v4763 )
+L497 v4701 ( v3956 , v4702 , v4757 . m238 , v4703 . m238 , v4719 ( v3 , v4748 . last ) )
+L500 private def v4764 ( v370 : v4708 , v197 : v4701 ) : ( Option [ StructField ] , Option [ Int ] ) =
+L510 private def v4765 ( v47 : StructType , v4721 : Array [ String ] , v3956 : String , v1835 : Boolean , v370 : v4708 , v50 : Option [ Dataset [ _ ] ] ) : Seq [ v4701 ] =
+L518 v4727 ( v47 , v4721 , v1835 ) . flatMap ( v173 => v696 ( v4752 ( v47 , v4721 . take ( v173 ) , v4721 . drop ( v173 ) , v3956 , v1835 , v370 , v50 ) ) . m216 )
+L529 private def v4766 ( v47 : StructType , v3956 : String , v1835 : Boolean , v50 : Option [ Dataset [ _ ] ] , v370 : v4708 ) : v4701 =
+L537 val v4767 = v4765 ( v47 , v4721 , v3956 , v1835 , v370 , v50 )
+L538 v231 ( v4767 . map ( v4764 ( v370 , _ ) ) . distinct . m69 <= 1 , s1421[letters,space] )
+L544 v4758 ( v47 , v4768 . m1507 , v4768 . m1516 , v4768 . m1509 , v3956 , v1835 , v370 )
+L553 v4767 . m292 . m74 {
+L554 val v4769 = v4727 ( v47 , v4721 , v1835 ) . m292 . m74 ( 0 )
+L555 v4752 ( v47 , v4721 . take ( v4769 ) , v4721 . drop ( v4769 ) , v3956 , v1835 , v370 , v50 )
+L567 private def v4770 ( v47 : StructType , v4705 : Array [ v4701 ] , v170 : Array [ String ] , v1835 : Boolean ) : Unit =
+L581 val v4771 = v4705 . filter ( _ . m491 . m69 > 1 ) . filter ( v197 => v47 . m72 . exists ( v3 => v4728 ( v3 . m41 , v197 . m1515 . m41 , v1835 ) ) )
+L584 v231 ( v4771 . isEmpty , s1422[letters,space] , s1423[edge] + s1424[letters,space] )
+L605 private def v4772 ( v47 : StructType , v50 : Option [ Dataset [ _ ] ] = None ) : v4704 =
+L621 val v1835 = v50 . map ( _ . sparkSession ) . m116 ( SparkSession . getActiveSession ) . exists ( _ . conf . get ( "spark.sql.caseSensitive" , "false" ) . m126 . m916 )
+L623 val v4567 = v4773 . map ( v4766 ( v47 , _ , v1835 , v50 , v4716 ) )
+L624 val v4705 = v4774 . map ( v4766 ( v47 , _ , v1835 , v50 , v4775 ) )
+L625 v4705 . foreach {
+L630 v4770 ( v47 , v4705 , v170 , v1835 )
+L633 val v4706 = v4567 . zip ( v170 ) . map {
+L634 v4713 ( v4776 . m1515 . m78 ) . map ( v4714 ( v4715 , _ ) ) . m74 ( throw new IllegalArgumentException ( s1425[letters,space] ) )
+L640 v4704 ( v4567 , v170 , v4705 , v4706 , v1835 )
+L643 private def v4777 ( v50 : Dataset [ _ ] , v4704~2 : v4704 ) : v4704 =
+L647 v4704~2 . copy ( v4567 = v4704~2 . m1517 . map ( v4729 ( v50 , _ , v4704~2 . m1518 ) ) , v4705 = v4704~2 . m1519 . map ( v4729 ( v50 , _ , v4704~2 . m1518 ) ) )
+L666 private val v1082 = ( v50 : Dataset [ _ ] ) =>
+L667 v50 . toDF ( v50 . schema . m246 . map ( v4778 ) : _ * )
+L669 private def v4779 ( v197 : v4701 ) : Column =
+L671 ( v180 , v4743 ) =>
+L673 case Some ( v364 ) => v180 ( lit ( v4743 . m41 ) . cast ( v364 ) )
+L674 case None => v180 . getField ( v4743 . m41 )
+L681 v4779 ( v197 ) . cast ( v197 . m1515 . m78 ) . as ( v4780 ( v173 ) , v197 . m1515 . m200 )
+L683 private def v4781 ( v4776 : v4701 , v4715 : String ) : Column =
+L687 val v626 = v4779 ( v4776 )
+L688 v4713 ( v4776 . m1515 . m78 ) match
+L689 case Some ( v4782 ) if v4782 == v1049 => Summarizer . mean ( v626 ) . alias ( v4715 )
+L690 case Some ( _ ) => mean ( v626 ) . alias ( v4715 )
+L696 private def v345~2 ( v50 : Dataset [ _ ] , v2391 : DataFrame , v4704~2 : v4704 ) : DataFrame =
+L703 v4781 ( v4776 , v4783 ( v173 ) )
+L705 val v4784 = v50 . sparkSession . conf . get ( "spark.sql.retainGroupColumns" , "true" ) . m126 . m916
+L707 val v4785 = if ( v4784 ) v4786 else v4787 ++ v4786
+L709 v2391 . groupBy ( v4787 : _ * ) . agg ( v4785 . head , v4785 . m817 : _ * )
+L714 private def v4788 ( v4704~2 : v4704 ) : Array [ Column ] =
+L720 private def v4789 ( v4704~2 : v4704 ) : Array [ Column ] =
+L725 private def v4790 ( v47 : StructType , v4704~2 : v4704 ) : Array [ Column ] =
+L731 v47 . m72 . m77 . collect {
+L740 private def v4791 ( v2391 : DataFrame , v4792 : DataFrame , v4704~2 : v4704 , v298 : StructType ) : DataFrame =
+L747 val v1815~2 = v2391 . select ( ( col ( "*" ) + : v4793 . m71 ) : _ * )
+L748 val v4794 = v4704~2 . m1519 . m246 . map ( v569 => left ( v4780 ( v569 ) ) <=> v4792 ( v4780 ( v569 ) ) )
+L749 val v4795 = v1815~2 . join ( v4792 , v4794 . reduce ( _ && _ ) ) . select ( ( v1815~2 . columns . map ( left ( _ ) ) ++ v4704~2 . m1520 . m246 . map ( v569 => v4792 ( v4783 ( v569 ) ) ) ) : _ * )
+L752 val v4533 = v4788 ( v4704~2 ) ++ v4790 ( v298 , v4704~2 ) ++ v4789 ( v4704~2 )
+L756 v4795 . select ( v4533 : _ * )
+L759 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L760 v155 [ DataFrame ] ( { val v4704~2 = v4777 ( v50 , v4772 ( v50 . schema , Some ( v50 ) ) ) val v2391 = v1082 ( v50 ) val v4792 = v345~2 ( v50 , v2391 , v4704~2 ) if ( v4796 ) { v4792 . select ( ( v4788 ( v4704~2 ) ++ v4789 ( v4704~2 ) ) : _ * ) } else { v4791 ( v2391 , v4792 , v4704~2 , v50 . schema ) } } , v50 . columns . m69 )
+L774 def v159 ( v47 : StructType ) : StructType =
+L775 val v4704~2 = v4772 ( v47 )
+L777 v4704~2 . m1519 . map ( _ . m1515 ) ++ v4704~2 . m1521
+L779 val v4797 = v4704~2 . m1519 . filter ( _ . m491 . m69 == 1 ) . map ( _ . m1511 . head ) . m59
+L781 val v4567 = v47 . m72 . m77 . collect {
+L783 if ! v4797 ( v173 ) && ! v4704~2 . m1520 . exists ( v4715 => v4728 ( v3 . m41 , v4715 , v4704~2 . m1518 ) ) =>
+L788 v4704~2 . m1519 . map ( _ . m1515 ) ++ v4567 ++ v4704~2 . m1521
+L791 new StructType ( v371 )

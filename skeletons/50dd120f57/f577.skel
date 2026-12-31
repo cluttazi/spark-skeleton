@@ -1,0 +1,12 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.types.StructType
+L15 val v5290 = new v143 ( ) . m449 ( v55 => v55 . select ( "n582" ) ) . m259 ( v47 => new StructType ( Array ( v47 ( sql`n582` ) ) ) )
+L18 val v379 = v5290 . transform ( v162 )
+L19 val v6284 = v5705 ( ) . select ( "n582" )
+L25 val v5290 = v143 ( _ . select ( "n582" ) )
+L26 val v379 = v5290 . transform ( v162 )
+L27 val v6284 = v5705 ( ) . select ( "n582" )
+L28 assert ( v379 === v6284 )
+L31 def v2069 ( ) : Seq [ v2070 [ v143 ] ] = List ( new v2070 ( v143 ( _ . select ( "n582" ) ) , v5705 ( ) ) )
+L33 override def v1649 : MLReadable [ _ ] = v143

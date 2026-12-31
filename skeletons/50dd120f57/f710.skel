@@ -1,0 +1,34 @@
+language scala
+L9 import org.apache.spark.ml.linalg.OTHER.OTHER
+L10 import org.apache.spark.ml.linalg.{DenseVector,SparseVector}
+L11 import org.apache.spark.sql.star
+L12 import org.apache.spark.sql.types.StructType
+L22 val v47 : StructType = v7634 . schema
+L74 val v4662 : Int = v47 . fieldIndex ( v7608 . m2207 )
+L75 val v7635 : Int = v47 . fieldIndex ( v7608 . m2235 )
+L76 val v7636 : Int = if ( v7637 ) v47 . fieldIndex ( v7608 . m2236 . m40 ) else 0
+L77 val v7638 : Int = if ( v7639 ) v47 . fieldIndex ( v7608 . m2237 . m40 ) else 0
+L78 val v7640 : Int = if ( v7641 ) v47 . fieldIndex ( v7608 . m2238 . m40 ) else 0
+L114 protected def v7470 ( v2883 : v7467 , v7465 : v201 [ Row ] ) : v7469 =
+L172 private def v7642 ( v2883 : v7467 , v7465 : v201 [ Row ] ) : Unit =
+L184 private def v7643 ( v2883 : v7467 , v50 : v7644 , v7465 : v201 [ Row ] , v7645 : Int , v7646 : Int , v7647 : Int ) : Unit =
+L202 private def v7648 ( v1699 : v7649 , v7465 : v201 [ Row ] , v7645 : Int , v7646 : Int ) : Unit =
+L215 val v538 = v1699 . m2239 . getItem ( v569 * v1699 . m2240 + v3139 )
+L216 v1699 . m2239 . m2241 ( v569 * v406 + v3139 , v538 )
+L238 private def v7650 ( v1699 : v7649 , v7465 : v201 [ Row ] , v7645 : Int , v7646 : Int ) : Unit =
+L253 val v538 = v1699 . m2239 . getItem ( v569 * v1699 . m2240 + v3139 )
+L254 v1699 . m2239 . m2241 ( v569 * v7651 + v3139 , v538 )
+L279 private def v7652 ( v1699 : v7649 , v7465 : v201 [ Row ] , v7653 : Int , v7654 : Int ) : Int =
+L288 case v565 : DenseVector => v565 . values . m77 . foreach {
+L290 case v564 : SparseVector => v564 . m238 . m77 . foreach {
+L302 private def v7655 ( v1699 : v7649 , v7465 : v201 [ Row ] , v7656 : Int , v7657 : Int , v7654 : Int ) : ( Int , Int ) =
+L312 case v565 : DenseVector => v565 . m1374
+L313 case v564 : SparseVector => v564
+L314 case _ => throw new v1856 ( v1 . getAs [ Any ] ( v1699 . m2242 ) . m172 )
+L332 private def v7658 ( v1699 : v7649 , v1 : Row , v173 : Int ) : Unit =
+L333 v1699 . m2243 . m2241 ( v173 , v1 . getDouble ( v1699 . m2244 ) . m1474 )
+L334 if ( v1699 . m2245 ) v1699 . m2246 . m2241 ( v173 , v1 . getDouble ( v1699 . m2247 ) . m1474 )
+L337 v1699 . m2248 . m2241 ( v173 , v7659 . m2249 ( v1 . getAs [ Any ] ( v1699 . m2250 ) ) )
+L342 if ( v1 . schema ( v1699 . m2251 ) . m78 == v1049 )
+L343 v1 . getAs [ DenseVector ] ( v1699 . m2251 ) . values . m77 . foreach {
+L346 v1699 . m2239 . m2241 ( v173 , v1 . getDouble ( v1699 . m2251 ) )

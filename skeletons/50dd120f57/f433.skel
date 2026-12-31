@@ -1,0 +1,13 @@
+language PY
+L7 import pyspark.sql.types, pyspark.sql.functions
+L9 import SQLContext
+L12 spark = u224()
+L13 sc = SQLContext(spark.sparkContext)
+L16 class u385():
+L17   def u383(v22):
+L18     v47 = pyspark.sql.types.StructType([pyspark.sql.types.StructField("n226", pyspark.sql.types.IntegerType(), nullable=True), pyspark.sql.types.StructField("n1422", pyspark.sql.types.StringType(), nullable=True)])
+L25     return sc.createDataFrame([(1, "n1423"), (INT, "n1424")], v47)
+L33   def u384(v22):
+L34     v55 = v22.u383()
+L36     v379 = v55.select(v790~2.m394(s1470[letters])).toPandas().iloc[(slice(None, None, None), 0)].values
+L39     v22.m690([s1471[digits,letters], s1472[digits,letters]], v379)

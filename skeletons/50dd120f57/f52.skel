@@ -1,0 +1,25 @@
+language scala
+L7 import org.apache.spark.sql.types.star
+L93 private def v1260 ( v47 : StructType , v39 : List [ String ] , v1261 : StructField * ) : StructType = v39 match
+L94 case v141 => StructType ( v47 . m72 ++ v1261 )
+L96 StructType ( v47 . m72 . map { v3 => if ( v3 . m41 != v1262 ) { v3 } else { val v183 = v3 . m78 match { case v184 : StructType => v1260 ( v184 , v1263 , v1261 : _ * ) case ArrayType ( v184 : StructType , v429 ) => ArrayType ( v1260 ( v184 , v1263 , v1261 : _ * ) , v429 ) case v467 => throw new IllegalArgumentException ( s147[letters,space] ) } v3 . copy ( v183 = v183 ) } } )
+L110 private val v1264 = new StructType ( ) . add ( "n187" , StringType ) . add ( "n188" , ArrayType ( IntegerType ) ) . add ( "n189" , DoubleType )
+L112 private val v1265 = ArrayType ( v1264 . m424 ( "n190" , ArrayType ( v1264 ) ) )
+L113 private val v1266 = StructField ( "n80" , LongType )
+L114 private val v1267 = StructField ( "n191" , LongType )
+L115 private val v1268 = StructField ( "n192" , LongType )
+L116 private val v1269 = Seq ( StructField ( "n193" , StringType ) , StructField ( "n46" , MapType ( StringType , StringType ) ) )
+L120 private val v1270 = new StructType ( ) . add ( "n44" , StringType )
+L121 private val v1271 = ArrayType ( new StructType ( ) . add ( "n106" , StringType ) . add ( "n45" , StringType ) . add ( "n176" , v1270 . m424 ( "n175" , StringType ) ) . add ( "n194" , v1270 . m424 ( "n38" , StringType ) ) )
+L126 lazy val v517~2 : StructType =
+L127 val v1272 = v1260 ( v1011 . m132 , List ( "n71" , "n195" ) , v1266 , v1267 , v1268 )
+L129 val v500 = v1260 ( v1272 , List ( "n71" , "n196" ) , v1267 )
+L130 val v1273 = v1260 ( v500 , List ( "n169" ) , StructField ( "n197" , new StructType ( ) . add ( "n58" , v1265 ) . add ( "n75" , v1265 ) ) )
+L132 val v255 = v1260 ( v1273 , List ( "n169" , "n16" ) , StructField ( "n75" , StringType ) , StructField ( "n170" , v1271 ) )
+L134 v1260 ( v255 , v141 , v1269 : _ * )
+L137 lazy val v339~2 : StructType =
+L138 val v500 = v1260 ( v1274 . m132 , List ( "n71" , "n198" ) , v1266 , StructField ( "n199" , new StructType ( ) . add ( "n200" , LongType ) . add ( "n201" , LongType ) ) )
+L141 val v380 = v1260 ( v500 , List ( "n39" , "n58" ) , StructField ( "n197" , v1265 ) , StructField ( "n75" , StringType ) )
+L143 val v379 = v1260 ( v380 , List ( "n39" ) , StructField ( "n106" , StringType ) , StructField ( "n45" , StringType ) , StructField ( "n163" , StringType ) , StructField ( "n202" , StringType ) , StructField ( "n203" , ArrayType ( new StructType ( ) . add ( "n45" , StringType ) . add ( "n182" , StringType ) ) ) , StructField ( "n204" , StringType ) , StructField ( "n174" , StringType ) , StructField ( "n44" , StringType ) , StructField ( "n175" , StringType ) )
+L149 val v1275 = Seq ( StructField ( "n25" , StringType ) , StructField ( "n96" , new StructType ( ) . add ( "n15" , StringType ) . add ( "n16" , StringType ) ) , StructField ( "n184" , new StructType ( ) . add ( "n185" , StringType ) ) , StructField ( "n205" , StringType ) , StructField ( "n206" , StringType ) , StructField ( "n207" , new StructType ( ) . add ( "n208" , StringType ) . add ( "n209" , StringType ) . add ( "n210" , StringType ) ) , StructField ( "n211" , new StructType ( ) . add ( "n45" , StringType ) . add ( "n185" , StringType ) . add ( "n212" , LongType ) . add ( "n213" , LongType ) ) , StructField ( "n214" , new StructType ( ) . add ( "n215" , StringType ) . add ( "n216" , StringType ) . add ( "n208" , StringType ) . add ( "n203" , StringType ) ) )
+L163 v1260 ( v379 , v141 , ( v1269 ++ v1275 ) : _ * )

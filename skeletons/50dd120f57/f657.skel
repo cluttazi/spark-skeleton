@@ -1,0 +1,15 @@
+language PY
+L21 import pandas
+L22 import StringIndexer
+L24 v55 = pandas.read_csv(s1960[letters])
+L25 v55 = spark.createDataFrame(v55)
+L27 v5394 = StringIndexer(inputCol="n1882", outputCol="n64")
+L28 v6680 = v5394.fit(v55)
+L29 v55 = v6680.transform(v55).drop("n1882")
+L31 (v6681, v6682) = v55.randomSplit([FLOAT, FLOAT], seed=1)
+L32 v6767(v6681)
+L57 v6683 = v6684.fit(v6681.limit(v6954).repartition(INT))
+L60 import MulticlassClassificationEvaluator
+L63 v6528 = v6683.transform(v6682.limit(v6955))
+L64 v3148 = MulticlassClassificationEvaluator(predictionCol="n1359", labelCol="n64", metricName="n1502")
+L67 print(s1961[letters,space], v3148.evaluate(v6528))

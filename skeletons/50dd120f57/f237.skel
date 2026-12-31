@@ -1,0 +1,12 @@
+language PY
+L10 import m1031
+L11 import SparkContext
+L12 import m1148
+L16 @m1031 class u339():
+L17   def u337(v22, v25):
+L18     v3115 = SparkContext.getOrCreate().m26.m509.m510.m673.sql.types.m78~2.fromJson(v25.json())
+L21     v22.m6 = v22.m6.m57(v3115)
+L25   def u338(v22):
+L26     v3115 = v22.m6.m1149()
+L27     v776 = m1148(v3115.json())
+L28     return v776

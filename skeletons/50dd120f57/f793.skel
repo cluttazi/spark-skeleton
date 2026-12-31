@@ -1,0 +1,51 @@
+language scala
+L15 import org.apache.spark.ml.OTHER.OTHER
+L16 import org.apache.spark.ml.linalg.Vectors
+L17 import org.apache.spark.sql.{Row,SparkSession}
+L21 def v1821 ( spark : SparkSession ) : Unit =
+L22 v8278 ( spark )
+L23 v8279 ( spark )
+L24 v8280 ( spark )
+L25 v8281 ( spark )
+L28 private def v8278 ( spark : SparkSession ) : Unit =
+L31 val v1831 = Row ( Row ( "n295" , INT , INT , INT , v8148 . m2431 , v1442 ) )
+L32 val v1464 = spark . createDataFrame ( v343 . m330 ( v1831 ) , v2403~2 . m1635 ) . repartition ( 1 )
+L39 val v200 = v1587 . transform ( v1464 ) . select ( "n2242.n1291" , "n2242.n1292" , "n2242.n1293" , "n2242.n208" , "n2242.n93" ) . collect ( )
+L42 v231 ( v200 . m69 == 1 , s2304[digits,letters,space] )
+L43 val v8150 = v200 ( 0 )
+L44 val v4203 = v8150 . getInt ( 0 )
+L45 val v4201 = v8150 . getInt ( 1 )
+L46 val v8115 = v8150 . getInt ( INT )
+L47 val v1614 = v8150 . getInt ( INT )
+L48 val v8282 = v8150 . getAs [ Array [ v583 ] ] ( INT )
+L49 v231 ( v4203 == 1 && v4201 == 1 && v8115 == INT && v1614 == v8148 . m2431 , s2305[digits,letters,space] )
+L53 v231 ( v2035 . m1543 ( v8282 , v8283 ) , s2306[letters,space] [ s1285[edge] , s1285[edge] ] s2307[edge] + s2308[letters,space] [ s1285[edge] , s1285[edge] ] s134[] )
+L60 private def v8279 ( spark : SparkSession ) : Unit =
+L64 ( if ( v48 > FLOAT ) FLOAT else FLOAT , Vectors . dense ( v48 ) )
+L65 . toDF ( "n64" , "n703" ) . repartition ( 1 )
+L66 val v1686 = new v7049 ( ) . m2106 ( INT ) . m2107 ( 1 ) . m2327 ( 1 ) . fit ( v3361 )
+L71 val v7812 = Seq ( ( FLOAT , Vectors . dense ( FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT ) ) ) . toDF ( "n64" , "n703" ) . repartition ( 1 )
+L74 val v6506 = v1686 . transform ( v7812 ) . orderBy ( "n64" ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L79 v231 ( v6506 . m69 == INT , s2309[digits,letters,space] )
+L80 v231 ( v6506 . forall ( java . m332 . Double . m626~2 ) , s2310[letters,space] [ s1285[edge] , s1285[edge] ] s134[] )
+L84 v231 ( v6506 ( 1 ) > v6506 ( 0 ) + FLOAT , s2311[letters,space] [ s1285[edge] , s1285[edge] ] s134[] )
+L90 private def v8280 ( spark : SparkSession ) : Unit =
+L92 val v3361 = Seq . fill ( INT ) ( Seq ( ( FLOAT , Vectors . dense ( FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT ) ) ) ) . m354 . toDF ( "n64" , "n703" ) . repartition ( INT )
+L97 val v1686 = new v7457 ( ) . m2451 ( false ) . fit ( v3361 )
+L98 v2477 . m948 ( v1686 . m2452 )
+L99 val v8284 = v1686 . m2198 . count ( )
+L101 val v7812 = Seq ( ( FLOAT , Vectors . dense ( FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT ) ) ) . toDF ( "n64" , "n703" ) . repartition ( 1 )
+L104 val v6506 = v1686 . transform ( v7812 ) . orderBy ( "n64" ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L109 v231 ( v6506 . m69 == INT , s2312[digits,letters,space] )
+L110 v231 ( v6506 . forall ( java . m332 . Double . m626~2 ) , s2313[letters,space] [ s1285[edge] , s1285[edge] ] s134[] )
+L114 v231 ( v6506 ( 1 ) > v6506 ( 0 ) + FLOAT , s2314[letters,space] [ s1285[edge] , s1285[edge] ] s134[] )
+L118 v231 ( v1686 . m2453 . m117 , s2315[letters,space] )
+L120 val v8285 = Seq ( s2316[digits,letters,space] , s2316[digits,letters,space] ) . toDF ( "n38" ) . repartition ( 1 )
+L121 val v8286 = new v8287 ( ) . transform ( v8285 ) . select ( "n1359" ) . collect ( ) . map ( _ . getFloat ( 0 ) )
+L126 v231 ( v8286 . m69 == INT , s2317[digits,letters,space] )
+L127 v231 ( v8286 . forall ( java . m332 . Float . m626~2 ) , s2318[letters,space] [ s1285[edge] , s1285[edge] ] s134[] )
+L131 v231 ( v8286 ( 1 ) > v8286 ( 0 ) , s2319[digits,letters,space] [ s1285[edge] , s1285[edge] ] s134[] )
+L161 private def v8281 ( spark : SparkSession ) : Unit =
+L163 val v1464 = Seq ( ( 0 , Array ( FLOAT , - FLOAT ) ) , ( 1 , Array ( - FLOAT , FLOAT ) ) ) . toDF ( "n106" , "n703" ) . repartition ( 1 )
+L171 val v405~2 = v1686 . transform ( v1464 ) . orderBy ( "n106" ) . select ( "n8" ) . collect ( ) . map ( _ . getSeq [ Float ] ( 0 ) . m115 ) . m115
+L178 v231 ( v405~2 == v15 , s2320[letters,space] )

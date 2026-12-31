@@ -1,0 +1,22 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.expressions.Window
+L10 import org.apache.spark.sql.{functions=>OTHER,types=>OTHER}
+L17 lazy val v8763 = Seq ( s2393[digits,letters,space] , s2394[digits,letters,space] , s2393[digits,letters,space] ) . toDF ( "n38" ) . coalesce ( 1 )
+L26 val v581 = v8433 . transform ( v8763 ) . select ( v165~2 . round ( $ "n1359" , 1 ) . alias ( "n1359" ) )
+L29 val v15 = Seq ( 0 , FLOAT , FLOAT ) . toDF ( "n1359" )
+L31 v5538 ( v15 , v581 )
+L39 val v50 = Seq ( s2395[digits,letters,space] , s2396[digits,letters,space] , s2395[digits,letters,space] , s2396[digits,letters,space] ) . toDF ( "n38" ) . coalesce ( 1 )
+L48 val v581 = v8433 . transform ( v50 ) . select ( "n1359" )
+L51 val v15 = Seq ( 1 , 1 , INT , INT ) . toDF ( "n1359" )
+L52 v5538 ( v15 , v581 )
+L61 val v50 = Seq ( s2397[digits,letters,space] , s2398[digits,letters,space] , s2399[digits,letters,space] , s2400[digits,letters,space] , s2401[digits,letters,space] ) . toDF ( "n38" ) . coalesce ( 1 )
+L71 val v581 = v8433 . transform ( v50 ) . select ( "n1359" )
+L74 val v15 = Seq ( 1 , 1 , 1 , INT , INT ) . toDF ( "n1359" )
+L75 v5538 ( v15 , v581 )
+L83 val v50 = Seq ( s2397[digits,letters,space] , s2398[digits,letters,space] ) . toDF ( "n38" ) . coalesce ( 1 )
+L89 val v581 = v8433 . transform ( v50 ) . select ( $ "n38" , v165~2 . posexplode ( $ "n2309" ) ) . select ( v165~2 . round ( $ "n384~3" , 2 ) . alias ( "n2378" ) )
+L93 val v15 = Seq ( FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT ) . toDF ( "n2378" )
+L98 v5538 ( v15 , v581 )
+L127 override def v2069 ( ) : Seq [ v2070 [ v8287 ] ] = Seq ( new v2070 ( v8764 , v8763 ) )
+L130 override def v1649 : MLReadable [ _ ] = v8287

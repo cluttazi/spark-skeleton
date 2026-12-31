@@ -1,0 +1,12 @@
+language scala
+L101 val v5997 = v1 . getAs [ org . apache . spark . sql . Row ] ( 0 )
+L102 assert ( v5997 . getAs [ Option [ String ] ] ( 0 ) === Some ( s1652[letters] ) )
+L103 assert ( v5997 . getAs [ Int ] ( 1 ) === INT )
+L104 assert ( v5997 . getAs [ Int ] ( INT ) === INT )
+L105 assert ( v5997 . getAs [ Int ] ( INT ) === INT )
+L113 val v5997 = v1 . getAs [ org . apache . spark . sql . Row ] ( 0 )
+L114 assert ( v5997 . getAs [ Int ] ( INT ) === 1 )
+L152 val v5997 = v5998 . getAs [ org . apache . spark . sql . Row ] ( 0 )
+L154 val v5999 = v3798 . m1332 ( v5997 )
+L156 assert ( v5999 . m1404 === v167 . m1404 )
+L157 assert ( v5999 . m1405 === v167 . m1405 )

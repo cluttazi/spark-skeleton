@@ -1,0 +1,20 @@
+language PY
+L11 import MulticlassClassificationEvaluator
+L12 import SparkSession
+L13 import col
+L14 import DoubleType
+L38 def u530(v2951, v6692, v6693):
+L52   def u529(v39): BODY 3 LINES
+L57   v6681 = spark.createDataFrame(map(u529, v6690), [sql`n330`, sql`n64`]).withColumn("n64", col("n64").cast(DoubleType()))
+L61   v6682 = spark.createDataFrame(map(u529, v6691), [sql`n330`, sql`n64`]).withColumn("n64", col("n64").cast(DoubleType()))
+L65   return (v6681, v6682)
+L69 def u531(v6696):
+L70   spark = SparkSession.builder.master(s1251[letters]).getOrCreate()
+L82   with COND:
+L94     (v6681, v6682) = u530(spark, v6692, v6693)
+L96     v6694 = v6695.fit(v6681)
+L98     v6528 = v6694.transform(v6682)
+L99     v3148 = MulticlassClassificationEvaluator(predictionCol="n1359", labelCol="n64", metricName="n1502")
+L102     v3128 = v3148.evaluate(v6528)
+L103     assert (v3128 > FLOAT)
+L105   spark.stop()

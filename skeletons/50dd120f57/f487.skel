@@ -1,0 +1,20 @@
+language scala
+L8 import org.apache.spark.ml.param.ParamMap
+L9 import org.apache.spark.ml.util.Identifiable
+L10 import org.apache.spark.ml.{OTHER,OTHER,OTHER,Transformer}
+L11 import org.apache.spark.sql.types.StructType
+L12 import org.apache.spark.sql.{DataFrame,Dataset,SparkSession}
+L15 def v5650 [ v59 ] ( v1935 : Option [ SparkSession ] ) ( v211 : => v59 ) : v59 =
+L16 val v212 = SparkSession . getActiveSession
+L17 v1935 . fold ( SparkSession . clearActiveSession ( ) ) ( SparkSession . m764 )
+L19 finally v212 . fold ( SparkSession . clearActiveSession ( ) ) ( SparkSession . m764 )
+L23 class v5651 ( val v125 : String ) extends Transformer
+L26 def v154 ( v50 : Dataset [ _ ] ) : DataFrame = v50 . toDF ( )
+L30 def v159 ( v47 : StructType ) : StructType = v47
+L37 override def v1944 ( v25 : Array [ v583 ] , v213 : SparkSession , v39 : v39~2 , v3672 : Boolean ) : Unit =
+L38 v231 ( v213 . conf . getOption ( v5652 . m1807 ) . contains ( v125 ) , s1539[letters,space] )
+L39 super . save ( v25 , v213 , v39 , v3672 )
+L42 override def v1818 ( v213 : SparkSession , v39 : v39~2 ) : Array [ v583 ] =
+L43 v231 ( v213 . conf . getOption ( v5652 . m1807 ) . contains ( v125 ) , s1540[letters,space] )
+L44 super . load ( v213 , v39 )
+L60 def v5653 ( v25 : Transformer , v531 : Boolean ) : this . type = if ( v531 ) v788 ( v142 , Array [ v4102 ] ( v25 ) ) else v788 ( v1587 , v25 )

@@ -1,0 +1,22 @@
+language scala
+L6 import org.apache.spark.{SparkEnv,TaskContext}
+L7 import org.apache.spark.sql.Row
+L23 def v7661 ( v1572 : String , v4221 : Int , v105 : String , v7662 : Int , v5249 : Int , v200 : v201 [ Row ] ) : v7663 =
+L29 val v7627 = TaskContext . get ( )
+L30 if ( v7627 == null )
+L33 val v7664 = v7627 . taskAttemptId ( )
+L39 val v2393~2 = SparkEnv . m40 . m313~2 . m950 ( )
+L43 v379 . m2252 ( v7664 )
+L47 val v1442 = v7665 ( v2393~2 . serialize ( v1 ) )
+L48 v379 . m2253 ( v1442 . m69 )
+L49 v7666 ( v379 , v1442 , v7667 )
+L62 if ( v1536 != v7668 || v7669 != v7664 || v7670 != v7671 )
+L66 v7663 ( v5249 , v7664 , v7671 )
+L122 def v7672 ( v7673 : v1880 , v7674 : Array [ v7663 ] ) : Long =
+L124 val v5757 = v7674 . m69
+L125 val v7675 = v7674 . groupBy ( _ . m1975 )
+L126 val v7676 = v7675 . m149 . filter ( v513 => v513 < 0 || v513 >= v5757 ) . m71 . m335
+L127 val v7677 = ( 0 v859 v5757 ) . m53 ( v7675 . m425 )
+L128 val v7678 = v7675 . collect {
+L131 if ( v7676 . m117 || v7677 . m117 || v7678 . m117 )
+L139 v7674 . sortBy ( _ . m1975 ) . foreach {

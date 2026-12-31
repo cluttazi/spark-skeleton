@@ -1,0 +1,44 @@
+language scala
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.ml.Transformer
+L13 import org.apache.spark.ml.linalg.OTHER.OTHER
+L14 import org.apache.spark.ml.linalg.{Vectors,Vector=>OTHER}
+L15 import org.apache.spark.ml.param.{IntParam,ParamMap}
+L16 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L17 import org.apache.spark.sql.functions.udf
+L18 import org.apache.spark.sql.types.star
+L19 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L29 import org.apache.spark.ml.OTHER.OTHER.star
+L31 private [ v87 ] def v4199 ( v1 : Row ) : v4200 =
+L32 val v4201 = v4202 ( v1 )
+L33 val v4203 = v4204 ( v1 )
+L34 val v1442 = v4205 ( v1 )
+L35 val v4206 = v4207 ( v1 )
+L37 val v4208 = v4201 * v4203
+L38 v231 ( v4208 >= 0 && v4208 < FLOAT , s1383[letters,space] )
+L39 v231 ( v1442 . m69 == v4201 * v4203 * v4206 , s1384[letters,space] )
+L41 val v4209 = Array . fill [ Double ] ( v4208 * v4206 ) ( FLOAT )
+L43 for ( v1076 <- 0 v859 v4206 )
+L44 for ( v1810 <- 0 v859 v4203 )
+L45 for ( v3331 <- 0 v859 v4201 )
+L46 val v173 = v1810 * v4201 * v4206 + v3331 * v4206 + v1076
+L47 val v496 = v1442 ( v173 ) . m744
+L50 v4209 ( v406 ) = if ( v496 > 0 ) v496 else v496 + FLOAT
+L55 Vectors . dense ( v4209 )
+L58 private [ v87 ] def v4210 ( v172 : v4200 , v4211 : Row ) : Row =
+L59 v4210 ( v172 . m238 . map ( v451 => math . max ( 0 , math . min ( INT , round ( v451 ) ) ) . m212 ) , v4211 . getString ( 0 ) , v4211 . getInt ( 1 ) , v4211 . getInt ( INT ) , v4211 . getInt ( INT ) , v4211 . getInt ( INT ) )
+L69 private [ v87 ] def v4210 ( v172 : Array [ Int ] , v39 : String , v4203 : Int , v4201 : Int , v4206 : Int , v1614 : Int ) : Row =
+L88 Row ( v39 , v4203 , v4201 , v4206 , v1614 , v4209 . map ( _ . m1408 ) )
+L126 Vectors . dense ( v4212 )
+L169 class v4213 ( val v125 : String ) extends Transformer with v769 with v127 with v770 with DefaultParamsWritable with v134
+L179 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L180 v155 [ DataFrame ] ( { val v55 = v50 . toDF assert ( v3809 . m1335 ( v55 . schema ( v639 ) ) , s1385[letters,space] ) val v4214 = udf ( v4199 _ ) v55 . withColumn ( v146 , v4214 ( v55 ( v639 ) ) ) } , v50 . columns . m69 )
+L188 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L190 override def v159 ( v47 : StructType ) : StructType =
+L191 v47 . add ( v146 , v1049 )
+L204 class v4215 ( val v125 : String ) extends Transformer with v769 with v127 with v770 with DefaultParamsWritable with v134
+L231 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L232 v155 [ DataFrame ] ( { val v55 = v50 . toDF assert ( v55 . schema ( v639 ) . m78 == BinaryType , s1386[letters,space] ) val v4214 = v203 . m83 ( { v1442 : Array [ v583 ] => v4216 ( v1442 , get ( v4201 ) , get ( v4203 ) , get ( v4206 ) ) } , v1049 ) v55 . withColumn ( $ ( v42 ) , v4214 ( v55 ( $ ( v41 ) ) ) ) } , v50 . columns . m69 )
+L244 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L246 override def v159 ( v47 : StructType ) : StructType =
+L247 v47 . add ( $ ( v42 ) , v1049 )

@@ -1,0 +1,49 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.{DataFrame,Row}
+L10 import org.apache.spark.ml.linalg.{Vector,OTHER}
+L11 import org.apache.spark.sql.types.StructType
+L44 lazy val v55 : DataFrame = Seq ( s926[letters,space] , s927[letters,space] , s928[letters,space,edge] ) . toDF ( "n182" )
+L59 v518 . transform ( v55 ) . collect ( ) . foreach ( v774 => { val v71 = v774 . getAs [ Vector ] ( "n360" ) assert ( v71 . m239 > 0 ) } )
+L75 v59~2 . transform ( v55 ) . collect ( ) . foreach ( v774 => { val v71 = v774 . getAs [ Vector ] ( "n360" ) assert ( v71 . m239 > 0 ) } )
+L99 v59~2 . transform ( v55 ) . collect ( ) . foreach ( v774 => { val v71 = v774 . getAs [ Vector ] ( "n360" ) assert ( v71 . m239 > 0 ) } )
+L125 v2378 . transform ( v55 ) . collect ( ) . foreach ( v774 => { val v71 = v774 . getAs [ Vector ] ( "n360" ) assert ( v71 != null && v71 . m239 > 0 ) } )
+L133 val v47 = v307 . transformSchema ( v55 . schema )
+L134 assert ( v47 ( v307 . m261 ) . m78 == v555 . m241 )
+L135 assert ( ! v47 . fieldNames . contains ( "n71" ) )
+L137 val v1 = v307 . transform ( v55 . limit ( 1 ) ) . select ( "n285" ) . collect ( ) . head
+L138 val v563 = v1 . getAs [ Vector ] ( 0 )
+L139 assert ( v563 . m239 > 0 )
+L144 val v47 = v307 . transformSchema ( v55 . schema )
+L145 assert ( v47 ( v307 . m261 ) . m78 == v555 . m241 )
+L146 assert ( v47 . fieldNames . contains ( "n71" ) )
+L148 val v12 = v307 . transform ( v55 . limit ( 1 ) )
+L149 val v1 = v12 . select ( "n285" , "n71" ) . collect ( ) . head
+L152 val v563 = v1 . getAs [ Vector ] ( "n285" )
+L153 assert ( v563 . m239 > 0 )
+L156 val v2379 = v1 . getAs [ Row ] ( "n71" )
+L157 assert ( v2379 != null )
+L158 val v2380 = v2379 . schema . fieldNames . m59
+L159 assert ( v2380 . contains ( "n220" ) )
+L160 assert ( v2380 . contains ( "n78" ) )
+L161 val v2381 = v2379 . getAs [ java . m332 . Long ] ( "n220" )
+L162 assert ( v2381 == null || v2381 . m333 ( ) >= 0 )
+L163 val v523 = v2379 . getAs [ scala . m119 . Map [ String , Long ] ] ( "n222" )
+L164 assert ( v523 != null )
+L165 val v524 = v2379 . getAs [ scala . m119 . Map [ String , Long ] ] ( "n223" )
+L166 assert ( v524 != null )
+L170 val v2382 = Seq ( Some ( s926[letters,space] ) , None , Some ( s928[letters,space,edge] ) ) . toDF ( "n182" )
+L177 val v405~2 = v307 . transform ( v2382 ) . collect ( )
+L179 assert ( v405~2 ( 0 ) . getAs [ Vector ] ( "n285" ) != null )
+L180 assert ( v405~2 ( 1 ) . getAs [ Vector ] ( "n285" ) == null )
+L181 assert ( v405~2 ( INT ) . getAs [ Vector ] ( "n285" ) != null )
+L185 val v2382 = Seq ( Some ( s926[letters,space] ) , None , Some ( s928[letters,space,edge] ) ) . toDF ( "n182" )
+L192 val v405~2 = v307 . transform ( v2382 ) . collect ( )
+L195 assert ( v405~2 ( 0 ) . getAs [ Vector ] ( "n285" ) != null )
+L196 assert ( v405~2 ( 0 ) . getAs [ Row ] ( "n71" ) != null )
+L199 assert ( v405~2 ( 1 ) . getAs [ Vector ] ( "n285" ) == null )
+L200 assert ( v405~2 ( 1 ) . getAs [ Row ] ( "n71" ) == null )
+L203 assert ( v405~2 ( INT ) . getAs [ Vector ] ( "n285" ) != null )
+L204 assert ( v405~2 ( INT ) . getAs [ Row ] ( "n71" ) != null )
+L208 override def v2069 ( ) : Seq [ v2070 [ v1681 ] ] = Seq ( new v2070 ( v518 , v55 ) )
+L211 override def v1649 : MLReadable [ _ ] = v1681

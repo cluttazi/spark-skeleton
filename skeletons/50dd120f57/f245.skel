@@ -1,0 +1,34 @@
+language PY
+L10 import Params
+L11 import m1170
+L12 import m1
+L18 class u354(m1170):
+L22   def u241(v22, v1646):
+L43     try:
+L44       (v3146, v3147, v3148) = m1170.m1171(v22.m6)
+L66     if any(comp((len(v3149) < v3150.size()) for (v3149, v3150) in zip(v3147, v3151))):
+L77     v22.m1059(k115=v3146, k116=v3147, k117=v3148)
+L83   def u352(v22, v157):
+L86     v1696 = Params.copy(v22, v157)
+L87     if COND:
+L88       v1696.m6 = v22.m6.copy(v22.m1172())
+L89     if (v1696.isSet(v1696.m1173) and isinstance(v1696.m1174(), Params)):
+L90       v1696.setEstimator(v1696.m1174().copy(v157))
+L91     if (v1696.isSet(v1696.m1175) and isinstance(v1696.m1176(), Params)):
+L92       v1696.setEvaluator(v1696.m1176().copy(v157))
+L93     return v1696
+L95   def u353(v22):
+L96     (v3146, v3147, v3148) = m1170.m1177(v22)
+L98     v3152 = m1.m1178("n264.n265.n266.n267.n268.n1248.n1249", v22.m574)
+L102     v3152.setEstimatorParamMaps(v3147)
+L103     v3152.setEvaluator(v3148)
+L104     v3152.setEstimator(v3146)
+L105     v3152.setTrainRatio(v22.m1179())
+L106     v3152.setSeed(v22.getSeed())
+L107     v3152.setItemCol(v22.m1180())
+L108     v3152.setUserCol(v22.m1181())
+L109     v3152.setRatingCol(v22.m1182())
+L110     v3152.m1184(v22.m1183())
+L111     v3152.m1186(v22.m1185())
+L112     v3152.setParallelism(v22.getParallelism())
+L114     return v3152

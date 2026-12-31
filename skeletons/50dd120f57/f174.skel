@@ -1,0 +1,4 @@
+language scala
+L9 import org.apache.spark.sql.Row
+L20 override protected def v90 ( v1 : Row ) : Option [ String ] =
+L27 v94 ( v492 , Row . empty , v97 = false )

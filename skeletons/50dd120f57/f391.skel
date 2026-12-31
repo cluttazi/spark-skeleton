@@ -1,0 +1,13 @@
+language scala
+L9 import org.apache.spark.ml.Transformer
+L10 import org.apache.spark.ml.param.ParamMap
+L11 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L12 import org.apache.spark.sql.types.{StructField,StructType}
+L13 import org.apache.spark.sql.{DataFrame,Dataset}
+L21 class v4857 ( val v125 : String ) extends Transformer with v770 with DefaultParamsWritable with v769 with v127 with v134
+L30 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L31 v155 [ DataFrame ] ( { v159 ( v50 . schema , v3466 = true ) v50 . toDF ( ) . withColumnRenamed ( v639 , v146 ) } , v50 . columns . m69 )
+L37 def v4032 ( v47 : StructType ) : StructType =
+L38 val v1084 = v47 ( v639 )
+L39 v47 . add ( StructField ( v146 , v1084 . m78 , v1084 . m147 , v1084 . m200 ) )
+L42 def v159 ( v47 : StructType ) : StructType = v4032 ( v47 )

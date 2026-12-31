@@ -1,0 +1,11 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L8 import org.apache.spark.sql.DataFrame
+L13 lazy val v55 : DataFrame = Seq ( ( 0 , Seq ( "n1599" , "n1600" ) ) , ( 1 , Seq ( "n1601" ) ) , ( INT , Seq ( ) ) ) . toDF ( "n582" , "n1558" )
+L22 val v3372 = v59~2 . transform ( v55 )
+L23 v3372 . show ( )
+L24 assert ( v3372 . columns . m69 == INT )
+L25 assert ( v3372 . count ( ) == INT )
+L26 assert ( v3372 . select ( "n1284" ) . collect ( ) . map ( _ . getString ( 0 ) ) === Array ( "n1599" , "n1600" , "n1601" ) )
+L29 override def v2069 ( ) : Seq [ v2070 [ v4798 ] ] = Seq ( new v2070 ( v59~2 , v55 ) )
+L31 override def v1649 : MLReadable [ _ ] = v4798

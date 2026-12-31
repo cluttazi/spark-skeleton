@@ -1,0 +1,13 @@
+language scala
+L10 import org.apache.spark.sql.functions.lit
+L19 val v1464 = spark . range ( 1 ) . select ( lit ( "n361" ) . as ( "n182" ) )
+L26 assert ( v27 . transform ( v1464 ) . head ( ) . getAs [ String ] ( "n287" ) == "n287" )
+L73 new v188 ( ) . write . m390 ( spark ) . save ( v410 )
+L75 val v427 = v466 . m220 ( spark . read . text ( v2011 ) . head ( ) . getString ( 0 ) )
+L76 val v732 = v257 ( v427 . m72 . m371 ( "n672" , v258 ( "n673.n279.n674" ) ) ) . m107
+L78 Seq ( v732 ) . toDF ( "n49" ) . write . mode ( "overwrite" ) . text ( v2011 )
+L121 v167 =>
+L123 v167 . write . m390 ( spark ) . save ( v410 )
+L124 assert ( v188 . m710 ( v410 ) . m152 == v167 . m152 )
+L125 if ( ! v167 . m228 [ v1641 ] )
+L129 if ( ! v167 . m228 [ v1642 ] )

@@ -1,0 +1,5 @@
+language scala
+L6 import org.apache.spark.sql.{DataFrame,SparkSession}
+L19 class v213~2 ( v1061 : SparkSession )
+L27 def v4250 ( v39 : String , v3110 : Boolean , v3111 : Double = 1 , v3112 : Boolean = true , v1188 : Long = 0 ) : DataFrame = v4251 . m275 ( v39 , v3110 , v1061 , v3111 , v3112 , v1188 )
+L32 implicit def v4252 ( v1061 : SparkSession ) : v213~2 = new v213~2 ( v1061 )

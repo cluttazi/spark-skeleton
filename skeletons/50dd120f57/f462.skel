@@ -1,0 +1,24 @@
+language scala
+L8 import org.apache.spark.ml.star
+L9 import org.apache.spark.ml.feature.VectorAssembler
+L10 import org.apache.spark.ml.util.MLReadable
+L11 import org.apache.spark.sql.DataFrame
+L12 import org.apache.spark.sql.functions.star
+L13 import org.apache.spark.sql.types.star
+L19 lazy val v47 : StructType = StructType ( Array ( StructField ( "n64~2" , StringType ) , StructField ( "n1524" , DoubleType ) , StructField ( "n1525" , DoubleType ) , StructField ( "n1526" , DoubleType ) , StructField ( "n1527" , DoubleType ) , StructField ( "n1528" , DoubleType ) , StructField ( "n1529" , DoubleType ) , StructField ( "n1530" , DoubleType ) , StructField ( "n1531" , DoubleType ) , StructField ( "n1532" , DoubleType ) , StructField ( "n1533" , DoubleType ) , StructField ( "n1534" , DoubleType ) , StructField ( "n1535" , DoubleType ) , StructField ( "n1536" , DoubleType ) , StructField ( "n1009~2" , DoubleType ) , StructField ( "n501~2" , DoubleType ) , StructField ( "n1537" , DoubleType ) ) )
+L47 lazy val v55 : DataFrame = spark . read . format ( "csv" ) . option ( "header" , "true" ) . schema ( v47 ) . load ( v5546 )
+L52 lazy val v5547 : VectorAssembler = new VectorAssembler ( ) . setInputCols ( v5548 ) . setOutputCol ( v3457 )
+L57 lazy val v5549 : VectorAssembler = new VectorAssembler ( ) . setInputCols ( v5550 ) . setOutputCol ( v3458 )
+L62 lazy val v692 : Pipeline = new Pipeline ( ) . setStages ( Array ( v5547 , v5549 ) )
+L66 lazy val v5551 : DataFrame = v692 . fit ( v55 ) . transform ( v55 )
+L68 override def v4430 ( v1381 : DataFrame , v3372 : DataFrame ) ( implicit v1891 : v2741 [ DataFrame ] ) : Unit =
+L71 def v5552 ( v55 : DataFrame ) =
+L72 v55 . drop ( v3447 : _ * )
+L75 super . m1778 ( v5552 ( v1381 ) , v5552 ( v3372 ) ) ( v1891 )
+L89 val v5553 = v5554 . fit ( v5551 )
+L91 val v5555 = v5553 . transform ( v5551 ) . withColumn ( "n1538" , ( col ( "n1537" ) > col ( v5554 . m1779 ) && col ( "n1537" ) < col ( v5554 . m1780 ) ) . cast ( IntegerType ) )
+L96 val v5556 = v5555 . agg ( sum ( "n1538" ) ) . first ( ) . getLong ( 0 )
+L102 assert ( v5556 > INT && v5556 < INT )
+L105 override def v2069 ( ) : Seq [ v2070 [ v3416 ] ] = Seq ( new v2070 ( new v3416 ( ) . setNumTrees ( INT ) . m1677 ( "n501~2" ) . m1257 ( "n1009~2" ) . m1781 ( v3457 ) . m1782 ( v3458 ) . setMaxDepth ( INT ) . m1783 ( INT ) , v5551 , v5551 ) )
+L117 override def v1649 : MLReadable [ _ ] = v3416
+L119 override def v2229 : MLReadable [ _ ] = v3417

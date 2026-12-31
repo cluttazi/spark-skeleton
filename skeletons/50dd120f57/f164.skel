@@ -1,0 +1,7 @@
+language scala
+L8 import org.apache.spark.TaskContext
+L23 val v1843 = new v1844 [ TaskContext ] ( )
+L28 val v2324 = TaskContext . get ( )
+L29 v1843 . set ( v2324 )
+L30 v2324 . addTaskFailureListener ( ( _ : TaskContext , v253 : v1838 ) => v2325 . set ( v253 ) )
+L31 v2324 . addTaskCompletionListener [ Unit ]

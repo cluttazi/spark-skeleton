@@ -1,0 +1,20 @@
+language scala
+L8 import org.apache.spark.ml.feature.VectorAssembler
+L9 import org.apache.spark.ml.linalg.Vectors
+L10 import org.apache.spark.sql.DataFrame
+L11 import org.apache.spark.sql.functions.{col,isnan,lit,sin,when}
+L18 private def v7988 : DataFrame =
+L19 val v200 = Seq ( ( FLOAT , Vectors . dense ( FLOAT , FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT , FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT , FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT , FLOAT ) ) )
+L24 spark . createDataFrame ( v200 ) . toDF ( v3569 , v3278 )
+L46 private def v7989 ( v1686 : v7049 , v1464 : DataFrame ) : Int =
+L47 s2218[letters,regex] . m2381 . m2382 ( v1686 . fit ( v1464 ) . m2307 ) . flatMap ( _ . m1209 ( 1 ) . split ( " " ) ) . m59 . m239
+L51 private def v7990 ( v1686 : v7049 , v1464 : DataFrame ) : Set [ Int ] =
+L52 s2219[letters,regex] . m2381 . m2382 ( v1686 . fit ( v1464 ) . m2307 ) . flatMap ( _ . m1209 ( 1 ) . split ( " " ) ) . map ( v25 => ( v25 . m212 > > INT ) & INT ) . m59
+L80 v3348 . m2383 ( Array ( INT ) ) . fit ( v7988 )
+L87 v3348 . m2383 ( Array ( INT , 1 ) ) . fit ( v7988 )
+L93 val v6388 = spark . range ( INT ) . withColumn ( "n226" , ( col ( "n106" ) % INT ) / FLOAT ) . withColumn ( v3569 , sin ( col ( "n226" ) * FLOAT ) )
+L96 val v1464 = new VectorAssembler ( ) . setInputCols ( Array ( "n226" ) ) . setOutputCol ( v3278 ) . transform ( v6388 ) . repartition ( 1 )
+L99 Seq ( v7900 . m2342 , v7900 . m2384 ) . foreach ( v1614 => { val v7991 = v7989 ( v3350 ( v1614 ) . m2383 ( Array ( INT ) ) , v1464 ) val global = v7989 ( v3350 ( v1614 ) . m2385 ( INT ) , v1464 ) val v7992 = v7989 ( v3350 ( v1614 ) . m2345 ( INT ) , v1464 ) assert ( v7991 == global ) assert ( global == 1 ) assert ( v7992 <= INT ) } )
+L111 val v6388 = spark . range ( INT ) . withColumn ( "n226" , when ( col ( "n106" ) % INT === 0 , lit ( Double . m1201 ) ) . when ( col ( "n106" ) % INT === 1 , lit ( FLOAT ) ) . otherwise ( ( col ( "n106" ) % INT ) / FLOAT + FLOAT ) ) . withColumn ( v3569 , when ( isnan ( col ( "n226" ) ) , lit ( FLOAT ) ) . when ( col ( "n226" ) === FLOAT , lit ( - FLOAT ) ) . otherwise ( sin ( col ( "n226" ) * FLOAT ) ) )
+L117 val v1464 = new VectorAssembler ( ) . setInputCols ( Array ( "n226" ) ) . setOutputCol ( v3278 ) . setHandleInvalid ( "n625" ) . transform ( v6388 ) . repartition ( 1 )
+L120 Seq ( v7900 . m2342 , v7900 . m2384 ) . foreach ( v1614 => { assert ( v7990 ( v3350 ( v1614 ) , v1464 ) == Set ( INT ) ) assert ( v7990 ( v3350 ( v1614 ) . m2386 ( false ) , v1464 ) == Set ( 0 ) ) assert ( v7990 ( v3350 ( v1614 ) . m2387 ( true ) , v1464 ) == Set ( 1 ) ) } )

@@ -1,0 +1,20 @@
+language scala
+L7 import org.apache.spark.ml.OTHER.OTHER
+L8 import org.apache.spark.sql.types.star
+L17 assert ( v47 . m72 ( 0 ) . m78 === StringType )
+L20 assert ( v47 . m72 ( 1 ) . m78 === IntegerType )
+L23 assert ( v47 . m72 ( INT ) . m78 === IntegerType )
+L26 assert ( v47 . m72 ( INT ) . m78 === IntegerType )
+L29 assert ( v47 . m72 ( INT ) . m78 === IntegerType )
+L32 assert ( v47 . m72 ( INT ) . m78 === BinaryType )
+L55 assert ( v3809 . m1335 ( StringType ) === false )
+L56 assert ( v3809 . m1335 ( BinaryType ) === false )
+L57 assert ( v3809 . m1335 ( IntegerType ) === false )
+L61 val v5620 = StructType ( Seq ( StructField ( "n54" , StringType , true ) ) )
+L64 assert ( v3809 . m1335 ( v5620 ) === false )
+L68 val v5637 = StructField ( "n1588" , v2403~2 . m1302 , true )
+L69 assert ( v3809 . m1335 ( v5637 ) === true )
+L73 val v5621 = StructField ( "n182" , StringType , true )
+L74 assert ( v3809 . m1335 ( v5621 ) === false )
+L79 val v5638 = DataType . m334 ( v3809 . m1804 , v2403~2 . m1302 , v1172 = true )
+L84 assert ( v5638 === true )

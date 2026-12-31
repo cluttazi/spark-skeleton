@@ -1,0 +1,8 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L11 private lazy val v5534 = spark . createDataFrame ( Seq ( ( 1 , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT ) ) ) . toDF ( "n64" , "n1539" , "n1540" )
+L21 private lazy val v5535 = spark . createDataFrame ( Seq ( ( 1 , FLOAT , FLOAT , INT , FLOAT ) , ( INT , FLOAT , FLOAT , INT , FLOAT ) , ( INT , FLOAT , FLOAT , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT , INT , FLOAT ) , ( INT , FLOAT , FLOAT , FLOAT , FLOAT ) , ( INT , FLOAT , FLOAT , FLOAT , FLOAT ) ) ) . toDF ( "n64" , "n1539" , "n1540" , "n1541" , "n1542" )
+L34 val v5536 = v5537 . transform ( v5534 )
+L36 assert ( v5538 ( v5535 , v5536 ) )
+L39 override def v2069 ( ) : Seq [ v2070 [ v3464 ] ] = Seq ( new v2070 ( new v3464 ( ) , v5534 ) )
+L42 override def v1649 : MLReadable [ _ ] = v3464

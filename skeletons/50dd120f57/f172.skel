@@ -1,0 +1,7 @@
+language scala
+L7 import org.apache.spark.sql.{DataFrame,Row}
+L47 lazy val v2088 : DataFrame = Seq ( Seq ( v1222 ( "n434" , s696[letters,space] ) , v1222 ( "n316" , s899[letters,space] ) ) , Seq ( v1222 ( "n434" , s698[letters,space] ) , v1222 ( "n316" , s699[letters,space] ) ) , Seq ( v1222 ( "n434" , s698[letters,space] ) , v1222 ( "n316" , s699[letters,space] ) , v1222 ( "n434" , s704[letters,space] ) , v1222 ( "n316" , s705[letters] ) ) ) . toDF ( "n329" )
+L71 v2377 . transform ( v2088 ) . collect ( ) . foreach ( v774 => v772 ( v774 . getAs [ Row ] ( "n360" ) ) . m383 . foreach ( v1076 => assert ( v1076 . m384 . m109 . m69 > INT ) ) )
+L79 lazy val v55 : DataFrame = Seq ( ( "n317" , "n318" ) , ( "n319" , "n320" ) , ( "n321" , "n322" ) , ( null , "n940" ) ) . toDF ( "n182" , "n323" )
+L92 val v1596 = v262 . m532 ( s925[digits,letters,space,edge] ) . m605 ( "n415" ) . transform ( v55 ) . select ( "n324" ) . collect ( ) . count ( v774 => Option ( v774 . getSeq [ String ] ( 0 ) ) . m47 )
+L100 assert ( v1596 == INT )

@@ -1,0 +1,34 @@
+language scala
+L7 import org.apache.spark.sql.{Row,functions=>OTHER}
+L46 val v1630 = Seq ( ( "n350" , "" ) , ( "n352" , s1077[digits,letters,space] ) ) . toDF ( "n351" , "n340" )
+L48 val v1631 = v262 . transform ( v1630 ) . cache ( )
+L49 val v1632 = v1631 . collect ( ) . map ( v1 => v1 . getAs [ String ] ( "n351" ) -> v1 ) . m44
+L50 v1632 . values . foreach ( v1 => assert ( v1 . getAs [ Row ] ( v262 . m262 ) == null , v1 ) )
+L51 val v2568 = first ( "n350" ) . getAs [ Seq [ Row ] ] ( "n170" )
+L52 assert ( v2568 . map ( _ . getAs [ String ] ( "n44" ) ) . contains ( "n347" ) , first ( "n350" ) )
+L53 assert ( v2569 ( v2568 . head . getAs [ String ] ( "n175" ) ) . m743 . m72 . contains ( "n351" ) )
+L55 val v405~2 = v1631 . withColumn ( "n349" , v165~2 . transform ( v165~2 . col ( "n170" ) , v638 => v165~2 . struct ( v638 . getField ( "n174" ) . as ( "n174" ) , v165~2 . struct ( v165~2 . lit ( INT ) . as ( "n354" ) , v165~2 . lit ( "n1005" ) . as ( "n1045" ) ) . as ( "n39" ) ) ) )
+L59 val v1633 = v262 . m416 ( "n349" ) . transform ( v405~2 ) . collect ( )
+L60 v1633 . foreach {
+L61 assert ( v1 . getAs [ Row ] ( v262 . m262 ) == null , v1 )
+L62 assert ( Option ( v1 . getAs [ String ] ( "n287" ) ) . exists ( _ . m117 ) , v1 )
+L64 assert ( v1633 . find ( _ . getAs [ String ] ( "n351" ) == "n350" ) . m40 . getAs [ String ] ( "n287" ) . contains ( s915[digits] ) )
+L65 v1631 . unpersist ( )
+L87 val v1631 = v2570 . transform ( Seq ( Seq ( v1222 ( "n316" , s1078[letters,space] ) ) ) . toDF ( "n59" ) ) . cache ( )
+L90 val v638 = v1631 . collect ( ) . head . getAs [ Seq [ Row ] ] ( v2570 . m553 ) . head
+L91 assert ( v638 . getAs [ String ] ( "n44" ) === "n347" )
+L93 val v405~2 = v1631 . select ( v165~2 . col ( "n24.n106" ) . as ( "n353" ) , v165~2 . transform ( v165~2 . col ( v2570 . m553 ) , v638 => v165~2 . struct ( v638 . getField ( "n174" ) . as ( "n174" ) , v165~2 . lit ( s918[digits,letters,quote] ) . as ( "n39" ) , v165~2 . lit ( "n183" ) . as ( "n25" ) ) ) . as ( "n349" ) )
+L107 val v532 = v2571 . transform ( v405~2 ) . select ( v2571 . m955 ( "n1046" ) . as ( "n182" ) ) . collect ( ) . head . getString ( 0 )
+L110 assert ( v532 . contains ( s915[digits] ) )
+L111 v1631 . unpersist ( )
+L132 val v1632 = v2570 . transform ( Seq ( Seq ( v2334 , v2335 ) ) . toDF ( "n59" ) ) . collect ( ) . head
+L133 assert ( v1632 . getAs [ Row ] ( v2570 . m262 ) == null )
+L134 val v638 = v1632 . getAs [ Seq [ Row ] ] ( v2570 . m553 ) . head
+L135 val v1173 = v638 . getAs [ String ] ( "n174" )
+L136 val v19 = v638 . getAs [ String ] ( "n44" )
+L137 val v1177 = v638 . getAs [ String ] ( "n175" )
+L138 assert ( v19 === "n347" )
+L140 val v1202 = Seq ( v2334 , v2335 , v2572 ( "n388" , v2573 = Some ( Seq ( v2574 ( v1173 , v1179 ( v19 , v1177 ) ) ) ) ) , v2572 ( "n722" , v380 = Some ( s1079[digits,letters,quote] ) , v2575 = Some ( v1173 ) ) )
+L161 val v2576 = v2571 . transform ( Seq ( v1202 ) . toDF ( "n59" ) ) . select ( v2571 . m955 ( "n1046" ) . as ( "n182" ) , v165~2 . col ( v2571 . m262 ) . as ( "n96" ) ) . collect ( ) . head
+L166 assert ( v2576 . getAs [ Row ] ( "n96" ) == null )
+L167 assert ( v2576 . getAs [ String ] ( "n182" ) . contains ( s915[digits] ) )

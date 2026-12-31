@@ -1,0 +1,15 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L7 import org.apache.spark.sql.types.{StringType,StructType}
+L17 val v213 = spark
+L24 val v162 = Seq ( "n361" , "n661" ) . toDF ( "n182" )
+L25 val v12 = v27 . transform ( v162 )
+L26 Seq ( v12 , v188 . m88 ( spark , v723 ) , v27 . m248 ( spark ) ) . foreach {
+L27 assert ( v379 . schema == v27 . transformSchema ( v162 . schema ) )
+L29 val v1633 = v200 . find ( _ . getAs [ String ] ( "n182" ) == "n361" ) . m40
+L30 if ( v1614 == "n415" ) assert ( v1633 . getSeq [ String ] ( v1633 . fieldIndex ( "n287" ) ) == Seq ( "n660~2" , "n688" ) )
+L31 else assert ( v1633 . getAs [ String ] ( "n287" ) == "n689" )
+L32 assert ( v1633 . getAs [ Row ] ( "n96" ) == null )
+L33 val v514 = v200 . find ( _ . getAs [ String ] ( "n182" ) == "n661" ) . m40
+L34 assert ( v514 . isNullAt ( v514 . fieldIndex ( "n287" ) ) && v514 . getAs [ Row ] ( "n96" ) != null )
+L37 assert ( v188 . m89 ( spark , v723 ) . m742 == 1 )

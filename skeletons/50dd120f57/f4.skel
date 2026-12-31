@@ -1,0 +1,5 @@
+language PY
+L9 import SparkContext
+L19 class u18():
+L22   def u3(v22):
+L23     v22.m25 = SparkContext.getOrCreate().m26.m27.m28.m29.m30.m31.m32.m33.m34

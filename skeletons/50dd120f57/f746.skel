@@ -1,0 +1,38 @@
+language scala
+L8 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L9 import org.apache.spark.ml.param.ParamMap
+L10 import org.apache.spark.sql.DataFrame
+L16 private def v1464 ( v3885 : Int , v564 : Boolean , v3221 : Boolean , v7925 : Int = INT ) : DataFrame =
+L22 val v2053 : Vector = if ( v564 ) Vectors . dense ( v172 ) . m1374 else Vectors . dense ( v172 )
+L23 ( v173 , ( v173 % INT ) . m744 , v329 && v3221 , v2053 )
+L24 . toDF ( "n106" , v3569 , v7895 , v3278 ) . orderBy ( "n106" ) . coalesce ( 1 )
+L53 val v162 = v1464 ( v566 , v564 = v3866~2 == "n87" , v3221 = v3221 ) . cache ( )
+L55 assert ( v162 . count ( ) == v7671 )
+L56 val v253 = v1803 [ v1856 ] ( v3146 ( v3866~2 , v3221 ) . fit ( v162 ) )
+L57 assert ( v253 . m127 . contains ( s2166[digits,letters,space] ) )
+L59 v162 . unpersist ( )
+L67 val v162 = v1464 ( v566 , v564 = v3866~2 == "n698" , v3221 = false )
+L68 val v253 = v1803 [ v1856 ] ( v3146 ( v3866~2 , v3221 = false ) . fit ( v162 ) )
+L69 assert ( v253 . m127 . contains ( s2166[digits,letters,space] ) )
+L75 val v162 = v1464 ( 1 , v564 = v3866~2 == "n87" , v3221 = false , v7925 = v173 )
+L76 val v253 = v1803 [ v1856 ] ( v3146 ( v3866~2 , v3221 = false ) . fit ( v162 ) )
+L77 assert ( v253 . m127 . contains ( s2163[digits,letters,space] ) )
+L90 assert ( v3786 . m2350 . getItem ( 0 ) == 1 )
+L91 assert ( v3786 . m2350 . getItem ( 1 ) == 1 )
+L95 v7926 ( v566 ) ( v3786 . m2351 ( Vectors . dense ( Array . fill ( v566 ) ( FLOAT ) ) . m1432 , 1 ) )
+L96 v7926 ( v566 ) ( v3786 . m2351 ( Vectors . sparse ( v566 , Array . empty [ Int ] , Array . empty [ Double ] ) . m1374 , 1 ) )
+L98 v3786 . m2351 ( Vectors . sparse ( INT , Array . empty [ Int ] , Array . empty [ Double ] ) . m1374 , 1 )
+L99 v3786 . m2351 ( Vectors . dense ( FLOAT , FLOAT ) . m1432 , INT )
+L100 assert ( v3786 . m2350 . getItem ( 0 ) == INT )
+L101 assert ( v3786 . m2350 . getItem ( 1 ) == INT )
+L109 val v162 = v1464 ( INT , v564 = v3866~2 == "n87" , v3221 = false )
+L111 val v1686 = v3157 . copy ( ParamMap . empty ) . fit ( v162 )
+L112 val v15 = v1686 . transform ( v162 ) . orderBy ( "n106" ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L113 assert ( v15 . m69 == v7671 )
+L114 assert ( v15 . forall ( v25 => ! v25 . isNaN && ! v25 . m2001 ) )
+L116 v1686 . write . overwrite ( ) . save ( v39 )
+L118 assert ( v1643 . m574 == v1686 . m574 )
+L119 assert ( v1643 . transformSchema ( v162 . schema ) == v1686 . transformSchema ( v162 . schema ) )
+L120 Seq ( v1643 , v1686 . copy ( ParamMap . empty ) ) . foreach {
+L121 val v581 = v156 . transform ( v162 ) . orderBy ( "n106" ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L122 assert ( v581 . m71 == v15 . m71 )

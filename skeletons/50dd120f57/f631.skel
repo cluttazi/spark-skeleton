@@ -1,0 +1,47 @@
+language scala
+L14 import org.apache.spark.OTHER.OTHER
+L15 import org.apache.spark.ml.linalg.DenseVector
+L16 import org.apache.spark.ml.util.MLReadable
+L17 import org.apache.spark.sql.DataFrame
+L18 import org.apache.spark.sql.functions.col
+L19 import org.apache.spark.sql.types.StringType
+L25 spark
+L47 val v6009 = spark . readStream . m1154 . load ( v6008 )
+L51 val v2699 = v6719 ( ) . transform ( v6009 )
+L53 val v6010 = v2699 . writeStream . format ( "memory" ) . queryName ( "n981" ) . start ( )
+L60 assert ( spark . sql ( sql`SELECT * FROM n981` ) . count ( ) == INT )
+L63 v6010 . stop ( )
+L68 val v12 = v6719 ( ) . transform ( v1954 )
+L69 v5987 ( v12 )
+L73 val v6720 = spark . read . m1154 . load ( v6008 )
+L76 val v12 = v6719 ( ) . transform ( v6720 )
+L77 v5987 ( v12 )
+L81 val v12 = v6721 ( ) . transform ( v1954 )
+L82 val v6722 = v12 . select ( v42 ) . collect ( ) ( 0 ) . getAs [ DenseVector ] ( 0 )
+L83 assert ( v6722 . m239 == INT )
+L87 val v12 = v6721 ( ) . transform ( v5991 )
+L88 val v6722 = v12 . select ( v42 ) . collect ( ) ( 0 ) . getAs [ DenseVector ] ( 0 )
+L89 assert ( v6722 . m239 == INT )
+L93 val v12 = v6721 ( ) . transform ( v5993 )
+L94 val v6722 = v12 . select ( v42 ) . collect ( ) ( 0 ) . getAs [ DenseVector ] ( 0 )
+L95 assert ( v6722 . m239 == INT )
+L100 val v6723 = Seq ( "n1890" . m1829 . map ( _ . m1408 ) ) . toDF ( v41 )
+L102 val v55 = v5988 . union ( v6723 )
+L104 val v2699 = v6721 ( ) . transform ( v55 )
+L105 val v12 = v2699 . select ( v42 ) . collect ( )
+L106 assert ( v12 ( 0 ) . getAs [ DenseVector ] ( 0 ) . m239 == INT )
+L111 val v6723 = Seq ( "n1890" . m1829 . map ( _ . m1408 ) ) . toDF ( v41 )
+L113 val v55 = v5988 . union ( v6723 )
+L115 val v2699 = v6721 ( ) . transform ( v55 )
+L116 val v12 = v2699 . select ( v42 ) . collect ( )
+L117 assert ( v12 ( 0 ) . getAs [ DenseVector ] ( 0 ) . m239 == INT )
+L121 val v6724 : DataFrame = spark . read . m1154 . load ( s1871[digits,letters] ) . withColumnRenamed ( "n330" , v41 )
+L124 val v12 = v6721 ( ) . transform ( v6724 )
+L125 val v6722 = v12 . select ( v42 ) . collect ( ) ( 0 ) . getAs [ DenseVector ] ( 0 )
+L126 val v6725 = v6726 ( v6722 . m1322 , INT ) . m238
+L127 assert ( v6725 . contains ( INT ) )
+L131 val v1954 = v5989 . withColumnRenamed ( v41 , "n330" ) . coalesce ( 1 )
+L132 v2665 ( v1954 . count ( ) )
+L134 val v12 = v6721 ( ) . setInputCol ( "n330" ) . transform ( v1954 ) . withColumn ( "n1552" , v203 . m83 ( { v48 : DenseVector => v48 ( 0 ) . m172 } , StringType ) ( col ( "n360" ) ) ) . select ( "n1552" )
+L138 v6025 . m867 ( v12 , v6540 . m1619 . m74 ( "n1891" , v6727 . m2073 ) , Map ( "n1892" -> s327[digits] ) )
+L141 val v1649 : MLReadable [ _ ] = v6573

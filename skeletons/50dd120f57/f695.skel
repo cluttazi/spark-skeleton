@@ -1,0 +1,4 @@
+language PY
+L9 v55 = spark.createDataFrame(data=[["n896", s1903[letters,space]], ["n896", s1192[letters,space]]], schema=[sql`n255`, sql`n182`])
+L28 v6788 = v6789.transform(v55)
+L29 v6767(v6788.select("n255", "n182", "n906.n158.n906"))

@@ -1,0 +1,13 @@
+language scala
+L9 import org.apache.spark.ml.linalg.Vector
+L11 private [ v3831 ] trait v3861 [ v3833 ] extends v3795~2 [ v3833 , Vector ]
+L12 def v3786 : ( v3833 , Vector , Double ) =
+L13 val v1699 = v3834
+L14 val v3862 = v3863 ( v2913 , v1699 )
+L15 val v3794 = v3864 ( v1699 )
+L16 ( v3862 , v1699 , v3794 )
+L21 protected def v3834 : Vector
+L23 protected def v3864 ( v1699 : Vector ) : Double =
+L34 private lazy val v3835 : v201 [ Vector ] = new v201 [ Vector ]
+L37 override def v679 ( ) : Vector =
+L45 protected def v3834 : Vector = this . m1345 . m1221

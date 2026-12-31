@@ -1,0 +1,19 @@
+language scala
+L8 import org.apache.spark.ml.feature.{OTHER,Tokenizer}
+L9 import org.apache.spark.ml.linalg.SparseVector
+L14 val v5576 = spark . createDataFrame ( Seq ( ( 0 , Array ( "n1549" , "n1262~2" , "n1550" , "n1551" , "n1552" , "n1552" ) ) , ( 1 , Array ( "n1262~2" ) ) , ( INT , Array ( "n1553" , "n1554" ) ) , ( INT , Array ( "n1555" , "n1556" , "n1557" ) ) ) ) . toDF ( "n64" , "n1558" )
+L21 val v5577 = new v4169 ( ) . setInputCol ( "n1558" ) . setOutputCol ( "n1559" ) . transform ( v5576 )
+L22 val v5578 = v5577 . m1788 ( "n1559" )
+L24 val v5579 = List ( new SparseVector ( INT , Array ( INT , INT , INT , INT , INT ) , Array ( FLOAT , FLOAT , FLOAT , FLOAT , FLOAT ) ) , new SparseVector ( INT , Array ( INT ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( INT , INT ) , Array ( FLOAT , FLOAT ) ) , new SparseVector ( INT , Array ( INT , INT , INT ) , Array ( FLOAT , FLOAT , FLOAT ) ) )
+L30 assert ( v5578 === v5579 )
+L36 val v5576 = spark . createDataFrame ( Seq ( ( 0 , v5580 ) ) ) . toDF ( "n64" , "n1558" )
+L39 new v4169 ( ) . setNumFeatures ( v1184 ) . setInputCol ( "n1558" ) . setOutputCol ( "n1559" ) . transform ( v5576 ) . m1788 ( "n1559" ) ( 0 )
+L46 val v5581 = Array ( new SparseVector ( 1 , Array ( 0 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 0 , 1 , INT , INT ) , Array ( FLOAT , FLOAT , FLOAT , FLOAT ) ) , new SparseVector ( INT , Array ( INT , INT , INT , INT , INT , INT , INT ) , Array ( FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT ) ) , new SparseVector ( INT , Array ( INT , INT , INT , INT , INT , INT , INT ) , Array ( FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT ) ) )
+L53 assert ( v5582 === v5581 )
+L57 val v5576 = spark . createDataFrame ( Seq ( ( 0 , s1530[letters,space] ) , ( 1 , "" ) ) ) . toDF ( "n64" , "n1560" )
+L62 val v5583 = new Tokenizer ( ) . setInputCol ( "n1560" ) . setOutputCol ( "n431" ) . transform ( v5576 )
+L63 val v5577 = new v4169 ( ) . setInputCol ( "n431" ) . setOutputCol ( "n1559~2" ) . transform ( v5583 )
+L65 val v5578 = v5577 . m1788 ( "n1559" )
+L66 assert ( v5578 ( 1 ) === new SparseVector ( INT , Array ( INT ) , Array ( FLOAT ) ) )
+L70 val v5584 = spark . createDataFrame ( Seq ( ( 0 , Some ( Array ( "n1549" , "n1262~2" , "n1550" , "n1551" , "n1552" ) ) ) , ( 1 , None ) ) ) . toDF ( "n64" , "n431" )
+L74 v5585 [ org . apache . spark . SparkException ] ( new v4169 ( ) . setInputCol ( "n431" ) , v5584 )

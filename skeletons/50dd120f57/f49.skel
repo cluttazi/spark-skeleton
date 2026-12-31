@@ -1,0 +1,59 @@
+language scala
+L7 import org.apache.spark.ml.param.Param
+L8 import org.apache.spark.sql.{Column,DataFrame,Encoders,Row,functions=>OTHER}
+L9 import org.apache.spark.sql.types.{ArrayType,DataType,StringType,StructField,StructType}
+L31 private [ v956 ] final class v1145 ( val v162 : DataFrame , v1146 : DataFrame => DataFrame , v1147 : DataFrame => DataFrame )
+L35 def v269 ( v55 : DataFrame ) : DataFrame = v1146 ( v55 )
+L37 def v1148 ( v12 : DataFrame ) : DataFrame = v1147 ( v12 )
+L72 override protected def v984 ( v42 : String ) : Column = if ( v235 == "n72" ) v985 . m400 ( v42 )
+L92 private [ v956 ] def v1094 ( v47 : StructType , v510 : String ) : Unit =
+L103 v987 ( v47 )
+L104 if ( v1149 ) v1150 ( v47 , v510 )
+L107 private def v1150 ( v47 : StructType , v510 : String ) : Unit =
+L110 v985 . m401 ( v1151 . m41 , v1152 ( v47 , v1153 ) )
+L118 v231 ( v990 . m402 ( v47 , v1154 ) , s137[letters,space,edge,quote] + s138[letters,space,quote] )
+L121 v985 . m403 ( v1155 . m41 , v1152 ( v47 , v1154 ) )
+L125 private def v1152 ( v47 : StructType , v180 : String ) : DataType = v990 . m404 ( v47 , v180 ) . map ( _ . m78 ) . m74 ( throw new v179 ( s139[letters,space,quote] ) )
+L130 private [ v956 ] def v1123 ( v1156 : DataType ) : DataType = if ( v1149 && v235 != "n72" )
+L132 ArrayType ( Encoders . product [ v1157 ] . schema , containsNull = true )
+L153 private [ v956 ] def v1108 ( v55 : DataFrame ) : v1145 =
+L155 new v1145 ( v55 , v1158 , v1158 )
+L157 val v1159 = v165~2 . col ( v990 . m378 ( v55 , v1153 ) )
+L158 val v186 = v985 . m401 ( v1151 . m41 , v1152 ( v55 . schema , v1153 ) )
+L160 val v1160 = v55 . columns . m59 ++ v1161 + v239
+L161 val v1162 = v990 . m58 ( s140[letters] ) ( v1160 )
+L163 val v410 = v1161 . flatMap ( v19 => v990 . m404 ( v55 . schema , v19 ) ) . m393 ( v563~2 . empty [ ( StructField , String ) ] )
+L165 val v156 = v990 . m58 ( s141[letters] ) ( v1160 + v1162 ++ v1163 . map ( _ . m5 ) )
+L167 v1163 : + ( v3 -> v156 )
+L169 val v293 = v410 . m393 ( v55 . withColumn ( v1162 , v985 . m405 ( v1159 ) ) )
+L170 case ( v442 , ( v3 , v156 ) ) => v442 . withColumn ( v156 , v165~2 . col ( v3 . m41 ) )
+L172 val v1164 = v990 . m404 ( v293 . schema , v151 ) . map {
+L173 v293 . withColumn ( v3 . m41 , v165~2 . lit ( null ) . cast ( v243 . m94 ) )
+L174 . m74 ( v293 )
+L175 val v405~2 = v985 . m406 ( v1159 , v186 )
+L176 new v1145 ( v1164 , v1165 ( _ , v405~2 , v1162 ) , v1166 ( _ , v1162 , v410 ) )
+L180 private def v1165 ( v55 : DataFrame , v405~2 : Column , v1162 : String ) : DataFrame = if ( v235 == "n72" )
+L183 v55 . withColumn ( v239 , v165~2 . typedLit ( Seq . empty [ v208 ] ) ) . withColumn ( v151 , v165~2 . lit ( null ) . cast ( v243 . m94 ) )
+L186 val v1167 = v990 . m58 ( s142[letters] ) ( v55 . columns . m59 )
+L187 val v1033 = v165~2 . col ( v990 . m378 ( v55 , v1154 ) )
+L191 . m74 ( v165~2 . lit ( null ) . cast ( StringType ) )
+L193 val v1168 = v165~2 . col ( v1167 ) . getField ( "n172" )
+L194 val v253 = v165~2 . when ( v1168 . isNotNull , v165~2 . struct ( v1168 . as ( "n24" ) , v165~2 . lit ( null ) . cast ( v243 . m94 ( "n25" ) . m78 ) . as ( "n25" ) ) )
+L196 v55 . withColumn ( v1167 , v165~2 . when ( v165~2 . col ( v1162 ) , v1169 ( v165~2 . col ( v239 ) , v1033 , v405~2 , v1170 ) ) ) . withColumn ( v239 , v165~2 . col ( v1167 ) . getField ( "n173" ) ) . withColumn ( v151 , v165~2 . coalesce ( v165~2 . col ( v151 ) , v253 ) ) . drop ( v1167 )
+L202 private def v1166 ( v12 : DataFrame , v1162 : String , v410 : Seq [ ( StructField , String ) ] ) : DataFrame =
+L203 val v1171 = v410 . m393 ( v12 )
+L203 case ( v442 , ( v3 , v156 ) ) =>
+L205 val v662 = v990 . m404 ( v442 . schema , v3 . m41 ) . m74 ( v442 . schema ( v3 . m41 ) )
+L206 v231 ( DataType . m334 ( v662 . m78 , v3 . m78 , v1172 = true ) , s143[letters,space,edge,quote] + s144[letters,space,edge] + v662 . m78 . m407 )
+L210 v442 . withColumn ( v662 . m41 , v165~2 . when ( v165~2 . col ( v1162 ) , v165~2 . col ( v662 . m41 ) ) . otherwise ( v165~2 . col ( v156 ) ) )
+L212 v1171 . drop ( v1162 + : v410 . map ( _ . m5 ) : _ * )
+L217 private def v1173 ( v638 : Row ) : String = Option ( v638 . getAs [ String ] ( "n174" ) ) . map ( _ . m126 ) . m74 ( "" )
+L229 private def v1174 ( v638 : Row , v1175 : Set [ String ] ) : v1176 =
+L230 val v19 = v638 . getAs [ String ] ( "n44" )
+L231 val v1177 = v638 . getAs [ String ] ( "n175" )
+L232 if ( v1175 . contains ( v19 ) )
+L233 v1176 ( v1173 ( v638 ) , v985 . m408 , None , Some ( v1178 ( v19 , v1177 ) ) )
+L236 v1176 ( v1173 ( v638 ) , "n176" , Some ( v1179 ( v19 , v1177 ) ) , None )
+L241 def v1169 ( v269 : Seq [ Row ] , v1180 : Seq [ Row ] , v1181 : Seq [ Row ] , v1170 : String ) : ( Seq [ v1157 ] , String ) = if ( v269 == null )
+L253 def v1182 ( v269 : Seq [ Row ] , v1180 : Seq [ Row ] , v1181 : Seq [ Row ] , v1170 : String ) : Seq [ v1157 ] =
+L267 v1157 ( v255 . getAs [ String ] ( "n163" ) , v255 . getAs [ Seq [ Map [ String , String ] ] ] ( "n58" ) )

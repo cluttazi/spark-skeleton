@@ -1,0 +1,14 @@
+language scala
+L9 import org.apache.spark.ml.param.star
+L10 import org.apache.spark.ml.util.{DefaultParamsReadable,Identifiable}
+L11 import org.apache.spark.ml.{OTHER,Transformer}
+L12 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L13 import org.apache.spark.sql.types.star
+L14 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L22 class v4384 ( val v125 : String ) extends Transformer with v126 with v769 with v127 with v129 with v134
+L30 val v4854 : v4855 [ v4856 [ Row ] ] = v4855
+L31 new v4856 [ Row ] ( )
+L34 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L35 v155 [ DataFrame ] ( { v50 . toDF ( ) . mapPartitions { v1391 => if ( v1391 . m1417 ) { v4854 . m40 . m1532 ( v1391 ) . m354 } else { v201 ( ) } } ( ExpressionEncoder ( v50 . schema ) ) } , v50 . columns . m69 )
+L46 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L48 override def v159 ( v47 : StructType ) : StructType = v47

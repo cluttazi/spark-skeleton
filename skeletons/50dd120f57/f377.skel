@@ -1,0 +1,63 @@
+language scala
+L9 import org.apache.spark.ml.evaluation.Evaluator
+L10 import org.apache.spark.ml.param.star
+L11 import org.apache.spark.ml.recommendation.star
+L12 import org.apache.spark.ml.util.Identifiable
+L13 import org.apache.spark.ml.{Model,star}
+L14 import org.apache.spark.sql.expressions.Window
+L15 import org.apache.spark.sql.functions.{collect_list,rank=>OTHER,star}
+L16 import org.apache.spark.sql.types.{IntegerType,StructType}
+L17 import org.apache.spark.sql.{DataFrame,Dataset}
+L24 class v4490 ( override val v125 : String ) extends Estimator [ v4491 ] with v4492 with v770 with v129 with v4457 with v134
+L43 def v4493 ( v25 : Estimator [ _ < : Model [ _ ] ] ) : this . type = v788 ( v3146 , v25 )
+L52 def v4494 ( v25 : Evaluator ) : this . type = v788 ( v3148 , v25 )
+L63 override def v159 ( v47 : StructType ) : StructType = v4495 ( v47 )
+L93 override def v777 ( v50 : Dataset [ _ ] ) : v4491 =
+L94 v778 ( { val v47 = v50 . schema v159 ( v47 , v3466 = true ) val v2887 = v4496 val v4497 = v4498 . m79 [ RankingEvaluator ] val v3149 = v4499 v50 . cache ( ) v4497 . m1449 ( v50 . agg ( countDistinct ( col ( v4453 ) ) ) . take ( 1 ) ( 0 ) . getLong ( 0 ) ) val v4500 = v4501 ( v50 . dropDuplicates ( ) ) val Array ( v3249 , v3250 ) : Array [ DataFrame ] = v4502 ( v4500 ) v3249 . cache ( ) v3250 . cache ( ) val v3241 = v3242 @ v4503 def v4504 ( v1686 : Transformer , v3250 : Dataset [ _ ] ) : Double = v1686 match { case v4505 : PipelineModel => val v4506 = v4505 . m668 . last v4504 ( v4506 , v3250 ) case v4507 : ALSModel => val v4468 = v4507 . recommendForAllUsers ( v4497 . m1450 ) val v4508 : Dataset [ _ ] = v4509 ( v3250 . toDF ( ) , v4468 , v4497 . m1450 ) v4497 . evaluate ( v4508 ) } val v4510 = v3149 . m77 . map { case ( v3252 , _ ) => v3254 [ Double ] { val v1686 = v2887 . fit ( v3249 , v3252 ) v4504 ( v1686 , v3250 ) } ( v3241 ) } val v3178 = v4510 . map ( v4471 . m1451 . m1452 ( _ , v3263 . m1229 ) ) v3249 . unpersist ( ) v3250 . unpersist ( ) val ( _ , v3180 ) = if ( v4497 . m1453 ) v3178 . m77 . m481 ( _ . m4 ) else v3178 . m77 . m1294 ( _ . m4 ) v3319 ( new v4491 ( v125 ) . m1203 ( v2887 . fit ( v50 , v3149 ( v3180 ) ) ) . m1454 ( v3178 ) . m1235 ( this ) ) } , v50 . columns . m69 )
+L149 private def v4511 ( v50 : Dataset [ _ ] ) : DataFrame =
+L150 v50 . groupBy ( v4452 ) . agg ( col ( v4452 ) , count ( col ( v4453 ) ) ) . withColumnRenamed ( s1408[letters] , "n1360" ) . where ( col ( "n1360" ) >= v4512 ) . drop ( "n1360" ) . cache ( )
+L159 private def v4513 ( v50 : Dataset [ _ ] ) : DataFrame = v50 . groupBy ( v4453 ) . agg ( col ( v4453 ) , count ( col ( v4452 ) ) . alias ( "n1361" ) ) . where ( col ( "n1361" ) >= v4514 ) . join ( v50 , v4453 ) . drop ( "n1361" ) . cache ( )
+L167 def v4501 ( v50 : Dataset [ _ ] ) : DataFrame = v4513 ( v50 ) . join ( v4511 ( v50 ) , $ ( v2955 ) )
+L170 def v4502 ( v50 : DataFrame ) : Array [ DataFrame ] =
+L171 val v4515 = scala . m119 . m1455 . Set ( v50 . columns : _ * )
+L173 val v19 = v201 . from ( 0 ) . map ( v173 => if ( v173 == 0 ) v1568~2 else s916[letters] ) . find ( v1637 => ! v4515 . contains ( v1637 ) ) . m40
+L177 v4515 + = v19
+L178 v19
+L189 val v4516 = v50 . columns . contains ( v4462 )
+L190 val v1675 = if ( v4516 )
+L195 val v4517 = Seq ( v1675 . as ( v4518 ) , col ( v4453 ) . as ( v4519 ) ) ++ ( if ( v4516 ) Seq ( col ( v4462 ) . as ( v4520 ) ) else Seq . empty )
+L200 val v4521 = v50 . select ( col ( v4452 ) , struct ( v4517 : _ * ) . as ( v4522 ) ) . groupBy ( col ( v4452 ) ) . agg ( sort_array ( collect_list ( col ( v4522 ) ) ) . as ( v4523 ) )
+L204 val v4524 = round ( size ( col ( v4523 ) ) * lit ( $ ( v4525 ) ) ) . cast ( IntegerType )
+L205 val v4526 = v4521 . withColumn ( v4527 , slice ( col ( v4523 ) , lit ( 1 ) , v4524 ) ) . withColumn ( v4528 , slice ( col ( v4523 ) , v4524 + lit ( 1 ) , size ( col ( v4523 ) ) - v4524 ) )
+L212 def v4529 ( v4530 : String ) : DataFrame =
+L213 val v4531 = v4526 . select ( col ( v4452 ) , explode ( col ( v4530 ) ) . as ( v4532 ) )
+L215 val v4533 = Seq ( col ( v4452 ) , col ( v4532 ) . getField ( v4519 ) . as ( v4453 ) ) ++ ( if ( v4516 ) { Seq ( col ( v4532 ) . getField ( v4520 ) . as ( v4462 ) ) } else { Seq . empty } )
+L223 v4531 . select ( v4533 : _ * )
+L226 Array ( v4529 ( v4527 ) , v4529 ( v4528 ) )
+L229 def v4509 ( v3250 : DataFrame , v4468 : DataFrame , v430 : Int ) : Dataset [ _ ] =
+L231 case v38 : Pipeline =>
+L234 case v1467 : ALS => v1467
+L236 case v1467 : ALS => v1467
+L242 val v4534 : DataFrame = v4468 . select ( v4535 , s1407[letters] + v4536 ) . withColumnRenamed ( v4536 , "n1359" )
+L246 val v4467 = if ( v3250 . columns . contains ( $ ( v4537 ) ) )
+L247 val v4466 = Window . partitionBy ( v4535 ) . orderBy ( col ( $ ( v4537 ) ) . desc )
+L249 v3250 . select ( v4535 , v4536 , $ ( v4537 ) ) . withColumn ( "n564" , v774 ( ) . over ( v4466 ) . alias ( "n564" ) ) . where ( col ( "n564" ) <= v430 ) . groupBy ( v4535 ) . agg ( col ( v4535 ) , collect_list ( col ( v4536 ) ) ) . withColumnRenamed ( s1409[letters] + v4536 + s1410[] , "n64" ) . select ( v4535 , "n64" )
+L258 val v4466 = Window . partitionBy ( v4535 ) . orderBy ( col ( $ ( v4538 ) ) . desc )
+L260 v3250 . select ( v4535 , v4536 ) . withColumn ( "n564" , v774 ( ) . over ( v4466 ) . alias ( "n564" ) ) . where ( col ( "n564" ) <= v430 ) . groupBy ( v4535 ) . agg ( col ( v4535 ) , collect_list ( col ( v4536 ) ) ) . withColumnRenamed ( s1409[letters] + v4536 + s1410[] , "n64" ) . select ( v4535 , "n64" )
+L269 val v4539 = v4534 . join ( v4467 , v4535 ) . drop ( v4535 )
+L273 v4539
+L279 class v4491 ( override val v125 : String ) extends Model [ v4491 ] with v770 with v129 with v134
+L294 def v3189 ( v25 : Model [ _ ] ) : this . type = v788 ( v3164~2 , v25 . m79 [ Model [ _ < : Model [ _ ] ] ] )
+L302 def v3188 : Model [ _ < : Model [ _ ] ] = $ ( v3164~2 )
+L311 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L312 v155 [ DataFrame ] ( { v159 ( v50 . schema , v3466 = true ) v3188 . transform ( v50 ) . sort ( "n1359" ) } , v50 . columns . m69 )
+L320 override def v159 ( v47 : StructType ) : StructType =
+L321 v3188 . transformSchema ( v47 )
+L324 def v4472 ( v4540 : Int ) : DataFrame =
+L325 v3188 match
+L326 case v2987 : ALSModel => v2987 . recommendForAllUsers ( v4540 )
+L327 case v4541 : v4542 => v4541 . recommendForAllUsers ( v4540 )
+L331 def v4543 ( v4544 : Int ) : DataFrame =
+L332 v3188 match
+L333 case v2987 : ALSModel => v2987 . recommendForAllItems ( v4544 )
+L334 case v4541 : v4542 => v4541 . recommendForAllItems ( v4544 )

@@ -1,0 +1,20 @@
+language scala
+L8 import org.apache.spark.ml.feature.VectorAssembler
+L9 import org.apache.spark.ml.linalg.Vectors
+L10 import org.apache.spark.sql.functions.star
+L11 import org.apache.spark.sql.types.StructType
+L23 v7844 ( v5935 , v7995 )
+L27 val v55 = v7995 . withColumn ( v7810 , from_json ( lit ( s439[] ) , StructType ( Seq ( ) ) ) )
+L29 v5935 . fit ( v55 ) . transform ( v55 ) . collect ( )
+L34 val v5980 = Seq ( ( 0 , 1 , FLOAT , FLOAT ) , ( 0 , 0 , FLOAT , FLOAT ) , ( 1 , 0 , FLOAT , FLOAT ) , ( 1 , 1 , FLOAT , FLOAT ) ) . toDF ( v7810 , v3569 , "n1733" , "n1734" )
+L41 val v55 = new VectorAssembler ( ) . setInputCols ( Array ( "n1733" , "n1734" ) ) . setOutputCol ( v3278 ) . transform ( v5980 ) . select ( v7810 , v3569 , v3278 )
+L47 v7844 ( v5935 . m2390 ( 1 v2022 INT v6645 ) , v55 )
+L48 v7844 ( v5935 . m2390 ( 1 v2022 INT v6645 ) , v55 . withColumn ( v7810 , col ( v7810 ) . cast ( sql`INT` ) ) )
+L50 v7844 ( v5935 . m2390 ( 1 v2022 INT v6645 ) , v55 . withColumn ( v7810 , concat ( lit ( "n2224" ) , col ( v7810 ) ) ) )
+L55 val v5980 = Seq ( ( 0 , 1 , FLOAT , FLOAT ) , ( 0 , 0 , FLOAT , FLOAT ) , ( 1 , 0 , FLOAT , FLOAT ) , ( 1 , 1 , FLOAT , FLOAT ) ) . toDF ( v7810 , v3569 , "n1733" , "n1734" )
+L62 val v55 = new VectorAssembler ( ) . setInputCols ( Array ( "n1733" , "n1734" ) ) . setOutputCol ( v3278 ) . transform ( v5980 ) . select ( v7810 , v3569 , v3278 )
+L68 val v3216 = v5935 . m2390 ( 1 v2022 INT v6645 ) . fit ( v55 )
+L70 val v8001 = Vectors . dense ( Array [ Double ] ( FLOAT , FLOAT ) )
+L71 assert ( v3216 . m1992 == INT )
+L72 v7890 ( v3216 , v8001 , v55 )
+L73 assert ( v3216 . predict ( v8001 ) == v3216 . m2204 ( v8001 ) . m1231 )

@@ -1,0 +1,13 @@
+language PY
+L4 import pyspark
+L5 import SparkContext
+L6 import Column
+L7 import lit
+L10 def u340():
+L11   return SparkContext.m1034.m26.com.m28.m29.m30.m31.io.m1150.m1151
+L16 def u341(v1076, v254, v1853):
+L26   v254 = (v254 if isinstance(v254, Column) else lit(v254))
+L27   v1853 = (v1853 if isinstance(v1853, Column) else lit(v1853))
+L28   return Column(u340().m849(v1076.m1152, v254.m1152, v1853.m1152))
+L31 def u342(v1076):
+L32   return Column(u340().m1153(v1076.m1152))

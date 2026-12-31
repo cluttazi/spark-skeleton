@@ -1,0 +1,15 @@
+language scala
+L9 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L15 val v55 = Seq ( ( Array ( 1 , INT , INT ) , Vectors . dense ( 1 , INT , INT ) , Map ( 0 -> 1 , 1 -> INT , INT -> INT ) , Map ( 0 -> 1 , 1 -> INT , INT -> INT ) , Array ( 0 , INT ) ) ) toDF ( "n525" , "n526" , "n527" , "n1610" , "n261" )
+L26 val v5761 = v5762 . m237~2 . m1838 ( "n525" ) . m1336 ( v55 . schema , "n261" )
+L30 val v1771 ( v1772 ) = v55 . select ( v5761 ) . as [ v1771 [ Vector ] ] . head
+L31 assert ( v1772 == Vectors . dense ( 1 , INT ) )
+L34 val v5763 = v3865 . m1839 . m237~2 . m1838 ( "n526" ) . m1336 ( v55 . schema , "n261" )
+L38 val v1771 ( v1774 ) = v55 . select ( v5763 ) . as [ v1771 [ Vector ] ] . head
+L39 assert ( v1774 == Vectors . dense ( 1 , INT ) )
+L42 val v5764 = v3865 . m1839 . m237~2 . m1838 ( "n527" ) . m1336 ( v55 . schema , "n261" )
+L46 val v1771 ( v1777 ) = v55 . select ( v5764 ) . as [ v1771 [ Vector ] ] . head
+L47 assert ( v1777 == Vectors . dense ( 1 , INT ) )
+L50 val v5765 = v3865 . m1839 . m237~2 . m1838 ( "n1610" ) . m1336 ( v55 . schema , "n261" )
+L54 val v1771 ( v5766 ) = v55 . select ( v5765 ) . as [ v1771 [ Vector ] ] . head
+L55 assert ( v5766 == Vectors . dense ( 1 , INT ) )

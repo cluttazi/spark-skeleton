@@ -1,0 +1,44 @@
+language scala
+L9 import org.apache.spark.ml.util.MLReadable
+L10 import org.apache.spark.sql.{DataFrame,Row}
+L18 protected lazy val v55 : DataFrame = Seq [ ( Int , Long , Double , Boolean , String ) ] ( ( - INT , INT , FLOAT , true , "n1601" ) , ( 1 , INT , FLOAT , false , "n1601" ) , ( - INT , INT , FLOAT , false , "n1655" ) ) . toDF ( "n1650" , "n580" , "n233~2" , "n1649" , "n85" )
+L25 protected lazy val v2860~2 : DataFrame = Seq [ ( String , java . m332 . m860 , java . m332 . Double ) ] ( ( "n1469" , null , FLOAT ) , ( null , INT , null ) , ( "n1666" , INT , Double . m1201 ) , ( "n1423" , INT , FLOAT ) , ( "n1667" , INT , Double . m1201 ) , ( "n1666" , INT , FLOAT ) ) . toDF ( "n85" , "n1650" , "n233~2" )
+L39 private lazy val v3372 = new v4073 ( ) . setInputCol ( v1084 ) . setOutputCol ( v5959 ) . fit ( v55 ) . transform ( v55 )
+L43 val v1381 = new v4074 ( ) . setInputCol ( v5959 ) . setOutputCol ( v5960 ) . transform ( v3372 )
+L44 v1381 . select ( v1084 , v5960 ) . collect . foreach ( v1 => assert ( v1 ( 0 ) == v1 ( 1 ) , s1634[letters,space] ) )
+L47 override def v2069 ( ) : scala . Seq [ v2070 [ v4074 ] ] = Seq ( new v2070 ( new v4074 ( ) . setInputCol ( v5959 ) . setOutputCol ( v5960 ) , v3372 ) )
+L51 override def v1649 : MLReadable [ _ ] = v4074
+L60 for ( v1084 <- v55 . columns )
+L62 val v3372 = new v4073 ( ) . setInputCol ( v1084 ) . setOutputCol ( v5959 ) . fit ( v55 ) . transform ( v55 )
+L64 assert ( ! v2508~2 . m1253 ( v3372 , v1084 ) , s1635[letters,space] )
+L65 assert ( v2508~2 . m1253 ( v3372 , v5959 ) , s1636[letters,space] )
+L67 val v3671 = new v3610 ( v3372 , v5959 )
+L69 assert ( v3671 . m1253 , s1637[letters,space] )
+L70 assert ( v3671 . m1896 , s1638[letters,space] )
+L71 assert ( ! v3671 . m1897 , s1639[letters,space] )
+L72 assert ( v3671 . m78 == v55 . schema ( v1084 ) . m78 , s1640[letters,space] )
+L78 val v5961 = v55 . select ( "n85" ) . collect ( ) . map ( _ ( 0 ) . m172 ) . distinct . m335
+L81 val v3372 = new v4073 ( ) . setInputCol ( v1084 ) . setOutputCol ( v5959 ) . fit ( v55 ) . transform ( v55 )
+L83 val v279 = v3613 . m1391 [ String ] ( v3372 . schema ( v5959 ) . m200 )
+L85 val v2066 = v279 . m1297 . m335
+L87 ( v5961 v5707 v2066 ) . foreach {
+L95 val v55 = new v4073 ( ) . setInputCol ( v1084 ) . setOutputCol ( v5959 ) . fit ( v2860~2 ) . transform ( v2860~2 )
+L97 assert ( ! v2508~2 . m1253 ( v55 , v1084 ) , s1635[letters,space] )
+L98 assert ( v2508~2 . m1253 ( v55 , v5959 ) , s1636[letters,space] )
+L100 val v3671 = new v3610 ( v55 , v5959 )
+L102 assert ( v3671 . m1253 , s1637[letters,space] )
+L103 assert ( v3671 . m1896 , s1638[letters,space] )
+L104 assert ( ! v3671 . m1897 , s1639[letters,space] )
+L105 assert ( v3671 . m78 == v2860~2 . schema ( v1084 ) . m78 , s1640[letters,space] )
+L108 val v1381 = new v4074 ( ) . setInputCol ( v5959 ) . setOutputCol ( v5960 ) . transform ( v55 )
+L109 def v5962 : Row => Boolean = if ( v1084 == "n233~2" )
+L111 v1 : Row =>
+L113 val v5880 = if ( v1 ( 0 ) . m79 [ Double ] . isNaN ) null else v1 ( 0 )
+L114 val v2397 = v1 ( 1 )
+L115 v5880 == v2397
+L118 v1 : Row => v1 ( 0 ) == v1 ( 1 )
+L120 val v405~2 = v1381 . select ( v1084 , v5960 ) . collect
+L121 v405~2 . foreach ( v1 => assert ( v5962 ( v1 ) , s1634[letters,space] ) )
+L127 override def v2069 ( ) : Seq [ v2070 [ v4073 ] ] = List ( new v2070 [ v4073 ] ( new v4073 ( ) . setInputCol ( v55 . columns . head ) . setOutputCol ( "n1552" ) , v55 ) )
+L130 override def v1649 : MLReadable [ _ ] = v4073
+L131 override def v2229 : MLReadable [ _ ] = v4129

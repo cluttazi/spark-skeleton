@@ -1,0 +1,10 @@
+language scala
+L9 import org.apache.spark.sql.{Row,SparkSession}
+L10 import org.apache.spark.sql.types.StructType
+L17 def v1885 ( spark : SparkSession ) : String = v1885 ( spark , ( ) => new v188 ( ) )
+L19 private [ v160 ] def v1885 ( spark : SparkSession , v720 : ( ) => v188 ) : String = v188 . m103 ( spark )
+L22 val v1464 = spark . createDataFrame ( v343 . m330 ( Row ( s166[letters] ) ) , new StructType ( ) . add ( "n182" , "n85" ) )
+L48 val v379 = v27 . transform ( v1464 )
+L49 v231 ( v379 . schema == v27 . transformSchema ( v1464 . schema ) , s450[letters,space] )
+L50 val v1 = v379 . head ( )
+L51 v231 ( v1 . getAs [ Row ] ( "n96" ) == null && ! v1 . isNullAt ( v1 . fieldIndex ( "n287" ) ) , s451[letters,space] )

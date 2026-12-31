@@ -1,0 +1,8 @@
+language scala
+L7 import org.apache.spark.ml.linalg.Vectors
+L14 val v1464 = ( 0 v859 INT ) . map {
+L17 val v2053 = Vectors . dense ( v173 % INT , ( v173 * INT ) % INT , v362 )
+L18 ( v362 , v3221 , v2053 )
+L19 . toDF ( "n64" , "n1516" , "n703" ) . repartition ( 1 ) . cache ( )
+L36 assert ( v3146 . fit ( v1464 ) . transform ( v1464 ) . count ( ) == INT )
+L39 v1464 . unpersist ( )

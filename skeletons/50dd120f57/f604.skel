@@ -1,0 +1,24 @@
+language PY
+L2 import numpy
+L6 import Param, Params, TypeConverters
+L7 import col, udf
+L8 import DoubleType
+L13 class u494():
+L14   v5587 = Param(Params.m1082(), "n1849", "n1849")
+L16   v6514 = Param(Params.m1082(), "n1844", s1827[letters,space])
+L20   v6519 = Param(Params.m1082(), "n1850", "n1850")
+L84   def u493(v22):
+L86     v6519 = v22.u487()
+L87     v5587 = v22.u488()
+L89     def u492(v1686, v1):
+L91       v1464 = v5587(v270, k146=v6519, k147="n1853", k148=True, k149=True, k150="n1854")
+L99       with COND:
+L100         v163 = v1686(**v1464)
+L101         v3129 = v6525.m1161.m2008.m2009(v163.m2007, k151=-1)
+L103       return v3129
+L105     return u492
+L111   def u16(v22, v55):
+L113     v6526 = v3058().m2010(v55)
+L114     v6527 = udf(lambda v71: float(numpy.argmax(v71)), returnType=DoubleType())
+L115     v6528 = v6526.withColumn(v22.getPredictionCol(), v6527(col(v22.getOutputCols()[0])))
+L118     return v6528

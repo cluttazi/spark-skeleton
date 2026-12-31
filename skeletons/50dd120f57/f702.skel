@@ -1,0 +1,114 @@
+language scala
+L12 import org.apache.spark.broadcast.Broadcast
+L13 import org.apache.spark.ml.OTHER.star
+L14 import org.apache.spark.ml.linalg.OTHER.OTHER
+L15 import org.apache.spark.ml.linalg.{DenseVector,SparseVector}
+L16 import org.apache.spark.ml.param.OTHER.{OTHER=>OTHER,OTHER=>OTHER}
+L17 import org.apache.spark.ml.{OTHER,Estimator,Model}
+L18 import org.apache.spark.sql.star
+L19 import org.apache.spark.sql.functions.{lit,raise_error,when}
+L20 import org.apache.spark.sql.types.star
+L29 trait v7478 [ v4953 < : Model [ v4953 ] with v7479 ] extends Estimator [ v4953 ] with v7480 with v129 with v7481 with v7482 with v7483 with v134
+L40 protected def v3361 ( v50 : Dataset [ _ ] ) : v4953 =
+L42 v7484 ( v50 )
+L48 v778 ( { v7485 . foreach ( v7486 . m2208 ( _ , v50 . schema ) ) if ( v7487 ) { val v5330 = FLOAT / v7488 val v7489 = v50 . randomSplit ( ( 0 v859 v7488 ) . map ( _ => v5330 ) . m238 ) v7489 . m77 . m393 ( None : Option [ v4953 ] ) { ( v1686 , v7490 ) => if ( v1686 . m47 ) { v7491 ( v7492 ( v1686 . m40 ) ) } val v7493 = v7490 . m4 val v7494 = v7490 . m5 v7495 ( v7494 , v7493 , v1686 ) val v7496 = v7497 ( v7493 , v7494 , v7488 ) v7498 ( v7494 , v7493 , v7496 ) Some ( v7496 ) } . m40 } else { v7497 ( v50 , v7494 = 0 , 1 ) } } , v50 . columns . m69 )
+L72 private [ v7499 ] def v7500 ( v50 : Dataset [ _ ] ) : Seq [ String ] =
+L97 if ( ! v50 . queryExecution . m1863 . m143 )
+L107 private def v7484 ( v50 : Dataset [ _ ] ) : Unit =
+L108 v7500 ( v50 ) . foreach ( v2009 . m1242 )
+L111 def v7495 ( v7494 : Int , v50 : Dataset [ _ ] , v1686 : Option [ v4953 ] ) : Unit =
+L118 v7501 . m40 . m2209 ( v7494 , v2009 , v50 , v7502 )
+L122 def v7498 ( v7494 : Int , v50 : Dataset [ _ ] , v1686 : v4953 ) : Unit =
+L125 v7501 . m40 . m2210 ( v7494 , v2009 , v50 , v6962 )
+L129 protected def v7503 ( v50 : Dataset [ _ ] , v7504 : Array [ ( String , Seq [ DataType ] ) ] ) : DataFrame =
+L130 val v47 = v50 . schema
+L132 v50 . select ( v7504 . map { case ( v19 , v7505 : Seq [ DataType ] ) => val v173 = v47 . fieldIndex ( v19 ) v47 . m72 ( v173 ) . m78 match { case v7506 : NumericType => if ( v7505 . contains ( v7506 ) ) { v50 ( v19 ) } else { v50 ( v19 ) . cast ( v7505 . head ) } case _ => v50 ( v19 ) } } : _ * ) . toDF ( )
+L153 protected def v7507 ( v50 : Dataset [ _ ] , v7508 : Int ) : DataFrame =
+L154 val v55 = v7503 ( v50 , v7509 )
+L179 val v6040 = v7510 ( v55 )
+L180 if ( v6040 > v7508 )
+L181 v55 . repartition ( v7508 )
+L183 v55
+L186 v7511 ( v55 , v7508 )
+L194 protected def v7510 ( v50 : Dataset [ _ ] ) : Int = v50 . rdd . m1533
+L204 private def v7511 ( v55 : DataFrame , v7508 : Int ) : DataFrame =
+L206 val v6040 = v7510 ( v55 )
+L207 if ( v6040 < v7508 )
+L211 v7512 ( v55 , v7508 )
+L213 v55 . coalesce ( v7508 )
+L216 v55 . coalesce ( v7508 )
+L221 protected def v7512 ( v55 : DataFrame , v7508 : Int ) : DataFrame = v55 . repartition ( v7508 )
+L223 protected def v7509 : Array [ ( String , Seq [ DataType ] ) ] =
+L224 val v7513 : Array [ ( Option [ String ] , Seq [ DataType ] ) ] = Array ( ( Some ( v3994 ) , Seq ( DoubleType ) ) , ( Some ( v4413 ) , Seq ( v1049 ) ) , ( get ( v3277 ) , Seq ( DoubleType ) ) , ( v7485 , Seq ( IntegerType , LongType , StringType ) ) , ( get ( v5532 ) , Seq ( BooleanType ) ) , ( get ( v5533 ) , Seq ( DoubleType , v1049 ) ) )
+L232 v7513 . flatMap {
+L233 case ( v1084 : Option [ String ] , v1384 : Seq [ DataType ] ) =>
+L244 protected def v7514 ( v7515 : StructField ) : Array [ Int ] =
+L277 private def v7516 ( v7515 : StructField ) : Option [ Array [ String ] ] =
+L351 private def v7517 ( v7515 : StructField ) : Unit =
+L380 protected def v7518 ( v7508 : Int , v7515 : StructField ) : v7519 =
+L567 private def v7497 ( v50 : Dataset [ _ ] , v7494 : Int , v7520 : Int ) : v4953 =
+L571 val v7521 = v5755 . m2211 ( v50 . sparkSession , v2009 )
+L572 val v7508 = v7522 ( v50 , v7523 , v7521 )
+L579 val v55 = v7507 ( v50 , v7508 )
+L581 val ( v7524 , v7525 ) = v7526 ( v55 )
+L583 val v7527 = v7528 ( v7524 )
+L585 val ( v5024 , v7529 ) = v7530 ( v7527 , v7531 )
+L588 val v7515 = v50 . schema ( v4413 )
+L592 v7517 ( v7515 )
+L593 val v7532 : v7533 = v7534 ( v7508 , v7515 , v7521 )
+L594 val v7535 = v7536 ( v7532 , v50 )
+L600 val ( v7537 , v7538 ) = v7539 ( v7524 , v7535 , v5024 , v7515 , v7531 )
+L611 val v7540 = v7541 ( v7525 , v5024 , v7542 )
+L612 v7543 ( v7540 , v50 . sparkSession , v7508 , v7531 )
+L613 v7544 ( v7527 , v7545 , v7546 , v7538 , v7535 , v5024 , v7529 , v7494 , v7508 , v7521 , v7531 )
+L627 private def v7541 ( v7525 : Option [ DataFrame ] , v5024 : Int , v7542 : Boolean ) : Option [ DataFrame ] =
+L631 v1464 =>
+L632 val v4662 = v1464 . schema . fieldIndex ( v4413 )
+L633 v1464 . mapPartitions ( v200 => v7486 . m2212 ( v200 , v4662 , v5024 ) ) ( Encoders . row ( v1464 . schema ) )
+L639 private def v7543 [ v59 ] ( v7525 : Option [ DataFrame ] , spark : SparkSession , v5757 : Int , v7531 : v7547 )
+L643 ( v3361 : Option [ Broadcast [ Array [ Row ] ] ] => v59 ) : v59 =
+L645 v7525 . map ( v1464 => v7548 . m176 ( v1464 , v5755 . m2213 ( spark ) , v5757 , v150 ) )
+L648 v7549 . m2214 ( v1573 . map ( v7550 => spark . sparkContext . broadcast ( v7550 . m664 . m2215 ) ) , ( v708 : Option [ Broadcast [ Array [ Row ] ] ] ) => v708 . foreach ( _ . destroy ( ) ) , v1573 . foreach ( _ . close ( ) ) )
+L656 private def v7526 ( v55 : DataFrame ) : ( DataFrame , Option [ DataFrame ] ) =
+L657 if ( get ( v5532 ) . m47 && v55 . columns . contains ( v7551 ) )
+L658 val v627 = v55 ( v7551 )
+L659 val v7552 = when ( v627 . isNull , raise_error ( lit ( s2127[letters,space,quote] ) ) . cast ( BooleanType ) ) . otherwise ( v627 )
+L663 ( v55 . filter ( ! v7552 ) , Some ( v7528 ( v55 . filter ( v7552 ) ) ) )
+L665 ( v55 , None )
+L669 private def v7522 ( v50 : Dataset [ _ ] , v7553 : Int , v7521 : Int ) =
+L673 val v7554 = v5755 . m2216 ( v50 . sparkSession , v7521 , v2009 )
+L674 min ( v7554 , v7510 ( v50 ) )
+L684 private def v7530 ( v2170~2 : DataFrame , v7531 : v7547 ) : ( Int , Int ) =
+L687 val v2618 : Row = v2170~2 . first ( )
+L689 val v7555 = v2618 . getAs [ Any ] ( v4413 )
+L690 val v5024 = v7555 match
+L691 case v564 : SparseVector => v564 . m239
+L692 case v565 : DenseVector => v565 . m239
+L698 else if ( v2170~2 . schema ( v7556 ) . m78 == v1049 )
+L699 v2618 . getAs [ DenseVector ] ( v7556 ) . m239
+L703 ( v5024 , v7529 )
+L716 private def v7539 ( v2170~2 : DataFrame , v7557 : v7533 , v5024 : Int , v7515 : StructField , v7531 : v7547 ) : ( Array [ v583 ] , Array [ Long ] ) =
+L726 val v7558 = v7486 . m2217 ( v2170~2 , v4413 , v5024 )
+L727 val v7559 = v7558 . m1231
+L745 val v7560 = v7561 ( v2170~2 , v7559 , v7557 )
+L749 v7562 . m2218 ( v7563 , v4413 , v7559 , v5024 , v7560 , v3779 , v7531 , v2009 )
+L761 ( v7564 , v7558 )
+L781 private def v7544 ( v2170~2 : DataFrame , v7525 : Option [ Broadcast [ Array [ Row ] ] ] , v7546 : Option [ Array [ v583 ] ] , v7538 : Option [ Array [ Long ] ] , v7535 : v7533 , v5024 : Int , v7565 : Int , v7494 : Int , v7508 : Int , v7521 : Int , v7531 : v7547 ) : v4953 =
+L792 val v7566 = v7566~2 . m176 ( v7508 , v2170~2 . sparkSession , v7567 , v150 , v7568 )
+L797 val v2883 = v7569 ( v2170~2 , v7525 , v7546 , v7538 , v7535 , v7516 ( v2170~2 . schema ( v4413 ) ) , v5024 , v7565 , v7494 , v7521 , v7566 )
+L812 v7570 ( v2883 , v2170~2 , v7531 )
+L817 throw v7566 . m2219 ( v7571 . m2220 ) . map {
+L824 v7566 . m2221 ( )
+L829 v7566 . m2222 ( )
+L837 private def v7570 ( v2883 : v7464 , v2170~2 : DataFrame , v7531 : v7547 ) : v7572 =
+L850 v2170~2 . rdd . barrier ( ) . mapPartitions ( v7573 ) . collect ( )
+L852 v2170~2 . mapPartitions ( v7573 ) ( v3839 ) . collect ( )
+L874 private def v7569 ( v2170~2 : DataFrame , v7525 : Option [ Broadcast [ Array [ Row ] ] ] , v7546 : Option [ Array [ v583 ] ] , v7538 : Option [ Array [ Long ] ] , v7535 : v7533 , v3779 : Option [ Array [ String ] ] , v5024 : Int , v7565 : Int , v7494 : Int , v7521 : Int , v7566 : v7566~2 ) : v7464 =
+L895 v7464 ( v7494 , v7574 , v2170~2 . schema , v5024 , v7565 , v7535 , v7575 , v7576 , v7563 , v3779 , v7521 , v7525 , v7546 , v7538 )
+L930 protected def v7534 ( v7508 : Int , v7515 : StructField , v3714 : Int ) : v7533
+L934 protected def v7536 ( v708 : v7533 , v50 : Dataset [ _ ] ) : v7533 = v708
+L943 protected def v7528 ( v55 : DataFrame ) : DataFrame = v55
+L953 private def v7561 ( v2170~2 : DataFrame , v7559 : Long , v7557 : v7533 ) : Array [ Row ] =
+L969 v2170~2 . select ( v2170~2 . col ( v3425 ) ) . sample ( v7577 , v1188 ) . limit ( v3760 ) . collect ( )
+L972 v2170~2 . select ( v2170~2 . col ( v3425 ) ) . limit ( v7578 ) . sample ( v7577 , v1188 ) . collect ( )
+L975 v2170~2 . select ( v2170~2 . col ( v3425 ) ) . limit ( v3760 ) . collect ( )

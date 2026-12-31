@@ -1,0 +1,23 @@
+language PY
+L2 v55 = spark.read.format("csv").option("header", True).option("inferSchema", True).load(s1966[letters])
+L11 v6767(v55)
+L12 import VectorAssembler
+L15 v6958 = v55.columns[slice(1, None, None)]
+L16 v5080 = VectorAssembler(inputCols=v6958, outputCol="n703")
+L18 v6959 = v5080.transform(v55)[(s1967[letters], "n703")]
+L20 v1686 = v6960(k207="n703", k176=s1967[letters]).m2104(INT).m2105(FLOAT).m2106(INT).m2107(-1).m2108(FLOAT).m2109(INT).setMaxDepth(-1).m2110(FLOAT).m2111(FLOAT).m2112(INT).m2113("n963").m2114(True).m2115(INT).m2116(FLOAT)
+L38 v1686 = v1686.fit(v6959)
+L58 v6961 = v1686.m2117().m2118().get()
+L59 v6962 = v6963.m2119(k208=v6961)
+L60 v6964 = v6965(v6962, len(v6958))
+L63 v6966 = u525().m2045(v6964)
+L65 print((s1968[letters,space] + str(v6966.m2120())))
+L66 print((s1969[letters,space] + str(v6966.m2121())))
+L67 v6966 = v6966.m2074("n1873~2").m2035({"n38": "n703"}).m2036({"n63": "n1975", "n1359": "n64"}).m2075(INT)
+L73 import VectorAssembler
+L74 import pandas
+L75 import numpy
+L82 v2447~2 = spark.createDataFrame(v6967)
+L83 v2447~2 = v2447~2.union(v2447~2).repartition(INT)
+L84 v2447~2 = VectorAssembler().setInputCols(v3031).setOutputCol("n703").transform(v2447~2).drop(*v3031).cache()
+L93 v6767(v6966.transform(v2447~2))

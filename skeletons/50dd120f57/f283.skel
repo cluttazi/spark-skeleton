@@ -1,0 +1,17 @@
+language scala
+L6 import org.apache.spark.ml.linalg.{DenseVector,SparseVector}
+L7 import org.apache.spark.sql.Dataset
+L8 import org.apache.spark.sql.catalyst.analysis.{OTHER,OTHER}
+L9 import org.apache.spark.sql.internal.OTHER
+L10 import org.apache.spark.sql.types.StructType
+L17 implicit class v3632 ( val v55 : Dataset [ _ ] ) extends v3633
+L25 v3634 ( v175 , v55 )
+L34 v55 . select ( v61 ) . collect . map ( _ . getAs [ v59 ] ( 0 ) )
+L40 def v3635 : String => Seq [ SparseVector ] = v3636 [ SparseVector ]
+L45 def v3637 : String => Seq [ DenseVector ] = v3636 [ DenseVector ]
+L74 def v3634 ( v175 : String , v47 : StructType ) : String =
+L75 v3634 ( v175 ) ( v47 . fieldNames . m59 )
+L78 def v3638 ( v55 : Dataset [ _ ] ) : ( String , String ) => Boolean =
+L79 if ( v55 . sparkSession . conf . get ( "spark.sql.caseSensitive" , "false" ) . m916 )
+L86 def v3634 ( v175 : String , v55 : Dataset [ _ ] ) : String =
+L87 v3634 ( v175 , v55 . columns . m59 , v3638 ( v55 ) )

@@ -1,0 +1,17 @@
+language scala
+L11 import org.apache.spark.ml.Transformer
+L12 import org.apache.spark.ml.linalg.OTHER.OTHER
+L13 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L14 import org.apache.spark.ml.param.{DoubleParam,ParamMap,ParamValidators}
+L15 import org.apache.spark.ml.stat.Summarizer
+L16 import org.apache.spark.sql.star
+L17 import org.apache.spark.sql.functions.star
+L18 import org.apache.spark.sql.types.star
+L43 override def v154 ( v3818 : Dataset [ _ ] ) : DataFrame = v155 ( { import v3818 . sparkSession . implicits . _ this . m809 ( v3818 . schema ) val v55 = v3818 . toDF val v3101 = v138 . m58 ( "n106" , v55 ) val v3815 = v138 . m58 ( "n1301" , v55 ) val v3277 = v138 . m58 ( "n702" , v55 ) val v3751 = v138 . m58 ( "n1298" , v55 ) val v3752 = v55 . withColumn ( v3101 , monotonically_increasing_id ( ) ) . withColumn ( v3751 , this . m40 ( v3753 ) . map ( v1084 ) . m74 ( lit ( v3754 ) ) ) val v3819 = v3781 ( v3752 ) . cache ( ) val v3820 = v3801 ( v3819 , v3101 , v3815 , v3277 , v3751 ) . repartition ( ) val v3210 = v2210 . transform ( v3820 ) val v3744 = v138 . m58 ( "n472" , v3210 ) val v3821 = v3210 . withColumn ( v3744 , this . m1336 ( v3210 . schema , v3751 ) ) . groupBy ( col ( v3101 ) , col ( v3815 ) ) . agg ( Summarizer . mean ( col ( v3744 ) ) . alias ( v3744 ) , mean ( v3277 ) . alias ( v3277 ) ) val v1943 = v3821 . groupByKey ( v1 => v1 . getAs [ Long ] ( v3101 ) ) . mapGroups { case ( v513 : Long , v200 : v201 [ Row ] ) => val ( v628 , v163 , v2039 ) = v200 . map { v1 => val v162 = v1 . getAs [ Vector ] ( v3815 ) . m1322 val v379 = v1 . getAs [ Vector ] ( v3744 ) . m1322 val v3812 = v1 . getAs [ Double ] ( v3277 ) ( v162 , v379 , v3812 ) } . m71 . m1337 val v3822 = v3823 ( v628 : _ * ) val v3824 = v3823 ( v163 : _ * ) val v3825 = v3688 ( v2039 : _ * ) val v3826 = v3824 ( : : , * ) . m1338 . map { new v3827 ( ) . fit ( v3822 , _ , v3825 , v3276 = true ) } val v3828 = v3826 . map ( v774 => Vectors . dense ( v774 . m1339 , v774 . m1267 . m238 : _ * ) ) val v3178 = v3688 ( v3826 . map ( _ . m1340 ) : _ * ) ( v513 , v3828 , v3178 . m1323 ) } . toDF ( v3101 , this . m261 , this . m1341 ) v3819 . join ( v1943 , Seq ( v3101 ) , "inner" ) . drop ( v3101 ) } , v3818 . columns . m69 )
+L96 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L98 protected def v3801 ( v55 : DataFrame , v3101 : String , v3815 : String , v3277 : String , v3753 : String ) : DataFrame
+L104 override def v159 ( v47 : StructType ) : StructType =
+L105 this . m809 ( v47 )
+L106 v47 . add ( v146 , ArrayType ( v1049 ) ) . add ( v3829 , v1049 )
+L115 protected def v3799 ( v3830 : DataType ) : DataType =
+L116 ArrayType ( StructType ( Seq ( StructField ( v3808 , v3830 ) , StructField ( v3816 , v1049 ) , StructField ( v3817 , DoubleType ) ) ) )

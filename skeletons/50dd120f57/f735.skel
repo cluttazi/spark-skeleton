@@ -1,0 +1,13 @@
+language scala
+L14 import org.apache.spark.ml.linalg.Vectors
+L39 val v3361 = ( 0 v859 INT ) . map {
+L41 ( if ( v48 > FLOAT ) FLOAT else FLOAT , Vectors . dense ( v48 ) )
+L42 . toDF ( "n64" , "n703" )
+L43 val v1686 = new v7049 ( ) . m2106 ( INT ) . m2107 ( 1 ) . m2327 ( 1 ) . fit ( v3361 . repartition ( 1 ) )
+L45 val v7812 = Seq ( ( FLOAT , Vectors . dense ( FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT ) ) ) . toDF ( "n64" , "n703" )
+L46 val v6506 = v1686 . transform ( v7812 ) . orderBy ( "n64" ) . select ( "n1359" ) . as [ Double ] . collect ( )
+L47 assert ( v6506 . m69 == INT )
+L48 assert ( v6506 ( 1 ) > v6506 ( 0 ) + FLOAT , s2146[letters,space] )
+L54 val v1464 = Seq ( ( FLOAT , Vectors . dense ( FLOAT ) ) , ( FLOAT , Vectors . dense ( FLOAT ) ) ) . toDF ( "n64" , "n703" )
+L71 new v7049 ( ) . fit ( v1464 )
+L80 new v7049 ( ) . fit ( v1464 )

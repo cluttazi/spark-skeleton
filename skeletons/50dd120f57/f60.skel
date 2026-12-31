@@ -1,0 +1,20 @@
+language scala
+L15 import org.apache.spark.ml.param.{Param,ParamMap}
+L16 import org.apache.spark.ml.util.star
+L17 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L18 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L19 import org.apache.spark.sql.types.StructType
+L20 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L21 import org.apache.spark.util.SerializableConfiguration
+L29 class v1459 ( override val v125 : String ) extends Transformer with v1416 with v1417 with v131 with v128 with v130 with v129 with v134 with v1418
+L123 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L124 val v1460 = new SerializableConfiguration ( v50 . sparkSession . sparkContext . m470 )
+L126 v50 . toDF ( ) . map {
+L147 val v722 = v1461 . m40 ( v39 . m320 , v1460 . m125 )
+L149 v1462 ( v722 . create ( v39 ) )
+L150 v1463 . m472 ( new v1443 ( v1464 ) , v1465 , v1460 . m125 )
+L153 Row . fromSeq ( v1 . m71 ++ Seq ( v1334 ) )
+L155 ( ExpressionEncoder ( v50 . schema . add ( v151 , v1466 . m132 ) ) )
+L158 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L160 override def v159 ( v47 : StructType ) : StructType =
+L161 v47 . add ( v151 , v1466 . m132 )

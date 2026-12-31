@@ -1,0 +1,45 @@
+language scala
+L6 import org.apache.spark.sql.DataFrame
+L7 import org.apache.spark.sql.functions.lit
+L14 private def v162 : DataFrame =
+L15 val v213 = spark
+L17 Seq ( "n311" , "n312" ) . toDF ( "n182" )
+L25 val v1464 = v162
+L28 v1972 . m520 ( v27 , v1464 )
+L29 val v1582 = v188 . m89 ( spark , v723 )
+L30 assert ( v1582 . m736 == 1 && v1582 . m737 == 1 && v1573 . m722 . get ( ) == 1 )
+L31 v188 . m91 ( spark , v723 , v1582 . m738 . m40 , v228 = true )
+L36 val v1973 = Seq . fill ( INT ) ( v1968 . m728 ( new v1848 [ v696 [ Long ] ] { override def v638 ( ) : v696 [ Long ] = v696 { val v392 : String => Unit = v1919 => { if ( v1919 == ( if ( v407 ) "n645" else "n42" ) ) { v1974 . m779 ( ) assert ( v1975 . await ( INT , v1439 . m461 ) , s547[letters,space] ) } } val v379 = if ( v407 ) v222 . m780 ( v27 , spark , v392 ) else v222 . m735 ( v27 , v1464 , v392 ) v379 . count ( ) } } ) )
+L52 val v670 = v1973 . map ( _ . get ( INT , v1439 . m461 ) )
+L53 assert ( v670 . count ( _ . m781 ) == 1 , v670 . m172 )
+L54 assert ( v670 . filter ( _ . m781 ) . map ( _ . m40 ) == Seq ( INT ) )
+L55 val v253 = v670 . find ( _ . m782 ) . m40 . m759 . m40
+L57 assert ( v253 . m228 [ v179 ] && v253 . m127 . contains ( v502 ) )
+L58 val v256 = v188 . m89 ( spark , v723 )
+L59 assert ( v256 . m163 == "n40" && v256 . m738 . isEmpty && v256 . m739 )
+L63 v1973 . foreach ( _ . m734 ( true ) )
+L81 v222 . m735 ( v27 , v162 , v392 => { if ( v392 == v1919 && ! v732 ) { v732 = true val v389 = v359 . m182 ( spark , v723 ) v1691 = v389 . m197 val v1882 = v359 . m757 ( v723 , "n156" ) v1976 match { case "n646" => spark . sql ( sql`DELETE FROM TEMPLATE` ) case s548[letters] => val v698 = v359 . m749 ( v723 , "n156" ) spark . read . format ( "delta" ) . load ( v698 ) . withColumn ( v389 . m188 , lit ( Long . m783 ) ) . write . format ( "delta" ) . mode ( "append" ) . save ( v698 ) case "n123" => spark . sql ( sql`ALTER TABLE TEMPLATE SET TBLPROPERTIES ( "n26~2.n310" = "n644" )` ) } } } )
+L105 assert ( v1691 . m47 && v359 . m182 ( spark , v723 ) . m197 == v1691 )
+L108 val v389 = v359 . m182 ( spark , v723 )
+L109 spark . sql ( sql`DELETE FROM $ { n608 . n609 ( n647 ,` sql`) }` + sql`WHERE `TEMPLATE` = TEMPLATE` )
+L112 val v1582 = v188 . m89 ( spark , v723 )
+L113 assert ( v1582 . m736 == ( if ( v1976 == s548[letters] ) 1 else 0 ) )
+L114 assert ( v188 . m88 ( spark , v723 ) . count ( ) == v1582 . m736 )
+L116 v188 . m91 ( spark , v723 , v1691 . m40 , v228 = true )
+L117 assert ( v27 . m248 ( spark ) . count ( ) == INT )
+L118 val v256 = v188 . m89 ( spark , v723 )
+L119 assert ( v256 . m163 == "n40" && v256 . m738 . isEmpty && v256 . m739 )
+L130 v359 . m169 ( spark , s549[letters] )
+L134 val v1977 = spark . newSession ( )
+L135 v1977 . conf . unset ( "spark.sql.catalog.spark_catalog" )
+L138 v359 . m169 ( v1977 , v263~2 . m40 ( v723 ) . m320 . m172 )
+L153 val v253 = v1803 [ org . apache . spark . SparkException ]
+L154 v27 . m189 ( Seq ( v1699 ) . toDF ( "n132" ) )
+L156 val v1837 = v201 . m723 [ v1838 ] ( v253 ) ( _ . m724 ) . m725 ( _ != null ) . m115
+L157 assert ( v1837 . exists ( v1913 => v1913 . m228 [ v179 ] && Option ( v1913 . m127 ) . exists ( _ . contains ( v502 ) ) ) )
+L159 assert ( v1837 . forall ( v1913 => ! Option ( v1913 . m127 ) . exists ( _ . contains ( s478[letters] ) ) ) )
+L161 v27 . m189 ( Seq ( s481[letters,space] , "null" , s550[letters,quote] , s551[digits,letters,quote] ) . toDF ( "n132" ) )
+L163 v27 . m756 ( "n182" ) . m189 ( v1978 . map ( _ . m4 ) . toDF ( "n132" ) )
+L169 val v1464 = spark . readStream . format ( "rate" ) . load ( ) . selectExpr ( sql`cast ( n49 AS STRING ) AS n182` )
+L170 val v253 = v1803 [ v179 ] ( v262 ( v723 , v1573 ) . transform ( v1464 ) )
+L171 assert ( v253 . m127 . contains ( s552[letters,space] ) )

@@ -1,0 +1,19 @@
+language scala
+L8 import org.apache.spark.SparkException
+L9 import org.apache.spark.TaskContext
+L10 import org.apache.spark.ml.linalg.{OTHER,Vectors}
+L11 import org.apache.spark.sql.types.{DoubleType,StructField,StructType}
+L12 import org.apache.spark.sql.{DataFrame,Row}
+L25 override def v7607 ( v7494 : Int , v5249 : Int , v7608 : v7608~2 , v47 : StructType , v2009 : v3693 , v7535 : v7533 ) : Unit =
+L31 val v1843 = TaskContext . get ( )
+L32 if ( v1843 != null && v1843 . attemptNumber ( ) == 0 )
+L44 private def v7807 : DataFrame =
+L45 val v47 = StructType ( Seq ( StructField ( v3569 , DoubleType ) , StructField ( v3278 , v555 . m241 ) ) )
+L48 val v200 = ( 0 v859 INT ) . map ( v569 => Row ( if ( v569 % INT == 0 ) FLOAT else FLOAT , Vectors . dense ( ( v569 % INT ) . m744 , ( v569 % INT ) . m744 ) ) )
+L50 spark . createDataFrame ( spark . sparkContext . parallelize ( v200 , INT ) , v47 )
+L71 val v7808 = v1803 [ SparkException ]
+L72 v3348 . fit ( v7807 )
+L74 val v1946 = v7809 ( v7808 )
+L77 assert ( v1946 . contains ( "n2196" ) , s2141[letters,space,backslash] )
+L81 assert ( v7808 . m127 . contains ( s2142[letters,space] ) , s2143[letters,space,backslash] )
+L83 assert ( v7808 . m127 . contains ( s2144[letters,space] ) , s2145[letters,space,backslash] )

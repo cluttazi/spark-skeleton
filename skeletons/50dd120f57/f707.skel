@@ -1,0 +1,20 @@
+language scala
+L10 import org.apache.spark.ml.linalg.Vector
+L11 import org.apache.spark.ml.param.star
+L12 import org.apache.spark.ml.regression.RegressionModel
+L13 import org.apache.spark.ml.util.star
+L14 import org.apache.spark.ml.{OTHER,OTHER,OTHER}
+L15 import org.apache.spark.sql.star
+L16 import org.apache.spark.sql.functions.{col,udf}
+L17 import org.apache.spark.sql.types.StructField
+L39 class v7049 ( override val v125 : String ) extends v5142 [ Vector , v7049 , v7618 ] with v7478 [ v7618 ] with v134
+L60 def v7534 ( v7508 : Int , v7515 : StructField , v3714 : Int ) : v7533 =
+L95 class v7618 ( override val v125 : String ) extends RegressionModel [ Vector , v7618 ] with v7479 with v7582 with v7583 with v129 with v134
+L113 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L114 v155 [ DataFrame ] ( { v7585 ( ) var v7588 = super . transform ( v50 ) if ( v7597 . m117 ) { val v7598 = udf ( v7599 _ ) v7588 = v7588 . withColumn ( v7597 , v7598 ( col ( v4413 ) ) ) } if ( v7600 . m117 ) { val v7601 = udf ( v7602 _ ) v7588 = v7588 . withColumn ( v7600 , v7601 ( col ( v4413 ) ) ) } v7588 . toDF } , v50 . columns . m69 )
+L129 override def v5487 ( v2053 : Vector ) : Double =
+L139 val v213 = SparkSession . builder ( ) . getOrCreate ( )
+L140 val v7605 = v213 . read . text ( v288 )
+L141 val v270 = v7605 . collect ( ) . map {
+L142 val v7572~2 = new v7572 ( v270 )
+L143 new v7618 ( v125 ) . m2226 ( v7572~2 )

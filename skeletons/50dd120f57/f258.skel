@@ -1,0 +1,67 @@
+language scala
+L14 import org.apache.spark.OTHER.{OTHER,OTHER}
+L15 import org.apache.spark.ml.classification.ProbabilisticClassifier
+L16 import org.apache.spark.ml.feature.VectorAssembler
+L17 import org.apache.spark.ml.param.OTHER.{OTHER,OTHER,OTHER,OTHER}
+L18 import org.apache.spark.ml.param.{DoubleArrayParam,ParamMap}
+L19 import org.apache.spark.ml.regression.{GeneralizedLinearRegression,Regressor}
+L20 import org.apache.spark.ml.util.Identifiable
+L21 import org.apache.spark.ml.star
+L22 import org.apache.spark.sql.functions.col
+L23 import org.apache.spark.sql.types.star
+L24 import org.apache.spark.sql.{DataFrame,Dataset}
+L63 class v3320 ( override val v125 : String ) extends Estimator [ v3321 ] with v129 with v3322 with v3323 with v134 with v770
+L76 override def v777 ( v50 : Dataset [ _ ] ) : v3321 =
+L80 v778 ( { v231 ( v3324 > 0 , s1305[digits,letters,space] ) val v200 = v3325 . m1218 ( this , v50 ) this . m1236 ( new v3321 ( v125 ) ) . m1237 ( v200 . m354 ) . m1238 ( v3326 . m69 ) . m1239 ( v3326 ) } , v50 . columns . m69 )
+L89 v3327 ( v50 )
+L93 private def v3327 ( v50 : Dataset [ _ ] ) : v3321 =
+L94 v778 ( { v231 ( v3324 > 0 , s1305[digits,letters,space] ) v3328 ( v50 , v3271 , v3329 ) v3328 ( v50 , v3272 , v3330 ) if ( get ( v3277 ) . m47 ) { v3329 match { case v3331 : v3332 => v3331 . set ( v3331 . m1240 , v3333 ) case _ => throw new v1856 ( s1306[letters,space,newline,long] . m746 ) } v3330 match { case v3331 : v3332 => v3331 . set ( v3331 . m1240 , v3333 ) case _ => throw new v1856 ( s1307[letters,space,newline,long] . m746 ) } } v2009 . info ( s1308[letters,space] ) val v3241 = v3334 val v3335 = ( 1 v2022 v3324 ) . m238 . map { v173 => v3254 [ Option [ Double ] ] { v2009 . info ( s1309[letters,space] ) val v3336 = if ( v3324 == 1 ) v50 else v50 . sample ( withReplacement = true , fraction = 1 ) val v3337 : Option [ Double ] = try { val v3338 = new v3339 val v3340 = v3338 . m1241 { v3341 ( v3336 ) } v2009 . info ( s1310[letters,space,edge] + s1311[letters,space] ) Some ( v3340 ) } catch { case v3342 : v1838 => v2009 . m1242 ( s1312[letters,space,edge] + s1313[letters,space] ) None } v3337 } ( v3241 ) } val v3343 = v3344 ( v3335 ) . m354 if ( v3343 . isEmpty ) { throw new v1856 ( s1314[letters,space] ) } val v3345 = this . m1236 ( new v3321 ( v125 ) ) . m1243 ( v3343 . m238 ) v3345 } , v50 . columns . m69 )
+L158 private [ v3273 ] def v3346 ( v50 : Dataset [ _ ] ) : Unit =
+L159 v3328 ( v50 , v3272 , v3330 )
+L163 private def v3341 ( v50 : Dataset [ _ ] ) : Double =
+L165 def v2210 ( v1686 : Estimator [ _ < : Model [ _ ] ] , v3347 : String ) =
+L167 case v3348 : ProbabilisticClassifier [ _ , _ , _ ] => ( new v3349 ( ) . m501 ( v1686 ) . setLabelCol ( v3347 ) , v3348 . m1244 )
+L173 case v3350 : Regressor [ _ , _ , _ ] => ( new v3351 ( ) . m501 ( v1686 ) . setLabelCol ( v3347 ) , v3350 . m1211 )
+L182 def v3352 ( v1686 : Estimator [ _ < : Model [ _ ] ] ) : Array [ String ] =
+L201 val ( v3353 , v3354 ) = v2210 ( v3329 . copy ( v3329 . extractParamMap ( ) ) , v3271 )
+L207 val ( v3355 , v3356 ) = v2210 ( v3330 . copy ( v3330 . extractParamMap ( ) ) , v3272 )
+L213 val v3357 = v138 . m58 ( v3159 . m1245 , v50 )
+L214 val v3358 = v138 . m58 ( v3159 . m1246 , v50 )
+L215 val v3359 = v138 . m58 ( "n1263" , v50 )
+L217 def v3360 ( v3361 : Dataset [ _ ] , v2109 : Dataset [ _ ] ) : DataFrame =
+L218 val v3362 = v3353 . setInputCols ( v3361 . columns . m53 ( Array ( v3271 , v3272 ) . m425 ) )
+L223 val v3363 = v3355 . setInputCols ( v3361 . columns . m53 ( Array ( v3272 , v3271 ) . m425 ) )
+L228 val v3364 = new v3365 ( ) . m1247 ( v3271 ) . m1248 ( v3354 ) . setOutputCol ( v3357 )
+L234 val v3366 = new v3365 ( ) . m1247 ( v3272 ) . m1248 ( v3356 ) . setOutputCol ( v3358 )
+L242 val v3367 = new VectorAssembler ( ) . setInputCols ( Array ( v3357 ) ) . setOutputCol ( v3359 ) . setHandleInvalid ( "n1264" )
+L248 val v3368 = new Pipeline ( ) . setStages ( Array ( v3362 , v3364 , v3369 ) ) . fit ( v3361 )
+L252 val v3370 = new Pipeline ( ) . setStages ( Array ( v3363 , v3366 , v3371 ) ) . fit ( v3361 )
+L256 val v1381 = v3368 . transform ( v2109 ) . cache
+L257 val v3372 = v3370 . transform ( v1381 ) . cache
+L258 val v1078 = v3367 . transform ( v3372 )
+L259 v1078
+L270 val v3235 = v50 . toDF ( ) . randomSplit ( v3373 )
+L271 val ( v3361 , v2109 ) = ( v3235 ( 0 ) . cache , v3235 ( 1 ) . cache )
+L272 val v3374 = v3360 ( v3361 , v2109 ) . select ( v3358 , v3359 )
+L273 val v3375 = v3360 ( v2109 , v3361 ) . select ( v3358 , v3359 )
+L276 val v3350 = new GeneralizedLinearRegression ( ) . setLabelCol ( v3358 ) . setFeaturesCol ( v3359 ) . setFamily ( "n1265" ) . setLink ( "n1266" ) . setFitIntercept ( true )
+L283 val v3376 = Array ( v3374 , v3375 ) . map ( v3350 . m1218 ) . map ( _ . coefficients ( 0 ) )
+L284 val v3337 = v3376 . m1231 / v3376 . m69
+L285 Seq ( v3361 , v2109 ) . foreach ( _ . unpersist )
+L289 override def v156 ( v157 : ParamMap ) : Estimator [ v3321 ] =
+L294 override def v159 ( v47 : StructType ) : StructType =
+L295 v3320 . m1249 ( v47 )
+L298 protected def v3328 ( v50 : Dataset [ _ ] , v61 : String , v1686 : Estimator [ _ ] ) : Unit =
+L299 val v1384 = v50 . schema ( v61 ) . m78
+L301 v1384 match
+L302 case IntegerType =>
+L307 val v3377 = v50 . filter ( ! col ( v61 ) . isin ( 0 , 1 ) ) . count ( ) > 0
+L308 if ( v3377 )
+L313 case BooleanType =>
+L317 case DoubleType | LongType =>
+L330 def v3378 ( v47 : StructType ) : StructType =
+L331 StructType ( v47 . m72 )
+L336 class v3321 ( val v125 : String ) extends Model [ v3321 ] with v3322 with v3379 with v129 with v770 with v134
+L384 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L385 v155 [ DataFrame ] ( { v50 . toDF ( ) } , v50 . columns . m69 )
+L391 override def v159 ( v47 : StructType ) : StructType = StructType ( v47 . m72 )

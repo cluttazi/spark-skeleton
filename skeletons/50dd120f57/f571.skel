@@ -1,0 +1,7 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L13 lazy val v55 = Seq ( ( 0 , "n1599" , "n1600" ) , ( 1 , "n1601" , "n1602" ) , ( INT , "n1603" , "n1604" ) , ( INT , "n1599" , "n1600" ) , ( INT , "n1601" , "n1602" ) , ( INT , "n1603" , "n1604" ) , ( INT , "n1599" , "n1600" ) , ( INT , "n1601" , "n1602" ) , ( INT , "n1603" , "n1604" ) , ( INT , "n1599" , "n1600" ) , ( INT , "n1601" , "n1602" ) , ( INT , "n1603" , "n1604" ) ) . toDF ( "n582" , "n1558" , "n1606" )
+L28 val v3372 = new v4689 ( ) . transform ( v55 )
+L29 assert ( v3372 . collect ( ) === v55 . collect ( ) )
+L32 override def v2069 ( ) : Seq [ v2070 [ v4689 ] ] = Seq ( new v2070 ( new v4689 ( ) , v55 ) )
+L34 override def v1649 : MLReadable [ _ ] = v4689

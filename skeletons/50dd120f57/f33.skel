@@ -1,0 +1,21 @@
+language scala
+L8 import org.apache.spark.sql.Row
+L9 import org.apache.spark.sql.types.star
+L99 private [ v87 ] def v798 : DataType =
+L101 case "n85" => StringType
+L102 case "n141" => DoubleType
+L103 case "n142" => StringType
+L104 case "n143" => StringType
+L106 ArrayType ( v799 . m40 . map ( _ . m340 ) . reduce ( v767 . m341 ) )
+L108 new StructType ( v800 . m40 . mapValues ( _ . m340 ) . map ( { case ( v764 , v776 ) => StructField ( v764 , v776 ) } ) . m238 )
+L110 case "n144" => StringType
+L114 private [ v87 ] def v801 ( v776 : DataType ) : Any =
+L116 case ( "n85" , StringType ) => v802 . m40
+L117 case ( "n142" , StringType ) => v803 . m116 ( v270 ) . m40
+L118 case ( "n143" , StringType ) => v804 . m116 ( v270 ) . m40
+L119 case ( "n144" , StringType ) => v805 . m116 ( v270 ) . m40
+L120 case ( "n141" , StringType ) => v270 . m40
+L121 case ( "n141" , DoubleType ) => v806 . m40
+L122 case ( "n47" , ArrayType ( v807 , _ ) ) => v799 . m40 . map ( _ . m343 ( v807 ) )
+L123 case ( "n145" , StructType ( v371 ) ) =>
+L125 Row . fromSeq ( v371 . map ( v790 => v808 . get ( v790 . m41 ) . map ( _ . m343 ( v790 . m78 ) ) ) )

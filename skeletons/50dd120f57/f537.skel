@@ -1,0 +1,22 @@
+language scala
+L8 import org.apache.spark.sql.DataFrame
+L9 import org.apache.spark.sql.functions.{col,length}
+L10 import org.apache.spark.sql.streaming.{DataStreamReader,StreamingQuery,Trigger}
+L11 import org.apache.spark.sql.types.BinaryType
+L20 def v6028 : DataStreamReader =
+L21 spark . readStream . m1905 . m1640 ( v1572 , v4221 , v6029 ) . option ( "n44" , v3100 )
+L28 def v6030 ( v55 : DataFrame , v5261 : Boolean = true ) : StreamingQuery =
+L29 val v54 = v55 . writeStream . m1905 . option ( "n44" , v3100 ) . queryName ( "n1552" ) . option ( "checkpointLocation" , new v1880 ( v5659 . m1906 , s1695[letters] ) . m172 )
+L36 v54 . trigger ( Trigger . Continuous ( "INT seconds" ) ) . start ( )
+L38 v54 . start ( )
+L43 val v1573 = v6030 ( v6028 . load ( ) . withColumn ( "n1552" , col ( "n106.n1402" ) ) . m1143 ( "n1552" ) )
+L48 v1462 ( v1573 )
+L56 val v1573 = v6030 ( v6028 . load ( ) . m1142 ( v3100 , BinaryType ) . withColumn ( "n891" , length ( col ( "n188" ) ) ) . m1143 ( "n891" ) )
+L62 v1462 ( v1573 )
+L71 val v1573 = v6030 ( v6028 . m1640 ( s1696[digits] , INT , v6029 ) . option ( "n1697.n419" , v25 = true ) . option ( "n1697.n1698" , "" ) . option ( "n1697.n1699" , "" ) . option ( "n1697.n1700" , "" ) . load ( ) . withColumn ( "n1552" , col ( "n106.n1402" ) ) . m1143 ( "n1552" ) )
+L81 v1462 ( v1573 )
+L87 val v1573 = v6030 ( v6028 . load ( ) . withColumn ( "n1552" , col ( "n106.n1402" ) ) . m1143 ( "n1552" ) )
+L92 v1462 ( v1573 )
+L105 val v1573 = v6030 ( v6028 . option ( "numPartitions" , 1 ) . load ( ) . withColumn ( "n1552" , col ( "n106.n1402" ) ) . m1143 ( "n1552" ) , v5261 = false )
+L111 v1462 ( v1573 )
+L113 v2665 ( v1573 . m278 )

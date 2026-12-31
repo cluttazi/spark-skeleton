@@ -1,0 +1,23 @@
+language PY
+L4 import DataFrame
+L17 def u228():
+L18   if COND:
+L19     import SparkSession
+L21     sc = SparkSession.builder.getOrCreate().sparkContext
+L22     v2893 = sc.getConf().get("spark.cluster.type")
+L23     if (v2893 == "n267"):
+L57 def u229(v2896, v2895):
+L58   try:
+L59     if COND:
+L63     else:
+L63       if COND:
+L68       else:
+L68         if COND:
+L69           import SparkSession
+L70           import m1042
+L72           spark = SparkSession.builder.getOrCreate()
+L73           v2894 = m1042(spark)
+L74           return v2894.m1043.get(k71=v2895, key=v2896)
+L95 def u230(v1464):
+L96   if COND:
+L99     if isinstance(v1464, DataFrame):

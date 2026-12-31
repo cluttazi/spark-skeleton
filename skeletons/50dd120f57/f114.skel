@@ -1,0 +1,14 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L7 import org.apache.spark.sql.types.{StringType,StructType}
+L29 val v1464 = spark . createDataFrame ( Seq ( Row ( "n361" ) , Row ( Option . empty [ String ] . m75 ) ) . m704 , new StructType ( ) . add ( "n182" , StringType ) )
+L31 val v12 = v27 . transform ( v1464 )
+L32 assert ( v12 . schema == v27 . transformSchema ( v1464 . schema ) )
+L33 val v200 = v12 . collect ( )
+L34 val v1633 = v200 . find ( _ . getAs [ String ] ( "n182" ) == "n361" ) . m40
+L35 if ( v1614 == "n415" ) assert ( v1633 . getAs [ Seq [ String ] ] ( "n287" ) == Seq ( "n443" , "n445" ) )
+L36 else assert ( v1633 . getAs [ String ] ( "n287" ) == "n445" )
+L37 assert ( v1633 . getAs [ Row ] ( "n96" ) == null )
+L38 val v516~2 = v200 . find ( _ . getAs [ String ] ( "n182" ) == null ) . m40
+L39 assert ( v516~2 . isNullAt ( v516~2 . fieldIndex ( "n287" ) ) )
+L40 assert ( v516~2 . getAs [ Row ] ( "n96" ) . getString ( 0 ) . contains ( "n19" ) )

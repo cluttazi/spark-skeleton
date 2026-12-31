@@ -1,0 +1,47 @@
+language scala
+L16 import org.apache.spark.internal.OTHER
+L17 import org.apache.spark.sql.catalyst.InternalRow
+L18 import org.apache.spark.sql.connector.catalog.{SupportsRead,Table,TableCapability}
+L19 import org.apache.spark.sql.connector.read.star
+L20 import org.apache.spark.sql.connector.read.streaming.star
+L21 import org.apache.spark.sql.execution.streaming.OTHER
+L22 import org.apache.spark.sql.internal.connector.OTHER
+L23 import org.apache.spark.sql.sources.DataSourceRegister
+L24 import org.apache.spark.sql.types.star
+L25 import org.apache.spark.sql.util.CaseInsensitiveStringMap
+L26 import org.apache.spark.unsafe.types.UTF8String
+L27 import org.apache.spark.{SparkContext,TaskContext}
+L54 class v5254 ( v56 : CaseInsensitiveStringMap ) extends Table with SupportsRead with v3466~2
+L61 override def v47 ( ) : StructType = v4231 . m132~2
+L63 override def v5240 ( ) : v5241 . Set [ TableCapability ] =
+L64 Set ( TableCapability . m1654 , TableCapability . m1655 ) . m704
+L67 override def v5255 ( v56 : CaseInsensitiveStringMap ) : ScanBuilder = ( ) => new v5256
+L68 override def v452 ( ) : StructType = v4231 . m132~2
+L80 class v5257 extends v5244 with DataSourceRegister
+L82 override def v5245 ( v56 : CaseInsensitiveStringMap ) : Table =
+L83 new v5254 ( v56 : CaseInsensitiveStringMap )
+L121 val v5258 : StructType = new StructType ( ) . add ( "n1401" , StringType ) . add ( "n1402" , StringType ) . add ( "n1403" , IntegerType )
+L126 val v47~2 : StructType =
+L127 new StructType ( ) . add ( "n106" , v5258 ) . add ( "n1333" , v303 . m124 )
+L137 val v4221 : Int = v2477 . m948 ( new v5259 ( 0 ) ) ( _ . m1656 ) . m40
+L182 val v3708 = SparkContext . m1657 . m40 . m1619 . m1620
+L183 v3708 . m1313 . m1314 . m351 . flatMap ( { case ( v3710 , _ ) => if ( v3710 . m1315 == "n1294" ) Some ( v3711 ( v3710 . m1316 ) ) else None } ) . head
+L204 private [ v2731 ] class v5260 ( v5261 : Boolean , v56 : CaseInsensitiveStringMap ) extends v5262 with v3466~2
+L209 val v1572 : String = v56 . get ( v4231 . m1316~2 , "n1404" )
+L211 val v39 : String = v56 . get ( v4231 . m491~2 )
+L212 val v19 : String = v56 . get ( v4231 . m41~2 )
+L294 override def v5263 ( v5264 : InputPartition ) : v5265 [ InternalRow ] =
+L305 private [ v2731 ] class v5266 ( v56 : CaseInsensitiveStringMap ) extends v5260 ( v5261 = true , v56 = v56 ) with v5267
+L348 assert ( v5235 . m1658 . m40 ( v19 ) . isEmpty , s1467[digits,letters,space] )
+L377 v5235 . m1659 . m40 ( v19 ) . foreach {
+L411 v5235 . m1660 . m40 ( v19 ) . foreach {
+L549 v5268 . get ( v513 ) . m116 {
+L661 def v5269 ( v5270 : v5271 , v5272 : v5273 , v5261 : Boolean ) : Option [ InternalRow ] =
+L665 if ( TaskContext . get ( ) . attemptNumber ( ) == 0 )
+L672 InternalRow ( InternalRow ( UTF8String . m800 ( v5274 ) , UTF8String . m800 ( v492 . m277 ) , v5272 ) , v696 ( v5275 ( v492 . m1661 ) ) . m216 . m75 )
+L714 private [ v2731 ] class v5276 ( v5261 : Boolean , v19 : String , v385 : v5277 , val v5278 : Long , val v5279 : Option [ Long ] , val v5272 : Int ) extends v5265 [ InternalRow ] with v3466~2
+L727 private var v5280 : InternalRow = _
+L731 val v5281 = v1573 . m1662 ( v5282 , v5272 , v5261 )
+L732 v5281 . map {
+L734 v5280 = v95
+L743 def v819 : InternalRow = v5280

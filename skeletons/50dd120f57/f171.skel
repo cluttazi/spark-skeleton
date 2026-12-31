@@ -1,0 +1,6 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.Row
+L10 import org.apache.spark.sql.types.{StringType,StructType}
+L15 override def v1649 : MLReadable [ _ ] = v1642
+L17 override def v2069 ( ) : Seq [ v2070 [ v1642 ] ] = Seq ( new v2070 ( new v1642 ( s924[letters] ) . m500 ( s437[digits,letters] ) . m501 ( s166[letters] ) . m530 ( s234[letters] ) . setInputCol ( "n38" ) . m503 ( v1827 . m718 ) . setOutputCol ( "n436" ) . m66 ( "n96" ) , spark . createDataFrame ( Seq ( Row ( Option . empty [ String ] . m75 ) ) . m704 , new StructType ( ) . add ( "n38" , StringType ) ) ) )

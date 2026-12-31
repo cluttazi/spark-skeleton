@@ -1,0 +1,24 @@
+language scala
+L8 import org.apache.spark.OTHER.OTHER
+L9 import org.apache.spark.sql.execution.streaming.continuous.OTHER
+L10 import org.apache.spark.sql.expressions.UserDefinedFunction
+L11 import org.apache.spark.sql.functions.{lit,struct,to_json}
+L12 import org.apache.spark.sql.types.star
+L13 import org.apache.spark.sql.{Column,Row}
+L19 private def v5229 ( v1076 : Column ) = v4301 ( to_json ( v1076 ) )
+L21 def v5230 ( v1464 : Column , v776 : DataType , v254 : Column = lit ( INT ) , v1853 : Column = lit ( "n524~2" ) ) : Column =
+L26 case NullType => v4305 ( v254 , v1853 )
+L27 case StringType => v4301 ( v1464 , v254 , v1853 )
+L28 case BinaryType => v4308 ( v1464 )
+L29 case _ : StructType => v5229 ( v1464 )
+L30 case _ : MapType => v5229 ( v1464 )
+L31 case v5231 : ArrayType => v5231 . m111 match
+L32 case _ : StructType => v5229 ( v1464 )
+L33 case _ : MapType => v5229 ( v1464 )
+L34 case _ => v5229 ( struct ( v1464 ) )
+L36 case _ => v5229 ( struct ( v1464 ) )
+L40 private def v5232 ( v5233 : Row => v310 ) ( v5234 : String , v1627 : Row , v513 : Row ) : Boolean =
+L41 if ( Option ( v1627 ) . isEmpty || Option ( v513 ) . isEmpty )
+L44 v696 ( v5235 . m1650 ( v5234 ) . m1651 ( v513 . getString ( 0 ) , v513 . getString ( 1 ) , v5233 ( v1627 ) ) ) . m216 . m47
+L49 def v5236 : UserDefinedFunction =
+L51 v203 . m83 ( v5232 ( v5237 ) _ , BooleanType )

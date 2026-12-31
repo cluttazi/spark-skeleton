@@ -1,0 +1,14 @@
+language scala
+L9 import org.apache.spark.OTHER
+L10 import org.apache.spark.TaskContext
+L11 import org.apache.spark.internal.OTHER
+L12 import org.apache.spark.sql.SparkSession
+L52 def v720 ( v7508 : Int , spark : SparkSession , v7624 : Int , v1986 : Double , v7625 : Boolean ) : v7566~2 =
+L67 val v1572 = v5755 . m2213 ( spark )
+L70 new v7566~2 ( v7508 , v7626 , v1572 , v4221 , v1986 , v7625 )
+L420 val v7627 = Option ( TaskContext . get ( ) )
+L421 v7628 ( v7627 . map ( _ . stageId ( ) ) , v7627 . map ( _ . m2231 ( ) ) . m74 ( 0 ) , Some ( v7629 ) , v7627 . map ( _ . attemptNumber ( ) ) )
+L471 val v7630 = v7631 . values . m71
+L472 val v7632 = v7630 . groupBy ( _ . m384 . m2232 ) . map {
+L475 v7630 . filter ( _ . m384 . m2233 ) . sortBy ( v7633 => ( v7632 ( v7633 . m384 . m2232 ) , v7633 . m384 . m1975 ) ) . map ( _ . m2234 ) . m235 ( "," )
+L486 v7631 . values . groupBy ( _ . m384 . m1315 ) . m71 . sortBy ( _ . m4 ) . map {

@@ -1,0 +1,37 @@
+language scala
+L9 import org.apache.spark.ml.param.{Param,Params}
+L10 import org.apache.spark.sql.types.star
+L11 import org.apache.spark.sql.{Column,DataFrame,Row,functions=>OTHER}
+L166 private [ v956 ] def v1197 ( v708 : Map [ String , Any ] , v1 : Row ) : Map [ String , Any ] =
+L169 val v1295 = v64 ( v1 , v1296 ) . map ( _ . m126 ) . filter ( _ . m117 ) match
+L173 v64 ( v1 , v1297 ) . flatMap ( v1200 . m430 ) match
+L175 v1295 . m371 ( "n217" , v1200 . m431 ( v536 ) )
+L176 case None => v1295 - "n217"
+L180 private [ v956 ] def v980 ( v708 : Map [ String , Any ] , v1 : Row ) : Map [ String , Any ] =
+L183 val v1295 = v64 ( v1 , v1296 ) . map ( _ . m126 ) . filter ( _ . m117 ) match
+L188 val v1298 = v64 ( v1 , v1297 ) . flatMap ( v1200 . m430 ) match
+L190 v1295 . m371 ( "n217" , v1200 . m432 ( v536 ) )
+L191 case None => v1295 - "n217"
+L193 v64 ( v1 , v1299 ) match
+L194 case Some ( v25 ) => v1298 . m371 ( "n218" , v25 )
+L195 case None => v1298 - "n218"
+L241 protected def v1300 : Seq [ ( v60 [ _ ] , String , DataType => Boolean ) ] = Seq ( ( v1296 , "n85" , ( v183 : DataType ) => v183 == StringType ) , ( v1297 , "n85" , ( v183 : DataType ) => v183 == StringType ) , ( v1299 , "n86" , ( v183 : DataType ) => v183 == BooleanType ) )
+L246 private [ v956 ] def v987 ( v47 : StructType ) : Unit = v1300 . foreach {
+L248 get ( v81 ) . flatMap ( _ . m215 . m216 ) . foreach ( v180 => v998 . m423 ( v47 , v81 . m41 , v180 , v15 , v1301 ) )
+L253 protected def v1302 : Seq [ Column ] = Seq . empty
+L256 private [ v956 ] def v1303 : Option [ Column ] =
+L262 def v180 ( v81 : v60 [ String ] ) : Column = get ( v81 ) . flatMap ( _ . m215 . m216 ) . map ( v165~2 . m421 ) . m74 ( v165~2 . lit ( null ) . cast ( sql`STRING` ) )
+L273 Some ( v187 ( v180 ( v1296 ) , v180 ( v1297 ) ) )
+L275 ( v1304 . m71 ++ v1302 ) match
+L278 case v423 => Some ( v165~2 . coalesce ( v423 : _ * ) )
+L320 override protected def v1300 : Seq [ ( v60 [ _ ] , String , DataType => Boolean ) ] = super . m433 : + ( ( v1305 , "n219" , ( v183 : DataType ) => v183 match { case ByteType | ShortType | IntegerType | LongType => true case _ => false } ) )
+L326 override protected def v1302 : Seq [ Column ] = super . m434 ++ get ( v1305 ) . flatMap ( _ . m215 . m216 ) . map {
+L407 protected def v984 ( v42 : String ) : Column
+L411 private [ v956 ] def v1009 ( v47 : StructType ) : StructType = v989 . map {
+L413 v990 . m397 ( v47 , StructField ( v19 , v985 . m435 ) )
+L416 private [ v956 ] def v1208 ( v12 : DataFrame , v42 : String ) : DataFrame = v989 . map ( v12 . withColumn ( _ , v984 ( v42 ) ) ) . m74 ( v12 )
+L424 def v1306 ( v47 : StructType , v1257 : String , v180 : String , v15 : String , v1301 : DataType => Boolean ) : Unit = v990 . m404 ( v47 , v180 ) . foreach {
+L446 def v1307 ( v1078 : DataFrame , v46 : String , v1001 : String ) : DataFrame =
+L447 val v1308 = v1078 . schema ( v46 ) . m78 . m79 [ StructType ]
+L448 val v995 = v165~2 . when ( v165~2 . col ( v1001 ) . isNotNull , v165~2 . struct ( v165~2 . col ( v1001 ) . as ( "n24" ) , v165~2 . lit ( null ) . cast ( v1308 ( "n25" ) . m78 ) . as ( "n25" ) ) )
+L454 v1078 . withColumn ( v46 , v165~2 . coalesce ( v165~2 . col ( v46 ) , v995 ) )

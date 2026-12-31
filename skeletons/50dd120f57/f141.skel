@@ -1,0 +1,50 @@
+language scala
+L9 import org.apache.spark.ml.param.ParamMap
+L10 import org.apache.spark.sql.{DataFrame,Row}
+L11 import org.apache.spark.sql.types.{MapType,StringType,StructType}
+L30 private def v162 : DataFrame = spark . range ( 0 , 1 , 1 , 1 ) . toDF ( "n106" )
+L32 private def v27 : v586~2 = new v586~2 ( ) . m661 ( Array [ v583 ] ( 1 ) ) . setOutputCol ( "n463" ) . m66 ( "n96" ) . m838 ( 0 )
+L35 private def v2120 ( v442 : DataFrame ) : Seq [ String ] = v442 . collect ( ) . map ( _ . getAs [ Row ] ( "n463" ) . getAs [ String ] ( "n25" ) ) . m71
+L41 val v2121 = v27
+L42 val v516~2 = v1803 [ v179 ] ( v2121 . transformSchema ( v162 . schema ) )
+L43 assert ( v516~2 . m127 . contains ( "n753" ) )
+L47 val v47 = v2121 . transformSchema ( v162 . schema )
+L48 val v12 = v2121 . transform ( v162 )
+L51 assert ( v12 . schema == v47 )
+L52 assert ( v2120 ( v12 ) == Seq ( "n365" ) )
+L61 assert ( ! v2121 . isSet ( v2121 . m22 ) && ! v2121 . isDefined ( v2121 . m21 ) )
+L62 assert ( ! v2121 . isSet ( v2121 . m832 ) && ! v2121 . isDefined ( v2121 . m839 ) )
+L72 v27 . m621 ( s361[letters] ) . m840 ( "n457" ) . m614 ( s718[digits] ) . transform ( v162 . selectExpr ( sql`s719[letters] AS n457` ) ) . collect ( )
+L74 v27 . m530 ( s720[letters] ) . transform ( v162 ) . collect ( )
+L90 assert ( v2120 ( v27 . m660 ( v1573 . m836 ) . transform ( v162 ) ) == Seq ( "n365" ) )
+L104 val v200 = spark . createDataFrame ( v965 . map ( Row ( _ ) ) . m704 , new StructType ( ) . add ( "n364" , MapType ( StringType , StringType ) ) ) . coalesce ( 1 )
+L106 val v2121 = v27 . m676 ( "n115" ) . m841 ( "n364" )
+L109 assert ( v2120 ( v1587 . transform ( v200 ) ) . forall ( _ == "n136~2" ) )
+L113 Seq ( v2121 , v24 . m8 ( v2121 ) ) . foreach {
+L121 assert ( v2031 ( v2121 . copy ( ParamMap . empty ) . m530 ( s720[letters] ) ) . forall ( _ . get ( s295[letters] ) . contains ( s720[letters] ) ) )
+L134 val v965 = Seq ( s721[letters] , s332[letters] ) . map ( v6 => Row ( Map ( s206[letters] -> v6 ) ) )
+L135 val v200 = spark . createDataFrame ( v965 . m704 , new StructType ( ) . add ( "n364" , MapType ( StringType , StringType ) ) ) . coalesce ( 1 )
+L137 val v405~2 = v27 . m676 ( "n115" ) . m63 ( 1 ) . m841 ( "n364" ) . transform ( v200 ) . collect ( ) . map ( _ . getAs [ Row ] ( "n463" ) )
+L140 assert ( v405~2 . map ( _ . getAs [ Int ] ( "n102" ) ) . m71 == Seq ( INT , INT ) )
+L141 assert ( ! v405~2 . head . getAs [ String ] ( "n96" ) . contains ( "n512" ) )
+L142 assert ( v405~2 . last . getAs [ String ] ( "n25" ) == "n136~2" )
+L153 val v521 = v162 . selectExpr ( sql`s358[letters] AS n187` )
+L156 v24 . m8 ( v27 ) . write . save ( v39 )
+L157 Seq ( v24 . m8 ( v27 ) , v586~2 . m710 ( v39 ) ) . foreach {
+L159 Seq ( v1696 . m621 ( s361[letters] ) -> v162 , v1696 . m818 ( "n187" ) -> v521 , v1696 . m699 ( s722[letters,space] ) -> v162 , v1696 . m621 ( s361[letters] ) . m530 ( s720[letters] ) -> v162 ) . foreach {
+L162 case ( v1587 , v442 ) => assert ( v2120 ( v1587 . transform ( v442 ) ) == Seq ( "n365" ) )
+L181 val v194 = v24 . m8 ( v27 )
+L184 Seq ( v27 , v194 ) . foreach ( v1587 => assert ( v2120 ( v1587 . transform ( v162 ) ) == Seq ( "n365" ) ) )
+L188 v194 . write . save ( v39 )
+L189 val v2122 = v24 . m8 ( v194 )
+L190 assert ( v2122 . m842 && v2122 . m670 == s723[letters] )
+L195 Seq ( v194 , v1643 ) . foreach ( v2123 => assert ( v2120 ( v2123 . transform ( v162 ) ) == Seq ( "n365" ) ) )
+L211 v27 . write . save ( v2124 )
+L212 v24 . m8 ( v27 ) . write . save ( v2125 )
+L218 assert ( v2120 ( v1587 . transform ( v162 ) ) == Seq ( "n365" ) )
+L233 val v2121 = v27
+L235 v2121 . m671 ( )
+L236 v2121 . m669 ( v2126 , v2127 = false )
+L241 val v253 = v1803 [ v179 ] ( v2121 . m669 ( v2126 , v2127 = false ) )
+L242 assert ( v253 . m127 . contains ( s319[letters,space] ) && v1573 . m722 . m239 == INT )
+L243 assert ( ! v2121 . isSet ( v2121 . m22 ) && ! v2121 . isSet ( v2121 . m832 ) )

@@ -1,0 +1,16 @@
+language PY
+L17 def u555():
+L29   for (v526, v808) in COND:
+L43 u138 = spark.createDataFrame([(s1914[digits,letters], u555())], sql`n444 STRING , n389 BINARY`)
+L47 v1754 = u142.copy().m676("n115").transform(u138)
+L48 v1754.drop("n389").write.mode("errorifexists").parquet(v6798)
+L51 v658 = spark.read.parquet(v6798)
+L53 v658.select(*v196).show(truncate=False)
+L58 v658 = spark.read.parquet(v6798)
+L59 v1734 = v658.where(sql`n463 . n105 IS NOT NULL`).select("n444", "n463.n105")
+L70 v1731.transform(v1734).write.mode("overwrite").parquet(v6806)
+L72 v405~2 = spark.read.parquet(v6806)
+L73 v405~2.select("n444", "n8.n25", "n8.n96").show(truncate=False)
+L74 v2576 = v405~2.where(sql`n8 . n25 = "n365"`)
+L75 assert (v2576.count() == 1), s1915[letters,space]
+L76 v2576.selectExpr(sql`n444`, sql`get_json_object ( n8 . n108 , s1916[digits,letters] ) AS n182`).show(truncate=False)

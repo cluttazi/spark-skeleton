@@ -1,0 +1,22 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L8 import org.apache.spark.sql.functions.{array,col}
+L12 override def v2069 ( ) : Seq [ v2070 [ v3926 ] ] = Seq ( new v2070 ( v3926~2 , v5815 ) )
+L16 override def v1649 : MLReadable [ _ ] = v3926
+L27 val v55 = v3926~2 . transform ( v5815 )
+L28 v55 . show ( truncate = false )
+L29 v55 . printSchema ( )
+L32 private def v5816 : Map [ String , Double ] = v3178~2 v5707 new v3926 ( ) . m1857 ( Array ( v5817 ) ) . m1858 ( true ) . transform ( v5815 ) . select ( array ( col ( "n1632.*" ) ) ) . as [ Array [ Double ] ] . head v5818
+L41 private def v5819 : Map [ String , Double ] = v3178~2 v5707 new v3926 ( ) . m1857 ( Array ( v5817 ) ) . setEpsilon ( FLOAT ) . m1858 ( true ) . transform ( v5815 ) . select ( array ( col ( "n1632.*" ) ) ) . as [ Array [ Double ] ] . head v5818
+L51 private def v5820 = v5821 ( v5815 . groupBy ( v5817 ) ) . select ( v3931 ) . as [ Double ] . collect ( )
+L69 assert ( v5816 ( v3943 ) === v5822 . m1859 )
+L73 assert ( v5819 ( v3943 ) === v5823 . m1859 )
+L77 assert ( v5816 ( v3944 ) === v5822 . m1860 )
+L81 assert ( v5816 ( v3945 ) === v5822 . m1861 )
+L84 private def v5824 : Map [ String , Double ] = v3178~2 v5707 new v3926 ( ) . m1857 ( v2053 ) . m1858 ( true ) . transform ( v5815 ) . select ( array ( col ( "n1632.*" ) ) ) . as [ Array [ Double ] ] . head v5818
+L94 private def v5825 : Map [ String , Double ] = v3178~2 v5707 new v3926 ( ) . m1857 ( v2053 ) . setEpsilon ( FLOAT ) . m1858 ( true ) . transform ( v5815 ) . select ( array ( col ( "n1632.*" ) ) ) . as [ Array [ Double ] ] . head v5818
+L105 private def v5826 = v5821 ( v5815 . groupBy ( v2053 v279 v1084 : _ * ) ) . select ( v3931 ) . as [ Double ] . collect ( )
+L123 assert ( v5824 ( v3943 ) === v5827 . m1859 )
+L127 assert ( v5825 ( v3943 ) === v5828 . m1859 )
+L131 assert ( v5824 ( v3944 ) === v5827 . m1860 )
+L135 assert ( v5824 ( v3945 ) === v5827 . m1861 )

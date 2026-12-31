@@ -1,0 +1,25 @@
+language scala
+L10 import org.apache.spark.ml.linalg.{DenseVector,SparseVector,Vector}
+L11 import org.apache.spark.sql.{SaveMode,SparkSession}
+L397 def v538 ( v2053 : Vector , v1683 : Boolean , v7603 : Boolean , v7703 : Boolean ) : Array [ Double ] =
+L402 case v565 : DenseVector => v7704 ( v565 . m238 , v8 , v7703 , v7705 . m2264 . get ( ) . m2265 , v7705 . m2266 . get ( ) . m2265 )
+L404 case v564 : SparseVector => v7706 ( v564 , v8 , v7703 , v7705 . m2264 . get ( ) . m2265 , v7705 . m2266 . get ( ) . m2265 )
+L414 def v7599 ( v2053 : Vector ) : Array [ Double ] = v7599 ( v2053 , v7703 = false )
+L421 def v7599 ( v2053 : Vector , v7703 : Boolean ) : Array [ Double ] =
+L424 case v565 : DenseVector => v7704 ( v565 . m238 , v8 , v7703 , v7705 . m2267 . get ( ) . m2265 , v7705 . m2268 . get ( ) . m2265 )
+L426 case v564 : SparseVector => v7706 ( v564 , v8 , v7703 , v7705 . m2267 . get ( ) . m2265 , v7705 . m2268 . get ( ) . m2265 )
+L436 def v7602 ( v2053 : Vector ) : Array [ Double ] = v7602 ( v2053 , v7703 = false )
+L443 def v7602 ( v2053 : Vector , v7703 : Boolean ) : Array [ Double ] =
+L446 case v565 : DenseVector => v7704 ( v565 . m238 , v8 , v7703 , v7705 . m2269 . get ( ) . m2265 , v7705 . m2270 . get ( ) . m2265 )
+L448 case v564 : SparseVector => v7706 ( v564 , v8 , v7703 , v7705 . m2269 . get ( ) . m2265 , v7705 . m2270 . get ( ) . m2265 )
+L483 def v7707 ( v213 : SparkSession , v288 : String , v3672 : Boolean ) : Unit =
+L487 val v6915 = v213 . sparkContext . parallelize ( Seq ( v7708 . m40 ) )
+L489 val v50 = v213 . sqlContext . createDataset ( v6915 )
+L490 val v1614 = if ( v3672 ) SaveMode . m2271 else SaveMode . m2272
+L491 v50 . coalesce ( 1 ) . write . mode ( v1614 ) . text ( v288 )
+L505 def v7709 ( v213 : SparkSession , v288 : String , v3672 : Boolean ) : Unit =
+L508 val v6915 = v213 . sparkContext . parallelize ( Seq ( v198 ) )
+L510 val v50 = v213 . sqlContext . createDataset ( v6915 )
+L511 val v1614 = if ( v3672 ) SaveMode . m2271 else SaveMode . m2272
+L512 v50 . coalesce ( 1 ) . write . mode ( v1614 ) . text ( v288 )
+L545 protected def v7706 ( v7710 : SparseVector , v8 : Int , v7703 : Boolean , v7711 : v7712 , v7713 : v7714 ) : Unit =

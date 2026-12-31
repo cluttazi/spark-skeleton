@@ -1,0 +1,109 @@
+language scala
+L16 import org.apache.spark.SparkException
+L17 import org.apache.spark.OTHER.OTHER
+L18 import org.apache.spark.ml.OTHER.OTHER
+L19 import org.apache.spark.ml.linalg.{DenseVector,Vector,Vectors}
+L20 import org.apache.spark.ml.param.{Param,ParamMap}
+L21 import org.apache.spark.ml.util.MLReadable
+L22 import org.apache.spark.sql.expressions.UserDefinedFunction
+L23 import org.apache.spark.sql.functions.star
+L24 import org.apache.spark.sql.types.{FloatType,IntegerType}
+L25 import org.apache.spark.sql.{DataFrame,Row}
+L35 override def v2069 ( ) : Seq [ v2070 [ v6606 ] ] = Seq ( new v2070 ( v6728 , v6729 ) , new v2070 ( v6728 , v6730 ) , new v2070 ( v6728 , v6731 ) , new v2070 ( v6732 , v6733 ) , new v2070 ( v6734 , v6735 ) , new v2070 ( v6736 , v6737 ) , new v2070 ( v6738 , v6739 ) , new v2070 ( v6740 , v6741 ) )
+L46 override def v1649 : MLReadable [ _ ] = v6606
+L73 spark
+L81 private lazy val v6729 : DataFrame = Seq ( Array ( FLOAT , FLOAT , FLOAT , FLOAT ) , Array ( FLOAT , FLOAT , FLOAT , FLOAT ) , Array ( FLOAT , FLOAT , FLOAT , FLOAT ) ) toDF "n703"
+L87 private lazy val v6730 : DataFrame = Seq ( Array ( FLOAT , FLOAT , FLOAT , FLOAT ) , Array ( FLOAT , FLOAT , FLOAT , FLOAT ) , Array ( FLOAT , FLOAT , FLOAT , FLOAT ) ) toDF "n703"
+L93 private lazy val v6731 : DataFrame = Seq ( v1771 ( Vectors . dense ( FLOAT , FLOAT , FLOAT , FLOAT ) ) , v1771 ( Vectors . dense ( FLOAT , FLOAT , FLOAT , FLOAT ) ) , v1771 ( Vectors . dense ( FLOAT , FLOAT , FLOAT , FLOAT ) ) ) toDF "n703"
+L99 private lazy val v6742 : DataFrame = Seq ( Array ( FLOAT , FLOAT , FLOAT ) ) toDF "n703"
+L103 private lazy val v6743 : DataFrame = Seq ( Array ( FLOAT , FLOAT , FLOAT , FLOAT ) , Array ( FLOAT , FLOAT , FLOAT ) ) toDF "n703"
+L108 private lazy val v6744 : DataFrame = Seq ( Array [ Double ] ( ) ) toDF "n703"
+L113 val v6745 = v1803 [ SparkException ]
+L114 v6728 . transform ( v6742 ) . collect ( )
+L116 assert ( v6745 . m127 . contains ( "n1893" ) )
+L119 val v6746 = v1803 [ SparkException ]
+L120 v6728 . transform ( v6743 ) . collect ( )
+L122 assert ( v6746 . m127 . contains ( "n1893" ) )
+L126 val v6745 = v1803 [ SparkException ]
+L127 v6728 . transform ( v6744 ) . collect ( )
+L129 assert ( v6745 . m127 . contains ( "n1893" ) )
+L147 val v6506 = v6728 . copy ( ParamMap . empty ) . m2074 ( "n1873~2" ) . transform ( v6729 ) . select ( "n1359" , "n1894" ) . as [ ( Long , Map [ Long , Float ] ) ] . collect ( )
+L154 assert ( v6506 . map ( _ . m4 ) . m59 == Set ( 0 , 1 , INT ) )
+L155 assert ( v6506 . forall ( _ . m5 . m361 == Set ( 0 , 1 , INT ) ) )
+L260 val v6745 = v1803 [ SparkException ]
+L261 v6728 . copy ( ParamMap . empty ) . m2074 ( v6747 ) . transform ( v6729 ) . collect ( )
+L266 assert ( v6745 . m127 . contains ( "n1895" ) )
+L267 assert ( v6745 . m127 . contains ( s1872[letters,space] ) )
+L268 assert ( v6745 . m127 . contains ( s1873[letters,space,quote,backslash] ) )
+L287 val v3391 = v6728 . transform ( v6729 ) . as [ ( Seq [ Float ] , Long , Map [ Long , Float ] ) ] . collect ( )
+L289 assert ( v3391 ( 0 ) . m5 == 1 )
+L290 assert ( v3391 ( 0 ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L292 assert ( v3391 ( 1 ) . m5 == 0 )
+L293 assert ( v3391 ( 1 ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L295 assert ( v3391 ( INT ) . m5 == INT )
+L296 assert ( v3391 ( INT ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L300 val v3391 = v6728 . transform ( v6730 ) . as [ ( Seq [ Double ] , Long , Map [ Long , Float ] ) ] . collect ( )
+L302 assert ( v3391 ( 0 ) . m5 == 1 )
+L303 assert ( v3391 ( 0 ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L305 assert ( v3391 ( 1 ) . m5 == 0 )
+L306 assert ( v3391 ( 1 ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L308 assert ( v3391 ( INT ) . m5 == INT )
+L309 assert ( v3391 ( INT ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L313 val v3391 = v6728 . transform ( v6731 ) . as [ ( DenseVector , Long , Map [ Long , Float ] ) ] . collect ( )
+L315 assert ( v3391 ( 0 ) . m5 == 1 )
+L316 assert ( v3391 ( 0 ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L318 assert ( v3391 ( 1 ) . m5 == 0 )
+L319 assert ( v3391 ( 1 ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L321 assert ( v3391 ( INT ) . m5 == INT )
+L322 assert ( v3391 ( INT ) . m970 === Map ( 0 -> FLOAT , 1 -> FLOAT , INT -> FLOAT ) )
+L327 spark
+L338 def v6748 ( v1718 : String , v4203 : Int , v4201 : Int , v4206 : Int , v1614 : Int ) : UserDefinedFunction =
+L340 v203 . m83 ( { v1464 : Vector => val v531 = v1464 . m238 . map ( _ . m1408 ) Row ( v1718 , v4203 , v4201 , v4206 , v1614 , v531 ) } , v2403~2 . m1302 )
+L351 private lazy val v6733 : DataFrame =
+L363 val v6749 = v6748 ( v1718 = "n1896.n501" , v4203 = INT , v4201 = INT , v4206 = 1 , v1614 = 0 )
+L372 val v6009~2 : DataFrame = spark . read . format ( "libsvm" ) . option ( "n1897" , ( INT * INT ) . m172 ) . load ( v6750 ) . withColumn ( "n64" , col ( "n64" ) . cast ( IntegerType ) ) . withColumn ( "n330" , v6749 ( col ( "n703" ) ) )
+L379 val v6575~2 = new v6575 ( ) . setInputCol ( "n330" ) . setOutputCol ( "n703" ) . m2032 ( INT , INT ) . m2033 ( INT , INT ) . normalize ( v3548 = Array ( 0 ) , v3925 = Array ( 1 ) , v6751 = 1 / INT ) . m2034 ( FloatType )
+L387 v6575~2 . transform ( v6009~2 ) . cache ( )
+L391 val v3208 = v6732 . transform ( v6733 ) . select ( "n64" , "n1511" , "n63" , "n1359" )
+L394 val v200 = v3208 . as [ ( Int , Array [ Float ] , Vector , Double ) ] . head ( INT )
+L396 v200 . foreach {
+L397 case ( v362 , v5571 , v533 , v3208 ) =>
+L398 assert ( v362 == v3208 . m212 )
+L410 spark
+L420 val v2447~2 = Seq ( ( INT , s1874[letters,edge] , INT , s1875[letters,edge] , INT , s1876[letters,edge] , s1877[letters,edge] , s1878[letters,edge] , s1879[letters,edge] , s1880[letters,edge] , INT , 0 , INT , s1881[letters,edge] ) , ( INT , s1882[letters,edge] , INT , s1883[letters,edge] , INT , s1884[letters,edge] , s1885[letters,edge] , s1886[letters,edge] , s1879[letters,edge] , s1880[letters,edge] , 0 , 0 , INT , s1881[letters,edge] ) ) . toDF ( v6752 : _ * )
+L427 v6752 . m393 ( v2447~2 )
+L428 case ( v4835 , v3738 ) =>
+L429 v4835 . withColumn ( v3738 , array ( col ( v3738 ) ) )
+L430 . repartition ( 1 )
+L434 spark
+L446 spark
+L457 val v2447~2 = Seq ( ( INT , s1874[letters,edge] , INT , s1875[letters,edge] , INT , s1876[letters,edge] , s1877[letters,edge] , s1878[letters,edge] , s1879[letters,edge] , s1880[letters,edge] , INT , 0 , INT , s1881[letters,edge] ) , ( INT , s1882[letters,edge] , INT , s1883[letters,edge] , INT , s1884[letters,edge] , s1885[letters,edge] , s1886[letters,edge] , s1879[letters,edge] , s1880[letters,edge] , 0 , 0 , INT , s1881[letters,edge] ) ) . toDF ( v6752 : _ * ) . repartition ( 1 )
+L464 v2447~2
+L467 private lazy val v6739 = Seq ( ( true , true ) , ( true , false ) , ( false , false ) ) . toDF ( "n1898" , "n1899" )
+L470 val Array ( v6330 , v6333 ) = v6736 . transform ( v6737 ) . select ( "n63" , "n1359" ) . orderBy ( col ( "n1359" ) ) . as [ ( Seq [ Double ] , Double ) ] . collect ( )
+L484 val Array ( v6330 , v6333 , v6753 ) = v6738 . transform ( v6739 ) . orderBy ( col ( "n1898" ) , col ( "n1899" ) , col ( "n39~2" ) ) . as [ ( Boolean , Boolean , Boolean ) ] . collect ( )
+L495 val Array ( v6330 , v6333 ) = v6734 . transform ( v6735 ) . select ( "n63" , "n1359" ) . orderBy ( col ( "n1359" ) ) . as [ ( Map [ Long , Float ] , Double ) ] . collect ( )
+L509 spark
+L527 private lazy val v6741 : DataFrame =
+L538 val v6009~2 = spark . read . m1154 . load ( v6713 )
+L539 val v6575~2 = new v6575 ( ) . setInputCol ( "n330" ) . setOutputCol ( "n703" ) . m2032 ( INT , INT ) . m2033 ( INT , INT ) . normalize ( v3548 = Array ( FLOAT , FLOAT , FLOAT ) , v3925 = Array ( FLOAT , FLOAT , FLOAT ) , v6751 = 1 / INT ) . m2034 ( FloatType )
+L547 v6575~2 . transform ( v6009~2 ) . cache ( )
+L555 val ( v533 , v3208 ) = v6740 . transform ( v6741 ) . select ( "n63" , "n1359" ) . as [ ( Vector , Double ) ] . head
+L566 spark
+L578 val ( v533 , _ ) = v1686 . transform ( v6741 ) . select ( "n63" , "n1359" ) . as [ ( Vector , Double ) ] . head
+L595 val v4150~2 = v6754 . transform ( v6741 )
+L597 val v6755 = v6756 ( v4150~2 , "n1561" )
+L598 assert ( v6755 . m69 == INT )
+L610 val v4150~2 = v6757 . transform ( v6741 )
+L612 val v6755 = v6756 ( v4150~2 , "n1561" )
+L613 assert ( v6755 . m69 == INT )
+L616 def v6756 ( v55 : DataFrame , v61 : String ) : Array [ Float ] =
+L617 v55 . select ( v61 ) . collect ( ) ( 0 ) ( 0 ) . m79 [ v4088 . m1531 [ v4088 . m1531 [ v4088 . m1531 [ Float ] ] ] ] . map ( v6758 => v6758 . head . head ) . m238
+L624 spark
+L632 private lazy val v6759 : DataFrame =
+L633 Seq ( v1771 ( Array ( "n660" , "n712~2" , "n1090" ) ) ) . toDF ( "n703" )
+L638 private lazy val v6760 : DataFrame =
+L639 Seq ( v1771 ( Array ( "n660" , "n712~2" , "n1090" ) ) , v1771 ( Array ( "n660" , "n712~2" , "n712~2" , "n1090" , "n660" ) ) ) . toDF ( "n703" )
+L648 val Array ( v1 ) = v6761 . m2075 ( INT ) . transform ( v6759 . orderBy ( "n703" ) ) . select ( "n1900" ) . as [ Seq [ Float ] ] . collect ( )
+L658 val Array ( v6330 , v6333 ) = v6761 . m2075 ( 1 ) . transform ( v6760 . orderBy ( "n703" ) ) . select ( "n1900" ) . as [ Seq [ Float ] ] . collect ( )
+L672 v6761 . m2075 ( INT ) . transform ( v6760 . orderBy ( "n703" ) ) . select ( "n1900" ) . as [ Seq [ Float ] ] . collect ( )

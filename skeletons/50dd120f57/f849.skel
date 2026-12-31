@@ -1,0 +1,29 @@
+language scala
+L9 import org.apache.spark.ml.{OTHER,OTHER,Estimator,Model}
+L10 import org.apache.spark.ml.param.ParamMap
+L11 import org.apache.spark.ml.util.Identifiable
+L12 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L13 import org.apache.spark.sql.{DataFrame,Dataset,Row,SparkSession,functions=>OTHER}
+L14 import org.apache.spark.sql.types.{StringType,StructType}
+L19 class v7447 ( override val v125 : String ) extends Estimator [ v8628 ] with v8629 with v769 with v134
+L36 override protected def v8425 ( v47 : StructType , v7465 : v201 [ Row ] , v2883 : v8426 ) : Unit =
+L40 val v8630 = v47 . fieldIndex ( v639 )
+L47 val v3129 = v2883 . m2452 . m2538 ( v1 . getString ( v8630 ) )
+L50 v2883 . m2525 . append ( v1 , v3129 )
+L59 def v777 ( v50 : org . apache . spark . sql . Dataset [ _ ] ) : v8628 =
+L65 def v159 ( v47 : StructType ) : StructType =
+L68 v47 . fieldIndex ( v639 )
+L70 v47
+L73 protected def v3361 ( v50 : Dataset [ _ ] ) : v8628 =
+L74 v778 ( { val v1686 = new v8628 ( v125 ) . setInputCol ( v639 ) v3341 ( v50 . toDF , v1686 ) } , v50 . columns . m69 )
+L91 class v8628 ( override val v125 : String ) extends Model [ v8628 ] with v8450 with v769 with v129 with v770 with v134
+L106 private def v8480 ( v47 : StructType , v1835 : Boolean ) : StructType =
+L107 v231 ( v47 ( v639 ) . m78 == StringType , s2358[letters,space,quote] )
+L110 val v3586 = v47 . fieldNames . filter {
+L115 v231 ( v3586 . isEmpty , s2359[letters,space] , s2360[letters,space] )
+L117 StructType ( v47 . m72 ++ v8631 )
+L126 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L128 v155 ( { val v55 = v50 . toDF ( ) val v8632 = v55 . schema . fieldIndex ( v639 ) val v8482 = v8404 . m2539 ( v8433 ) val v1835 = v55 . sparkSession . conf . get ( "spark.sql.caseSensitive" , "false" ) . m126 . m916 val v396 = v8480 ( v55 . schema , v1835 ) val v8481 = ExpressionEncoder ( v396 ) val v400 = v55 . mapPartitions ( v7465 => { v7465 . map { v1 => { val v162 = v1 . getString ( v8632 ) val v3208 = v8433 . m2540 ( v162 ) Row . fromSeq ( v1 . m71 ++ v8482 ( v3208 ) ) } } } ) ( v8481 ) . toDF ( ) val v8633 = v396 . m72 . m246 . map ( v173 => s2361[letters] ) v400 . toDF ( v8633 : _ * ) . select ( v396 . m72 . zip ( v8633 ) . map { case ( v3 , v8634 ) => v165~2 . col ( v8634 ) . cast ( v3 . m78 ) . as ( v3 . m41 , v3 . m200 ) } : _ * ) } , v50 . columns . m69 )
+L159 override def v159 ( v47 : StructType ) : StructType =
+L160 val v1835 = SparkSession . getActiveSession . exists ( _ . conf . get ( "spark.sql.caseSensitive" , "false" ) . m126 . m916 )
+L162 v8480 ( v47 , v1835 )

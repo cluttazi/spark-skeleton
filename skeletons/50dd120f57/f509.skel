@@ -1,0 +1,6 @@
+language scala
+L8 import org.apache.spark.sql.functions.{col,count,lit}
+L9 import org.apache.spark.sql.types.DoubleType
+L10 import org.apache.spark.sql.{DataFrame,RelationalGroupedDataset}
+L31 def v5815 : DataFrame = Seq ( ( 0 , "n1633" , "n1634" ) , ( 0 , "n1633" , "n1246~2" ) , ( 1 , "n1633" , "n617~2" ) , ( 1 , "n1633" , "n1247~2" ) , ( 0 , "n1635" , "n1246~2" ) , ( 0 , "n1635" , "n1247~2" ) , ( 1 , "n1635" , "n1247~2" ) , ( 0 , "n617~2" , "n1634" ) , ( 0 , "n617~2" , "n1246~2" ) ) . toDF ( "n64~2" , "n1636" , "n1637" ) . cache
+L43 def v5821 ( v55 : RelationalGroupedDataset ) : DataFrame = v55 . agg ( count ( "*" ) . cast ( DoubleType ) . alias ( v3929 ) ) . withColumn ( v3930 , lit ( v5815 . count . m744 ) ) . withColumn ( v3931 , col ( v3929 ) / col ( v3930 ) )

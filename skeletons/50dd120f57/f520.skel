@@ -1,0 +1,7 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L13 lazy val v55 = Seq ( s1645[letters,space] , s1646[letters,space] , "n1668" , s1647[letters,edge] + s1648[digits,letters] , "" , null ) . toDF ( "n182" )
+L30 val v5967 = v59~2 . transform ( v55 ) . collect ( ) . m351
+L31 v5967 . m450 ( 1 ) . foreach {
+L40 override def v2069 ( ) : Seq [ v2070 [ v4152 ] ] = List ( new v2070 ( v59~2 , v55 ) )
+L43 override def v1649 : MLReadable [ _ ] = v4152

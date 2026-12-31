@@ -1,0 +1,6 @@
+language scala
+L8 import org.apache.spark.sql.DataFrame
+L20 lazy val v55 : DataFrame = Seq ( ( "n317" , "n318" ) , ( "n319" , "n320" ) , ( "n321" , "n322" ) ) . toDF ( "n182" , "n323" )
+L45 val v379 = v262 . transform ( v55 . limit ( 1 ) ) . select ( v42 ) . collect ( ) . head . getString ( 0 )
+L51 assert ( v379 != null )
+L52 assert ( v379 . m203 . contains ( v2437 . m203 ) )

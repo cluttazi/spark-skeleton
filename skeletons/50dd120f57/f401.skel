@@ -1,0 +1,10 @@
+language scala
+L8 import org.apache.spark.ml.param.ParamMap
+L9 import org.apache.spark.ml.{OTHER,Model,PipelineModel,Transformer}
+L13 abstract class v4952 [ v4953 < : Model [ v4953 ] ] extends Model [ v4953 ] with v129 with v3993 with v4954
+L16 private def v187 ( v59~2 : Transformer ) : Boolean =
+L18 case _ : PipelineModel => true
+L25 def v2210 : PipelineModel = $ ( v1686 ) . m79 [ PipelineModel ]
+L27 def v3888 ( v71 : PipelineModel ) : this . type = v788 ( v1686 , v71 )
+L33 def v4955 : ParamMap = v2210 . m668 . last . extractParamMap ( )
+L39 def v4956 : Transformer = v2210 . m668 . last

@@ -1,0 +1,26 @@
+language scala
+L11 import org.apache.spark.ml.Transformer
+L12 import org.apache.spark.ml.param.star
+L13 import org.apache.spark.ml.util.star
+L14 import org.apache.spark.sql.expressions.UserDefinedFunction
+L15 import org.apache.spark.sql.functions.star
+L16 import org.apache.spark.sql.types.star
+L17 import org.apache.spark.sql.{DataFrame,Dataset}
+L29 class v4074 ( val v125 : String ) extends Transformer with v769 with v127 with v770 with DefaultParamsWritable with v134
+L38 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L39 v155 [ DataFrame ] ( { val v3671 = new v3610 ( v50 . toDF ( ) , v639 ) v231 ( v3671 . m1253 , s1365[letters,edge] + v639 + s1366[letters,space] ) val v183 = v3671 . m78 val v4124 = v183 match { case _ : IntegerType => v4125 [ Int ] ( v50 ) case _ : LongType => v4125 [ Long ] ( v50 ) case _ : DoubleType => v4125 [ Double ] ( v50 ) case _ : StringType => v4125 [ String ] ( v50 ) case _ : BooleanType => v4125 [ Boolean ] ( v50 ) case _ => throw new v1856 ( s1367[letters,space,edge] + v183 . m172 ) } v50 . withColumn ( v146 , v4124 ( v50 ( v639 ) ) . as ( v146 ) ) } , v50 . columns . m69 )
+L58 def v4125 [ v59 : v4126 ] ( v50 : Dataset [ _ ] ) ( implicit v4127 : v3677 [ v59 ] ) : UserDefinedFunction =
+L59 val v279 = v3613 . m1391 [ v59 ] ( v50 . schema ( v639 ) . m200 )
+L60 udf ( ( v173 : Int ) => { if ( v173 == v279 . m1392 && v279 . m1393 ) { new v2907~2 [ v59 ] . m125 } else { v279 . m1394 ( v173 ) . m74 ( throw new v1923 ( s1368[letters,space,edge] + s1369[letters,space] ) ) } } )
+L72 def v159 ( v47 : StructType ) : StructType =
+L73 val v427 = v47 ( v639 ) . m200
+L74 val v183 = if ( v427 . contains ( v3595 ) )
+L76 v3610 . m1149 ( v427 , v3611 = true ) . m40
+L78 v47 ( v639 ) . m78
+L80 val v4128 = StructField ( v146 , v183 )
+L81 if ( v47 . fieldNames . contains ( v146 ) )
+L82 val v173 = v47 . fieldIndex ( v146 )
+L83 val v371 = v47 . m72
+L84 v371 ( v173 ) = v4128
+L85 StructType ( v371 )
+L87 v47 . add ( v4128 )

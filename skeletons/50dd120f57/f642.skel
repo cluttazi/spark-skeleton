@@ -1,0 +1,8 @@
+language PY
+L18 spark.sparkContext.m513.hadoopConfiguration().set(v6807, v6808)
+L36 import udf
+L40 @udf def u556(v1230): BODY 1 LINES
+L44 v55 = spark.read.parquet(s1917[letters]).repartition(INT).withColumn("n566", u556("n1787"))
+L52 v6767(v55)
+L65 v6809 = v2700.transform(v55).cache()
+L66 v6767(v6809)

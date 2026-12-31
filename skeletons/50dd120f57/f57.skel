@@ -1,0 +1,13 @@
+language scala
+L12 import org.apache.spark.ml.util.Identifiable
+L13 import org.apache.spark.ml.{OTHER,OTHER,PipelineModel,Transformer}
+L14 import org.apache.spark.sql.Row
+L15 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L16 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L17 import org.apache.spark.sql.types.{DataType,StringType,StructType}
+L37 override protected def v120 : DataType = v1403 . m132
+L43 override protected def v112 ( v47 : StructType ) : Row => Option [ v96 ] = super . m446 ( v47 ) . m447 ( v774 => v774 . map ( v774 => { v1404 . foreach ( v1405 => v774 . m448 ( v1405 . m4 , v1405 . m5 ) ) v774 } ) )
+L54 override protected def v78 : Row => Option [ v79 ] =
+L81 protected override def v136 ( v47 : StructType ) : PipelineModel =
+L82 val v1406 = super . m352 ( v47 )
+L83 v153 . m68 ( v142 = Array [ Transformer ] ( v1406 , new v143 ( ) . m449 ( v1407 => { val v1408 = v1403 . m301 val v868 = v47 . add ( v151 , v1409 . m132 ) . add ( v146 , StringType ) v1407 . toDF ( ) . map ( v1 => { val v1410 = v1411 ( v66 ( v1 , v270 ) , v66 ( v1 , v1412 ) , v66 ( v1 , v1413 ) , v1408 ( v1 . getAs [ Row ] ( v1 . fieldIndex ( v146 ) ) ) ) new GenericRowWithSchema ( ( v1 . m71 . m450 ( 1 ) ++ Seq ( v1410 ) ) . m238 , v868 ) : Row } ) ( ExpressionEncoder ( { v868 } ) ) } ) ) )

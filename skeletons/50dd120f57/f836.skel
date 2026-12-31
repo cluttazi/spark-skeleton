@@ -1,0 +1,14 @@
+language scala
+L9 import org.apache.spark.ml.param.star
+L10 import org.apache.spark.ml.util.star
+L11 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L12 import org.apache.spark.sql.star
+L13 import org.apache.spark.sql.functions.array
+L14 import org.apache.spark.sql.types.{ArrayType,StructType}
+L21 class v7458 ( override val v125 : String ) extends Transformer with v4038 with v127 with v770 with v129 with v134
+L29 override def v159 ( v47 : StructType ) : StructType =
+L30 val v8408 = v47 ( v3896 ( 0 ) ) . m78
+L31 v3896 . m817 . foreach ( v1084 => assert ( v47 ( v1084 ) . m78 == v8408 ) )
+L32 v47 . add ( v146 , ArrayType ( v8408 ) )
+L35 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L36 v155 [ DataFrame ] ( { val v3153 = v3896 v50 . withColumn ( v146 , array ( v3153 . head , v3153 . m817 : _ * ) ) } , v50 . columns . m69 )

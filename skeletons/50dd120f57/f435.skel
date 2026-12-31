@@ -1,0 +1,51 @@
+language PY
+L6 import DataFrame, pyspark.sql.types, pyspark.sql.functions
+L9 import SQLContext
+L12 spark = u224()
+L13 sc = SQLContext(spark.sparkContext)
+L16 class u419():
+L17   def u414(v22):
+L18     v47 = pyspark.sql.types.StructType([pyspark.sql.types.StructField("n1445", pyspark.sql.types.StringType(), nullable=True), pyspark.sql.types.StructField("n316", pyspark.sql.types.IntegerType(), nullable=True), pyspark.sql.types.StructField("n1446", pyspark.sql.types.IntegerType(), nullable=True)])
+L26     return sc.createDataFrame([("n1416", 0, 0), ("n1416", 1, 1), ("n1416", INT, INT), ("n1416", INT, INT), ("n1416", INT, INT), ("n1416", INT, INT), ("n1453", 0, 0), ("n1453", 1, 1), ("n1453", INT, INT), ("n1453", INT, INT)], v47)
+L42   def u415(v22):
+L43     v55 = v22.u414().cache()
+L44     assert ((v55 is not None) and (v55.count() > 0))
+L47     v5390 = v1587.transform(v55).cache()
+L48     assert ((v5390 is not None) and (v5390.count() > 0))
+L49     assert (v5390.schema == v55.schema)
+L51     assert (v5390.select("n1445", "n316", "n1446").distinct().count() == v5390.count())
+L55     assert (v5390.join(v55, ["n1445", "n316", "n1446"]).count() == 0)
+L57     assert (v5390.filter((pyspark.sql.functions.col("n1445") == "n1416")).agg(pyspark.sql.functions.max("n316").alias("n1454")).first()["n1454"] <= INT)
+L64     assert (v5390.filter((pyspark.sql.functions.col("n1445") == "n1416")).agg(pyspark.sql.functions.max("n1446").alias("n1455")).first()["n1455"] <= INT)
+L71     assert (v5390.filter((pyspark.sql.functions.col("n1445") == "n1453")).agg(pyspark.sql.functions.max("n316").alias("n1454")).first()["n1454"] <= INT)
+L78     assert (v5390.filter((pyspark.sql.functions.col("n1445") == "n1453")).agg(pyspark.sql.functions.max("n1446").alias("n1455")).first()["n1455"] <= INT)
+L85   def u416(v22):
+L86     v55 = v22.u414().filter((pyspark.sql.functions.col("n1445") == "n1416")).select("n316", "n1446").cache()
+L92     assert ((v55 is not None) and (v55.count() > 0))
+L95     v5390 = v1587.transform(v55).cache()
+L96     assert ((v5390 is not None) and (v5390.count() > 0))
+L97     assert (v5390.schema == v55.schema)
+L99     assert (v5390.select("n316", "n1446").distinct().count() == v5390.count())
+L103     assert (v5390.join(v55, ["n316", "n1446"]).count() == 0)
+L105     assert (v5390.agg(pyspark.sql.functions.max("n316").alias("n1454")).first()["n1454"] <= INT)
+L108     assert (v5390.agg(pyspark.sql.functions.max("n1446").alias("n1455")).first()["n1455"] <= INT)
+L110   def u417(v22):
+L111     v55 = v22.u414().withColumn("n934", pyspark.sql.functions.lit("n572"))
+L113     try:
+L114       v5390 = u289("n1445", ["n316", "n1446"], 0).transform(v55)
+L119       v5391 = u289("n1445", ["n316", "n1446"], INT).transform(v55)
+L125       v22.m522(v5390.count(), 0)
+L126       v22.m522(v5390.columns, v5391.columns)
+L127       v22.m522(v5390.columns, ["n1445", "n316", "n1446"])
+L129     finally:
+L129       v55.unpersist()
+L131   def u418(v22):
+L132     v55 = v22.u414().filter((pyspark.sql.functions.col("n1445") == "n1416")).drop("n1445").withColumn("n934", pyspark.sql.functions.lit("n572"))
+L139     try:
+L140       v5390 = u289(None, ["n316", "n1446"], 0).transform(v55)
+L145       v5391 = u289(None, ["n316", "n1446"], INT).transform(v55)
+L151       v22.m522(v5390.count(), 0)
+L152       v22.m522(v5390.columns, v5391.columns)
+L153       v22.m522(v5390.columns, ["n316", "n1446"])
+L155     finally:
+L155       v55.unpersist()

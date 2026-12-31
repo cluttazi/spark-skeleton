@@ -1,0 +1,3 @@
+language scala
+L7 import org.apache.spark.util.SerializableConfiguration
+L9 class v1421 ( @ v4422 var v5106 : v265 ) extends SerializableConfiguration ( v5106 )

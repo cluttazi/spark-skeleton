@@ -1,0 +1,14 @@
+language scala
+L6 import org.apache.spark.OTHER.OTHER
+L7 import org.apache.spark.ml.linalg.OTHER.OTHER
+L8 import org.apache.spark.ml.linalg.Vectors
+L9 import org.apache.spark.sql.Column
+L10 import org.apache.spark.sql.expressions.UserDefinedFunction
+L11 import org.apache.spark.sql.functions.col
+L12 import org.apache.spark.sql.types.DoubleType
+L17 def v4948 ( v569 : Int ) : UserDefinedFunction =
+L18 v203 . m83 ( { v3545 : org . apache . spark . m31 . m236 . m237 => v3545 ( v569 ) } , DoubleType )
+L23 def v4949 ( v61 : String , v569 : Int ) : Column =
+L24 v4948 ( v569 ) ( col ( v61 ) )
+L27 val v4950 : UserDefinedFunction = v203 . m83 ( { v4951 : Seq [ Double ] => Vectors . dense ( v4951 . m238 ) } , v1049 )
+L31 def v4950 ( v61 : String ) : Column = v4950 ( col ( v61 ) )

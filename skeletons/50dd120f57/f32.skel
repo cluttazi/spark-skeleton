@@ -1,0 +1,23 @@
+language scala
+L13 import org.apache.spark.OTHER.OTHER
+L14 import org.apache.spark.ml.OTHER
+L15 import org.apache.spark.ml.util.Identifiable
+L16 import org.apache.spark.sql.Row
+L17 import org.apache.spark.sql.types.{DataType,StringType}
+L27 override protected def v78 : Row => Option [ v79 ] =
+L117 new v792 ( ) . m344 ( v203 . m83 ( { v774 : Row => Option ( v774 ) . map ( v772 ) . map ( _ . m337 . m345 . map ( _ . m346 . map ( v793 ) . m235 ( "" ) ) . m235 ( " " ) ) . m235 ( "" ) } , StringType ) ) . setInputCol ( v41 ) . setOutputCol ( v42 )
+L147 new v792 ( ) . m344 ( v203 . m83 ( { v774 : Row => Option ( v774 ) . map ( v772 ) . map ( _ . m337 . m347 . map ( v794 ) . m235 ( " " ) ) } , StringType ) ) . setInputCol ( v41 ) . setOutputCol ( v42 )
+L165 new v792 ( ) . m344 ( v203 . m83 ( { v774 : Row => Option ( v774 ) . map ( v772 ) . map ( _ . m337 . m338 . map ( v795 ) . m235 ( "" ) ) . m235 ( "" ) } , StringType ) ) . setInputCol ( v41 ) . setOutputCol ( v42 )
+L178 new v792 ( ) . m344 ( v203 . m83 ( { v774 : Row => Option ( v774 ) . map ( v772 ) . map ( _ . m348 . map ( _ . m349 ) . m235 ( " " ) ) } , StringType ) ) . setInputCol ( v41 ) . setOutputCol ( v42 )
+L223 override protected def v120 : DataType = v773 . m132
+L241 override protected def v120 : DataType = v773 . m132
+L259 override protected def v120 : DataType = v773 . m132
+L277 override protected def v120 : DataType = v773 . m132
+L295 override protected def v120 : DataType = v773 . m132
+L323 override protected def v78 : Row => Option [ v79 ] =
+L325 override protected def v120 : DataType = v796 . m132
+L343 override protected def v72 : Row => String =
+L356 override protected def v78 : Row => Option [ v79 ] =
+L358 override protected def v120 : DataType = v797 . m132
+L375 override protected def v72 : Row => String =
+L379 override protected def v120 : DataType = v773 . m132

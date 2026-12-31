@@ -1,0 +1,7 @@
+language scala
+L9 import org.apache.spark.internal.OTHER
+L10 import org.apache.spark.sql.SparkSession
+L69 SparkSession . getActiveSession . map {
+L69 spark =>
+L75 val v4395 = spark . sessionState . m123 ( )
+L78 Option ( v4395 . get ( v3 ) ) . map {

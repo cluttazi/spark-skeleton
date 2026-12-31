@@ -1,0 +1,6 @@
+language scala
+L9 import org.apache.spark.sql.execution.streaming.{OTHER,OTHER}
+L10 import org.apache.spark.sql.functions.col
+L11 import org.apache.spark.sql.types.StringType
+L18 val v6010 = spark . readStream . format ( v1829 [ v5226 ] . m153 ) . option ( "host" , v1572 ) . option ( "port" , v4221 . m172 ) . option ( "path" , v6029 ) . load ( ) . withColumn ( "n1702" , col ( "n1333.n1334.n1702" ) ) . withColumn ( "n1337" , v4301 ( col ( "n1702" ) . cast ( StringType ) ) ) . writeStream . format ( v1829 [ v5228 ] . m153 ) . option ( "n44" , "n1552" ) . queryName ( "n1552" ) . option ( "n1704" , "n1337" ) . option ( "checkpointLocation" , new v1880 ( v5659 . m1906 , "n1705" ) . m172 ) . start ( )
+L45 v6010 . stop ( )

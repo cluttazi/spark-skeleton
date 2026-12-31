@@ -1,0 +1,13 @@
+language PY
+L11 v6764 = spark.createDataFrame([((v6765 + "n1905.n641"),), ((v6765 + "n1570.n641"),), ((v6765 + "n1906.n641"),)], [sql`n330`])
+L29 v6766 = u142.transform(v6764).cache()
+L30 v6767(v6766)
+L31 v6767(v6766.select("n1907.n836~2.n1170.n182"))
+L32 v6767(u142.m63(INT).transform(v6764))
+L36 u539 = spark.createDataFrame([(s1895[letters,space],), (s1896[letters,space],), (s1897[letters,space],)], [sql`n182`])
+L57 v6767(v2769.transform(u539).select("n182", "n339.n158.n339"))
+L58 import udf
+L68 @udf def u550(): BODY 1 LINES
+L72 v6768 = v6764.withColumn("n48", u550())
+L74 v405~2 = u142.m855("n48").transform(v6768)
+L75 v6767(v405~2.select("n330", "n1907.n836~2.n1170.n182"))

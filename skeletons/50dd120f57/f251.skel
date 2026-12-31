@@ -1,0 +1,27 @@
+language scala
+L12 import org.apache.spark.ml.star
+L13 import org.apache.spark.ml.param.star
+L14 import org.apache.spark.ml.util.star
+L15 import org.apache.spark.sql.types.star
+L16 import org.apache.spark.sql.{DataFrame,Dataset}
+L54 class v3163 ( override val v125 : String ) extends Estimator [ v3164 ] with v3165 with v134
+L67 def v3166 : Array [ Transformer ] = $ ( v603 )
+L70 def v3167 ( v25 : Array [ Transformer ] ) : this . type = v788 ( v603 , v25 )
+L72 def v3167 ( v25 : java . m204 . m1051 [ Transformer ] ) : this . type = v788 ( v603 , v25 . m445 . m238 )
+L77 override def v777 ( v50 : Dataset [ _ ] ) : v3164 =
+L78 v778 ( { import v3163 . _ import v50 . sparkSession . implicits . _ val v3168 = v3166 if ( v3168 . isEmpty ) { throw new v1856 ( s1286[letters,space] ) } if ( ! ( v3169 . m1197 v3170 v3171 ) ) { throw new v1856 ( s1287[letters,space] ) } val v3148 = new v3172 ( ) v3148 . set ( v3148 . m1198 , v3171 ) val v3173 = v3168 ( 0 ) val ( v3174 , v3175 ) = v3176 . m1199 ( v3173 , v3171 ) val v603 = v3168 . map ( _ . m574 ) val v877 = v3168 . map ( v3176 . m1200 ) val v3177 = v3168 . map ( _ . transform ( v50 ) ) val v3178 = v3177 . map ( v3148 . transform ( _ ) ) val v3179 = v3178 . map ( _ . select ( v3174 ) . first ( ) ( 0 ) . m172 . m744 ) val v3180 = v3179 . m77 . m393 ( Double . m1201 , - 1 ) { case ( v3181 , v3182 ) => if ( v3181 . m4 . isNaN || v3175 . lt ( v3181 . m4 , v3182 . m4 ) ) v3182 else v3181 } . m5 val v3183 = v3177 ( v3180 ) v3148 . set ( v3148 . m1198 , v3169 . m1202 ) val v3184 = ( v603 , v3179 , v877 ) . m353 . m71 . toDF ( v3185 , v3186 , v3187 ) new v3164 ( v125 ) . m1203 ( v3168 ( v3180 ) ) . m1204 ( v3183 ) . m1205 ( v3148 . transform ( v3183 ) ) . m1206 ( v3148 . m1207 ) . m1208 ( v3184 ) } , v50 . columns . m69 )
+L122 def v159 ( v47 : StructType ) : StructType = v3166 ( 0 ) . transformSchema ( v47 )
+L135 def v3188 : Transformer = $ ( v3164~2 )
+L137 def v3189 ( v71 : Transformer ) : this . type = v788 ( v3164~2 , v71 )
+L141 class v3164 ( val v125 : String ) extends Model [ v3164 ] with v129 with v770 with v3190 with v134
+L153 def v3191 : DataFrame = $ ( v3192 )
+L155 def v3193 ( v71 : DataFrame ) : this . type = v788 ( v3192 , v71 )
+L163 def v3194 : Dataset [ _ ] = $ ( v3195 )
+L165 def v3196 ( v71 : DataFrame ) : this . type = v788 ( v3195 , v71 )
+L173 def v3197 : Dataset [ _ ] = $ ( v3198 )
+L175 def v3199 ( v71 : DataFrame ) : this . type = v788 ( v3198 , v71 )
+L183 def v3200 : Dataset [ _ ] = $ ( v3184 )
+L185 def v3201 ( v71 : DataFrame ) : this . type = v788 ( v3184 , v71 )
+L191 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L192 v155 [ DataFrame ] ( v3188 . transform ( v50 ) , v50 . columns . m69 )
+L197 override def v159 ( v47 : StructType ) : StructType = v3188 . transformSchema ( v47 )

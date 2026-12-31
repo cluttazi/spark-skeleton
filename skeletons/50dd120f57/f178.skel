@@ -1,0 +1,23 @@
+language scala
+L7 import org.apache.spark.ml.param.ParamMap
+L8 import org.apache.spark.sql.types.{ArrayType,StringType,StructType}
+L115 v262 . transformSchema ( StructType ( v141 ) )
+L180 v262 . transformSchema ( StructType ( v141 ) )
+L203 spark
+L205 new v1052 ( ) . m606 ( Map ( "n414" -> "|" ) ) . write . overwrite ( ) . save ( v39 )
+L208 val v262 = new v1052 ( ) . m606 ( Map ( "n414" -> ";" ) )
+L209 val v54 = v262 . write . overwrite ( )
+L210 v262 . clear ( v262 . m766 )
+L213 v54 . save ( v39 )
+L223 spark
+L224 val v2429 = new v1052 ( ) . m606 ( Map ( "n414" -> ";" ) )
+L225 v2429 . set ( v2429 . m766 , "" )
+L227 v2429 . write . overwrite ( ) . save ( v39 )
+L278 v2430 . transformSchema ( StructType ( v141 ) )
+L287 spark
+L288 val v2431 = v2432 . transformSchema ( StructType ( v141 ) )
+L289 assert ( v2431 ( v2432 . m261 ) . m78 === ArrayType ( StringType ) )
+L298 val v2433 = v2434 . transformSchema ( StructType ( v141 ) )
+L299 assert ( v2433 ( v2434 . m261 ) . m78 === ArrayType ( StringType ) )
+L305 v2435 . transformSchema ( StructType ( v141 ) )
+L329 v2436 . transformSchema ( StructType ( v141 ) )

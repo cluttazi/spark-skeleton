@@ -1,0 +1,49 @@
+language scala
+L13 import org.apache.spark.ml.{Pipeline,PipelineModel}
+L14 import org.apache.spark.sql.Row
+L15 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L16 import org.apache.spark.sql.types.{ArrayType,StringType,StructType}
+L24 private val v207~2 = new StructType ( ) . add ( "n163" , StringType ) . add ( "n58" , StringType )
+L25 private val v47 = new StructType ( ) . add ( "n59" , ArrayType ( v207~2 ) ) . add ( "n710" , StringType )
+L38 private def v1 ( v605 : String = s1068[letters] ) : Row =
+L39 val v255 = new GenericRowWithSchema ( Array [ Any ] ( "n316" , "n361" ) , v207~2 )
+L40 new GenericRowWithSchema ( Array [ Any ] ( Seq ( v255 ) , v605 ) , v47 )
+L43 private def v1608 ( v27 : v2559 , v162 : Row = v1 ( ) ) : v257 =
+L44 val v2386 = v78 . m862 ( v27 ) . m79 [ Row => Option [ v79 ] ]
+L45 v2205 . m172 ( v2386 ( v162 ) . m40 ) . m156 . m743
+L55 val v44 = v73 . m862 ( v517 ) . m79 [ Row => String ] . apply ( v1 ( ) )
+L56 assert ( v44 . contains ( s1069[digits,letters] ) )
+L86 v1608 ( v27 , v1 ( Option . empty [ String ] . m75 ) )
+L143 val v162 = Seq . empty [ String ] . toDF ( "n182" )
+L148 val v167 = new v1758 ( ) . m608 ( "n182" ) . m909 ( "n155" ) . m500 ( s1070[letters] ) . m530 ( "n328" )
+L150 v1645 . foreach ( v167 . m614 )
+L151 val v2560 = v167 . m615
+L152 v167 . write . overwrite ( ) . save ( v39 )
+L155 assert ( v1171 . transform ( v162 ) . collect ( ) . isEmpty )
+L156 assert ( v1171 . m615 == v2560 )
+L157 val v2199 = v73 . m862 ( v1171 ) . m79 [ Row => String ] . apply ( v1 ( ) )
+L158 assert ( v2199 . contains ( s1071[letters] ) )
+L186 val v162 = Seq . empty [ String ] . toDF ( "n182" )
+L198 assert ( v262 . transformSchema ( v162 . schema ) . fieldNames . contains ( "n39" ) )
+L200 val v12 = new Pipeline ( ) . setStages ( Array ( v262 ) ) . fit ( v162 ) . transform ( v162 )
+L201 assert ( v12 . collect ( ) . isEmpty )
+L205 assert ( v73 . m862 ( v262 ) . m79 [ Row => String ] . apply ( v1 ( ) ) == v2561 )
+L226 val v162 = Seq . empty [ String ] . toDF ( "n182" )
+L228 assert ( v2562 . transformSchema ( v162 . schema ) . fieldNames . contains ( "n39" ) )
+L232 val v12 = new Pipeline ( ) . setStages ( Array ( v262 ) ) . fit ( v162 ) . transform ( v162 )
+L233 assert ( v12 . columns . contains ( "n39" ) )
+L234 assert ( v12 . collect ( ) . isEmpty )
+L249 v262 . transformSchema ( Seq . empty [ String ] . toDF ( "n182" ) . schema )
+L261 val v162 = Seq . empty [ String ] . toDF ( "n182" )
+L263 v262 . transformSchema ( v162 . schema )
+L266 v262 . transformSchema ( v162 . schema )
+L281 val v1943 = new Pipeline ( ) . setStages ( Array ( v262 ) ) . fit ( Seq . empty [ String ] . toDF ( "n182" ) )
+L283 v1943 . write . save ( v39 )
+L284 val v427 = spark . read . text ( s1072[letters] ) . collect ( )
+L285 assert ( v427 . m117 )
+L286 assert ( v427 . forall ( v1 => ! v1 . getString ( 0 ) . contains ( v2563 ) ) )
+L287 val v1171 = PipelineModel . load ( v39 ) . m668 . head . m79 [ v1052 ]
+L288 assert ( ! v1171 . isSet ( v1171 . m21 ) )
+L289 assert ( ! v1171 . isSet ( v1171 . m22 ) )
+L291 v1171 . m398 ( )
+L292 assert ( v1171 . m640 == s1073[letters] )

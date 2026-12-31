@@ -1,0 +1,46 @@
+language scala
+L9 import org.apache.spark.ml.OTHER.OTHER
+L10 import org.apache.spark.ml.linalg.{DenseVector,SparseVector,Vector,Vectors}
+L11 import org.apache.spark.ml.param.ParamMap
+L12 import org.apache.spark.ml.util.MLReadable
+L13 import org.apache.spark.sql.star
+L14 import org.apache.spark.sql.functions.{col,lit,when}
+L20 lazy val v55 : DataFrame = Seq ( ( Vectors . sparse ( INT , Seq ( ( 0 , FLOAT ) , ( INT , FLOAT ) ) ) , Vectors . dense ( FLOAT , FLOAT , 0 ) ) , ( Vectors . sparse ( INT , Seq ( ( 0 , FLOAT ) , ( INT , FLOAT ) ) ) , Vectors . dense ( FLOAT , FLOAT , 0 ) ) ) . toDF ( "n1497" , "n1498" )
+L25 lazy val v5881 : DataFrame = Seq ( v1771 ( Vectors . sparse ( INT , Array . empty [ Int ] , Array . empty [ Double ] ) ) , v1771 ( Vectors . dense ( FLOAT , FLOAT , FLOAT , FLOAT ) ) ) . toDF ( "n703" )
+L30 lazy val v5882 : DataFrame = v5881 . unionByName ( v5881 . limit ( 1 ) . select ( when ( lit ( false ) , col ( "n703" ) ) . as ( "n703" ) ) )
+L38 val v2278 = new v4054 ( ) . setInputCol ( "n1497" ) . setOutputCol ( "n1499" ) . fit ( v55 ) . transform ( v55 )
+L39 assert ( v2278 . head ( ) . getAs [ SparseVector ] ( "n1499" ) . m239 === INT )
+L41 val v2280 = new v4054 ( ) . setInputCol ( "n1498" ) . setOutputCol ( "n1500" ) . fit ( v55 ) . transform ( v55 )
+L42 assert ( v2280 . head ( ) . getAs [ DenseVector ] ( "n1500" ) . m239 === INT )
+L46 val v1686 = new v4054 ( ) . setInputCol ( "n703" ) . setOutputCol ( "n1419" ) . fit ( v5881 )
+L47 assert ( v1686 . m1890 . isEmpty )
+L49 val v1078 = v1686 . transform ( v5881 )
+L50 val v5883 = v1078 . select ( "n1419" ) . collect ( ) . map ( _ . getAs [ Vector ] ( 0 ) )
+L51 assert ( v5883 . forall ( _ . m239 == 0 ) )
+L52 assert ( v5166 . m1252 ( v1078 . schema ( sql`n1419` ) ) . m1891 . contains ( 0 ) )
+L58 override def v1649 : MLReadable [ _ ] = v4054
+L60 override def v2229 : MLReadable [ _ ] = v4055
+L67 val v1686 = new v4055 ( ) . setIndices ( Array . empty [ Int ] ) . setInputCol ( "n703" ) . setOutputCol ( "n1419" )
+L72 val v5884 = v1686 . copy ( ParamMap . empty )
+L73 assert ( v5884 . m1890 . isEmpty )
+L74 assert ( v5884 . m574 == v1686 . m574 )
+L75 assert ( v5884 . m804 == v1686 . m804 )
+L76 assert ( v5884 . m261 == v1686 . m261 )
+L84 v1686 . write . overwrite ( ) . save ( v5885 . m814 )
+L88 val v15 = v1686 . transform ( v5882 ) . select ( "n1419" )
+L89 val v581 = v5886 . transform ( v5882 ) . select ( "n1419" )
+L90 assert ( v5166 . m1252 ( v581 . schema ( sql`n1419` ) ) . m1891 . contains ( 0 ) )
+L91 assert ( v5538 ( v15 , v581 ) )
+L105 val v1817 = v1686 . transformSchema ( v5882 . schema )
+L106 val v1078 = v1686 . transform ( v5882 )
+L107 val v421 = v1078 . select ( "n1419" ) . collect ( ) . map ( v1 => Option ( v1 . getAs [ Vector ] ( 0 ) ) )
+L109 assert ( v1078 . schema == v1817 )
+L110 assert ( v1078 . schema ( sql`n1419` ) . m147 )
+L111 assert ( v421 . count ( _ . isEmpty ) == 1 )
+L112 assert ( v421 . m354 . forall ( _ . m239 == 0 ) )
+L113 assert ( v5166 . m1252 ( v1078 . schema ( sql`n1419` ) ) . m1891 . contains ( 0 ) )
+L122 val v2116 = v5881 . select ( lit ( FLOAT ) . as ( "n703" ) )
+L124 v1686 . transform ( v2116 )
+L129 val v5887 = v5881 . withColumn ( "n1419" , lit ( FLOAT ) )
+L131 v1686 . transform ( v5887 )
+L140 override def v1649 : MLReadable [ _ ] = v4055

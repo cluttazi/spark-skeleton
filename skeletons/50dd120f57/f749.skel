@@ -1,0 +1,8 @@
+language scala
+L11 import org.apache.spark.ml.linalg.OTHER
+L12 import org.apache.spark.sql.types.{StructField,StructType}
+L53 val v7942 = StructField ( "n703" , v555 . m241 )
+L54 val v7535 = new v7049 ( ) . m2352 ( v7508 = 1 , v7515 = v7942 , v3714 = 1 )
+L58 val v7464~2 = v7464 ( v7494 = 0 , v7660 = v4855 ( new v7574~2 ( v7535 ) ) , v47 = StructType ( Seq ( v7942 ) ) , v5024 = 1 , v7529 = 0 , v7557 = v7535 , v7575 = v7575~2 ( INT , s2167[digits] , INT , v7928 = false ) , v7608 = v7608~2 ( "n64" , "n703" , None , None , None ) , v7563 = "" , v3779 = None , v7521 = 1 , v7525 = None , v7546 = None , v7538 = Some ( Array ( 1 ) ) )
+L73 val v7627 = v7467 ( v7634 = v7464~2 , v5249 = 0 , v5250 = 0 , v7531 = new v7929 ( 0 ) , v7930 = v7930~2 ( s2168[digits] , Array ( 0 ) , INT ) , v7931 = true , v7932 = false , v7933 = true , v7934 = false )
+L84 v7943 ( v7627 , v6962 )

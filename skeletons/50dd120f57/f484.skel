@@ -1,0 +1,27 @@
+language scala
+L7 import org.apache.spark.SparkException
+L8 import org.apache.spark.ml.feature.{OTHER,StringIndexer}
+L9 import org.apache.spark.sql.DataFrame
+L20 lazy val v5534 = spark . createDataFrame ( Seq ( ( 0 , INT , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( INT , INT , FLOAT , FLOAT , INT ) , ( INT , INT , FLOAT , FLOAT , INT ) ) ) . toDF ( v3153 : _ * )
+L29 val v5624 = v5625 . transform ( v5534 )
+L31 assert ( v5624 . schema ( v42 ) . m200 . m172 ( ) == s1538[digits,letters,quote,backslash] )
+L37 val ( v3153 : Array [ String ] , v5626 : String , v5627 : DataFrame ) = v5628
+L47 val v5624 = v5625 . transform ( v5627 )
+L50 case v1856~2 : SparkException =>
+L63 val ( v3153 : Array [ String ] , v5626 : String , v5627 : DataFrame ) = v5628
+L70 val v5629 = v5630 . transform ( v5627 )
+L73 val v5631 = v5629 . schema ( v42 ) . m200 . m1296 ( v3159 . m1801 )
+L77 assert ( v5631 . contains ( v5632 ) )
+L78 val v5633 = v5631 . m1296 ( v5632 )
+L80 assert ( v5633 . contains ( v5634 ) )
+L81 val v5635 = v5633 . m1802 ( v5634 )
+L83 assert ( v5635 ( 0 ) . contains ( v5636 ) )
+L84 assert ( v5635 ( 0 ) . m1803 ( v5636 ) . contains ( "n1585" ) )
+L85 assert ( v5635 ( 0 ) . m1803 ( v5636 ) . contains ( "n1586" ) )
+L86 assert ( v5635 ( 0 ) . m1803 ( v5636 ) . contains ( "n361" ) )
+L87 assert ( v5635 ( 0 ) . m1803 ( v5636 ) . contains ( "n1587" ) )
+L91 def v5628 : ( Array [ String ] , String , DataFrame ) =
+L94 val v50 = spark . createDataFrame ( Seq ( ( "n361" , INT , FLOAT , FLOAT , 0 ) , ( "n1586" , INT , FLOAT , FLOAT , 1 ) , ( "n1585" , INT , FLOAT , FLOAT , INT ) , ( "n1587" , INT , FLOAT , FLOAT , INT ) ) ) . toDF ( v3153 : _ * )
+L102 val v5394 = new StringIndexer ( ) . setInputCol ( "n660~2" ) . setOutputCol ( v5626 ) . fit ( v50 )
+L103 val v5627 = v5394 . transform ( v50 ) . toDF ( )
+L104 ( v3153 , v5626 , v5627 )

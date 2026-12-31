@@ -1,0 +1,49 @@
+language PY
+L6 import pyspark.sql.types, pyspark.sql.functions
+L9 import SQLContext
+L12 spark = u224()
+L13 sc = SQLContext(spark.sparkContext)
+L16 class u426():
+L17   def u383(v22):
+L18     v47 = pyspark.sql.types.StructType([pyspark.sql.types.StructField("n1445", pyspark.sql.types.StringType(), nullable=True), pyspark.sql.types.StructField("n316", pyspark.sql.types.StringType(), nullable=True), pyspark.sql.types.StructField("n1446", pyspark.sql.types.StringType(), nullable=True), pyspark.sql.types.StructField("n1456", pyspark.sql.types.IntegerType(), nullable=True), pyspark.sql.types.StructField("n1457", pyspark.sql.types.IntegerType(), nullable=True)])
+L28     return sc.createDataFrame([(s327[digits], "n660~2", "n660", 1, 1), (s327[digits], "n712", "n660", INT, 1), (s327[digits], "n660~2", "n712~2", 1, INT), (s323[digits], "n1458", "n1458~2", 1, 1), (s323[digits], "n1459", "n1458~2", INT, 1), (s328[digits], "n712", "n712~2", 1, 1)], v47)
+L40   def u422(v22):
+L43     v55 = v22.u383()
+L44     v1686 = v5394.fit(v55)
+L45     v5395 = v1686.transform(v55)
+L47     assert (v5395.count() == v55.count())
+L49     assert (0 == v5395.filter((pyspark.sql.functions.col("n1456") != pyspark.sql.functions.col("n1460"))).count())
+L51   def u423(v22):
+L59     v55 = v22.u383()
+L60     v1686 = v5396.fit(v55)
+L61     v5395 = v1686.transform(v55)
+L63     assert (v5395.count() == v55.count())
+L64     assert (v5395.filter((pyspark.sql.functions.col("n1460") <= 0)).count() == 0)
+L65     assert (v5395.filter((pyspark.sql.functions.col("n1461") <= 0)).count() == 0)
+L67     assert (0 == v5395.filter((pyspark.sql.functions.col("n1456") != pyspark.sql.functions.col("n1460"))).count())
+L69     assert (0 == v5395.filter((pyspark.sql.functions.col("n1457") != pyspark.sql.functions.col("n1461"))).count())
+L71   def u424(v22):
+L79     v55 = v22.u383()
+L80     v1686 = v5396.fit(v55)
+L81     v5395 = v1686.transform(v55)
+L83     assert (v5395.filter((pyspark.sql.functions.col("n1460") <= 0)).count() == 0)
+L84     assert (v5395.filter((pyspark.sql.functions.col("n1461") <= 0)).count() == 0)
+L86     v5397 = v1686.m1108(v5395.select("n1445", "n1460", "n1461"))
+L90     assert (v5397.select("n1445", "n316").distinct().orderBy("n1445", "n316").collect() == v55.select("n1445", "n316").distinct().orderBy("n1445", "n316").collect())
+L101     assert (v5397.select("n1445", "n1446").distinct().orderBy("n1445", "n1446").collect() == v55.select("n1445", "n1446").distinct().orderBy("n1445", "n1446").collect())
+L109   def u425(v22):
+L117     v55 = v22.u383()
+L118     v1686 = v5396.fit(v55)
+L119     v5395 = v1686.transform(v55)
+L121     assert (v5395.count() == v55.count())
+L122     assert (v5395.filter((pyspark.sql.functions.col("n1460") <= 0)).count() == 0)
+L123     assert (v5395.filter((pyspark.sql.functions.col("n1461") <= 0)).count() == 0)
+L125     v5398 = v55.select("n1445", "n316").distinct().count()
+L126     v5399 = v55.select("n1445", "n1446").distinct().count()
+L128     assert (v5395.select("n1460").distinct().count() == v5398)
+L129     assert (v5395.select("n1461").distinct().count() == v5399)
+L131     v5400 = v5395.select(pyspark.sql.functions.min("n1460").alias("n1462"), pyspark.sql.functions.max("n1460").alias("n1463"), pyspark.sql.functions.min("n1461").alias("n1464"), pyspark.sql.functions.max("n1461").alias("n1465")).first()
+L138     assert ((v5400["n1462"] == 1) and (v5400["n1463"] == v5398))
+L139     assert ((v5400["n1464"] == 1) and (v5400["n1465"] == v5399))
+L141     v5397 = v1686.m1108(v5395).select("n1445", "n316", "n1446").orderBy("n1445", "n316", "n1446")
+L147     assert (v55.select("n1445", "n316", "n1446").orderBy("n1445", "n316", "n1446").collect() == v5397.collect())

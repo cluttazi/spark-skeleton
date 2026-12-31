@@ -1,0 +1,12 @@
+language scala
+L8 import org.apache.spark.sql.Row
+L24 val v213 = spark
+L25 assert ( v213 . m151 . m117 )
+L27 val v27 = new v1380~2 ( ) . m530 ( s1125[letters] )
+L28 v27 . set ( v27 . m973 , v1815 ( Map ( ( null : String ) -> s1126[letters] , s1127[letters] -> ( null : String ) , s1128[letters] -> s1129[letters] ) ) )
+L35 v27 . write . overwrite ( ) . save ( v39 )
+L41 val v965 = v1643 . m700 ( Row . empty , v97 = false , None )
+L42 assert ( v965 ( s504[letters] ) == s1125[letters] )
+L43 assert ( v965 ( s1128[letters] ) == s1129[letters] )
+L44 assert ( v965 . m361 . forall ( v19 => v19 != null ) )
+L45 assert ( ! v965 . values . exists ( v25 => v25 == null || v25 . contains ( s1126[letters] ) ) )

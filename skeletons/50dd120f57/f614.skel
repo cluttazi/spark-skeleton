@@ -1,0 +1,19 @@
+language scala
+L13 import org.apache.spark.ml.linalg.DenseVector
+L14 import org.apache.spark.ml.linalg.OTHER.OTHER
+L15 import org.apache.spark.ml.param.star
+L16 import org.apache.spark.ml.util.Identifiable
+L17 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L18 import org.apache.spark.sql.functions.{col,udf}
+L19 import org.apache.spark.sql.types.{FloatType,StructType}
+L20 import org.apache.spark.sql.{DataFrame,Dataset}
+L34 class v6573 ( val v125 : String ) extends Transformer with v769 with v127 with v770 with v129 with v134
+L205 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L206 v155 [ DataFrame ] ( { val v6574 = v138 . m58 ( "n981" ) ( v50 . columns . m59 ) val v1078 = new v6575 ( ) . setInputCol ( v639 ) . setOutputCol ( v6574 ) . m2030 ( v6576 ) . m2031 ( v6577 ) . m2032 ( v6578 , v6579 ) . m2033 ( v6578 , v6579 ) . normalize ( v6580 , v6581 , v6582 ) . m2034 ( FloatType ) . transform ( v50 ) val v6583 = if ( v6584 ) { v1078 . na . drop ( List ( v6574 ) ) } else { v1078 } val v6585 = if ( v6586 ) v6587 else v6588 val v6589 = v3634 ( "n1877" , v1078 ) val v325 = v6590 . m2035 ( Map ( v6591 -> v6574 ) ) . m2036 ( Map ( v6589 -> v6585 ) ) . transform ( v6583 ) . drop ( v6574 ) val v12 = if ( v6586 ) { val v6592 = udf ( v6593 ) v325 . withColumn ( v146 , v6592 ( col ( v6589 ) ) ) } else { val v6592 = udf ( v6594 ) v325 . withColumn ( v146 , v6592 ( col ( v6589 ) ) ) } v12 . drop ( v6589 ) } , v50 . columns . m69 )
+L251 val v6594 : Seq [ Float ] => DenseVector = ( v1683 : Seq [ Float ] ) =>
+L252 new DenseVector ( v1683 . map ( _ . m744 ) . m238 )
+L255 val v6593 : Seq [ Seq [ Seq [ Float ] ] ] => DenseVector = ( v1683 : Seq [ Seq [ Seq [ Float ] ] ] ) =>
+L256 new DenseVector ( v1683 . map ( _ . head . head . m744 ) . m238 )
+L259 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L266 override def v159 ( v47 : StructType ) : StructType =
+L267 v47 . add ( v146 , v1049 )

@@ -1,0 +1,44 @@
+language scala
+L8 import org.apache.spark.SparkContext
+L9 import org.apache.spark.OTHER.OTHER
+L10 import org.apache.spark.sql.{Column,DataFrame,SparkSession}
+L21 def v3692 ( spark : SparkSession , v2009 : v3693 ) : Int =
+L22 val v3694 = v3695 ( spark . sparkContext , v2009 )
+L24 val v3696 = spark . sparkContext . m309 . get ( "spark.executor.cores" ) . m212
+L25 val v3697 = v3696 / v3694
+L28 v3697
+L32 val v3698 = v3699 ( spark , v2009 )
+L33 val v3697 = v3698 / v3694
+L36 v3697
+L46 def v3700 ( v55 : DataFrame , v3569 : Column ) : Array [ Long ] =
+L49 val v3701 : Array [ ( Int , Long ) ] = v55 . rdd . mapPartitionsWithIndex ( { case ( v569 , v200 ) => v201 ( ( v569 , v200 . m239 . m300 ) ) } , true ) . collect ( )
+L53 v3701 . sortBy ( v570 => v570 . m4 ) . map ( v570 => v570 . m5 )
+L62 def v3699 ( spark : SparkSession , v2009 : v3693 , v3702 : Option [ String ] = None ) : Int =
+L67 val v3703 = spark . sparkContext . m309 . getOption ( "spark.master" )
+L68 if ( v3703 . m47 )
+L74 v3703
+L85 val v3704 = v3705 ( spark )
+L88 v3704
+L91 val v3704 = v3705 ( spark )
+L94 v3704
+L100 val v3704 = v3705 ( spark )
+L103 v3704
+L107 def v3695 ( sparkContext : SparkContext , v2009 : v3693 ) : Int =
+L109 val v3706 = sparkContext . m309 . getOption ( "spark.task.cpus" )
+L110 if ( v3706 . isEmpty )
+L113 v3706 . m74 ( s327[digits] ) . m212
+L122 def v3707 ( spark : SparkSession ) : String =
+L123 val v3708 = v3709 . m1312 ( spark )
+L124 v3708 . m1313 . m1314 . m351 . flatMap ( { case ( v3710 , _ ) => if ( v3710 . m1315 == "n1294" ) Some ( v3711 ( v3710 . m1316 ) ) else None } ) . head
+L141 def v3712 ( spark : SparkSession ) : Array [ ( Int , String ) ] =
+L142 val v3708 = v3709 . m1312 ( spark )
+L143 v3708 . m1313 . m1314 . m351 . flatMap ( { case ( v3710 , _ ) => if ( v3710 . m1315 == "n1294" ) None else if ( v3710 . m1315 == "n532" ) None else Some ( ( v3710 . m1315 . m212 , v3711 ( v3710 . m1316 ) ) ) } ) . m238
+L150 def v3705 ( spark : SparkSession ) : Int =
+L152 spark . range ( 0 , 1 ) . map ( _ => java . m332 . m1317 . m1318 . m1319 ) . collect . head
+L161 def v3713 ( spark : SparkSession , v3714 : Int , v2009 : v3693 ) : Int =
+L162 val v3715 = v3712 ( spark )
+L164 if ( ! v3715 . isEmpty )
+L166 v3715 . m69 * v3714
+L169 val v3702 = spark . sparkContext . m1313
+L173 v3702 match
+L184 val v3716 = v3709 . m1312 ( spark ) . m1313 . m1314 . m239

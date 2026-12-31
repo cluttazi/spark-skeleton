@@ -1,0 +1,22 @@
+language scala
+L11 import org.apache.spark.sql.Row
+L12 import org.apache.spark.sql.types.DataType
+L20 def v2299 ( v1 : Row ) : v619 = v78 ( v1 ) . m40 . m79 [ v619 ]
+L22 def v396 : DataType = v120
+L26 def v2299 ( v1 : Row ) : v619 = v78 ( v1 ) . m40 . m79 [ v619 ]
+L28 def v396 : DataType = v120
+L84 val v1608 = v2300 ( v1587 . m907 ( Row . empty ) )
+L85 assert ( v1608 . m72 ( "n552" ) . m469 [ String ] == "n153" )
+L87 val v874 = v1608 . m72 ( "n885" ) . m743
+L88 val v450 ( v2077 ) = v874 . m72 ( "n158" )
+L94 val v708 = v1608 . m72 ( "n886" ) . m743
+L95 assert ( v708 . m72 ( "n887" ) . m469 [ Boolean ] )
+L96 assert ( v708 . m72 ( "n160" ) . m469 [ String ] == s337[digits] )
+L101 assert ( v2301 . m326 == v2302 . m132 )
+L103 assert ( v2301 . m326 == v2303 . m132 )
+L107 assert ( v2304 . m326 == v933 . m132 )
+L109 assert ( v2304 . m326 == v927 . m132 )
+L124 val v1608 = v2300 ( v1587 . m907 ( Row . empty ) )
+L125 val v874 = v1608 . m72 ( "n885" ) . m743
+L126 val v450 ( v2077 ) = v874 . m72 ( "n158" )
+L129 val v450 ( v885 ) = v1608 . m72 ( "n161" )

@@ -1,0 +1,6 @@
+language scala
+L7 import org.apache.spark.sql.DataFrame
+L8 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L39 private [ v87 ] def v8112 ( v55 : DataFrame ) : DataFrame =
+L40 val v3839 = ExpressionEncoder ( v55 . schema )
+L41 v55 . mapPartitions ( v8113 ) ( v3839 )

@@ -1,0 +1,14 @@
+language scala
+L7 import org.apache.spark.storage.StorageLevel
+L13 val v55 = Seq ( 1 , INT , INT ) . toDF ( "n226" )
+L15 val v12 = v4689~2 . transform ( v55 )
+L17 v12 . count ( )
+L18 assert ( v12 . storageLevel != = StorageLevel . m1981 )
+L22 v12 . unpersist ( )
+L27 val v55 = Seq ( INT , INT , INT ) . toDF ( "n1009" )
+L29 val v12 = v4689~2 . transform ( v55 )
+L30 assert ( v12 . storageLevel === StorageLevel . m1981 )
+L40 val v1696 = v4689~2 . copy ( new org . apache . spark . m31 . m750 . m751 ( ) )
+L41 assert ( v1696 . m79 [ v4689 ] . m1982 )
+L45 val v55 = Seq ( 1 , INT , INT ) . toDF ( "n226" )
+L47 assert ( v4689~2 . transformSchema ( v55 . schema ) === v55 . schema )

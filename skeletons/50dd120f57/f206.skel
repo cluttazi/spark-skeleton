@@ -1,0 +1,10 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.DataFrame
+L28 lazy val v55 : DataFrame = Seq ( ( s1160[letters,space] , new v1880 ( v2697 , "n1091.n1092" ) . m172 ) , ( s1168[letters,space] , new v1880 ( v2697 , "n1093.n1092" ) . m172 ) , ( s1169[letters,space] , new v1880 ( v2697 , "n1094.n1092" ) . m172 ) ) . toDF ( "n182" , "n566" )
+L34 v2700 . transform ( v55 ) . collect ( ) . map ( v1 => v1 . getString ( 1 ) ) . foreach ( v288 => assert ( new v1880 ( v288 ) . length ( ) > INT ) )
+L42 v2700 . m994 ( "n1113" ) . transform ( v55 ) . select ( "n96" ) . collect ( ) . foreach ( v774 => assert ( v2765 . contains ( v774 . getStruct ( 0 ) . getString ( 0 ) ) ) )
+L46 lazy val v2698~2 : DataFrame = Seq ( ( s1170[digits,letters,space,edge,quote] + s1171[digits,letters,edge,quote] + s1172[digits,letters,space,quote] + s1173[letters,space,quote] + s1174[letters,space] , new v1880 ( v2697 , "n1091.n1092" ) . m172 ) ) . toDF ( "n182" , "n566" )
+L63 v2766 . transform ( v2698~2 ) . collect ( ) . map ( v1 => { val v288 = v1 . getAs [ String ] ( "n566" ) assert ( new v1880 ( v288 ) . length ( ) > INT ) } )
+L70 override def v2069 ( ) : Seq [ v2070 [ v1459 ] ] = Seq ( new v2070 ( v2700 , v55 ) )
+L72 override def v1649 : MLReadable [ _ ] = v1459

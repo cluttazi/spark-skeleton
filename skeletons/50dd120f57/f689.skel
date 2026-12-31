@@ -1,0 +1,20 @@
+language PY
+L1 import pyspark.sql.types
+L2 import pyspark.sql.functions
+L4 v47 = pyspark.sql.types.StructType([pyspark.sql.types.StructField("n38", pyspark.sql.types.StringType(), False)])
+L10 v55 = spark.read.format("text").schema(v47).load(s2115[letters])
+L16 print((s1982[letters,space,edge] + str(v55.count())))
+L18 v55.printSchema()
+L19 v6767(v55)
+L22 v6832 = v7446().m2192("n38").transform(v55).withColumn("n2126", pyspark.sql.functions.lit(0)).repartition(INT)
+L31 v6832.printSchema()
+L34 v6767(v6832.drop("n38"))
+L37 v1686 = v7447().m2193(s2116[digits,letters,space]).setInputCol("n38").m2194("n2126").m2195("n2127").fit(v6832)
+L47 v7448 = v1686.m2196()
+L48 v7449 = v6832.drop("n38")
+L50 v7450 = v7449.join(v7448, "n2127")
+L51 v6767(v7450)
+L54 v3178 = v7451().transform(v7450)
+L56 v6767(v3178)
+L57 v7452 = v3178.select("n2128.*")
+L59 v6767(v7452)

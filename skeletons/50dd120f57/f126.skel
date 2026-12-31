@@ -1,0 +1,156 @@
+language scala
+L6 import org.apache.spark.ml.linalg.{DenseVector,Matrices,OTHER,SparseVector,Vector,Vectors}
+L7 import org.apache.spark.ml.param.ParamMap
+L8 import org.apache.spark.sql.{DataFrame,Row}
+L9 import org.apache.spark.sql.execution.OTHER
+L10 import org.apache.spark.sql.functions.star
+L11 import org.apache.spark.sql.types.star
+L21 val v212 = spark . conf . getOption ( v1861 )
+L23 spark . conf . set ( v1861 , "true" )
+L24 val v439 = DecimalType ( 8 , - 1 )
+L25 val types = Seq ( v439 , new StructType ( ) . add ( "n693" , v439 ) , ArrayType ( v439 ) , MapType ( StringType , v439 ) , MapType ( v439 , StringType ) )
+L27 types . foreach {
+L31 val v47 = new StructType ( ) . add ( "n182" , StringType ) . add ( "n417" , v183 )
+L32 val v253 = v1803 [ IllegalArgumentException ] ( v27 . transformSchema ( v47 ) )
+L33 assert ( v253 . m127 . contains ( s632[letters,space] ) )
+L36 finally v212 . fold ( spark . conf . unset ( v1861 ) ) ( spark . conf . set ( v1861 , _ ) )
+L42 val v212 = spark . conf . getOption ( v1861 )
+L44 spark . conf . set ( v1861 , "true" )
+L45 val v2032 = lit ( INT ) . cast ( DecimalType ( 8 , - 1 ) )
+L46 val v172 = Seq ( v2032 , struct ( v2032 . as ( "n693" ) ) , array ( v2032 ) , map ( lit ( "n48" ) , v2032 ) , map ( v2032 , lit ( "n49" ) ) )
+L49 v172 . m77 . foreach {
+L50 val v1464 = spark . range ( 1 ) . select ( lit ( "n361" ) . as ( "n182" ) , v1964 . as ( "n417" ) )
+L55 val v1869 = v1874 . transform ( v1464 ) . head ( )
+L56 assert ( v1869 . getAs [ String ] ( "n287" ) == "n287" )
+L57 assert ( v1869 . getAs [ Any ] ( "n417" ) == v1464 . head ( ) . getAs [ Any ] ( "n417" ) )
+L58 val v253 = v1803 [ IllegalArgumentException ] ( v27 . transform ( v1464 ) )
+L59 assert ( v253 . m127 . contains ( s632[letters,space] ) )
+L63 finally v212 . fold ( spark . conf . unset ( v1861 ) ) ( spark . conf . set ( v1861 , _ ) )
+L68 val v1464 = spark . range ( 1 ) . select ( lit ( "n361" ) . as ( "n182" ) , lit ( INT ) . cast ( DecimalType ( 8 , 0 ) ) . as ( "n694" ) , array ( lit ( s633[digits] ) . cast ( DecimalType ( 8 , 2 ) ) ) . as ( "n380" ) )
+L74 Seq ( v27 . transform ( v1464 ) , v188 . m88 ( spark , v723 ) , v27 . m248 ( spark ) ) . foreach {
+L74 v379 =>
+L75 assert ( v379 . schema == v27 . transformSchema ( v1464 . schema ) )
+L76 assert ( v379 . select ( "n694" , "n380" ) . head ( ) == v1464 . select ( "n694" , "n380" ) . head ( ) )
+L78 assert ( v1573 . m722 . get ( ) == 1 && v188 . m89 ( spark , v723 ) . m739 )
+L86 spark . sql ( sql`SELECT lower ( "n361~2" )` ) . toDF ( "n182" )
+L89 spark . range ( 1 ) . select ( lit ( "n361" ) . as ( "n182" ) ) . write . parquet ( v2033 )
+L90 spark . read . parquet ( v2033 ) . select ( col ( "n182" ) , col ( "n695" ) )
+L96 val v1078 = v27 . transform ( v162 )
+L97 val v1643 = v188 . m88 ( spark , v723 )
+L98 val v1584 = v27 . m248 ( spark )
+L99 Seq ( v1078 , v1643 , v1584 ) . foreach {
+L99 v379 =>
+L100 assert ( v379 . schema == v27 . transformSchema ( v162 . schema ) )
+L101 assert ( v379 . select ( v162 . columns . map ( v1084 ) : _ * ) . collect ( ) . m71 == v162 . collect ( ) . m71 )
+L102 assert ( v379 . head ( ) . getAs [ String ] ( "n287" ) == "n287" )
+L104 assert ( v188 . m89 ( spark , v723 ) . m739 && v1573 . m722 . get ( ) == 1 )
+L117 val v1677 = StructType ( Seq ( StructField ( "n49" , StringType , nullable = true , v668 ) ) )
+L118 val v47 = StructType ( Seq ( StructField ( "n182" , StringType , nullable = true , v1833 ) , StructField ( "n380" , ArrayType ( v1677 ) , nullable = true , v2034 ) , StructField ( "n696" , MapType ( StringType , v1677 ) , nullable = true , v2034 ) ) )
+L121 val v162 = spark . createDataFrame ( v2035 . m796 ( Row ( "n361" , Seq ( Row ( "n697" ) ) , Map ( "n48" -> Row ( "n697" ) ) ) , Row ( "n312" , Seq ( Row ( "n617" ) ) , Map ( "n48" -> Row ( "n617" ) ) ) ) , v47 )
+L127 val v15 = StructType ( Seq ( StructField ( "n182" , StringType , nullable = true , v2034 ) , StructField ( "n380" , ArrayType ( StructType ( Seq ( StructField ( "n49" , StringType , true , v2034 ) ) ) ) , true , v2034 ) , StructField ( "n696" , MapType ( StringType , StructType ( Seq ( StructField ( "n49" , StringType , true , v2034 ) ) ) ) , true , v2034 ) ) )
+L131 assert ( v222 . m100 ( v47 ) == v15 )
+L133 v222 . m735 ( v27 , v162 , v392 => if ( v392 == "n556" ) throw new v1855 ( s634[letters,space] ) )
+L136 val v1582 = v188 . m89 ( spark , v723 )
+L137 assert ( v1582 . m736 == 1 && v1582 . m737 == 1 && v1573 . m722 . get ( ) == 1 )
+L138 assert ( v188 . m88 ( spark , v723 ) . count ( ) == 1 && v1573 . m722 . get ( ) == 1 )
+L139 v222 . m91 ( spark , v723 , v1582 . m738 . m40 , v228 = true )
+L140 val v2036 = spark . newSession ( )
+L141 Seq ( v27 . m248 ( v2036 ) , v188 . m88 ( v2036 , v723 ) , v27 . m248 ( v2036 ) ) . foreach {
+L141 v379 =>
+L142 assert ( v379 . schema == v27 . transformSchema ( v47 ) )
+L143 val v1171 = v379 . select ( v162 . columns . map ( v1084 ) : _ * )
+L144 assert ( v1171 . schema == v15 )
+L145 assert ( v1171 . orderBy ( "n182" ) . collect ( ) . m71 == v162 . orderBy ( "n182" ) . collect ( ) . m71 )
+L147 val v2037 = v1171 . select ( col ( "n182" ) . as ( "n182" , v732 ) , col ( "n380" ) , col ( "n696" ) )
+L148 v1803 [ IllegalArgumentException ] ( v359 . m809 ( v2037 , v15 ) )
+L150 assert ( v1573 . m722 . get ( ) == INT && v188 . m89 ( v2036 , v723 ) . m739 )
+L161 val v714 = v359 . m167 ( spark , v698 )
+L162 val v1682 = v1803 [ IllegalArgumentException ] ( v359 . m169 ( spark , v714 ) )
+L163 assert ( v1682 . m127 . contains ( s635[letters,space] ) )
+L165 val v162 = spark . range ( 1 ) . select ( lit ( "n361" ) . as ( "n182" ) )
+L166 val v253 = v1803 [ IllegalArgumentException ] ( v27 . transform ( v162 ) )
+L167 assert ( v253 . m127 . contains ( s635[letters,space] ) )
+L181 val v162 = spark . range ( 1 ) . select ( lit ( "n361" ) . as ( "n182" ) , lit ( v25 ) . as ( "" ) )
+L191 val v379 = v27 . transform ( v162 )
+L192 assert ( v379 . schema == v27 . transformSchema ( v162 . schema ) )
+L193 val v1 = v379 . head ( )
+L194 assert ( v1 . getAs [ String ] ( "" ) == v25 )
+L195 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null )
+L203 assert ( v1803 [ IllegalArgumentException ] ( v425 . transformSchema ( v162 . schema ) ) . m127 . contains ( s636[letters,space] ) )
+L206 assert ( v1803 [ IllegalArgumentException ] ( v425 . transform ( v162 ) ) . m127 . contains ( s636[letters,space] ) )
+L209 assert ( v1803 [ v1855 ] ( v425 . transform ( v162 ) ) . m127 . contains ( s637[letters,space] ) )
+L222 val v47 = new StructType ( ) . add ( "n698" , v555 . m241 ) . add ( "n87" , v555 . m241 )
+L224 val v2038 = spark . createDataFrame ( v2035 . m796 ( Row ( Vectors . dense ( FLOAT ) , Vectors . sparse ( 1 , Array ( 0 ) , Array ( FLOAT ) ) ) ) , v47 )
+L232 val v162 = v2038 . select ( lit ( "n310" ) . as ( "n182" ) , v2039 . as ( "n699" , v427 ) , v1677 . as ( "n380" ) , v2040 . as ( "n700" ) , v2041 . as ( "n488~2" ) , when ( lit ( false ) , v2041 ) . as ( "n493" ) )
+L234 assert ( v162 . select ( size ( col ( "n699" ) ) , size ( col ( "n380" ) . getItem ( 0 ) . getField ( "n699" ) ) ) . head ( ) == Row ( INT , INT ) )
+L236 def v1821 ( v379 : DataFrame , v15 : StructType ) : Unit =
+L237 assert ( v379 . schema == v15 )
+L238 Seq ( col ( "n699" ) , col ( "n380" ) . getItem ( 0 ) . getField ( "n699" ) ) . foreach {
+L239 val v2042 = v379 . select ( explode ( v180 ) ) . collect ( )
+L240 assert ( v2042 . m69 == INT )
+L241 val v374 = v2042 . map ( v1 => v1 . getString ( 1 ) -> v1 . getAs [ Vector ] ( 0 ) ) . m44
+L242 assert ( v374 ( "n698" ) . m228 [ DenseVector ] )
+L243 assert ( v374 ( "n87" ) . m228 [ SparseVector ] )
+L244 assert ( v374 . values . forall ( _ . m238 . m71 == Seq ( FLOAT ) ) )
+L246 val v2043 = v379 . select ( col ( "n380" ) . getItem ( 0 ) . getField ( "n581" ) ) . head ( ) . getSeq [ Vector ] ( 0 )
+L247 assert ( v2043 . head . m228 [ DenseVector ] && v2043 ( 1 ) . m228 [ SparseVector ] )
+L248 val v2044 = v379 . select ( explode ( col ( "n700" ) ) ) . collect ( ) . map {
+L249 v1 . getAs [ Vector ] ( 0 ) . m152 -> v1 . getAs [ Vector ] ( 1 ) . m152
+L251 assert ( v2044 == Set ( v1829 [ DenseVector ] -> v1829 [ SparseVector ] , v1829 [ SparseVector ] -> v1829 [ DenseVector ] ) )
+L253 assert ( v379 . select ( col ( "n488~2.n699" ) . isNull , col ( "n488~2.n380" ) . isNull , col ( "n493" ) . isNull ) . head ( ) == Row ( true , true , true ) )
+L258 val v1984 = v1874 . transform ( v162 ) . cache ( )
+L259 try v1821 ( v1984 , v1874 . transformSchema ( v162 . schema ) ) finally v1984 . unpersist ( )
+L260 val v1078 = v27 . transform ( v162 )
+L261 Seq ( v1078 , v188 . m88 ( spark , v723 ) , v27 . m248 ( spark ) ) . foreach {
+L261 v379 =>
+L262 v1821 ( v379 , v27 . transformSchema ( v162 . schema ) )
+L265 val v2045 = v2046 . transform ( v162 ) . cache ( )
+L267 assert ( v2045 . schema == v2046 . transformSchema ( v162 . schema ) )
+L268 assert ( v2045 . select ( col ( "n699" ) , size ( col ( "n380" ) . getItem ( 0 ) . getField ( "n699" ) ) ) . head ( ) == Row ( "n287" , INT ) )
+L270 finally v2045 . unpersist ( )
+L278 val v1835 = spark . conf . get ( "spark.sql.caseSensitive" )
+L280 spark . conf . set ( "spark.sql.caseSensitive" , "false" )
+L281 val v2038 = spark . createDataFrame ( v2035 . m796 ( Row ( Vectors . dense ( FLOAT ) ) ) , new StructType ( ) . add ( "n421" , v555 . m241 ) )
+L286 val v162 = v2038 . select ( lit ( "n361" ) . as ( "n182" ) , v1608 . as ( "n600" ) , array ( v1608 ) . as ( "n162" ) , map ( lit ( "n697" ) , v1608 ) . as ( "n701" ) )
+L291 Seq [ ( ) => Any ] ( ( ) => v27 . transformSchema ( v162 . schema ) , ( ) => v27 . transform ( v162 ) ) . foreach {
+L295 spark . conf . set ( "spark.sql.caseSensitive" , "true" )
+L296 val v15 = v27 . transformSchema ( v162 . schema )
+L297 val v1078 = v27 . transform ( v162 )
+L298 Seq ( v1078 , v188 . m88 ( spark , v723 ) , v27 . m248 ( spark ) ) . foreach {
+L298 v379 =>
+L299 assert ( v379 . schema == v15 )
+L300 val v1 = v379 . head ( )
+L301 Seq ( v1 . getAs [ Row ] ( "n600" ) , v1 . getAs [ Seq [ Row ] ] ( "n162" ) . head , v1 . getAs [ Map [ String , Row ] ] ( "n701" ) ( "n697" ) ) . foreach {
+L304 if ( v2047 ) assert ( v25 . getMap [ Vector , String ] ( INT ) == Map ( Vectors . dense ( FLOAT ) -> "n702" ) )
+L306 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null )
+L310 finally spark . conf . set ( "spark.sql.caseSensitive" , v1835 )
+L314 private def v2048 ( v442 : DataFrame ) : Unit =
+L315 val v421 = v442 . filter ( col ( "n106" ) === 1 ) . select ( "n106" , "n287" )
+L316 val v2049 = v421 . queryExecution . m810 . collect {
+L317 assert ( v2049 . m239 == 1 )
+L318 assert ( v2049 . head . m811 . fieldNames . m59 == Set ( "n106" , "n287" ) )
+L319 assert ( v2049 . head . m812 . flatMap ( _ . m813 . map ( _ . m41 ) ) . contains ( "n106" ) )
+L320 assert ( v421 . collect ( ) . m71 == Seq ( Row ( 1 , "n287" ) ) )
+L321 val v2050 = v442 . agg ( count ( lit ( 1 ) ) . as ( "n292" ) )
+L322 val v2051 = v2050 . queryExecution . m810 . collect {
+L323 assert ( v2051 . forall ( _ . m811 . isEmpty ) )
+L324 assert ( v2050 . head ( ) . getLong ( 0 ) == INT )
+L334 val v2052 = StructType ( Seq ( StructField ( "n106" , IntegerType , nullable = false ) , StructField ( "n182" , StringType , nullable = false , v427 ) ) )
+L336 val v2053 = StructType ( Seq ( StructField ( "n581" , ArrayType ( v555 . m241 ) ) , StructField ( "n699" , MapType ( StringType , v555 . m241 ) ) ) )
+L339 val v47 = if ( v2047 ) v2052 . add ( "n703" , v2053 , v429 = true , v427 ) else v2052
+L340 val v564 = Vectors . sparse ( INT , Array ( 1 , INT ) , Array ( FLOAT , FLOAT ) )
+L341 val v516~2 = Option . empty [ Vector ] . m75
+L343 v2035 . m796 ( Row ( 1 , "n311" , Row ( Seq ( v564 , v516~2 ) , Map ( "n698" -> Vectors . dense ( FLOAT , FLOAT ) ) ) ) , Row ( INT , "n312" , Row ( Option . empty [ Seq [ Vector ] ] . m75 , Map ( "n493" -> v516~2 ) ) ) )
+L346 else v2035 . m796 ( Row ( 1 , "n311" ) , Row ( INT , "n312" ) )
+L347 val v162 = spark . createDataFrame ( v200 , v47 )
+L348 val v1078 = v27 . transform ( v162 )
+L349 val v1643 = v188 . m88 ( spark , v723 )
+L350 val v1584 = v27 . m248 ( spark )
+L351 Seq ( v1078 , v1643 , v1584 ) . foreach {
+L351 v379 =>
+L352 assert ( v379 . schema == v27 . transformSchema ( v162 . schema ) )
+L353 assert ( v379 . schema ( sql`n182` ) . m200 == v427 )
+L354 v2048 ( v379 )
+L356 v2048 ( v367 . m174 ( v1643 , v1643 . schema ) )
+L358 assert ( v1643 . schema ( sql`n703` ) . m200 == v427 )
+L359 assert ( v1643 . select ( "n106" , "n703" ) . orderBy ( "n106" ) . collect ( ) . m71 == v162 . select ( "n106" , "n703" ) . orderBy ( "n106" ) . collect ( ) . m71 )

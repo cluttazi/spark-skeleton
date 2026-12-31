@@ -1,0 +1,26 @@
+language scala
+L12 import org.apache.spark.ml.feature.VectorAssembler
+L13 import org.apache.spark.ml.linalg.Vector
+L14 import org.apache.spark.ml.util.MLReadable
+L15 import org.apache.spark.sql.{DataFrame,Encoders}
+L20 case class v6050 ( v2053 : Vector , v362 : Double , v3208 : Double , v6051 : Double )
+L26 val v1464 = v6052 ( )
+L43 val v4390~2 = v4387~2 . fit ( v1464 )
+L46 val v1871 = v4390~2 . transform ( v1464 ) . as [ v6050 ]
+L47 val v3178 = new v3172 ( ) . m1226 ( v3169 . m1556 ) . setLabelCol ( "n64" ) . m1223 ( "n1359" ) . m1224 ( "n1713" ) . transform ( v1871 )
+L57 val v6053 = v3178 . first ( ) . getDouble ( 1 )
+L58 assert ( v6053 === v6054 + - v6055 , s1700[letters,space] + s1701[letters,space,edge] )
+L65 val v55 = spark . createDataset ( Seq ( 1 , INT , INT ) ) . toDF ( "n93" )
+L67 val v6056 = new VectorAssembler ( ) . setInputCols ( Array ( "n93" ) ) . setOutputCol ( "n703" ) . transform ( v55 )
+L78 val v6057 = v6058 . fit ( v6056 ) . transform ( v6056 )
+L80 assert ( v6057 . schema . m1913 . contains ( "n1714" ) )
+L83 def v6052 ( ) : DataFrame =
+L85 val v6059 = Encoders . product [ v6060 ] . schema
+L90 val v6061 = spark . read . format ( "csv" ) . option ( "comment" , s1702[] ) . option ( "header" , "false" ) . schema ( v6059 ) . load ( v5506 )
+L97 val v3279 = new VectorAssembler ( ) . setInputCols ( Array ( "n1715" , "n1618" , "n1619" , "n1716" , "n1717" , "n1718" ) ) . setOutputCol ( "n703" )
+L101 val v1464 = v3279 . transform ( v6061 ) . select ( "n703" , "n64" )
+L105 v1464
+L108 override def v1649 : MLReadable [ _ ] = v4387
+L109 override def v2229 : MLReadable [ _ ] = v4390
+L112 val v50 = v6052 ( ) . toDF
+L114 Seq ( new v2070 ( new v4387 ( ) , v50 ) )

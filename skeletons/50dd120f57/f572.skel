@@ -1,0 +1,12 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L8 import org.apache.spark.sql.DataFrame
+L11 lazy val v55 : DataFrame = spark . createDataFrame ( Seq ( ( 0 , FLOAT , s1531[letters,space] ) , ( 1 , FLOAT , s1641[letters,space] ) , ( INT , FLOAT , s1641[letters,space] ) , ( INT , FLOAT , s1641[letters,space] ) , ( INT , FLOAT , s1641[letters,space] ) , ( INT , FLOAT , s1641[letters,space] ) , ( INT , FLOAT , s1641[letters,space] ) , ( INT , FLOAT , s1641[letters,space] ) , ( INT , FLOAT , s1642[letters,space] ) , ( INT , FLOAT , "" ) ) ) . toDF ( "n387" , "n64" , "n1560" )
+L24 val v1649 : MLReadable [ _ ] = v4691
+L25 val v2229 : MLReadable [ _ ] = v4692
+L26 override def v2069 ( ) : Seq [ v2070 [ v4691 ] ] = Seq ( new v2070 [ v4691 ] ( new v4691 ( ) . setInputCol ( "n64" ) , v55 ) )
+L30 val v1686 = new v4691 ( ) . setInputCol ( "n64" ) . fit ( v55 )
+L32 val v3372 = v1686 . transform ( v55 )
+L33 v3372 . show ( )
+L35 assert ( v3372 . collect ( ) ( INT ) . getDouble ( INT ) == FLOAT )
+L36 assert ( v3372 . schema . m72 . m59 == v1686 . transformSchema ( v55 . schema ) . m72 . m59 )

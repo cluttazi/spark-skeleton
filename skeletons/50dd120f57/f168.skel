@@ -1,0 +1,46 @@
+language scala
+L9 import org.apache.spark.sql.types.{ArrayType,DataType,StructType}
+L10 import org.apache.spark.sql.{Row,functions=>OTHER}
+L30 val v1 = Seq ( Seq ( v1222 ( "n316" , s917[letters,space] ) ) ) . toDF ( "n59" ) . collect ( ) . head
+L34 val v1608 = v2205 . m172 ( v1587 . m396 ( v1 ) . m40 ) . m156 . m743
+L36 val v2365 = v1608 . m72 ( "n935" ) . m79 [ v450 ] . m921 . head . m743
+L37 assert ( v2365 . m72 . m361 === Set ( "n45" , "n176" ) )
+L38 assert ( v2365 . m72 ( "n45" ) === v258 ( "n176" ) )
+L39 assert ( v2365 . m72 ( "n176" ) . m743 . m72 ( "n44" ) === v258 ( "n347" ) )
+L40 val v536 = v1608 . m72 ( "n217" ) . m743
+L41 assert ( v536 . m72 ( "n176" ) . m743 . m72 ( "n44" ) === v258 ( "n347" ) )
+L42 assert ( v1608 . m72 ( "n218" ) === v384 ( false ) )
+L60 val v1 = Seq ( v269 ) . toDF ( "n59" ) . collect ( ) . head
+L63 val v1608 = v2205 . m172 ( v1587 . m396 ( v1 ) . m40 ) . m156 . m743
+L65 val v400 = v1608 . m72 ( "n59" ) . m79 [ v450 ] . m921
+L66 assert ( v400 . head . m743 . m72 . m361 === Set ( "n163" , "n58" ) )
+L67 val v2366 = v400 ( 1 ) . m743
+L68 val v638 = v2366 . m72 ( "n170" ) . m79 [ v450 ] . m921 . head . m743
+L69 assert ( ! v2366 . m72 . contains ( "n58" ) )
+L70 assert ( v638 . m72 ( "n106" ) === v258 ( "n346" ) )
+L71 assert ( v638 . m72 ( "n45" ) === v258 ( "n176" ) )
+L72 assert ( v638 . m72 ( "n176" ) . m743 . m72 ( "n175" ) === v258 ( s186[letters,quote] ) )
+L74 val v2365 = v400 ( INT ) . m743
+L75 assert ( v2365 . m72 ( "n163" ) === v258 ( "n722" ) )
+L76 assert ( v2365 . m72 ( "n721" ) === v258 ( "n346" ) )
+L77 assert ( v2365 . m72 ( "n58" ) === v258 ( s918[digits,letters,quote] ) )
+L81 def v1033 ( v198 : String ) : Row = Seq ( 1 ) . toDF ( "n106" ) . select ( v165~2 . from_json ( v165~2 . lit ( v198 ) , v983 . m376 ) . as ( "n49" ) ) . withColumn ( "n170" , v985 . m377 ( "n49" ) ) . collect ( ) . head
+L86 val v241 = v1033 ( v2357 . m922 )
+L87 assert ( v241 . getAs [ Seq [ Row ] ] ( "n170" ) === Seq ( Row ( "n346" , "n347" , s186[letters,quote] ) ) )
+L89 assert ( v1033 ( v2357 . m923 ) . getAs [ Seq [ Row ] ] ( "n170" ) === Seq ( Row ( "n346" , "n347" , s186[letters,quote] ) , Row ( "n931" , "n932" , s912[digits,letters,space] ) ) )
+L92 assert ( v1033 ( v2357 . m924 ) . isNullAt ( 1 ) )
+L94 assert ( ! v1587 . m391 ( v241 . getAs [ Row ] ( "n49" ) ) )
+L95 assert ( v1587 . m392 ( v241 . getAs [ Row ] ( "n49" ) ) === "n170" )
+L103 val v298 = Seq ( Seq ( v1222 ( "n316" , s917[letters,space] ) ) ) . toDF ( "n59" ) . schema
+L107 val v379 = v1587 . transformSchema ( v298 )
+L108 assert ( DataType . m334 ( v379 ( "n360" ) . m78 , v983 . m376 , v1172 = true ) )
+L110 assert ( v379 ( v1587 . m553 ) . m78 === v985 . m435 )
+L111 assert ( v1587 . m551 ( "n936" ) . transformSchema ( v298 ) ( "n936" ) . m78 === v985 . m435 )
+L114 assert ( v2367 . transformSchema ( v298 ) . fieldNames . m59 === Set ( "n59" , "n360" , v2367 . m262 ) )
+L116 val v255 = v983 . m376 ( "n169" ) . m78 . m79 [ ArrayType ] . m111 . m79 [ StructType ] ( "n16" ) . m78 . m79 [ StructType ]
+L118 assert ( v255 . fieldNames . contains ( "n170" ) )
+L136 val v298 = Seq ( ( Seq ( v1222 ( "n316" , s917[letters,space] ) ) , "n937" ) ) . toDF ( "n59" , "n936" ) . schema
+L144 v517 . m551 ( "n360" ) . transformSchema ( v298 )
+L148 val v2045 = v2046 . transformSchema ( v298 )
+L149 assert ( v2045 . fieldNames . m71 === Seq ( "n59" , "n936" , v2046 . m262 , "n360" ) )
+L150 assert ( v2045 ( "n936" ) . m78 === v985 . m435 )

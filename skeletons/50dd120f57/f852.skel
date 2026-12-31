@@ -1,0 +1,13 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L7 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L8 import org.apache.spark.sql.types.StructType
+L19 private def v8648 [ v59 : v4126 ] = ExpressionEncoder [ v59 ] ( ) . m1303 ( ) . schema
+L24 Map ( s2344[letters] -> v8648 [ v6506~2 . m2544 ] , s2363[letters] -> v8648 [ v6506~2 . m2545 ] , s2364[letters] -> v8648 [ v6506~2 . m2546 ] , s2365[letters] -> v8648 [ v6506~2 . m2547 ] , s2366[letters] -> v8648 [ v6506~2 . m1129~2 ] , s2367[letters] -> v8648 [ v6506~2 . m2548 ] , s2368[letters] -> v8648 [ v6506~2 . m2534 ] , s2369[letters] -> v8648 [ v6506~2 . m2549 ] , s2370[letters] -> v8648 [ v6506~2 . m2550 ] , s2371[letters] -> v8648 [ v6506~2 . m2551 ] )
+L38 def v8649 ( v8433 : v8439 ) : StructType = v8650 ( v8433 . m2519 )
+L49 val v8651 = Map ( s2366[letters] -> v8652 , s2344[letters] -> v8653 , s2367[letters] -> v8654 , s2368[letters] -> v8655 , s2369[letters] -> v8656 , s2365[letters] -> v8657 , s2363[letters] -> v8658 , s2364[letters] -> v8659 , s2370[letters] -> v8660 , s2371[letters] -> v8661 )
+L61 def v8662 ( v8433 : v8439 ) : v8663 = v8651 ( v8433 . m2519 )
+L73 Seq ( v3129 . map ( { v8664 => Row . fromTuple ( v8664 . m2528 , v8664 . m2552 ) } ) )
+L76 private def v8655 : v8663 = v808 => Seq ( v808 . m79 [ v8582 ] . m2527 . map { v8664 => Row . fromTuple ( ( v8664 . m2528 , v8664 . m2531 ) ) } )
+L80 private def v8656 : v8663 = v808 => Seq ( v808 . m79 [ v8665 ] . m2553 . map ( { v1407 => { v1407 . m2554 . map { v8664 => Row . fromTuple ( ( v8664 . m2528 , v8664 . m2552 ) ) } } } ) )
+L97 Seq ( v808 . m79 [ v1755~2 ] . m2555 . map { v426 => Row . fromTuple ( ( v426 . m2556 , v426 . m2557 , v426 . m2558 ) ) } )

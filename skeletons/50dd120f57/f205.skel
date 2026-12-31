@@ -1,0 +1,12 @@
+language scala
+L9 import org.apache.spark.ml.util.MLReadable
+L10 import org.apache.spark.sql.{DataFrame,Row}
+L38 lazy val v55 : DataFrame = Seq ( v1771 ( v2704 ) ) . toDF ( "n636" )
+L54 val v2732 : Row => v1414 = v1414 . m301
+L55 val v12 = v2732 ( v2752 . m984 ( "n1107" ) . transform ( v55 ) . select ( "n182" ) . collect ( ) . head . getStruct ( 0 ) )
+L58 v12 . m988 . m40 . contains ( s1167[letters,space] )
+L63 val v12 = v2732 ( v2752 . m984 ( "n1105" ) . transform ( v55 ) . select ( "n182" ) . collect ( ) . head . getStruct ( 0 ) )
+L66 v12 . m987 . m40 . head . m993 . m425 ( s1167[letters,space] )
+L71 new v2763 ( ) . m530 ( v2181 ) . m873 ( v2764 ) . setOutputCol ( "n182" ) . transform ( v55 ) . collect ( )
+L82 override def v2069 ( ) : Seq [ v2070 [ v2763 ] ] = Seq ( new v2070 ( v2752 , v55 ) )
+L85 override def v1649 : MLReadable [ _ ] = v2763

@@ -1,0 +1,22 @@
+language scala
+L11 import org.apache.spark.ml.linalg.DenseVector
+L12 import org.apache.spark.sql.functions.col
+L13 import org.apache.spark.sql.{DataFrame,SparkSession}
+L30 def v5982 ( spark : SparkSession ) : DataFrame =
+L32 spark . sparkContext . parallelize ( Seq ( Array ( FLOAT , - FLOAT , FLOAT , FLOAT , - FLOAT , - FLOAT , - FLOAT , - FLOAT , FLOAT , - FLOAT ) , Array ( FLOAT , FLOAT , - FLOAT , - FLOAT , - FLOAT , - FLOAT , - FLOAT , - FLOAT , FLOAT , FLOAT ) , Array ( - FLOAT , - FLOAT , FLOAT , FLOAT , - FLOAT , FLOAT , FLOAT , - FLOAT , - FLOAT , - FLOAT ) , Array ( FLOAT , FLOAT , - FLOAT , - FLOAT , - FLOAT , - FLOAT , - FLOAT , - FLOAT , FLOAT , FLOAT ) , Array ( - FLOAT , - FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , - FLOAT , - FLOAT , - FLOAT ) , Array ( - FLOAT , - FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , - FLOAT , - FLOAT , - FLOAT ) ) ) . toDF
+L47 def v5983 ( spark : SparkSession ) : DataFrame =
+L48 val v1954 = spark . read . m1154 . load ( v5984 )
+L52 v4199 . transform ( v1954 ) . select ( v41 )
+L55 def v5985 ( spark : SparkSession , v200 : Int , v566 : Int , v5986 : Boolean = false ) : DataFrame =
+L58 List . fill ( v200 ) ( List . fill ( v566 ) ( FLOAT ) . m238 ) . zip ( List . fill ( v200 ) ( FLOAT ) ) . toDF ( v41 , v3569 )
+L63 List . fill ( v200 ) ( List . fill ( v566 ) ( FLOAT . m1474 ) . m238 ) . zip ( List . fill ( v200 ) ( FLOAT ) ) . toDF ( v41 , v3569 )
+L70 protected def v5987 ( v12 : DataFrame ) =
+L72 assert ( v12 . columns . m59 == Set ( v41 , v42 ) )
+L73 assert ( v12 . count ( ) == v5982 ( v12 . sparkSession ) . count ( ) )
+L74 val v2886 = v12 . select ( v42 ) . collect ( ) . map ( v1 => v1 . getAs [ DenseVector ] ( 0 ) . m238 . m1508 ) . m1508
+L79 assert ( v2886 < INT & v2886 > - INT )
+L82 lazy val v1954 : DataFrame = spark . read . m1154 . load ( v5984 ) . withColumnRenamed ( "n330" , v41 )
+L84 lazy val v5988 : DataFrame = spark . read . m1144 . load ( v5984 ) . select ( col ( "n49.n188" ) . alias ( v41 ) )
+L88 lazy val v5989 : DataFrame = spark . read . m1154 . option ( "n1670" , true ) . load ( v5990 + s1649[] ) . withColumnRenamed ( "n330" , v41 )
+L101 lazy val v5991 : DataFrame = spark . read . m1154 . load ( v5992 ) . select ( col ( "n330" ) . alias ( v41 ) )
+L105 lazy val v5993 : DataFrame = spark . read . m1144 . load ( v5992 ) . select ( col ( "n49.n188" ) . alias ( v41 ) )

@@ -1,0 +1,31 @@
+language scala
+L12 import org.apache.spark.internal.OTHER
+L13 import org.apache.spark.ml.OTHER.OTHER
+L14 import org.apache.spark.sql.SparkSession
+L15 import org.apache.spark.sql.catalyst.InternalRow
+L16 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L17 import org.apache.spark.sql.catalyst.expressions.OTHER
+L18 import org.apache.spark.sql.execution.datasources.star
+L19 import org.apache.spark.sql.sources.star
+L20 import org.apache.spark.sql.types.star
+L21 import org.apache.spark.util.SerializableConfiguration
+L30 private def v4860 ( v47 : StructType ) : Unit =
+L31 val v32 = v2403~2 . m1635 . add ( "n1397" , StringType )
+L32 val v5178 = v3809 . m1636 . m424 ( "n1397" , StringType )
+L33 if ( v47 != v32 && v47 != v5178 )
+L42 override def v4256 ( v1061 : SparkSession , v7 : v7~2 , v56 : Map [ String , String ] , v4257 : StructType ) : v4258 =
+L46 v4860 ( v4257 )
+L48 override def v4259 ( v39 : String , v4257 : StructType , v1843 : v4260 ) : v4261 =
+L52 new v5179 ( v39 , v4257 . fieldIndex ( v56 . m74 ( "n1398" , "n330" ) ) , v4257 . fieldIndex ( v56 . m74 ( "n1339" , "n1397" ) ) , v1843 )
+L79 override protected def v4263 ( v1061 : SparkSession , v4257 : StructType , v4264 : StructType , v4265 : StructType , v4266 : Seq [ v1490~2 ] , v56 : Map [ String , String ] , v4267 : v265 ) : v4268 => v201 [ InternalRow ] =
+L86 assert ( v4265 . m69 <= 1 , s1461[letters,space,quote,backslash] )
+L90 val v4269 = v1061 . sparkContext . broadcast ( new SerializableConfiguration ( v4267 ) )
+L97 if ( ! v5180 . m1637 && v4265 . isEmpty )
+L102 val v722 = v39 . m305 ( v4269 . m125 . m125 )
+L103 val v1401 = v722 . m196 ( v39 )
+L105 v2705 . m878 ( v1401 )
+L107 v2705 . m1638 ( v1401 )
+L118 if ( v4265 . isEmpty )
+L121 val v1408 = ExpressionEncoder ( v4265 )
+L122 v5181 . map ( v1 => v1408 . m1305 ( ) ( v1 ) )
+L141 override def v1059 ( v1 : InternalRow ) : Unit =

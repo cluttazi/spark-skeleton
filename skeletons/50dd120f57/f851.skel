@@ -1,0 +1,19 @@
+language scala
+L9 import org.apache.spark.ml.linalg.OTHER.OTHER
+L10 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L11 import org.apache.spark.ml.param.ParamMap
+L12 import org.apache.spark.ml.util.Identifiable
+L13 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L14 import org.apache.spark.sql.functions.{col,struct,udf}
+L15 import org.apache.spark.sql.types.{StructField,StructType}
+L16 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L24 class v8636 ( override val v125 : String ) extends Transformer with v4038 with v127 with v8602 with v8603 with v770 with v129 with v134
+L32 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L33 v155 [ DataFrame ] ( { val v8626 = v50 . schema . m72 . filter ( v165 => v3896 . contains ( v165 . m41 ) ) val v8637 = v8608 val v1614 = udf ( ( v774 : Row ) => { val v8638 = ( 0 v859 v774 . m69 ) . map ( v774 . getAs [ Vector ] ( _ ) . m2340 ) . m2541 val v8639 = new Array [ Int ] ( v8638 ) val v8640 = new Array [ Double ] ( v8638 ) val v8641 = INT var v569 = 0 def v8642 ( v2450 : Int , v25 : Double , v8643 : Int ) : Unit = { if ( v8643 == v774 . m239 ) { v8639 ( v569 ) + = v8637 & v2450 v8640 ( v569 ) + = v25 v569 + = 1 } else { val v8644 = v2450 * v8641 v774 . getAs [ Vector ] ( v8643 ) . m2542 { case ( v8645 , v5106 ) => v8642 ( v8644 ^ v8645 , v25 * v5106 , v8643 + 1 ) } } } v8642 ( 0 , 1 , 0 ) val ( v8619 , v8620 ) = v8646 . m2543 ( v8639 , v8640 , v8647 ) Vectors . sparse ( 1 < < v8622 , v8619 , v8620 ) } ) v50 . toDF . withColumn ( v146 , v1614 . apply ( struct ( v8626 . map ( v165 => col ( v165 . m41 ) ) : _ * ) ) ) } , v50 . columns . m69 )
+L80 override def v159 ( v47 : StructType ) : StructType =
+L81 val v8627 = v47 . m72 . map ( _ . m41 )
+L83 if ( ! v8627 . contains ( v165 ) )
+L86 val v1348 = v47 . m72 ( v47 . fieldIndex ( v165 ) ) . m78
+L88 if ( v1348 != v1049 )
+L89 throw new v179 ( s1365[letters,edge] + v165 + s2362[letters,space,edge] + v1348 . m199 )
+L92 v47 . add ( StructField ( v146 , v1049 , nullable = true ) )

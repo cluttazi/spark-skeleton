@@ -1,0 +1,12 @@
+language PY
+L2 import PipelineModel
+L3 import col, udf
+L4 import SQLTransformer
+L18 v2222 = spark.createDataFrame(comp((v44,) for v44 in v6779), [sql`n5`])
+L30 v6780 = SQLTransformer(k183=sql`SELECT * , try_element_at ( n1913 . n8 . n1914 , 1 ) . n44 AS n1915 FROM n1327`)
+L46 def u553(v6781): BODY 3 LINES
+L54 v6782 = u357().m344(udf(u553)).setInputCol("n1175").setOutputCol("n182")
+L61 v6783 = SQLTransformer(k183=sql`SELECT * , n1175 . n25 AS n1916 FROM n1327`)
+L74 v6784 = SQLTransformer(k183=sql`SELECT * , n339 . n240 . n339 AS n1917 FROM n1327`)
+L93 v6785 = PipelineModel(stages=[v1561, v6780, v2867, v6783, v6782, v6786, v6784, v6787])
+L106 v6785.transform(v2222).show(INT, truncate=False)

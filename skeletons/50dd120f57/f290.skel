@@ -1,0 +1,9 @@
+language scala
+L7 import org.apache.spark.ml.linalg.{Matrices,Matrix,Vector,Vectors}
+L10 implicit class v3683 ( v3684 : Vector )
+L16 implicit class v3685 ( v3686 : Matrix )
+L23 def v3687 : Vector =
+L25 case v71 : v3688 [ Double ] => Vectors . dense ( v71 . m238 )
+L26 case v71 : v3689 [ Double ] => Vectors . sparse ( v71 . m239 , v71 . m1309 . m71 ) . m1310
+L32 def v3687 : Matrix =
+L33 Matrices . dense ( v3690 . m190 , v3690 . m1311 , v3690 . m689 )

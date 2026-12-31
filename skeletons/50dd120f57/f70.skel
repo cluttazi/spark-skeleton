@@ -1,0 +1,38 @@
+language PY
+L9 import Row
+L10 import ArrayType, StringType, StructField, StructType
+L17 spark = v1586()
+L73 class u38():
+L95   def u36(v22):
+L96     v1597 = StructType([StructField("n5", StringType(), True), StructField("n314", StringType(), True)])
+L102     v1598 = StructType([StructField("n45", StringType(), False), StructField("n182", StringType(), True), StructField("n315", v1597, True)])
+L109     v1599 = StructType([StructField("n45", StringType(), False), StructField("n182", StringType(), True), StructField("n315", StringType(), True), StructField("n314", StringType(), True)])
+L118     def u35(v1600):
+L119       return StructType([StructField("n163", StringType(), False), StructField("n58", ArrayType(v1600, True), True), StructField("n44", StringType(), True)])
+L127     v1601 = [Row(k7="n316", k8=[Row(k10="n182", k11=s174[letters], k12=None), Row(k10="n315", k11=None, k12=Row(k13=v22.m526, k14="n325"))], k9=None)]
+L141     v1602 = [Row(k7="n316", k8=[Row(k10="n326", k11=s174[letters], k12=None, k14=None), Row(k10="n327", k11=None, k12=v22.m526, k14="n325")], k9=None)]
+L162     v1603 = [(v997(), v1601, u35(v1598), "n59"), (v1604(), v1602, u35(v1599), "n38")]
+L176     for (v1587, v269, v1605, v1606) in v1603:
+L177       with v22.m527(k15=v1606):
+L178         v1595 = spark.createDataFrame([Row(k6=v269)], StructType([StructField("n59", ArrayType(v1605, True), True)]))
+L190         v12 = v1587.m500(v22.m528).m529(s175[digits,letters]).m379("n59").m530("n328").setOutputCol("n39").m66("n96").m63(1).transform(v1595).head()
+L201         v22.m524(v12.m281)
+L202         v1607 = (v12.m525.m383[0].m384.m109 if (v1606 == "n59") else v12.m525.m525[-1].m109[0].m229)
+L207         v1608 = v198.m496(v1607)
+L208         v1609 = v1608[v1606][0]["n58"]
+L209         v22.m522(comp(v1230["n45"] for v1230 in v1609), (["n182", "n315"] if (v1606 == "n59") else ["n326", "n327"]))
+L216   def u37(v22):
+L217     v1603 = [("n72", "n38", ["n326", "n327"]), ("n57", "n59", ["n182", "n315"])]
+L221     for (v1610, v1606, v1611) in v1603:
+L222       with v22.m527(k16=v1610):
+L223         v1595 = spark.createDataFrame([(s174[letters], v22.m526)], [sql`n329`, sql`n330`])
+L227         v12 = v1052().m500(v22.m528).m531(v1610).m529(s175[digits,letters]).m530("n328").m532(s176[letters]).m533({"n330": "n54"}).setOutputCol("n39").m66("n96").m63(1).transform(v1595).head()
+L242         v22.m524(v12.m281)
+L243         v22.m522(v12.m525, v1612.m534[-1])
+L244         v1608 = v198.m496(v12.m525)
+L245         v1609 = v1608[v1606][1]["n58"]
+L246         v22.m522(comp(v1230["n45"] for v1230 in v1609), v1611)
+L247         if (v1610 == "n72"):
+L248           v22.m522(v1609[1]["n315"], v22.m526)
+L250         else:
+L250           v22.m522(v1609[1]["n315"]["n5"], v22.m526)

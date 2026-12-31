@@ -1,0 +1,8 @@
+language scala
+L8 import org.apache.spark.ml.tuning.{ParamGridBuilder,TrainValidationSplit}
+L64 val v3216 = new TrainValidationSplit ( ) . setEstimator ( v1686 ) . setEvaluator ( v6466 ) . setEstimatorParamMaps ( v6113 ) . setTrainRatio ( FLOAT ) . setParallelism ( INT ) . fit ( v7813 )
+L72 v3216 . transform ( v7813 )
+L73 assert ( v3216 != null )
+L76 val v7708 = v3216 . m2391 . m79 [ v7042 ] . m569 . m2118 . m40
+L77 assert ( v7708 . contains ( s2224[digits,letters,space] ) || v7708 . contains ( s2225[digits,letters,space] ) )
+L78 assert ( v7708 . contains ( s2226[digits,letters,space] ) || v7708 . contains ( s2227[digits,letters,space] ) )

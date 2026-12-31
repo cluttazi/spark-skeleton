@@ -1,0 +1,5 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L30 override def v4083~2 ( v1 : Row , v169 : v4088 . m2566 [ Int ] , v172 : v4088 . m2566 [ Double ] ) : Unit =
+L33 v4083~2 ( 0 , v1 . getAs [ v59 ] ( v8690 ) , v169 , v172 )
+L56 override def v4083~2 ( v1 : Row , v169 : v4088 . m2566 [ Int ] , v172 : v4088 . m2566 [ Double ] ) : Unit = if ( ! v1 . isNullAt ( v8690 ) )

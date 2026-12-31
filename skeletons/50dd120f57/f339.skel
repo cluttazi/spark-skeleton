@@ -1,0 +1,27 @@
+language scala
+L15 import org.apache.spark.OTHER.OTHER
+L16 import org.apache.spark.internal.{OTHER=>OTHER}
+L17 import org.apache.spark.sql.expressions.UserDefinedFunction
+L18 import org.apache.spark.sql.functions.{col,lit,struct,typedLit}
+L19 import org.apache.spark.sql.types.{DataType,StringType}
+L20 import org.apache.spark.sql.{Column,Row}
+L258 val v309~2 : DataType = v310 . m132
+L259 val v492~2 : DataType = v277 . m132
+L281 private def v4290 : UserDefinedFunction =
+L283 v203 . m83 ( { v48 : Row => val v4291 = Option ( v48 ) . flatMap ( v774 => v2628 ( v772 ( v774 ) ) ) v4291 . m75 } , StringType )
+L289 def v4292 ( v1076 : Column ) : Column = v4290 ( v1076 )
+L291 private val v4293 : UserDefinedFunction = v203 . m83 ( { v48 : String => v4294 ( v48 ) } , v4295 . m132 )
+L294 def v4296 ( v1076 : Column ) : Column = v4293 ( v1076 )
+L296 private def v4297 : UserDefinedFunction =
+L298 v203 . m83 ( { v48 : Row => val v4291 = Option ( v48 ) . flatMap ( v774 => v772 ( v774 ) . m915 ) . map ( v2628 ) v4291 . m75 } , StringType )
+L306 def v4298 ( v1076 : Column ) : Column = v4297 ( v1076 )
+L316 private val v4299 : UserDefinedFunction = v203 . m83 ( v4300 _ , v310 . m132 )
+L319 def v4301 ( v4302 : Column , v254 : Column = lit ( INT ) , v1853 : Column = lit ( "n524~2" ) ) : Column = v4299 ( v4302 , v254 , v1853 )
+L330 private val v4303 : UserDefinedFunction = v203 . m83 ( v4304 _ , v310 . m132 )
+L333 def v4305 ( v254 : Column = lit ( INT ) , v1853 : Column = lit ( "n524~2" ) ) : Column = v4303 ( v254 , v1853 )
+L344 private val v4306 : UserDefinedFunction = v203 . m83 ( v4307 _ , v310 . m132 )
+L347 def v4308 ( v4309 : Column , v254 : Column = lit ( INT ) , v1853 : Column = lit ( "n524~2" ) ) : Column = v4306 ( v4309 , v254 , v1853 )
+L350 def v4310 ( v4311 : Column , v4312 : Column , v4313 : Column , v4314 : Column ) : Column =
+L352 struct ( struct ( v4313 . alias ( "n1342" ) , v4311 . alias ( "n1343" ) , v1311 ( v4315 ) . alias ( "n101" ) ) . alias ( "n1344" ) , v4312 . alias ( "n364" ) , v4296 ( v4314 ) . alias ( "n1334" ) ) . cast ( v492~2 )
+L362 def v4310 ( v4311 : String , v4312 : String , v4313 : String , v4314 : String ) : Column =
+L363 v4310 ( col ( v4311 ) , col ( v4312 ) , col ( v4313 ) , col ( v4314 ) )

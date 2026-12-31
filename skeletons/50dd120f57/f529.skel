@@ -1,0 +1,13 @@
+language scala
+L12 import org.apache.spark.ml.util.MLReadable
+L13 import org.apache.spark.sql.{DataFrame,Dataset}
+L106 override def v2069 ( ) : Seq [ v2070 [ v332 ] ] = v6013 ( new v332 ( ) . setInputCol ( "n747~2" ) . setOutputCol ( "n360" ) , spark )
+L109 override def v1649 : MLReadable [ _ ] = v332
+L112 override implicit lazy val v2740 : v2741 [ DataFrame ] = new v2741 [ DataFrame ]
+L113 def v2742 ( v1467 : DataFrame , v2865 : Any ) : Boolean = v2865 match
+L114 case v1407 : Dataset [ _ ] =>
+L115 val v496 = v1407 . toDF ( )
+L116 if ( v1467 . columns != = v496 . columns )
+L119 val v6014 = v1467 . sort ( ) . collect ( )
+L120 val v6015 = v496 . sort ( ) . collect ( )
+L121 v6014 . m69 == v6015 . m69

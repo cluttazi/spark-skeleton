@@ -1,0 +1,32 @@
+language scala
+L13 import org.apache.spark.ml.linalg.{DenseVector,OTHER,Vector,Vectors}
+L14 import org.apache.spark.ml.regression.{LinearRegression,LinearRegressionModel}
+L15 import org.apache.spark.ml.util.MLReadable
+L16 import org.apache.spark.sql.DataFrame
+L17 import org.apache.spark.sql.functions.col
+L18 import org.apache.spark.sql.types.{ArrayType,DataType}
+L30 override def v4430 ( v1381 : DataFrame , v3372 : DataFrame ) ( implicit v1891 : v2741 [ DataFrame ] ) : Unit =
+L31 assert ( DataType . m334 ( v1381 . schema , v3372 . schema ) )
+L33 val v5804 = v1381 . schema . m72 . filter {
+L34 v165 => DataType . m334 ( v165 . m78 , ArrayType ( v555 . m241 ) )
+L38 val v5805 = v1381 . schema . m72 . map ( _ . m41 ) . m53 ( v5804 . m425 )
+L40 super . m1778 ( v1381 . select ( v5805 . map ( v1084 ) : _ * ) , v3372 . select ( v5805 . map ( v1084 ) : _ * ) ) ( v1891 )
+L45 val ( v1467 , v496 ) = ( v1381 . select ( v5804 . map ( v1084 ) : _ * ) , v3372 . select ( v5804 . map ( v1084 ) : _ * ) ) match
+L48 ( v48 . sort ( v5804 . map ( v1084 ) : _ * ) , v3126 . sort ( v5804 . map ( v1084 ) : _ * ) )
+L59 v5804 . m246 v5806
+L61 val v48 : Seq [ DenseVector ] = v1467 ( v569 ) . getAs [ Seq [ DenseVector ] ] ( v3139 )
+L62 val v3126 : Seq [ DenseVector ] = v496 ( v569 ) . getAs [ Seq [ DenseVector ] ] ( v3139 )
+L63 assert ( v48 . m69 === v3126 . m69 )
+L64 v48 . m246 v5806
+L66 v48 ( v430 ) === v3126 ( v430 )
+L77 lazy val v55 : DataFrame =
+L84 val v5807 = v48 ( * , : : ) . m113 . m71 . map ( v5808 => Vectors . dense ( v5808 . m238 ) )
+L86 v5807 . zip ( v5809 ) . toDF ( "n703" , "n64" )
+L89 lazy val v1686 : LinearRegressionModel = new LinearRegression ( ) . fit ( v55 )
+L91 lazy val v5762~2 : v5810 = v5762 . m237~2 . m501 ( v1686 ) . m1849 ( v55 ) . setInputCol ( "n703" ) . m1838 ( v1686 . m1211 ) . setOutputCol ( "n699" ) . m1846 ( INT )
+L100 val v3391 = v1686 . transform ( v55 )
+L101 val v2039 = v5762~2 . transform ( v3391 ) . select ( "n699" , "n1620" ) . as [ ( Seq [ Vector ] , Vector ) ] . collect ( ) . map {
+L110 val v5811 = v3823 ( v2039 : _ * )
+L111 v5811 ( * , : : ) . foreach {
+L117 override def v2069 ( ) : Seq [ v2070 [ v5810 ] ] = Seq ( new v2070 ( v5762~2 , v55 ) )
+L119 override def v1649 : MLReadable [ _ ] = v5810

@@ -1,0 +1,12 @@
+language scala
+L8 import org.apache.spark.ml.Transformer
+L9 import org.apache.spark.ml.param.star
+L10 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L11 import org.apache.spark.rdd.RDD
+L12 import org.apache.spark.sql.types.star
+L13 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L20 class v4858 ( val v125 : String ) extends Transformer with v770 with DefaultParamsWritable with v134
+L49 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L50 v155 [ DataFrame ] ( { if ( v4690 ) v50 . toDF else if ( v4859 < v50 . rdd . m1533 ) v50 . coalesce ( v4859 ) . toDF ( ) else v50 . sqlContext . createDataFrame ( v50 . rdd . repartition ( v4859 ) . m79 [ RDD [ Row ] ] , v50 . schema ) } , v50 . columns . m69 )
+L62 def v159 ( v47 : StructType ) : StructType =
+L63 v47

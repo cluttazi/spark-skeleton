@@ -1,0 +1,29 @@
+language PY
+L2 import PipelineModel, Transformer
+L3 import DefaultParamsReadable, DefaultParamsWritable
+L4 import Vectors
+L5 import pyspark.sql.functions
+L8 import SQLContext, Row
+L11 spark = u224()
+L12 sc = SQLContext(spark.sparkContext)
+L15 class u615(Transformer, DefaultParamsReadable, DefaultParamsWritable):
+L26   def u16(v22, v50):
+L27     return u394~2.withColumn(v22.m601, pyspark.sql.functions.lit("n2190"))
+L30 class u618():
+L32   def u76(v1566):
+L33     v7784 = Vectors.dense([0, 1, INT])
+L34     v1464 = [Row(k309=v7784, k197=1), Row(k309=v7784, k197=0), Row(k309=v7784, k197=1)]
+L39     v1566.m562 = spark.createDataFrame(v1464)
+L44   def u616(v22):
+L48     with COND:
+L51       v12 = v7785.transform(v22.m562)
+L54       v22.m523("n1359", v12.columns)
+L55       v22.m523("n64", v12.columns)
+L57   def u617(v22):
+L65     v692 = PipelineModel(stages=[u477, v22.m623])
+L67     with COND:
+L68       v692.write().overwrite().save(v5350)
+L69       v7786 = PipelineModel.load(v5350)
+L70       v12 = v7786.transform(v22.m562)
+L73       v22.m523("n1359", v12.columns)
+L74       v22.m523("n64", v12.columns)

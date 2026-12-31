@@ -1,0 +1,26 @@
+language scala
+L9 import org.apache.spark.ml.util.MLReadable
+L10 import org.apache.spark.sql.DataFrame
+L11 import org.apache.spark.sql.functions.col
+L23 lazy val v55 : DataFrame = Seq ( s812[letters,space] , s813[digits,letters,space] , s814[digits,letters,space] , s815[digits,space,unicode] , s816[digits,letters,space] , "n871" , s817[digits,letters,space] , s818[digits,letters,space] , s819[digits,letters,space] , s820[digits,letters,space,unicode] , s821[digits,letters,space] , s822[digits,letters,space] , s823[digits,letters,space] , s824[letters,space] , s825[digits,letters,space] ) . toDF ( "n872" )
+L47 def v795 ( v55 : DataFrame ) : DataFrame =
+L48 v55 . select ( col ( "n872" ) , col ( "n39.n24.n156" ) . getItem ( 0 ) . getField ( "n873" ) . getField ( "n147" ) . as ( "n874" ) , col ( "n39.n24.n156" ) . getItem ( 0 ) . getField ( "n873" ) . getField ( "n148" ) . as ( "n875" ) )
+L57 val v2282 = v2283 . transform ( new v1328 ( ) . m443 ( INT ) . transform ( v55 . coalesce ( 1 ) ) )
+L59 val v2284 = v795 ( new v1798 ( ) . transform ( v2282 ) ) . collect ( )
+L62 assert ( v2284 != null )
+L63 assert ( v2284 . m69 == INT )
+L64 assert ( v2284 . m71 . head . get ( 1 ) . m172 . m777 ( s826[digits] ) )
+L67 override def v2069 ( ) : Seq [ v2070 [ v2285 ] ] = Seq ( new v2070 [ v2285 ] ( v2283 , new v1328 ( ) . m443 ( INT ) . transform ( v55 ) ) )
+L72 override def v1649 : MLReadable [ _ ] = v2285
+L81 lazy val v55 : DataFrame = Seq ( ( FLOAT , FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , FLOAT ) , ( FLOAT , - FLOAT ) ) . toDF ( "n147" , "n148" )
+L101 def v795 ( v55 : DataFrame ) : DataFrame =
+L102 v55 . select ( col ( "n147" ) , col ( "n148" ) , col ( "n39.n24.n876" ) . getItem ( 0 ) . getField ( "n872" ) . getField ( "n877" ) . as ( "n872" ) , col ( "n39.n24.n876" ) . getItem ( 0 ) . getField ( "n872" ) . getField ( "n429" ) . as ( "n429" ) )
+L112 val v55 = Seq ( ( FLOAT , - FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , - FLOAT ) , ( FLOAT , FLOAT ) ) . toDF ( "n147" , "n148" )
+L127 val v2282 = new v1328 ( ) . m443 ( INT ) . transform ( v55 )
+L129 assert ( v2286 . transform ( v2282 ) . where ( col ( "n39" ) . isNull ) . count ( ) == 0 )
+L133 val v2282 = v2287 . transform ( new v1328 ( ) . m443 ( INT ) . transform ( v55 . coalesce ( 1 ) ) )
+L135 val v2284 = v795 ( new v1798 ( ) . transform ( v2282 ) ) . collect ( )
+L137 assert ( v2284 != null )
+L138 assert ( v2284 . m69 == INT )
+L142 override def v2069 ( ) : Seq [ v2070 [ v2288 ] ] = Seq ( new v2070 [ v2288 ] ( v2287 , new v1328 ( ) . m443 ( INT ) . transform ( v55 ) ) )
+L147 override def v1649 : MLReadable [ _ ] = v2288

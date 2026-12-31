@@ -1,0 +1,11 @@
+language scala
+L8 import org.apache.spark.ml.Transformer
+L9 import org.apache.spark.ml.param.star
+L10 import org.apache.spark.ml.util.star
+L11 import org.apache.spark.sql.types.star
+L12 import org.apache.spark.sql.{DataFrame,Dataset}
+L21 class v152 ( val v125 : String ) extends Transformer with v770 with DefaultParamsWritable with v134
+L39 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L40 v155 [ DataFrame ] ( { v50 . toDF ( ) . drop ( v4697 : _ * ) } , v50 . columns . m69 )
+L45 def v159 ( v47 : StructType ) : StructType =
+L47 StructType ( v47 . m72 . filter ( v165 => ! v4698 ( v165 . m41 ) ) )

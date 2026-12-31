@@ -1,0 +1,17 @@
+language scala
+L8 import org.apache.spark.sql.catalyst.analysis.{OTHER,OTHER}
+L9 import org.apache.spark.sql.internal.OTHER
+L41 val v2117 = spark . newSession ( )
+L42 v2117 . conf . set ( "spark.sql.caseSensitive" , "true" )
+L44 val v55 = v2117 . range ( 1 ) . toDF ( "n384~2" )
+L49 assert ( v3634 ( "n384~3" , v55 ) === "n384~3" )
+L50 assert ( v55 . m1800 ( "n384~3" ) === "n384~3" )
+L58 val v213 = spark . newSession ( )
+L59 v213 . conf . set ( "spark.sql.caseSensitive" , v1920 . m172 )
+L63 for ( v574 <- Seq ( v5623 , v3638 ( v213 . range ( 1 ) ) ) )
+L100 val v55 = Seq ( 1 , INT , INT ) . toDF ( "n1104" )
+L101 val v12 = v55 . m1791 [ Int ] ( "n1104" )
+L102 assert ( v12 === Seq ( 1 , INT , INT ) )
+L107 val v55 = Seq ( ( 1 , "n660~2" ) ) . toDF ( "n384~3" , "n1582" )
+L108 assert ( v55 . m1800 ( "n384~3" ) === "n1583" )
+L109 assert ( v55 . m1800 ( "n1584" ) === "n1584" )

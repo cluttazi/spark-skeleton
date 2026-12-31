@@ -1,0 +1,5 @@
+language PY
+L2 import lit, udf, col, split
+L14 v1464 = spark.read.format("csv").option("header", True).load(s1918[letters]).withColumn("n1053", lit("n1052")).withColumn("n1935", split(col("n1935"), ",").cast(sql`ARRAY < STRING >`)).withColumn("n517~2", split(col("n517~2"), ",").cast(sql`ARRAY < STRING >`)).limit(INT)
+L40 v3372 = v2855~2.transform(v1464).select("*", "n1936.*").drop("n159~2", "n1936")
+L47 v3372.m2078(k178=v6810, k179="n1053", k180=v6777, k181=v6778, k182="n1937")

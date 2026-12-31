@@ -1,0 +1,25 @@
+language scala
+L11 import org.apache.spark.broadcast.Broadcast
+L12 import org.apache.spark.OTHER.OTHER
+L13 import org.apache.spark.ml.star
+L14 import org.apache.spark.ml.linalg.Vector
+L15 import org.apache.spark.ml.param.star
+L16 import org.apache.spark.ml.util.star
+L17 import org.apache.spark.sql.functions.col
+L18 import org.apache.spark.sql.types.star
+L19 import org.apache.spark.sql.types.OTHER.OTHER
+L20 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L49 class v4415 ( override val v125 : String ) extends Estimator [ v4416 ] with v4417 with DefaultParamsWritable with v4418 with v134
+L61 override def v777 ( v50 : Dataset [ _ ] ) : v4416 =
+L62 v778 ( v4403 ( v50 ) , v50 . columns . m69 )
+L67 override def v156 ( v157 : ParamMap ) : Estimator [ v4416 ] = v158 ( v157 )
+L70 def v159 ( v47 : StructType ) : StructType =
+L71 v47 . add ( v146 , ArrayType ( new StructType ( ) . add ( "n49" , v47 ( v4404 ) . m78 ) . add ( "n1302" , DoubleType ) ) )
+L79 class v4416 ( val v125 : String ) extends Model [ v4416 ] with v129 with v4417 with v134
+L85 private var v4408 : Option [ Broadcast [ v4419 [ _ ] ] ] = None
+L93 v4408 . foreach ( _ . unpersist ( ) )
+L94 v4408 = None
+L100 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L101 v155 [ DataFrame ] ( { if ( v4408 . isEmpty ) { v4408 = Some ( v50 . sparkSession . sparkContext . broadcast ( v4409 ) ) } val v4410 = v203 . m83 ( { v71 : Vector => val v4420 = v4408 . m40 . m125 v4420 . m1431 ( new v3688 ( v71 . m1432 . values ) , v4412 ) . map ( v3690 => Row ( v4420 . values ( v3690 . index ) , v3690 . m1433 ) ) } , ArrayType ( new StructType ( ) . add ( "n49" , v50 . schema ( v4404 ) . m78 ) . add ( "n1302" , DoubleType ) ) ) v50 . toDF ( ) . withColumn ( v146 , v4410 ( col ( v4413 ) ) ) } , v50 . columns . m69 )
+L118 override def v159 ( v47 : StructType ) : StructType =
+L119 v47 . add ( v146 , ArrayType ( new StructType ( ) . add ( "n49" , v47 ( v4404 ) . m78 ) . add ( "n1302" , DoubleType ) ) )

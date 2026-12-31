@@ -1,0 +1,43 @@
+language scala
+L9 import org.apache.spark.ml.linalg.{OTHER,Vectors}
+L10 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L11 import org.apache.spark.sql.types.{DoubleType,StructField,StructType}
+L30 val v531 = new v7729 ( math . max ( v744 . m69 , 1 ) )
+L32 case ( v406 , v569 ) => v531 . m2241 ( v569 , v406 )
+L33 new v7800 ( ) . m2315 ( v531 , v744 . m69 )
+L35 assert ( v744 . m246 . map ( v569 => v531 . getItem ( v569 ) ) == v15 )
+L37 v531 . delete ( )
+L45 val v32 = new v7729 ( INT )
+L47 ( 0 v859 INT ) . foreach ( v569 => v32 . m2241 ( v569 , - INT ) )
+L49 v7801 . m2316 ( v31 , v32 , 1 )
+L50 assert ( ( 0 v859 INT ) . map ( v569 => v32 . getItem ( v569 ) ) == Seq ( - INT , 0 , v2886 , 1 , 0 , INT , - INT ) )
+L53 v32 . delete ( )
+L60 val v32 = new v7729 ( 1 )
+L62 v32 . m2241 ( 0 , INT )
+L63 v7801 . m2316 ( v31 , v32 , 0 )
+L64 assert ( v32 . getItem ( 0 ) == INT )
+L67 v32 . delete ( )
+L74 val v7802 = spark . range ( 0 , 1 , 1 , 1 ) . mapPartitions {
+L76 val v47 = StructType ( Seq ( StructField ( "n64" , DoubleType ) , StructField ( "n703" , v555 . m241 ) ) )
+L78 val v200 = Seq ( Vectors . sparse ( INT , Array ( 0 , INT ) , Array ( FLOAT , FLOAT ) ) , Vectors . sparse ( INT , Array . m2317 , Array . m2318 ) , Vectors . sparse ( INT , Array ( INT ) , Array ( FLOAT ) ) ) . map {
+L81 new GenericRowWithSchema ( Array [ Any ] ( FLOAT , v2053 ) , v47 )
+L83 val v7803 = new v7746 ( new v7472 ( v200 . m113 ) , v7608~2 ( "n64" , "n703" , None , None , None ) , v47 , INT , v7804 )
+L91 v345~2 . m2319 ( v7803 , org . apache . spark . TaskContext . getPartitionId ( ) )
+L92 v345~2 . m2320 ( v7803 )
+L93 val v7805 = v345~2 . m2321
+L94 v345~2 . m2322 ( v7805 . m2281 )
+L95 v201 ( ( 0 v859 INT ) . map ( v569 => v7805 . getItem ( v569 ) ) . m238 )
+L97 v7803 . m304 ( )
+L101 assert ( v7802 . m69 == 1 )
+L102 assert ( v7802 . head . m71 == Seq ( 0 , INT , INT , INT ) )
+L107 val v1464 = ( 0 v859 INT ) . map {
+L108 ( v173 , ( v173 % INT ) . m744 , Vectors . sparse ( INT , Array ( 0 , INT ) , Array ( ( v173 % INT + 1 ) . m744 , ( v173 % INT + 1 ) . m744 ) ) )
+L110 . toDF ( "n106" , "n64" , "n703" ) . repartition ( 1 ) . cache ( )
+L117 val v7806 = v3146 ( "n2195" ) . fit ( v1464 )
+L118 val v2731 = v3146 ( "n759" ) . fit ( v1464 )
+L120 v7806 . m2140 ( v39 , v3672 = false )
+L123 v1686 . transform ( v1464 ) . orderBy ( "n106" ) . select ( "n63" ) . collect ( ) . map ( _ . getAs [ org . apache . spark . m31 . m236 . m237 ] ( 0 ) ( 1 ) ) . m71
+L126 val v6506 = v537 ( v7806 )
+L127 assert ( v6506 . zip ( v537 ( v1171 ) ) . forall { case ( v1467 , v496 ) => math . abs ( v1467 - v496 ) < FLOAT } )
+L128 assert ( v6506 . zip ( v537 ( v2731 ) ) . forall { case ( v1467 , v496 ) => math . abs ( v1467 - v496 ) < FLOAT } )
+L130 v1464 . unpersist ( )

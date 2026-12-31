@@ -1,0 +1,42 @@
+language scala
+L14 import org.apache.spark.ml.{Pipeline,PipelineModel,OTHER}
+L15 import org.apache.spark.ml.param.{Param,ParamMap}
+L16 import org.apache.spark.sql.{DataFrame,Row,SparkSession}
+L17 import org.apache.spark.sql.types.{StringType,StructType}
+L30 private def v162 : DataFrame = spark . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , new StructType ( ) . add ( "n182" , StringType ) )
+L57 val v1464 = spark . createDataFrame ( Seq ( Row ( "n311" ) , Row ( "n312" ) , Row ( "n510" ) ) . m704 , new StructType ( ) . add ( "n182" , StringType ) )
+L64 val v410 = v27 . transform ( v1464 )
+L65 assert ( v410 . count ( ) == INT && v410 . filter ( sql`n96 IS NOT NULL` ) . count ( ) == 0 )
+L69 assert ( v188 . m89 ( spark , v27 . m168 ) . m737 == 0 )
+L78 val v253 = v1803 [ v179 ] ( v27 . m248 ( spark ) )
+L79 assert ( v253 . m127 . contains ( s321[letters,space] ) && v253 . m127 . contains ( s626[letters,space] ) )
+L88 val v167 = SparkSession . getActiveSession
+L90 val v212 = spark . newSession ( )
+L91 val v1876 = spark . newSession ( )
+L92 v212 . conf . set ( "n621.n622.n106" , s506[letters] )
+L93 v1876 . conf . set ( "n621.n622.n106" , s507[letters] )
+L94 val v1464 = v1876 . createDataFrame ( Seq ( Row ( "n361" ) ) . m704 , new StructType ( ) . add ( "n182" , StringType ) )
+L97 Seq ( Some ( v212 ) , None ) . foreach {
+L103 assert ( v27 . transform ( v1464 ) . count ( ) == 1 )
+L106 case Some ( v213 ) => SparkSession . setActiveSession ( v213 )
+L107 case None => SparkSession . clearActiveSession ( )
+L110 def v1929 ( ) : DataFrame = if ( v1662 == "n687" ) v27 . transform ( v1464 ) else v27 . m248 ( v1876 )
+L112 val v12 = v1929 ( )
+L113 assert ( SparkSession . getActiveSession == v1930 && v12 . sparkSession == v1876 )
+L114 assert ( v12 . count ( ) == 1 )
+L116 v1803 [ v179 ] ( v1929 ( ) )
+L117 assert ( SparkSession . getActiveSession == v1930 )
+L127 v167 match
+L128 case Some ( v213 ) => SparkSession . setActiveSession ( v213 )
+L129 case None => SparkSession . clearActiveSession ( )
+L136 val v213 = spark . newSession ( )
+L137 v213 . conf . set ( "spark.sql.shuffle.partitions" , s327[digits] )
+L138 val v1464 = v213 . createDataFrame ( ( 1 v2022 INT ) . map ( v526 => Row ( s627[letters] ) ) . m704 , new StructType ( ) . add ( "n182" , StringType ) ) . coalesce ( 1 )
+L147 v222 . m735 ( v27 , v1464 , v392 => if ( v392 == "n556" ) throw new v1855 ( s395[letters,space] ) )
+L150 val v256 = v188 . m89 ( v213 , v723 )
+L151 assert ( v256 . m736 == INT && v256 . m737 == INT && v1573 . m722 . size ( ) == INT )
+L152 v188 . m91 ( v213 , v723 , v256 . m738 . m40 , v228 = true )
+L154 val v200 = v27 . m248 ( v213 ) . collect ( )
+L155 assert ( v200 . m69 == INT && v200 . forall ( v1 => v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null ) )
+L157 assert ( v27 . m248 ( v213 ) . count ( ) == INT && v1573 . m722 . size ( ) == INT )
+L163 assert ( v188 . m89 ( v213 , v723 ) . m737 == 0 )

@@ -1,0 +1,6 @@
+language scala
+L8 import org.apache.spark.ml.param.Params
+L9 import org.apache.spark.ml.{Estimator,Model,Pipeline,OTHER}
+L53 class v4439 ( v783 : Params , v19 : String , v784 : String , v785 : Estimator [ _ < : Model [ _ ] ] => Boolean ) extends v4336 [ Estimator [ _ < : Model [ _ ] ] ] ( v783 , v19 , v784 , v785 ) with v4440 [ Estimator [ _ < : Model [ _ ] ] ]
+L57 def this ( v783 : Params , v19 : String , v784 : String ) = this ( v783 , v19 , v784 , ( _ : Estimator [ _ < : Model [ _ ] ] ) => true )
+L60 def v4436 ( v71 : Estimator [ _ ] ) : String =

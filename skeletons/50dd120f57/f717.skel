@@ -1,0 +1,3 @@
+language scala
+L9 import org.apache.spark.sql.star
+L16 def v7762 ( v7563 : String , v3278 : String , v3928 : Long , v5024 : Int , v7763 : Array [ Row ] , v3779 : Option [ Array [ String ] ] , v7531 : v7547 , v2009 : v3693 ) : Array [ v583 ] =

@@ -1,0 +1,37 @@
+language scala
+L9 import org.apache.spark.ml.OTHER.OTHER
+L10 import org.apache.spark.ml.feature.{StringIndexer,StringIndexerModel}
+L11 import org.apache.spark.ml.param.{Param,ParamMap,Params}
+L12 import org.apache.spark.ml.util.star
+L13 import org.apache.spark.ml.{OTHER,OTHER,Estimator,Model}
+L14 import org.apache.spark.sql.expressions.UserDefinedFunction
+L15 import org.apache.spark.sql.functions.udf
+L16 import org.apache.spark.sql.types.{NumericType,StringType,StructType}
+L17 import org.apache.spark.sql.{DataFrame,Dataset}
+L19 class v4545 ( override val v125 : String ) extends Estimator [ v4546 ] with v4547 with v770 with v134
+L25 override def v777 ( v50 : Dataset [ _ ] ) : v4546 =
+L26 v778 ( { val v4548 : StringIndexerModel = new StringIndexer ( ) . setInputCol ( v4549 ) . setOutputCol ( v4550 ) . fit ( v50 ) val v4551 : StringIndexerModel = new StringIndexer ( ) . setInputCol ( v4552 ) . setOutputCol ( v4553 ) . fit ( v50 ) new v4546 ( v125 ) . m1235 ( this ) . m1456 ( v4548 ) . m1457 ( v4551 ) . m1458 ( v4549 ) . m1459 ( v4550 ) . m1460 ( v4552 ) . m1461 ( v4553 ) } , v50 . columns . m69 )
+L48 override def v156 ( v157 : ParamMap ) : Estimator [ v4546 ] = v158 ( v157 )
+L54 class v4546 ( override val v125 : String ) extends Model [ v4546 ] with
+L60 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L61 v155 [ DataFrame ] ( v4554 . transform ( v4555 . transform ( v50 ) ) , v50 . columns . m69 )
+L69 val v4548 = new v4343 ( this , "n1362" , "n1362" , { case _ : StringIndexerModel => true case _ => false } )
+L74 def v4556 ( v2918 : StringIndexerModel ) : this . type = v788 ( v4548 , v2918 )
+L76 def v4555 : StringIndexerModel = $ ( v4548 ) . m79 [ StringIndexerModel ]
+L78 val v4551 = new v4343 ( this , "n1363" , "n1363" , { case _ : StringIndexerModel => true case _ => false } )
+L83 def v4557 ( v2918 : StringIndexerModel ) : this . type = v788 ( v4551 , v2918 )
+L85 def v4554 : StringIndexerModel = $ ( v4551 ) . m79 [ StringIndexerModel ]
+L88 v4555 . m1462 . head . m77 . map ( v59~2 => ( v59~2 . m5 , v59~2 . m4 ) ) . m44
+L96 v4554 . m1462 . head . m77 . map ( v59~2 => ( v59~2 . m5 , v59~2 . m4 ) ) . m44
+L103 def v4558 ( ) : UserDefinedFunction = udf ( ( v4559 : v1991 ) => v4560 . m74 [ String ] ( v4559 , s402[digits] ) )
+L105 def v4561 ( ) : UserDefinedFunction = udf ( ( v4562 : v1991 ) => v4563 . m74 [ String ] ( v4562 , s402[digits] ) )
+L152 def v159 ( v47 : StructType ) : StructType =
+L154 val v4564 = v47 ( v4565 ) . m78
+L155 v231 ( v4564 == StringType || v4564 . m228 [ NumericType ] , s1411[letters,space,edge] + s1412[letters,space] )
+L159 val v4566 = v47 ( v4565 ) . m78
+L160 v231 ( v4566 == StringType || v4566 . m228 [ NumericType ] , s1411[letters,space,edge] + s1412[letters,space] )
+L164 val v4567 = v47 . m72
+L166 v231 ( v4567 . forall ( _ . m41 != v4568 ) , s1359[letters,space] )
+L170 v231 ( v4567 . forall ( _ . m41 != v4569 ) , s1359[letters,space] )
+L174 val v4570 = v4567 : + v4571 . m1399 ( ) : + v4572 . m1399 ( )
+L175 StructType ( v4570 )

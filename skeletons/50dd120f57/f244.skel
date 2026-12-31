@@ -1,0 +1,33 @@
+language PY
+L9 import pyspark
+L10 import SparkContext
+L11 import sql
+L12 import DataFrame
+L14 import numpy
+L18 def u350(v55, v3124, v3125, v3121):
+L29   import m1163
+L31   if isinstance(v55, pyspark.sql.m1075.DataFrame):
+L32     v55 = v55.select([v3124, v3125]).toPandas()
+L34   (v3126, v3127) = (v55[v3124], v55[v3125])
+L35   v3128 = numpy.mean(comp((FLOAT if (v3129 == v3130) else FLOAT) for (v3129, v3130) in zip(v3127, v3126)))
+L36   v1901 = set(v3126).union(v3127)
+L38   if v1901.m1164(set(v3121)):
+L41     v3131 = comp(v362: v569 for (v569, v362) in enumerate(v3121))
+L42     v3132 = v3134(comp(v3131[v25] for v25 in v3126), comp(v3131[v25] for v25 in v3127), k106=v3133)
+L47   else:
+L47     if (m1163(v3126) and m1163(v3127) and v1901.m1164(v3133)):
+L53       v3132 = v3134(v3126, v3127, k106=v3133)
+L55     else:
+L55       v3132 = v3134(v3126, v3127)
+L56   v3135 = v3132.sum(axis=1)[(slice(None, None, None), numpy.m1165)]
+L57   v3136 = numpy.divide(v3132, v3135, out=numpy.m1166(v3132, k107=float), where=(v3135 != 0))
+L63   v3137.text(-FLOAT, -FLOAT, s1283[letters,space,backslash,percent].format(round((v3128 * INT), 1)), k108=INT)
+L72   v3137.m1169(v3136, k109="n1244", k110=v3137.m1167.m1168, k111=0, k112=1)
+L75   for (v569, v3139) in v3138.product(range(v3132.shape[0]), range(v3132.shape[1])):
+L76     v3137.text(v3139, v569, v3132[(v569, v3139)], k113="n1245", k108=INT, k114=("n1246" if (v3136[(v569, v3139)] > v3140) else "n1247"))
+L90 def u351(v55, v3124, v3125, v3140):
+L94   if isinstance(v55, pyspark.sql.m1075.DataFrame):
+L95     v55 = v55.select([v3124, v3125]).toPandas()
+L100   (v3126, v3127) = (v3141(v55[v3124]), v55[v3125])
+L101   (v3142, v3143, v3144) = v3145(v3126, v3127)
+L102   v3137.plot(v3142, v3143)

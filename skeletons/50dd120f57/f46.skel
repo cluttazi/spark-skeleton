@@ -1,0 +1,89 @@
+language scala
+L15 import org.apache.spark.OTHER
+L16 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L17 import org.apache.spark.ml.param.{BooleanParam,DoubleParam,Param,ParamMap,ParamValidators}
+L18 import org.apache.spark.ml.util.{Identifiable,MLWriter}
+L19 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L20 import org.apache.spark.sql.{Column,DataFrame,Dataset,Encoders,Row,functions=>OTHER,types=>OTHER}
+L21 import org.apache.spark.sql.catalyst.encoders.RowEncoder
+L22 import org.apache.spark.sql.expressions.UserDefinedFunction
+L23 import org.apache.spark.sql.functions.{col,typedLit,udf}
+L24 import org.apache.spark.sql.types.{DataType,StructField,StructType}
+L34 class v1052 ( override val v125 : String ) extends Transformer with v1053 with v1054 with v1055 with v131 with v127 with v128 with v133 with v126 with v130 with v132 with v1056 with v1057 with v1058 with v129 with v134 with v135
+L48 override def v156 ( v157 : ParamMap ) : Transformer =
+L63 override def v1059 : MLWriter =
+L64 val v1060 = super . write
+L65 new MLWriter
+L72 v1060 . m390 ( v1061 )
+L73 case ( v6 , v25 ) => v1060 . option ( v6 , v25 )
+L75 v1060 . overwrite ( )
+L77 v1060 . save ( v39 )
+L318 private def v1062 [ v59 < : v1063 with v1064 ] ( v1065 : v59 , v55 : DataFrame , v46 : String , v42 : String ) : DataFrame =
+L320 v55 . map ( { v1 => val v1066 = Option ( v1 . getAs [ Row ] ( v42 ) ) val v1067 = v1066 . exists ( v1065 . m391 ) if ( v1067 ) { val v1068 = v1 . m71 . m371 ( v1 . fieldIndex ( v46 ) , Row ( v1065 . m392 ( v1066 . m40 ) , null ) ) Row . fromSeq ( v1068 ) } else { v1 } } ) ( ExpressionEncoder ( v55 . schema ) )
+L336 private def v1069 ( v1070 : v1063 with v1071 , v55 : DataFrame , v238 : Column ) : ( DataFrame , String , v1063 with v1071 ) =
+L353 ( v55 . withColumn ( v1072 , v238 ) , v1072 , v1073 . m379 ( v1072 ) . m79 [ v1063 with v1071 ] )
+L360 private def v1074 ( v1070 : v1063 with v1071 ) : Option [ Column => Column ] = v1070 match
+L369 private def v1075 ( v1070 : v1063 with v1071 , v55 : DataFrame ) : DataFrame =
+L375 v1062 ( v1076 , v1070 . transform ( v55 ) , v1076 . m262 , v1076 . m261 )
+L376 case _ => v1070 . transform ( v55 )
+L380 val v1077 = v165~2 . col ( v1042 )
+L383 var v12 = v1078
+L389 v12 = v12 . withColumn ( v1079 , v1080 )
+L392 v12 = v12 . withColumn ( v146 , v165~2 . when ( v1081 . isNotNull , v1081 ) )
+L394 v1074 ( v1070 ) . foreach {
+L395 v12 = v12 . withColumn ( v1044 , v165~2 . when ( v1077 . isNotNull , v1082 ( v1077 . getField ( "n71" ) ) ) )
+L399 v12 = v12 . withColumn ( v248 , v165~2 . when ( v1077 . isNotNull && v165~2 . col ( v1079 ) , v1077 . getField ( "n106" ) ) )
+L402 v12 = v12 . drop ( v1042 , v1079 )
+L403 v12 . select ( v1083 ( v12 . columns ) . map ( v1084 ) : _ * )
+L406 private def v1085 ( v55 : DataFrame ) : ( DataFrame , Seq [ String ] , Map [ String , String ] , String ) =
+L419 v231 ( v55 . columns . contains ( v61 ) , s132[letters,space,edge,quote] + s133[letters,space] , s134[] )
+L426 val ( v1086 , v1087 ) = v1088 . m393 ( ( v55 , Map . empty [ String , String ] ) )
+L427 case ( ( v1089 , v1090 ) , v61 ) =>
+L428 val v1091 = v990 . m58 ( s135[letters] ) ( v1089 . columns . m59 )
+L430 ( v1089 . withColumn ( v1091 , v1092 ( v165~2 . col ( v61 ) ) ) , v1090 + ( v61 -> v1091 ) )
+L478 private def v1093 ( v47 : StructType ) : Unit =
+L481 v1094 ( v47 , v1095 )
+L484 private def v1096 ( v1088 : Seq [ String ] ) : Column =
+L487 Seq ( v165~2 . lit ( v947 ) , v165~2 . col ( v947 ) . cast ( v59 . StringType ) )
+L495 private def v1097 ( v1088 : Seq [ String ] ) : UserDefinedFunction =
+L513 private def v1098 ( v55 : DataFrame , v1099 : Column , v1088 : Seq [ String ] ) : DataFrame =
+L518 val v1100 = v990 . m58 ( s136[letters] ) ( v55 . columns . m59 )
+L520 val v1101 = v55 . withColumn ( v1100 , v1097 ( v1088 ) ( v1099 , v1096 ( v1088 ) ) )
+L523 val v1102 = v165~2 . col ( v1100 )
+L524 val v1103 = v1104 ( v1102 . getField ( "n172" ) )
+L525 val v1105 = v990 . m382 ( v55 , v151 , v243 . m94 ) match
+L527 case Some ( v1008 ) => v165~2 . coalesce ( v165~2 . col ( v1008 ) , v1103 )
+L528 case None => v1103
+L530 v1101 . withColumn ( v239 , v1102 . getField ( "n173" ) ) . withColumn ( v151 , v1105 ) . drop ( v1100 )
+L535 private def v1106 ( v55 : DataFrame , v1087 : Map [ String , String ] ) : DataFrame =
+L536 v1087 . values . m393 ( v55 )
+L541 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L544 v1093 ( v50 . schema )
+L546 v155 [ DataFrame ] ( { val v1107 = v1108 ( v50 . toDF ) val v55 = v1107 . m186 val v1070 = v1109 val ( v1086 , v1088 , v1087 , v1110 ) = v1085 ( v55 ) val v1099 = v1111 . m394 ( v1110 ) val v1112 = v1107 . m395 ( v1098 ( v1086 , v1099 , v1088 ) ) val ( v1113 , v1114 , v1115 ) = v1069 ( v1070 , v1112 , v165~2 . col ( v239 ) ) val v12 = v1107 . finish ( v1075 ( v1115 , v1113 ) ) val v1116 = v1106 ( v12 , v1087 ) if ( v236 ) v1116 . drop ( v1114 ) else v1116 } , v50 . columns . m69 )
+L566 private def v1104 ( v1117 : Column ) : Column =
+L568 v165~2 . when ( v1117 . isNotNull , v165~2 . struct ( v1117 . as ( "n24" ) , v165~2 . lit ( null ) . cast ( v1118 ) . as ( "n25" ) ) )
+L708 override protected def v78 : Row => Option [ v79 ] =
+L712 v1119 . m396 ( v774 )
+L714 v1119 . m396 ( v774 )
+L716 v1119 . m396 ( v774 )
+L751 private def v1120 : DataType = v59 . ArrayType ( Encoders . product [ v208 ] . schema , containsNull = true )
+L754 private def v1121 ( v47 : StructType ) : StructType =
+L755 val v1122 = StructField ( v239 , v1123 ( v1120 ) , nullable = true )
+L756 v990 . m397 ( v47 , v1122 )
+L759 override def v159 ( v47 : StructType ) : StructType =
+L760 val v197 = v156 ( ParamMap . empty ) . m79 [ v1052 ]
+L761 v197 . m398 ( )
+L762 v197 . m399 ( v47 )
+L765 private def v1124 ( v47 : StructType ) : StructType =
+L766 v1093 ( v47 )
+L767 val v1125 : DataType = v1126 . m326
+L769 val v298 = v1121 ( v47 )
+L772 v1119 . transformSchema ( v298 )
+L774 v1119 . transformSchema ( v298 )
+L776 v1119 . transformSchema ( v298 )
+L781 val v1127 = StructType ( v1128 . m53 ( v3 => v1129 ( v3 . m41 ) ) )
+L782 var v1050 = v990 . m397 ( v1127 , StructField ( v146 , v1125 ) )
+L785 if ( v237 ( v244 ) && v1074 ( v1070 ) . m47 )
+L786 v1050 = v990 . m397 ( v1050 , StructField ( v1044 , v1051 ) )
+L790 v1050 = v990 . m397 ( v1050 , StructField ( v248 , v59 . StringType ) )
+L793 StructType ( v1083 ( v1050 . fieldNames ) . map ( v1050 ( _ ) ) )

@@ -1,0 +1,7 @@
+language scala
+L10 import org.apache.spark.ml.util.Identifiable
+L11 import org.apache.spark.sql.expressions.Aggregator
+L12 import org.apache.spark.sql.{Encoder,Encoders}
+L19 class v8383 ( v8384 : Boolean ) extends Aggregator [ v8385 , v8386 , v8387 ] with v458 with v134
+L188 def v8382 : Encoder [ v8386 ] = Encoders . product [ v8386 ]
+L190 def v3910 : Encoder [ v8387 ] = Encoders . product [ v8387 ]

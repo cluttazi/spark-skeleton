@@ -1,0 +1,12 @@
+language scala
+L7 import org.apache.spark.sql.Row
+L8 import org.apache.spark.sql.types.{StringType,StructType}
+L20 private def v309 ( v1 : Row ) : v635 = v635 . m301 ( v1 . getAs [ Row ] ( "n8" ) )
+L23 private def v667 ( v1587 : v586~2 ) : v635 = v309 ( v1587 . transform ( spark . range ( 0 , 1 , 1 , 1 ) ) . head ( ) )
+L51 assert ( v667 ( v27 ( v1573 ) . m614 ( v490 ) ) . m278 == "n136~2" )
+L58 assert ( v667 ( v1587 ) . m278 == "n136~2" )
+L62 v667 ( v1587 )
+L72 val v442 = Seq ( Some ( true ) , Some ( false ) , None ) . toDF ( "n447" ) . coalesce ( 1 )
+L74 assert ( v1587 . transform ( v442 ) . collect ( ) . forall ( v1 => v309 ( v1 ) . m278 == "n136~2" ) )
+L79 v1587 . transformSchema ( new StructType ( ) . add ( "n447" , StringType ) )
+L90 assert ( v667 ( v1587 ) . m278 == "n365" )

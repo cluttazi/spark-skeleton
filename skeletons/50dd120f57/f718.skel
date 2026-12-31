@@ -1,0 +1,18 @@
+language scala
+L6 import org.apache.spark.ml.linalg.{DenseVector,SparseVector}
+L7 import org.apache.spark.sql.Row
+L32 val v7558 = new v7764 ( v5024 )
+L35 ( 0 v859 v5024 ) . foreach ( v1084 => { v7558 . m2241 ( v1084 , 0 ) v7765 . m2241 ( v1084 , new v7766 ( v3928 ) ) v7767 . m2241 ( v1084 , new v7764 ( v3928 ) ) } )
+L43 def v7768 ( v7769 : Row , v173 : Int , v3425 : String ) : Unit =
+L44 val v1464 = v7769 . getAs [ Any ] ( v3425 )
+L45 v1464 match
+L46 case v564 : SparseVector => v7768 ( v564 , v173 )
+L47 case v565 : DenseVector => v7768 ( v565 , v173 )
+L53 def v7768 ( v7769 : DenseVector , v173 : Int ) : Unit = v7768 ( v7769 . values , v173 )
+L62 def v7768 ( v7769 : SparseVector , v173 : Int ) : Unit =
+L70 val v7770 = v7558 . getItem ( v1084 )
+L71 v7765 . m2280 ( v1084 , v7770 , v25 )
+L72 v7767 . m2280 ( v1084 , v7770 , v173 )
+L73 v7558 . m2241 ( v1084 , v7770 + 1 )
+L86 v7558 . m2281
+L92 v7558 . delete ( )

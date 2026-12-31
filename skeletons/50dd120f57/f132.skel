@@ -1,0 +1,16 @@
+language scala
+L11 import org.apache.spark.ml.param.{Param,ParamMap}
+L12 import org.apache.spark.sql.{DataFrame,Row}
+L13 import org.apache.spark.sql.functions.lit
+L30 val v1464 = spark . range ( 1 ) . select ( lit ( "n361" ) . as ( "n182" ) )
+L38 v27 . copy ( ParamMap . empty ) . write . m390 ( spark ) . save ( v1659 )
+L43 val v379 = v27 . transformSchema ( v1464 . schema )
+L44 assert ( v222 . m166 ( v27 , v1464 . schema , v379 , spark ) == v222 . m166 ( v1643 , v1464 . schema , v379 , spark ) )
+L46 assert ( v1643 . transform ( v1464 ) . head ( ) . getAs [ String ] ( "n287" ) == "n287" )
+L56 val v1464 = spark . range ( 1 ) . select ( lit ( "n361" ) . as ( "n182" ) )
+L76 v27 . copy ( ParamMap . empty ) . write . m390 ( spark ) . save ( v1659 )
+L79 val v379 = v27 . transformSchema ( v1464 . schema )
+L80 val v378 = v222 . m166 ( v27 , v1464 . schema , v379 , spark )
+L81 assert ( v222 . m166 ( v1643 , v1464 . schema , v379 , spark ) == v378 )
+L82 assert ( v1643 . transform ( v1464 ) . head ( ) . getAs [ String ] ( "n287" ) == "n287" )
+L85 v378

@@ -1,0 +1,33 @@
+language scala
+L7 import org.apache.spark.ml.evaluation.RegressionEvaluator
+L8 import org.apache.spark.ml.linalg.Vector
+L9 import org.apache.spark.ml.tuning.{CrossValidator,ParamGridBuilder,TrainValidationSplit}
+L10 import org.apache.spark.sql.functions.{avg,col,lit,when}
+L11 import org.apache.spark.sql.{DataFrame,Row}
+L56 val v8002 = new TrainValidationSplit ( ) . setEstimator ( v1686 ) . setEvaluator ( new RegressionEvaluator ( ) . setLabelCol ( v3569 ) ) . setEstimatorParamMaps ( v6113 ) . setTrainRatio ( FLOAT ) . setParallelism ( INT )
+L63 val v3216 = v8002 . fit ( v7997 )
+L64 v3216 . transform ( v7997 )
+L65 assert ( v3216 != null )
+L68 val v7708 = v3216 . m2391 . m79 [ v7618 ] . m569 . m2118 . m40
+L69 assert ( v7708 . contains ( s2224[digits,letters,space] ) || v7708 . contains ( s2225[digits,letters,space] ) )
+L70 assert ( v7708 . contains ( s2226[digits,letters,space] ) || v7708 . contains ( s2227[digits,letters,space] ) )
+L74 val v55 = v7997
+L76 v1686 . fit ( v55 ) . transform ( v55 ) . show ( )
+L79 v603 . fit ( v55 ) . transform ( v55 ) . show ( )
+L83 val v55 = v7997 . withColumn ( v3277 , lit ( FLOAT ) )
+L86 val v8003 = v55 . withColumn ( v3277 , when ( col ( v3569 ) > INT , FLOAT ) . otherwise ( FLOAT ) )
+L88 def v8004 ( v55 : DataFrame ) : Double =
+L89 v1686 . fit ( v55 ) . transform ( v55 ) . select ( avg ( "n1359" ) ) . first ( ) . getDouble ( 0 )
+L92 assert ( v8004 ( v55 ) < v8004 ( v8003 ) )
+L98 val v3260 = v7999 . evaluate ( v1686 . fit ( v3361 ) . transform ( v2109 ) )
+L101 assert ( v3260 < FLOAT )
+L108 v8005 . fit ( v7998 ) . transform ( v7998 ) . collect ( )
+L120 val v8006 = new CrossValidator ( ) . setEstimator ( v1686 ) . setEvaluator ( new RegressionEvaluator ( ) . setLabelCol ( v3569 ) ) . setEstimatorParamMaps ( v6113 ) . setNumFolds ( INT ) . setParallelism ( INT )
+L128 v7844 ( v8006 , v7997 )
+L136 val v1686 = v8007 . fit ( v3361 )
+L138 val v7892 = v1686 . transform ( v2109 )
+L140 val v7602 : Array [ Double ] = v7892 . select ( v7847 ) . rdd . map {
+L141 case Row ( v71 : Vector ) => v71
+L144 assert ( v7602 . m69 == ( v1686 . m569 . m1992 + 1 ) )
+L147 val v8008 = v1686 . m2331 ( "" ) . transform ( v2109 )
+L148 assert ( ! v8008 . columns . contains ( v7847 ) )

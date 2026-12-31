@@ -1,0 +1,32 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.DataFrame
+L10 import org.apache.spark.sql.expressions.UserDefinedFunction
+L11 import org.apache.spark.sql.functions.udf
+L15 lazy val v5980 : DataFrame = v5705 ( )
+L16 lazy val v6362 : DataFrame = v5706 ( )
+L18 lazy val v6363 : UserDefinedFunction = udf ( ( _ : String ) => 1 )
+L20 def v6364 ( v5980 : DataFrame , v6365 : UserDefinedFunction , v41 : String , v42 : String = v52 ) : v2738 =
+L24 val v12 = new v792 ( ) . m344 ( v6365 ) . setInputCol ( v41 ) . setOutputCol ( v42 ) . transform ( v5980 )
+L27 val v15 = v5980 . withColumn ( v42 , v6365 ( v5980 ( v41 ) ) )
+L28 assert ( v5538 ( v15 , v12 ) )
+L31 def v6366 ( v5980 : DataFrame , v6365 : UserDefinedFunction , v3153 : Array [ String ] , v42 : String = v52 ) : v2738 =
+L35 val v12 = new v792 ( ) . m344 ( v6365 ) . setInputCols ( v3153 ) . setOutputCol ( v42 ) . transform ( v5980 )
+L38 val v15 = v5980 . withColumn ( v42 , v6365 ( v3153 . map ( v5980 ( _ ) ) : _ * ) )
+L39 assert ( v5538 ( v15 , v12 ) )
+L44 v6364 ( v5980 , v6363 , v6367 )
+L45 v6364 ( v6362 , v6363 , v6367 )
+L51 v6364 ( v5980 , v6363 , v6367 , v6368 )
+L52 v6364 ( v6362 , v6363 , v6367 , v6368 )
+L58 v6364 ( v5980 , v6369 , v6367 )
+L59 v6364 ( v6362 , v6369 , v6367 )
+L65 v6364 ( v5980 , v6370 , v6367 )
+L66 v6364 ( v6362 , v6370 , v6367 )
+L72 v6364 ( v5980 , v6371 , v6367 )
+L73 v6364 ( v6362 , v6371 , v6367 )
+L79 v6366 ( v5980 , v6371 , v6372 )
+L80 v6366 ( v6362 , v6371 , v6372 )
+L86 v6364 ( v5980 , v6373 , v6367 )
+L87 v6364 ( v6362 , v6373 , v6367 )
+L107 List ( new v2070 ( new v792 ( ) . m344 ( v6363 ) . setInputCol ( "n582" ) . setOutputCol ( v52 ) , v5980 ) )
+L113 override def v1649 : MLReadable [ _ ] = v792

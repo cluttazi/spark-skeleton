@@ -1,0 +1,22 @@
+language scala
+L8 import org.apache.spark.{OTHER,SparkException}
+L9 import org.apache.spark.ml.linalg.Vectors
+L10 import org.apache.spark.OTHER.{SparkListener,OTHER}
+L11 import org.apache.spark.sql.DataFrame
+L30 private def v7524 ( v564 : Boolean ) : DataFrame =
+L34 val v2053 = Vectors . dense ( v48 , v48 * v48 , v48 % FLOAT )
+L35 ( FLOAT * v48 , if ( v564 ) v2053 . m1374 else v2053 )
+L36 . toDF ( "n64" , "n703" )
+L81 val v1464 = v7524 ( v564 )
+L87 val v6506 = v3157 . fit ( v1464 ) . transform ( v1464 ) . select ( "n1359" ) . collect ( ) . map ( _ . getDouble ( 0 ) )
+L88 assert ( v6506 . m69 == INT )
+L89 assert ( v6506 . forall ( v25 => ! v25 . isNaN && ! v25 . m2001 ) )
+L90 assert ( v6506 . distinct . m69 > 1 )
+L96 val v7903 = new SparkListener
+L105 spark . sparkContext . addSparkListener ( v7903 )
+L107 val v328 = v1803 [ SparkException ]
+L108 v3350 . fit ( v7524 ( v564 = false ) )
+L120 assert ( v328 . m127 . contains ( s2156[letters,space] ) )
+L121 assert ( v328 . m127 . contains ( s2157[digits,letters,space] ) )
+L122 assert ( ! v328 . m127 . contains ( s2158[letters,space] ) )
+L124 spark . sparkContext . m2344 ( v7903 )

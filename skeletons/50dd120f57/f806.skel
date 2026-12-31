@@ -1,0 +1,8 @@
+language PY
+L11 class u770():
+L21   def u769(v22, v5464, v7687):
+L35     for (v173, v8171) in COND:
+L70 class u772():
+L104   def u771(v22):
+L105     if COND:
+L106       for (v8356, v380) in COND:

@@ -1,0 +1,14 @@
+language scala
+L7 import org.apache.spark.ml.util.MLReadable
+L15 val v12 = v11 . transformSchema ( v162 . schema )
+L16 assert ( v12 . m69 > INT )
+L31 val v12 = v11 . transform ( v162 )
+L32 assert ( v12 . count === v162 . columns . m69 )
+L33 assert ( v12 . columns . m69 > INT )
+L39 val v12 = v11 . transform ( v162 )
+L40 assert ( v12 . count === v162 . columns . m69 )
+L41 assert ( v12 . columns . m69 > INT )
+L47 val v12 = v11 . transform ( v162 )
+L48 assert ( v12 . count === v162 . columns . m69 )
+L49 assert ( v12 . columns . m69 < INT )
+L57 override def v1649 : MLReadable [ _ ] = v4879

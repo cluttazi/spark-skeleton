@@ -1,0 +1,57 @@
+language scala
+L9 import org.apache.spark.OTHER.OTHER
+L10 import org.apache.spark.ml.util.MLReadable
+L11 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L12 import org.apache.spark.sql.catalyst.expressions.GenericRowWithSchema
+L13 import org.apache.spark.sql.functions.{col,lit}
+L14 import org.apache.spark.sql.types.{ArrayType,IntegerType,StringType,StructType}
+L15 import org.apache.spark.sql.{DataFrame,Dataset}
+L22 lazy val v55 : DataFrame = sc . parallelize ( ( 1 v2022 v1184 ) . zip ( List . fill ( v1184 ) ( "n1552" ) ) ) . toDF ( "n1803" , "n1804" )
+L33 val v2353 = v55 . map {
+L33 ( ExpressionEncoder ( v55 . schema ) )
+L34 val v3372 = v59~2 . transform ( v2353 )
+L36 val v6323 = v3372 . map {
+L36 ( ExpressionEncoder ( v3372 . schema ) )
+L38 assert ( v6323 . schema == new StructType ( ) . add ( "n1803" , ArrayType ( IntegerType ) ) . add ( "n1804" , ArrayType ( StringType ) ) )
+L42 val v6324 = v6323 . collect ( ) . map ( v1 => v1 . getSeq ( 0 ) . m69 )
+L43 assert ( v6324 . m1231 == v1184 )
+L44 assert ( v6324 . m1508 > INT )
+L46 val v6325 = new v1798 ( ) . transform ( v6323 )
+L48 assert ( v6325 . collect ( ) === v55 . collect ( ) )
+L51 override implicit lazy val v2740 : v2741 [ DataFrame ] = new v2741 [ DataFrame ]
+L52 def v2742 ( v1467 : DataFrame , v2865 : Any ) : Boolean = v2865 match
+L53 case v1407 : Dataset [ _ ] =>
+L54 val v496 = v1407 . toDF ( )
+L55 v2866 . m1030 ( new v1798 ( ) . transform ( v1467 ) , new v1798 ( ) . transform ( v496 ) )
+L71 override def v1649 : MLReadable [ _ ] = v6326
+L92 override def v1649 : MLReadable [ _ ] = v1328
+L111 override def v1649 : MLReadable [ _ ] = v6327
+L128 lazy val v55 : DataFrame = sc . parallelize ( ( 1 v2022 v1184 ) . zip ( List . fill ( v1184 ) ( "n1552" ) ) ) . toDF ( "n1803" , "n1804" )
+L131 val v2282~2 = new v1328 ( ) . m443 ( INT ) . transform ( v55 )
+L132 val v6328 = v2282~2 . withColumn ( "n1805" , v203 . m83 ( v6329 . m1972 _ , ArrayType ( IntegerType ) ) ( col ( "n1803" ) ) )
+L135 val v12 = new v1798 ( ) . transform ( v6328 )
+L136 assert ( v12 . count ( ) == INT )
+L138 val v200 = v12 . collect ( )
+L139 val v6330 = v200 ( 0 ) . m79 [ GenericRowWithSchema ]
+L140 assert ( v6330 ( 0 ) == 1 )
+L141 assert ( v6330 ( 1 ) == "n1552" )
+L142 assert ( v6330 ( INT ) == 1 )
+L143 val v6331 = v200 ( INT ) . m79 [ GenericRowWithSchema ]
+L144 assert ( v6331 ( 0 ) == INT )
+L145 assert ( v6331 ( 1 ) == "n1552" )
+L146 assert ( v6331 ( INT ) == null )
+L151 val v2282~2 = new v1328 ( ) . m443 ( INT ) . transform ( v55 )
+L152 val v6332 = v2282~2 . withColumn ( "n1806" , lit ( s1804[letters,space] ) )
+L154 val v12 = new v1798 ( ) . transform ( v6332 )
+L155 assert ( v12 . count ( ) == INT )
+L157 val v200 = v12 . collect ( )
+L158 val v6330 = v200 ( 0 ) . m79 [ GenericRowWithSchema ]
+L159 assert ( v6330 ( 0 ) == 1 )
+L160 assert ( v6330 ( 1 ) == "n1552" )
+L161 assert ( v6330 ( INT ) == s1804[letters,space] )
+L162 val v6333 = v200 ( 1 ) . m79 [ GenericRowWithSchema ]
+L163 assert ( v6333 ( 0 ) == INT )
+L164 assert ( v6333 ( 1 ) == "n1552" )
+L165 assert ( v6333 ( INT ) == s1804[letters,space] )
+L169 override def v2069 ( ) : Seq [ v2070 [ v1798 ] ] = Seq ( new v2070 [ v1798 ] ( new v1798 ( ) , new v6326 ( ) . transform ( v55 ) ) )
+L175 override def v1649 : MLReadable [ _ ] = v1798

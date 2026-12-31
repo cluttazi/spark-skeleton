@@ -1,0 +1,127 @@
+language scala
+L12 import org.apache.spark.ml.Transformer
+L13 import org.apache.spark.ml.linalg.{OTHER,Vector}
+L14 import org.apache.spark.ml.param.ParamMap
+L15 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L16 import org.apache.spark.mllib.evaluation.{OTHER,OTHER,OTHER}
+L17 import org.apache.spark.mllib.linalg.{Matrices,Matrix}
+L18 import org.apache.spark.rdd.RDD
+L19 import org.apache.spark.sql.star
+L20 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L21 import org.apache.spark.sql.functions.star
+L22 import org.apache.spark.sql.types.star
+L25 private def v4958 ( v1871 : Vector , v4959 : String ) : Double =
+L67 class v3172 ( override val v125 : String ) extends Transformer with v4960 with v134
+L74 var v3195 : DataFrame = _
+L86 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L87 v155 [ DataFrame ] ( { val v1835 = v4961 ( v50 . sparkSession ) val ( v493 , v4962 , v3579 ) = v4963 ( v50 . schema , v1835 ) val v4964 = v4965 ( v50 . schema , v493 , v4962 , v3579 , v1835 ) val v4966 = v4964 . m1292 val spark = v50 . sparkSession import spark . implicits . _ if ( v3579 == v3159 . m1195 ) { val v4967 = v4964 . m1548 . m40 var v2699 : DataFrame = Seq ( v3169 . m1549 ) . toDF ( v3169 . m1550 ) val v2066 = v3613 . m1551 ( v50 . schema , v4966 ) val v4968 = v2066 . m47 lazy val v4969 : Map [ Any , Double ] = v4970 ( v2066 . m40 ) lazy val v4474 = if ( v4968 ) v4971 ( v50 , v4966 , v4967 , v4969 ) else v4972 ( v50 , v4967 , v4966 ) lazy val v4973 = { v4964 . m1552 match { case Some ( v947 ) if v4968 => v4974 ( v50 , v4966 , v947 , v4969 ) case Some ( v947 ) => v4975 ( v50 , v4966 , v947 ) case None => v4474 } } lazy val ( v3121 : Array [ Double ] , v4976 : Matrix ) = v4977 ( v4474 ) v3171 match { case v4978 if v4978 == v3169 . m1202 || v4978 == v3169 . m1227 => v2699 = v4979 ( v3121 , v4976 , v2699 ) v2699 = v4980 ( v493 , v50 , v4966 , v4474 , v4976 , v4973 , v2699 ) case v4981 if v4981 == v3169 . m1553 || v4981 == v3169 . m1554 || v4981 == v3169 . m1555 => v2699 = v4982 ( v4981 , v4474 , v2699 ) case v3169 . m1556 | v3169 . m1557 => val v4983 = if ( v4968 ) v2066 . m40 . m69 else v4976 . m1477 if ( v4983 <= INT ) { val v4984 = v4985 ( v493 , v50 , v4966 , v4973 ) v2699 = v2699 . withColumn ( v3169 . m1558 , lit ( v4984 ) ) } else { throw new v1856 ( s1442[letters,space] ) } case v3169 . m1559 => val v4983 = if ( v4968 ) v2066 . m40 . m69 else v4976 . m1477 if ( v4983 <= INT ) { val v4986 = v4987 ( v4973 ) v2699 = v2699 . withColumn ( v3169 . m1560 , lit ( v4986 ) ) } else { throw new v1856 ( s1443[letters,space] ) } case v2907 => v4988 ( v2907 , v3159 . m1195 , v3169 . m1561 ) } v2699 } else if ( v3579 == v3159 . m1196 ) { val v4959 = v4964 . m1552 . m40 val v4973 = v4972 ( v50 , v4959 , v4966 ) val v4989 = new v4989~2 ( v4973 ) val v4990 = v4989 . m1562 val v4991 = v4989 . m1563 val v4992 = v4989 . m1564 val v4993 = v4989 . m1565 v4994 . m1566 ( v4990 , v4991 , v4992 , v4993 ) v3171 match { case v3169 . m1202 | v3169 . m1228 => Seq ( ( v4990 , v4991 , v4992 , v4993 ) ) . toDF ( v3169 . m1567 , v3169 . m1568 , v3169 . m1569 , v3169 . m1570 ) case v3169 . m1571 => Seq ( v4990 ) . toDF ( v3169 . m1567 ) case v3169 . m1572 => Seq ( v4991 ) . toDF ( v3169 . m1568 ) case v3169 . m1573 => Seq ( v4992 ) . toDF ( v3169 . m1569 ) case v3169 . m1574 => Seq ( v4993 ) . toDF ( v3169 . m1570 ) case v2907 => v4988 ( v2907 , v3159 . m1196 , v3169 . m1575 ) } } else { v4995 ( v3579 ) } } , v50 . columns . m69 )
+L203 private def v4965 ( v47 : StructType , v493 : String , v4966 : String , v3579 : String , v1835 : Boolean ) :
+L220 private def v4963 ( v47 : StructType , v1835 : Boolean ) : ( String , String , String ) =
+L222 v4996 ( v47 , v1835 )
+L224 v4997 ( v47 , v1835 )
+L226 v4998 ( v47 , v1835 )
+L230 private def v4996 ( v47 : StructType , v1835 : Boolean ) : Unit =
+L232 v4999 ( v47 , v1835 ) match
+L252 private def v4999 ( v47 : StructType , v1835 : Boolean ) : Option [ String ] =
+L254 Some ( v5000 . m1576 ( v47 , v5001 , v3169 . m1202 , v1835 ) . m970 )
+L264 private def v4997 ( v47 : StructType , v1835 : Boolean ) : ( String , String , String ) =
+L266 val v3571 = v5000 . m1577 ( v47 , v5001 , v1835 ) . m40
+L267 ( s1444[letters,space] , v3571 , v5002 )
+L270 private def v4998 ( v47 : StructType , v1835 : Boolean ) : ( String , String , String ) =
+L273 v5000 . m1576 ( v47 , v5001 , v3171 , v1835 )
+L301 private def v4961 ( v1061 : SparkSession ) : Boolean = v1061 . conf . get ( "spark.sql.caseSensitive" , "false" ) . m916
+L319 private def v4982 ( v4981 : String , v4474 : RDD [ ( Double , Double ) ] , v2699 : DataFrame ) : DataFrame =
+L322 val ( _ , v4976 : Matrix ) = v4977 ( v4474 )
+L331 v2699 . withColumn ( v3169 . m1578 , lit ( v3128 ) )
+L333 v2699 . withColumn ( v3169 . m1579 , lit ( v456 ) )
+L335 v2699 . withColumn ( v3169 . m1580 , lit ( v5003 ) )
+L336 case _ => v2699
+L339 val ( v5004 : Double , v5005 : Double , v5006 : Double , _ , _ , _ ) = v5007 ( v4474 , v4976 )
+L345 v2699 . withColumn ( v3169 . m1578 , lit ( v5004 ) )
+L347 v2699 . withColumn ( v3169 . m1579 , lit ( v5005 ) )
+L349 v2699 . withColumn ( v3169 . m1580 , lit ( v5006 ) )
+L350 case _ => v2699
+L355 private def v4980 ( v493 : String , v50 : Dataset [ _ ] , v4966 : String , v4474 : RDD [ ( Double , Double ) ] , v4976 : Matrix , v4973 : RDD [ ( Double , Double ) ] , v2699 : DataFrame ) : DataFrame =
+L367 val ( v4984 , v4986 ) = v5008 ( v493 , v50 , v4966 , v4973 )
+L370 v2699 . withColumn ( v3169 . m1578 , lit ( v3128 ) ) . withColumn ( v3169 . m1579 , lit ( v456 ) ) . withColumn ( v3169 . m1580 , lit ( v5003 ) ) . withColumn ( v3169 . m1558 , lit ( v4984 ) ) . withColumn ( v3169 . m1560 , lit ( v4986 ) )
+L383 = v5007 ( v4474 , v4976 )
+L385 v2699 . withColumn ( v3169 . m1578 , lit ( v5004 ) ) . withColumn ( v3169 . m1579 , lit ( v5005 ) ) . withColumn ( v3169 . m1580 , lit ( v5006 ) ) . withColumn ( v3169 . m1581 , lit ( v5009 ) ) . withColumn ( v3169 . m1582 , lit ( v5010 ) ) . withColumn ( v3169 . m1583 , lit ( v5011 ) )
+L395 private def v4979 ( v3121 : Array [ Double ] , v4976 : Matrix , v2699 : DataFrame ) : DataFrame =
+L398 val v47 = v2699 . schema . add ( v3169 . m1584 , v555 . m791 )
+L399 v2699 . map {
+L399 v1 => Row . fromSeq ( v1 . m71 : + v4976 . m1481 )
+L399 ( ExpressionEncoder ( v47 ) )
+L402 private def v5012 ( v50 : Dataset [ _ ] , v5013 : String , v4966 : String ) : DataFrame =
+L405 v50 . select ( v626 ( v5013 ) . cast ( DoubleType ) . as ( v5014 ) , v626 ( v4966 ) . cast ( DoubleType ) . as ( v5015 ) ) . na . drop ( Array ( v5014 , v5015 ) )
+L412 private def v4972 ( v50 : Dataset [ _ ] , v5013 : String , v4966 : String ) : RDD [ ( Double , Double ) ] =
+L415 v5012 ( v50 , v5013 , v4966 ) . rdd . map {
+L418 case Row ( v3208 : Double , v362 : Double ) => ( v3208 , v362 )
+L423 private def v4971 ( v50 : Dataset [ _ ] , v4966 : String , v4967 : String , v4969 : Map [ Any , Double ] ) : RDD [ ( Double , Double ) ] =
+L428 v50 . select ( v626 ( v4967 ) . cast ( DoubleType ) . as ( v5014 ) , v626 ( v4966 ) . as ( v5015 ) ) . na . drop ( Array ( v5014 , v5015 ) ) . rdd . map {
+L435 case Row ( v3208 : Double , v362 ) => ( v3208 , v4969 ( v362 ) )
+L440 private def v4975 ( v50 : Dataset [ _ ] , v4966 : String , v4959 : String ) : RDD [ ( Double , Double ) ] =
+L444 v5016 ( v50 , v4966 , v4959 , v5017 = true ) . rdd . map {
+L447 case Row ( v3208 : Vector , v362 : Double ) =>
+L449 case Row ( v3208 : Double , v362 : Double ) => ( v3208 , v362 )
+L454 private def v4974 ( v50 : Dataset [ _ ] , v4966 : String , v4959 : String , v4969 : Map [ Any , Double ] ) : RDD [ ( Double , Double ) ] =
+L458 v5016 ( v50 , v4966 , v4959 , v5017 = false ) . rdd . map {
+L461 case Row ( v3208 : Vector , v362 ) =>
+L463 case Row ( v3208 : Double , v362 ) => ( v3208 , v4969 ( v362 ) )
+L468 private def v5016 ( v50 : Dataset [ _ ] , v4966 : String , v4959 : String , v5017 : Boolean ) : DataFrame =
+L472 val v1871 = if ( v50 . schema ( v4959 ) . m78 == v555 . m241 )
+L473 v626 ( v4959 ) . as ( v5014 )
+L475 v626 ( v4959 ) . cast ( DoubleType ) . as ( v5014 )
+L476 val v362 = if ( v5017 ) v626 ( v4966 ) . cast ( DoubleType ) . as ( v5015 )
+L477 else v626 ( v4966 ) . as ( v5015 )
+L478 v50 . select ( v1871 , v362 ) . na . drop ( Array ( v5014 , v5015 ) )
+L483 private def v626 ( v947 : String ) : Column =
+L491 private def v5007 ( v4474 : RDD [ ( Double , Double ) ] , v4976 : Matrix ) : ( Double , Double , Double , Double , Double , Double ) =
+L499 val v5018 = v4474 . count ( )
+L543 private def v5008 ( v493 : String , v50 : Dataset [ _ ] , v4966 : String , v4973 : RDD [ ( Double , Double ) ] ) : ( Double , Double ) =
+L547 v5019 ( v4973 )
+L548 ( v4985 ( v493 , v50 , v4966 , v5020 ) , v4987 ( v5020 ) )
+L552 private def v4985 ( v493 : String , v50 : Dataset [ _ ] , v4966 : String , v4973 : RDD [ ( Double , Double ) ] ) : Double =
+L556 v5019 ( v4973 )
+L557 v4985 ( v493 , v50 , v4966 , v5020 )
+L561 private def v4985 ( v493 : String , v50 : Dataset [ _ ] , v4966 : String , v5020 : v5021 ) : Double =
+L565 val spark = v50 . sparkSession
+L568 v3195 = v5020 . m1585 ( ) . toDF ( v3169 . m1586 , v3169 . m1587 )
+L570 v4994 . m1588 ( v3195 )
+L576 private def v4987 ( v4973 : RDD [ ( Double , Double ) ] ) : Double =
+L577 v5019 ( v4973 )
+L588 private def v5019 [ v59 ] ( v4973 : RDD [ ( Double , Double ) ] )
+L590 val v5020 = new v5021 ( v4973 , v3169 . m1589 )
+L592 v165 ( v5020 )
+L594 v5020 . unpersist ( )
+L598 private def v5022 ( v4976 : Matrix ) : ( Double , Double , Double ) =
+L610 private def v4977 ( v4474 : RDD [ ( Double , Double ) ] ) : ( Array [ Double ] , Matrix ) =
+L611 val v3178 = new v5023 ( v4474 )
+L612 var v3121 = v3178 . m1590
+L613 var v4976 = v3178 . m1584~2
+L615 val v5024 = v4976 . m1478
+L616 val v3928 = v4976 . m1477
+L619 if ( v5024 < INT && v3928 < INT )
+L621 for ( v1084 : Int <- 0 v859 v4976 . m1478 ; v1 : Int <- 0 v859 v4976 . m1477 )
+L624 val v5025 = if ( v3121 ( v1084 ) > 0 ) 1 else 0
+L625 val v5026 = if ( v3121 ( v1 ) > 0 ) 1 else 0
+L626 v172 ( v5025 + v5026 * INT ) = v4976 ( v1 , v1084 )
+L629 v4976 = Matrices . dense ( INT , INT , v172 )
+L630 v3121 = Array ( 0 , 1 )
+L632 ( v3121 , v4976 )
+L635 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L637 override def v159 ( v47 : StructType ) : StructType =
+L638 val v1835 = SparkSession . getActiveSession . m116 ( SparkSession . getDefaultSession ) . exists ( v4961 )
+L641 val ( v493 , v4962 , v3579 ) = v4963 ( v47 , v1835 )
+L643 val v4964 = v4965 ( v47 , v493 , v4962 , v3579 , v1835 )
+L646 val v5027 = v5028 ( v47 , v4964 . m1292 )
+L649 ( v5029 ( v5027 ) , v3169 . m1561 )
+L653 v5030 ( v5027 , v3579 )
+L654 v5031 ( v196 , v3579 , v5032 )
+L675 private def v5028 ( v47 : StructType , v4966 : String ) : Option [ Array [ _ ] ] =
+L676 if ( v47 . fieldNames . contains ( v4966 ) ) v3613 . m1551 ( v47 , v4966 )
+L709 private def v5031 ( v196 : List [ String ] , v5033 : String , v5032 : Set [ String ] ) : StructType =
+L716 StructType ( v196 . map ( StructField ( _ , DoubleType ) ) )
+L719 StructType ( Array ( StructField ( v3169 . m1591 ( v3260 ) , DoubleType ) ) )
+L763 def v5034 ( v5035 : DataFrame ) : Unit =
+L764 val v3178 = v5036 . m1592 ( Map ( v3169 . m1593 -> v5035 . select ( v3169 . m1587 ) . collect ( ) . map ( v1 => v1 ( 0 ) . m79 [ Double ] ) . m71 , v3169 . m1594 -> v5035 . select ( v3169 . m1586 ) . collect ( ) . map ( v1 => v1 ( 0 ) . m79 [ Double ] ) . m71 ) , s1445[letters,space] , v125 )
+L776 v3693~2 . info ( v3178 )

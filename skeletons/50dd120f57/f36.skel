@@ -1,0 +1,32 @@
+language scala
+L13 import org.apache.spark.ml.util.Identifiable
+L14 import org.apache.spark.ml.{OTHER,OTHER,PipelineModel}
+L15 import org.apache.spark.sql.Row
+L16 import org.apache.spark.sql.functions.col
+L17 import org.apache.spark.sql.types.{DataType,StructType}
+L35 protected def v112 : Row => Option [ v96 ] =
+L36 v1 : Row =>
+L37 if ( v62 ( v1 ) )
+L46 val v821 = v66 ( v1 , v273 ) . map ( v48 => v822 . m174 ( v48 , "UTF-8" ) ) . m351
+L47 val v823 = v821 . map ( v48 => s124[digits,letters,space,quote] ) . m235 ( "," )
+L55 protected def v117 ( v47 : StructType ) : v118 =
+L56 new v119 ( ) . m56 ( v112 )
+L64 override protected def v120 : DataType = v824 . m132
+L66 override protected def v136 ( v47 : StructType ) : PipelineModel =
+L67 val v825 = super . m352 ( v47 )
+L68 val v142 = Array ( v825 , v143 ( _ . withColumn ( v146 , col ( "n39.n149" ) ) ) )
+L72 v153 . m68 ( v142 )
+L86 protected def v112 : Row => Option [ v96 ] =
+L87 v1 : Row =>
+L88 if ( v62 ( v1 ) )
+L97 val v826 = v66 ( v1 , v814 ) . m351
+L98 val v827 = v66 ( v1 , v816 ) . m351
+L99 val v828 = ( v826 , v827 ) . m353 . m351
+L100 val v823 = v828 . map ( v48 => s125[digits,letters,space,quote] ) . m235 ( "," )
+L108 protected def v117 ( v47 : StructType ) : v118 =
+L109 new v119 ( ) . m56 ( v112 )
+L117 override protected def v120 : DataType = v829 . m132
+L119 override protected def v136 ( v47 : StructType ) : PipelineModel =
+L120 val v825 = super . m352 ( v47 )
+L121 val v142 = Array ( v825 , v143 ( _ . withColumn ( v146 , col ( "n39.n149" ) ) ) )
+L125 v153 . m68 ( v142 )

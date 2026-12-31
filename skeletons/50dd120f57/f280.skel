@@ -1,0 +1,35 @@
+language scala
+L8 import org.apache.spark.sql.types.OTHER.OTHER
+L9 import org.apache.spark.sql.types.{Metadata,StructType}
+L94 def v3568 ( v47 : StructType , v3569 : Option [ String ] , v3570 : String ) : ( String , String , String ) =
+L96 v3568 ( v47 , v3569 , v3570 , v1835 = true )
+L99 private [ v87 ] def v3568 ( v47 : StructType , v3569 : Option [ String ] , v3570 : String , v1835 : Boolean ) : ( String , String , String ) =
+L103 val v3571 = v3572 ( v47 , v3569 , v1835 )
+L105 v3573 ( v47 , v3571 , v3574 , v3575 ( v3570 , v3574 ) ) . map ( _ . m1285 ) . m74 {
+L110 ( v3571 , v3574 ) match
+L117 val v3576 = v47 . fieldNames . m335 . m235 ( s1335[] , s1285[edge] , s1336[] )
+L130 private [ v87 ] def v3577 ( v47 : StructType , v493 : String , v3578 : String , v3579 : String ) : Option [ String ] =
+L134 val v3580 = v3581 ( v47 ) . find ( _ . m1286 == v493 ) . m71 . flatMap ( _ . columns ) . filter ( _ . m1287 == v3578 )
+L139 val v3582 = v3580 . map ( v180 => s87[letters] ) . distinct . m335
+L143 v3580 . map ( _ . m1288 ) . distinct match
+L144 case Seq ( v8 ) if v8 == v3579 && v3582 . m239 == 1 =>
+L145 Some ( v3580 . head . m1289 )
+L148 throw new v179 ( s1337[letters,space,edge] + v3582 . m235 ( s1335[] , s1285[edge] , s1338[] ) )
+L172 private def v3573 ( v47 : StructType , v3569 : Option [ String ] , v3574 : Option [ String ] , v3583 : Boolean ) : Option [ v3584 ] =
+L176 val v3585 = v3581 ( v47 )
+L177 val v3586 = v3585 . flatMap ( _ . m1290 ( v3569 , v3574 ) ) . m335
+L180 if ( v3586 . m117 )
+L181 throw new v179 ( s1339[letters,space,edge] + v3586 . m235 ( s1335[] , s1285[edge] , s1338[] ) )
+L185 val v3587 = v3585 . flatMap ( _ . m1291 ) . filter ( v1637 => v3569 . forall ( _ == v1637 . m1292 ) ) . filter ( v1637 => v3574 . forall ( _ == v1637 . m1288 ) )
+L189 val v3588 = v3587 . groupBy ( _ . m1293 ( v3583 ) ) . values . map ( _ . m1294 ( _ . m1286 ) ) . m71 . sortBy ( v1637 => ( v1637 . m1286 , v1637 . m1292 , v1637 . m1288 , v1637 . m1295 ) )
+L198 v3588 match
+L210 private [ v87 ] def v3572 ( v47 : StructType , v3569 : Option [ String ] , v1835 : Boolean ) : Option [ String ] =
+L217 v47 . fieldNames . filter ( _ . m170 ( v3589 ) ) match
+L225 private def v3581 ( v47 : StructType ) : Seq [ v3590 ] =
+L226 v47 . m72 . flatMap ( v3 => v3591 ( v3 . m41 , v3 . m200 ) ) . groupBy ( _ . m1286 ) . m71 . sortBy ( _ . m4 ) . map {
+L238 private def v3591 ( v947 : String , v3592 : Metadata ) : Seq [ v3593 ] =
+L240 v3594 ( v3592 , v3595 ) . m71 . flatMap {
+L247 v3596 <- v3594 ( v3597 , v493 )
+L255 private def v3594 ( v427 : Metadata , v6 : String ) : Option [ Metadata ] = try
+L257 if ( v427 . contains ( v6 ) ) Some ( v427 . m1296 ( v6 ) ) else None
+L262 private def v3598 ( v427 : Metadata , v6 : String ) : Option [ String ] = try

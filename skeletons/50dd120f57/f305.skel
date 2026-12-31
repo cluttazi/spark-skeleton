@@ -1,0 +1,6 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L9 implicit class v3867 ( v1 : Row )
+L11 val v2450 = v1 . fieldIndex ( v1084 )
+L12 v3868 ( v2450 )
+L16 v1 . get ( v1027 ) match

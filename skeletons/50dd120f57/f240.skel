@@ -1,0 +1,20 @@
+language PY
+L9 import pyspark
+L10 import SparkContext
+L11 import sql
+L12 import m35
+L13 import DataFrame
+L16 def u344(v55, v3116, v3117):
+L28   v2883 = SparkContext.getOrCreate()
+L29   v53 = v2883.getOrCreate().m26
+L30   v1649 = v53.m27.m28.m29.m30.m31.m981.m1154.m1155
+L31   v3099~2 = v1649.m1156(v55.m38, v3116, v3117)
+L32   v2884 = pyspark.SQLContext.getOrCreate(v2883)
+L33   return DataFrame(v3099~2, v2884)
+L36 def u345(v55, v3118, v3117, v3119):
+L48   v2883 = SparkContext.getOrCreate()
+L49   v53 = v2883.getOrCreate().m26
+L50   v1649 = v53.m27.m28.m29.m30.m31.m981.m1154.m1155
+L51   v3099~2 = v1649.m1157(v55.m38, v3118, v3117, v3119)
+L52   v2884 = pyspark.SQLContext.getOrCreate(v2883)
+L53   return DataFrame(v3099~2, v2884)

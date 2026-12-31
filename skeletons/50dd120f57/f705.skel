@@ -1,0 +1,14 @@
+language scala
+L7 import org.apache.spark.internal.OTHER
+L8 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L9 import org.apache.spark.sql.SparkSession
+L35 def v7612 ( v2053 : Vector ) : Array [ Double ] =
+L36 v7613 . m2135 ( v2053 , v7614 )
+L46 v7612 ( Vectors . dense ( v2053 ) )
+L58 v7612 ( Vectors . sparse ( v566 , v169 , v172 ) )
+L110 val v213 = SparkSession . builder ( ) . getOrCreate ( )
+L111 v2210 . m2140 ( v213 , v288 , v3672 )
+L125 protected def v7599 ( v2053 : Vector ) : Vector =
+L126 Vectors . dense ( v7613 . m2228 ( v2053 , v7614 ) )
+L134 protected def v7602 ( v2053 : Vector ) : Vector =
+L135 Vectors . dense ( v7612 ( v2053 ) )

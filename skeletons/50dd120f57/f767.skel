@@ -1,0 +1,15 @@
+language scala
+L9 import org.apache.spark.ml.star
+L10 import org.apache.spark.ml.OTHER.OTHER
+L11 import org.apache.spark.ml.param.star
+L12 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L13 import org.apache.spark.sql.star
+L14 import org.apache.spark.sql.types.star
+L18 class v8067 ( val v125 : String ) extends Transformer with v769 with v127 with DefaultParamsWritable with v770 with v134
+L44 private def v8068 ( v50 : Dataset [ _ ] , v49 : String , v52 : String , v8069 : Int ) : DataFrame =
+L50 v6450 . transform ( v50 )
+L53 def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L54 v155 [ DataFrame ] ( { val v55 = v50 . toDF val v8070 = v55 . withColumn ( v146 , new Column ( v639 ) ) val v8071 : Option [ DataFrame ] = if ( ! v8072 ) None else Some ( v8068 ( v55 , v639 , v146 , v8073 . m2411 ) ) val v8074 : Option [ DataFrame ] = if ( ! v8075 ) None else Some ( v8068 ( v55 , v639 , v146 , v8073 . m2412 ) ) List ( v8071 , v8074 ) . flatten ( v48 => v48 ) . m393 ( v8070 ) { case ( v8076 , v8077 ) => v8076 . union ( v8077 ) } } , v50 . columns . m69 )
+L71 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L73 def v159 ( v47 : StructType ) : StructType =
+L74 v47 . add ( v146 , v2403~2 . m1302 )

@@ -1,0 +1,9 @@
+language scala
+L10 import org.apache.spark.ml.util.MLReadable
+L11 import org.apache.spark.sql.DataFrame
+L18 private lazy val v1954 : DataFrame = spark . read . m1154 . load ( v5506 )
+L31 val v167 = v1954 . take ( 1 ) ( 0 ) . getStruct ( 0 )
+L33 val v8120 = v8121 . transform ( v1954 )
+L35 assert ( v8120 . count ( ) === INT * v1954 . count ( ) )
+L39 override def v2069 ( ) : Seq [ v2070 [ v8067 ] ] = Seq ( new v2070 ( v8121 , v1954 ) )
+L41 override def v1649 : MLReadable [ _ ] = v8067

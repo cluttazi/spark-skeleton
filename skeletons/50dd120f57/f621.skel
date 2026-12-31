@@ -1,0 +1,9 @@
+language PY
+L6 import SparkSession
+L18 def u528():
+L45   spark = SparkSession.builder.master(s1251[letters]).getOrCreate()
+L46   (v6681, v6682) = u526(spark)
+L52   v6685 = v6687(v6686(v6681.toPandas(), v5587, v6519), k170=INT, k171=True, k172=0, k173=True)
+L60   v6688 = v6687(v6686(v6682.toPandas(), v5587, v6519), k170=INT, k171=True, k172=0, k173=True)
+L81   v6689.fit(v1686, k174=v6685)
+L82   v6689.m2066(v1686, k175=v6688)

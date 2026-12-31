@@ -1,0 +1,49 @@
+language scala
+L10 import org.apache.spark.ml.OTHER.star
+L11 import org.apache.spark.sql.DataFrame
+L12 import org.apache.spark.sql.types.star
+L13 import org.apache.spark.sql.types.OTHER.OTHER
+L22 def v3603 ( v50 : DataFrame , v180 : String , v2066 : Array [ _ ] ) : DataFrame =
+L23 if ( v2066 == null ) v50
+L27 v50 . withColumn ( v180 , v50 . col ( v180 ) . as ( v180 , v3604 ( v50 . schema ( v180 ) . m200 , v3605 , v3606 ( v3605 . head ) , v3607 ) ) )
+L41 def v3604 ( v3608 : Metadata , v2066 : Array [ _ ] , v183 : DataType , v3607 : Boolean ) : Metadata =
+L72 def v3609 ( v47 : StructType , v180 : String ) : Option [ Array [ _ ] ] =
+L73 val v427 = v47 ( v180 ) . m200
+L75 if ( v427 . contains ( v3595 ) )
+L76 val v183 : Option [ DataType ] = v3610 . m1149 ( v427 , v3611 = false )
+L77 if ( v183 . isEmpty ) None
+L79 v183 . m40 match
+L80 case DataTypes . StringType => Some ( v3612 [ String ] ( v427 ) . m1297 )
+L81 case DataTypes . LongType => Some ( v3612 [ Long ] ( v427 ) . m1297 )
+L82 case DataTypes . IntegerType => Some ( v3612 [ Int ] ( v427 ) . m1297 )
+L83 case DataTypes . DoubleType => Some ( v3612 [ Double ] ( v427 ) . m1297 )
+L84 case DataTypes . BooleanType => Some ( v3612 [ Boolean ] ( v427 ) . m1297 )
+L130 def v3606 [ v59 ] ( v25 : v59 ) : DataType =
+L160 val v183 : DataType = v3613 . m1298 ( v2066 . find ( _ != null ) . head )
+L195 v3613 . m1299 ( v3608 , v2066 , v183 , v3614 )
+L235 def v3615 ( v427 : Metadata , v3611 : Boolean = true ) : Option [ DataType ] =
+L243 val v3616 = v374 . m1300 ( None : Option [ DataType ] ) ( ( v3617 , v12 ) => v3617 match { case v3618 => v3619 ( v12 , DataTypes . StringType ) case v3620 => v3619 ( v12 , DataTypes . LongType ) case v3621 => v3619 ( v12 , DataTypes . IntegerType ) case v3622 => v3619 ( v12 , DataTypes . DoubleType ) case v3623 => v3619 ( v12 , DataTypes . BooleanType ) case _ => if ( v12 . m47 ) v12 else None } )
+L251 if ( v3616 . isEmpty && v3611 )
+L254 v3616
+L258 private def v3619 ( v12 : Option [ DataType ] , v183 : DataType ) : Option [ DataType ] =
+L270 class v3610 ( v55 : DataFrame , v180 : String )
+L272 private val v3599~2 = v55 . schema ( v180 )
+L273 private val v427 = v3599~2 . m200
+L278 val v3624 = ( false , false , false , NullType , false )
+L280 if ( v3599~2 . m78 != DataTypes . IntegerType && v3599~2 . m78 != DataTypes . DoubleType ) v3624
+L282 else if ( v427 . contains ( v3595 ) )
+L283 val v3625 = v427 . m1296 ( v3595 )
+L285 if ( ! v3625 . contains ( v3626 ) ) v3624
+L287 val v3627 = v3625 . getBoolean ( v3626 )
+L288 val v3607 = if ( v3625 . contains ( v3607~2 ) ) v3625 . getBoolean ( v3607~2 )
+L292 val v183 : DataType = v3610 . m1149 ( v427 ) . m40
+L294 ( true , true , v3627 , v183 , v3607 )
+L296 else if ( v427 . contains ( v3628 ) )
+L297 val v3625 = v427 . m1296 ( v3628 )
+L299 val v3629 = v3625 . contains ( v3630 ) && v3625 . getString ( v3630 ) == v3631 . m1301 . m41
+L302 if ( ! v3629 ) v3624
+L304 val v3627 = if ( v3625 . contains ( v3626 ) ) v3625 . getBoolean ( v3626 ) else false
+L305 val v3607 = if ( v3625 . contains ( v3607~2 ) ) v3625 . getBoolean ( v3607~2 )
+L308 val v183 = if ( v3625 . contains ( v3618 ) ) DataTypes . StringType
+L311 ( true , false , v3627 , v183 , v3607 )
+L314 v3624

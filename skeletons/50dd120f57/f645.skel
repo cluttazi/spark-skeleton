@@ -1,0 +1,11 @@
+language PY
+L5 v1464 = spark.read.option("header", "true").csv(s1921[letters])
+L11 v1464.printSchema()
+L14 v6827 = v1464.limit(INT)
+L15 v6767(v6827)
+L16 import col, get
+L21 def u551(v55):
+L23   return v55.select(col("*"), get("n39.n24.n156", 0).getField("n873").getField("n147").alias("n874~2"), get("n39.n24.n156", 0).getField("n873").getField("n148").alias("n875~2")).drop("n39")
+L45 v6828 = v2286.transform(v1328().m443(INT).transform(v6827.coalesce(1)))
+L48 v6829 = u551(v1798().transform(v6828))
+L53 v6767(v6829)

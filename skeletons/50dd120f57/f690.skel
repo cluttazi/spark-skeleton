@@ -1,0 +1,17 @@
+language PY
+L1 import pyspark.sql.types
+L2 import pyspark.sql.functions
+L4 v47 = pyspark.sql.types.StructType([pyspark.sql.types.StructField("n2129", pyspark.sql.types.DoubleType(), False), pyspark.sql.types.StructField("n2130", pyspark.sql.types.DoubleType(), False), pyspark.sql.types.StructField("n2131", pyspark.sql.types.DoubleType(), False), pyspark.sql.types.StructField("n2132", pyspark.sql.types.DoubleType(), False), pyspark.sql.types.StructField("n2133", pyspark.sql.types.StringType(), False)])
+L14 v55 = spark.read.format("csv").option("header", True).schema(v47).load(s2117[letters])
+L21 print((s1982[letters,space,edge] + str(v55.count())))
+L23 v55.printSchema()
+L24 v6767(v55)
+L25 import StringIndexer
+L29 v5394 = StringIndexer(inputCol="n2133", outputCol="n64")
+L36 v7453 = v5394.fit(v55).transform(v55).withColumn("n64", pyspark.sql.functions.col("n64").cast(sql`INT`))
+L39 v7454 = v5080.transform(v7453).select("n64", "n703")
+L41 v6767(v7454)
+L42 (v3361, v2109) = v7454.randomSplit([FLOAT, FLOAT], seed=1)
+L46 v1686 = v7455(k289=INT, k290=s2118[digits,letters,space]).m2197(INT).fit(v3361)
+L54 v6506 = v1686.transform(v2109)
+L56 v6767(v6506)

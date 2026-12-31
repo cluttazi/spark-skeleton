@@ -1,0 +1,14 @@
+language PY
+L11 import DataFrame
+L12 import SparkContext
+L13 import SparkSession
+L28 class u227():
+L47   def u225(v1566):
+L48     try:
+L49       spark = SparkSession.getActiveSession()
+L50       sc = spark.sparkContext
+L51       return sc
+L292   def u226(v1566, v17, v1619):
+L293     if (v1619 and v1619.get("n1180") and isinstance(v1619["n1180"], DataFrame)):
+L295     else:
+L295       if (v17 and (len(v17) > 0) and isinstance(v17[0], DataFrame)):

@@ -1,0 +1,10 @@
+language PY
+L11 spark = u224()
+L14 class u473():
+L15   def u472(v22):
+L16     u189 = spark.createDataFrame([("n1484", FLOAT, FLOAT), ("n1484", FLOAT, FLOAT)], [sql`n48`, sql`n66`, sql`n617`])
+L20     with COND:
+L21       u355(k143=[], k144=["n66"]).transform(u189)
+L22     with COND:
+L23       u355(k143=["n48"], k144=[]).transform(u189)
+L30     v1587.transform(u189).collect()

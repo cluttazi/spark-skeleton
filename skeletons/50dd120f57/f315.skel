@@ -1,0 +1,25 @@
+language scala
+L9 import org.apache.spark.ml.param.star
+L10 import org.apache.spark.ml.util.Identifiable
+L11 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L12 import org.apache.spark.sql.star
+L13 import org.apache.spark.sql.functions.star
+L14 import org.apache.spark.sql.types.star
+L29 @ org . apache . spark . m588 . m1321
+L30 class v3926 ( override val v125 : String ) extends Transformer with v3927 with v129 with v770 with v134
+L67 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L68 v155 [ DataFrame ] ( { v739 ( v50 . schema ) val v55 = v50 . cache val v3928 = v55 . count . m744 val v3929 = v138 . m58 ( "n1305" , v55 . schema ) val v3930 = v138 . m58 ( "n1306" , v55 . schema ) val v3931 = v138 . m58 ( "n1307" , v55 . schema ) val v3874 = v55 . groupBy ( v3932 v279 v1084 : _ * ) . agg ( count ( "*" ) . cast ( DoubleType ) . alias ( v3929 ) ) . withColumn ( v3930 , lit ( v3928 ) ) . withColumn ( v3931 , col ( v3929 ) / col ( v3930 ) ) if ( v3933 ) v3874 . cache . show ( numRows = INT , truncate = false ) v55 . unpersist v3934 ( v3874 , v3931 ) } , v50 . columns . m69 )
+L93 private def v3934 ( v3874 : DataFrame , v3931 : String ) : DataFrame =
+L94 val Row ( v3935 : Double , v3936 : Double ) = v3874 . agg ( count ( "*" ) . cast ( DoubleType ) , mean ( v3931 ) . cast ( DoubleType ) ) . head
+L97 val v3937 = v3938 ( v3931 , v3935 , v3936 , v3491 , v3939 ) . m1354 . values . m71
+L99 val v3940 = v3874 . agg ( v3937 . head , v3937 . m817 : _ * )
+L102 v3940 . cache . show ( truncate = false )
+L105 v3940 . withColumn ( v146 , struct ( v3941 : _ * ) ) . select ( v146 )
+L108 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L110 override def v159 ( v47 : StructType ) : StructType =
+L111 v739 ( v47 )
+L113 StructType ( StructField ( v146 , StructType ( v3938 . m1355 . m1356 ( StructField ( _ , DoubleType , nullable = true ) ) ) , nullable = false ) : : v141 )
+L143 def v3942 : Map [ String , Column ] = Map ( v3943 -> v3943~2 . alias ( v3943 ) , v3944 -> v3944~2 . alias ( v3944 ) , v3945 -> v3945~2 . alias ( v3945 ) )
+L149 def v3943~2 : Column =
+L161 def v3944~2 : Column =
+L166 def v3945~2 : Column =

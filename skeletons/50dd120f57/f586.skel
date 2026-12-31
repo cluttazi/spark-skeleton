@@ -1,0 +1,8 @@
+language scala
+L8 import org.apache.spark.ml.param.Param
+L9 import org.apache.spark.ml.util.MLReadable
+L18 lazy val v6356 = spark . createDataFrame ( Seq ( ( v6357 , s1810[letters,space] ) , ( v6358 , s1811[letters,space] ) , ( "n1552" , "n1552" ) , ( s1812[digits,letters,space] , s1813[letters,space] ) ) ) . toDF ( v41 , v42 )
+L25 lazy val v6334 = v6356 . drop ( v42 )
+L118 val v12 = v4915~2 . transform ( v6334 )
+L119 assert ( v5538 ( v12 , v6356 ) )
+L129 override def v1649 : MLReadable [ _ ] = v4915

@@ -1,0 +1,36 @@
+language scala
+L8 import org.apache.spark.ml.OTHER
+L9 import org.apache.spark.ml.linalg.OTHER.OTHER
+L10 import org.apache.spark.ml.param.OTHER.OTHER
+L11 import org.apache.spark.ml.util.Identifiable
+L12 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L13 import org.apache.spark.sql.functions.{col,struct}
+L14 import org.apache.spark.sql.types.star
+L15 import org.apache.spark.sql.{DataFrame,Row}
+L32 override protected def v3801 ( v55 : DataFrame , v3101 : String , v3815 : String , v3277 : String , v3753 : String ) : DataFrame =
+L37 val v3907 = v138 . m58 ( "n1303" , v55 )
+L38 val v3908 = v138 . m58 ( "n619~2" , v55 )
+L40 val v3818 = v55 . select ( col ( v3101 ) , col ( v3753 ) , struct ( v3896 . map ( v1084 ) : _ * ) . alias ( v3907 ) )
+L41 val v3883 = this . m1351 . select ( struct ( v3896 . map ( v1084 ) : _ * ) . alias ( v3908 ) )
+L48 val v3830 = StructType ( this . m1350 . map { v3738 => v55 . schema . m72 . find ( _ . m41 == v3738 ) . m74 { throw new v1856 ( s1348[letters,space] ) } } )
+L56 val v2044 = v3818 . crossJoin ( v3883 )
+L57 val v396 = StructType ( Seq ( v55 . schema ( v3101 ) ) ++ v3830 . m72 . map ( v3 => v3 . copy ( v183 = v3909 . m1352 ( v3 . m78 ) , v429 = true ) ) ++ Seq ( StructField ( v3815 , v1049 ) , StructField ( v3277 , DoubleType ) , v55 . schema ( v3753 ) ) )
+L67 implicit val v3910 : ExpressionEncoder [ Row ] = ExpressionEncoder ( v396 )
+L69 v2044 . mapPartitions {
+L72 ( v2913 , v3883 ) =>
+L73 new v3882 ( v2913 , v3883 , v3911 , v3814 )
+L78 override def v739 ( v47 : StructType ) : Unit =
+L79 super . m809 ( v47 )
+L84 val v3912 : StructField = v47 ( v1084 )
+L87 v231 ( DataType . m334 ( v3912 . m78 , v3913 . m78 , v1172 = true ) , s1349[letters,space,edge] + s1350[letters,space] )
+L98 private def v3914 ( v183 : DataType ) : DataType = v183 match
+L99 case v184 : StructType =>
+L100 StructType ( v184 . m72 . map ( v3 => v3 . copy ( v183 = v3914 ( v3 . m78 ) , v429 = true ) ) )
+L101 case ArrayType ( v1018 , _ ) => ArrayType ( v3914 ( v1018 ) , containsNull = true )
+L102 case MapType ( v364 , v1020 , _ ) =>
+L103 MapType ( v3914 ( v364 ) , v3914 ( v1020 ) , valueContainsNull = true )
+L112 private [ v3831 ] def v3915 ( v2044 : v201 [ Row ] , v3760 : Int )
+L113 ( v3916 : ( Row , Row ) => v3832 [ Row ] ) : v201 [ Row ] =
+L118 val v3795 = v3916 ( v1 . getAs [ Row ] ( INT ) , v1 . getAs [ Row ] ( INT ) )
+L120 v3917 ( v3760 ) ( v3795 . m1329 ) . map {
+L122 Row . fromSeq ( Seq ( v513 ) ++ v3786 . m71 ++ Seq ( v3918 , v3812 , v3751 ) )

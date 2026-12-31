@@ -1,0 +1,5 @@
+language scala
+L8 import org.apache.spark.ml.param.Params
+L9 import org.apache.spark.sql.types.{DataType,StructType}
+L12 class v782 ( v783 : Params , v19 : String , v784 : String , v785 : DataType => Boolean ) extends v4336 [ DataType ] ( v783 , v19 , v784 , v785 ) with v4437 [ DataType ]
+L15 def this ( v783 : Params , v19 : String , v784 : String ) = this ( v783 , v19 , v784 , ( _ : DataType ) => true )

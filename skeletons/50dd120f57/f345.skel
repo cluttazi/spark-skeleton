@@ -1,0 +1,19 @@
+language scala
+L11 import org.apache.spark.sql.functions.{col,struct}
+L12 import org.apache.spark.sql.streaming.DataStreamWriter
+L13 import org.apache.spark.sql.{DataFrame,ForeachWriter,Row}
+L17 private [ v87 ] class v1402 extends ForeachWriter [ Row ]
+L21 override def v4382 ( v25 : Row ) : Unit = ( )
+L31 private def v1373 ( v55 : DataFrame , v44 : String , v56 : Map [ String , String ] = Map ( ) ) : DataFrame =
+L69 val v3372 = if ( v4383 )
+L70 new v4384 ( ) . transform ( v55 )
+L72 v55
+L75 new v145 ( ) . m500 ( v44 ) . m1426 ( v4375 ) . m1427 ( false ) . m61 ( new v4385 ( ) . m344 ( { v309 : v310 => val v256 = v309 . m128 val v254 = v256 . m1428 if ( v254 != INT ) { val v380 = new String ( v309 . m915 . m40 . m109 ) throw new v4386 ( v254 , s1397[letters,space,edge,backslash] + s1398[letters,space,backslash] + s1399[letters,space,backslash] + s1400[letters,space] ) } v309 } ) ) . m63 ( v1842 ) . m64 ( v149 ) . setInputCol ( "n38" ) . setOutputCol ( "n39" ) . transform ( v3372 . select ( struct ( v3372 . columns . map ( v1084 ) : _ * ) . alias ( "n38" ) ) )
+L98 def v1401 ( v55 : DataFrame , v44 : String , v56 : Map [ String , String ] = Map ( ) ) : DataStreamWriter [ Row ] =
+L99 v1373 ( v55 , v44 , v56 ) . writeStream . foreach ( new v1402 )
+L102 def v1059 ( v55 : DataFrame , v44 : String , v56 : Map [ String , String ] = Map ( ) ) : Unit =
+L103 v1373 ( v55 , v44 , v56 ) . foreach ( _ => ( ) )
+L106 def v1401 ( v55 : DataFrame , v44 : String , v56 : java . m204 . m444 [ String , String ] ) : DataStreamWriter [ Row ] =
+L108 v1401 ( v55 , v44 , v56 . m445 . m44 )
+L111 def v1059 ( v55 : DataFrame , v44 : String , v56 : java . m204 . m444 [ String , String ] ) : Unit =
+L113 v1059 ( v55 , v44 , v56 . m445 . m44 )

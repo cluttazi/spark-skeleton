@@ -1,0 +1,8 @@
+language PY
+L5 import SQLContext
+L6 import SparkContext
+L12 import m1
+L13 import m1031
+L17 @m1031 class u218():
+L18   def u207(v22):
+L22     return m1.m1033(v22.m6.m1032())

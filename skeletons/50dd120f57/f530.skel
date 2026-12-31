@@ -1,0 +1,35 @@
+language scala
+L13 import org.apache.spark.OTHER.OTHER
+L14 import org.apache.spark.ml.OTHER.OTHER
+L15 import org.apache.spark.ml.source.OTHER.OTHER
+L16 import org.apache.spark.sql.functions.{col,to_json}
+L17 import org.apache.spark.sql.types.StringType
+L26 val v1954 = spark . read . format ( v3792~2 ) . option ( "n1670" , true ) . load ( v6007 . m1901 ( v6001 , s1649[] ) . m172 )
+L29 v2665 ( v1706 { v1954 . count } )
+L34 assert ( v3809 . m1335 ( v1954 . schema ( sql`n330` ) . m78 ) )
+L37 val v263 = v1954 . select ( "n330.n1290" )
+L39 assert ( v263 . count == INT )
+L41 val v6016 = v1954 . select ( v1954 ( "n330.n1292" ) * v1954 ( "n330.n1291" ) )
+L46 val v6009 = spark . read . format ( v3792~2 ) . load ( v6008 ) . sample ( . INT , 0 )
+L51 assert ( Set ( INT , INT , INT ) ( v6009 . count ( ) . m212 ) )
+L56 val v6000 = v203 . m83 ( { v48 : String => v48 . split ( "/" ) . last } , StringType )
+L68 val v55 = spark . createDataFrame ( v2008~2 ) . toDF ( "n1397" )
+L71 val v6009 = v3798 . m1156 ( v55 , "n1397" )
+L72 assert ( v6009 . select ( "n330.n93" ) . collect ( ) . map ( _ . getAs [ Array [ v583 ] ] ( 0 ) ) . m69 == INT )
+L80 val v55 = spark . createDataFrame ( v6017 ) . toDF ( "n1397" , "n188" )
+L83 val v6009 = v3798 . m1157 ( v55 , "n188" )
+L84 assert ( v6009 . select ( "n330.n93" ) . collect ( ) . map ( _ . getAs [ Array [ v583 ] ] ( 0 ) ) . m69 == INT )
+L90 val v55 = sc . parallelize ( Seq ( v1771 ( "" + s1654[digits,letters] + s1655[digits,letters] + "n1671" + "n1672" + "n1673" + s1656[digits,letters] + s1657[digits,letters] + s1658[digits,letters] + s1659[digits,letters] + s1660[digits,letters] + s1661[digits,letters] + s1662[digits,letters] + s1663[digits,letters] + "n1674" + s1664[digits,letters] + s1665[digits,letters] + "n1675" + s1666[digits,letters] + s1667[digits,letters] + s1668[digits,letters] + s1669[digits,letters] + s1670[digits,letters] + s1671[digits,letters] + s1672[digits,letters] + s1673[digits,letters] + s1674[digits,letters] + s1675[digits,letters] + s1676[digits,letters] + s1677[digits,letters] + s1678[digits,letters] + s1679[digits,letters] + s1680[digits,letters] + s1681[digits,letters] + s1682[digits,letters] + s1683[digits,letters] + "n1676" + s1684[digits,letters] + s1685[digits,letters] + "n1677" + s1686[digits,letters] + s1687[digits,letters] ) ) ) . toDF ( "n188" )
+L133 assert ( v3798 . m1157 ( v55 , "n188" ) . withColumn ( "n791" , to_json ( col ( "n330" ) ) ) . select ( "n791" ) . collect ( ) ( 0 ) . getString ( 0 ) . length ( ) == INT )
+L140 val v6009 = spark . read . format ( v3792~2 ) . load ( v6008 ) . sample ( . INT , 0 ) . withColumn ( "n1397" , v6011 . m1902 ( col ( "n330.n1290" ) ) )
+L147 v6009 . printSchema ( )
+L148 assert ( Set ( INT , INT , INT ) ( v6009 . count ( ) . m212 ) )
+L150 v6009 . write . mode ( "overwrite" ) . format ( v1829 [ v6018 ] . m153 ) . option ( "n1339" , "n1397" ) . save ( v2697 )
+L155 val v6012 = spark . read . format ( v3792~2 ) . load ( v2697 )
+L159 assert ( Set ( INT , INT , INT ) ( v6012 . count ( ) . m212 ) )
+L160 assert ( v3809 . m1335 ( v6012 . schema ( sql`n330` ) . m78 ) )
+L165 val v6009 = spark . readStream . format ( v3792~2 ) . schema ( v47 ) . load ( v6008 )
+L171 val v6010 = v6009 . select ( "n330.n1290" ) . writeStream . format ( "memory" ) . queryName ( "n981" ) . start ( )
+L177 val v55 = spark . sql ( sql`SELECT * FROM n981` )
+L178 assert ( v55 . count ( ) == INT )
+L181 v6010 . stop ( )

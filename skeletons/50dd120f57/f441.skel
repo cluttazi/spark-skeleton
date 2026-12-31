@@ -1,0 +1,20 @@
+language PY
+L11 spark = u224()
+L14 class u444():
+L15   def u441(v22):
+L16     u21 = spark.createDataFrame([("n1473",), ("n1473",), ("n1473",), ("n1474",), ("n1475",)], [sql`n1073~2`])
+L20     v12 = v3946(k135=["n1073~2"], k136=[{"n1473": FLOAT, "n1474": FLOAT, "n1475": FLOAT, "n1476": FLOAT}]).transform(u21).collect()
+L31     v22.m522(len(v12), 1)
+L32     v22.m522(v12[0].m1358~2, "n1073~2")
+L33     v22.m1670(v12[0].m1731.m1732, FLOAT)
+L38   def u442(v22):
+L39     u21 = spark.createDataFrame([("n1473",), ("n1473",)], [sql`n1073~2`])
+L40     v12 = v3946(k135=["n1073~2"], k136=[{"n1473": 1, "n328": 0}]).transform(u21).collect()
+L49     v22.m522(len(v12), 1)
+L50     v22.m522(v12[0].m1731.m1732, FLOAT)
+L51     v22.m522(v12[0].m1731.m1733, FLOAT)
+L53   def u443(v22):
+L54     u21 = spark.createDataFrame([("n1473",), ("n1475",)], [sql`n1073~2`])
+L55     v12 = v3946(k135=["n1073~2"], k136=[{"n1473": FLOAT}]).transform(u21).collect()
+L64     v22.m522(v12[0].m1731.m1734, float("n1208"))
+L68     v22.m522(v12[0].m1731.m1733, FLOAT)

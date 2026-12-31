@@ -1,0 +1,16 @@
+language PY
+L9 import SQLContext
+L12 spark = u224()
+L13 sc = SQLContext(spark.sparkContext)
+L79 class u382():
+L80   def u380(v22):
+L84     v55 = sc.createDataFrame(v1464, v196)
+L85     v59~2.transform(v55)
+L86     v59~2.fit(v55)
+L93   def u381(v22):
+L97     v55 = sc.createDataFrame(v1464, v196)
+L98     v59~2.transform(v55)
+L99     v59~2.fit(v55)
+L101     v59~2.m1694(v55)
+L106     try:
+L107       v59~2.m1695(v55)

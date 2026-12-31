@@ -1,0 +1,39 @@
+language PY
+L20 import DataFrame, SparkSession
+L23 def u22():
+L33   spark = SparkSession.builder.getOrCreate()
+L34   v53 = spark.m26
+L35   v1565 = v53.m483.m332.m484.m485().m486()
+L37   def u21(v19):
+L38     v1566 = v53.m483.m332.m487.forName(v19, True, v1565)
+L39     return str(v1566.m488().m489().m490().m172())
+L41   v1567 = {"n273": u21("n274.n275.n276.n268.n277"), "n278": u21("n264.n265.n266.n267.n268.n269.n279.n26"), "n280": u21("n264.n265.n266.n267.n268.n269.n281.n282"), "n283": u21("n264.n265.n266.n267.n268.n269.n279.n284")}
+L51   for (v370, v15) in COND:
+L57     v1568 = v1570(v1569(v1567[v370]).m491.rsplit("/", 1)[-1])
+L58     assert (v15 and (v1568 == v15)), v1567
+L59   v1571 = v198.m496(v53.m27.m28.m29.m30.m31.m32.m493.m494.m495(spark.m492))
+L64   assert (v1571 == ["n57", "n72", "n285"])
+L105   v1572 = spark.conf.get("spark.driver.host")
+L106   v1573 = v1574((v1572, 0), v230~2)
+L107   v499 = fstring(s165[letters], v1572, v1573.m497)
+L108   v1575 = v1576.m484(k3=v1573.m498, k4=True)
+L109   v1575.start()
+L110   try:
+L111     v27 = v53.m27.m28.m29.m30.m31.m32.m493.m499().m500(v499).m501(s166[letters]).m502("n182").m503(v198.m16(v487)).setOutputCol("n287").m66("n96").m504("n71").m505("n286").m63(INT)
+L123     v1464 = spark.createDataFrame([(1, "n288"), (INT, "n288"), (INT, None), (INT, "n289")], sql`n106 INT , n182 STRING`).repartition(INT)
+L127     v15 = v27.transformSchema(v1464.m38.schema()).json()
+L128     v12 = DataFrame(v27.transform(v1464.m38), spark)
+L130     assert (v198.m496(v12.schema.json()) == v198.m496(v15))
+L131     v200 = v12.collect()
+L132     assert ((len(v200) == INT) and (len(v1577) == INT))
+L133     assert (sum(comp((v1.m281 is not None) for v1 in v200)) == 1)
+L134     assert (sum(comp((v1.m229 == "n288") for v1 in v200)) == INT)
+L135     assert all(comp((set(v1.m506.m507) == set(v487)) for v1 in v200 if (v1.m281 is None)))
+L140     v1578 = {"n290": spark.sparkContext.applicationId, "n33": spark.m151, "n291": v1567, "n292": len(v200), "n293": len(v1577), "n294": v1571, "n295": True}
+L149     print(v198.m16(v1578, k5=True))
+L151   finally:
+L151     v1573.shutdown()
+L152     v1573.m508()
+L153     v1575.join()
+L156 if COND:
+L157   u22()

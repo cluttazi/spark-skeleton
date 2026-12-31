@@ -1,0 +1,47 @@
+language scala
+L10 import org.apache.spark.ml.OTHER
+L11 import org.apache.spark.sql.SparkSession
+L12 import org.apache.spark.sql.expressions.UserDefinedFunction
+L13 import org.apache.spark.sql.functions.udf
+L18 val v6363~2 : UserDefinedFunction = udf ( ( _ : String ) => 1 )
+L24 val v213 = spark . newSession ( )
+L25 v213 . conf . set ( v2393 . m929 , "false" )
+L27 new v145 ( ) . write . m390 ( v213 ) . save ( v39 )
+L29 v145 . m275 . m390 ( v213 ) . load ( v39 )
+L39 val v1935 = spark . newSession ( )
+L40 v1935 . conf . set ( v385 , ( ! v1936 ) . m172 )
+L41 val v1937 = spark . newSession ( )
+L42 v1937 . conf . set ( v385 , v1936 . m172 )
+L43 v5650 ( Some ( v1935 ) )
+L45 new v792 ( ) . m344 ( v6379 . m1983 ) . setInputCol ( "n1558" ) . setOutputCol ( "n360" ) . write . m390 ( v1937 ) . save ( v39 )
+L48 val v1643 = v792 . m275 . m390 ( v1937 ) . load ( v39 )
+L49 assert ( v1643 . transform ( Seq ( "n1593" ) . toDF ( "n1558" ) ) . select ( "n360" ) . as [ Int ] . collect ( ) . m829 ( Array ( 1 ) ) )
+L51 val v253 = v1803 [ v1934 ] ( v792 . m275 . m390 ( v1937 ) . load ( v39 ) )
+L52 assert ( v253 . m127 . contains ( v385 ) )
+L67 val v162 = Seq ( "n1593" ) . toDF ( "n1558" )
+L69 val v1935 = spark . newSession ( )
+L70 v1935 . conf . set ( v385 , ( ! v1936 ) . m172 )
+L71 val v3230 = spark . newSession ( )
+L72 v3230 . conf . set ( v385 , v1936 . m172 )
+L73 val v5655 = SparkSession . getDefaultSession
+L74 val v5656 = if ( v5657 ) Some ( v1935 ) else None
+L75 v5650 ( v5656 )
+L77 val v219 = new v792 ( ) . m344 ( v6379 . m1983 ) . setInputCol ( "n1558" ) . setOutputCol ( "n360" )
+L79 new v5658 ( s1820[letters] ) . m1809 ( v219 , v531 ) . write . m390 ( v3230 ) . save ( v39 )
+L81 assert ( SparkSession . getActiveSession == v5656 )
+L82 assert ( SparkSession . getDefaultSession == v5655 )
+L84 val v1643 = v5658 . m275 . m390 ( v3230 ) . load ( v39 ) . m1810 ( v531 ) . m79 [ v792 ]
+L86 assert ( SparkSession . getActiveSession == v5656 )
+L87 assert ( v1643 . transform ( v162 ) . select ( "n360" ) . as [ Int ] . collect ( ) . m829 ( Array ( 1 ) ) )
+L89 val v253 = v1803 [ v1934 ] ( v5658 . m275 . m390 ( v3230 ) . load ( v39 ) )
+L90 assert ( v253 . m127 . contains ( v385 ) )
+L92 assert ( SparkSession . getActiveSession == v5656 )
+L93 assert ( SparkSession . getDefaultSession == v5655 )
+L102 val v1587 = new v792 ( ) . m344 ( v6379 . m1983 ) . setInputCol ( "n1558" ) . setOutputCol ( "n360" )
+L105 val v212 = spark . conf . getOption ( v385 )
+L106 val v162 = Seq ( "n1593" ) . toDF ( "n1558" )
+L107 v1587 . write . overwrite ( ) . save ( v39 . m172 )
+L108 spark . conf . unset ( v385 )
+L116 spark . conf . set ( v385 , "true" )
+L118 assert ( v1643 . transform ( v162 ) . select ( "n360" ) . as [ Int ] . collect ( ) . m829 ( Array ( 1 ) ) )
+L120 v212 . fold ( spark . conf . unset ( v385 ) ) ( spark . conf . set ( v385 , _ ) )

@@ -1,0 +1,28 @@
+language scala
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.ml.param.ParamMap
+L13 import org.apache.spark.ml.util.Identifiable
+L14 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L15 import org.apache.spark.sql.execution.OTHER.OTHER
+L16 import org.apache.spark.sql.expressions.UserDefinedFunction
+L17 import org.apache.spark.sql.functions.col
+L18 import org.apache.spark.sql.types.{DataType,StructField,StructType}
+L19 import org.apache.spark.sql.{Column,DataFrame,Dataset}
+L27 class v792 ( val v125 : String ) extends Transformer with v770 with v129 with v769 with v4038 with v127 with v134
+L57 def v4337 : UserDefinedFunction = $ ( v4330 )
+L63 def v4339 ( v25 : UserDefinedFunction ) : this . type =
+L65 v788 ( v4940 , v25 )
+L74 def v4941 ( v1084 : Column ) : Column =
+L75 if ( v237 ( v4330 ) ) v4337 ( v1084 )
+L76 else v4338 ( v1084 )
+L79 def v4942 ( v3031 : Column * ) : Column =
+L80 if ( v237 ( v4330 ) ) v4337 ( v3031 : _ * )
+L81 else v4338 ( v3031 : _ * )
+L84 def v3615 : DataType =
+L85 if ( v237 ( v4330 ) ) v203 . m1422 ( v4337 ) . m5
+L92 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L93 v155 [ DataFrame ] ( { v159 ( v50 . schema , v3466 = true ) if ( v237 ( v41 ) ) { v50 . withColumn ( v146 , v4941 ( v50 . col ( v639 ) ) ) } else { v50 . withColumn ( v146 , v4942 ( v3896 . map ( v1084 ) : _ * ) ) } } , v50 . columns . m69 )
+L103 def v4032 ( v47 : StructType ) : StructType =
+L104 if ( v237 ( v41 ) ) v47 ( v639 ) else v47 ( Set ( v3896 : _ * ) )
+L105 v47 . add ( StructField ( v146 , v3615 ) )
+L108 def v159 ( v47 : StructType ) : StructType = v4032 ( v47 )

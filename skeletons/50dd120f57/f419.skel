@@ -1,0 +1,28 @@
+language scala
+L8 import org.apache.spark.ml.evaluation.Evaluator
+L9 import org.apache.spark.ml.param.star
+L10 import org.apache.spark.ml.param.OTHER.{OTHER,OTHER,OTHER}
+L11 import org.apache.spark.ml.util.star
+L12 import org.apache.spark.ml.{OTHER,Estimator,Model}
+L13 import org.apache.spark.sql.functions.col
+L14 import org.apache.spark.sql.types.{ArrayType,FloatType,IntegerType,StructType}
+L15 import org.apache.spark.sql.{DataFrame,Dataset}
+L16 import org.apache.spark.util.OTHER
+L72 def v5171 ( v125 : String , v3012 : Int , v4682 : DataFrame , v4683 : DataFrame ) : ALSModel =
+L76 new ALSModel ( v125 , v3012 , v4682 , v4683 )
+L79 def v4472 ( v430 : Int ) : DataFrame
+L81 def v4543 ( v430 : Int ) : DataFrame
+L83 def v154 ( v3012 : Int , v4623 : DataFrame , v4626 : DataFrame , v50 : Dataset [ _ ] ) : DataFrame =
+L84 v5171 ( v125 , v3012 , v4623 . withColumnRenamed ( v4452 , v513 ) . withColumnRenamed ( "n1369" , "n703" ) , v4626 . withColumnRenamed ( v4453 , v513 ) . withColumnRenamed ( v4645 . m1483 , "n703" ) ) . setUserCol ( v4452 ) . setItemCol ( v4453 ) . setColdStartStrategy ( "n1225" ) . transform ( v50 )
+L166 def v4498 : Evaluator = $ ( v3148 )
+L171 def v4496 : Estimator [ _ < : Model [ _ ] ] = $ ( v3146 )
+L175 protected def v4495 ( v47 : StructType ) : StructType =
+L178 val v2887 = v4496
+L180 v2887 . copy ( v3252 ) . transformSchema ( v47 )
+L182 v2887 . copy ( v5172 ) . transformSchema ( v47 )
+L189 v5173 . m1633 ( "n1395" , v4496 . m152 . m1634 )
+L190 v5173 . m1633 ( "n1396" , v4498 . m152 . m1634 )
+L200 def v870 ( v5174 : Dataset [ _ ] , v3724 : Int , v5175 : String , v5176 : String ) : DataFrame =
+L202 import org.apache.spark.sql.functions.{OTHER,struct}
+L204 val v1244 = ArrayType ( new StructType ( ) . add ( v5175 , IntegerType ) . add ( v4645 . m1437~2 , FloatType ) )
+L210 v5174 . toDF ( v5176 , v5175 , v4645 . m1437~2 ) . groupBy ( v5176 ) . agg ( v5177 ( struct ( v4645 . m1437~2 , v5175 ) , v3724 , false ) ) . as [ ( Int , Seq [ ( Float , Int ) ] ) ] . map ( v59~2 => ( v59~2 . m4 , v59~2 . m5 . map ( v38 => ( v38 . m5 , v38 . m4 ) ) ) ) . toDF ( v5176 , v4645 . m1501 ) . withColumn ( v4645 . m1501 , col ( v4645 . m1501 ) . cast ( v1244 ) )

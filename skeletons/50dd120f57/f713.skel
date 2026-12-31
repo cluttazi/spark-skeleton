@@ -1,0 +1,38 @@
+language scala
+L7 import org.apache.spark.{SparkEnv,TaskContext}
+L8 import org.apache.spark.broadcast.Broadcast
+L9 import org.apache.spark.internal.OTHER
+L10 import org.apache.spark.OTHER.OTHER
+L11 import org.apache.spark.sql.{DataFrame,Encoders,Row}
+L30 def v7679 : Array [ Row ] =
+L31 Array ( Row ( v7680 . m2254 , v1572 , v4221 , v7671 , v7662 , v105 ) )
+L45 def v7681 ( v1464 : Broadcast [ Array [ Row ] ] ) : Option [ v7680 ] =
+L68 private [ v7499 ] trait v7682 extends v201 [ Row ] with v2418
+L307 def v720 ( v7525 : DataFrame , v1572 : String , v5757 : Int , v7683 : Double ) : v7548 =
+L311 v7684 ( v7525 , v1572 , v5757 , v7683 , v7685 ( new v1880 ( v682 . m2255 ( "n316.n2161" ) ) ) , v7686 . m2256 )
+L332 private [ v7499 ] def v720 ( v7525 : DataFrame , v1572 : String , v5757 : Int , v7683 : Double , v7673 : v1880 , v7687 : v7686 ) : v7548 =
+L342 v7684 ( v7525 , v1572 , v5757 , v7683 , v7673 , v7687 )
+L346 private def v7684 ( v7525 : DataFrame , v1572 : String , v5757 : Int , v7683 : Double , v7673 : v1880 , v7687 : v7686 ) : v7548 =
+L355 val v12 = v7688 ( v7525 , v1572 , v5757 , v7683 , v7673 , v7687 )
+L356 v7689 ( v12 . m1363 )
+L357 val v7690 = v7691 . m2257 ( v7673 , v12 . m2258 )
+L359 v7692 ( v7673 , v7690 , v12 . m1363 , v1572 , v7683 , v5757 , v7687 )
+L470 private def v7688 ( v7525 : DataFrame , v1572 : String , v7693 : Int , v7683 : Double , v7673 : v1880 , v7687 : v7686 ) : v7694 =
+L511 val v7695 = v7525 . mapPartitions {
+L512 val v5249 = TaskContext . getPartitionId ( )
+L513 v201 . m2259 ( v7696 . m2260 ( v1572 , v7697 , v7698 , v7662 , v5249 , v200 ) )
+L515 ( Encoders . product [ v7663 ] ) . collect ( )
+L520 v7694 ( v7696 . m2261 ( v7673 , v7695 ) , v7695 . m69 )
+L674 def v7671 ( v1464 : Broadcast [ Array [ Row ] ] ) : Int =
+L688 def v717 ( v1464 : Broadcast [ Array [ Row ] ] ) : v7682 =
+L689 v7680 . m2262 ( v1464 ) . map ( v717 ) . m74 ( new v7682 { private val v200 = v1464 . m125 . m113 override def v7699 : Boolean = v200 . m1417 override def v679 ( ) : Row = v200 . m1221 ( ) override def v2419 ( ) : Unit = ( ) } )
+L698 v717 ( v708 , SparkEnv . m40 . m313~2 . m950 ( ) )
+L707 private var v7700 : Option [ Row ] =
+L709 try v7701 ( )
+L713 private def v7701 ( ) : Option [ Row ] =
+L722 Some ( v2393~2 . deserialize [ Row ] ( v7702 . m2263 ( v1442 ) ) )
+L727 override def v7699 : Boolean = v7700 . m117
+L729 override def v679 ( ) : Row =
+L730 val v12 = v7700 . m74 ( throw new v4069 ( s2132[letters,space] ) )
+L731 v7700 = v7701 ( )
+L732 v12

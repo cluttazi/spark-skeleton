@@ -1,0 +1,11 @@
+language scala
+L9 import org.apache.spark.ml.Transformer
+L10 import org.apache.spark.ml.param.{Param,ParamMap}
+L11 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L12 import org.apache.spark.sql.functions.col
+L13 import org.apache.spark.sql.types.{DoubleType,StructField,StructType}
+L14 import org.apache.spark.sql.{DataFrame,Dataset}
+L23 class v3464 ( override val v125 : String ) extends Transformer with v127 with DefaultParamsWritable with v770 with v134
+L52 override def v159 ( v47 : StructType ) : StructType = StructType ( v47 . m72 : + StructField ( name = $ ( v42 ) , dataType = DoubleType , nullable = false ) : + StructField ( name = $ ( v3465 ) , dataType = DoubleType , nullable = false ) )
+L70 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L71 v155 [ DataFrame ] ( { v159 ( v47 = v50 . schema , v3466 = true ) val v3467 = v50 . schema ( v3427 ) . m78 v231 ( v3467 == DoubleType , s1327[letters,space] ) val v3468 = v50 . schema ( v3428 ) . m78 v231 ( v3468 == DoubleType , s1328[letters,space] ) val v3454 = v50 . withColumn ( $ ( v42 ) , col ( v3428 ) / col ( v3427 ) ) . withColumn ( $ ( v3465 ) , col ( v3427 ) * col ( v3427 ) ) v3454 } , v50 . columns . m69 )

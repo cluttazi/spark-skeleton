@@ -1,0 +1,5 @@
+language scala
+L9 import org.apache.spark.{TaskContext,OTHER}
+L10 import org.apache.spark.OTHER.OTHER
+L37 private def v967 : Boolean = Option ( TaskContext . get ( ) ) . exists ( _ . m374 ( ) )
+L40 throw new v968 ( v969 . m375 ( TaskContext . get ( ) ) . m74 ( s129[letters,space] ) )

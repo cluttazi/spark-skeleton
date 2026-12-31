@@ -1,0 +1,53 @@
+language scala
+L11 import org.apache.spark.ml.util.MLReadable
+L12 import org.apache.spark.sql.SparkSession
+L15 import org.apache.spark.ml.param.ParamMap
+L22 spark . sparkContext . setLogLevel ( "n1543" )
+L69 private lazy val v55 = v1464 . toDF ( "n1408" , "n143~2" , "n1405" , "n1406" , "n1407" )
+L82 val v11 = v3146 . fit ( v55 ) . m1777
+L83 assert ( v11 . m1786 . m40 === FLOAT )
+L85 val v3302 = v11 . m1787 . m40 . m1322
+L86 assert ( sum ( v3302 ) === FLOAT )
+L87 assert ( v3302 . m239 === INT )
+L88 assert ( v3302 . forall ( 0 <= _ && _ <= 1 ) )
+L90 assert ( v11 . m1784 . m40 === - FLOAT )
+L91 val v3306 = v11 . m1785 . m40 . m1322
+L92 assert ( sum ( v3306 ) === FLOAT )
+L93 assert ( v3306 . m239 === INT )
+L94 assert ( v3306 . forall ( 0 <= _ && _ <= 1 ) )
+L96 assert ( v11 . m1669 === - FLOAT )
+L97 assert ( v11 . m1671 === FLOAT )
+L110 val v11 = v5557 . fit ( v55 ) . m1777
+L111 assert ( v11 . m1786 . m40 === FLOAT )
+L113 val v3302 = v11 . m1787 . m40 . m1322
+L114 assert ( sum ( v3302 ) === FLOAT )
+L115 assert ( v3302 . m239 === INT )
+L116 assert ( v3302 . forall ( 0 <= _ && _ <= 1 ) )
+L118 assert ( v11 . m1784 . m40 === - FLOAT )
+L119 val v3306 = v11 . m1785 . m40 . m1322
+L121 assert ( sum ( v3306 ) === FLOAT )
+L122 assert ( v3306 . m239 === INT )
+L123 assert ( v3306 . forall ( 0 <= _ && _ <= 1 ) )
+L126 assert ( v11 . m1669 === - FLOAT )
+L127 assert ( v11 . m1671 === FLOAT )
+L132 val v5558 = spark . conf . getOption ( v5559 )
+L133 val v5560 = spark . newSession ( )
+L134 val v5561 = v5560 . conf . getOption ( v5559 )
+L140 spark . conf . set ( v5559 , "snappy" )
+L141 v5560 . conf . set ( v5559 , "gzip" )
+L143 val v1686 = v5562 . fit ( v55 )
+L145 v1686 . write . m390 ( v5560 ) . save ( v39 )
+L149 val v722 = v5563 . m305 ( v5560 . sparkContext . m470 )
+L150 v722 . m319 ( v5563 ) . filter ( v256 => v256 . m322 && v256 . m323 . m153 . m777 ( s1529[letters] ) ) . map ( _ . m323 . m153 ) . m71
+L163 val v15 = v1686 . m1777
+L166 assert ( v581 . copy ( v3302 = None , v3306 = None ) == v15 . copy ( v3302 = None , v3306 = None ) )
+L168 assert ( v581 . m1787 . map ( _ . orderBy ( "n1262" ) . collect ( ) . m71 ) == v15 . m1787 . map ( _ . orderBy ( "n1262" ) . collect ( ) . m71 ) )
+L170 assert ( v581 . m1785 . map ( _ . orderBy ( "n1262" ) . collect ( ) . m71 ) == v15 . m1785 . map ( _ . orderBy ( "n1262" ) . collect ( ) . m71 ) )
+L173 v5564 ( spark , v5559 , v5558 )
+L174 v5564 ( v5560 , v5559 , v5561 )
+L178 private def v5564 ( v213 : SparkSession , v6 : String , v25 : Option [ String ] ) : Unit =
+L180 case Some ( v167 ) => v213 . conf . set ( v6 , v167 )
+L181 case None => v213 . conf . unset ( v6 )
+L185 override def v2069 ( ) : Seq [ v2070 [ v5296 ] ] = Seq ( new v2070 ( v3146 , v55 , v55 ) )
+L189 override def v1649 : MLReadable [ _ ] = v5297
+L191 override def v2229 : MLReadable [ _ ] = v2891

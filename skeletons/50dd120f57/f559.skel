@@ -1,0 +1,28 @@
+language scala
+L7 import org.apache.spark.ml.{Transformer,Estimator,Model,OTHER}
+L8 import org.apache.spark.ml.feature.{Tokenizer,OTHER,StringIndexer,StringIndexerModel}
+L9 import org.apache.spark.ml.param.{ParamMap,Params}
+L10 import org.apache.spark.sql.{DataFrame,Dataset}
+L11 import org.apache.spark.sql.types.StructType
+L35 val v5587 = new Tokenizer ( ) . setInputCol ( "n182" ) . setOutputCol ( "n1558" )
+L36 v1967 . set ( v1967 . m1930 , v5587 )
+L37 assert ( v1967 . get ( v1967 . m1930 ) . contains ( v5587 ) )
+L43 val v6105 = new v4343 ( this , "n1736" , s1709[letters,space] , ( v59~2 : Transformer ) => v59~2 . m228 [ Tokenizer ] )
+L49 val v5587 = new Tokenizer ( )
+L50 v1967 . set ( v1967 . m1931 , v5587 )
+L51 assert ( v1967 . get ( v1967 . m1931 ) . contains ( v5587 ) )
+L76 val v5394 = new StringIndexer ( ) . setInputCol ( "n64" ) . setOutputCol ( "n1737" )
+L77 v1967 . set ( v1967 . m1932 , v5394 )
+L98 val v5587 = new Tokenizer ( )
+L99 v1967 . set ( v1967 . m1933 , v5587 )
+L104 val v5394 = new StringIndexer ( )
+L105 v1967 . set ( v1967 . m1933 , v5394 )
+L120 val v5587 = new Tokenizer ( )
+L121 val v6088 = v1967 . m1930 . m1921 ( v5587 )
+L122 assert ( v6088 === "n1738" )
+L136 val v5587 = new Tokenizer ( )
+L137 val v6089 = v1967 . m1930 . m1922 ( v5587 )
+L138 assert ( v6089 === "n1738" )
+L143 val v4933 = new Tokenizer ( ) . setInputCol ( "n660~2" ) . setOutputCol ( "n712" )
+L144 val v5735 = new Tokenizer ( ) . setInputCol ( "n660~2" ) . setOutputCol ( "n712" )
+L146 v1967 . m1930 . m1923 ( v4933 , v5735 )

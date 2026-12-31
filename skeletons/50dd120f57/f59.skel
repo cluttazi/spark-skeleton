@@ -1,0 +1,55 @@
+language scala
+L23 import org.apache.spark.broadcast.Broadcast
+L24 import org.apache.spark.OTHER.OTHER
+L25 import org.apache.spark.ml.param.star
+L26 import org.apache.spark.ml.util.star
+L27 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L28 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L29 import org.apache.spark.sql.functions.star
+L30 import org.apache.spark.sql.types.star
+L31 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L125 abstract class v1415 extends Transformer with v1416 with v1417 with v127 with v128 with v130 with v129 with v134 with v1418
+L285 private def v1419 ( v1420 : Broadcast [ v1421 ] , v1422 : Boolean , v1 : Row , v1423 : Row ) : ( v1424 , String ) =
+L290 val v115~2 = v1 . getAs [ String ] ( v1425 )
+L291 val v1426 = v1415 . m451 ( v115~2 )
+L292 val v464 = v1426 . flatMap ( v1427 => Option ( v1427 . m323 ) ) . map ( v1428 . m452 ) . m74 ( v1428 . m452 ( v115~2 ) ) . m203 ( v1412~2 . m206 )
+L297 val v1429 = v1426 . exists ( v1415 . m453 )
+L299 if ( Set ( "n237" , "n238" ) ( v464 ) && v1429 )
+L301 Some ( v1415 . m454 ( v1 . getAs [ String ] ( v1430 ) ) )
+L305 val v1431 = v1415 . m455 ( v115~2 , v1432 . m71 )
+L306 val v1433 = new v1434 ( ) . m456 ( v1435 . m457 ) . m458 ( v1435 . m457 ) . command ( v1431 : _ * ) . start ( )
+L314 new v1436 ( v1433 . m459 , new v1437 ( v764 ) , true )
+L317 v1433 . destroy ( )
+L321 v1433 . m459
+L328 v1433 . m460 ( v1438 + INT , v1439 . m461 )
+L330 if ( v1433 . m462 )
+L331 v1433 . destroy ( )
+L332 v1433 . m460 ( INT , v1439 . m461 )
+L333 v1433 . m463 ( )
+L334 v1433 . m460 ( )
+L341 else if ( v1429 )
+L342 val v1440 = new v44~2 ( v115~2 ) . m464
+L343 v1440 . m465 ( INT )
+L344 v1440 . m466 ( INT )
+L345 v1440 . m467 ( )
+L346 ( new v1441 ( v1440 . m459 ) , v464 )
+L348 val v39 = new v39~2 ( v115~2 )
+L349 val v722 = v39 . m305 ( v1420 . m125 . m468 )
+L350 ( v722 . m196 ( v39 ) , v464 )
+L353 val v1442 = v1 . getAs [ Array [ v583 ] ] ( v1425 )
+L354 ( new v1443 ( v1442 ) , v64 ( v1423 , v1444 ) . m74 ( "n239" ) )
+L371 protected def v1445 ( v137 : String , v276 : v242~2 => Row , v1420 : Broadcast [ v1421 ] , v1422 : Boolean ) ( v200 : v201 [ Row ] ) : v201 [ Row ] =
+L377 Seq ( Row . fromSeq ( v1 . m71 : + null ) )
+L379 val v1423 = v1 . getAs [ Row ] ( v137 )
+L380 val ( v1401 , v1446 ) = v1419 ( v1420 , v1422 , v1 , v1423 )
+L381 val v405~2 = v1447 ( v1401 , v1446 , new v115 ( v616 ) , v66 ( v1423 , v43 ) , v66 ( v1423 , v1448 ) , v66 ( v1423 , v1449 ) , v66 ( v1423 , v839 ) , v66 ( v1423 , v1450 ) , v64 ( v1423 , v1444 ) , v64 ( v1423 , v1451 ) . m74 ( s159[] ) . m156 . m469 [ Seq [ v1452 ] ] )
+L396 v405~2 . map ( v1414~2 => Row . fromSeq ( v1 . m71 : + v276 ( v1414~2 ) ) )
+L398 Seq ( Row . fromSeq ( v1 . m71 : + v405~2 . map ( v1414~2 => v276 ( v1414~2 ) ) . m71 ) )
+L435 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L436 v155 [ DataFrame ] ( { val v55 = v50 . toDF val v47 = v50 . schema val v137 = v138 . m58 ( "n12" , v50 ) val v139 = v140 . values . m59 . diff ( v47 . fieldNames . m59 ) assert ( v139 . isEmpty , s9[letters,space] ) val v144 = v140 . values . m351 . map ( v1084 ) match { case v141 => Seq ( lit ( false ) . alias ( "n13" ) ) case v1453 => v1453 } val v1454 = v55 . withColumn ( v137 , struct ( v144 : _ * ) ) val v1455 = if ( v1456 ) { v1457 . schema } else { ArrayType ( v1457 . schema ) } val v1458 = ExpressionEncoder ( v1454 . schema . add ( v146 , v1455 ) ) val sc = v55 . sparkSession . sparkContext val v1420~2 = sc . broadcast ( new v1421 ( sc . m470 ) ) val v1422 = v55 . schema ( v1425 ) . m78 match { case StringType => true case BinaryType => false case v59~2 => throw new IllegalArgumentException ( s160[letters,space] ) } val v276 = v1457 . m471 v1454 . mapPartitions ( v1445 ( v137 , v276 , v1420~2 , v1422 ) ) ( v1458 ) . drop ( v137 ) } , v50 . columns . m69 )
+L477 override def v159 ( v47 : StructType ) : StructType =
+L478 v47 ( v1425 ) . m78 match
+L479 case StringType => ( )
+L480 case BinaryType => ( )
+L484 v47 . add ( v146 , v1457 . schema )
+L486 v47 . add ( v146 , ArrayType ( v1457 . schema ) )

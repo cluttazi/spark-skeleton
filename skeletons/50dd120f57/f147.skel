@@ -1,0 +1,7 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.Row
+L21 val v162 = Seq ( s757[letters] ) . toDF ( "n454" )
+L22 Seq ( new v2070 ( v27 , v162 ) )
+L25 override def v1649 : MLReadable [ _ ] = v586~2
+L44 assert ( v12 . getAs [ Row ] ( "n463" ) . getAs [ String ] ( "n25" ) == "n365" )

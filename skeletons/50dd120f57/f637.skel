@@ -1,0 +1,27 @@
+language PY
+L1 import udf, col
+L4 import lit
+L5 import PipelineModel
+L6 import col
+L27 v55 = spark.createDataFrame([(s1895[letters,space], s1166[letters]), (s1896[letters,space], s1166[letters]), (s1898[letters,space], s1166[letters])], [sql`n182`, sql`n255`])
+L49 v6767(v2769.transform(v55).select("n182", col("n339.n158.n339").alias("n339")))
+L54 v55 = spark.createDataFrame([(s1196[digits,letters,space],), (s1197[digits,letters,space],), (s1198[digits,letters,space],)], [sql`n182`])
+L71 v6767(v6770.transform(v55))
+L72 import col, flatten
+L75 v55 = spark.createDataFrame([([s1899[letters,space], "n1152"],)], [sql`n182`])
+L93 v6767(v2790~2.transform(v55).withColumn("n272~2", flatten(col("n272~2.n1153"))).withColumn("n272~2", col("n272~2.n182")).select("n272~2"))
+L99 import col, explode
+L102 v6009~2 = spark.createDataFrame([(s1900[letters],)], [sql`n705`])
+L123 v6767(v2263.transform(v6009~2).withColumn("n158", explode(col("n853.n865.n1908.n868"))).select("n705", "n158"))
+L132 v55 = spark.createDataFrame([((v6765 + "n1905.n641"),), ((v6765 + "n1570.n641"),), ((v6765 + "n1906.n641"),)], [sql`n330`])
+L157 v6767(v6771.transform(v55).select("n330", "n1907.n836~2.n517"))
+L159 v55 = spark.createDataFrame([(s1165[digits,letters],)], [sql`n5`])
+L175 v6767(v6772.transform(v55).select("n5", "n182.n1909"))
+L185 v55 = spark.createDataFrame([(s1901[letters,space], (v722 + s1902[digits,letters]))], [sql`n182`, sql`n1910`])
+L205 v6767(v2700.transform(v55))
+L216 v55 = spark.createDataFrame([("n1911",), ("n1912",)], [sql`n429`]).withColumn("n1333", u336(v6773)(col("n429")))
+L228 def u552(v1556): BODY 1 LINES
+L233 v6767(v16.transform(v55).select("n429", udf(u552)(col("n24")).alias("n24")))
+L241 v55 = spark.createDataFrame([("n1052", s214[digits], s787[digits,letters]), ("n1052", s327[digits], s786[digits,letters])], [sql`n1053`, sql`n106`, sql`n5`])
+L257 v2677 = v2678().m530(v6775).m873(v6774).m883("n5").setOutputCol("n1070").m66("n159").m977(["n1071", "n517~2", "n836", "n799~2", "n1072", "n1073", "n1074"]).transform(v55).select("*", "n1070.*").drop("n159", "n1070")
+L272 v2677.m2078(k178=v6776, k179="n1053", k180=v6777, k181=v6778, k182="n106")

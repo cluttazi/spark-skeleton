@@ -1,0 +1,12 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L9 import org.apache.spark.sql.{DataFrame,Row,functions=>OTHER,types=>OTHER}
+L13 val v55 = new v7451 ( ) . transform ( v50 )
+L15 val v1 = v55 . collect ( ) . head
+L18 assert ( v1 ( v55 . schema . m1913 . indexOf ( "n2350" ) ) == INT )
+L19 assert ( v1 ( v55 . schema . m1913 . indexOf ( "n2351" ) ) == INT )
+L22 private def v50 : DataFrame =
+L23 val v6506 = Seq ( Row ( "n2352" , Row ( FLOAT ) , FLOAT , 1 , Seq ( Row ( 1 , INT ) , Row ( 0 , INT ) , Row ( INT , INT ) ) ) , Row ( "n2353" , Row ( FLOAT ) , FLOAT , 0 , Seq ( Row ( 0 , INT ) , Row ( 0 , INT ) ) ) , Row ( "n2354" , Row ( FLOAT ) , FLOAT , 0 , Seq ( Row ( 1 , INT ) , Row ( 0 , 1 ) ) ) )
+L39 spark . createDataFrame ( spark . sparkContext . parallelize ( v6506 ) , v8402 )
+L43 override def v2069 ( ) : Seq [ v2070 [ v7451 ] ] = Seq ( new v2070 ( new v7451 ( ) , v50 ) )
+L48 override def v1649 : MLReadable [ _ ] = v7451

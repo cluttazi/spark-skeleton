@@ -1,0 +1,6 @@
+language scala
+L7 import org.apache.spark.sql.DataFrame
+L12 def v5985 ( v200 : Int , v566 : Int ) : DataFrame =
+L13 List . fill ( v200 ) ( List . fill ( v566 ) ( FLOAT ) . m238 ) . toDF ( "n224" ) . withColumn ( "n1727" , v6011~2 . m1978 ( "n224" ) )
+L20 val v55 = v5985 ( INT , INT ) . withColumn ( "n1820" , v6011~2 . m1979 ( "n1727" , 0 ) )
+L22 assert ( v55 . select ( "n1820" ) . first ( ) . getDouble ( 0 ) == 0 )

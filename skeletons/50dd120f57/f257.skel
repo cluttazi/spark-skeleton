@@ -1,0 +1,7 @@
+language scala
+L9 import org.apache.spark.ml.util.Identifiable
+L10 import org.apache.spark.ml.{OTHER,OTHER}
+L11 import org.apache.spark.sql.star
+L12 import org.apache.spark.sql.functions.col
+L13 import org.apache.spark.sql.types.star
+L25 override def v777 ( v50 : Dataset [ _ ] ) : v2891 = v778 ( { val v3311 = v3312 ( v50 . columns . m59 ) val v3313 = col ( v3270 ) val v3314 = col ( v3271 ) val v2155 = col ( v3272 ) val v3315 = v50 . select ( v3313 . cast ( IntegerType ) . as ( v3270 ) , v3314 . cast ( IntegerType ) . as ( v3271 ) , v2155 . cast ( DoubleType ) . as ( v3272 ) ) . withColumn ( v3311 , v3314 * v3313 ) val v3316 = v3274 ( v3315 , Array ( v3270 , v3271 , v3311 ) , v3276 = true ) val v3317 = v3316 . coefficients ( INT ) val v3318 = v3316 . m1234 . coefficientStandardErrors ( INT ) val v11 = v3283 ( v3317 , v3318 ) v3319 ( new v2891 ( this . m574 ) ) . m1233 ( Some ( v11 ) ) . m1235 ( this ) } , v50 . columns . m69 )

@@ -1,0 +1,14 @@
+language PY
+L1 import pyspark.sql.types
+L3 v47 = pyspark.sql.types.StructType([pyspark.sql.types.StructField("n64", pyspark.sql.types.IntegerType(), True), *comp(pyspark.sql.types.StructField(("n1262" + str(v569)), pyspark.sql.types.IntegerType(), True) for v569 in range(1, INT)), *comp(pyspark.sql.types.StructField(("n1785" + str(v569)), pyspark.sql.types.StringType(), True) for v569 in range(INT))])
+L11 v55 = spark.read.format("csv").option("header", False).option("n414", "\t").schema(v47).load(s2119[digits,letters])
+L19 print((s1982[letters,space,edge] + str(v55.count())))
+L21 v55.printSchema()
+L22 v6767(v55)
+L33 v55 = v5080.transform(v55).select("n64", "n703")
+L34 (v3361, v2109) = v55.randomSplit([FLOAT, FLOAT], seed=1)
+L37 v1686 = v7455(k289=INT, k176="n64", k207="n703", k290=s2120[letters,space]).fit(v3361)
+L43 v6506 = v1686.transform(v2109)
+L44 v6767(v6506)
+L47 v3178 = v3172(k198="n1962", k176="n64", k200="n1359").transform(v6506)
+L50 v6767(v3178)

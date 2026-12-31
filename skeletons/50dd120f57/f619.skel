@@ -1,0 +1,10 @@
+language PY
+L10 import numpy
+L13 import StringIndexer
+L95 def u526(v2951):
+L96   v55 = spark.read.format("csv").option("header", "true").load(s1859[letters])
+L103   v5394 = StringIndexer(inputCol="n1882", outputCol="n64")
+L104   v6680 = v5394.fit(v55)
+L105   v55 = v6680.transform(v55).drop("n1882")
+L107   (v6681, v6682) = v55.randomSplit([FLOAT, FLOAT], seed=1)
+L109   return (v6681, v6682)

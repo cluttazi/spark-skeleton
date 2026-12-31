@@ -1,0 +1,28 @@
+language scala
+L10 import org.apache.spark.broadcast.Broadcast
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.ml.linalg.Vector
+L13 import org.apache.spark.ml.param.{Param,ParamMap}
+L14 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L15 import org.apache.spark.ml.{OTHER,OTHER,Estimator,Model}
+L16 import org.apache.spark.sql.functions.col
+L17 import org.apache.spark.sql.types.star
+L18 import org.apache.spark.sql.types.OTHER.OTHER
+L19 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L32 class v4399 ( override val v125 : String ) extends Estimator [ v4400 ] with v4401 with DefaultParamsWritable with v4402 with v134
+L46 override def v777 ( v50 : Dataset [ _ ] ) : v4400 =
+L47 v778 ( v4403 ( v50 ) , v50 . columns . m69 )
+L52 override def v156 ( v157 : ParamMap ) : Estimator [ v4400 ] = v158 ( v157 )
+L55 def v159 ( v47 : StructType ) : StructType =
+L56 v47 . add ( v146 , ArrayType ( new StructType ( ) . add ( "n49" , v47 ( v4404 ) . m78 ) . add ( "n1302" , DoubleType ) . add ( "n64" , v47 ( v3994 ) . m78 ) ) )
+L66 def v4405 [ v1453~2 , v71~2 ] ( v4406 : Broadcast [ v3123 [ v1453~2 , v71~2 ] ] , v430 : Int )
+L67 ( v71 : Vector , v4407 : Seq [ v1453~2 ] ) : Seq [ Row ] =
+L68 v4406 . m125 . m1431 ( new v3688 ( v71 . m1432 . values ) , v4407 . m59 , v430 ) . map ( v3690 => Row ( v4406 . m125 . values ( v3690 . index ) , v3690 . m1433 , v4406 . m125 . labels ( v3690 . index ) ) )
+L73 class v4400 ( val v125 : String ) extends Model [ v4400 ] with v129 with v4401 with v134
+L79 private var v4408 : Option [ Broadcast [ v3123 [ _ , _ ] ] ] = None
+L87 v4408 . foreach ( _ . unpersist ( ) )
+L88 v4408 = None
+L94 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L95 v155 [ DataFrame ] ( { if ( v4408 . isEmpty ) { v4408 = Some ( v50 . sparkSession . sparkContext . broadcast ( v4409 ) ) } val v4410 = v203 . m83 ( v4411 . m1434 [ Any , Any ] ( v4408 . m40 . m79 [ Broadcast [ v3123 [ Any , Any ] ] ] , v4412 ) _ , ArrayType ( new StructType ( ) . add ( "n49" , v50 . schema ( v4404 ) . m78 ) . add ( "n1302" , DoubleType ) . add ( "n64" , v50 . schema ( v3994 ) . m78 ) ) ) v50 . toDF ( ) . withColumn ( v146 , v4410 ( col ( v4413 ) , col ( v4414 ) ) ) } , v50 . columns . m69 )
+L111 override def v159 ( v47 : StructType ) : StructType =
+L112 v47 . add ( v146 , ArrayType ( new StructType ( ) . add ( "n49" , v47 ( v4404 ) . m78 ) . add ( "n1302" , DoubleType ) . add ( "n64" , v47 ( v3994 ) . m78 ) ) )

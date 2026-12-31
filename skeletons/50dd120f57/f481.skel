@@ -1,0 +1,7 @@
+language scala
+L7 import org.apache.spark.sql.types.star
+L21 private def v5614 [ v59 : v3677 ] ( v2066 : Array [ v59 ] , v5615 : v59 , v183 : DataType , v3627 : Boolean , v4144 : Boolean = true ) : Unit =
+L43 v5614 ( Array ( "n1579" , "" , "n1580" ) , "n1581" , StringType , v3627 , v4144 )
+L45 v5614 ( Array [ Int ] ( INT , INT , - INT , INT , 0 ) , - INT , IntegerType , v3627 , v4144 )
+L47 v5614 ( Array [ Long ] ( INT , INT , - INT , INT , 0 ) , ( - INT : Long ) , LongType , v3627 , v4144 )
+L49 v5614 ( Array [ Double ] ( FLOAT , FLOAT , - FLOAT , FLOAT , 0 ) , ( - INT : Double ) , DoubleType , v3627 , v4144 )

@@ -1,0 +1,21 @@
+language scala
+L7 import org.apache.spark.ml.Model
+L8 import org.apache.spark.ml.classification.{LogisticRegression,LogisticRegressionModel}
+L9 import org.apache.spark.ml.feature.{StringIndexer,VectorAssembler}
+L10 import org.apache.spark.ml.param.{ParamMap,Params}
+L23 private def v6103 ( ) : LogisticRegressionModel =
+L24 val v1464 = Seq ( ( FLOAT , FLOAT , FLOAT ) , ( FLOAT , FLOAT , FLOAT ) , ( FLOAT , FLOAT , FLOAT ) , ( FLOAT , FLOAT , FLOAT ) ) . toDF ( "n64" , "n1733" , "n1734" )
+L31 val v3279 = new VectorAssembler ( ) . setInputCols ( Array ( "n1733" , "n1734" ) ) . setOutputCol ( "n703" )
+L34 val v6104 = v3279 . transform ( v1464 )
+L36 val v5458 = new LogisticRegression ( ) . setMaxIter ( INT ) . setLabelCol ( "n64" ) . setFeaturesCol ( "n703" )
+L40 v5458 . fit ( v6104 )
+L51 val v1686 = v6103 ( )
+L52 v1967 . set ( v1967 . m1929 , v1686 )
+L58 val v1686 = v6103 ( )
+L59 val v6088 = v1967 . m1929 . m1921 ( v1686 )
+L60 assert ( v6088 === "n1735" )
+L73 val v1686 = v6103 ( )
+L74 val v6089 = v1967 . m1929 . m1922 ( v1686 )
+L75 assert ( v6089 === "n1735" )
+L88 val v1686 = v6103 ( )
+L89 v1967 . set ( v1967 . m1929 , v1686 )

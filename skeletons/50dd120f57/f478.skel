@@ -1,0 +1,25 @@
+language scala
+L8 import org.apache.spark.star
+L9 import org.apache.spark.ml.feature.OneHotEncoder
+L10 import org.apache.spark.ml.linalg.SparseVector
+L11 import org.apache.spark.sql.DataFrame
+L16 val v55 = spark . createDataFrame ( Seq ( ( 0 , FLOAT ) , ( 1 , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT ) ) ) . toDF ( "n106" , "n1565" )
+L24 val v400 = new OneHotEncoder ( ) . setInputCols ( Array ( "n1565" ) ) . setOutputCols ( Array ( "n1566" ) ) . fit ( v55 ) . transform ( v55 )
+L28 val v5605 = v400 . m1788 ( "n1566" )
+L29 val v5606 = List ( new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 1 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( ) , Array ( ) ) , new SparseVector ( INT , Array ( 1 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) )
+L35 assert ( v5605 === v5606 )
+L39 val v55 = spark . createDataFrame ( Seq ( ( 0 , 0 ) , ( 1 , 1 ) , ( INT , 0 ) , ( INT , INT ) , ( INT , 1 ) , ( INT , 0 ) ) ) . toDF ( "n106" , "n1565" )
+L48 val v400 = new OneHotEncoder ( ) . setInputCols ( Array ( "n1565" ) ) . setOutputCols ( Array ( "n1566" ) ) . fit ( v55 ) . transform ( v55 )
+L51 val v5605 = v400 . m1788 ( "n1566" )
+L52 val v5606 = List ( new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 1 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( ) , Array ( ) ) , new SparseVector ( INT , Array ( 1 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) )
+L58 assert ( v5605 === v5606 )
+L62 val v55 = spark . createDataFrame ( Seq ( ( 0 , FLOAT ) , ( 1 , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT ) ) ) . toDF ( "n106" , "n1565" )
+L71 val v400 = new OneHotEncoder ( ) . setDropLast ( false ) . setInputCols ( Array ( "n1565" ) ) . setOutputCols ( Array ( "n1566" ) ) . fit ( v55 ) . transform ( v55 )
+L74 val v5605 = v400 . m1788 ( "n1566" )
+L75 val v5606 = List ( new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 1 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( INT ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 1 ) , Array ( FLOAT ) ) , new SparseVector ( INT , Array ( 0 ) , Array ( FLOAT ) ) )
+L81 assert ( v5605 === v5606 )
+L84 private def v5607 ( v1464 : DataFrame ) =
+L85 v5585 [ SparkException ] ( new OneHotEncoder ( ) . setInputCols ( Array ( "n1565" ) ) . setOutputCols ( Array ( "n1567" ) ) , v1464 . toDF ( "n106" , "n1565" ) )
+L92 v5607 ( spark . createDataFrame ( Seq ( ( 0 , Some ( FLOAT ) ) , ( 1 , Some ( FLOAT ) ) , ( INT , None ) ) ) )
+L95 v5607 ( spark . createDataFrame ( Seq ( ( 0 , FLOAT ) , ( 1 , FLOAT ) , ( INT , FLOAT ) ) ) )
+L96 v5607 ( spark . createDataFrame ( Seq ( ( 0 , FLOAT ) , ( 1 , FLOAT ) , ( INT , - FLOAT ) ) ) )

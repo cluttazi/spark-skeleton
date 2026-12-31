@@ -1,0 +1,6 @@
+language PY
+L18 def u676():
+L24   for v4028 in COND:
+L29     for v1493 in COND:
+L31       for (v2173, v216, v379) in COND:
+L81 def u677(v6698, v8223): BODY 7 LINES

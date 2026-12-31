@@ -1,0 +1,63 @@
+language scala
+L14 import org.apache.spark.OTHER.OTHER
+L15 import org.apache.spark.ml.param.star
+L16 import org.apache.spark.ml.util.Identifiable
+L17 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L18 import org.apache.spark.sql.execution.OTHER.OTHER
+L19 import org.apache.spark.sql.expressions.UserDefinedFunction
+L20 import org.apache.spark.sql.functions.star
+L21 import org.apache.spark.sql.types.{ArrayType,DataType,MapType,StringType,StructType}
+L22 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L27 abstract class v118 extends Transformer with v127 with v769 with v770
+L28 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L30 override def v159 ( v47 : StructType ) : StructType = v47 . add ( v146 , v303 . m124 )
+L64 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L65 v155 [ DataFrame ] ( { val v55 = v50 . toDF ( ) val v999 = v55 . schema . fieldNames . m59 ++ Set ( v146 ) val v4327 = v1515 ( "n1334" ) ( v999 ) val v4311 = v1515 ( "n5" ) ( v999 ) val v4312 = v1515 ( "n364" ) ( v999 ) val v3102 = v1515 ( "n1333" ) ( v999 ) val v4313 = v1515 ( "n1342" ) ( v999 ) val v965 = v101 . m238 . map ( v48 => v4328 ( v48 . m4 , v48 . m5 ) ) ++ Array ( v4328 ( s1388[letters] , s342[letters] ) ) v55 . withColumn ( v4327 , v55 . schema ( v639 ) . m78 match { case _ : StructType => to_json ( col ( v639 ) ) case _ : ArrayType => to_json ( col ( v639 ) ) case _ => to_json ( struct ( v639 ) ) } ) . withColumn ( v4311 , lit ( v616 ) ) . withColumn ( v4312 , v1311 ( v965 ) ) . withColumn ( v4313 , lit ( v4329 ) ) . withColumn ( v3102 , v303 . m1421 ( v4311 , v4312 , v4313 , v4327 ) ) . drop ( v4327 , v4311 , v4312 , v4313 ) . withColumnRenamed ( v3102 , v146 ) } , v50 . columns . m69 )
+L99 val v4330 = new v4331 ( this , "n1345" , s1389[letters,space] , { v48 : UserDefinedFunction => v203 . m1422 ( v48 ) . m5 == v303 . m124 } )
+L103 val v4332 = new v4333 ( this , "n1346" , s1390[letters,space] , { v48 : v4334 => v48 . m78 == v303 . m124 } )
+L107 val v4335 : Seq [ v4336 [ _ ] ] = Seq ( v4330 , v4332 )
+L110 def v4337 : UserDefinedFunction = $ ( v4330 )
+L113 def v4338 : v4334 = $ ( v4332 )
+L116 def v4339 ( v25 : UserDefinedFunction ) : this . type =
+L117 v4335 . filter ( v237 ) . foreach ( v4340 )
+L118 v788 ( v4330 , v25 )
+L123 v4335 . filter ( v237 ) . foreach ( v4340 )
+L124 v788 ( v4332 , v25 )
+L135 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L136 v155 [ DataFrame ] ( { val v4341 = { ( get ( v4330 ) , get ( v4332 ) ) match { case ( Some ( v165 ) , None ) => v165 ( col ( v639 ) ) case ( None , Some ( v165 ) ) => v165 ( col ( v639 ) ) case _ => throw new IllegalArgumentException ( s1391[letters,space] ) } } v50 . toDF ( ) . withColumn ( v146 , v4341 ) } , v50 . columns . m69 )
+L150 abstract class v122 extends Transformer with v769 with v127 with v770
+L163 val v183 : Param [ DataType ] = new v782 ( this , "n1347" , s1392[letters,space] )
+L167 def v3615 : DataType = $ ( v183 )
+L170 def v4138 ( v25 : DataType ) : this . type = v788 ( v183 , v25 )
+L172 val v4342 : Param [ Transformer ] = new v4343 ( this , "n1348" , s1393[letters,space] , { case _ : v792 => true case _ => false } )
+L179 def v4344 : Option [ v792 ] = get ( v4342 ) . map ( _ . m79 [ v792 ] )
+L183 v25 . map ( v788 ( v4342 , _ ) ) . m74 ( v4340 ( v4342 ) ) . m79 [ this . type ]
+L186 def v4345 [ v1467~2 , v496~2 ] ( v165 : v1467~2 => v496~2 , v776 : DataType ) : this . type =
+L190 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L191 v155 [ DataFrame ] ( { val v4346 = v303 . m282 ( col ( v639 + s1394[letters] ) ) val v241 = v50 . toDF . withColumn ( v146 , from_json ( v4346 , v3615 , Map ( "n225" -> "UTF-8" ) ) ) v4344 . map ( _ . setInputCol ( v146 ) . setOutputCol ( v146 ) . transform ( v241 ) ) . m74 ( v241 ) } , v50 . columns . m69 )
+L202 private def v4347 ( v183 : DataType ) : DataType = v183 match
+L203 case StructType ( v371 ) =>
+L204 StructType ( v371 . map ( v3 => v3 . copy ( v183 = v4347 ( v3 . m78 ) , v429 = true ) ) )
+L205 case ArrayType ( v1018 , _ ) => ArrayType ( v4347 ( v1018 ) , containsNull = true )
+L206 case MapType ( v364 , v1020 , _ ) =>
+L207 MapType ( v4347 ( v364 ) , v4347 ( v1020 ) , valueContainsNull = true )
+L211 override def v159 ( v47 : StructType ) : StructType =
+L212 assert ( v47 ( v639 ) . m78 == v303 . m283 )
+L214 v47 . add ( v146 , v4347 ( v3615 ) )
+L226 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L227 v155 [ DataFrame ] ( { val v4346 = v303 . m282 ( col ( v639 + s1394[letters] ) ) v50 . toDF . withColumn ( v146 , v4346 ) } , v50 . columns . m69 )
+L233 override def v159 ( v47 : StructType ) : StructType =
+L234 assert ( v47 ( v639 ) . m78 == v303 . m283 )
+L235 v47 . add ( v146 , StringType )
+L255 def v4337 : UserDefinedFunction = $ ( v4330 )
+L261 def v4339 ( v25 : UserDefinedFunction ) : this . type =
+L263 v788 ( v4330 , v25 )
+L273 v4339 ( udf ( { v48 : Row => Option ( v48 ) . map ( v774 => v165 ( v772 ( v774 ) ) ) } ) )
+L276 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L277 v155 [ DataFrame ] ( { val v4348 = { ( get ( v4330 ) , get ( v4332 ) ) match { case ( Some ( v165 ) , None ) => v165 ( col ( v639 ) ) case ( None , Some ( v165 ) ) => v165 ( col ( v639 ) ) case _ => throw new IllegalArgumentException ( s1395[letters,space] ) } } v50 . toDF ( ) . withColumn ( v146 , v4348 ) } , v50 . columns . m69 )
+L290 override def v159 ( v47 : StructType ) : StructType =
+L291 assert ( v47 ( v639 ) . m78 == v303 . m283 )
+L293 def v4349 : DataType =
+L295 case ( Some ( v165 ) , None ) => StringType
+L296 case ( None , Some ( v165 ) ) => v165 . m78
+L301 v47 . add ( v146 , v4349 )

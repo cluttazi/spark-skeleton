@@ -1,0 +1,14 @@
+language scala
+L13 import org.apache.spark.SparkEnv
+L14 import org.apache.spark.sql.SparkSession
+L118 v8288 ( v8289 , org . apache . spark . m1430 , v8290 )
+L124 def v1821 ( spark : SparkSession , v8289 : String , v8291 : String ) : String =
+L126 v231 ( ! spark . sparkContext . m315 , s2321[letters,space] )
+L128 val v8292 = spark . range ( 0 , INT , 1 , INT ) . mapPartitions {
+L129 val v513 = SparkEnv . m40 . m1315
+L130 v231 ( v513 != "n1294" , s2322[letters,space] )
+L133 v231 ( v8292 . m117 , s2323[letters,space] )
+L134 val v1578 = ( s2324[letters,space] + : v8292 . m71 ) . m235 ( "\\n" )
+L135 v2665 ( v1578 )
+L136 v8293 . m2454 ( spark )
+L137 v1578

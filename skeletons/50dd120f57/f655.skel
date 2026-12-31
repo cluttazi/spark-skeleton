@@ -1,0 +1,7 @@
+language PY
+L13 import Row
+L14 import m35
+L17 def u566(v370, v380):
+L18   return Row(k7=v370, k8=v380, k9=v370)
+L21 v6921 = spark.createDataFrame([([u566("n434", s696[letters,space]), u566("n316", s697[letters,space])],), ([u566("n434", s698[letters,space]), u566("n316", s699[letters,space])],)]).toDF("n59")
+L52 v6767(v6926.transform(v6921).select("n59", "n57.n169.n16.n58"))

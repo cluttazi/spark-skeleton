@@ -1,0 +1,59 @@
+language scala
+L6 import org.apache.spark.ml.{Estimator,OTHER,OTHER}
+L7 import org.apache.spark.ml.param.{Param,ParamMap}
+L8 import org.apache.spark.sql.{Column,DataFrame,Dataset}
+L9 import org.apache.spark.sql.expressions.Window
+L10 import org.apache.spark.sql.functions.star
+L11 import org.apache.spark.sql.types.{DataType,IntegerType,LongType,StringType}
+L26 private def v3 ( v19 : String ) : Column = col ( s12[quote] + v19 . replace ( s12[quote] , s13[quote] ) + s12[quote] )
+L38 def v3202 ( v1464 : DataFrame , v1701 : String , v406 : Int , v1188 : Long , v3203 : String ) : DataFrame =
+L40 v231 ( Set [ DataType ] ( StringType , IntegerType , LongType ) . contains ( v1464 . schema ( v1701 ) . m78 ) , s1288[letters,space] )
+L42 v231 ( v1464 . filter ( v3 ( v1701 ) . isNull ) . limit ( 1 ) . count ( ) == 0 , s1289[letters,space] )
+L43 val v3204 = v1464 . select ( v3 ( v1701 ) ) . distinct ( )
+L44 v231 ( v3204 . limit ( v406 ) . count ( ) >= v406 , s1290[letters,space] )
+L46 val v1675 = Window . orderBy ( xxhash64 ( v3 ( v1701 ) , lit ( v1188 ) ) , v3 ( v1701 ) )
+L47 val v731 = v3204 . withColumn ( v3203 , pmod ( row_number ( ) . over ( v1675 ) - 1 , lit ( v406 ) ) )
+L48 v1464 . join ( v731 , Seq ( v1701 ) )
+L51 private def v3205 ( v1464 : DataFrame , v362 : String ) : Unit =
+L52 val v25 = v3 ( v362 ) . cast ( sql`DOUBLE` )
+L53 val v329 = v25 . isNull || isnan ( v25 ) || ( v25 < 0 ) || ( v25 > v3206 ) || ( v25 =!= floor ( v25 ) )
+L54 v231 ( v1464 . filter ( v329 ) . limit ( 1 ) . count ( ) == 0 , s1291[digits,letters,space] )
+L57 def v3207 ( v1464 : DataFrame , v1701 : String , v362 : String , v3208 : String , v430 : Option [ Int ] , v3209 : Boolean = true ) : Double =
+L59 v3207 ( v1464 , v1701 , v362 , v3208 , v430 , v3209 , v442 => { v442 . unpersist ( ) ; ( ) } )
+L62 private def v3207 ( v1464 : DataFrame , v1701 : String , v362 : String , v3208 : String , v430 : Option [ Int ] , v3209 : Boolean , v737 : DataFrame => Unit ) : Double =
+L64 val v3210 = v1464 . select ( v3 ( v1701 ) . as ( "n1252" ) , v3 ( v362 ) . cast ( sql`DOUBLE` ) . as ( "n1253" ) , v3 ( v3208 ) . cast ( sql`DOUBLE` ) . as ( "n66" ) )
+L67 v3210 . cache ( )
+L68 if ( v3209 ) v3205 ( v3210 , "n1253" )
+L69 val v3211 = col ( "n66" ) . isNull || isnan ( col ( "n66" ) ) || ( abs ( col ( "n66" ) ) === lit ( Double . m721 ) )
+L71 v231 ( v3210 . filter ( v3211 ) . limit ( 1 ) . count ( ) == 0 , s1292[letters,space] )
+L72 val v581 = Window . partitionBy ( "n1252" ) . orderBy ( col ( "n66" ) . desc , col ( "n1253" ) . asc )
+L73 val v3212 = Window . partitionBy ( "n1252" ) . orderBy ( col ( "n1253" ) . desc )
+L74 val v3213 = v3210 . withColumn ( "n1254" , row_number ( ) . over ( v581 ) ) . withColumn ( "n1255" , row_number ( ) . over ( v3212 ) )
+L76 def v3214 ( v3012 : String ) : Column =
+L80 val v3215 = v3213 . groupBy ( "n1252" ) . agg ( sum ( v3214 ( "n1254" ) ) . as ( "n1256" ) , sum ( v3214 ( "n1255" ) ) . as ( "n1257" ) )
+L82 val v12 = v3215 . select ( avg ( when ( col ( "n1257" ) === FLOAT , FLOAT ) . otherwise ( col ( "n1256" ) / col ( "n1257" ) ) ) . as ( "n1258" ) ) . first ( )
+L84 v231 ( ! v12 . isNullAt ( 0 ) , s1293[letters,space] )
+L85 v12 . getDouble ( 0 )
+L87 v737 ( v3210 )
+L141 private def v3216 ( v3217 : v3217~2 [ _ , _ , _ ] , v1464 : Dataset [ _ ] ) : v3218 [ _ , _ ] =
+L142 val v1692 = v3217 . copy ( ParamMap . empty ) . m79 [ Estimator [ _ ] ]
+L144 if ( v1692 . hasParam ( "n1259" ) ) v1692 . clear ( v1692 . getParam ( "n1259" ) )
+L145 v1692 . fit ( v1464 ) . m79 [ v3218 [ _ , _ ] ]
+L148 private def v3219 ( v240 : v240~2 , v3220 : DataFrame , v3221 : DataFrame , v1968 : v3222 , v3223 : String , v1734 : v3224 [ DataFrame ] ) : Seq [ Double ] =
+L152 val v1843 = v3220 . sparkSession . sparkContext
+L155 v2576 . m728 ( new v1848 [ ( Int , Double ) ] { override def v638 ( ) : ( Int , Double ) = { v1843 . setJobGroup ( v3225 ( v173 ) , s1294[letters,space] , v1849 = true ) try { val v1686 = v3216 ( v3217 , v3220 ) val v538 = v3207 ( v1686 . transform ( v3221 ) , v240 . m1209 , v240 . m1210 , v1686 . m1211 , v240 . m1212 , v3209 = false , v442 => { v1734 . add ( v442 ) ; ( ) } ) ( v173 , v538 ) } finally { v1843 . m729 ( ) } } } )
+L183 v3225 . foreach ( v1843 . m1213 )
+L190 private def v3226 ( v1734 : v3224 [ DataFrame ] ) : Unit =
+L191 v201 . m730 ( Option ( v1734 . poll ( ) ) ) . m725 ( _ . m117 ) . m354 . foreach ( _ . unpersist ( ) )
+L253 def v777 ( v3227 : v3228 , v50 : Dataset [ _ ] ) : v3229 =
+L255 v3205 ( v50 . toDF ( ) , v240 . m1210 )
+L257 val v3230 = v3202 ( v50 . toDF ( ) , v240 . m1209 , v3227 . m1214 , v3227 . m1215 , v3203 ) . cache ( )
+L259 val v1734 = new v3224 [ DataFrame ] ( )
+L263 val v3220 = v3230 . filter ( v3 ( v3203 ) =!= v3231 ) . drop ( v3203 )
+L264 val v3221 = v3230 . filter ( v3 ( v3203 ) === v3231 ) . drop ( v3203 )
+L265 val v1871 = v3219 ( v240 , v3220 , v3221 , v1968 , s1295[letters] , v1734 )
+L266 v1871 . m77 . foreach {
+L269 val v1686 = v3216 ( v240 . m1216 ( v3181 ) , v50 )
+L270 new v3229 ( v3227 . m574 ) . m1203 ( v1686 ) . m1217 ( v3232 ( v3181 ) / v3227 . m1214 )
+L273 v3226 ( v1734 )
+L275 v3230 . unpersist ( )

@@ -1,0 +1,79 @@
+language scala
+L19 import org.apache.spark.broadcast.Broadcast
+L20 import org.apache.spark.OTHER.OTHER
+L21 import org.apache.spark.ml.star
+L22 import org.apache.spark.ml.linalg.OTHER.star
+L23 import org.apache.spark.ml.linalg.{OTHER,Vector}
+L24 import org.apache.spark.ml.param.star
+L25 import org.apache.spark.ml.util.Identifiable
+L26 import org.apache.spark.sql.star
+L27 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L28 import org.apache.spark.sql.functions.col
+L29 import org.apache.spark.sql.types.star
+L30 import org.apache.spark.{SparkContext,TaskContext}
+L154 class v6606 ( override val v125 : String ) extends Transformer with v129 with v6607 with v770 with v134
+L193 private var v6608 : Option [ Broadcast [ Array [ v583 ] ] ] = None
+L196 this . m2043 . foreach ( _ . m2044 )
+L197 v6608 = None
+L201 def v6609 ( spark : SparkSession ) : Broadcast [ Array [ v583 ] ] =
+L202 val v6610 = spark . sparkContext . broadcast ( v6611 )
+L203 v6608 = Some ( v6610 )
+L204 v6610
+L208 val v6602 = SparkContext . getOrCreate ( ) . binaryFiles ( v39 ) . first ( ) . m5 . m238
+L209 this . m2045 ( v6602 )
+L220 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame = v155 ( { val v298 = v50 . schema this . m809 ( v298 ) val v6612 = v6613 . values . m71 . m335 val v6614 = v3856 . m149 . m71 . m335 val v6615 = if ( v6612 == v6614 ) this else v6616 ( v6613 . values . m238 ) v6615 . m2046 ( v50 , v298 ) } , v50 . columns . m69 )
+L239 def v6617 ( v50 : Dataset [ _ ] , v298 : StructType ) : DataFrame = v155 ( { val v6618 = v6619 ( v298 ) implicit val v1458 : Encoder [ Row ] = ExpressionEncoder ( StructType ( v6618 . map ( v165 => StructField ( v165 . m41 , ArrayType ( v165 . m78 ) ) ) ) ) val v2282 = v6620 . transform ( v50 ) val ( v6621 , v6622 ) = v6623 ( v2282 ) val v6624 = v6608 . m74 ( v6609 ( v50 . sparkSession ) ) val ( v6625 , v6626 , v6627 ) = ( v6613 , v6628 , v6627~2 . m350 ( v6629 ) ) val v6630 = v6621 . mapPartitions { v200 => val v1608 = v6624 . m125 val v5250 = TaskContext . get ( ) . taskAttemptId ( ) val v6631 = v6632 ( v6626 ) val v6633 = v6634 . m2047 v5192 ( s1858[letters] ) val v213 = v6635 ( v1608 , v6633 , v6627 , v6631 , v6636 = v6626 . contains ( "n1874~2" ) ) v6637 ( v213 , v6633 , v6622 , v6625 , v298 ) ( v200 ) } val v6638 = new v1798 ( ) . transform ( v6630 ) ( v6639 _ v3281 v6640 ) ( v6638 ) } , v50 . columns . m69 )
+L269 private def v6639 ( v162 : DataFrame ) : DataFrame =
+L270 this . m2048 . m393 ( v162 )
+L271 case ( v55 , ( v162 , v379 ) ) =>
+L272 val v6641 = v55 . schema ( v162 ) . m78 match
+L273 case ArrayType ( _ : NumericType , _ ) =>
+L279 v6642 ( col ( v162 ) . cast ( ArrayType ( DoubleType ) ) )
+L280 case MapType ( _ : NumericType , _ : NumericType , _ ) =>
+L286 v6642 ( col ( v162 ) . cast ( MapType ( DoubleType , DoubleType ) ) )
+L289 v55 . withColumn ( v379 , v6641 )
+L293 private def v6640 ( v162 : DataFrame ) : DataFrame =
+L294 this . m2049 . m393 ( v162 )
+L295 case ( v55 , ( v162 , v379 ) ) =>
+L296 val v6643 = v55 . schema ( v162 ) . m78 match
+L297 case ArrayType ( _ : NumericType , _ ) =>
+L298 val v6644 = v203 . m83 ( { v531 : Seq [ Double ] => v6527 ( v531 . m238 ) . m744 } , DoubleType )
+L301 v6644 ( col ( v162 ) . cast ( ArrayType ( DoubleType ) ) )
+L302 case MapType ( _ : NumericType , _ : NumericType , _ ) =>
+L303 val v6644 = v203 . m83 ( { v279 : Map [ Double , Double ] => v279 . m481 ( _ . m5 ) . m4 } , DoubleType )
+L307 v6644 ( col ( v162 ) . cast ( MapType ( DoubleType , DoubleType ) ) )
+L310 v55 . withColumn ( v379 , v6643 )
+L314 private def v6623 ( v55 : DataFrame ) : ( DataFrame , Map [ String , String ] ) =
+L315 val v6645 = v203 . m83 ( { ( v2038 : Seq [ Vector ] ) => v2038 . map ( _ . m238 ) } , ArrayType ( ArrayType ( DoubleType ) ) )
+L319 this . m2050 . mapValues ( v165 => ArrayType ( v6646 ( v165 . m2051 ) ) ) . m393 ( ( v55 , this . m2052 ) )
+L321 case ( ( v1383~2 , v6622 ) , ( v6647 , v183 ) ) =>
+L323 val v6648 = v138 . m58 ( v6649 , v1383~2 )
+L324 val v6650 = v55 . schema ( v6649 ) . m78 match
+L325 case ArrayType ( v1049 , _ ) => v6645 ( col ( v6649 ) )
+L329 ( v1383~2 . withColumn ( v6648 , v6650 . cast ( v183 ) ) , v6622 . m371 ( v6647 , v6648 ) )
+L338 override def v159 ( v47 : StructType ) : StructType =
+L339 this . m809 ( v47 )
+L341 val v6618 = v6619 ( v47 )
+L345 v6651 ( v41 , v42 , v6618 )
+L350 v6652 ( v41 , v42 , v6618 )
+L353 ( v6653 ++ v6654 ) . m393 ( v6618 ) ( _ v199 _ )
+L356 private def v739 ( v47 : StructType ) : Unit =
+L367 val v6655 : DataType = v47 ( v61 ) . m78
+L368 val v6656 : DataType = v6646 ( v6657 . m2051 )
+L370 if ( ! v6658 ( v6655 , v6656 ) )
+L380 if ( v47 . fieldNames . map ( _ . m203 ) . contains ( v61 . m203 ) )
+L389 private def v6619 ( v298 : StructType ) : StructType =
+L399 StructField ( v61 , v183 )
+L402 StructType ( v298 . m72 ++ v6659 )
+L405 private def v6651 ( v41 : String , v42 : String , v47 : StructType ) =
+L406 val v3912 = v47 ( v41 )
+L408 val v509 = v3912 . m78 match
+L409 case MapType ( _ : NumericType , _ : NumericType , _ ) => v555 . m241
+L410 case ArrayType ( _ : NumericType , _ ) => v555 . m241
+L417 StructField ( v42 , v509 )
+L420 private def v6652 ( v41 : String , v42 : String , v47 : StructType ) =
+L421 val v3912 = v47 ( v41 )
+L423 val v509 = v3912 . m78 match
+L424 case ArrayType ( _ : NumericType , _ ) => DoubleType
+L425 case MapType ( _ : NumericType , _ : NumericType , _ ) => DoubleType
+L432 StructField ( v42 , v509 )

@@ -1,0 +1,59 @@
+language scala
+L11 import org.apache.spark.ml.classification.{LogisticRegression,LogisticRegressionModel}
+L12 import org.apache.spark.ml.feature.{OneHotEncoder,SQLTransformer,StringIndexer,VectorAssembler}
+L13 import org.apache.spark.ml.linalg.Vector
+L14 import org.apache.spark.ml.util.MLReadable
+L15 import org.apache.spark.ml.{Pipeline,PipelineModel}
+L16 import org.apache.spark.sql.{DataFrame,Row}
+L17 import org.apache.spark.sql.functions.{array,avg,broadcast,lit}
+L18 import org.apache.spark.sql.types.star
+L32 lazy val v1464 : DataFrame = ( 1 v2022 INT ) . flatMap ( _ => Seq ( ( - INT , "n660~2" , - INT , 0 ) , ( - INT , "n712" , - INT , 0 ) , ( INT , "n660~2" , INT , 1 ) , ( INT , "n712" , INT , 1 ) ) ) . toDF ( "n1497" , "n1498" , "n1499" , "n64" )
+L39 lazy val v692 : Pipeline = new Pipeline ( ) . setStages ( Array ( new StringIndexer ( ) . setInputCol ( "n1498" ) . setOutputCol ( "n1611" ) , new OneHotEncoder ( ) . setInputCol ( "n1611" ) . setOutputCol ( "n1612" ) , new VectorAssembler ( ) . setInputCols ( Array ( "n1497" , "n1612" , "n1499" ) ) . setOutputCol ( "n703" ) , new LogisticRegression ( ) . setLabelCol ( "n64" ) . setFeaturesCol ( "n703" ) ) )
+L46 lazy val v1686 : PipelineModel = v692 . fit ( v1464 )
+L48 lazy val v5789 : v3909 = v5789~2 . m1848 . setInputCols ( Array ( "n1497" , "n1498" , "n1499" ) ) . setOutputCol ( "n1626" ) . m1849 ( v1464 ) . m1846 ( INT ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1841 ( Array ( 1 ) )
+L57 lazy val v330 : DataFrame = Seq ( ( INT , "n660~2" , INT ) ) toDF ( "n1497" , "n1498" , "n1499" )
+L62 val v3376 = v1686 . m668 . last . m79 [ LogisticRegressionModel ] . m1267 . m1322
+L64 assert ( v3376 ( 0 ) === FLOAT )
+L65 assert ( v3376 ( 1 ) === 0 )
+L66 assert ( v3376 ( INT ) === FLOAT )
+L68 val v3391 = v1686 . transform ( v330 )
+L70 val ( v533 , v5790 , v4992 ) = v5789 . transform ( v3391 ) . select ( "n63" , "n1626" , "n1620" ) . as [ ( Vector , Seq [ Vector ] , Vector ) ] . head
+L76 val v5791 = v1686 . transform ( v1464 ) . select ( avg ( "n1359" ) ) . as [ Double ] . head
+L79 assert ( v5792 ( 0 ) === v5791 )
+L99 val v2913 = Row . fromSeq ( Seq . fill ( v3935 ) ( 1 ) )
+L100 val v3883 = Row . fromSeq ( Seq . fill ( v3935 ) ( 0 ) )
+L104 Row ( v513 , Seq ( 1 ) , v2913 , v3883 )
+L110 override def v3786 : ( Row , Vector , Double ) =
+L129 val v3818 = spark . range ( INT ) . selectExpr ( sql`cast ( n106 AS DOUBLE ) AS n226` , sql`cast ( n106 * INT AS DOUBLE ) AS n1009` )
+L133 val v3883 = Seq ( ( Option . empty [ Double ] , Option ( 1 ) ) , ( Option ( INT ) , Option . empty [ Double ] ) ) . toDF ( "n226" , "n1009" )
+L137 val v5793 = new SQLTransformer ( ) . setStatement ( sql`SELECT * , cast ( coalesce ( n226 , FLOAT ) + coalesce ( n1009 , FLOAT ) AS DOUBLE ) AS n66 FROM n1327` )
+L141 val v405~2 = v5789~2 . m1848 . setInputCols ( Array ( "n226" , "n1009" ) ) . setOutputCol ( "n1626" ) . m1849 ( v3883 ) . m501 ( v5793 ) . m1838 ( "n66" ) . transform ( v3818 ) . orderBy ( "n226" ) . select ( "n1626" ) . as [ Seq [ Vector ] ] . collect ( )
+L153 assert ( v405~2 . m69 === INT )
+L154 v405~2 . m77 . foreach {
+L166 val v47 = StructType ( Seq ( StructField ( v2053 . head , new v5794 ) ) ++ v2053 . m817 . map ( StructField ( _ , DoubleType ) ) )
+L168 val v2913 = Row . fromSeq ( Seq ( v5795 ( 1 ) ) ++ Seq . fill ( INT ) ( 1 ) )
+L169 val v5781 = Row . fromSeq ( Seq ( v5795 ( 0 ) ) ++ Seq . fill ( INT ) ( 0 ) )
+L170 val v3818 = spark . createDataFrame ( java . m204 . m226 . m330 ( v2913 ) , v47 ) . withColumn ( "n106" , lit ( 0 ) ) . withColumn ( "n1298" , array ( lit ( 1 ) ) )
+L172 val v3883 = spark . createDataFrame ( java . m204 . m795 . m796 ( v5781 , v5781 ) , v47 )
+L173 val v3820 = new v5796 ( ) . setInputCols ( v2053 ) . m1846 ( v3760 ) . m1849 ( broadcast ( v3883 ) ) . m1852 ( v3818 )
+L178 val v200 = v3820 . limit ( 1 ) . collect ( )
+L179 assert ( v200 . m69 === 1 )
+L180 assert ( v200 . head . getAs [ v5795 ] ( "n1627" ) . m125 === 0 )
+L181 assert ( v200 . head . getAs [ Vector ] ( "n1301" ) . m238 . forall ( _ == 0 ) )
+L182 assert ( v200 . head . getAs [ Double ] ( "n702" ) === FLOAT )
+L196 val v3818 = spark . range ( 1 , INT ) . selectExpr ( sql`$ { n1628 . n31 (` cast ( v513 as double ) sql`) } AS n226` , sql`cast ( n106 * INT AS DOUBLE ) AS n1009` )
+L198 val v3883 = spark . range ( 1 ) . selectExpr ( sql`$ { n1628 . n31 (` cast ( null as double ) sql`) } AS n226` , sql`cast ( n106 AS DOUBLE ) AS n1009` )
+L200 val v5793 = new SQLTransformer ( ) . setStatement ( sql`SELECT * , cast ( coalesce ( TEMPLATE , FLOAT ) + n1009 AS DOUBLE ) AS n66 FROM n1327` )
+L203 val v405~2 = v5789~2 . m1848 . setInputCols ( Array ( "n226" , "n1009" ) ) . setOutputCol ( "n1626" ) . m1849 ( v3883 ) . m501 ( v5793 ) . m1838 ( "n66" ) . transform ( v3818 )
+L211 val v172 = v405~2 . select ( "n1626" ) . as [ Seq [ Vector ] ] . collect ( )
+L212 assert ( v172 . m69 === 1 )
+L213 assert ( v172 . head . m69 === 1 )
+L214 assert ( v172 . head . head ( 0 ) === INT )
+L215 assert ( v172 . head . head ( 1 ) === - INT )
+L216 assert ( v172 . head . head ( INT ) === INT )
+L218 spark . catalog . clearCache ( )
+L223 override def v2069 ( ) : Seq [ v2070 [ v3909 ] ] = Seq ( new v2070 ( v5789 , v330 ) )
+L225 override def v1649 : MLReadable [ _ ] = v3909
+L235 class v5794 extends UserDefinedType [ v5795 ]
+L236 override def v5797 : DataType = IntegerType
+L246 def v3820 ( v55 : DataFrame ) : DataFrame = v3801 ( v55 , "n106" , "n1301" , "n702" , "n1298" )

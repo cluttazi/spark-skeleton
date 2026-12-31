@@ -1,0 +1,22 @@
+language PY
+L1 v7309 = spark.read.parquet(s2089[digits,letters])
+L5 print((s1982[letters,space,edge] + str(v7309.count())))
+L7 v7309.printSchema()
+L8 v7309.limit(INT).toPandas()
+L11 v7309 = v4065(k144=["n2088", "n2089", "n2090", "n2091", "n2092", "n2093", "n2094", "n2095"], k256="n233~2").transform(v7309)
+L24 v7309.printSchema()
+L25 v7309.limit(INT).toPandas()
+L26 (v3361, v2109) = v7309.randomSplit([FLOAT, FLOAT])
+L28 import StringIndexer
+L29 import LinearRegression
+L32 v5394 = StringIndexer(inputCols=v7310, outputCols=comp((v1084 + "n387~2") for v1084 in v7310), handleInvalid="n625").fit(v3361)
+L37 v7311 = v5394.transform(v3361).drop(*v7310)
+L38 v7312 = v5394.transform(v2109).drop(*v7310)
+L40 v5458 = LinearRegression().setRegParam(FLOAT).setElasticNetParam(FLOAT)
+L41 v1686 = v3351(k21=v5458, k176="n2096").fit(v7311)
+L42 v5094 = v1686.transform(v7312)
+L43 v5094.limit(INT).toPandas()
+L46 v3178 = v3172().transform(v5094)
+L47 v3178.toPandas()
+L50 v7313 = v5053().transform(v5094)
+L51 v7313.select("n2096", "n1359", "n2097", "n2098").limit(INT).toPandas()

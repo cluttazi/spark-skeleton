@@ -1,0 +1,17 @@
+language scala
+L9 import org.apache.spark.ml.star
+L10 import org.apache.spark.ml.param.{ParamMap,StringArrayParam}
+L11 import org.apache.spark.ml.util.Identifiable
+L12 import org.apache.spark.sql.Dataset
+L13 import org.apache.spark.sql.types.star
+L20 class v4847 ( override val v125 : String ) extends Estimator [ PipelineModel ] with v770 with v129 with v134
+L107 override def v777 ( v50 : Dataset [ _ ] ) : PipelineModel =
+L108 v778 ( { v159 ( v50 . schema ) new Pipeline ( v125 ) . setStages ( v4848 ) . fit ( v50 ) } , v50 . columns . m69 )
+L116 private def v4068 ( v47 : StructType , v4849 : List [ ( String , String ) ] ) : Unit =
+L119 case ( v4850 , _ ) if ! v47 . fieldNames . contains ( v4850 ) =>
+L122 case ( _ , v4851 ) if v47 . fieldNames . contains ( v4851 ) =>
+L129 override def v159 ( v47 : StructType ) : StructType =
+L130 v4068 ( v47 , v4852 )
+L131 v4852 . m393 ( v47 )
+L131 ( v47 , v570 ) =>
+L132 v4853 ( v570 ) . transformSchema ( v47 )

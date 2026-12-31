@@ -1,0 +1,24 @@
+language PY
+L6 import VectorUDT, Vectors
+L7 import pyspark.sql.types
+L12 spark = u224()
+L15 class u379():
+L16   def u376(v22):
+L17     v47 = pyspark.sql.types.StructType([pyspark.sql.types.StructField("n106", pyspark.sql.types.IntegerType(), nullable=False), pyspark.sql.types.StructField("n703", VectorUDT(), nullable=True)])
+L23     v50 = spark.createDataFrame([(0, Vectors.sparse(INT, [], [])), (1, None)], v47)
+L27     v1686 = v4055(k126=[], k22="n703", k25="n1419")
+L33     v1078 = v1686.transform(v50)
+L34     v5311 = comp(v1.m277: v1.m1692 for v1 in v1078.select("n106", "n1419").collect())
+L39     v22.m522(v5311[0].m239, 0)
+L40     v22.m524(v5311[1])
+L41     v22.m541(v1078.schema["n1419"].m147)
+L42     v22.m522(v1078.schema["n1419"].m200["n1325"]["n1420"], 0)
+L47   def u377(v22):
+L48     v50 = spark.createDataFrame([(FLOAT, s323[digits], FLOAT), (FLOAT, s323[digits], FLOAT), (FLOAT, s323[digits], FLOAT)], [sql`n64`, sql`n182`, sql`NUMERIC`])
+L52     v1686 = v4083(k127=["n182", "n1421"], k25="n703", k128=INT).fit(v50)
+L58     v2053 = comp(v1.m1693.toArray().m351~2() for v1 in v1686.transform(v50).select("n703").collect())
+L63     v22.m522(v2053, [[FLOAT], [FLOAT], [FLOAT]])
+L65   def u378(v22):
+L66     v50 = spark.createDataFrame([(s323[digits],), (s323[digits],), (s323[digits],)], [sql`n182`])
+L68     with COND:
+L69       v4083(k127=["n182"], k25="n703", k128=INT).fit(v50)

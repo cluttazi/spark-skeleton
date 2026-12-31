@@ -1,0 +1,7 @@
+language scala
+L6 import org.apache.spark.sql.Row
+L14 private [ v87 ] class v8615 ( override val v8690 : Int , override val v947 : String , v8693 : Seq [ v5080~2 ] ) extends v5080~2 ( v8690 ) with v8694 [ Row ]
+L27 override def v4083~2 ( v1 : Row , v169 : v4088 . m2566 [ Int ] , v172 : v4088 . m2566 [ Double ] ) : Unit = v4083~2 ( v8690 , v1 . getStruct ( v8690 ) , v169 , v172 )
+L32 def v4083~2 ( v2450 : Int , v25 : Row , v169 : v4088 . m2566 [ Int ] , v172 : v4088 . m2566 [ Double ] ) : Unit =
+L38 v165 . m2536 ( v25 , v169 , v172 )
+L47 override def v4083~2 ( v1 : Row , v169 : v4088 . m2566 [ Int ] , v172 : v4088 . m2566 [ Double ] ) : Unit = if ( ! v1 . isNullAt ( v8690 ) )

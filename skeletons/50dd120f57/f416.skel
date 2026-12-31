@@ -1,0 +1,3 @@
+language scala
+L6 import org.apache.spark.ml.regression.{RegressionModel,Regressor}
+L10 abstract class v5142 [ v165~2 , v774~2 < : Regressor [ v165~2 , v774~2 , v2918~2 ] , v2918~2 < : RegressionModel [ v165~2 , v2918~2 ] ] extends Regressor [ v165~2 , v774~2 , v2918~2 ]

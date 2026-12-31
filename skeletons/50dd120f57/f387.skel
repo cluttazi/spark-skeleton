@@ -1,0 +1,43 @@
+language scala
+L9 import org.apache.spark.ml.param.{DoubleParam,IntParam,Param,ParamMap,ParamValidators}
+L10 import org.apache.spark.ml.util.star
+L11 import org.apache.spark.ml.{Estimator,Model}
+L12 import org.apache.spark.sql.expressions.Window
+L13 import org.apache.spark.sql.functions.{array,asc,coalesce,col,count,desc}
+L14 import org.apache.spark.sql.functions.{explode,lit,row_number,struct,sum,typedLit,when}
+L15 import org.apache.spark.sql.types.star
+L16 import org.apache.spark.sql.{Column,DataFrame,Dataset}
+L92 val v4805 = v4806 . map ( _ . m5 ) . groupBy ( v1158 ) . collect {
+L93 v231 ( v4805 . isEmpty , s1426[letters,space,edge] + s1427[letters] , s1428[letters,space] )
+L112 private def v4807 ( v19 : String , v4808 : Boolean ) : StructField = StructField ( v19 , StringType , nullable = v4808 , Metadata . empty )
+L115 protected def v4032 ( v47 : StructType ) : StructType =
+L119 v231 ( v47 . fieldNames . contains ( v19 ) , s1429[letters,space,edge,quote] + s1430[letters] , s1431[] )
+L122 val v776 = v47 ( v19 ) . m78
+L123 v231 ( v776 == StringType , s1432[digits,letters,space,quote] )
+L125 v231 ( v4149 == v19 || ! v47 . fieldNames . contains ( v4149 ) , s1433[letters,space,edge,quote] + s1434[letters,space] )
+L131 val v1964 = v47 . m72 . map {
+L132 if ( v4809 . contains ( v165 . m41 ) ) v4807 ( v165 . m41 , v4808 ) else v165
+L134 case ( v19 , v4149 ) if v19 != v4149 => v4807 ( v4149 , v4808 )
+L135 StructType ( v1964 ++ v77 )
+L142 protected def v4810 ( v19 : String ) : Column = col ( s12[quote] + v19 . replace ( s12[quote] , s13[quote] ) + s12[quote] )
+L164 class v4811 ( override val v125 : String ) extends Estimator [ v4812 ] with v4813 with v134
+L194 override def v777 ( v50 : Dataset [ _ ] ) : v4812 =
+L195 v778 ( { v159 ( v50 . schema ) val v4814 = v4815 val v467 = v4816 val v3213 = v4817 ( v50 . toDF ( ) , v4814 , v467 ) val v4818 = v3213 . filter ( _ . m125 == v467 ) . map ( _ . m81 ) . distinct . m335 v231 ( v4818 . isEmpty , s1435[letters,space,edge,quote] + s1436[letters] , s1437[letters,space] ) val v4819 = v3213 . filter ( _ . m1522 ) . groupBy ( _ . m81 ) val v4820 = v4814 . map { case ( v19 , v430 ) => val v4821 = v4819 . m74 ( v19 , Seq . empty ) . sortBy ( _ . m1117 ) . map ( _ . m125 ) . m351 ( v19 , v4812 . m1523 ( v430 , v4821 , v467 ) ) } val v1686 = new v4812 ( v125 ) . m1524 ( v4814 ) . m1525 ( v467 ) . m1526 ( v4822 ) get ( v4033 ) . foreach ( v1686 . m1527 ) v1686 . m1528 ( v4820 ) . m1235 ( this ) } , v50 . columns . m69 )
+L230 private def v4817 ( v55 : DataFrame , v4814 : Map [ String , Int ] , v467 : String ) : Seq [ v4811 . m1529 ] =
+L240 val v4823 = v55 . select ( explode ( array ( v3031 . map ( v1076 => struct ( lit ( v1076 ) . as ( v4824 ) , v4810 ( v1076 ) . as ( v4825 ) ) ) : _ * ) ) . as ( v4826 ) ) . select ( col ( s1354[letters] ) . as ( v4824 ) , col ( s1354[letters] ) . as ( v4825 ) ) . where ( col ( v4825 ) . isNotNull )
+L246 val v4827 = Window . partitionBy ( col ( v4824 ) )
+L247 val v2050 = v4823 . groupBy ( col ( v4824 ) , col ( v4825 ) ) . agg ( count ( lit ( 1 ) ) . as ( v4828 ) ) . withColumn ( v4829 , sum ( col ( v4828 ) ) . over ( v4827 ) ) . withColumn ( v4830 , row_number ( ) . over ( v4827 . orderBy ( desc ( v4828 ) , asc ( v4825 ) ) ) )
+L260 v2050 . withColumn ( v4831 , col ( v4830 ) <= v4832 && v4833 ) . where ( col ( v4831 ) || col ( v4825 ) === lit ( v467 ) ) . select ( col ( v4824 ) , col ( v4825 ) , col ( v4830 ) , col ( v4831 ) ) . collect ( ) . map ( v774 => v4811 . m1529 ( v774 . getString ( 0 ) , v774 . getString ( 1 ) , v774 . getInt ( INT ) , v774 . getBoolean ( INT ) ) ) . m71
+L271 override def v159 ( v47 : StructType ) : StructType = v4032 ( v47 )
+L278 override def v717 : MLReader [ v4812 ] =
+L279 val v1060 = super . read
+L280 new MLReader [ v4812 ]
+L282 v1060 . m390 ( v1061 )
+L283 v1060 . load ( v39 ) . m1530 ( )
+L360 class v4812 ( override val v125 : String ) extends Model [ v4812 ] with v4813 with v134
+L559 override def v159 ( v47 : StructType ) : StructType =
+L561 v4032 ( v47 )
+L564 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L565 v155 [ DataFrame ] ( { val v1699 = v4834 ( ) v4032 ( v50 . schema ) val v467 = v4816 val v4808 = v4822 == "n625" v4806 . m393 ( v50 . toDF ( ) ) { case ( v4835 , ( v19 , v4149 ) ) => val v172 = v1699 . get ( v19 ) . map ( _ . values ) . m74 ( Seq . empty ) v4835 . withColumn ( v4149 , v4836 ( v19 , v172 , v467 , v4808 ) ) } } , v50 . columns . m69 )
+L577 private def v4836 ( v19 : String , v172 : Seq [ String ] , v467 : String , v4808 : Boolean ) : Column =
+L584 if ( v4808 ) when ( v4810 ( v19 ) . isNull , v1311 ( Option . empty [ String ] ) ) . otherwise ( v4837 )

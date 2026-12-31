@@ -1,0 +1,14 @@
+language scala
+L6 import org.apache.spark.ml.linalg.OTHER.OTHER
+L7 import org.apache.spark.ml.param.OTHER.OTHER
+L8 import org.apache.spark.ml.{OTHER,Transformer}
+L9 import org.apache.spark.sql.DataFrame
+L10 import org.apache.spark.sql.types.StructType
+L12 trait v3865 extends Transformer with v3733 with v127 with v3734 with v129
+L17 protected override def v739 ( v298 : StructType ) : Unit =
+L18 super . m809 ( v298 )
+L19 if ( v298 . fieldNames . contains ( v146 ) )
+L24 override def v159 ( v47 : StructType ) : StructType =
+L25 this . m809 ( v47 )
+L26 v47 . add ( v146 , v3866 )
+L29 protected def v3781 ( v55 : DataFrame ) : DataFrame = v55

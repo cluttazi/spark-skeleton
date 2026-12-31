@@ -1,0 +1,27 @@
+language scala
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.ml.OTHER
+L13 import org.apache.spark.ml.OTHER.OTHER
+L14 import org.apache.spark.ml.linalg.OTHER.OTHER
+L15 import org.apache.spark.ml.linalg.Vector
+L16 import org.apache.spark.ml.param.OTHER.OTHER
+L17 import org.apache.spark.ml.util.Identifiable
+L18 import org.apache.spark.sql.functions.{col,explode}
+L19 import org.apache.spark.sql.types.star
+L20 import org.apache.spark.sql.{DataFrame,Row}
+L49 private def v3786 ( v3760 : Int , v3787 : Double ) ( v3788 : v3789 , v3790 : v3791 ) : Seq [ ( v3792 , Vector , Double ) ] =
+L55 val ( v3793 , v3738 , v3794 ) = v3795 . m1329
+L62 private lazy val v3796 = v3786 ( this . m1330 , this . m1331 ) _
+L65 v203 . m83 ( { ( v1831 : Row , v3797 : Row ) => val v3788 = v3798 . m1332 ( v1831 ) val v3790 = v3791 . m1333 ( v3797 ) v3796 ( v3788 , v3790 ) } , v3799 ( v2403~2 . m1302 ) )
+L77 v203 . m83 ( { ( v1464 : Array [ v583 ] , v3797 : Row ) => val v3800 = v3798 . m1334 ( v1464 ) val v3790 = v3791 . m1333 ( v3797 ) v3800 . map { v3788 => v3796 ( v3788 , v3790 ) } . m74 ( Seq . empty ) } , v3799 ( v2403~2 . m1302 ) )
+L90 override protected def v3801 ( v55 : DataFrame , v3101 : String , v3802 : String , v3803 : String , v3753 : String ) : DataFrame =
+L97 val v3804 = v55 . schema ( v639 ) . m78 match
+L98 case BinaryType =>
+L104 val v3805 = v138 . m58 ( "n1300" , v55 )
+L106 v55 . withColumn ( v3805 , explode ( v3804 ( col ( v639 ) , col ( v3785 ) ) ) ) . select ( col ( v3101 ) , col ( v3805 ) . getField ( v3806 ) . alias ( v3803 ) , col ( v3805 ) . getField ( v3807 ) . alias ( v3802 ) , col ( v3805 ) . getField ( v3808 ) . alias ( v639 ) , col ( v3753 ) )
+L116 override protected def v739 ( v47 : StructType ) : Unit =
+L117 super . m809 ( v47 )
+L119 v231 ( v3809 . m1335 ( v47 ( v639 ) . m78 ) || v47 ( v639 ) . m78 == BinaryType , s1342[letters,space,edge] + s1343[letters,space] )
+L126 override def v159 ( v47 : StructType ) : StructType =
+L127 this . m809 ( v47 )
+L128 v47 . add ( v3785 , v3791 . m132~2 ) . add ( v146 , v1049 )

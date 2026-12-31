@@ -1,0 +1,9 @@
+language scala
+L6 import org.apache.spark.ml.OTHER.OTHER
+L7 import org.apache.spark.sql.types.star
+L11 val v3639 : StructType =
+L12 StructType ( StructField ( "n1290" , StringType , true ) : : StructField ( "n1291" , IntegerType , true ) : : StructField ( "n1292" , IntegerType , true ) : : StructField ( "n1293" , IntegerType , true ) : : StructField ( "n208" , IntegerType , true ) : : StructField ( "n93" , BinaryType , true ) : : v141 )
+L23 val v3640 : StructType = StructType ( StructField ( "n330" , v3639 , nullable = true ) : : v141 )
+L25 def v3641 ( v183 : DataType ) : Boolean =
+L26 DataType . m334 ( v183 , v2403~2 . m1302 , v1172 = true )
+L29 def v3641 ( v183 : StructField ) : Boolean =

@@ -1,0 +1,9 @@
+language scala
+L8 import org.apache.spark.sql.functions.{col,expr}
+L18 val v1464 = spark . range ( v406 ) . withColumn ( "n182" , expr ( sql`repeat ( "n226" , INT + pmod ( n106 , INT ) )` ) ) . cache ( )
+L19 assert ( v1464 . count ( ) == v406 )
+L30 v373 ( v27 , 1 ) . transform ( v1464 . limit ( INT ) . coalesce ( 1 ) ) . select ( "n287" ) . collect ( )
+L36 val v200 = v373 ( v27 , v1842 ) . transform ( v1464 . repartition ( v416 ) ) . select ( col ( "n287" ) , col ( "n96" ) ) . collect ( )
+L40 assert ( v200 . m69 == v406 && v1577 == v406 )
+L41 assert ( v200 . forall ( v1 => v1 . getString ( 0 ) == "n553" && v1 . isNullAt ( 1 ) ) )
+L48 finally v1464 . unpersist ( )

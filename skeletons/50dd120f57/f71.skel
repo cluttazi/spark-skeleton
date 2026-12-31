@@ -1,0 +1,59 @@
+language PY
+L10 import IllegalArgumentException
+L11 import StructType
+L16 spark = v1586()
+L19 class u51():
+L65   def u39(v22):
+L68     for v211 in COND:
+L80       with COND:
+L81         with v22.m535(IllegalArgumentException, s177[letters,space,quote]):
+L89     with v22.m535(IllegalArgumentException, s177[letters,space,quote]):
+L95   def u40(v22):
+L101     for (v56, v1613) in COND:
+L121   def u41(v22):
+L124     with v22.m535(IllegalArgumentException, s178[letters,space]):
+L130   def u42(v22):
+L163     for (v56, v255) in COND:
+L164       with COND:
+L165         with v22.m535(IllegalArgumentException, v255):
+L168   def u43(v22):
+L180     for (v1614, v255) in COND:
+L181       with COND:
+L182         with v22.m535(IllegalArgumentException, v255):
+L189         with v22.m535(IllegalArgumentException, v255):
+L192         with v22.m535(IllegalArgumentException, v255):
+L198   def u44(v22):
+L209     with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L221   def u45(v22):
+L240     v1615 = spark.m492.m536(StructType([]).json())
+L241     with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L245       v262.m6.transformSchema(v1615)
+L247   def u46(v22):
+L252     with COND:
+L276       v1615 = spark.m492.m536(StructType([]).json())
+L277       v1616 = v1617.m6.transformSchema(v1615)
+L278       v1618 = v1616.apply(v1617.getOutputCol()).dataType()
+L281       v22.m522(v1618.typeName(), "n47")
+L291       with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L300       with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L306       with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L315       with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L324   def u47(v22):
+L327     for v1614 in COND:
+L328       with COND:
+L329         with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L335         with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L347   def u48(v22):
+L353     with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L364     with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L384     with v22.m535(IllegalArgumentException, s180[letters,space]):
+L399   def u49(v22):
+L406     for (v56, v1613) in COND:
+L423     for v1619 in COND:
+L424       with COND:
+L425         with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L438     with v22.m535(IllegalArgumentException, s179[letters,space,quote]):
+L447   def u50(v22):
+L454     for (v1620, v56, v1621) in COND:
+L455       with COND:
+L461         with v22.m535(IllegalArgumentException, fstring(s181[letters,space,quote], v1621)):

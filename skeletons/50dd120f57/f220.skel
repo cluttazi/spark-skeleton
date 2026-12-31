@@ -1,0 +1,4 @@
+language PY
+L7 def u224():
+L8   import SparkSession, SQLContext
+L10   return SparkSession.builder.master(s1251[letters]).appName("n1179").config("spark.jars.packages", ((s1249[digits,letters] + v2892) + s1250[digits,letters])).config("spark.jars.repositories", s1248[letters]).config("spark.executor.heartbeatInterval", s1247[digits,letters]).config("spark.sql.shuffle.partitions", INT).config("spark.sql.crossJoin.enabled", "true").getOrCreate()

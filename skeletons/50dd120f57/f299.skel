@@ -1,0 +1,26 @@
+language scala
+L10 import org.apache.spark.OTHER.OTHER
+L11 import org.apache.spark.ml.OTHER
+L12 import org.apache.spark.ml.OTHER.OTHER
+L13 import org.apache.spark.ml.linalg.OTHER.OTHER
+L14 import org.apache.spark.ml.linalg.Vector
+L15 import org.apache.spark.ml.param.OTHER.OTHER
+L16 import org.apache.spark.ml.util.Identifiable
+L17 import org.apache.spark.sql.functions.{col,explode}
+L18 import org.apache.spark.sql.types.star
+L19 import org.apache.spark.sql.{DataFrame,Row}
+L47 private def v3786 ( v3788 : v3789 , v3790 : v3791 , v3810 : Option [ Int ] , v3811 : Double ) : Seq [ ( v3792 , Vector , Double ) ] =
+L53 val ( v3793 , v3738 , v3812 ) = v3795 . m1329
+L64 v203 . m83 ( { ( v1831 : Row , v3797 : Row ) => val v3788 = v3798 . m1332 ( v1831 ) val v3790 = v3791 . m1333 ( v3797 ) v3786 ( v3788 , v3790 , v3813 , v3814 ) } , v3799 ( v2403~2 . m1302 ) )
+L76 v203 . m83 ( { ( v1464 : Array [ v583 ] , v3797 : Row ) => val v3800 = v3798 . m1334 ( v1464 ) val v3790 = v3791 . m1333 ( v3797 ) v3800 . map { v3788 => v3786 ( v3788 , v3790 , v3813 , v3814 ) } . m74 ( Seq . empty ) } , v3799 ( v2403~2 . m1302 ) )
+L90 override protected def v3801 ( v55 : DataFrame , v3101 : String , v3815 : String , v3277 : String , v3753 : String ) : DataFrame =
+L95 val v3804 = v55 . schema ( v639 ) . m78 match
+L96 case BinaryType =>
+L102 val v3805 = v138 . m58 ( "n1300" , v55 )
+L104 v55 . withColumn ( v3805 , explode ( v3804 ( col ( v639 ) , col ( v3785 ) ) ) ) . select ( col ( v3101 ) , col ( v3805 ) . getField ( v3808 ) . alias ( v639 ) , col ( v3805 ) . getField ( v3816 ) . alias ( v3815 ) , col ( v3805 ) . getField ( v3817 ) . alias ( v3277 ) , col ( v3753 ) )
+L114 override protected def v739 ( v47 : StructType ) : Unit =
+L115 super . m809 ( v47 )
+L117 v231 ( v3809 . m1335 ( v47 ( v639 ) . m78 ) || v47 ( v639 ) . m78 == BinaryType , s1342[letters,space,edge] + s1343[letters,space] )
+L124 override def v159 ( v47 : StructType ) : StructType =
+L125 this . m809 ( v47 )
+L126 v47 . add ( v3785 , v3791 . m132~2 ) . add ( v146 , v1049 )

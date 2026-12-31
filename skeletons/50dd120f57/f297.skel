@@ -1,0 +1,5 @@
+language scala
+L7 import org.apache.spark.ml.param.OTHER.OTHER
+L8 import org.apache.spark.sql.DataFrame
+L20 protected override def v3781 ( v55 : DataFrame ) : DataFrame =
+L22 new v3782 ( ) . m1327 ( v3783 ) . m1328 ( v3784 ) . setInputCol ( v639 ) . setOutputCol ( v3785 ) . transform ( v55 )

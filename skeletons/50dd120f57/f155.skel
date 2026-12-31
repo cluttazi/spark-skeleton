@@ -1,0 +1,52 @@
+language scala
+L11 import org.apache.spark.sql.Row
+L12 import org.apache.spark.sql.functions.{from_json,lit}
+L13 import org.apache.spark.sql.types.{ArrayType,DataType,DoubleType,StringType,StructField,StructType}
+L23 private def v2197 ( v47 : DataType ) : DataType = spark . range ( 0 ) . select ( from_json ( lit ( "null" ) , v47 , Map . empty [ String , String ] ) . as ( "n24" ) ) . schema ( sql`n24` ) . m78
+L28 def v2198 ( v1 : Row ) : Option [ v79 ] = v78 ( v1 )
+L29 def v2199 ( v1 : Row ) : String = v73 ( v1 )
+L33 def v2198 ( v1 : Row ) : Option [ v79 ] = v78 ( v1 )
+L34 def v2199 ( v1 : Row ) : String = v73 ( v1 )
+L38 def v2199 ( v1 : Row ) : String = v73 ( v1 )
+L42 def v2199 ( v1 : Row ) : String = v73 ( v1 )
+L81 val v2200 = v2201 ( v2202 . m877 ( Row . empty ) . m40 ) . m156 . m743
+L82 assert ( v2200 . m72 ( "n705" ) . m469 [ String ] == v2203 )
+L85 val v2204 = v2205 . m878 ( v2206 . m877 ( Row . empty ) . m40 )
+L86 assert ( v2204 . m829 ( v2207 ) )
+L99 val v44 = v2208 . m879 ( Row . empty )
+L100 val v115~2 = new v115 ( v44 )
+L101 val v608 = v817 ( v44 )
+L102 assert ( v115~2 . m323 . m880 ( s789[letters] ) )
+L103 assert ( v608 ( s77[letters] ) == s790[digits] )
+L104 assert ( v608 ( "n507" ) == s781[digits] )
+L105 assert ( v608 ( "n806" ) == "n807" )
+L106 assert ( v608 ( "n703" ) == s791[letters,space] )
+L108 val v600 = v2201 ( v2208 . m877 ( Row . empty ) . m40 ) . m156 . m743
+L109 assert ( v600 . m72 ( "n808" ) . m469 [ String ] == v1553 )
+L117 val v2209 = v2210 . m879 ( Row . empty )
+L118 assert ( new v115 ( v2209 ) . m323 . m880 ( s792[digits,letters] ) )
+L119 assert ( v817 ( v2209 ) ( "n809" ) == "true" )
+L124 assert ( new v115 ( v2211 . m879 ( Row . empty ) ) . m323 . m880 ( s793[digits,letters] ) )
+L129 spark
+L130 val v298 = StructType ( Seq ( StructField ( "n106" , StringType , nullable = true ) ) )
+L132 val v2212 = new v2208~2 ( s794[letters] ) . m873 ( "n810" ) . m881 ( s320[letters] ) . m882 ( s795[letters] ) . setOutputCol ( "n811" ) . m66 ( "n812" ) . transformSchema ( v298 )
+L139 assert ( v2212 ( "n811" ) . m78 == v2197 ( v809 . m132 ) )
+L140 assert ( v2212 ( "n812" ) . m78 == v243 . m94 )
+L142 val v2213 = new v2214 ( s796[letters] ) . m873 ( "n810" ) . m882 ( s795[letters] ) . setOutputCol ( "n813" ) . m66 ( "n814" ) . transformSchema ( v298 )
+L148 assert ( v2213 ( "n813" ) . m78 == v2197 ( v773 . m132 ) )
+L149 assert ( v2213 ( "n814" ) . m78 == v243 . m94 )
+L198 assert ( v2215 . m340 == ArrayType ( StringType ) )
+L215 val v2216 = v2217 . m340 . m79 [ StructType ]
+L216 assert ( v2216 . fieldNames . m59 == Set ( "n642" , "n64" ) )
+L217 val v2218 = v2217 . m343 ( v2216 ) . m79 [ Row ]
+L218 val v2219 = v2218 . m71 . m59
+L219 assert ( v2219 . contains ( Some ( FLOAT ) ) )
+L220 assert ( v2219 . contains ( Some ( "n815" ) ) )
+L221 assert ( v2220 . m343 ( StringType ) == s797[digits] )
+L222 assert ( v2220 . m343 ( DoubleType ) == FLOAT )
+L226 val v1815~2 = StructType ( Seq ( StructField ( "n467" , StringType , nullable = true ) , StructField ( "n816" , DoubleType , nullable = true ) ) )
+L230 val v65~2 = StructType ( Seq ( StructField ( "n467" , DoubleType , nullable = true ) , StructField ( "n817" , StringType , nullable = true ) ) )
+L235 val v2221 = v767 . m341 ( v1815~2 , v65~2 ) . m79 [ StructType ]
+L236 assert ( v2221 . fieldNames . m59 == Set ( "n467" , "n816" , "n817" ) )
+L237 assert ( v2221 ( "n467" ) . m78 == StringType )
+L238 assert ( v767 . m341 ( ArrayType ( StringType ) , ArrayType ( DoubleType ) ) == ArrayType ( StringType ) )

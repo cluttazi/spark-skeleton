@@ -1,0 +1,14 @@
+language scala
+L9 import org.apache.spark.OTHER.OTHER
+L10 import org.apache.spark.ml.classification.{ClassificationModel,Classifier}
+L11 import org.apache.spark.ml.param.ParamMap
+L12 import org.apache.spark.ml.regression.star
+L13 import org.apache.spark.ml.{OTHER,Transformer}
+L26 case _ : Classifier [ _ , _ , _ ] => v3159 . m1195
+L28 case _ : DecisionTreeRegressor => v3159 . m1196
+L29 case _ : GBTRegressor => v3159 . m1196
+L30 case _ : RandomForestRegressor => v3159 . m1196
+L34 case _ : ClassificationModel [ _ , _ ] => v3159 . m1195
+L35 case _ : RegressionModel [ _ , _ ] => v3159 . m1196
+L75 def v3160 ( v1686 : Transformer ) : ParamMap =
+L88 def v3161 ( v1686 : Transformer ) : String = v3160 ( v1686 ) . m71 . map ( v3162 => s1284[letters,space] ) . m335 . m235 ( s1285[edge] )

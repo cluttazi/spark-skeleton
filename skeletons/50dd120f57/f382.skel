@@ -1,0 +1,18 @@
+language scala
+L10 import org.apache.spark.ml.param.{BooleanParam,ParamMap}
+L11 import org.apache.spark.ml.util.{DefaultParamsReadable,DefaultParamsWritable,Identifiable}
+L12 import org.apache.spark.ml.{OTHER,OTHER,Estimator,Model}
+L13 import org.apache.spark.sql.functions.{broadcast,col,lit,max}
+L14 import org.apache.spark.sql.types.{DoubleType,StructType}
+L15 import org.apache.spark.sql.{DataFrame,Dataset}
+L26 class v4691 ( override val v125 : String ) extends Estimator [ v4692 ] with DefaultParamsWritable with v769 with v127 with v770 with v134
+L43 def v777 ( v50 : Dataset [ _ ] ) : v4692 =
+L44 v778 ( { val v744 = v50 . toDF ( ) . select ( v639 ) . groupBy ( v639 ) . count ( ) val v4693 = v744 . agg ( max ( "n642" ) ) . collect ( ) . head . getLong ( 0 ) val v2039 = v744 . withColumn ( v146 , lit ( v4693 ) / col ( "n642" ) ) . select ( v639 , v146 ) new v4692 ( ) . setInputCol ( v639 ) . setOutputCol ( v146 ) . m1505 ( v2039 ) . m1506 ( v4694 ) . m1235 ( this ) } , v50 . columns . m69 )
+L59 override def v156 ( v157 : ParamMap ) : Estimator [ v4692 ] = v158 ( v157 )
+L61 def v159 ( v47 : StructType ) : StructType = v47 . add ( v146 , DoubleType )
+L67 class v4692 ( val v125 : String ) extends Model [ v4692 ] with v129 with v770 with v769 with v127 with v134
+L75 def v4695 : DataFrame = $ ( v2039 )
+L77 def v4696 ( v71 : DataFrame ) : this . type = v788 ( v2039 , v71 )
+L87 def v159 ( v47 : StructType ) : StructType = v47 . add ( v146 , DoubleType )
+L89 def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L90 v155 [ DataFrame ] ( { val v3331 = if ( v4694 ) { broadcast ( v4695 ) } else { v4695 } v50 . toDF ( ) . join ( v3331 , v639 ) } , v50 . columns . m69 )

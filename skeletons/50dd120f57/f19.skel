@@ -1,0 +1,82 @@
+language scala
+L6 import org.apache.spark.OTHER.OTHER
+L7 import org.apache.spark.ml.linalg.{DenseVector,OTHER,SparseVector,Vector,Vectors}
+L8 import org.apache.spark.sql.{Column,DataFrame,Row}
+L9 import org.apache.spark.sql.catalyst.expressions.{OTHER,OTHER,OTHER}
+L10 import org.apache.spark.sql.functions.{lit,struct,transform,transform_keys,transform_values,when}
+L11 import org.apache.spark.sql.types.star
+L15 private [ v160 ] val v539 = StructType ( Seq ( StructField ( "n87" , BooleanType ) , StructField ( "n88" , IntegerType ) , StructField ( "n89" , ArrayType ( IntegerType , containsNull = true ) ) , StructField ( "n90" , ArrayType ( DoubleType , containsNull = true ) ) ) )
+L20 def v429 ( v183 : DataType ) : DataType = v183 match
+L21 case v426 : StructType => StructType ( v426 . m72 . map ( v165 => v165 . copy ( v183 = v429 ( v165 . m78 ) , v429 = true ) ) )
+L22 case ArrayType ( v59~2 , _ ) => ArrayType ( v429 ( v59~2 ) , containsNull = true )
+L23 case MapType ( v430 , v71 , _ ) => MapType ( v429 ( v430 ) , v429 ( v71 ) , valueContainsNull = true )
+L27 def v540 ( v183 : DataType , v541 : Boolean = false ) : Unit = v183 match
+L28 case v426 : StructType => v426 . m72 . foreach ( v3 => v540 ( v3 . m78 , v541 ) )
+L29 case ArrayType ( v59~2 , _ ) => v540 ( v59~2 , v541 )
+L30 case MapType ( v430 , v71 , _ ) => v540 ( v430 , v541 = true )
+L31 case v59~2 : UserDefinedType [ _ ] =>
+L37 def v542 ( v442 : DataFrame ) : DataFrame = v543 ( v442 , v442 . schema , v441 = true )
+L39 def v544 ( v442 : DataFrame , v47 : StructType ) : DataFrame = v543 ( v442 , v47 , v441 = false )
+L42 def v545 ( v442 : DataFrame , v47 : StructType ) : DataFrame =
+L43 val v196 = v47 . m72 . map {
+L44 val v31 = v442 . schema ( v3 . m41 )
+L45 v231 ( DataType . m240 ( v31 . m78 , v3 . m78 ) , s62[letters,space] )
+L49 val v546 = if ( v31 . m78 == v3 . m78 ) v180 else v180 . cast ( v3 . m78 )
+L50 val v547 = if ( v3 . m147 && ! v31 . m147 )
+L51 new Column ( v548 ( v546 . m227 ) )
+L52 else v546
+L53 v547 . as ( v3 . m41 , v3 . m200 )
+L55 val v12 = v442 . select ( v196 : _ * )
+L56 v231 ( v12 . schema == v47 , s63[letters,space] )
+L57 v12
+L60 private def v549 ( v183 : DataType ) : Boolean = v183 match
+L61 case v426 : StructType => v426 . m72 . exists ( v3 => v549 ( v3 . m78 ) )
+L62 case ArrayType ( v59~2 , _ ) => v549 ( v59~2 )
+L63 case MapType ( v430 , v71 , _ ) => v550 ( v430 ) || v549 ( v71 )
+L67 private def v543 ( v442 : DataFrame , v47 : StructType , v441 : Boolean ) : DataFrame =
+L68 val v546 = v47 . m72 . filter ( v3 => v549 ( v3 . m78 ) ) . map ( _ . m41 ) . m59
+L69 if ( v546 . isEmpty ) v442 else v442 . select ( v47 . m72 . map { v3 => val v180 = v161 . m81 ( v3 . m41 ) if ( v546 ( v3 . m41 ) ) { v551 ( v180 , v3 . m78 , v3 . m147 , v441 ) . as ( v3 . m41 , v3 . m200 ) } else v180 } : _ * )
+L77 private [ v160 ] def v550 ( v183 : DataType ) : Boolean = v183 match
+L79 case v426 : StructType => v426 . m72 . exists ( v3 => v550 ( v3 . m78 ) )
+L80 case ArrayType ( v59~2 , _ ) => v550 ( v59~2 )
+L81 case MapType ( v430 , v71 , _ ) => v550 ( v430 ) || v550 ( v71 )
+L85 private def v552 ( v180 : Column , v429 : Boolean , v441 : Boolean ) : Column =
+L87 v203 . m83 ( ( v25 : Vector ) => Option ( v25 ) . map ( v553 ) . m75 , v539 )
+L89 v203 . m83 ( ( v25 : Row ) => Option ( v25 ) . map ( v554 ) . m75 , v555 . m241 )
+L91 ( if ( v429 ) v556 else v556 . m242 ( ) ) ( v180 )
+L94 private def v557 ( v180 : Column , v183 : MapType , v441 : Boolean ) : Column =
+L97 transform_values ( v180 , ( _ , v25 ) => v551 ( v25 , v183 . m243 , v183 . m244 , v441 ) )
+L99 else v180
+L101 transform_keys ( v172 , ( v6 , _ ) => v551 ( v6 , v183 . m245 , v429 = false , v441 = v441 ) )
+L105 private def v558 ( v180 : Column , v47 : StructType , v429 : Boolean , v441 : Boolean ) : Column =
+L106 val v371 = v47 . m72 . m77 . map {
+L107 val v559 = v560 ( v180 . m227 , v173 , Some ( v3 . m41 ) )
+L109 val v219 = new Column ( if ( v3 . m147 ) v559 else v561 ( v559 ) )
+L110 v551 ( v219 , v3 . m78 , v3 . m147 , v441 ) . as ( v3 . m41 , v3 . m200 )
+L112 val v546 = struct ( v371 : _ * )
+L113 if ( v429 ) when ( v180 . isNotNull , v546 ) else v546
+L116 private [ v160 ] def v551 ( v180 : Column , v183 : DataType , v429 : Boolean , v441 : Boolean ) : Column =
+L117 if ( ! v550 ( v183 ) ) v180 else v183 match
+L118 case v59~2 if v59~2 == v555 . m241 => v552 ( v180 , v429 , v441 )
+L119 case v426 : StructType => v558 ( v180 , v426 , v429 , v441 )
+L120 case ArrayType ( v59~2 , v562 ) =>
+L121 transform ( v180 , v25 => v551 ( v25 , v59~2 , v562 , v441 ) )
+L122 case v279 : MapType => v557 ( v180 , v279 , v441 )
+L123 case _ => v180
+L127 private def v553 ( v563 : Vector ) : Row = v563 match
+L128 case v564 : SparseVector => Row ( true , v564 . m239 , v564 . m246 . m71 , v564 . values . m71 )
+L129 case v565 : DenseVector => Row ( false , v565 . m239 , Seq . empty [ Int ] , v565 . values . m71 )
+L132 private def v554 ( v1 : Row ) : Vector =
+L133 v231 ( v1 . m71 . forall ( v25 => Option ( v25 ) . m47 ) , s64[letters,space] )
+L134 val v566 = v1 . getInt ( 1 )
+L135 val v567 = v1 . getSeq [ Any ] ( INT )
+L136 val v568 = v1 . getSeq [ Any ] ( INT )
+L137 v231 ( ( v567 ++ v568 ) . forall ( v25 => Option ( v25 ) . m47 ) , s65[letters,space] )
+L139 val v169 = v567 . map ( _ . m79 [ Int ] ) . m238
+L140 val v172 = v568 . map ( _ . m79 [ Double ] ) . m238
+L141 v231 ( v566 >= 0 , s66[letters,space] )
+L142 if ( v1 . getBoolean ( 0 ) )
+L143 v231 ( v169 . m69 == v172 . m69 && v169 . forall ( v569 => v569 >= 0 && v569 < v566 ) && v169 . m247 ( INT ) . forall ( v570 => v570 . m69 < INT || v570 . head < v570 . last ) , s67[letters,space] )
+L146 Vectors . sparse ( v566 , v169 , v172 )
+L148 v231 ( v169 . isEmpty && v172 . m69 == v566 , s68[letters,space] )
+L149 Vectors . dense ( v172 )

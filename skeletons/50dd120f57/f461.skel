@@ -1,0 +1,35 @@
+language scala
+L8 import org.apache.spark.ml.regression.LinearRegression
+L9 import org.apache.spark.ml.classification.LogisticRegression
+L10 import org.apache.spark.ml.util.MLReadable
+L11 import org.apache.spark.sql.Row
+L12 import org.apache.spark.sql.types.{BooleanType,DoubleType,IntegerType,StringType,StructField,StructType}
+L18 val v47 = StructType ( Array ( StructField ( "n1521" , BooleanType , nullable = false ) , StructField ( "n1522" , IntegerType , nullable = false ) , StructField ( "n1523" , IntegerType , nullable = false ) , StructField ( "n702" , DoubleType , nullable = false ) , StructField ( "n323" , StringType , nullable = true ) ) )
+L26 private lazy val v5534 = spark . createDataFrame ( Seq ( Row ( false , 1 , INT , FLOAT , v5539 ) , Row ( true , 0 , INT , FLOAT , v5540 ) , Row ( false , 1 , INT , FLOAT , v5541 ) , Row ( true , 0 , INT , FLOAT , v5540 ) , Row ( false , 1 , INT , FLOAT , v5541 ) , Row ( true , 0 , INT , FLOAT , v5540 ) , Row ( false , 1 , INT , FLOAT , v5539 ) , Row ( true , 0 , INT , FLOAT , v5541 ) , Row ( false , 1 , INT , FLOAT , v5539 ) , Row ( false , 1 , INT , FLOAT , v5540 ) , Row ( true , 0 , INT , FLOAT , v5541 ) , Row ( false , 1 , INT , FLOAT , v5540 ) , Row ( true , 1 , INT , FLOAT , v5541 ) , Row ( false , 1 , INT , FLOAT , v5540 ) , Row ( true , 1 , INT , FLOAT , v5541 ) , Row ( false , 1 , INT , FLOAT , v5541 ) , Row ( false , 1 , INT , FLOAT , v5541 ) , Row ( true , 1 , INT , FLOAT , v5539 ) , Row ( true , 1 , INT , FLOAT , v5540 ) , Row ( true , 0 , INT , FLOAT , v5541 ) , Row ( false , 1 , INT , FLOAT , v5540 ) , Row ( false , 0 , INT , FLOAT , v5541 ) , Row ( true , 0 , INT , FLOAT , v5540 ) , Row ( false , 1 , INT , FLOAT , v5541 ) , Row ( false , 1 , INT , FLOAT , v5541 ) , Row ( true , 1 , INT , FLOAT , v5540 ) , Row ( false , 0 , INT , FLOAT , v5539 ) , Row ( true , 1 , INT , FLOAT , v5540 ) , Row ( false , 0 , INT , FLOAT , v5541 ) , Row ( true , 1 , INT , FLOAT , v5540 ) , Row ( false , 1 , INT , FLOAT , v5541 ) , Row ( true , 0 , INT , FLOAT , v5540 ) , Row ( false , 1 , INT , FLOAT , v5539 ) , Row ( true , 1 , INT , FLOAT , v5540 ) , Row ( false , 0 , INT , FLOAT , v5539 ) ) . m704 , v47 )
+L65 val v5542 = new v3320 ( ) . m1258 ( new LogisticRegression ( ) ) . m1677 ( "n1521" ) . m1259 ( new LinearRegression ( ) ) . m1257 ( "n1523" )
+L71 val v5543 = v5542 . fit ( v5534 )
+L72 v5543 . m1687
+L73 assert ( v5543 . m1688 . m69 == INT )
+L77 val v5542 = new v3320 ( ) . m1258 ( new LogisticRegression ( ) ) . m1677 ( "n1522" ) . m1259 ( new LinearRegression ( ) ) . m1257 ( "n1523" )
+L83 val v5543 = v5542 . fit ( v5534 )
+L84 v5543 . m1687
+L85 assert ( v5543 . m1688 . m69 == INT )
+L90 val v5542 = new v3320 ( ) . m1258 ( new LogisticRegression ( ) ) . m1677 ( "n1523" ) . m1259 ( new LinearRegression ( ) ) . m1257 ( "n702" )
+L96 val v5543 = v5542 . fit ( v5534 )
+L97 v5543 . m1687
+L98 assert ( v5543 . m1688 . m69 == INT )
+L103 val v5542 = new v3320 ( ) . m1258 ( new LogisticRegression ( ) ) . m1677 ( "n1521" ) . m1259 ( new LinearRegression ( ) ) . m1257 ( "n1523" ) . setWeightCol ( "n702" )
+L110 val v5543 = v5542 . fit ( v5534 )
+L111 v5543 . m1687
+L115 val v5542 = new v3320 ( ) . m1258 ( new LogisticRegression ( ) ) . m1677 ( "n1521" ) . m1259 ( new LinearRegression ( ) ) . m1257 ( "n1523" ) . setMaxIter ( INT )
+L122 val v5543 = v5542 . fit ( v5534 )
+L123 assert ( v5543 . m1688 . m69 == INT )
+L124 val ( v5544 , v5545 ) = ( v5543 . m1688 ( 0 ) , v5543 . m1688 ( 1 ) )
+L130 val v5542 = new v3320 ( ) . m1258 ( new LinearRegression ( ) ) . m1677 ( "n1521" ) . m1259 ( new LinearRegression ( ) ) . m1257 ( "n1523" ) . setMaxIter ( INT )
+L137 v5542 . fit ( v5534 )
+L143 val v5542 = new v3320 ( ) . m1258 ( new LogisticRegression ( ) ) . m1677 ( "n1521" ) . m1259 ( new LogisticRegression ( ) ) . m1257 ( "n1523" ) . setMaxIter ( INT )
+L150 val v3345 = v5542 . fit ( v5534 )
+L151 v3345 . m1687
+L155 override def v2069 ( ) : Seq [ v2070 [ v3320 ] ] = Seq ( new v2070 ( new v3320 ( ) . m1258 ( new LogisticRegression ( ) ) . m1677 ( "n1521" ) . m1259 ( new LinearRegression ( ) ) . m1257 ( "n1523" ) , v5534 ) , new v2070 ( new v3320 ( ) . m1258 ( new LinearRegression ( ) ) . m1255 ( Array ( "n1523" , "n702" ) ) . m1259 ( new LinearRegression ( ) ) . m1257 ( "n1522" ) , v5534 ) )
+L169 override def v1649 : MLReadable [ _ ] = v3320
+L171 override def v2229 : MLReadable [ _ ] = v3321

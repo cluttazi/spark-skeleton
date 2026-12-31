@@ -1,0 +1,44 @@
+language scala
+L10 import org.apache.spark.ml.linalg.{Vector,Vectors}
+L11 import org.apache.spark.ml.{Estimator,Model}
+L12 import org.apache.spark.sql.DataFrame
+L20 private type v7904 = Model [ _ ] with v7582 with v7583
+L31 private def v442 ( v3892 : ( Array [ Double ] , Int ) => Vector ) : DataFrame =
+L35 . toDF ( "n106" , "n64" , "n1484" , "n703" ) . coalesce ( 1 )
+L38 private lazy val v3220 = v442 ( ( v48 , _ ) => Vectors . dense ( v48 ) )
+L39 private lazy val v8056 = v442 ( ( v48 , v569 ) => Vectors . dense ( v8057 ( v48 , v569 ) ) )
+L40 private lazy val v8058 = v442 ( ( v48 , v569 ) => Vectors . dense ( v8057 ( v48 , v569 ) ) . m1374 )
+L43 val v3146 : Estimator [ _ < : v7904 ] with v7480 = v19 match
+L48 v3146 . m2338 ( v7896 ( ) ) . m2327 ( 1 ) . m2107 ( 1 ) . m2106 ( INT ) . m2109 ( INT ) . m2336 ( 1 ) . m2345 ( 1 ) . setSeed ( INT ) . m2346 ( - 1 ) . m2330 ( "n2212" ) . m2331 ( "n2123" ) . fit ( v3220 )
+L63 private def v163 ( v1686 : v7904 , v1464 : DataFrame ) : Map [ String , Seq [ Any ] ] =
+L64 val v3210 = v1686 . transform ( v1464 )
+L65 val v196 = v3210 . columns . diff ( v1464 . columns ) . m71
+L66 val v172 = v3210 . orderBy ( "n106" ) . select ( v196 . map ( v3210 . m421 ) : _ * ) . collect ( )
+L67 v196 . m77 . map {
+L67 case ( v180 , v173 ) => v180 -> v172 . map ( _ . get ( v173 ) ) . m71
+L78 val v564 = Vectors . dense ( v5416 ) . m1374
+L80 Seq ( "n698" -> v8056 , "n87" -> v8058 ) . map {
+L81 s2234[letters,space] -> ( ( ) => v1686 . transform ( v1464 ) . select ( v180 ) . collect ( ) )
+L83 ++ Seq ( s2235[letters] -> ( ( ) => v1686 . m2204 ( Vectors . dense ( v5416 ) ) ) , s2236[letters] -> ( ( ) => v1686 . m2204 ( v564 ) ) , "n2230" -> ( ( ) => v1686 . m2347 ( v5416 ) ) , "n2231" -> ( ( ) => v1686 . m2396 ( v564 . m239 , v564 . m246 , v564 . values ) ) )
+L94 val v196 = v163 ( v1686 , v3220 ) . m149 . m71 . m335
+L95 assert ( Seq ( "n2212" , "n1359" , "n2123" ) . forall ( v196 . m425 ) )
+L96 val v1033 = v8059 ( v1686 , v196 )
+L100 v1033 . foreach {
+L103 val v8060 = v1033 . flatMap {
+L104 assert ( v8060 . isEmpty , s2237[letters,space] ; s134[] )
+L107 val v15 = v163 ( v1686 , v3220 )
+L108 assert ( v15 ( "n1359" ) . distinct . m69 > 1 )
+L109 assert ( v15 ( "n2212" ) . forall ( _ . m79 [ Vector ] . m239 == v1686 . m2409 ( ) ) )
+L110 assert ( v15 ( "n2123" ) . forall ( _ . m79 [ Vector ] . m239 == INT ) )
+L111 Seq ( "n698" -> v8056 , "n87" -> v8058 ) . foreach {
+L113 val v8061 = v15 . map {
+L116 assert ( v8061 . values . forall ( _ == 0 ) , s2238[letters,space] )
+L120 val v564 = Vectors . dense ( v8057 ( v48 , v569 ) ) . m1374
+L122 assert ( v1686 . m2204 ( Vectors . dense ( v8057 ( v48 , v569 ) ) ) . m829 ( v8062 ) )
+L123 assert ( v1686 . m2204 ( v564 ) . m829 ( v8062 ) )
+L124 assert ( v1686 . m2396 ( v564 . m239 , v564 . m246 , v564 . values ) . m829 ( v8062 ) )
+L133 val v1686 = v777 ( "n2171" ) . m79 [ v7618 ] . m2408 ( true )
+L136 v1686 . write . overwrite ( ) . save ( v39 )
+L141 v328 ( ( ) => v1643 . transform ( v8058 ) . select ( v180 ) . collect ( ) ) . map ( v1853 => s1284[letters,space] )
+L144 assert ( v163 ( v1643 , v8058 ) == v163 ( v1686 , v3220 ) )
+L149 v1686 . m569 . m2305 ( )

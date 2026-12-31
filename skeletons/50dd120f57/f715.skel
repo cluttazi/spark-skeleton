@@ -1,0 +1,56 @@
+language scala
+L10 import org.apache.spark.internal.OTHER
+L11 import org.apache.spark.ml.linalg.OTHER.OTHER
+L12 import org.apache.spark.ml.linalg.{DenseVector,SparseVector}
+L13 import org.apache.spark.sql.Row
+L14 import org.apache.spark.sql.types.StructType
+L22 def v7715 [ v59 : v3725 ] ( v7716 : v7716~2 [ v59 ] , v7717 : v7718 [ v59 ] , v7719 : Long ) : Unit =
+L29 val v7720 = v7716 . m2273
+L30 val v7721 = v7716 . m2274 - 1
+L31 for ( v7722 <- 0 v859 v7721 )
+L32 for ( v7723 <- 0 v859 v7720 )
+L33 v7717 . m2241 ( v7719 + v7722 * v7720 + v7723 , v7716 . getItem ( v7722 , v7723 , v7724 ) )
+L38 val v7725 = v7716 . m2275
+L39 for ( v7726 <- 0 v859 v7725 )
+L40 v7717 . m2241 ( v7719 + v7721 * v7720 + v7726 , v7716 . getItem ( v7721 , v7726 , v7724 ) )
+L46 def v7727 ( v7716 : v7728 , v7717 : v7729 , v7645 : Long ) : Unit =
+L49 val v7720 = v7716 . m2273
+L50 val v7730 = v7716 . m2274 - 1
+L51 for ( v7722 <- 0 v859 v7730 )
+L52 for ( v173 <- 0 v859 v7720 )
+L53 v7717 . m2241 ( v7645 + v7722 * v7720 + v173 , v7716 . getItem ( v7722 , v173 , - 1 ) . m300 )
+L57 for ( v173 <- 0 v859 v7716 . m2275 )
+L58 v7717 . m2241 ( v7645 + v7730 * v7720 + v173 , v7716 . getItem ( v7730 , v173 , - 1 ) . m300 )
+L63 def v7731 [ v59 : v3725 ] ( v7716 : v7716~2 [ v59 ] , v5024 : Int , v7717 : v7718 [ v59 ] , v7732 : Long , v7645 : Long ) : Unit =
+L76 val v25 = v7716 . getItem ( v7722 , v7723 , v7724 )
+L77 v7717 . m2241 ( v7733 , v25 )
+L92 val v7734 = v7716 . m2273
+L93 val v7735 = v7716 . m2274 . m212
+L95 val v7736 = v7716 . m2275
+L99 else v7737 ( v7738 , v7734 , 0 , 0 )
+L101 val v7739 = v7737 ( v7735 , v7736 , v7738 , v7740 )
+L104 if ( ( v7739 % v5024 ) != 0 )
+L135 private [ v7499 ] abstract class v7477 ( v7741 : v7472 [ Row ] , v7608 : v7608~2 , v47 : StructType , v7720 : Int )
+L148 val v5024 : Int = v7741 . m2276 . getAs [ Any ] ( v7608 . m2207 ) match
+L149 case v565 : DenseVector => v565 . m1374 . m239
+L150 case v564 : SparseVector => v564 . m239
+L155 v3121 . add ( v1 . getDouble ( v47 . fieldIndex ( v7608 . m2235 ) ) . m1474 )
+L157 v2039 . m40 . add ( v1 . getDouble ( v47 . fieldIndex ( v1084 ) ) . m1474 )
+L163 protected def v7742 ( v1 : Row ) : Unit =
+L165 if ( v47 ( v1084 ) . m78 == v1049 )
+L166 v1 . getAs [ DenseVector ] ( v1084 ) . values . foreach ( v7743 . m40 . m424 )
+L169 v7743 . m40 . add ( v1 . getAs [ Double ] ( v1084 ) )
+L174 protected def v7744 ( v1 : Row ) : Unit =
+L176 v3204 . append ( v1 . getAs [ Any ] ( v1084 ) )
+L180 protected def v7745 ( v1 : Row ) : Unit
+L193 private [ v7499 ] final class v7746 ( v7741 : v7472 [ Row ] , v7608 : v7608~2 , v47 : StructType , v7720 : Int , v7747 : Boolean ) extends v7477 ( v7741 , v7608 , v47 , v7720 )
+L208 override protected def v7745 ( v1 : Row ) : Unit =
+L209 val v7710 = v1 . getAs [ Any ] ( v7608 . m2207 ) match
+L210 case v565 : DenseVector => v565 . m1374
+L211 case v564 : SparseVector => v564
+L213 v7710 . values . foreach ( v172 . m424 )
+L214 v7710 . m246 . foreach ( v7748 . m424 )
+L216 v7749 . add ( v7710 . m2277 )
+L232 private [ v7499 ] final class v7750 ( v7741 : v7472 [ Row ] , v7608 : v7608~2 , v47 : StructType , v7720 : Int ) extends v7477 ( v7741 , v7608 , v47 , v7720 )
+L240 override protected def v7745 ( v1 : Row ) : Unit =
+L241 v7751 ( v1 , v7608 ) . foreach ( v2053 . m424 )

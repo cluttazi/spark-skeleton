@@ -1,0 +1,16 @@
+language PY
+L1 v1464 = spark.read.parquet(s1887[letters])
+L4 v1464 = v1464.select(["n1901", s1888[letters], s1889[letters], "n1902"])
+L5 (v3361, v2109) = v1464.randomSplit([FLOAT, FLOAT], seed=INT)
+L6 v3361.limit(INT).toPandas()
+L7 import when, col
+L8 import Pipeline
+L12 v3361 = v3361.withColumn("n64", when(col("n1902").contains(s1946[]), FLOAT).otherwise(FLOAT)).repartition(1).cache()
+L17 print(v3361.count())
+L31 v6906 = Pipeline(stages=[v6907, v6908])
+L33 v6909 = v6906.fit(v3361)
+L35 v2109 = v2109.withColumn("n64", when(col("n1902").contains(s1946[]), FLOAT).otherwise(FLOAT))
+L36 v3208 = v6909.transform(v2109)
+L37 v3208.limit(INT).toPandas()
+L40 v3178 = v3172(k198="n1962", k176="n64", k200="n1359").transform(v3208)
+L43 v3178.toPandas()

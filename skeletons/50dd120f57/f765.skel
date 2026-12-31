@@ -1,0 +1,11 @@
+language scala
+L10 import org.apache.spark.ml.OTHER
+L11 import org.apache.spark.ml.param.{ParamMap,Params}
+L34 val v212 = spark . conf . getOption ( v6097 )
+L35 spark . conf . unset ( v6097 )
+L39 v212 . fold ( spark . conf . unset ( v6097 ) ) ( spark . conf . set ( v6097 , _ ) )
+L57 v1967 . m2119~2 . save ( v15 , spark , v39 , v3672 = true )
+L60 val v1643 = v1967 . m2119~2 . load ( spark , v39 )
+L61 assert ( v1643 . m2307 ( ) === v15 . m2307 ( ) )
+L68 v2393 . m1628 ( spark , new v8063 , v39 , v3672 = true )
+L78 v1967 . m2119~2 . load ( spark , v39 )

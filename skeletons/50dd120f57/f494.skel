@@ -1,0 +1,35 @@
+language scala
+L9 import org.apache.spark.ml.linalg.{Matrices,Vectors}
+L14 val v5750 = Vectors . dense ( FLOAT , FLOAT , FLOAT , FLOAT )
+L15 val v5751 = v5750 . m1322
+L16 val v12 = v5751 . m1323
+L17 assert ( v12 === v5750 )
+L21 val v5752 = Vectors . sparse ( INT , Array ( 0 , INT , INT ) , Array ( FLOAT , FLOAT , FLOAT ) )
+L22 val v5751 = v5752 . m1322
+L23 assert ( v5751 . m228 [ v3688 [ Double ] ] )
+L24 assert ( v5751 . m69 === INT )
+L25 assert ( v5751 ( 0 ) === FLOAT )
+L26 assert ( v5751 ( 1 ) === FLOAT )
+L27 assert ( v5751 ( INT ) === FLOAT )
+L28 assert ( v5751 ( INT ) === FLOAT )
+L29 assert ( v5751 ( INT ) === FLOAT )
+L44 val v5753 = Matrices . dense ( INT , INT , Array ( FLOAT , FLOAT , FLOAT , FLOAT , FLOAT , FLOAT ) )
+L45 val v5754 = v5753 . m1322
+L46 val v12 = v5754 . m1323
+L47 assert ( v12 === v5753 )
+L51 val v5750 = Vectors . dense ( FLOAT )
+L52 val v5751 = v5750 . m1322
+L53 assert ( v5751 . m69 === 1 )
+L54 assert ( v5751 ( 0 ) === FLOAT )
+L55 val v12 = v5751 . m1323
+L56 assert ( v12 === v5750 )
+L61 val v5750 = Vectors . dense ( v172 )
+L62 val v4592~2 = v5750 . m1322 . m1323
+L64 assert ( v4592~2 ( v569 ) === v172 ( v569 ) )
+L69 val v5753 = Matrices . dense ( INT , INT , Array . m1831 ( INT ) ( _ . m744 ) )
+L70 val v5754 = v5753 . m1322
+L71 assert ( v5754 . m190 === INT )
+L72 assert ( v5754 . m1311 === INT )
+L73 val v12 = v5754 . m1323
+L74 assert ( v12 . m1477 === INT )
+L75 assert ( v12 . m1478 === INT )

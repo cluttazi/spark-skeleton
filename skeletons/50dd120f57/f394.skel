@@ -1,0 +1,15 @@
+language scala
+L9 import org.apache.spark.RangePartitioner
+L10 import org.apache.spark.ml.Transformer
+L11 import org.apache.spark.ml.param.star
+L12 import org.apache.spark.ml.param.OTHER.OTHER
+L13 import org.apache.spark.ml.util.star
+L14 import org.apache.spark.sql.types.star
+L15 import org.apache.spark.sql.{DataFrame,Dataset}
+L31 class v4864 ( val v125 : String ) extends Transformer with v770 with DefaultParamsWritable with v3993 with v4865 with v134
+L50 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L51 v155 [ DataFrame ] ( { val v4866 = v50 . select ( v3994 ) . groupBy ( v3994 ) . count ( ) . collect ( ) val v4867 = v4866 . map ( v1 => ( v1 . getInt ( 0 ) , v1 . getLong ( 1 ) ) ) val v4868 = v4461 match { case v4869 . m1534 => v4870 ( v4867 , v50 ) case v4869 . m788~2 => val v4871 = v4870 ( v4867 , v50 ) val v4872 = v4871 . map { case ( v362 , v406 ) => v406 } . m1231 / v4867 . m69 v4867 . map { case ( v362 , v406 ) => ( v362 , v406 / v4872 ) } . m44 case v4869 . m1535 => v4867 . map { case ( v362 , v406 ) => ( v362 , FLOAT ) } . m44 case _ => throw new v1856 ( s1438[letters,space] ) } val v4873 = v50 . schema . fieldIndex ( v3994 ) val v4874 = v50 . toDF ( ) . rdd . keyBy ( v1 => v1 . getInt ( v4873 ) ) . m1536 ( true , v4868 , v3238 ) . mapPartitions ( v4875 => v4875 . m77 . map { case ( ( v6 , v1 ) , v173 ) => ( v173 , v1 ) } ) val v4876 = new RangePartitioner ( v50 . rdd . m1533 , v4874 ) val v4877 = v4874 . partitionBy ( v4876 ) . mapPartitions ( v4875 => v4875 . map { case ( v6 , v1 ) => v1 } ) . persist ( ) v50 . sqlContext . createDataFrame ( v4877 , v50 . schema ) } , v50 . columns . m69 )
+L76 private def v4870 ( v4867 : Array [ ( Int , Long ) ] , v50 : Dataset [ _ ] ) : Map [ Int , Double ] =
+L77 val v4878 = v1684~2 . m1508 ( v4867 . map { case ( v362 , v406 ) => v406 } . m1508 , v50 . rdd . m1533 )
+L78 case ( v362 , v406 ) => ( v362 , v4878 . m744 / v406 )
+L81 def v159 ( v47 : StructType ) : StructType = v47

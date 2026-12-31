@@ -1,0 +1,68 @@
+language scala
+L7 import org.apache.spark.ml.linalg.OTHER
+L8 import org.apache.spark.sql.DataFrame
+L9 import org.apache.spark.sql.types.star
+L15 private val v424 = Seq ( StringType , BinaryType , BooleanType , ByteType , ShortType , IntegerType , LongType , FloatType , DoubleType , DateType , TimestampType , TimestampNTZType ) . map ( v59~2 => v59~2 . m199 -> v59~2 ) . m44
+L25 def v425 ( v183 : DataType ) : DataType = v183 match
+L26 case v426 : StructType => StructType ( v426 . m72 . map { v3 => val v427 = new MetadataBuilder ( ) . withMetadata ( v3 . m200 ) v428 . m201 ( v427 . m202 ) v3 . copy ( v183 = v425 ( v3 . m78 ) , v429 = true , v427 = v427 . build ( ) ) } )
+L31 case ArrayType ( v59~2 , _ ) => ArrayType ( v425 ( v59~2 ) , containsNull = true )
+L32 case MapType ( v430 , v71 , _ ) => MapType ( v425 ( v430 ) , v425 ( v71 ) , valueContainsNull = true )
+L36 def v429 ( v183 : DataType ) : DataType = v251 . m147 ( v183 )
+L38 def v187 ( v47 : StructType ) : Unit =
+L39 v431 ( v47 , 0 )
+L40 v432 ( v433 ( v434 ( v47 ) . m107 ) )
+L52 def v435 ( v183 : DataType ) : Unit = v183 match
+L53 case v426 : StructType =>
+L56 case ArrayType ( v59~2 , _ ) => v435 ( v59~2 )
+L57 case MapType ( v430 , v71 , _ ) => v435 ( v430 )
+L61 private def v436 ( v47 : StructType , v437 : Int ) : Unit =
+L62 v47 . m72 . foreach {
+L68 v231 ( v47 . fieldNames . map ( _ . m203 ( java . m204 . m205 . m206 ) ) . distinct . m69 == v47 . m69 , s46[letters,space] )
+L72 private def v431 ( v183 : DataType , v437 : Int ) : Unit =
+L75 case v426 : StructType =>
+L78 case ArrayType ( v59~2 , _ ) => v431 ( v59~2 , v437 + 1 )
+L79 case MapType ( v430 , v71 , _ ) => v431 ( v430 , v437 + 1 )
+L84 private def v438 ( v183 : DataType ) : Unit = v183 match
+L86 case _ : UserDefinedType [ _ ] =>
+L88 case v439 : DecimalType =>
+L90 case v59~2 if v424 . m207 . m71 . contains ( v59~2 ) =>
+L94 def v440 ( v183 : DataType ) : DataType = v183 match
+L96 case v426 : StructType => StructType ( v426 . m72 . map ( v165 => v165 . copy ( v183 = v440 ( v165 . m78 ) , v429 = true ) ) )
+L97 case ArrayType ( v59~2 , _ ) => ArrayType ( v440 ( v59~2 ) , containsNull = true )
+L98 case MapType ( v430 , v71 , _ ) => MapType ( v440 ( v430 ) , v440 ( v71 ) , valueContainsNull = true )
+L102 def v441 ( v442 : DataFrame , v47 : StructType ) : DataFrame = v443 ( v442 , v47 , v441 = true )
+L104 def v444 ( v442 : DataFrame , v47 : StructType ) : DataFrame = v443 ( v442 , v47 , v441 = false )
+L106 private def v443 ( v442 : DataFrame , v47 : StructType , v441 : Boolean ) : DataFrame =
+L107 val v32 = if ( v441 ) v440 ( v47 ) . m79 [ StructType ] else v47
+L108 val v196 = v47 . m72 . map {
+L110 val v445 = v442 . schema ( v3 . m41 )
+L111 val v446 = v32 ( v3 . m41 )
+L112 val v447 = v446 . m78
+L114 v251 . m208 ( v180 , v3 . m78 , v3 . m147 , v441 )
+L115 else if ( v445 . m78 == v447 ) v180 else v180 . cast ( v447 )
+L118 v251 . m138 ( v442 . select ( v196 : _ * ) , v32 )
+L121 def v448 ( v47 : StructType ) : String =
+L122 v187 ( v47 )
+L123 v434 ( v429 ( v47 ) ) . m107
+L126 private def v434 ( v183 : DataType ) : v449 = v183 match
+L128 case v426 : StructType => v257 ( "n43" -> v450 ( v426 . m72 . map { v165 => v257 ( "n44" -> v258 ( v165 . m41 ) , "n45" -> v434 ( v165 . m78 ) , "n46" -> v433 ( v165 . m200 . m209 ) ) } . m115 ) )
+L132 case ArrayType ( v59~2 , _ ) => v257 ( "n47" -> v434 ( v59~2 ) )
+L133 case MapType ( v430 , v71 , _ ) => v257 ( "n48" -> v434 ( v430 ) , "n49" -> v434 ( v71 ) )
+L134 case v451 : DecimalType => v257 ( "n50" -> v382 ( v451 . m210 ) , "n51" -> v382 ( v451 . m211 ) )
+L138 def v452 ( v198 : String ) : StructType =
+L139 val v47 = v432 ( v433 ( v198 ) ) match
+L140 case v25 : StructType => v25
+L143 v187 ( v47 )
+L144 v47
+L147 private def v432 ( v198 : v449 ) : DataType = v198 match
+L149 case v258 ( v19 ) => v424 . m74 ( v19 , throw new IllegalArgumentException ( s47[letters,space] ) )
+L151 case v257 ( v371 ) => v453 ( v371 )
+L155 private def v453 ( v371 : Map [ String , v449 ] ) : DataType = v371 . m71 . sortBy ( _ . m4 ) match
+L157 StructType ( v454 . map ( v455 ) )
+L158 case Seq ( ( "n47" , v25 ) ) => ArrayType ( v432 ( v25 ) , true )
+L159 case Seq ( ( "n48" , v6 ) , ( "n49" , v25 ) ) => MapType ( v432 ( v6 ) , v432 ( v25 ) , true )
+L162 try DecimalType ( v456 . m212 , v457 . m212 ) catch
+L164 _ : org . apache . spark . sql . AnalysisException | _ : org . apache . spark . SparkException =>
+L170 private def v455 ( v198 : v449 ) : StructField = v198 match
+L177 case v253 : org . apache . spark . m213 if Set ( "n52" , "n53" ) ( v253 . m214 ) =>
+L182 StructField ( v19 , v432 ( v371 ( "n45" ) ) , nullable = true , v411 )

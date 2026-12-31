@@ -1,0 +1,15 @@
+language PY
+L1 v1464 = spark.read.parquet(s1887[letters])
+L4 v1464 = v1464.select(["n1901", s1888[letters], s1889[letters], "n1902"])
+L5 (v3361, v2109) = v1464.randomSplit([FLOAT, FLOAT], seed=INT)
+L6 v3361.limit(INT).toPandas()
+L8 import LogisticRegression
+L10 v1686 = v3349(k21=LogisticRegression(), k176="n1902", k128=INT).fit(v3361)
+L15 if COND:
+L16   v1686.write().overwrite().save(s1943[letters])
+L17 else:
+L17   if COND:
+L18     v1686.write().overwrite().save(s1944[letters])
+L19   else:
+L19     if COND:
+L20       v1686.write().overwrite().save(s1945[letters])

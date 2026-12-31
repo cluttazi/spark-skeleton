@@ -1,0 +1,19 @@
+language PY
+L9 import m35
+L11 import m11
+L13 import m1044, m1187
+L14 import m1188, m1189, m1190
+L16 import m1031
+L17 import UserDefinedFunction
+L18 import m1031
+L23 @m1031 class u357(m1044, m1187, m1188):
+L39   @m11 def u3(v22, v41, v3153, v42, v3154):
+L64     if (udf != None):
+L65       v22.u356(udf)
+L66       v22.m1191 = udf
+L134   def u356(v22, v3154):
+L135     v19 = getattr(udf, "n1250", getattr(udf, "n1251", None))
+L136     v19 = (v19 if v19 else udf.m1139.m543)
+L137     v3155 = UserDefinedFunction(udf.m1192, returnType=udf.m1193, name=v19)
+L142     v22.m6 = v22.m6.m344(v3155.m1194)
+L144     v22.m1191 = udf

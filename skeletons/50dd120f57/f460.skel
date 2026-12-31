@@ -1,0 +1,15 @@
+language scala
+L8 import org.apache.spark.SparkException
+L9 import org.apache.spark.ml.util.MLReadable
+L23 private lazy val v55 = v1464 . toDF ( "n1405" , "n1406" , "n1407" )
+L30 val v11 = v3146 . fit ( v55 ) . m1777
+L32 assert ( math . abs ( v11 . m1669 - INT ) < FLOAT )
+L36 val v1686 = v3146 . fit ( v55 )
+L39 v1686 . write . save ( v39 )
+L42 assert ( v1643 . m1777 == v1686 . m1777 )
+L48 new v2891 ( ) . write . save ( v39 )
+L50 val v253 = v1803 [ SparkException ] ( v1643 . m1777 )
+L52 assert ( v253 . m127 == s1528[letters,space] )
+L55 override def v2069 ( ) : Seq [ v2070 [ v5295 ] ] = Seq ( new v2070 ( v3146 , v55 , v55 ) )
+L59 override def v1649 : MLReadable [ _ ] = v5295
+L61 override def v2229 : MLReadable [ _ ] = v2891

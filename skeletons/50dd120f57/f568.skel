@@ -1,0 +1,10 @@
+language scala
+L7 import org.apache.spark.ml.Pipeline
+L8 import org.apache.spark.ml.util.MLReadable
+L15 override def v1649 : MLReadable [ _ ] = v4545
+L17 override def v2229 : MLReadable [ _ ] = v4455
+L27 val v6139 = new Pipeline ( ) . setStages ( Array ( v4545~2 , v275 ) ) . fit ( v5174 )
+L31 val v379 = v6139 . transform ( v5174 )
+L37 assert ( v3148 . setMetricName ( "n1739" ) . evaluate ( v379 ) == FLOAT )
+L45 List ( new v2070 ( v4545~2 . fit ( v55 ) , v55 ) )
+L48 override def v1649 : MLReadable [ _ ] = v4455

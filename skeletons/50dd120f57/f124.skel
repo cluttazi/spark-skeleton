@@ -1,0 +1,62 @@
+language scala
+L6 import org.apache.spark.ml.param.ParamMap
+L7 import org.apache.spark.sql.Row
+L8 import org.apache.spark.sql.functions.lit
+L9 import org.apache.spark.sql.types.{ArrayType,BinaryType,IntegerType,MapType,StringType,StructType,TimestampType}
+L36 private def v2023 ( v1 : Row , v1627 : String ) : Unit =
+L37 assert ( v1 . getAs [ Row ] ( "n96" ) == null && v1 . getAs [ String ] ( "n287" ) == "n287" )
+L38 assert ( v1 . getAs [ String ] ( "n353" ) == s629[letters] )
+L39 assert ( v1 . getAs [ Row ] ( "n71" ) . getLong ( INT ) == INT && v1 . getAs [ String ] ( "n286" ) == v1627 )
+L43 val v184 = new StructType ( ) . add ( "n49" , StringType )
+L44 val v944 = Seq ( MapType ( IntegerType , StringType ) , MapType ( StringType , v184 ) , MapType ( StringType , ArrayType ( v184 ) ) , MapType ( StringType , MapType ( IntegerType , StringType ) ) , MapType ( StringType , TimestampType ) , MapType ( StringType , BinaryType ) , MapType ( StringType , ArrayType ( BinaryType ) ) , MapType ( StringType , MapType ( StringType , BinaryType ) ) )
+L49 v944 . foreach {
+L50 val v162 = spark . createDataFrame ( v343 . m140 [ Row ] ( ) , new StructType ( ) . add ( "n182" , StringType ) . add ( "n31" , v2024 ) )
+L54 Seq [ ( ) => Any ] ( ( ) => v27 . transformSchema ( v162 . schema ) , ( ) => v27 . transform ( v162 ) ) . foreach {
+L121 . toDF ( "n387" , "n182" , "n31" )
+L126 def v1821 ( v200 : Array [ Row ] ) : Unit =
+L127 val v2028 = v200 . sortBy ( _ . getAs [ Int ] ( "n387" ) )
+L128 assert ( v2028 . m69 == INT )
+L129 v2028 . take ( INT ) . foreach {
+L130 val v15 = v234 . m537 ( v1 . getAs [ String ] ( "n31" ) , "n72" )
+L131 val v1627 = v2029 ( v257 ( "n182" -> v257 ( "n31" -> v15 ) ) . m107 )
+L132 v2023 ( v1 , v1627 )
+L134 assert ( v2028 . last . getAs [ String ] ( "n287" ) == null )
+L135 assert ( v2028 . last . getAs [ Row ] ( "n96" ) . getString ( 0 ) . contains ( "n20" ) )
+L137 val v379 = v27 . transform ( v162 )
+L138 assert ( v379 . schema == v27 . transformSchema ( v162 . schema ) )
+L139 v1821 ( v379 . collect ( ) )
+L155 v27 . copy ( ParamMap . empty ) . write . m390 ( spark ) . save ( v410 )
+L157 val v162 = spark . range ( 1 ) . withColumn ( "n182" , lit ( "n361" ) )
+L158 val v12 = v1643 . transform ( v162 )
+L159 assert ( v12 . schema == v1643 . transformSchema ( v162 . schema ) )
+L160 val v1 = v12 . head ( )
+L162 if ( v191 == "n72" ) v2023 ( v1 , v2029 ( v2031 ) )
+L163 else assert ( v1 . getAs [ Row ] ( "n96" ) == null && v1 . getAs [ String ] ( "n287" ) == "n287" )
+L193 v27 . copy ( ParamMap . empty ) . write . m390 ( spark ) . save ( v410 )
+L194 val v1 = v188 . m710 ( v410 ) . transform ( spark . range ( 1 ) . withColumn ( "n182" , lit ( "n361" ) ) ) . head ( )
+L195 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null )
+L217 val v162 = spark . range ( 1 ) . withColumn ( "n182" , lit ( "n361" ) ) . withColumn ( "n31" , lit ( v466 . m222 ( v2030 ) . m107 ) )
+L221 v27 . copy ( ParamMap . empty ) . write . m390 ( spark ) . save ( v410 )
+L223 val v396 = v27 . transformSchema ( v162 . schema )
+L224 assert ( v1643 . transformSchema ( v162 . schema ) == v396 )
+L225 val v379 = v1643 . transform ( v162 )
+L226 assert ( v379 . schema == v396 )
+L227 val v1 = v379 . head ( )
+L228 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null )
+L240 val v1603 = Seq ( MapType ( StringType , StringType ) -> Map ( "n45" -> "n383" ) , MapType ( StringType , MapType ( StringType , ArrayType ( StringType ) ) ) -> Map ( "n162" -> Map ( "n690" -> Array ( "n691" , "n692" ) ) ) )
+L245 v1603 . m77 . foreach {
+L246 val v162 = spark . createDataFrame ( v343 . m330 ( Row ( "n361" , v25 ) ) , new StructType ( ) . add ( "n182" , StringType ) . add ( "n31" , v2024 ) )
+L250 val v1 = v27 . transform ( v162 ) . head ( )
+L251 assert ( v1 . getAs [ String ] ( "n287" ) == "n287" && v1 . getAs [ Row ] ( "n96" ) == null )
+L275 val v162 = spark . range ( 1 ) . withColumn ( "n182" , lit ( "n361" ) ) . withColumn ( "n31" , lit ( v466 . m222 ( v1676 ) . m107 ) )
+L279 v27 . copy ( ParamMap . empty ) . write . m390 ( spark ) . save ( v410 )
+L281 val v12 = v1643 . transform ( v162 )
+L282 assert ( v12 . schema == v1643 . transformSchema ( v162 . schema ) )
+L283 val v1 = v12 . head ( )
+L284 assert ( v1 . getAs [ Row ] ( "n96" ) == null && v1 . getAs [ String ] ( "n287" ) == "n287" )
+L302 val v162 = spark . range ( 1 ) . withColumn ( "n182" , lit ( "n361" ) ) . withColumn ( "n31" , lit ( v466 . m222 ( v373 ) . m107 ) )
+L305 assert ( v27 . transform ( v162 ) . head ( ) . getAs [ Row ] ( "n96" ) == null )
+L331 . toDF ( "n106" , "n182" , "n31" )
+L332 val v200 = v27 . m603 ( "n31" ) . transform ( v162 ) . collect ( ) . sortBy ( _ . getAs [ Int ] ( "n106" ) )
+L333 assert ( v200 . take ( v329 . m239 ) . forall ( _ . getAs [ Row ] ( "n96" ) . getString ( 0 ) . contains ( "n20" ) ) )
+L334 assert ( v200 . last . getAs [ Row ] ( "n96" ) == null && v200 . last . getAs [ String ] ( "n287" ) == "n287" )

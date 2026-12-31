@@ -1,0 +1,54 @@
+language scala
+L8 import org.apache.spark.internal.OTHER
+L9 import org.apache.spark.sql.star
+L10 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L11 import org.apache.spark.sql.connector.read.streaming.{OTHER=>OTHER}
+L12 import org.apache.spark.sql.execution.streaming.continuous.OTHER
+L13 import org.apache.spark.sql.sources.{DataSourceRegister,StreamSinkProvider,StreamSourceProvider}
+L14 import org.apache.spark.sql.streaming.OutputMode
+L15 import org.apache.spark.sql.types.star
+L203 class v5182 ( v19 : String , v1572 : String , v4221 : Int , v5183 : Int , v5184 : Option [ Int ] , v5185 : Boolean , sqlContext : SQLContext ) extends v31~2 with v3466~2 with v458
+L214 private [ spark ] val v1573 = v4855
+L218 private [ spark ] val v5186 = new StructType ( ) . add ( "n1399" , StringType ) . add ( "n1400" , StringType ) . add ( "n106" , StringType )
+L221 private [ spark ] val v5187 = ExpressionEncoder ( v5186 )
+L226 private [ spark ] val v5188 : DataFrame =
+L227 val v5189 = sqlContext . sparkContext . parallelize ( Seq ( v1771 ( "n13" ) ) , v5184 . m74 ( sqlContext . sparkContext . defaultParallelism ) ) . toDF ( "n494" ) . mapPartitions {
+L233 v201 ( Row ( v426 . m1639 , v426 . m1640 , v426 . m1641 ) )
+L234 ( v5187 )
+L236 val v5190 = v5189 . select ( "n106" ) . groupBy ( "n106" ) . count ( ) . collect ( ) . map ( v774 => ( v774 . getString ( 0 ) , v774 . getLong ( 1 ) . m212 ) ) . m44
+L238 val v5191 = v5189 . mapPartitions {
+L239 v1573 . m40 . m1642 ( v5190 ( v1573 . m40 . m1641 ) )
+L241 ( v5187 ) . cache ( )
+L242 v5191 . collect ( )
+L244 v5192 ( s1462[letters,space,edge] + v5191 . collect ( ) . map { v774 => s1463[letters,space,backslash] } . m351 . m235 ( s1285[edge] ) )
+L248 v5191
+L251 private [ spark ] val v5193 =
+L252 val v2393~2 = v5187 . m1305 ( )
+L253 val v5194 = v5188 . rdd . map ( v2393~2 )
+L254 sqlContext . sparkSession . m1643 ( v5194 , v47 , v5195 = true )
+L265 override def v47 : StructType = v4231 . m132~2
+L274 override def v5196 ( v5197 : Option [ v5198 ] , v5199 : v5198 ) : DataFrame = v5200
+L280 v5193 . mapPartitions {
+L285 Row . fromSeq ( Seq ( Row ( null , v513 , null ) , v276 ( v492 ) ) )
+L287 ( ExpressionEncoder ( v4231 . m132~2 ) )
+L298 v5188 . foreachPartition ( ( v165 : v201 [ Row ] ) => v1573 . m40 . m1644 ( v5201 . m1000 ) )
+L305 v5188 . foreachPartition ( ( v165 : v201 [ Row ] ) => v1573 . m40 . stop ( ) )
+L314 class v5202 extends StreamSourceProvider with DataSourceRegister with v3466~2
+L317 override def v5203 ( sqlContext : SQLContext , v47 : Option [ StructType ] , v5204 : String , v877 : Map [ String , String ] ) : ( String , StructType ) =
+L333 override def v5205 ( sqlContext : SQLContext , v2011 : String , v47 : Option [ StructType ] , v5204 : String , v877 : Map [ String , String ] ) : v31~2 =
+L344 val v31 = new v5182 ( v19 , v1572 , v4221 , v5206 , v5184 , v5185 , sqlContext )
+L346 v5207 . m1645 ( v877 ( "n54" ) ) . m1646 ( v31 )
+L354 v31
+L375 v31 . m1647 . collect ( ) . m351 . map ( _ . getString ( 0 ) ) . distinct
+L378 private [ spark ] def v5208 ( v426 : v5182 ) : Unit =
+L384 override def v5209 ( v5210 : Long , v1464 : DataFrame ) : Unit = v5200
+L387 val v5211 = v1464 . schema . fieldIndex ( v3101 )
+L388 val v5212 = v1464 . schema . fieldIndex ( v3104 )
+L390 val v5213 = v1464 . schema ( v3104 ) . m78
+L391 val v5214 = v1464 . schema ( v3101 ) . m78
+L392 assert ( v5213 == v310 . m132 , s1464[letters,space] )
+L393 assert ( v5214 == v4231 . m1409 , s1465[letters,space] )
+L396 v1464 . queryExecution . m1648 . map {
+L398 ( v5215 . getStruct ( v5211 , INT ) . getString ( 1 ) , v5216 ( v5215 . getStruct ( v5212 , INT ) ) )
+L407 class v5217 extends StreamSinkProvider with DataSourceRegister
+L409 def v5218 ( sqlContext : SQLContext , v877 : Map [ String , String ] , v5219 : Seq [ String ] , v5220 : OutputMode ) : v5221 =

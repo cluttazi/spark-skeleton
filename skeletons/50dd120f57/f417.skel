@@ -1,0 +1,58 @@
+language scala
+L15 import org.apache.spark.ml.util.MLWritable
+L16 import org.apache.spark.sql.star
+L51 def v5143 [ v59 ] ( v5144 : v5145 , v1061 : SparkSession ) : v2393 [ v59 ] =
+L52 v5143 ( v5144 , v1061 , None )
+L55 def v5143 [ v59 ] ( v5144 : v5145 , v1061 : SparkSession , v5146 : Option [ v3674~2 ] ) : v2393 [ v59 ] =
+L59 ( if ( v5144 < : < v5147 [ v4102 ] ) new v5148 ( v1061 ) else if ( v5144 < : < v5147 [ Array [ v4102 ] ] ) new v5149 ( v1061 ) else if ( v5144 < : < v5147 [ Dataset [ _ ] ] ) new v5150 ( v1061 ) else v5146 match { case Some ( v1490 ) => new v5151 ( v1061 , v1490 ) ( v5152 ( v5144 ) ) case None => new v5153 ( v1061 ) ( v5152 ( v5144 ) ) } ) . m79 [ v2393 [ v59 ] ]
+L72 def v5154 ( v27 : MLWritable , v221 : v39~2 , v3672 : Boolean ) : Unit =
+L73 val v54 = if ( v3672 ) v27 . write . overwrite ( )
+L74 else v27 . write
+L75 v54 . save ( v221 . m172 )
+L90 private def v5155 ( spark : SparkSession ) : Boolean =
+L91 spark . conf . getOption ( v5156 ) . exists ( _ . m170 ( "true" ) )
+L150 private [ v87 ] def v5157 ( spark : SparkSession ) : v265 = spark . sessionState . m123 ( )
+L158 def v5158 [ v166~2 ] ( spark : SparkSession , v808 : v166~2 , v221 : v39~2 , v3672 : Boolean )
+L160 v1462 ( v221 . m305 ( v5157 ( spark ) ) . create ( v221 , v3672 ) )
+L170 def v5159 [ v166~2 ] ( spark : SparkSession , v39 : v39~2 ) ( implicit v3673 : v4126 [ v166~2 ] ) : v166~2 =
+L172 case Some ( v1490 ) => v5159 ( spark , v39 , v1490 )
+L173 case None if v5155 ( spark ) =>
+L174 v5160 ( spark , v39 )
+L183 def v5159 [ v166~2 ] ( spark : SparkSession , v39 : v39~2 , v5146 : v3674~2 ) ( implicit v3673 : v4126 [ v166~2 ] ) : v166~2 =
+L188 v1462 ( v39 . m305 ( v5157 ( spark ) ) . m196 ( v39 ) )
+L192 case _ : v5161 if v5155 ( spark ) =>
+L193 v5160 ( spark , v39 )
+L206 def v5160 [ v166~2 ] ( spark : SparkSession , v39 : v39~2 ) ( implicit v3673 : v4126 [ v166~2 ] ) : v166~2 =
+L209 v1462 ( v39 . m305 ( v5157 ( spark ) ) . m196 ( v39 ) )
+L214 def v5162 ( spark : SparkSession , v39 : String ) : v39~2 =
+L215 v5162 ( v5157 ( spark ) , v39 )
+L227 class v5153 [ v166~2 ] ( spark : SparkSession ) ( implicit v3673 : v4126 [ v166~2 ] ) extends v2393 [ v166~2 ]
+L229 def v1059 ( v808 : v166~2 , v39 : v39~2 , v3672 : Boolean ) : Unit = v2393 . m1628 ( spark , v808 , v39 , v3672 )
+L231 def v717 ( v39 : v39~2 ) : v166~2 = v2393 . m1629 ( spark , v39 )
+L234 private [ v87 ] class v5151 [ v166~2 ] ( spark : SparkSession , v5146 : v3674~2 ) ( implicit v3673 : v4126 [ v166~2 ] ) extends v2393 [ v166~2 ]
+L238 def v1059 ( v808 : v166~2 , v39 : v39~2 , v3672 : Boolean ) : Unit = v2393 . m1628 ( spark , v808 , v39 , v3672 )
+L241 def v717 ( v39 : v39~2 ) : v166~2 = v2393 . m1629 ( spark , v39 , v5146 )
+L244 class v5150 ( spark : SparkSession ) extends v2393 [ DataFrame ]
+L245 def v1059 ( v55 : DataFrame , v221 : v39~2 , v3672 : Boolean ) : Unit =
+L250 v55 . write . mode ( v5163 ) . parquet ( v221 . m172 )
+L253 def v717 ( v39 : v39~2 ) : DataFrame =
+L254 spark . read . format ( "parquet" ) . load ( v39 . m172 )
+L258 class v5148 private ( spark : Option [ SparkSession ] ) extends v2393 [ v4102 ]
+L259 def this ( ) = this ( None )
+L262 def this ( spark : SparkSession ) = this ( Option ( spark ) )
+L264 private val v1060 = spark . fold ( new v5149 ( ) ) ( new v5149 ( _ ) )
+L266 def v1059 ( v27 : v4102 , v221 : v39~2 , v3672 : Boolean ) : Unit = v1060 . write ( Array ( v27 ) , v221 , v3672 )
+L269 def v717 ( v39 : v39~2 ) : v4102 = v1060 . read ( v39 ) ( 0 )
+L272 class v5149 private ( spark : Option [ SparkSession ] ) extends v2393 [ Array [ v4102 ] ]
+L273 def this ( ) = this ( None )
+L276 def this ( spark : SparkSession ) = this ( Option ( spark ) )
+L278 private def v210 [ v59 ] ( v211 : SparkSession => v59 ) : v59 =
+L279 val v213 = spark . m74 ( SparkSession . builder ( ) . getOrCreate ( ) )
+L280 val v212 = SparkSession . getActiveSession
+L282 SparkSession . setActiveSession ( v213 )
+L283 try v211 ( v213 )
+L284 finally v212 . fold ( SparkSession . clearActiveSession ( ) ) ( SparkSession . m764 )
+L288 val v54 = new v692~2 ( ) . setStages ( v142 ) . write . m390 ( v213 )
+L289 if ( v3672 ) v54 . overwrite ( )
+L290 v54 . save ( v221 . m172 )
+L294 v692~2 . read . m390 ( v213 ) . load ( v39 . m172 ) . m771

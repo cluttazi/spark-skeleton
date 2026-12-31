@@ -1,0 +1,5 @@
+language PY
+L30 v55 = spark.createDataFrame(comp((v173, v7127, str(v2126)) for (v173, (v7127, v2126)) in enumerate(zip(v7128, v7129))), [sql`n64`, sql`n2027`, sql`n2028`])
+L37 v6767(v55)
+L61 v7130 = spark.createDataFrame(comp((v362, v7131, str(v11)) for ((v362, v7131), v11) in zip(v7132, v7133)), [sql`n64`, sql`n2029`, sql`n2030`])
+L68 v6767(v7130)

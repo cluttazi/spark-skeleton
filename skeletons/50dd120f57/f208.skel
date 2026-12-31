@@ -1,0 +1,34 @@
+language scala
+L9 import org.apache.spark.ml.param.ParamMap
+L10 import org.apache.spark.sql.Row
+L118 private def v2768 ( v200 : Array [ Row ] , v15 : Seq [ String ] ) : Unit =
+L119 assert ( v200 . map ( _ . getAs [ String ] ( "n182" ) ) . m71 == v15 )
+L121 assert ( v1 . isNullAt ( v1 . fieldIndex ( "n96" ) ) )
+L122 assert ( v1 . getAs [ Row ] ( "n24" ) . getAs [ Row ] ( "n240" ) . getAs [ String ] ( "n339" ) == v1 . getAs [ String ] ( "n182" ) )
+L132 val v162 = Seq ( ( "n311" , "n896" , Option . empty [ String ] ) , ( "n312" , "n1114" , Some ( s353[letters] ) ) , ( "n510" , "n1115" , Some ( s1175[letters] ) ) ) . toDF ( "n182" , "n255" , "n48" ) . coalesce ( 1 )
+L137 val v200 = v2769 ( v44 ) . m855 ( "n48" ) . m443 ( INT ) . transform ( v162 ) . collect ( )
+L140 v2768 ( v200 , Seq ( "n311" , "n312" , "n510" ) )
+L146 assert ( v200 . map ( v1 => Option ( v1 . getAs [ String ] ( "n48" ) ) ) . m71 == Seq ( None , Some ( s353[letters] ) , Some ( s1175[letters] ) ) )
+L153 val v162 = Seq ( ( "n311" , "n896" , s1176[letters] ) , ( "n312" , "n1114" , s1177[letters] ) ) . toDF ( "n182" , "n255" , "n48" ) . coalesce ( 1 )
+L155 val v200 = v2769 ( v44 ) . m855 ( "n48" ) . m443 ( 1 ) . transform ( v162 ) . collect ( )
+L157 v2768 ( v200 , Seq ( "n311" , "n312" ) )
+L165 val v162 = Seq ( ( Seq ( "n311" , "n312" ) , Seq ( "n896" , "n1114" ) , s1178[letters] ) ) . toDF ( "n182" , "n255" , "n48" ) . coalesce ( 1 )
+L167 val v200 = v2769 ( v44 ) . m855 ( "n48" ) . transform ( v162 ) . collect ( )
+L169 assert ( v200 . m69 == 1 )
+L170 assert ( v200 . head . isNullAt ( v200 . head . fieldIndex ( "n96" ) ) )
+L171 val v379 = v200 . head . getAs [ scala . m119 . Seq [ Row ] ] ( "n24" )
+L172 assert ( v379 . map ( _ . getAs [ Row ] ( "n240" ) . getAs [ String ] ( "n339" ) ) == Seq ( "n311" , "n312" ) )
+L181 val v167 = v2769 ( v44 ) . m855 ( "n48" ) . m443 ( INT )
+L185 v167 . write . save ( v39 )
+L186 val v142 = Seq ( v167 . copy ( ParamMap . empty ) , v2770 . m710 ( v39 ) )
+L187 val v162 = Seq ( ( "n311" , "n896" , s1176[letters] ) , ( "n312" , "n1114" , s1177[letters] ) ) . toDF ( "n182" , "n255" , "n48" ) . coalesce ( 1 )
+L189 v142 . foreach {
+L190 v2768 ( v27 . transform ( v162 ) . collect ( ) , Seq ( "n311" , "n312" ) )
+L203 val v162 = Seq ( ( "n311" , "n896" , s1176[letters] ) , ( "n312" , "n1114" , s1177[letters] ) ) . toDF ( "n182" , "n255" , "n48" ) . coalesce ( 1 )
+L209 val v200 = v27 . transform ( v162 ) . collect ( )
+L211 assert ( v200 . m69 == INT )
+L212 v200 . foreach {
+L213 assert ( v1 . isNullAt ( v1 . fieldIndex ( "n96" ) ) )
+L214 val v697 = v1 . getAs [ Row ] ( "n24" ) . getAs [ Row ] ( "n240" )
+L215 val v2313 = v697 . getAs [ scala . m119 . Seq [ Row ] ] ( "n906" )
+L216 assert ( v2313 . head . getAs [ String ] ( "n182" ) == v1 . getAs [ String ] ( "n182" ) )

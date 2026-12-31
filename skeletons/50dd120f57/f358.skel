@@ -1,0 +1,6 @@
+language scala
+L7 import org.apache.spark.ml.Estimator
+L8 import org.apache.spark.ml.param.{ParamPair,Params}
+L13 class v4438 ( v783 : Params , v19 : String , v784 : String , v785 : Array [ Estimator [ _ ] ] => Boolean ) extends v4336 [ Array [ Estimator [ _ ] ] ] ( v783 , v19 , v784 , v785 )
+L16 def this ( v783 : Params , v19 : String , v784 : String ) = this ( v783 , v19 , v784 , ( _ : Array [ Estimator [ _ ] ] ) => true )
+L20 def v3331 ( v25 : java . m204 . List [ Estimator [ _ ] ] ) : ParamPair [ Array [ Estimator [ _ ] ] ] = v3331 ( v25 . m445 . m238 )

@@ -1,0 +1,6 @@
+language scala
+L7 import org.apache.spark.ml.param.{ParamMap,Params}
+L8 import org.apache.spark.sql.expressions.UserDefinedFunction
+L9 import org.apache.spark.sql.functions.udf
+L50 val v6109 = new v4331 ( this , "n1736" , s1710[letters,space] , ( _ : UserDefinedFunction ) => false )
+L65 val v6109 = new v4331 ( this , "n1736" , s1710[letters,space] , ( _ : UserDefinedFunction ) => true )

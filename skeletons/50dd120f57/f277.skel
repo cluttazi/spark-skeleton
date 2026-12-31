@@ -1,0 +1,3 @@
+language scala
+L12 import org.apache.spark.ml.{Estimator,Model}
+L145 private def v3562 ( v3563 : v1880 ) : Boolean = Option ( v3563 . listFiles ( ) ) . exists ( _ . exists { v1880~2 => ( v1880~2 . m322 && v1880~2 . m153 . m880 ( s1334[letters] ) ) || ( v1880~2 . m318 && v3562 ( v1880~2 ) ) } )

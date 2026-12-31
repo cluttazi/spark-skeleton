@@ -1,0 +1,16 @@
+language scala
+L10 import org.apache.spark.internal.OTHER
+L11 import org.apache.spark.ml.OTHER
+L12 import org.apache.spark.ml.param.{BooleanParam,DoubleParam,IntParam,Param,Params,StringArrayParam}
+L13 import org.apache.spark.sql.{DataFrame,Dataset}
+L122 protected def v8409 ( v50 : Dataset [ _ ] ) : DataFrame =
+L125 val v3714 = v5755 . m2211 ( v50 . sparkSession , v2009 )
+L126 val v7554 = v5755 . m2216 ( v50 . sparkSession , v3714 , v2009 )
+L127 val v7508 = min ( v7554 , v50 . rdd . m1533 )
+L130 val v8410 = v50 . toDF ( )
+L133 if ( v50 . rdd . m1533 > v7508 )
+L135 v8410 . repartition ( v7508 )
+L138 v8410 . coalesce ( v7508 )
+L141 v8410
+L165 protected def v8411 ( v55 : DataFrame ) : v8412 =
+L169 new v8413 ( v55 , v8414 )

@@ -1,0 +1,53 @@
+language PY
+L14 import numpy
+L15 import pandas
+L16 import pyspark.sql.functions
+L17 import m2019
+L18 import pandas_udf
+L19 import ArrayType, FloatType, StringType
+L23 @pandas_udf(StringType()) def u567(v172) -> pandas.Series: BODY 3 LINES
+L31 v6927 = spark.range(1).repartition(1).select(u567(pyspark.sql.functions.col("n106")).alias("n1881")).first()["n1881"]
+L37 assert v6927, s1950[letters,space]
+L38 print(fstring(s1951[letters,space], v6927))
+L89 v6928 = spark.createDataFrame(v6929, [sql`n1965`, sql`n1966`, sql`n182`]).repartition(1)
+L93 assert (v6928.count() >= v6825)
+L120 v6930 = m2019(v6931, k169=ArrayType(FloatType()), k170=INT)
+L126 v6932 = spark.createDataFrame([(-1, "n1967", v1689)], [sql`n1965`, sql`n1966`, sql`n182`])
+L129 v6933 = v6928.unionByName(v6932).repartition(1)
+L130 v6934 = v6933.withColumn("n171", v6930(pyspark.sql.functions.col("n182"))).cache()
+L132 v6935 = comp(v1["n1968"] for v1 in v6934.select(pyspark.sql.functions.size("n171").alias("n1968")).distinct().collect())
+L138 assert (v6935 == {INT}), fstring(s1952[letters,space], v6935)
+L140 @pandas_udf(FloatType()) def u568(v6937, v6939) -> pandas.Series:
+L148   v6936 = v6525.m2096(numpy.stack(v6937.to_list()), k107=v6525.m2095, k165="n1874")
+L154   v1871 = v6525.m1161.m2008.m2097(v6936, v6938, k151=1)
+L155   return pandas.Series(v1871.m2098().m2099().m2004())
+L158 v6937 = v6934.filter((pyspark.sql.functions.col("n1966") != "n1967"))
+L159 v6940 = v6934.filter((pyspark.sql.functions.col("n1966") == "n1967")).select(pyspark.sql.functions.col("n171").alias("n1969"))
+L163 v6941 = v6937.crossJoin(v6940).repartition(1).withColumn("n1970", u568(pyspark.sql.functions.col("n171"), pyspark.sql.functions.col("n1969"))).cache()
+L172 v6942 = v6941.orderBy(pyspark.sql.functions.desc("n1970"), pyspark.sql.functions.asc("n1965"))
+L174 v6943 = v6941.select("n1965", "n1966", "n182", "n1970").collect()
+L177 v6944 = comp(v1["n1970"] for v1 in v6943)
+L178 assert all(numpy.m626(v6944)), v6944
+L180 v6945 = sorted(v6943, k40=lambda v1: (-v1["n1970"], v1["n1965"]))
+L183 v6946 = v6942.select("n1965", "n1966", "n182", "n1970").limit(v6825).collect()
+L188 assert (len(v6946) == v6825)
+L189 assert (comp(v1["n1966"] for v1 in v6946) == comp(v1["n1966"] for v1 in v6945[slice(None, v6825, None)]))
+L193 v6947 = comp(v1["n1966"] for v1 in sorted(v6943, k40=lambda v1: v1["n1965"])[slice(None, v6825, None)])
+L197 assert (v6948 not in v6947), v6947
+L198 assert (v6946[0]["n1966"] == v6948), v6946
+L199 assert (v6946[0]["n1970"] > v6946[1]["n1970"]), v6946
+L201 v1843 = s1920[blank,edge,newline].join(comp(v1["n182"] for v1 in v6946))
+L202 if COND:
+L203   assert (s1953[letters,space] in v6946[0]["n182"].lower())
+L205 spark.createDataFrame(v6946).show(truncate=False)
+L210 @pandas_udf(StringType()) def u569(v172) -> pandas.Series: BODY 3 LINES
+L221 v6949 = spark.range(1).repartition(1).select(u569(pyspark.sql.functions.col("n106")).alias("n1971")).first()["n1971"]
+L227 assert v6949.replace(s1955[backslash], "/").endswith(fstring(s1954[letters], v6950)), fstring(s1956[letters,space], v6949)
+L231 v262 = fstring(s1957[letters,space,quote,newline], v1843, v1689)
+L239 v6951 = spark.createDataFrame([(v262,)], [sql`n329`]).repartition(1)
+L240 v6952 = u513().m2100(v6949).setInputCol("n329").setOutputCol("n287").m2101("n941~2").m2102(k205=v6953, k206=False).m2103(k201="n1874", k202="n1972", k203=True, k204=False)
+L255 v532 = v6952.transform(v6951).select("n287").first()["n287"].strip()
+L256 assert v532, s1958[letters,space]
+L257 if COND:
+L258   assert ("n1973" in v532.lower()), fstring(s1959[letters,space], v532)
+L259 print(v532)

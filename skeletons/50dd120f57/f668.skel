@@ -1,0 +1,23 @@
+language PY
+L3 import pyspark.sql.functions
+L27 v487 = spark.createDataFrame([(s2063[letters,space],), (s2064[letters,space],)], [sql`n1967`])
+L44 @pyspark.sql.functions.udf(sql`ARRAY < STRUCT < n174 : STRING , n39 : STRING > >`) def u580(v2573): BODY 4 LINES
+L72 v7188 = v7189.transform(v487).cache()
+L73 v7188.select("n1967", "n287", "n170").show(truncate=False)
+L74 v7190 = v7189.m560("n353").m416("n349").transform(v7188.withColumn("n349", u580("n170"))).cache()
+L80 v7190.select("n1967", "n287", "n170").show(truncate=False)
+L81 v662 = v7190
+L82 for v5 in COND:
+L83   if v662.where(pyspark.sql.functions.col("n170").isNotNull()).isEmpty():
+L85   v212 = v662
+L86   v662 = v7189.transform(v212.withColumn("n349", u580("n170"))).cache()
+L89   v662.count()
+L90   if (v212 is not v7190):
+L91     v212.unpersist()
+L92 v662.select("n1967", "n287").show(truncate=False)
+L107 v7191 = v7192.transform(v487).cache()
+L108 v7191.select("n1967", "n287", "n170").show(truncate=False)
+L110 v7193 = v7192.m416("n349").transform(v7191.withColumn("n349", u580("n170"))).cache()
+L115 v7193.select("n1967", "n287").show(truncate=False)
+L116 for v55 in [v7188, v7190, v662, v7191, v7193]:
+L117   v55.unpersist()

@@ -1,0 +1,76 @@
+language scala
+L14 import org.apache.spark.ml.util.MLReadable
+L15 import org.apache.spark.sql.functions.{col,to_json}
+L16 import org.apache.spark.sql.{DataFrame,Row}
+L39 lazy val v2702 = Seq ( "n1097.n239" , "n1098.n239" , "n1099.n1092" , "n1100.n1092" , "n1101.n239" , "n1102.n239" ) . map ( new v1880 ( v2703 , _ ) )
+L43 lazy val v2704 : Seq [ Array [ v583 ] ] = v2702 . map ( v39 => v2705 . m878 ( new v2706 ( v39 ) ) )
+L47 lazy val Seq ( v2707 , v2708 , v2709 , v2710 , v2711 , v2712 ) = v2704
+L49 lazy val v2713 = Seq ( "n1097.n397" , "n1098.n397" , "n1099.n397" , "n1103.n397" ) . map ( new v1880 ( v2703 , _ ) )
+L52 lazy val Seq ( v2714 , v2715 , v2716 , v2717 ) = v2713 . map ( v165 => v2477 . m980 ( scala . m981 . m657~2 . m982 ( v165 ) ) { v31 => v31 . m235 } . m40 )
+L57 lazy val Seq ( v2718 , v2719 , v2720 , v2721 ) = v2704 . take ( INT ) . map ( v1442 => Seq ( v1771 ( v1442 ) ) . toDF ( "n636" ) )
+L61 lazy val v2722 : DataFrame = Seq ( ( 1 , v2704 ( INT ) ) , ( INT , v2704 ( INT ) ) ) . toDF ( "n1104" , "n636" )
+L75 def v2723 ( v2724 : Seq [ v2725 ] ) : String =
+L80 val v2726 = v2727 . m983 ( new v1443 ( v2704 ) , "n239" , v115~2 , v2181 , v1448 , v1449 , v839 , v1450 , None , Seq ( ) )
+L83 val v12 = v2723 ( v2726 . m71 )
+L85 v2726 . foreach {
+L89 v2726 . foreach {
+L93 assert ( v2728 ( v2729 , v12 ) > . INT )
+L96 def v2730 ( v55 : DataFrame , v2731 : Boolean ) : Seq [ v1414 ] =
+L97 val v2732 : Row => v1414 = v1414 . m301
+L98 val v2733 = v55 . select ( "n182" ) . collect ( )
+L100 v2733 . map ( v1 => v2732 ( v1 . getAs [ Row ] ( 0 ) ) )
+L102 v2733 . flatMap ( v1 => v1 . getSeq [ Row ] ( 0 ) . map ( v2732 ) )
+L106 def v2734 ( v1450 : String , v162 : DataFrame , v2729 : String , v2735 : Boolean = false , v2727 : v1415 = v2727 , v2736 : Double = v2737 ) : v2738 =
+L112 val v2739 = v2730 ( v2727 . m984 ( v1450 ) . transform ( v162 ) , v2727 . m985 )
+L115 val v12 = v2723 ( v2739 )
+L122 v2739 . foreach {
+L126 v2739 . foreach {
+L130 assert ( v2728 ( v2729 , v12 ) > v2736 )
+L149 override lazy val v2740 = new v2741 [ DataFrame ]
+L150 override def v2742 ( v1467 : DataFrame , v496 : Any ) : Boolean =
+L151 v2728 ( v2723 ( v2730 ( v1467 , true ) ) , v2723 ( v2730 ( v496 . m79 [ DataFrame ] , true ) ) ) > v2737
+L167 val v2739 = v2730 ( v2727 . m984 ( "n1105" ) . m986 ( true ) . transform ( v2718 ) , v2727 . m985 )
+L170 assert ( v2739 . head . m987 . m40 . head . m478~2 . m40 . m69 > 1 )
+L221 val v2743 = Seq ( v1771 ( v2702 ( 1 ) . m320~2 . m172 ) ) . toDF ( "n636" )
+L223 v2734 ( "n1105" , v2743 , v2715 )
+L228 val v2743 = Seq ( v1771 ( s1165[digits,letters] ) ) . toDF ( "n636" )
+L230 v2734 ( "n1105" , v2743 , v2715 )
+L238 val v2743 = Seq ( v1771 ( v2744 ) ) . toDF ( "n636" )
+L240 v2734 ( "n1105" , v2743 , v2715 , v2727 = v2727 )
+L280 val v2743 = Seq ( v1771 ( v2745 ) ) . toDF ( "n636" )
+L282 v2734 ( "n1105" , v2743 , v2715 , v2727 = v2746 )
+L297 val v2743 = Seq ( v2747 ( v2745 , v2748 . m172 ) ) . toDF ( "n636" , "n1106" )
+L299 val v12 = v2746 . transform ( v2743 )
+L300 v12 . write . mode ( "overwrite" ) . json ( v2749 . m172 )
+L303 val v2750 = spark . read . schema ( v12 . schema ) . json ( v2749 . m172 )
+L304 assert ( v2728 ( v2715 , v2723 ( v2730 ( v2750 , v2746 . m985 ) ) ) > v2737 )
+L320 val v2732 : Row => v1414 = v1414 . m301
+L321 val v2751 = v2732 ( v2752 . m984 ( "n1107" ) . transform ( v2719 ) . select ( "n182" ) . collect ( ) . head . getStruct ( 0 ) ) . m988 . m74 ( "" )
+L325 val v2753 = v2723 ( v2727 . m984 ( v1450 ) . transform ( v2719 ) . select ( "n182" ) . collect ( ) . map ( v1 => v2732 ( v1 . getAs [ Row ] ( 0 ) ) ) )
+L330 assert ( v2728 ( v2751 , v2753 ) > v2737 )
+L336 override def v1649 : MLReadable [ _ ] = v2754
+L364 override lazy val v2740 = new v2741 [ DataFrame ]
+L365 override def v2742 ( v1467 : DataFrame , v496 : Any ) : Boolean =
+L366 v2728 ( v2723 ( v2730 ( v1467 , true ) ) , v2723 ( v2730 ( v496 . m79 [ DataFrame ] , true ) ) ) > v2737
+L379 val v2755 = v2727 . m989 ( Seq ( ( "n1108" , s1166[letters] , v2756 ) , ( "n1109" , s1166[letters] , v2757 ) ) ) . m990 ( "n1092" ) . transform ( v2721 ) . select ( v2727 . m261 ) . collect ( ) . map ( v774 => v772 ( v774 . getAs [ Row ] ( "n182" ) ) . m991 ) . m53 ( v2758 => v2758 == "n1110" )
+L390 v2665 ( v2755 . m59 )
+L391 assert ( Seq ( "n1108" , "n1109" ) . forall ( v2755 . m59 ) )
+L399 val v2759 = Seq ( ( 1 , Seq ( v1452 ( "n1108" , s1166[letters] , v2756 ) , v1452 ( "n1109" , s1166[letters] , v2757 ) ) ) , ( INT , null ) ) . toDF ( "n1104" , "n1111" ) . withColumn ( "n1112" , to_json ( col ( "n1111" ) ) )
+L406 val v2760 = v2722 . join ( v2759 , Seq ( "n1104" ) , v2761 = "left" )
+L410 val v2755 = v2727 . m992 ( "n1112" ) . m990 ( "n1092" ) . transform ( v2760 ) . select ( v2727 . m261 ) . collect ( ) . map ( v774 => v772 ( v774 . getAs [ Row ] ( "n182" ) ) . m991 ) . m53 ( v2758 => v2758 == "n1110" )
+L419 assert ( Seq ( "n1108" , "n1109" ) . forall ( v2755 . m59 ) )
+L424 v2727 . m990 ( "n1092" ) . transform ( v2721 ) . select ( v2727 . m261 ) . collect ( ) . map ( v774 => v772 ( v774 . getAs [ Row ] ( "n182" ) ) ) . foreach ( v2665 )
+L445 val v2743 = Seq ( v1771 ( v2702 ( 1 ) . m320~2 . m172 ) ) . toDF ( "n636" )
+L447 v2734 ( "n1107" , v2743 , v2715 )
+L452 val v2743 = Seq ( v1771 ( s1165[digits,letters] ) ) . toDF ( "n636" )
+L454 v2734 ( "n1107" , v2743 , v2715 )
+L462 val v2743 = Seq ( v1771 ( v2744 ) ) . toDF ( "n636" )
+L464 v2734 ( "n1107" , v2743 , v2715 , v2727 = v2727 )
+L476 val v2743 = Seq ( v1771 ( v2745 ) ) . toDF ( "n636" )
+L478 v2734 ( "n1107" , v2743 , v2715 , v2727 = v2746 )
+L493 val v2743 = Seq ( v2747 ( v2745 , v2748 . m172 ) ) . toDF ( "n636" , "n1106" )
+L495 val v12 = v2746 . transform ( v2743 )
+L496 v12 . write . mode ( "overwrite" ) . json ( v2749 . m172 )
+L499 val v2750 = spark . read . schema ( v12 . schema ) . json ( v2749 . m172 )
+L500 assert ( v2728 ( v2715 , v2723 ( v2730 ( v2750 , v2746 . m985 ) ) ) > v2737 )
+L513 override def v1649 : MLReadable [ _ ] = v2762

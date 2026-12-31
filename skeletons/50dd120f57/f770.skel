@@ -1,0 +1,47 @@
+language PY
+L9 import numpy
+L11 import SparkContext
+L12 import Row
+L13 import StructField, StructType
+L40 def u537():
+L41   import SparkSession
+L43   v8114 = (SparkContext.m1034 is None)
+L44   v213 = SparkSession.builder.master(s1469[digits,letters]).appName("n2234").getOrCreate()
+L47   try:
+L48     other(v213)
+L50   finally:
+L50     if v8114:
+L51       v213.stop()
+L56 def u635(v1652, v8115):
+L59   v1831 = Row(k229=1, k251=INT, k313=v8115, k177=v1464)
+L63   v581 = v7248(v1831)
+L64   assert (v581.m2419 == numpy.m2420)
+L65   numpy.m2086.m2421(v581, v15)
+L72 def u636():
+L73   v8116 = numpy.array([[[0, INT, INT], [INT, INT, INT]]], dtype=numpy.m2420)
+L74   v1831 = u632(v8116)
+L75   numpy.m2086.m2421(v7248(v1831), v8116)
+L76   v8117 = Row(**{**v1831.asDict(), "n93": bytes(v1831.m689)})
+L77   numpy.m2086.m2421(v7248(v8117), v8116)
+L81 def u637(v1464):
+L82   with COND:
+L83     v7248(Row(k229=1, k251=INT, k313=INT, k177=v1464))
+L86 def u638(v2951):
+L87   v8116 = numpy.array([[[0, INT, INT], [INT, INT, INT]]], dtype=numpy.m2420)
+L88   u189 = spark.createDataFrame([(u632(v8116),)], StructType([StructField("n330", v2403~2)]))
+L91   return (u189, v8116)
+L94 def u639(v2951):
+L95   (u189, v8116) = u638(spark)
+L96   v1831 = u189.first().m1154
+L97   assert isinstance(v1831.m689, (bytes, v1698))
+L98   numpy.m2086.m2421(v7248(v1831), v8116)
+L101 def u640(v2951, v6711):
+L103   if COND:
+L104     v1565 = spark.sparkContext.m26.m483.m332.m484.m485().m486()
+L107     v8118 = v1565.m2422("n264.n265.n266.n267.n268.n2235.n2236")
+L110     v698 = v8118.m488().m489().m490().m320~2()
+L111     assert (v39~2(v698.m323()).resolve() == v39~2(v8119).resolve())
+L112   (u189, v5) = u638(spark)
+L115   v12 = v7248(u477.transform(u189).first().m2423)
+L116   assert (v12.shape == (1, 1, INT))
+L120   numpy.m2086.m2421(v7248(v1643.transform(u189).first().m2423), v12)

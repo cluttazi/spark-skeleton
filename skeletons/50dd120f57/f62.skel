@@ -1,0 +1,13 @@
+language scala
+L19 import org.apache.spark.ml.OTHER
+L20 import org.apache.spark.ml.util.Identifiable
+L21 import org.apache.spark.sql.types.DataType
+L22 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L116 override protected def v78 : Row => Option [ v79 ] =
+L117 def v1485 ( v1 : Row ) : Option [ Seq [ v1486 ] ] =
+L119 Option ( v1 . getSeq ( 1 ) . m79 [ Seq [ Row ] ] . map ( v48 => v1486 ( v48 . getString ( 0 ) , v48 . getString ( 1 ) , Option ( v48 . getString ( INT ) ) , Option ( v48 . getString ( INT ) ) ) ) )
+L123 case _ : v1487 => Option ( v1 . getAs [ Seq [ v1486 ] ] ( "n247" ) )
+L128 Some ( new v619 ( Map ( "n95" -> Seq ( v1488 ( v31 = v1489 ( v1490 = Option ( v1491 ( v175 = v64 ( v774 , v1492 ) , v1493 = v64 ( v774 , v1494 ) ) ) , v839 = v64 ( v774 , v1495 ) , v1496 = v64 ( v774 , v1497 ) , v1498 = v66 ( v774 , v1498 ) ) , v1499 = v64 ( v774 , v1499 ) , v1500 = v66 ( v774 , v1500 ) . m79 [ Seq [ Row ] ] . map ( v1 => v1501 ( Option ( v1 . getString ( 0 ) ) , v1485 ( v1 ) , v1 . getString ( INT ) , v1 . getString ( INT ) , Option ( v1 . getString ( INT ) ) ) ) ) ) ) . m90 . m107 , v84~2 . m258 ) )
+L179 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L180 v155 [ DataFrame ] ( { v136 ( v50 . schema ) . transform ( v50 ) } , v50 . columns . m69 )
+L185 override def v120 : DataType = v1502 . m132

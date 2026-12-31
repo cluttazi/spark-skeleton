@@ -1,0 +1,44 @@
+language scala
+L11 import org.apache.spark.OTHER
+L12 import org.apache.spark.ml.param.ParamMap
+L13 import org.apache.spark.sql.{Dataset,Row}
+L14 import org.apache.spark.sql.functions.{col,udf}
+L15 import org.apache.spark.sql.types.{MapType,StringType,StructType}
+L117 private def v339 ( v27 : v586~2 , v162 : Dataset [ _ ] ) : Seq [ v635 ] = v27 . transform ( v162 ) . collect ( ) . map ( v1 => v635 . m301 ( v1 . getAs [ Row ] ( "n8" ) ) ) . m71
+L669 val v162 = spark . createDataFrame ( Seq ( "n774" , "n775" , "n776" , "n559" ) . map ( v513 => Row ( v513 , s772[letters] ) ) . m704 , new StructType ( ) . add ( "n106" , StringType ) . add ( "n240" , StringType ) ) . coalesce ( 1 )
+L682 val v200 = v1587 . transform ( v162 ) . withColumn ( "n777" , v2165 ( col ( "n8.n96" ) ) ) . collect ( )
+L683 val v379 = v200 . map ( v1 => v1 . getAs [ String ] ( "n106" ) -> v635 . m301 ( v1 . getAs [ Row ] ( "n8" ) ) ) . m44
+L685 assert ( v200 . m69 == INT )
+L686 assert ( v379 ( "n774" ) . m281 . exists ( _ . contains ( "n512" ) ) )
+L687 assert ( v379 ( "n775" ) . m278 == "n136~2" )
+L688 assert ( v379 ( "n775" ) . m277 . contains ( s773[letters] ) )
+L689 assert ( v379 ( "n775" ) . m276 . contains ( v1573 . m836 + v2166 ) )
+L690 assert ( v379 ( "n775" ) . m280 == v2167 )
+L691 assert ( v379 ( "n775" ) . m281 . isEmpty )
+L693 assert ( v379 ( v513 ) . m278 == "n114" )
+L694 assert ( v379 ( v513 ) . m279 == 0 )
+L695 assert ( v379 ( v513 ) . m276 . isEmpty )
+L717 val v309 = v339 ( v1587 , spark . range ( 1 ) . coalesce ( 1 ) ) . head
+L718 assert ( v309 . m278 == "n778" )
+L719 assert ( v309 . m279 == v655 )
+L720 assert ( v309 . m280 == v274 )
+L721 assert ( v309 . m281 . exists ( _ . contains ( "n779" ) ) )
+L722 assert ( ! v309 . m281 . exists ( v253 => v253 . contains ( "n738" ) || v253 . contains ( "n765" ) ) )
+L725 assert ( v309 . m276 == v15 )
+L738 val v309 = v339 ( v1587 , spark . range ( 1 ) . coalesce ( 1 ) ) . head
+L739 assert ( v309 . m278 == ( if ( v1614 == "n750" ) "n365" else "n780" ) )
+L740 assert ( v309 . m280 == ( if ( v1614 == "n750" ) v2168 else v274 ) )
+L741 assert ( v309 . m276 . contains ( v1573 . m836 + v2152 ) )
+L742 if ( v1614 == "n92" ) assert ( v309 . m281 . exists ( _ . contains ( "n751" ) ) )
+L743 else assert ( v309 . m281 . isEmpty )
+L760 val v12 = v339 ( v1587 , spark . range ( 1 ) ) . head
+L761 assert ( v12 . m278 == v2169 )
+L762 if ( v2169 == "n365" ) assert ( v12 . m281 . isEmpty )
+L763 else assert ( v12 . m281 . exists ( _ . contains ( "n752" ) ) )
+L764 assert ( v12 . m276 . contains ( v1573 . m836 + v2152 ) )
+L790 val v309 = v339 ( v1587 , spark . range ( 1 ) . coalesce ( 1 ) ) . head
+L791 assert ( v309 . m278 == "n136~2" )
+L792 assert ( v309 . m279 == v1627 . m278 )
+L793 assert ( v309 . m280 == v654 )
+L794 assert ( v309 . m276 . contains ( v1573 . m836 + v2152 ) )
+L795 assert ( v309 . m281 . exists ( _ . contains ( "n752" ) ) )

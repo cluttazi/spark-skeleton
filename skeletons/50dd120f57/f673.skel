@@ -1,0 +1,30 @@
+language PY
+L13 import pyspark.sql.functions
+L15 v55 = spark.read.options(inferSchema="True", k234=",", header=True).csv(s2075[digits,letters]).repartition(INT)
+L21 v55 = v55.withColumn("n2061", pyspark.sql.functions.format_string(s2065[letters,space,percent], pyspark.sql.functions.trim(v55.m1234~2), pyspark.sql.functions.trim(v55.m229~2)))
+L26 v6767(v55)
+L39 v7213 = v518.transform(v55).cache()
+L40 v6767(v7213)
+L41 import pandas
+L43 import numpy
+L45 v2660 = list(v7213.collect())
+L46 v3536 = numpy.array(comp([v774["n285"]] for v774 in v2660))[(slice(None, None, None), 0, slice(None, None, None))].astype(numpy.m2156)
+L47 v1871 = numpy.array(comp([v774["n66~3"]] for v774 in v2660)).m2138(-1)
+L50 v7214 = v7215.m2157(v3536)
+L51 v7214.shape
+L54 import numpy
+L57 v48 = comp(v48 for (v48, v3126) in v7214)
+L58 v3126 = comp(v3126 for (v48, v3126) in v7214)
+L59 v7216 = (v1871 - 1)
+L62 v3137.m2089(v48, v3126, k236=v7216, k110=v7217, k209=FLOAT)
+L63 for v538 in COND:
+L64   v7218 = numpy.array(v48)[((v1871 - 1) == v538)].mean()
+L65   v7219 = numpy.array(v3126)[((v1871 - 1) == v538)].mean()
+L67   v3137.m2089(v7218, v7219, k237="n226", k114=v7220, k238=INT)
+L80 v7224 = v4415~2.fit(v7213)
+L81 import PipelineModel
+L93 v7225 = PipelineModel(stages=[v7222, v7224])
+L94 v6932 = spark.createDataFrame([(0, "n2062"), (1, "n1886~2")]).toDF("n106", "n1252").withColumn("n106", pyspark.sql.functions.col("n106").cast(sql`INT`))
+L112 v7226 = v7225.transform(v6932).cache()
+L114 v7227 = v7226.withColumn("n2058", pyspark.sql.functions.explode("n39")).join(v55, (v55["n106"] == pyspark.sql.functions.col("n2058.n49"))).select("n1252", pyspark.sql.functions.col("n2061"), "n2058.n1302")
+L120 v6767(v7227)

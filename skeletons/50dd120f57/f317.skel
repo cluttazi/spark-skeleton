@@ -1,0 +1,67 @@
+language scala
+L11 import org.apache.spark.ml.param.star
+L12 import org.apache.spark.ml.util.Identifiable
+L13 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L14 import org.apache.spark.sql.star
+L15 import org.apache.spark.sql.expressions.Window
+L16 import org.apache.spark.sql.functions.star
+L17 import org.apache.spark.sql.types.star
+L41 @ org . apache . spark . m588 . m1321
+L42 class v3946 ( override val v125 : String ) extends Transformer with v3927 with v129 with v770 with v134
+L123 private def v3947 ( v1532 : String , v183 : DataType , v3948 : String ) : Any =
+L131 case ByteType => java . m332 . m1357 . m350 ( v1532 )
+L132 case ShortType => java . m332 . m911 . m350 ( v1532 )
+L133 case IntegerType => java . m332 . m860 . m350 ( v1532 )
+L134 case LongType => java . m332 . Long . m350 ( v1532 )
+L135 case StringType => v1532
+L146 private def v3949 ( v3948 : String , v183 : DataType , v3950 : Map [ String , Double ] ) : Unit =
+L182 private def v3951 ( v47 : StructType ) : v3952 =
+L183 v3952 ( v138 . m58 ( "n1308" , v47 ) , v138 . m58 ( "n323" , v47 ) , v138 . m58 ( "n1305" , v47 ) , v138 . m58 ( "n1307" , v47 ) , v138 . m58 ( "n1309" , v47 ) , v138 . m58 ( "n1310" , v47 ) , v138 . m58 ( "n1311" , v47 ) , v138 . m58 ( "n1312" , v47 ) , v138 . m58 ( "n1306" , v47 ) , v138 . m58 ( "n1313" , v47 ) )
+L197 private def v3953 ( v55 : DataFrame , v3954 : Array [ Map [ String , Double ] ] , v196 : v3952 ) : DataFrame =
+L200 val v3955 = v138 . m58 ( "n1314" , v55 . schema )
+L202 struct ( lit ( v3948 ) . alias ( v196 . m1358 ) , col ( v3948 ) . cast ( StringType ) . alias ( v196 . m1002 ) , lit ( v3956 . m117 ) . alias ( v196 . m1359 ) )
+L209 v55 . select ( explode ( array ( v3957 : _ * ) ) . alias ( v3955 ) ) . select ( col ( s1354[letters] ) . alias ( v196 . m1358 ) , col ( s1354[letters] ) . alias ( v196 . m1002 ) , col ( s1354[letters] ) . alias ( v196 . m1359 ) ) . groupBy ( col ( v196 . m1358 ) , col ( v196 . m1002 ) , col ( v196 . m1359 ) ) . agg ( count ( lit ( 1 ) ) . cast ( DoubleType ) . alias ( v196 . m1360 ) ) . withColumn ( v196 . m1361 , lit ( 0 ) ) . withColumn ( v196 . m1362 , lit ( false ) )
+L222 private def v3958 ( v55 : DataFrame , v3954 : Array [ Map [ String , Double ] ] , v196 : v3952 ) : DataFrame =
+L226 val v183 = v55 . schema ( v3948 ) . m78
+L229 Row ( v3948 , v3947 ( v1532 , v183 , v3948 ) . m172 , 0 , v533 , v3956 . m117 , false )
+L238 v3959 : + Row ( v3948 , Option . empty [ String ] . m75 , 0 , 0 , v3956 . m117 , true )
+L240 val v47 = StructType ( Seq ( StructField ( v196 . m1358 , StringType , nullable = false ) , StructField ( v196 . m1002 , StringType , nullable = true ) , StructField ( v196 . m1360 , DoubleType , nullable = false ) , StructField ( v196 . m1361 , DoubleType , nullable = false ) , StructField ( v196 . m1359 , BooleanType , nullable = false ) , StructField ( v196 . m1362 , BooleanType , nullable = false ) ) )
+L249 v55 . sparkSession . createDataFrame ( v200 . m71 . m704 , v47 )
+L252 private def v3960 ( v55 : DataFrame , v3954 : Array [ Map [ String , Double ] ] , v196 : v3952 ) : DataFrame =
+L255 val v1901 = v3953 ( v55 , v3954 , v196 )
+L256 val v373 = v3958 ( v55 , v3954 , v196 )
+L257 val v3961 = Window . partitionBy ( col ( v196 . m1358 ) )
+L258 val v3962 = when ( col ( v196 . m1363 ) === 0 , expr ( sql`raise_error ( s1355[letters,space] )` ) . cast ( BooleanType ) ) . otherwise ( not ( col ( v196 . m1362 ) ) )
+L263 v1901 . unionByName ( v373 ) . groupBy ( col ( v196 . m1358 ) , col ( v196 . m1002 ) , col ( v196 . m1359 ) , col ( v196 . m1362 ) ) . agg ( sum ( v196 . m1360 ) . alias ( v196 . m1360 ) , sum ( v196 . m1361 ) . alias ( v196 . m1361 ) ) . withColumn ( v196 . m1363 , sum ( v196 . m1360 ) . over ( v3961 ) ) . filter ( v3962 ) . withColumn ( v196 . m1364 , count ( lit ( 1 ) ) . over ( v3961 ) . cast ( DoubleType ) ) . withColumn ( v196 . m1365 , col ( v196 . m1360 ) / col ( v196 . m1363 ) ) . withColumn ( v196 . m1361 , when ( col ( v196 . m1359 ) , col ( v196 . m1361 ) ) . otherwise ( lit ( 1 ) / col ( v196 . m1364 ) ) ) . withColumn ( v196 . m1366 , col ( v196 . m1361 ) * col ( v196 . m1363 ) )
+L287 private def v3963 ( v3964 : DataFrame , v196 : v3952 ) : DataFrame =
+L295 val v3937 = v3178 . m1354 . values . m71
+L297 v3964 . groupBy ( col ( v196 . m1358 ) ) . agg ( v3937 . head , v3937 . m817 : _ * ) . withColumnRenamed ( v196 . m1358 , v3767 )
+L303 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L304 v155 [ DataFrame ] ( { v739 ( v50 . schema ) val v55 = v50 . toDF ( ) val v3954 = if ( v575 ( v3965 ) ) v3966 else Array . fill ( v3932 . m69 ) ( Map . empty [ String , Double ] ) val v196 = v3951 ( v55 . schema ) val v3964 = v3960 ( v55 , v3954 , v196 ) if ( v3933 ) v3964 . show ( numRows = INT , truncate = false ) val v3967 = v3963 ( v3964 , v196 ) if ( v3933 ) v3967 . show ( truncate = false ) val v3941 = v3968 . m1355 . m1356 ( v1084 ) v3967 . withColumn ( v146 , struct ( v3941 : _ * ) ) . select ( col ( v3767 ) , col ( v146 ) ) } , v50 . columns . m69 )
+L330 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L332 override def v159 ( v47 : StructType ) : StructType =
+L333 v739 ( v47 )
+L335 StructType ( StructField ( v3767 , StringType , nullable = false ) : : StructField ( v146 , StructType ( v3968 . m1355 . m1356 ( StructField ( _ , DoubleType , nullable = true ) ) ) , nullable = false ) : : v141 )
+L343 override def v739 ( v47 : StructType ) : Unit =
+L348 super . m809 ( v47 )
+L359 v3949 ( v3948 , v47 ( v3948 ) . m78 , v3950 )
+L405 val v3969 : Column = abs ( col ( v3970 ) - col ( v3971 ) )
+L407 def v3942 : Map [ String , Column ] = Map ( v3972 -> v3972~2 . alias ( v3972 ) , v3973 -> v3973~2 . alias ( v3973 ) , v3974 -> v3974~2 . alias ( v3974 ) , v3975 -> v3975~2 . alias ( v3975 ) , v3976 -> v3976~2 . alias ( v3976 ) , v3977 -> v3977~2 . alias ( v3977 ) , v3978 -> v3978~2 . alias ( v3978 ) )
+L417 def v3972~2 : Column = v3979 ( col ( v3970 ) , Some ( col ( v3971 ) ) )
+L419 def v3973~2 : Column =
+L421 val v3980 = v3979 ( col ( v3970 ) , Some ( v3981 ) )
+L422 val v3982 = v3979 ( col ( v3971 ) , Some ( v3981 ) )
+L424 val v3983 = ( v3982 + v3980 ) / ( INT * math . log ( INT ) )
+L426 val v3984 = when ( v3983 < 0 , lit ( 0 ) ) . otherwise ( v3983 )
+L427 sqrt ( v3984 )
+L430 def v3974~2 : Column = max ( v3969 )
+L432 def v3975~2 : Column = sum ( v3969 ) * FLOAT
+L435 def v3976~2 : Column =
+L442 def v3977~2 : Column = sum ( when ( col ( v3985 ) === 0 && col ( v3986 ) =!= 0 , lit ( Double . m721 ) ) . otherwise ( pow ( col ( v3986 ) - col ( v3985 ) , INT ) / col ( v3985 ) ) )
+L448 def v3978~2 : Column =
+L449 val v3987 = v3977~2
+L465 v3988 ( v3987 , count ( lit ( 1 ) ) )
+L468 private def v3979 ( v3989 : Column , v3990 : Option [ Column ] = None ) : Column =
+L471 val v3991 = when ( v3989 === 0 && v3990 . m40 >= 0 , lit ( 0 ) ) . when ( v3989 > 0 && v3990 . m40 > 0 , v3989 * log ( v3989 / v3990 . m40 ) ) . otherwise ( lit ( Double . m721 ) )
+L474 sum ( v3991 )
+L476 sum ( v3989 * log ( v3989 ) ) * - 1

@@ -1,0 +1,35 @@
+language scala
+L8 import org.apache.spark.internal.OTHER
+L9 import org.apache.spark.sql.star
+L10 import org.apache.spark.sql.catalyst.InternalRow
+L11 import org.apache.spark.sql.catalyst.expressions.OTHER
+L12 import org.apache.spark.sql.execution.streaming.continuous.OTHER
+L13 import org.apache.spark.sql.sources.{DataSourceRegister,StreamSinkProvider,StreamSourceProvider}
+L14 import org.apache.spark.sql.streaming.OutputMode
+L15 import org.apache.spark.sql.types.star
+L16 import org.apache.spark.unsafe.types.UTF8String
+L42 class v5222 ( v19 : String , v1572 : String , v4221 : Int , sqlContext : SQLContext ) extends v31~2 with v3466~2
+L75 override def v47 : StructType = v4231 . m132~2
+L82 override def v5196 ( v5197 : Option [ v5198 ] , v5199 : v5198 ) : DataFrame = v5200
+L96 v5223 . update ( 1 , UTF8String . m800 ( v513 . m172 ) )
+L100 v1 . m79 [ InternalRow ]
+L104 sqlContext . sparkContext . parallelize ( v5224 )
+L106 sqlContext . sparkContext . emptyRDD [ InternalRow ]
+L109 sqlContext . sparkSession . m1643 ( v5225 , v47 , v5195 = true )
+L139 class v5226 extends StreamSourceProvider with DataSourceRegister with v3466~2
+L142 override def v5203 ( sqlContext : SQLContext , v47 : Option [ StructType ] , v5204 : String , v877 : Map [ String , String ] ) : ( String , StructType ) =
+L160 override def v5205 ( sqlContext : SQLContext , v2011 : String , v47 : Option [ StructType ] , v5204 : String , v877 : Map [ String , String ] ) : v31~2 =
+L168 val v31 = new v5222 ( v19 , v1572 , v4221 , sqlContext )
+L169 v31
+L183 override def v5209 ( v5210 : Long , v1464 : DataFrame ) : Unit = v5200
+L186 val v5211 = v1464 . schema . fieldIndex ( v3101 )
+L187 val v5212 = v1464 . schema . fieldIndex ( v3104 )
+L189 val v5213 = v1464 . schema ( v3104 ) . m78
+L190 val v5214 = v1464 . schema ( v3101 ) . m78
+L191 assert ( v5213 == v310 . m132 , s1464[letters,space] )
+L192 assert ( v5214 == v4231 . m1409 , s1465[letters,space] )
+L196 val v2776 = v1464 . queryExecution . m1648 . map {
+L198 ( v5215 . getStruct ( v5211 , INT ) . getString ( 1 ) , v5216 ( v5215 . getStruct ( v5212 , INT ) ) )
+L206 v2776 . foreach ( v5227 . m1649 )
+L211 class v5228 extends StreamSinkProvider with DataSourceRegister
+L213 def v5218 ( sqlContext : SQLContext , v877 : Map [ String , String ] , v5219 : Seq [ String ] , v5220 : OutputMode ) : v5221 =

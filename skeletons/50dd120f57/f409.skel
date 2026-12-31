@@ -1,0 +1,4 @@
+language scala
+L6 import org.apache.spark.ml.OTHER
+L7 import org.apache.spark.ml.regression.Regressor
+L13 case _ : Regressor [ _ , _ , _ ] => true

@@ -1,0 +1,14 @@
+language scala
+L6 import org.apache.spark.sql.{Encoders,SparkSession}
+L7 import org.apache.spark.sql.functions.udaf
+L11 val spark = SparkSession . m102
+L13 spark . udf . register ( sql`n2298` , v8391 )
+L14 spark . udf . register ( sql`n2299` , v8388 )
+L15 spark . udf . register ( sql`n2300` , v8379 )
+L16 spark . udf . register ( sql`n2301` , v8383 )
+L17 spark . udf . register ( sql`n2302` , v8392 )
+L20 val v8391 = v8393 ( new v8391 ( ) , Encoders . product [ v8394 ] )
+L22 val v8388 = v8393 ( new v8388 ( ) , Encoders . product [ v8389 ] )
+L24 val v8379 = v8393 ( new v8379 ( ) , Encoders . product [ v8380 ] )
+L26 val v8383 = v8393 ( new v8383 ( false ) , Encoders . product [ v8385 ] )
+L29 val v8392 = v8393 ( new v8383 ( true ) , Encoders . product [ v8385 ] )

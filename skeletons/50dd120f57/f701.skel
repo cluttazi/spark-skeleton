@@ -1,0 +1,4 @@
+language scala
+L7 import org.apache.spark.sql.star
+L25 protected def v7470 ( v2883 : v7467 , v7465 : v201 [ Row ] ) : v7469 =
+L89 private def v7476 ( v2883 : v7467 , v7465 : v201 [ Row ] ) : v7477 =

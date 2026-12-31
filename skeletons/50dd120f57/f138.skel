@@ -1,0 +1,35 @@
+language scala
+L10 import org.apache.spark.ml.util.MLReadable
+L11 import org.apache.spark.sql.{DataFrame,Row}
+L38 lazy val v2086 : DataFrame = Seq ( Seq ( v1222 ( "n434" , s696[letters,space] ) , v1222 ( "n316" , s697[letters,space] ) ) , Seq ( v1222 ( "n434" , s698[letters,space] ) , v1222 ( "n316" , s699[letters,space] ) ) , Seq ( v1222 ( "n434" , s700[letters,space] ) , v1222 ( "n316" , s701[letters,space] ) , v1222 ( "n434" , s702[letters,space] ) , v1222 ( "n316" , s703[letters,space] ) ) ) . toDF ( "n59" )
+L55 lazy val v2087 : DataFrame = Seq ( Seq ( ) , Seq ( v1222 ( "n434" , s698[letters,space] ) , v1222 ( "n316" , null ) ) , null ) . toDF ( "n59" )
+L71 lazy val v2088 : DataFrame = Seq ( Seq ( v1222 ( "n434" , s696[letters,space] ) , v1222 ( "n316" , s697[letters,space] ) ) , Seq ( v1222 ( "n434" , s698[letters,space] ) , v1222 ( "n316" , s699[letters,space] ) ) , Seq ( v1222 ( "n434" , s698[letters,space] ) , v1222 ( "n316" , s699[letters,space] ) , v1222 ( "n434" , s704[letters,space] ) , v1222 ( "n316" , s705[letters] ) ) ) . toDF ( "n329" )
+L89 v2089 ( v1065 , v2086 )
+L93 val v405~2 = v1065 . transform ( v2087 ) . collect ( )
+L94 assert ( Option ( v405~2 . head . getAs [ Row ] ( v1065 . m262 ) ) . m47 )
+L97 assert ( Option ( v405~2 . apply ( INT ) . getAs [ Row ] ( v1065 . m262 ) ) . isEmpty )
+L98 assert ( Option ( v405~2 . apply ( INT ) . getAs [ Row ] ( "n360" ) ) . isEmpty )
+L114 val v269 : Seq [ Row ] = Seq ( v1222 ( "n316" , s697[letters,space] ) ) . toDF ( "n163" , "n58" , "n44" ) . collect ( )
+L118 val v982 : Map [ String , Any ] = v1065 . m369 ( v269 . head )
+L119 assert ( ! v982 . contains ( "n412" ) )
+L122 val v2090 : Map [ String , Any ] = v1065 . m369 ( v269 . head )
+L123 assert ( ! v2090 . contains ( "n412" ) )
+L126 val v2091 : Map [ String , Any ] = v1065 . m369 ( v269 . head )
+L127 v2092 ( v2091 , "n383" )
+L130 val v2093 : Map [ String , Any ] = v1065 . m369 ( v269 . head )
+L131 v2092 ( v2093 , "n182" )
+L134 val v2094 : Map [ String , Any ] = v1065 . m369 ( v269 . head )
+L135 v2092 ( v2094 , "n383" )
+L138 val v2095 : Map [ String , Any ] = v1065 . m369 ( v269 . head )
+L139 v2092 ( v2095 , "n182" )
+L157 val v2096 = v1065 . m369 ( v269 . head )
+L158 val v2097 = v2096 ( this . m831 . m537 . m257 ) . m79 [ Map [ String , Any ] ]
+L159 assert ( v2097 ( "n45" ) == "n332" )
+L160 val v2098 = v2097 ( "n332" ) . m79 [ Map [ String , Any ] ]
+L161 assert ( v2098 ( "n44" ) == "n736" )
+L177 val v2086 : DataFrame = Seq ( Seq ( v1222 ( "n434" , s696[letters,space] ) , v1222 ( "n316" , s697[letters,space] ) ) , Seq ( v1222 ( "n434" , s698[letters,space] ) , v1222 ( "n316" , s699[letters,space] ) ) , Seq ( v1222 ( "n434" , s698[letters,space] ) , v1222 ( "n316" , s699[letters,space] ) , v1222 ( "n434" , s704[letters,space] ) , v1222 ( "n316" , s705[letters] ) ) ) . toDF ( "n59" )
+L205 v2089 ( v1065 , v2086 )
+L208 def v2089 ( v1065 : v2099 , v55 : DataFrame , v2100 : Int = INT ) : Unit =
+L210 v1065 . transform ( v55 ) . collect ( ) . foreach ( v774 => v772 ( v774 . getAs [ Row ] ( "n360" ) ) . m383 . foreach ( v1076 => assert ( v1076 . m384 . m109 . m69 > v2100 ) ) )
+L215 override def v2069 ( ) : Seq [ v2070 [ v2099 ] ] = Seq ( new v2070 ( v1065 , v2086 ) )
+L218 override def v1649 : MLReadable [ _ ] = v2099

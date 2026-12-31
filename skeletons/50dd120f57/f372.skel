@@ -1,0 +1,11 @@
+language scala
+L9 import org.apache.spark.OTHER.OTHER
+L10 import org.apache.spark.ml.OTHER
+L11 import org.apache.spark.ml.param.Params
+L12 import org.apache.spark.sql.SparkSession
+L13 import org.apache.spark.sql.expressions.UserDefinedFunction
+L21 class v4331 ( v783 : Params , v19 : String , v784 : String , v785 : UserDefinedFunction => Boolean ) extends v4336 [ UserDefinedFunction ] ( v783 , v19 , v784 , v785 ) with v4432 [ UserDefinedFunction ]
+L25 def this ( v783 : Params , v19 : String , v784 : String ) = this ( v783 , v19 , v784 , ( _ : UserDefinedFunction ) => true )
+L30 case ( v637~2 : UserDefinedFunction , v1775 : UserDefinedFunction ) =>
+L46 def v4421 ( v1061 : SparkSession , v39 : String ) : UserDefinedFunction =
+L47 v2393 . m1306 [ UserDefinedFunction ] ( v4126~2 [ UserDefinedFunction ] . m1307 , v1061 ) . read ( new v39~2 ( v39 ) )

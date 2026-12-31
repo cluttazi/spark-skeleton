@@ -1,0 +1,19 @@
+language scala
+L10 import org.apache.spark.OTHER.OTHER
+L11 import org.apache.spark.ml.star
+L12 import org.apache.spark.ml.param.star
+L13 import org.apache.spark.ml.regression.star
+L14 import org.apache.spark.ml.util.star
+L15 import org.apache.spark.sql.star
+L16 import org.apache.spark.sql.functions.col
+L17 import org.apache.spark.sql.types.star
+L46 override def v777 ( v50 : Dataset [ _ ] ) : v3255 =
+L47 v778 ( { val v5086 = v3994 var v5070 = true val v3935 : Int = v2210 match { case _ : DecisionTreeRegressor | _ : GBTRegressor | _ : RandomForestRegressor => v5070 = false v5104 . m1617 case _ => v5104 . m1618 } val v3350 = v2210 match { case v5076 : Predictor [ _ , _ , _ ] => v5076 . setLabelCol ( v3994 ) . setFeaturesCol ( v4413 ) . m79 [ Estimator [ _ < : v4102 ] ] case v2907 @ v5075 if v5075 . m228 [ Estimator [ _ < : v4102 ] ] => v2907 case _ => throw new v1856 ( s1452[letters,space,edge] + v2210 . m152 . m172 ) } val v5077 = if ( v4112 != 0 ) { v4112 } else { v3935 } val v5068 = v50 . withColumn ( v5086 , v50 . schema ( v5086 ) . m78 match { case _ : IntegerType | _ : BooleanType | _ : FloatType | _ : ByteType | _ : LongType | _ : ShortType | _ : StringType => v50 ( v5086 ) . cast ( DoubleType ) case _ : DoubleType => v50 ( v5086 ) case v2907 => throw new v1856 ( s1453[letters,space,edge] + v2907 . m199 + s1454[letters,space,edge] + v5086 ) } ) . na . drop ( Seq ( v5086 ) ) val v5078 = v3994 val v5079 = if ( v575 ( v3153 ) ) { v3896 } else { v5068 . columns . m53 ( v5078 . m425 ) } val v5080 = new v4083 ( ) . setOutputCol ( v4413 ) . setInputCols ( v5079 ) . m1606 ( v5070 ) . setNumFeatures ( v5077 ) val v4120 = v5080 . fit ( v5068 ) val v5081 = v4120 . transform ( v5068 ) v5081 . cache ( ) val v3216 = v3350 . fit ( v5081 ) v5081 . unpersist ( ) val v5085 = new Pipeline ( ) . setStages ( Array ( v4120 , v3216 ) ) . fit ( v5068 ) new v3255 ( ) . setLabelCol ( v5086 ) . m501 ( v5085 ) . setFeaturesCol ( v4413 ) } , v50 . columns . m69 )
+L131 override def v156 ( v157 : ParamMap ) : Estimator [ v3255 ] =
+L132 v3888 ( v2210 . copy ( v157 ) )
+L137 override def v159 ( v47 : StructType ) : StructType = v3351 . m1249 ( v47 )
+L141 def v3378 ( v47 : StructType ) : StructType =
+L142 StructType ( v47 . m72 : + StructField ( v3159 . m1610 , DoubleType ) )
+L158 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L159 v155 [ DataFrame ] ( { val v5094 = v2210 . transform ( v50 ) val v5095 = v5094 . drop ( v4413 ) val v5096 = v3159 . m1613 + v397 . m171 ( ) . m172 val v5097 = v5095 . columns . contains ( v3994 ) val v5098 = if ( ! v5097 ) v5095 else v2508~2 . m1614 ( v5095 , v5096 , v3994 , v3159 . m1196 ) v2508~2 . m1616 ( v5098 , v5096 , v3159 . m1596 , v3159 . m1196 ) } , v50 . columns . m69 )
+L179 override def v159 ( v47 : StructType ) : StructType = v3351 . m1249 ( v47 )

@@ -1,0 +1,23 @@
+language scala
+L8 import org.apache.spark.TaskContext
+L9 import org.apache.spark.ml.util.MLReadable
+L10 import org.apache.spark.sql.Row
+L11 import org.apache.spark.sql.catalyst.encoders.ExpressionEncoder
+L12 import org.apache.spark.sql.types.{IntegerType,StringType,StructType}
+L22 lazy val v162 = Seq ( ( 0 , "n1475~2" , INT ) , ( 0 , "n1473~2" , INT ) , ( 0 , "n1474~2" , INT ) , ( 1 , "n1811" , INT ) , ( 1 , "n1812" , INT ) , ( 1 , "n1813" , INT ) , ( INT , "n1814" , INT ) , ( INT , "n1247~2" , INT ) , ( INT , "n1246~2" , INT ) , ( INT , "n1815" , INT ) , ( INT , "n1476~2" , INT ) , ( INT , "n1816" , INT ) ) . toDF ( v172 , v6343 , v6344 )
+L38 val v298 = new StructType ( ) . add ( v172 , IntegerType ) . add ( v6343 , StringType ) . add ( v6344 , IntegerType )
+L40 val v6345 = ExpressionEncoder ( v298 )
+L41 val v6346 = v298 . fieldIndex ( v172 )
+L43 val v6347 = v162 . repartition ( v6040 ) . select ( v172 , v6343 , v6344 ) . mapPartitions ( v6348 => { val v2883 = TaskContext . m40 val v6349 = v2883 . m1975 if ( v6349 == 1 ) { v6348 . flatMap ( v1 => { if ( v1 . getInt ( v6346 ) <= 0 ) None else Some ( v1 ) } ) } else { val v6350 = List ( Row ( 0 , "n1475~2" , INT ) , Row ( 1 , "n1811" , INT ) , Row ( INT , "n1247~2" , INT ) , Row ( INT , "n1815" , INT ) ) ( v6348 . m351 . union ( v6350 ) . union ( v6350 ) . union ( v6350 ) ) . m1343 } } ) ( v6345 ) . cache ( )
+L61 v6347 . foreachPartition {
+L61 v200 : v201 [ Row ] =>
+L63 val v2883 = TaskContext . m40
+L64 val v6349 = v2883 . m1975
+L68 val v6351 = new v4864 ( ) . setLabelCol ( v172 ) . m1441 ( v4869 . m1534 ) . transform ( v6347 )
+L72 v6351 . mapPartitions ( v6348 => { val v6352 = v6348 . map ( v1 => v1 . getInt ( v6346 ) ) . m238 . distinct . m335 . m351 val v6353 = ( 0 v2022 INT ) . m351 if ( v6352 != v6353 ) throw new v1856 ( s1809[letters,space] ) v6348 } ) ( v6345 ) . count ( )
+L81 val v6354 = new v4864 ( ) . setLabelCol ( v172 ) . m1441 ( v4869 . m788~2 ) . transform ( v6347 )
+L83 assert ( v6354 . count ( ) >= v6347 . count ( ) )
+L84 val v6355 = new v4864 ( ) . setLabelCol ( v172 ) . m1441 ( v4869 . m1535 ) . transform ( v6347 )
+L86 assert ( v6355 . count ( ) == v6347 . count ( ) )
+L89 def v2069 ( ) : Seq [ v2070 [ v4864 ] ] = List ( new v2070 ( new v4864 ( ) . setLabelCol ( v172 ) . m1441 ( v4869 . m1534 ) , v162 ) )
+L92 def v1649 : MLReadable [ _ ] = v4864

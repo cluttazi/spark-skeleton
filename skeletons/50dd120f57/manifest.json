@@ -1,0 +1,31 @@
+{
+ "counts": {
+  "files without Spark": 255,
+  "files: jvm": 653,
+  "files: python": 228,
+  "statements": 113882,
+  "statements kept": 29869
+ },
+ "format": 4,
+ "not_read": {
+  "another language": 1
+ },
+ "said_by": "nobody",
+ "spark_version": "unknown",
+ "unknown_methods": 2615,
+ "versions_in_build_files": {
+  "delta": [
+   "3.2.0"
+  ],
+  "pyspark": [
+   "3.5.0"
+  ],
+  "scala": [
+   "2.12"
+  ],
+  "spark in a build": [
+   "3.5.0",
+   "3.5.4"
+  ]
+ }
+}

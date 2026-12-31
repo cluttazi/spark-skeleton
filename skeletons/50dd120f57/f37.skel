@@ -1,0 +1,61 @@
+language scala
+L14 import org.apache.spark.OTHER.OTHER
+L15 import org.apache.spark.ml.{OTHER,OTHER,PipelineModel}
+L16 import org.apache.spark.ml.param.{Param,ParamValidators}
+L17 import org.apache.spark.ml.util.Identifiable
+L18 import org.apache.spark.sql.{Column,Row,functions=>OTHER}
+L19 import org.apache.spark.sql.expressions.UserDefinedFunction
+L20 import org.apache.spark.sql.types.{ArrayType,DataType,StructType}
+L180 override protected def v62 ( v1 : Row ) : Boolean = if ( v58 ( v1 , v270 ) )
+L186 protected def v830 ( v1 : Row ) : String =
+L189 val v831 = v66 ( v1 , v270 )
+L192 val v832 = v64 ( v1 , v833 ) . m74 ( Seq . fill ( v831 . m69 ) ( "" ) )
+L193 val v834 = ( if ( v832 . m69 == 1 ) { Seq . fill ( v831 . m69 ) ( v832 . head ) } else { v832 } ) . map ( v835 => Option ( v835 ) . m74 ( "" ) )
+L198 assert ( v834 . m69 == v831 . m69 )
+L199 v836 ( v831 . m77 . map { case ( v59~2 , v569 ) => v837 ( Some ( v834 ( v569 ) ) , v569 . m172 , Option ( v59~2 ) . m74 ( "" ) ) } ) . m90 . m107
+L203 val v838 = v64 ( v1 , v839 ) . m74 ( Seq . fill ( v831 . m69 ) ( "" ) )
+L204 val v840 = ( if ( v838 . m69 == 1 ) { Seq . fill ( v831 . m69 ) ( v838 . head ) } else { v838 } ) . map ( v841 => Option ( v841 ) . m74 ( "" ) )
+L209 assert ( v840 . m69 == v831 . m69 )
+L210 v842 ( v831 . m77 . map { case ( v59~2 , v569 ) => v843 ( Some ( v840 ( v569 ) ) , v569 . m172 , Option ( v59~2 ) . m74 ( "" ) ) } ) . m90 . m107
+L216 protected def v844 ( v1 : Row ) : String =
+L220 case "n150" | "n151" => v845 ( v66 ( v1 , v846 ) , v66 ( v1 , v847 ) , v66 ( v1 , v848 ) ) . m90 . m107
+L223 case "n152" | "n153" => v849 ( v66 ( v1 , v846 ) , v66 ( v1 , v847 ) ) . m90 . m107
+L225 case "n154" => v850 ( v66 ( v1 , v851 ) , v66 ( v1 , v846 ) , v66 ( v1 , v847 ) , v64 ( v1 , v852 ) , v66 ( v1 , v848 ) ) . m90 . m107
+L228 case "n155" => v853 ( v66 ( v1 , v846 ) , v66 ( v1 , v847 ) , v66 ( v1 , v854 ) , v66 ( v1 , v848 ) ) . m90 . m107
+L234 override protected def v78 : Row => Option [ v79 ] = v1 =>
+L243 protected def v855 ( v856 : Row ) : Option [ Seq [ Row ] ] =
+L244 Option ( v856 ) . map {
+L245 val v405~2 = v309 . getAs [ Row ] ( "n156" )
+L246 val v857 = v405~2 . getAs [ Row ] ( "n157" )
+L247 val v858 = v405~2 . getAs [ Seq [ Row ] ] ( "n158" ) . map ( v784 => ( v784 . getAs [ String ] ( "n106" ) , v784 ) ) . m44
+L249 val v423 = v405~2 . getAs [ Seq [ Row ] ] ( "n159" ) . map ( v253 => ( v253 . getAs [ String ] ( "n106" ) , v253 ) ) . m44
+L251 val v847 = v405~2 . getAs [ String ] ( "n160" )
+L252 ( 0 v859 ( v858 . m239 + v423 . m239 ) ) . map {
+L253 Row . fromSeq ( Seq ( v857 , v858 . get ( v569 . m172 ) , v423 . get ( v569 . m172 ) , v847 ) )
+L263 private def v860 : StructType =
+L264 val v242 = v120 . m79 [ StructType ]
+L265 val v405~2 = v242 ( "n156" ) . m78 . m79 [ StructType ]
+L266 new StructType ( ) . add ( "n157" , v405~2 ( "n157" ) . m78 ) . add ( "n158" , v405~2 ( "n158" ) . m78 . m79 [ ArrayType ] . m111 ) . add ( "n159" , v405~2 ( "n159" ) . m78 . m79 [ ArrayType ] . m111 ) . add ( "n160" , v405~2 ( "n160" ) . m78 )
+L273 protected def v861 : UserDefinedFunction =
+L274 val v509 = ArrayType ( v860 )
+L275 v203 . m83 ( v855 _ , v509 )
+L278 private def v862 ( v253 : Column ) : Column =
+L279 v165~2 . when ( v253 . isNotNull , v165~2 . struct ( v165~2 . to_json ( v253 ) . as ( "n24" ) , v165~2 . lit ( null ) . cast ( v243 . m94 ( "n25" ) . m78 ) . as ( "n25" ) ) )
+L285 private def v863 ( v379 : Column ) : Column =
+L286 val v509 = v860
+L287 v165~2 . when ( v379 . isNotNull , v165~2 . struct ( v379 . getField ( "n157" ) . as ( "n157" ) , v379 . getField ( "n158" ) . as ( "n158" ) , v165~2 . lit ( null ) . cast ( v509 ( "n159" ) . m78 ) . as ( "n159" ) , v379 . getField ( "n160" ) . as ( "n160" ) ) ) . otherwise ( v165~2 . lit ( null ) . cast ( v509 ) )
+L295 private def v864 ( v50 : org . apache . spark . sql . Dataset [ _ ] ) : org . apache . spark . sql . DataFrame =
+L297 val v55 = v50 . toDF
+L298 val v379 = v165~2 . col ( v146 )
+L299 val v865 = v379 . getField ( "n159" )
+L300 v55 . withColumn ( v151 , v165~2 . coalesce ( v165~2 . col ( v151 ) , v862 ( v865 ) ) ) . withColumn ( v146 , v165~2 . when ( v865 . isNotNull , v863 ( v379 ) ) . otherwise ( v379 ) )
+L304 override protected def v136 ( v47 : StructType ) : PipelineModel =
+L306 val v866 = if ( v867 ( v47 ) )
+L311 val v868 = v866 . map ( _ . transformSchema ( v47 ) ) . m74 ( v47 )
+L313 val v869 = super . m352 ( v868 )
+L315 val v324 = new v792 ( ) . setInputCol ( v146 ) . setOutputCol ( v146 ) . m344 ( v861 )
+L320 val v870 = if ( v867 ( v47 ) )
+L326 val v871 = if ( v867 ( v47 ) )
+L327 Some ( v143 ( v864 _ ) . m259 ( ( v47 : StructType ) => v47 ) )
+L332 v153 . m68 ( Array ( v866 , Some ( v869 ) , Some ( v324 ) , v870 , v871 ) . m354 )
+L337 override protected def v120 : DataType = v872 match

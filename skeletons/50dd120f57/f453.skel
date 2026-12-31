@@ -1,0 +1,42 @@
+language scala
+L8 import org.apache.spark.ml.Transformer
+L9 import org.apache.spark.ml.util.MLReadable
+L10 import org.apache.spark.sql.DataFrame
+L11 import org.apache.spark.sql.types.{DoubleType,StringType,StructField,StructType}
+L12 import org.apache.spark.sql.{functions=>OTHER}
+L21 def v5468 : DataFrame =
+L22 spark . createDataFrame ( Seq ( ( 0 , INT , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) , ( 0 , 1 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) , ( 0 , 0 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) ) ) . toDF ( v5469 , "n1497" , "n1498" , "n1499" , "n1500" )
+L39 val v50 = v5468
+L41 val v1686 = v5470 . fit ( v50 )
+L42 val v3163~2 = new v3163 ( ) . m1756 ( Array ( v1686 . m79 [ Transformer ] , v1686 . m79 [ Transformer ] ) ) . m1226 ( v3169 . m1553 )
+L45 val v3164~2 = v3163~2 . fit ( v50 )
+L46 v3164~2 . transform ( v50 )
+L50 val v50 : DataFrame = v5468
+L52 val v1686 = v5471 . fit ( v50 )
+L54 val v3163~2 = new v3163 ( ) . m1756 ( Array ( v1686 . m79 [ Transformer ] , v1686 . m79 [ Transformer ] ) ) . m1226 ( v3169 . m1556 )
+L57 val v3164~2 = v3163~2 . fit ( v50 )
+L60 v3164~2 . save ( v5472 . m172 )
+L65 val v50 : DataFrame = v5468
+L66 val v1686 = v5473 . setLabelCol ( v5469 ) . fit ( v50 )
+L67 val v3164~2 = new v3163 ( ) . m1756 ( Array ( v1686 . m79 [ Transformer ] , v1686 . m79 [ Transformer ] ) ) . m1226 ( v3169 . m1559 ) . fit ( v50 )
+L73 v3164~2 . save ( v5472 . m172 )
+L78 val v50 : DataFrame = v5468
+L79 val v1686 = v5473 . setLabelCol ( v5469 ) . fit ( v50 )
+L81 new v3163 ( ) . m1756 ( Array ( v1686 . m79 [ Transformer ] ) ) . m1226 ( "n1501" ) . fit ( v50 )
+L91 val v50 : DataFrame = v5468
+L97 val v5474 = v5471 . fit ( v50 )
+L98 val v5475 = v5476 . fit ( v50 )
+L99 val v5477 = v5478 . fit ( v50 )
+L100 val v5479 = v5480 . fit ( v50 )
+L101 val v5481 = v5470 . fit ( v50 )
+L103 val v3163~2 = new v3163 ( ) . m1756 ( Array ( v5474 . m79 [ Transformer ] , v5475 , v5477 , v5479 , v5481 ) ) . m1226 ( v3169 . m1556 )
+L106 val v3164~2 = v3163~2 . fit ( v50 )
+L108 assert ( v3164~2 . m1038 . schema == StructType ( Seq ( StructField ( v3163 . m1757 , StringType , true ) , StructField ( v3163 . m1758 , DoubleType , false ) , StructField ( v3163 . m1759 , StringType , true ) ) ) )
+L113 assert ( v3164~2 . m1038 . count ( ) == INT )
+L115 v3164~2 . m1038 . select ( v3163 . m1758 ) . collect ( ) . foreach ( v25 => assert ( v25 . getDouble ( 0 ) >= FLOAT ) )
+L120 val v5482 = v3164~2 . m1038 . select ( v165~2 . max ( v3163 . m1758 ) ) . collect ( ) . head . getDouble ( 0 )
+L126 val v5483 = v3164~2 . m1038 . where ( v165~2 . col ( v3163 . m1758 ) >= v5482 ) . select ( v3163 . m1757 ) . collect ( ) . map ( _ . getString ( 0 ) )
+L132 assert ( v5483 . contains ( v3164~2 . m1032 . m574 ) )
+L135 val v1649 : MLReadable [ _ ] = v3163
+L136 val v2229 : MLReadable [ _ ] = v3164
+L138 override def v2069 ( ) : Seq [ v2070 [ v3163 ] ] = Seq ( new v2070 ( { val v5470 = v5484 . setLabelCol ( v5469 ) val v1686 = v5470 . fit ( v5468 ) new v3163 ( ) . m1756 ( Array ( v1686 . m79 [ Transformer ] , v1686 ) ) . m1226 ( v3169 . m1553 ) } , v5468 ) )

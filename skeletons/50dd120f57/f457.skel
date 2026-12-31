@@ -1,0 +1,26 @@
+language scala
+L9 import org.apache.spark.ml.Estimator
+L10 import org.apache.spark.ml.classification.star
+L11 import org.apache.spark.ml.param.Param
+L12 import org.apache.spark.ml.util.MLReadable
+L13 import org.apache.spark.sql.DataFrame
+L24 def v5468 : DataFrame =
+L25 spark . createDataFrame ( Seq ( ( 0 , INT , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) , ( 0 , 1 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) , ( 0 , 0 , FLOAT , FLOAT , 0 ) , ( 1 , INT , FLOAT , FLOAT , 1 ) , ( 0 , INT , FLOAT , FLOAT , INT ) , ( 1 , INT , FLOAT , FLOAT , INT ) ) ) . toDF ( v5469 , "n1497" , "n1498" , "n1499" , "n1500" )
+L102 val v50 : DataFrame = spark . read . format ( "n264.n1507.n276.n415" ) . option ( "header" , "true" ) . option ( "inferSchema" , "true" ) . option ( "n1508" , "false" ) . option ( "n414" , if ( v288~2 . m880 ( s1500[letters] ) ) "," else "\\t" ) . load ( v5506 )
+L109 val v603 = v3246 [ Estimator [ _ ] ] ( )
+L114 v603 + = v5471
+L115 v3239 ++ = v5460 . m1753 ( v5471 . m569 . m79 [ LogisticRegression ] )
+L117 v603 + = v5476
+L118 v3239 ++ = v5460 . m1753 ( v5476 . m569 . m79 [ DecisionTreeClassifier ] )
+L120 v603 + = v5470
+L121 v3239 ++ = v5460 . m1753 ( v5470 . m569 . m79 [ RandomForestClassifier ] )
+L127 v603 + = v5478
+L128 v3239 ++ = v5460 . m1753 ( v5478 . m569 . m79 [ GBTClassifier ] )
+L130 v603 + = v5507
+L131 v3239 ++ = v5460 . m1753 ( v5507 . m569 . m79 [ MultilayerPerceptronClassifier ] )
+L137 v603 + = v5480
+L138 v3239 ++ = v5460 . m1753 ( v5480 . m569 . m79 [ NaiveBayes ] )
+L144 new v3228 ( ) . m1756 ( v603 . m238 ) . m1226 ( v3169 . m1553 ) . setNumFolds ( INT ) . m1760 ( INT ) . setParallelism ( 1 ) . m1761 ( v5508 ) . setSeed ( INT ) . fit ( v50 )
+L156 val v1649 : MLReadable [ _ ] = v3228
+L157 val v2229 : MLReadable [ _ ] = v3229
+L159 def v2069 ( ) : Seq [ v2070 [ v3228 ] ] = Seq ( new v2070 ( { val v5471 = v5473 . setLabelCol ( v5469 ) val v5476 = v5509 . setLabelCol ( v5469 ) val v603 = v3246 [ Estimator [ _ ] ] ( ) val v3239 = v3246 [ ( Param [ _ ] , v3158 [ _ ] ) ] ( ) v3239 ++ = v5460 . m1753 ( v5471 . m569 . m79 [ LogisticRegression ] ) v3239 ++ = v5460 . m1753 ( v5476 . m569 . m79 [ DecisionTreeClassifier ] ) v603 + = v5471 v603 + = v5476 val v5508 = new v5508~2 ( v3239 . m238 ) new v3228 ( ) . m1756 ( v603 . m238 ) . m1226 ( v3169 . m1553 ) . setNumFolds ( INT ) . m1760 ( INT ) . setParallelism ( 1 ) . m1761 ( v5508 ) . setSeed ( INT ) } , v5468 ) )

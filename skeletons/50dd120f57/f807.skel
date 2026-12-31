@@ -1,0 +1,6 @@
+language PY
+L1 import SparkSession
+L3 import pyspark
+L5 v8357 = pyspark.SparkConf().setAll([("spark.hadoop.fs.OTHER.OTHER.OTHER", "n274.n275.n2288.n547.n266.n2289"), ("spark.hadoop.fs.OTHER.OTHER.OTHER", "n274.n275.n2288.n547.n266.n2290"), ("spark.hadoop.fs.OTHER.OTHER", "n274.n275.n2288.n547.n266.n2291"), ("spark.hadoop.fs.OTHER.OTHER", "n274.n275.n2288.n547.n266.n2291"), ("spark.hadoop.fs.OTHER.OTHER.OTHER.OTHER.OTHER.OTHER", "n274.n275.n2288.n547.n266.n2291"), ("spark.jars.packages", ((s1249[digits,letters] + v1465.m2468("n2292", s2333[digits])) + s2334[digits,letters])), ("spark.jars.repositories", s1248[letters])])
+L40 spark = SparkSession.builder.master(s1251[letters]).appName(s2335[letters,space]).config(conf=v8357).getOrCreate()
+L46 sc = spark.sparkContext

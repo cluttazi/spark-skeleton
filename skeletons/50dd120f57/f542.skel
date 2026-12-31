@@ -1,0 +1,13 @@
+language scala
+L8 import org.apache.spark.sql.SparkSession
+L131 val v212 = SparkSession . getActiveSession
+L132 SparkSession . setActiveSession ( spark )
+L133 try v165 finally v212 . foreach ( SparkSession . m764 )
+L141 val v4395 = spark . sparkContext . m470
+L143 v4395 . set ( "n621.n1719.n106" , s1703[letters] )
+L146 v4395 . unset ( "n621.n1719.n106" )
+L154 spark . conf . set ( "n621.n622.n106" , s1704[letters] )
+L157 spark . conf . unset ( "n621.n622.n106" )
+L173 val v1575 = new v1575~2 ( new v5504 { override def v657 ( ) : Unit = try { SparkSession . clearActiveSession ( ) assert ( v134 . m1914 . isEmpty ) } catch { case v307 : v1838 => v328 = Some ( v307 ) } } )
+L182 v1575 . start ( )
+L183 v1575 . join ( )

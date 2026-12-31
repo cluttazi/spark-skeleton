@@ -1,0 +1,15 @@
+language scala
+L11 import org.apache.spark.ml.util.MLReadable
+L18 spark . sparkContext . setLogLevel ( "n1543" )
+L65 private lazy val v55 = v1464 . toDF ( "n1408" , "n143~2" , "n1405" , "n1406" , "n1407" )
+L79 val v11 = v3146 . fit ( v55 ) . m1777
+L81 assert ( v11 . m1784 . m40 === 0 )
+L84 val v3306 = v11 . m1785 . m40 . m1322
+L85 assert ( sum ( v3306 ) === 1 )
+L86 assert ( v3306 . m239 === INT )
+L89 assert ( math . abs ( v3306 ( INT ) - FLOAT ) < FLOAT )
+L90 assert ( v11 . m1669 === FLOAT )
+L91 assert ( v11 . m1671 === FLOAT )
+L94 override def v2069 ( ) : Seq [ v2070 [ v5297 ] ] = Seq ( new v2070 ( v3146 , v55 , v55 ) )
+L98 override def v1649 : MLReadable [ _ ] = v5297
+L100 override def v2229 : MLReadable [ _ ] = v2891

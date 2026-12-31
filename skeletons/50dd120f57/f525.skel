@@ -1,0 +1,18 @@
+language scala
+L27 val v12 = v1450 . m1899 ( spark , Map . empty , new v39~2 ( s1650[letters] ) )
+L28 assert ( ! v12 )
+L33 val v47 = v1450 . inferSchema ( spark , Map . empty , Seq . empty )
+L34 assert ( v47 . m47 )
+L35 assert ( v47 . m40 === v4279 . m132~2 )
+L71 val v55 = spark . read . format ( v1829 [ v4277 ] . m153 ) . load ( v5995 . m814 )
+L72 assert ( v55 . count ( ) >= 1 )
+L73 assert ( v55 . schema === v4279 . m132~2 )
+L85 val v55 = spark . read . format ( v1829 [ v4277 ] . m153 ) . load ( v5995 . m814 )
+L86 val v1 = v55 . collect ( ) . head
+L87 val v184 = v1 . getStruct ( 0 )
+L88 val v1442 = v184 . getAs [ Array [ v583 ] ] ( "n188" )
+L89 assert ( v1442 . m829 ( v5996 ) )
+L104 val v55 = spark . read . format ( v1829 [ v4277 ] . m153 ) . option ( "n1340" , s1651[digits] ) . load ( v5995 . m814 )
+L107 assert ( v55 . count ( ) === 0 )
+L120 val v55 = spark . read . format ( v1829 [ v4277 ] . m153 ) . load ( v5995 . m814 )
+L121 assert ( v55 . count ( ) === INT )

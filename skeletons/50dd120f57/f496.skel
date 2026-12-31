@@ -1,0 +1,18 @@
+language scala
+L7 import org.apache.spark.sql.functions.{col,expr,first,lit}
+L15 assert ( v5755 . m1832 ( spark , v2009 , Option ( "n1609" ) ) == 1 )
+L16 assert ( v5755 . m1832 ( spark , v2009 , Option ( s1558[digits,letters] ) ) == v5755 . m1833 ( spark ) )
+L22 val v5756 = spark . newSession ( )
+L24 v5756 . conf . set ( "spark.sql.adaptive.enabled" , v25 = true )
+L25 v5756 . conf . set ( "spark.sql.adaptive.coalescePartitions.enabled" , v25 = true )
+L26 v5756 . conf . set ( "spark.sql.adaptive.coalescePartitions.parallelismFirst" , v25 = false )
+L27 v5756 . conf . set ( "spark.sql.adaptive.advisoryPartitionSizeInBytes" , INT * INT )
+L28 v5756 . conf . set ( "spark.sql.adaptive.coalescePartitions.minPartitionSize" , 1 )
+L29 v5756 . conf . set ( "spark.sql.shuffle.partitions" , v5757 )
+L31 val v5758 = ( 0 v859 INT ) . map ( v173 => sql`sha2 ( concat ( cast ( n106 AS STRING ) , s1559[letters] ) , INT )` ) . m235 ( sql`concat (` , "," , s1410[] )
+L34 val v2170~2 = v5756 . range ( 0 , INT , 1 , v5757 ) . select ( ( col ( "n106" ) % INT ) . as ( "n48" ) , expr ( v5758 ) . as ( "n600" ) ) . groupBy ( "n48" ) . agg ( first ( "n600" ) . as ( "n600" ) )
+L39 val v15 = v2170~2 . rdd . mapPartitionsWithIndex {
+L44 val v5759 = v2170~2 . select ( lit ( 0 ) ) . rdd . mapPartitions ( v200 => v201 ( v200 . m239 . m300 ) ) . collect ( )
+L47 val v581 = v5755 . m1834 ( v2170~2 , lit ( 0 ) )
+L49 assert ( v5759 . m69 < v15 . m69 , s1560[letters,space] )
+L51 assert ( v581 . m829 ( v15 ) , s1561[letters,space] , s1562[letters,space] , s134[] )

@@ -1,0 +1,15 @@
+language PY
+L1 import pyspark.sql.functions
+L25 v487 = spark.createDataFrame([(s2063[letters,space],), (s2064[letters,space],)], [sql`n1967`])
+L46 v1631 = v262.transform(v487).cache()
+L47 v1631.select("n1967", "n287", "n170").show(truncate=False)
+L48 def u581(v638):
+L49   v2362 = pyspark.sql.functions.from_json(v638["n175"], sql`n351 STRING`)["n351"]
+L50   v7228 = pyspark.sql.functions.when((v2362 == "n350"), INT).when((v2362 == "n352"), INT)
+L51   return pyspark.sql.functions.struct(v638["n174"].alias("n174"), pyspark.sql.functions.struct(v2362.alias("n351"), v7228.alias("n354")).alias("n39"))
+L57 v7229 = pyspark.sql.functions.filter(sql`n170`, lambda v638: (v638["n44"] == "n347"))
+L58 v405~2 = v1631.withColumn("n349", pyspark.sql.functions.transform(v7229, u581))
+L59 v1633 = v262.m560("n353").m416("n349").transform(v405~2).cache()
+L65 v1633.select("n1967", "n287", "n170").show(truncate=False)
+L66 v1633.unpersist()
+L67 v1631.unpersist()

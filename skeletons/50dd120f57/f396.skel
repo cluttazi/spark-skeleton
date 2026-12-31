@@ -1,0 +1,12 @@
+language scala
+L10 import org.apache.spark.ml.param.{Param,ParamMap}
+L11 import org.apache.spark.ml.util.Identifiable
+L12 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L13 import org.apache.spark.sql.functions.udf
+L14 import org.apache.spark.sql.types.{StringType,StructField,StructType}
+L15 import org.apache.spark.sql.{DataFrame,Dataset}
+L98 class v4915 ( val v125 : String ) extends Transformer with v769 with v127 with v770 with v129 with v134
+L131 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L132 v155 [ DataFrame ] ( { val spark = v50 . sparkSession val v460 = v50 . columns . indexOf ( v639 ) val v4916 = new v4916~2 ( v4917 = v4918 ( v4919 ) ) . m1544 ( v3612 ) val v4920 = spark . sparkContext . broadcast ( v4916 ) v231 ( v460 != - 1 , s1441[letters,space] ) val v4921 : String => String = v4920 . m125 . m1545 val v4922 = udf ( v4921 ) v50 . withColumn ( v146 , v4922 ( v50 ( v639 ) ) . as ( v146 ) ) } , v50 . columns . m69 )
+L146 def v159 ( v47 : StructType ) : StructType =
+L147 v47 . add ( StructField ( v146 , StringType ) )

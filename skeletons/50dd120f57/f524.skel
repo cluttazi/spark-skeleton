@@ -1,0 +1,7 @@
+language scala
+L8 import org.apache.spark.ml.util.MLReadable
+L15 val v405~2 = v5994 . transform ( v1954 )
+L16 val v4194 = v3791 . m1333 ( v405~2 . collect ( ) ( 0 ) . getStruct ( 1 ) )
+L17 assert ( v4194 . m1898 . m69 === INT )
+L18 assert ( v4194 . m1898 . head . m69 == INT )
+L24 override def v1649 : MLReadable [ _ ] = v3782

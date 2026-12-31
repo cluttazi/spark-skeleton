@@ -1,0 +1,15 @@
+language scala
+L7 import org.apache.spark.sql.types.{StringType,StructField}
+L13 val v55 = Seq ( s1245[letters,space] ) . toDF ( "n182" )
+L18 val v12 = v6378 . transform ( v55 ) . select ( "n360" ) . collect ( )
+L19 assert ( v12 . head . getString ( 0 ) === s1817[letters,space] )
+L23 val v55 = Seq ( s1245[letters,space] ) . toDF ( "n182" )
+L28 val v12 = v6378 . transform ( v55 ) . select ( "n360" ) . collect ( )
+L29 assert ( v12 . head . getString ( 0 ) === s1245[letters,space] )
+L33 val v55 = Seq ( s1818[letters,space] ) . toDF ( "n182" )
+L38 val v12 = v6378 . transform ( v55 ) . select ( "n360" ) . collect ( )
+L39 assert ( v12 . head . getString ( 0 ) === s1819[letters,space] )
+L43 val v55 = Seq ( "n660~2" ) . toDF ( "n182" )
+L47 val v47 = v6378 . transformSchema ( v55 . schema )
+L48 assert ( v47 . fieldNames . contains ( "n360" ) )
+L49 assert ( v47 ( v47 . fieldIndex ( "n360" ) ) === StructField ( "n360" , StringType ) )

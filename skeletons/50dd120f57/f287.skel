@@ -1,0 +1,8 @@
+language scala
+L9 import org.apache.spark.ml.OTHER
+L10 import org.apache.spark.ml.param.{Param,Params}
+L11 import org.apache.spark.sql.SparkSession
+L23 def v1944 ( v808 : v59 , v1061 : SparkSession , v39 : v39~2 , v3672 : Boolean ) : Unit =
+L24 v2393 . m1306 [ v59 ] ( v3673 . m1307 , v1061 , v3674 ) . write ( v808 , v39 , v3672 )
+L28 def v1818 ( v1061 : SparkSession , v39 : v39~2 ) : v59 =
+L29 v2393 . m1306 [ v59 ] ( v3673 . m1307 , v1061 , v3674 ) . read ( v39 )

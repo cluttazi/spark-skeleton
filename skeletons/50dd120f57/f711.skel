@@ -1,0 +1,5 @@
+language scala
+L8 import org.apache.spark.broadcast.Broadcast
+L9 import org.apache.spark.sql.Row
+L10 import org.apache.spark.sql.types.StructType
+L30 case class v7464 ( v7494 : Int , v7660 : v4855 [ v7574~2 ] , v47 : StructType , v5024 : Int , v7529 : Int , v7557 : v7533 , v7575 : v7575~2 , v7608 : v7608~2 , v7563 : String , v3779 : Option [ Array [ String ] ] , v7521 : Int , v7525 : Option [ Broadcast [ Array [ Row ] ] ] , v7546 : Option [ Array [ v583 ] ] , v7538 : Option [ Array [ Long ] ] ) extends v458

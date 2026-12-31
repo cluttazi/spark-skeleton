@@ -1,0 +1,98 @@
+language scala
+L14 import org.apache.spark.SparkConf
+L15 import org.apache.spark.ml.OTHER
+L16 import org.apache.spark.ml.param.{IntParam,Param,ParamValidators}
+L17 import org.apache.spark.sql.{DataFrame,SparkSession}
+L18 import org.apache.spark.sql.functions.monotonically_increasing_id
+L19 import org.apache.spark.sql.types.{DataType,LongType,StructField,StructType}
+L85 def v407 ( spark : SparkSession ) : DataFrame = v571 ( "n91" , v572 . m248 ( this , spark ) )
+L90 abstract override def v159 ( v47 : StructType ) : StructType =
+L91 val v699 = super . transformSchema ( v47 )
+L92 if ( v575 ( v221 ) ) v645 . m100 ( v699 ) else v699
+L113 def v452 ( v198 : String ) : StructType = v700 ( v367 . m306 ( v198 ) )
+L115 def v429 ( v183 : DataType ) : DataType = v367 . m147 ( v183 )
+L117 def v440 ( v183 : DataType ) : DataType = v367 . m285 ( v183 )
+L119 def v448 ( v47 : StructType ) : String = v700 ( v367 . m155 ( v47 ) )
+L121 def v441 ( v442 : DataFrame , v47 : StructType ) : DataFrame = v700 ( v367 . m174 ( v442 , v47 ) )
+L123 def v444 ( v442 : DataFrame , v47 : StructType ) : DataFrame = v700 ( v367 . m187 ( v442 , v47 ) )
+L125 def v369 ( v47 : StructType ) : StructType = v700
+L126 v367 . m98 ( v47 )
+L127 v367 . m145 ( v47 )
+L128 v367 . m146 ( v47 ) . m79 [ StructType ]
+L133 private [ v586 ] object v701 extends v360 ( v361 ( v362 = "n119" , v363 = "n27" , v364 = LongType , v365 = s88[letters] , v366 = v645 ) )
+L156 private def v210 [ v59 ] ( spark : SparkSession ) ( v211 : => v59 ) : v59 =
+L157 val v212 = SparkSession . getActiveSession
+L158 SparkSession . setActiveSession ( spark )
+L160 v212 match
+L161 case Some ( v213 ) => SparkSession . setActiveSession ( v213 )
+L162 case None => SparkSession . clearActiveSession ( )
+L176 def v702 ( v27 : v586~2 , v47 : StructType ) : Unit =
+L183 v645 . m100 ( v47 )
+L184 v645 . m100 ( StructType ( Seq ( StructField ( v27 . m261 , v577 . m251 ) , StructField ( v27 . m262 , v243 . m94 ) ) ) )
+L195 def v703 ( v264 : SparkConf ) : Unit = if ( v264 . getBoolean ( "spark.speculation" , v704 = false ) ) v705 . m307 ( )
+L200 private def v706 ( v27 : v586~2 , v162 : StructType , v574 : ( String , String ) => Boolean ) : StructType =
+L202 val v699 = v27 . m299 ( v162 , v574 ) . transformSchema ( v162 )
+L203 val v163 = v699 . m72 . filter ( v3 => Set ( v27 . m261 , v27 . m262 ) ( v3 . m41 ) )
+L204 v231 ( v699 . fieldNames . m71 == v162 . fieldNames . m71 ++ v163 . map ( _ . m41 ) && v163 . m69 == INT , s89[letters,space] )
+L206 v645 . m100 ( StructType ( v163 ) )
+L263 def v378 ( v27 : v586~2 , v162 : StructType , v379 : StructType , spark : SparkSession ) : String =
+L266 val v380 = v381 ( v257 ( "n31" -> v382 ( v360 . m150 ) , "n32" -> v258 ( v383 . m151 ) , "n33" -> v258 ( spark . m151 ) , "n34" -> v258 ( v27 . m152 . m153 ) , "n35" -> v384 ( v707 ( v27 ) ) , "n36" -> v257 ( v708 ) , "n38" -> v645 . m155 ( v162 ) . m156 , "n39" -> v645 . m155 ( v379 ) . m156 ) )
+L275 v701 . m157 ( v386 . m158 ( s38[digits,letters] ) . m159 ( v380 . getBytes ( v387 . m160 ) ) )
+L278 def v388 ( v27 : v586~2 , spark : SparkSession , v389 : v390 ) : Unit =
+L280 v231 ( v389 . m161 == v383 . m151 && v389 . m162 == spark . m151 , s90[letters,space,edge] + s40[letters,space] )
+L283 val v163 = v706 ( v27 , v389 . m165 , v138 . m249 ( spark . m308 ) )
+L284 v231 ( v378 ( v27 , v389 . m165 , v163 , spark ) == v389 . m166 , s91[letters,space,edge] + s92[letters,space,edge] + s93[letters,space] )
+L290 def v154 ( v27 : v586~2 , v50 : DataFrame , v392 : String => Unit = v395 ) : DataFrame = v210 ( v50 . sparkSession )
+L292 v231 ( ! v50 . isStreaming , s94[letters,space] )
+L294 val spark = v50 . sparkSession
+L296 val v163 = v706 ( v393 , v50 . schema , v138 . m249 ( v50 ) )
+L297 val v39 = v701 . m167 ( spark , v393 . m168 )
+L298 v701 . m169 ( spark , v39 )
+L299 val v162 = v645 . m100 ( v50 . schema )
+L301 v645 . m100 ( StructType ( v162 . m72 ++ v163 . m72 ) )
+L303 v231 ( ! ( v162 . fieldNames ++ v163 . fieldNames ) . exists ( _ . m170 ( v6 ) ) , s95[letters,space] )
+L306 val v389 = v390 ( v397 . m171 ( ) . m172 , v383 . m151 , spark . m151 , v378 ( v393 , v162 , v163 , spark ) , v645 . m155 ( v162 ) , v645 . m155 ( v163 ) , v398 ( v393 ) , v6 , "n41" , None , None , Some ( v105 ) ) ( v701 . m173 )
+L310 val v399 = v50 . select ( monotonically_increasing_id ( ) . as ( v6 ) + : v50 . columns . map ( v701 . m81 ) : _ * )
+L312 val v400 = v645 . m174 ( v399 , v389 . m175 ( v162 ) )
+L313 v703 ( spark . sparkContext . m309 )
+L314 v701 . m176 ( spark , v39 , v389 , ( ) => v392 ( "n42" ) )
+L316 v701 . m177 ( v39 , v400 )
+L318 val v401 = v709 ( spark , v39 , v389 , v105 , v392 )
+L319 new v643 ( v393 , spark , v39 , v401 , v105 , v392 ) . m310 ( )
+L322 private def v709 ( spark : SparkSession , v39 : String , v389 : v390 , v105 : String , v392 : String => Unit ) : v390 =
+L324 val ( v404 , v194 ) = v701 . m178 ( spark , v39 , v389 )
+L328 v701 . m179 ( spark , v39 , v19 , v389 . m175 ( v389 . m180 ) )
+L331 val v401 = v701 . m181 ( spark , v39 , v389 , v105 , v404 , v406 )
+L333 v401
+L336 def v407 ( v27 : v586~2 , spark : SparkSession , v392 : String => Unit = v395 ) : DataFrame = v210 ( spark )
+L341 val v39 = v701 . m167 ( spark , v393 . m168 )
+L342 v701 . m169 ( spark , v39 )
+L344 val v389 = v701 . m182 ( spark , v39 )
+L345 v701 . m183 ( v389 )
+L346 if ( v389 . m163 != "n40" ) v701 . m184 ( v389 )
+L347 v393 . m311 ( v409 ( v389 ) )
+L348 v388 ( v393 , spark , v389 )
+L349 if ( v389 . m163 == "n40" )
+L350 v379 ( spark , v39 , v389 )
+L352 v703 ( spark . sparkContext . m309 )
+L354 val v105 = v701 . m192 ( spark , v39 , v389 )
+L356 new v643 ( v393 , spark , v39 , v389 , v105 , v392 ) . m310 ( )
+L360 def v413 ( spark : SparkSession , v39 : String , v389 : v390 , v19 : String , v659 : Boolean ) : v414 = v701 . m193 ( spark , v39 , v389 , v19 , v389 . m175 ( v389 . m180 ) , v659 )
+L365 private def v379 ( spark : SparkSession , v39 : String , v389 : v390 ) : DataFrame =
+L366 val v405~2 = v413 ( spark , v39 , v389 , v405 , v659 = true )
+L367 val v162 = v645 . m187 ( v701 . m186 ( spark , v39 , v389 ) , v389 . m175 ( v389 . m165 ) )
+L369 val v163 = v645 . m187 ( v405~2 . m190 , v389 . m175 ( v389 . m180 ) )
+L370 v162 . join ( v163 , Seq ( v389 . m188 ) ) . select ( ( v389 . m165 . fieldNames ++ v389 . m180 . fieldNames ) . map ( v701 . m81 ) : _ * )
+L374 private def v422 ( spark : SparkSession , v221 : String ) : ( String , v390 ) =
+L375 val ( v39 , v389 ) = v701 . m196 ( spark , v221 )
+L380 def v220 ( spark : SparkSession , v221 : String ) : DataFrame = v210 ( spark )
+L381 val ( v39 , v389 ) = v422 ( spark , v221 )
+L382 v379 ( spark , v39 , v389 )
+L385 def v223 ( spark : SparkSession , v221 : String ) : v573 = v210 ( spark )
+L387 val ( v39 , v389 ) = v422 ( spark , v221 )
+L388 val v405~2 = v413 ( spark , v39 , v389 , v405 , v659 = true )
+L389 val v658 = v413 ( spark , v39 , v389 , v658~2 , v659 = false )
+L391 val v423 = v405~2 . m190 . filter ( v622 . isNotNull ) . count ( )
+L392 v573 ( v360 . m150 , v389 . runId , v389 . m163 , v389 . m191 . m40 , v658 . count , v405~2 . count , v389 . m191 . m40 - v405~2 . count , v423 , v389 . m197 , v405~2 . m151 )
+L397 def v226 ( spark : SparkSession , v221 : String , v227 : String , v228 : Boolean ) : Unit = v210 ( spark )
+L399 v701 . m198 ( spark , v221 , v227 , v228 )

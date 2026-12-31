@@ -1,0 +1,5 @@
+language scala
+L7 import org.apache.spark.ml.Model
+L8 import org.apache.spark.ml.param.Params
+L14 class v4444 ( v783 : Params , v19 : String , v784 : String , v785 : Model [ _ < : Model [ _ ] ] => Boolean ) extends v4336 [ Model [ _ < : Model [ _ ] ] ] ( v783 , v19 , v784 , v785 ) with v4440 [ Model [ _ < : Model [ _ ] ] ]
+L18 def this ( v783 : Params , v19 : String , v784 : String ) = this ( v783 , v19 , v784 , ( _ : Model [ _ < : Model [ _ ] ] ) => true )

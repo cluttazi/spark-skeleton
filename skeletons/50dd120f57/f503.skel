@@ -1,0 +1,48 @@
+language scala
+L12 import org.apache.spark.ml.classification.{LogisticRegression,LogisticRegressionModel}
+L13 import org.apache.spark.ml.feature.{OneHotEncoder,StringIndexer,VectorAssembler}
+L14 import org.apache.spark.ml.linalg.Vector
+L15 import org.apache.spark.ml.util.MLReadable
+L16 import org.apache.spark.ml.{Pipeline,PipelineModel}
+L17 import org.apache.spark.sql.DataFrame
+L29 lazy val v1464 : DataFrame = Seq ( ( - FLOAT , 0 ) , ( - FLOAT , 0 ) , ( FLOAT , 1 ) , ( FLOAT , 1 ) ) toDF ( "n1497" , "n64" )
+L36 lazy val v1686 : PipelineModel =
+L37 val v5782 = new VectorAssembler ( ) . setInputCols ( Array ( "n1497" ) ) . setOutputCol ( "n703" )
+L38 val v3348 = new LogisticRegression ( ) . setLabelCol ( "n64" ) . setFeaturesCol ( "n703" )
+L42 val v692 = new Pipeline ( ) . setStages ( Array ( v5782 , v3348 ) )
+L43 v692 . fit ( v1464 )
+L46 lazy val v330 : DataFrame = Seq ( v1771 ( FLOAT ) ) toDF "n1497"
+L50 lazy val v5762~2 : v5783 = v5762 . m1848 . setInputCols ( Array ( "n1497" ) ) . setOutputCol ( "n699" ) . m1849 ( v1464 ) . m1850 ( FLOAT ) . m1846 ( INT ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1841 ( Array ( 0 , 1 ) )
+L63 val v5784 = v1686 . stages ( 1 ) . m79 [ LogisticRegressionModel ] . m1267 . m238 . head
+L64 assert ( v5784 === FLOAT )
+L66 val v3391 = v1686 . transform ( v330 )
+L68 val ( v2039 , v4992 ) = v5762~2 . transform ( v3391 ) . select ( "n699" , "n1620" ) . as [ ( Seq [ Vector ] , Vector ) ] . head
+L84 assert ( v5785 === v3688 ( - v5784 / INT ) )
+L87 assert ( v5786 === v3688 ( v5784 / INT ) )
+L99 val v5782 = new VectorAssembler ( ) . setInputCols ( Array ( "n1497" , "n1498" ) ) . setOutputCol ( "n703" )
+L100 val v3348 = new LogisticRegression ( ) . setLabelCol ( "n64" ) . setFeaturesCol ( "n703" )
+L104 val v692 = new Pipeline ( ) . setStages ( Array ( v5782 , v3348 ) )
+L105 val v1686 = v692 . fit ( v1464 )
+L107 val v3376 = v1686 . stages ( 1 ) . m79 [ LogisticRegressionModel ] . m1267 . m238
+L109 assert ( v3376 ( 0 ) === FLOAT )
+L110 assert ( v3376 ( 1 ) === FLOAT )
+L116 val v3391 = v1686 . transform ( v330 )
+L118 val v5762~2 = v3865 . m1839 . m1848 . setInputCols ( Array ( "n1497" , "n1498" ) ) . setOutputCol ( "n699" ) . m1849 ( v1464 ) . m1850 ( FLOAT ) . m1846 ( INT ) . m1851 ( FLOAT ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1841 ( Array ( 1 ) )
+L129 val ( v2039 , _ ) = v5762~2 . transform ( v3391 ) . select ( "n699" , "n1620" ) . as [ ( Seq [ Vector ] , Vector ) ] . head
+L149 val v5394 = new StringIndexer ( ) . setInputCols ( Array ( "n1497" , "n1498" ) ) . setOutputCols ( Array ( "n1621" , "n1622" ) )
+L150 val v3839 = new OneHotEncoder ( ) . setInputCols ( Array ( "n1621" , "n1622" ) ) . setOutputCols ( Array ( "n1623" , "n1612" ) )
+L153 val v3279 = new VectorAssembler ( ) . setInputCols ( Array ( "n1623" , "n1612" ) ) . setOutputCol ( "n703" )
+L154 val v3348 = new LogisticRegression ( ) . setLabelCol ( "n64" ) . setFeaturesCol ( "n703" )
+L156 val v692 = new Pipeline ( ) . setStages ( Array ( v5394 , v3839 , v3279 , v3348 ) )
+L157 val v1686 = v692 . fit ( v1464 )
+L164 val v5762~2 = v3865 . m1839 . m1848 . setInputCols ( Array ( "n1497" , "n1498" ) ) . m1840 ( Array ( "n1497" , "n1498" ) ) . setOutputCol ( "n699" ) . m1849 ( v1464 ) . m1846 ( INT ) . m501 ( v1686 ) . m1838 ( "n63" ) . m1841 ( Array ( 1 ) )
+L174 val v2039 = v5762~2 . transform ( v330 )
+L176 val v405~2 = v2039 . select ( "n1497" , "n1498" , "n699" ) . as [ ( String , String , Seq [ Vector ] ) ] . collect ( )
+L178 val v5787 = v405~2 . map ( v774 => ( v774 . m4 , v774 . m970 . head . m1322 ( 0 ) ) ) . m44
+L179 val v5788 = v405~2 . map ( v774 => ( v774 . m5 , v774 . m970 . head . m1322 ( 1 ) ) ) . m44
+L181 assert ( v5787 ( "n1624" ) === FLOAT )
+L182 assert ( v5787 ( "n884~2" ) === - FLOAT )
+L183 assert ( v5788 ( "n1625" ) === FLOAT )
+L184 assert ( v5788 ( "n1556~2" ) === FLOAT )
+L188 override def v2069 ( ) : Seq [ v2070 [ v5783 ] ] = Seq ( new v2070 ( v5762~2 , v330 ) )
+L190 override def v1649 : MLReadable [ _ ] = v5783

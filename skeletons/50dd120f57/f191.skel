@@ -1,0 +1,9 @@
+language scala
+L7 import org.apache.spark.sql.Row
+L8 import org.apache.spark.sql.types.StructType
+L241 val v2564 : Row = null
+L242 Seq ( Seq ( v2357 . m957 ( "n346" , "n660~2" ) , v2564 ) -> s1074[digits,letters,space] , Seq ( v2357 . m957 ( "n346" , "n660~2" ) , v2357 . m957 ( "n346" , "n712" ) ) -> s1059[letters,space] , Seq ( v2357 . m957 ( " " , "n660~2" ) ) -> s1075[digits,letters,space] , Seq ( v2565 ) -> s1076[digits,letters,space] ) . foreach {
+L255 val v2566 = v985 . m435 . m111 . m79 [ StructType ]
+L256 assert ( v2566 . fieldNames === Array ( "n174" , "n44" , "n175" ) )
+L258 val v2567 = v985 . m415 . m111 . m79 [ StructType ]
+L259 assert ( v2567 . fieldNames === Array ( "n174" , "n39" , "n25" ) )

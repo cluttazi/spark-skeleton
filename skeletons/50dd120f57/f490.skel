@@ -1,0 +1,43 @@
+language scala
+L12 import org.apache.spark.star
+L13 import org.apache.spark.ml.star
+L14 import org.apache.spark.sql.{DataFrame,star}
+L15 import org.apache.spark.streaming.{StreamingContext,Seconds=>OTHER}
+L47 def v1989 : SparkConf =
+L48 new SparkConf ( ) . set ( "spark.logConf" , "true" ) . set ( "spark.sql.shuffle.partitions" , s915[digits] ) . set ( "spark.driver.maxResultSize" , s1547[digits,letters] ) . set ( "spark.sql.crossJoin.enabled" , "true" ) . set ( "spark.sql.warehouse.dir" , v5691 ) . set ( v2393 . m929 , "true" )
+L58 def v5692 ( v19 : String , v5693 : String = "n1597" , v5694 : Int = 1 , v5695 : Option [ Int ] = None ) : SparkSession =
+L68 val v5696 = SparkSession . builder ( ) . appName ( v19 ) . master ( v3702 ) . config ( v1989 ) . getOrCreate ( )
+L73 v5696 . sparkContext . setLogLevel ( v5693 )
+L74 v5696 . sparkContext . m470 . m1824 ( "n547.n122.n549" , v1829 [ v5697 ] , v1829 [ v1461 ] )
+L76 v5696
+L79 def sc : SparkContext = spark . sparkContext
+L81 def v5698 : StreamingContext = new StreamingContext ( sc , v5699 ( 1 ) )
+L83 private var v5700 : Option [ SparkSession ] = None
+L86 v5700 . foreach ( _ . close ( ) )
+L87 v5700 = Some ( v5692 ( s492[letters] , v5693 = v5693 , v5694 = v5694 , v5695 = v5695 ) )
+L92 v5700 . foreach {
+L92 spark =>
+L93 spark . close ( )
+L96 v5700 = None
+L99 def spark : SparkSession =
+L100 if ( v5700 . isEmpty )
+L103 v5700 . m40
+L134 v5701 ( v5702 ( v5703 , Seconds ) )
+L156 lazy val spark : SparkSession = v5704 . spark
+L157 lazy val sc : SparkContext = v5704 . sc
+L158 lazy val v5698 : StreamingContext = v5704 . m1825
+L222 sc . setLogLevel ( "n1598" )
+L223 try v307 finally sc . setLogLevel ( "n1597" )
+L235 def v5585 [ v307~2 < : v1838 : v3677 ] ( v27 : v4102 , v1464 : DataFrame ) : Unit =
+L239 case v307 : Estimator [ _ ] => v307 . fit ( v1464 )
+L240 case v59~2 : Transformer => v59~2
+L243 v1587 . transform ( v1464 ) . foreachPartition {
+L243 v1391 : v201 [ Row ] => v1391 . m351
+L251 def v5705 ( ) : DataFrame =
+L252 Seq ( ( 0 , 0 . m744 , "n1599" , "n1600" , 1 . m300 , true ) , ( 1 , 1 . m744 , "n1601" , "n1602" , INT . m300 , false ) , ( INT , INT . m744 , "n1603" , "n1604" , INT . m300 , true ) ) . toDF ( "n582" , "n1605" , "n1558" , "n1606" , "n1607" , "n1608" )
+L259 def v5706 ( ) : DataFrame =
+L260 Seq ( ( 0 , FLOAT , "n1599" , Some ( "n1600" ) , Some ( INT . m300 ) , None ) , ( 1 , Double . m1201 , "n1601" , Some ( "n1602" ) , Some ( 1 . m300 ) , Some ( true ) ) , ( INT , FLOAT , "n1603" , None , None , Some ( false ) ) ) . toDF ( "n582" , "n1605" , "n1558" , "n1606" , "n1607" , "n1608" )
+L267 def v5538 ( v15 : DataFrame , v12 : DataFrame ) : Boolean =
+L268 assert ( v15 . count === v12 . count )
+L269 assert ( v15 . schema . m69 == v12 . schema . m69 )
+L270 ( v15 . columns v5707 v12 . columns ) . forall {

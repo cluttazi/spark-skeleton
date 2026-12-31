@@ -1,0 +1,51 @@
+language scala
+L12 import org.apache.spark.OTHER.OTHER
+L13 import org.apache.spark.ml.star
+L14 import org.apache.spark.ml.classification.star
+L15 import org.apache.spark.ml.param.star
+L16 import org.apache.spark.ml.util.star
+L17 import org.apache.spark.sql.star
+L18 import org.apache.spark.sql.types.{DoubleType,StructField,StructType}
+L103 override def v777 ( v50 : Dataset [ _ ] ) : v3257 =
+L104 v778 ( { val v5066 = if ( v575 ( v3121 ) ) { Some ( v5067 ) } else { None } val ( v5068 , v2066 ) = v5069 ( v50 , v3994 , v5066 ) val ( v5070 , v5071 , v3935 ) = v5072 var v3348 : Estimator [ _ < : v4102 ] = v2210 match { case v5073 : LogisticRegression => if ( v2066 . m47 && v2066 . m40 . m69 > INT ) { new OneVsRest ( ) . setClassifier ( v5073 . setLabelCol ( v3994 ) . setFeaturesCol ( v4413 ) ) . setLabelCol ( v3994 ) . setFeaturesCol ( v4413 ) } else { v5073 } case v5074 : GBTClassifier => if ( v2066 . m47 && v2066 . m40 . m69 > INT ) { throw new v1856 ( s1451[letters,space] ) } else { v5074 } case v2907 @ v5075 if v5075 . m228 [ Estimator [ _ < : v4102 ] ] => v2907 case _ => throw new v1856 ( s1452[letters,space,edge] + v2210 . m152 . m172 ) } v3348 = v3348 match { case v5076 : Predictor [ _ , _ , _ ] => v5076 . setLabelCol ( v3994 ) . setFeaturesCol ( v4413 ) . m79 [ Estimator [ _ < : v4102 ] ] case v2907 @ v5075 if v5075 . m228 [ Estimator [ _ < : v4102 ] ] => v2907 } val v5077 = if ( v4112 != 0 ) { v4112 } else { v3935 } val v5078 = v3994 val v5079 = if ( v575 ( v3153 ) ) { v3896 } else { v5068 . columns . m53 ( v5078 . m425 ) } val v5080 = new v4083 ( ) . setOutputCol ( v4413 ) . setInputCols ( v5079 ) . m1606 ( v5070 ) . setNumFeatures ( v5077 ) val v4120 = v5080 . fit ( v5068 ) val v5081 = v4120 . transform ( v5068 ) if ( ! v5081 . storageLevel . m1607 ) { v5081 . cache ( ) } if ( v5071 ) { val v5082 = v3348 . m79 [ MultilayerPerceptronClassifier ] val v1 = v5081 . take ( 1 ) ( 0 ) val v5083 = v1 . get ( v1 . fieldIndex ( v4413 ) ) val v5084 = v5083 . m79 [ v3895 . m237 ] . m239 v5082 . m1608 ( 0 ) = v5084 v5082 . setLayers ( v5082 . m1608 ) } val v3216 = v3348 . fit ( v5081 ) if ( v5081 . storageLevel . m1607 ) { v5081 . unpersist ( ) } val v5085 = new Pipeline ( ) . setStages ( Array ( v4120 , v3216 ) ) . fit ( v5068 ) val v1686 = new v3257 ( ) . setLabelCol ( v3994 ) . m501 ( v5085 ) . setFeaturesCol ( v4413 ) v2066 . map ( v1453 => v1686 . m1395 ( v1453 . m238 ) ) . m74 ( v1686 ) } , v50 . columns . m69 )
+L214 case _ : DecisionTreeClassifier | _ : GBTClassifier | _ : RandomForestClassifier =>
+L217 case _ : MultilayerPerceptronClassifier =>
+L226 def v5069 ( v50 : Dataset [ _ ] , v5086 : String , v5066 : Option [ Array [ _ ] ] ) : ( DataFrame , Option [ Array [ _ ] ] ) =
+L229 var v2066 : Option [ Array [ _ ] ] = None
+L232 val v2170~2 = v50 . toDF ( ) . na . drop ( Seq ( v5086 ) )
+L235 if ( v2508~2 . m1253 ( v2170~2 , v5086 ) )
+L239 val v5087 = v50 . schema ( v5086 ) . m78
+L241 v5066 . m40 . map ( v25 => v25 . m1609 ( v5087 ) )
+L242 v2066 = v5066
+L244 val v5088 = new v4129 ( ) . m1395 ( v2066 . m40 ) . m57 ( v5087 ) . setInputCol ( v5086 ) . setOutputCol ( v5086 ) . transform ( v2170~2 )
+L250 ( v5088 , v2066 )
+L252 if ( ! v2508~2 . m1253 ( v2170~2 , v5086 ) )
+L253 val v1686 = new v4073 ( ) . setInputCol ( v5086 ) . setOutputCol ( v5086 ) . fit ( v2170~2 )
+L254 val v5089 = v1686 . transform ( v2170~2 )
+L255 v2066 = v3613 . m1551 ( v5089 . schema , v5086 )
+L256 ( v5089 . withColumn ( v5086 , v5089 ( v5086 ) . cast ( DoubleType ) . as ( v5086 , v5089 . schema ( v5086 ) . m200 ) ) , v2066 )
+L260 v2066 = v3613 . m1551 ( v2170~2 . schema , v5086 )
+L261 ( v2170~2 , v2066 )
+L268 v2066 = v5066
+L270 ( v50 . na . drop ( Seq ( v5086 ) ) , v2066 )
+L274 override def v156 ( v157 : ParamMap ) : Estimator [ v3257 ] =
+L275 v3888 ( v2210 . copy ( v157 ) )
+L280 override def v159 ( v47 : StructType ) : StructType =
+L283 case _ : GBTClassifier => false
+L284 case _ : MultilayerPerceptronClassifier => false
+L287 v3349 . m1249 ( v5090 , v47 )
+L292 def v3378 ( v5090 : Boolean , v47 : StructType ) : StructType =
+L295 StructType ( v47 . m72 : + StructField ( v3159 . m1610 , DoubleType ) )
+L296 else v47
+L299 StructType ( v5091 . m72 : + StructField ( v3159 . m1611 , DoubleType ) )
+L301 StructType ( v5092 . m72 : + StructField ( v3159 . m1612 , DoubleType ) )
+L323 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L324 v155 [ DataFrame ] ( { val v5090 = v5093 ( v4956 ) val v5094 = v2210 . transform ( v50 ) val v5095 = v5094 . drop ( v4413 ) val v5096 = v3159 . m1613 + v397 . m171 ( ) . m172 val v5097 = v5095 . columns . contains ( v3994 ) val v5098 = if ( v5097 ) { v2508~2 . m1614 ( v5095 , v5096 , v3994 , v3159 . m1195 ) } else { v5095 } val v5099 = if ( v5090 ) { v5100 ( v3159 . m1615 , v5096 , v5100 ( v3159 . m1597 , v5096 , v5098 ) ) } else v5098 val v5101 = v5100 ( v3159 . m1596 , v5096 , v5099 ) val v5102 = if ( get ( v2066 ) . isEmpty ) v5101 else v3613 . m1395 ( v5101 , v3159 . m1596 , v3609 ) if ( get ( v2066 ) . isEmpty || ! v5097 ) v5102 else v3613 . m1395 ( v5102 , v3994 , v3609 ) } , v50 . columns . m69 )
+L367 private def v5100 ( v5103 : String , v5096 : String , v50 : DataFrame ) : DataFrame =
+L370 if ( v50 . columns . contains ( v5103 ) )
+L371 v2508~2 . m1616 ( v50 , v5096 , v5103 , v3159 . m1195 )
+L374 v50
+L379 override def v159 ( v47 : StructType ) : StructType = v3349 . m1249 ( v5093 ( v4956 ) , v47 )
+L382 def v5093 ( v1686 : Transformer ) : Boolean =
+L384 case _ : GBTClassificationModel => false
+L385 case _ : MultilayerPerceptronClassificationModel => false

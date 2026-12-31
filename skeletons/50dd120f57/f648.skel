@@ -1,0 +1,15 @@
+language PY
+L2 v1464 = spark.read.format("csv").option("inferSchema", True).option("header", True).load(s1923[letters])
+L10 v1464.columns
+L12 import Pipeline
+L14 import VectorAssembler
+L15 import IntegerType, BooleanType, DateType, DoubleType
+L31 v1464 = v1464.withColumn(v6859, v1464.m2088.cast(DoubleType()))
+L33 v5547 = VectorAssembler(inputCols=v6874, outputCol=v3457)
+L37 v5549 = VectorAssembler(inputCols=v6875, outputCol=v3458)
+L41 v692 = Pipeline(stages=[v5547, v5549])
+L43 v5551 = v692.fit(v1464).transform(v1464)
+L56 v5553 = v6876.fit(v5551)
+L58 v5555 = v5553.transform(v5551)
+L60 v6877 = v5555.toPandas()
+L62 v3137.m2089("n88~2", v6876.getOutputCol(), k177=v6877)

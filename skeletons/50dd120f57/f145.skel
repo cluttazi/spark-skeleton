@@ -1,0 +1,21 @@
+language scala
+L7 import org.apache.spark.SparkConf
+L8 import org.apache.spark.ml.param.ParamMap
+L9 import org.apache.spark.sql.types.{StringType,StructField,StructType}
+L23 val v213 = spark
+L26 val v162 = Seq ( s733[digits,letters] ) . toDF ( "n5" )
+L29 Seq ( ( ) => v2121 . transformSchema ( v162 . schema ) , ( ) => v2121 . transform ( v162 ) ) . foreach {
+L33 val v1401 = spark . readStream . format ( "rate" ) . load ( ) . selectExpr ( sql`cast ( n49 AS STRING ) AS n5` )
+L34 assert ( v1803 [ v179 ] ( v27 ( v723 ) . transform ( v1401 ) ) . m127 . contains ( "n759" ) )
+L37 assert ( v1803 [ v179 ] ( v2143 . m248 ( spark ) ) . m127 . contains ( s321[letters,space] ) )
+L38 assert ( v1803 [ v179 ] ( v27 ( s747[letters] ) . transformSchema ( v162 . schema ) ) . m127 . contains ( s748[letters,space] ) )
+L40 assert ( v1803 [ v179 ] ( v27 ( v723 ) . setOutputCol ( s571[letters,space] ) . transformSchema ( v162 . schema ) ) . m127 . contains ( s749[letters,space] ) )
+L47 val v213 = spark
+L50 val v162 = Seq ( ( s733[digits,letters] , "n760" , Map ( "n450~2" -> s750[letters,space] ) ) ) . toDF ( "n5" , "n577" , "n364" )
+L60 Seq ( ( ) => v2121 . transformSchema ( v162 . schema ) , ( ) => v2121 . transform ( v162 ) , ( ) => v2121 . m248 ( spark ) ) . foreach {
+L70 val v162 = StructType ( Seq ( StructField ( "n5" , StringType ) , StructField ( "n44" , StringType ) ) )
+L71 val v379 = StructType ( Seq ( StructField ( "n463" , v577 . m251 ) ) )
+L74 def v378 ( v2130 : v586~2 => v586~2 ) : String = v572 . m166 ( v2130 ( v216 . copy ( ParamMap . empty ) ) , v162 , v379 , spark )
+L95 assert ( v572 . m166 ( v2144 , v162 , v379 , spark ) == v167 )
+L100 v572 . m848 ( new SparkConf ( ) . set ( "spark.speculation" , "true" ) )
+L101 v572 . m848 ( new SparkConf ( ) )

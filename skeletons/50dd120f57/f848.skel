@@ -1,0 +1,47 @@
+language scala
+L10 import org.apache.spark.ml.linalg.OTHER.OTHER
+L11 import org.apache.spark.ml.linalg.Vectors
+L12 import org.apache.spark.ml.param.{BooleanParam,IntParam,ParamMap,StringArrayParam}
+L13 import org.apache.spark.ml.util.Identifiable
+L14 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L15 import org.apache.spark.sql.functions.{col,struct,udf}
+L16 import org.apache.spark.sql.types.{StringType,star}
+L17 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L25 class v7330 ( override val v125 : String ) extends Transformer with v4038 with v127 with v8602 with v8603 with v770 with v129 with v134
+L66 private def v7619 ( v19 : String , v183 : DataType , v429 : Boolean , v2450 : Int , v8604 : Int ) : v5080~2 =
+L74 case DoubleType => v8605 [ Double ] ( v8606 , v429 , v2450 , v8604 , 0 )
+L75 case FloatType => v8605 [ Float ] ( v8606 , v429 , v2450 , v8604 , 0 )
+L76 case IntegerType => v8605 [ Int ] ( v8606 , v429 , v2450 , v8604 , 0 )
+L77 case LongType => v8605 [ Long ] ( v8606 , v429 , v2450 , v8604 , 0 )
+L78 case ShortType => v8605 [ v3728 ] ( v8606 , v429 , v2450 , v8604 , 0 )
+L79 case ByteType => v8605 [ v583 ] ( v8606 , v429 , v2450 , v8604 , 0 )
+L80 case BooleanType => new v8607 ( v2450 , v8606 , v8604 , v8608 )
+L81 case StringType => v8609 ( v19 , v8606 , v2450 , v8604 )
+L82 case ArrayType ( v59~2 : StringType , _ ) => v8610 ( "" , ArrayType ( v59~2 ) , v429 , v2450 , v8604 )
+L84 case v4951 : ArrayType => v8610 ( v19 , v4951 , v429 , v2450 )
+L85 case v184 : StructType => v8611 ( v184 , v19 , v429 , v2450 )
+L86 case v2918 : MapType => v8612 ( v8606 , v2918 , v2450 , v8604 )
+L102 private def v8610 ( v19 : String , v183 : ArrayType , v429 : Boolean , v2450 : Int , v8604 : Int = this . m1215 ) : v5080~2 =
+L119 private def v8611 ( v183 : StructType , v19 : String , v429 : Boolean , v2450 : Int ) : v5080~2 =
+L124 val v8613 = v183 . m72 . m77 . map {
+L129 new v8614 ( v2450 , v19 , v8613 )
+L131 new v8615 ( v2450 , v19 , v8613 )
+L134 private def v8612 ( v8606 : String , v183 : MapType , v2450 : Int , v8604 : Int ) : v5080~2 =
+L139 case StringType => new v8616 ( v2450 , v8606 , v8604 , v8608 )
+L140 case DoubleType => new v8617 [ Double ] ( v2450 , v8606 , v8604 , v8608 , v71 => v71 )
+L141 case FloatType => new v8617 [ Float ] ( v2450 , v8606 , v8604 , v8608 , v71 => v71 . m744 )
+L142 case IntegerType => new v8617 [ Int ] ( v2450 , v8606 , v8604 , v8608 , v71 => v71 . m744 )
+L143 case LongType => new v8617 [ Long ] ( v2450 , v8606 , v8604 , v8608 , v71 => v71 . m744 )
+L144 case ShortType => new v8617 [ v3728 ] ( v2450 , v8606 , v8604 , v8608 , v71 => v71 . m744 )
+L145 case ByteType => new v8617 [ v583 ] ( v2450 , v8606 , v8604 , v8608 , v71 => v71 . m744 )
+L150 private def v8618 ( v4108 : Array [ v5080~2 ] ) : Row => org . apache . spark . m31 . m236 . m237 =
+L153 v774 : Row =>
+L164 if ( ! v774 . isNullAt ( v165 . m2535 ) )
+L165 v165 . m2536 ( v774 , v169 , v172 )
+L193 Vectors . sparse ( v566 , v8619 , v8620 )
+L197 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L198 v155 [ DataFrame ] ( { if ( v8621 + v8622 > INT ) throw new IllegalArgumentException ( s2356[letters,space,edge] + s2357[digits,letters,space] ) val v8623 = v8624 val v8604 : Int = v8625 . m2537 ( this . m261 , this . m1215 ) val v8626 = v50 . schema . m72 . filter ( v165 => v8623 . contains ( v165 . m41 ) ) val v4108 : Array [ v5080~2 ] = v8626 . m77 . map { case ( v3 , v2450 ) => v7619 ( v3 . m41 , v3 . m78 , v3 . m147 , v2450 , v8604 ) } val v1614 = udf ( v8618 ( v4108 ) ) v50 . toDF . withColumn ( v146 , v1614 . apply ( struct ( v8626 . map ( v165 => col ( v165 . m41 ) ) : _ * ) ) ) } , v50 . columns . m69 )
+L220 override def v159 ( v47 : StructType ) : StructType =
+L221 val v8627 = v47 . m72 . map ( _ . m41 )
+L223 if ( ! v8627 . contains ( v165 ) )
+L226 v47 . add ( StructField ( v146 , v1049 , nullable = true ) )

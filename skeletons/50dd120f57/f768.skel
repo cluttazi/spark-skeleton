@@ -1,0 +1,40 @@
+language scala
+L11 import org.apache.spark.OTHER.OTHER
+L12 import org.apache.spark.ml.OTHER.OTHER
+L13 import org.apache.spark.ml.param.star
+L14 import org.apache.spark.ml.util.{DefaultParamsReadable,Identifiable}
+L15 import org.apache.spark.ml.{OTHER,OTHER,Transformer}
+L16 import org.apache.spark.sql.types.star
+L17 import org.apache.spark.sql.{DataFrame,Dataset,Row}
+L290 private def v8078 ( v1 : Row ) : ( String , v3686~2 ) =
+L291 val v39 = v2403~2 . m2413 ( v1 )
+L292 val v4203 = v2403~2 . m1405 ( v1 )
+L293 val v4201 = v2403~2 . m1404 ( v1 )
+L294 val v8079 = v2403~2 . m2414 ( v1 )
+L295 val v1442 = v2403~2 . m1403 ( v1 )
+L297 val v4187 = new v3686~2 ( v4203 , v4201 , v8079 )
+L298 v4187 . put ( 0 , 0 , v1442 )
+L299 ( v39 , v4187 )
+L303 private def v8080 ( v4187 : v3686~2 , v39 : String = "" ) : Row =
+L306 Row ( v39 , v4187 . m2159 , v4187 . m2160 , v4187 . m2415 ( ) , v4187 . ` type ` , v8081 )
+L316 case ( v1 : Row , "n2232" ) =>
+L324 case ( v1 : Row , "n330" ) =>
+L420 def v8082 ( v39 : String , v1831 : v3686~2 ) : Row =
+L421 v8080 ( v1831 , v39 )
+L429 class v6575 ( val v125 : String ) extends Transformer with v769 with v127 with v770 with v129 with v134
+L478 private lazy val v8083 : Array [ DataType ] = Array ( FloatType , DoubleType )
+L479 val v8084 : v782 = new v782 ( v783 = this , v19 = "n2233" , v784 = s2239[letters,space,edge] + s2240[letters,space] , v785 = ParamValidators . m2416 ( v8083 ) )
+L487 def v8085 : DataType = $ ( v8084 )
+L488 def v8086 ( v25 : DataType ) : this . type = this . m2417 ( v8084 , v25 )
+L541 v229 ( v41 -> "n330" , v42 -> ( v125 + "n1477" ) , v8087 -> false , v8088 -> "n2068" , v8084 -> FloatType )
+L643 override def v154 ( v50 : Dataset [ _ ] ) : DataFrame =
+L644 v155 [ DataFrame ] ( { val v55 = v8089 . m2418 ( v50 . toDF ) val v6655 = v55 . schema ( v639 ) . m78 val v8090 = v8091 ( v6655 ) val v8092 = v4848 . map ( v8093 . m336 ) val v8094 = if ( $ ( v8087 ) ) v8095 else v8096 val v8097 = v8098 ( v8092 ) _ val v8099 = v8100 ( v8101 , v6577 ) _ val v8102 = v8103 ( get ( v8104 ) , get ( v8105 ) , get ( v6751 ) ) _ val v8106 = v8107 _ val v8108 = if ( $ ( v8087 ) ) { v1335 : Any => v8109 ( v8090 ) ( v1335 ) v279 { case ( _ , v1831 ) => v8097 . m447 ( v8099 ) . m447 ( v8102 ) . m447 ( v8106 ) . apply ( v1831 ) } } else { v1335 : Any => v8109 ( v8090 ) ( v1335 ) v279 { case ( v39 , v1831 ) => val v8110 = v8082 ( v39 , _ ) v8097 . m447 ( v8110 ) . apply ( v1831 ) } } val v2901 = v203 . m83 ( v8108 , v8094 ) if ( $ ( v8087 ) ) { v55 . withColumn ( v146 , v2901 ( v55 ( v639 ) ) . cast ( v8111 ) ) } else { v55 . withColumn ( v146 , v2901 ( v55 ( v639 ) ) ) } } , v50 . columns . m69 )
+L702 private def v8091 ( v6655 : DataType ) : String =
+L706 case v426 if v426 == BinaryType => "n963"
+L712 override def v156 ( v157 : ParamMap ) : Transformer = v158 ( v157 )
+L714 private lazy val v8095 = ArrayType ( ArrayType ( ArrayType ( DoubleType ) ) )
+L715 private lazy val v8111 = ArrayType ( ArrayType ( ArrayType ( $ ( v8084 ) ) ) )
+L717 override def v159 ( v47 : StructType ) : StructType =
+L718 assert ( ! v47 . fieldNames . contains ( v146 ) , s2241[letters,space] )
+L720 val v8094 = if ( $ ( v8087 ) ) v8111 else v8096
+L721 v47 . add ( v146 , v8094 )

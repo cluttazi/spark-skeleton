@@ -1,0 +1,13 @@
+language PY
+L1 import StructType, StructField, DoubleType
+L2 import col, get
+L9 v55 = spark.createDataFrame([(s812[letters,space],), (s822[digits,letters,space],), (s823[digits,letters,space],), (s824[letters,space],), (s825[digits,letters,space],)], [sql`n872`])
+L23 def u551(v55):
+L25   return v55.select(col("*"), get("n39.n24.n156", 0).getField("n873").getField("n147").alias("n874~2"), get("n39.n24.n156", 0).getField("n873").getField("n148").alias("n875~2")).drop("n39")
+L47 v418 = v1328().m443(INT).transform(v55)
+L48 v405~2 = v1798().transform(v2286.transform(v418))
+L49 v6767(u551(v405~2))
+L51 v55 = spark.createDataFrame(((FLOAT, FLOAT), (FLOAT, -FLOAT), (FLOAT, -FLOAT), (FLOAT, -FLOAT)), StructType([StructField("n147", DoubleType()), StructField("n148", DoubleType())]))
+L73 v418 = v1328().m443(INT).transform(v55)
+L74 v405~2 = v1798().transform(v6769.transform(v418))
+L75 v6767(v405~2.select(col("*"), get("n39.n24.n876", 0).getField("n872").getField("n877").alias("n872~2"), get("n39.n24.n876", 0).getField("n872").getField("n429").alias("n429~2")).drop("n39"))
