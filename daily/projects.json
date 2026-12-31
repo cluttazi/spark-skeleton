@@ -11,8 +11,8 @@
   "stars": 9116,
   "commit": "0fa2955e46c3bc0c1c3a37217f4ffc7ad26e8779",
   "date": "2026-12-30",
-  "format": 4,
-  "id": "fb2393e229",
+  "format": 5,
+  "id": "593fd2f6de",
   "files": 1378,
   "statements": 223754,
   "kept": 62878,
@@ -30,11 +30,24 @@
   "stars": 5267,
   "commit": "81f0ebc41f66011c452509eebd9065d49acac055",
   "date": "2026-12-31",
-  "format": 4,
-  "id": "50dd120f57",
+  "format": 5,
+  "id": "e6a4546107",
   "files": 881,
   "statements": 113882,
   "kept": 29869,
   "seconds": 21
+ },
+ {
+  "project": "unitycatalog/unitycatalog",
+  "license": "Apache-2.0",
+  "stars": 4506,
+  "commit": "b97149657955487e7ab1b930564a6e7010f591e3",
+  "date": "2026-12-31",
+  "format": 5,
+  "id": "90fb9ed227",
+  "files": 329,
+  "statements": 47175,
+  "kept": 2829,
+  "seconds": 16
  }
 ]
