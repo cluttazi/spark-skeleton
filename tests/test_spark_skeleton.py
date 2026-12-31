@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROGRAM = ROOT / "spark_skeleton.py"
 # If one of these changes, skeletons made before can no longer be compared with new ones: raise FORMAT in the program, then change it here
-EXPECTED_ID = "845e93dcb4"
+EXPECTED_ID = "6de207878f"
 
 FILES = {
     "jobs/load.py": '''from pyspark.sql import SparkSession, functions as F
@@ -130,8 +130,9 @@ class Skeleton(unittest.TestCase):
         r, out, private = self.run_it(self.make(BUSINESS, "business"), more=("--spark-version", "4.0.0")); files = {n: (out / f"{k}.skel").read_text() for k, n in json.loads((private / "map.json").read_text())["files"].items()}
         self.assertEqual(set(files), set(BUSINESS) - {"nothing.py", "letter.txt"})
         for name, parts in {"a.py": ["sql`SELECT n", "SUM".lower() + " ( n", "> INT AND", "return sql`MERGE INTO", "(sql`INSERT INTO", '.format("parquet").mode("overwrite").option("header", "true")'], "b.py": ["fstring(sql`SELECT", "+= sql`AND n", "[sql`SELECT", " = sql`SELECT"], "only_queries.py": [": sql`SELECT"], "q.txt": ["sql`SELECT"],
-            "ddl.sql": [" STRING COMMENT s", "USING DELTA PARTITIONED BY (", "DESCRIBE HISTORY n", "SHOW PARTITIONS n", 'SET "spark.sql.shuffle.partitions" = INT'], "Q.scala": ["= sql`SELECT", '"max"', '"left"'], "R.java": ["sql`SELECT n", "+ sql`FROM n"]}.items():
+            "ddl.sql": [" STRING COMMENT s", "USING DELTA PARTITIONED BY (", "DESCRIBE HISTORY n", "SHOW PARTITIONS n", 'SET "spark.sql.shuffle.partitions" = INT'], "Q.scala": ["= sql`SELECT", '"max"', '"left"'], "R.java": ["sql`SELECT n", " FROM n", " WHERE n"]}.items():
             for part in parts: self.assertIn(part, files[name], name)
+        self.assertRegex(files["R.java"], r'= sql`SELECT n\d+(~\d+)? FROM n\d+(~\d+)? WHERE n\d+(~\d+)? = "n\d+(~\d+)?"`\n')  # one query, although it was written in two pieces
         self.assertEqual(len(files["b.py"].splitlines()), 9)  # not the time, and not the comment
 
     def test_keys_are_found_but_not_shown(self):
@@ -414,6 +415,106 @@ class A {
 
     def test_errors_of_spark(self):
         s = self.skeleton({"a.py": "from pyspark.errors import ParseException, PySparkValueError\n"})["a.py"]; self.parts(s, "import ParseException, PySparkValueError")
+
+    def test_a_name_in_python_counts_only_where_it_was_given(self):
+        """The same name in another function is another thing, except what is handed over"""
+        s = self.skeleton({"a.py": '''from pyspark.sql import functions as F
+import acmelib
+def one():
+    data = spark.table("acmea")
+    return data
+def two(data):
+    data.append(1)
+    return acmelib.go(data)
+def three(rows, other):
+    other.append(1)
+    rows.show()
+three(one(), [1])
+top = one()
+def four():
+    top.show()
+    acmex = [top for top in (1, 2)]
+    return [acmelog(x) for x in acmex]
+def five():
+    global acmeg
+    acmeg = spark.range(3)
+def six():
+    acmeg.show()
+'''})["a.py"]
+        self.assertEqual([int(l.split()[0][1:]) for l in s.splitlines()[1:]], [1, 3, 4, 5, 9, 11, 12, 13, 14, 15, 18, 20, 21, 22]); self.assertNotIn("acme", s)
+
+    def test_machine_learning_in_python(self):
+        """fit and transform belong to Spark ML in a file that imports Spark, and self.some_df is a DataFrame"""
+        s = self.skeleton({"a.py": 'import pyspark\nclass A:\n    def go(self, x):\n        m = x.fit(self.acmerows())\n        m.transform(self.acmerows()).collect()\n        assert self.acme_df.schema\n        y.fit(1, 2)\n        y.acme = 1\n', "b.py": '# spark\nimport acme\nx.fit(acme.rows())\n'})
+        self.assertEqual(set(s), {"a.py"}); self.assertEqual([int(l.split()[0][1:]) for l in s["a.py"].splitlines()[1:]], [1, 2, 3, 4, 5, 6]); self.assertNotIn("acme", s["a.py"])
+
+    def test_a_method_that_returns_a_table(self):
+        s = self.skeleton({"a.py": 'class A:\n    def acmemake(self):\n        return spark.table("acmet")\n    def go(self):\n        t = self.acmemake()\n        t.count()\n        acmelog(self.acmeother())\n'})["a.py"]
+        self.assertEqual([int(l.split()[0][1:]) for l in s.splitlines()[1:]], [1, 2, 3, 4, 5, 6]); self.assertNotIn("acme", s)
+
+    def test_a_table_that_is_built_in_one_expression(self):
+        s = self.skeleton({"a.py": 'd = {acmek: spark.table(acmev) for acmek, acmev in acmes.items()}\n'})["a.py"]; self.parts(s, "spark.table("); self.assertNotIn("acme", s)
+
+    def test_a_session_of_an_object(self):
+        """self.spark is the session, and df is a DataFrame, wherever they come from"""
+        s = self.skeleton({"a.py": 'import pyspark\nclass A:\n    def go(self, day):\n        self.spark.read.load("acmep").count()\n        x = self.spark.table("acmet")\n        x.show()\n        df = acmeget(day)\n        df.count()\n    def two(self, acme_df): return acme_df.count()\n',
+            "b.py": 'import pandas as pd  # spark\ndf = pd.read_csv("acmep")\ndf = acmeget(1)\nprint(df.count())\n'})
+        self.parts(s["a.py"], ".spark.read.load(", ".spark.table(", "L6     v", "L8     v", "L9   def u", ".count()"); self.assertNotIn("acme", "".join(s.values())); self.assertNotIn("count", s.get("b.py", ""))
+
+    def test_a_method_of_the_owner_in_python(self):
+        """A method of a module or a class of the owner is hidden, also if Spark has the same word"""
+        s = self.skeleton({"a.py": '''from pyspark.sql import functions as F
+import acmelib.tools as tools
+from acmelib import base, Acme
+class Mine(Acme): pass
+tools.filter(F.lit(1), 2)
+tools.decode(F.lit(1))
+base.decode(F.lit(1))
+Acme.load(F.lit(1))
+Mine.load(F.lit(1))
+base.select(F.col("a")).show()
+'''})["a.py"]; self.assertNotRegex(s, "decode|load|filter|acme|Mine"); self.assertIn(".select(", s); self.assertIn(".show()", s)
+
+    def test_a_library_of_databricks_that_is_not_spark(self):
+        s = self.skeleton({"a.py": 'from databricks.sdk import WorkspaceClient\nw = WorkspaceClient()\nacmesend(w.get(1))  # spark\n', "b.py": 'from databricks.sdk.runtime import spark\nspark.range(1).show()\n', "c.py": 'from databricks.connect import DatabricksSession\nacmes = DatabricksSession.builder.getOrCreate()\nacmes.table("acmet").show()\n'})
+        self.assertEqual(set(s), {"b.py", "c.py"}); self.assertEqual(len(s["c.py"].splitlines()), 4)
+
+    def test_what_only_looks_like_spark_in_java(self):
+        """persist belongs to other libraries too, and private[spark] is not a session"""
+        s = self.skeleton({"A.java": 'package acme.spark;\nclass A {\n  void a(Session session, Object o) {\n    session.persist(o);\n    acmelog(session);\n    session.close();\n  }\n}\n',
+            "B.scala": 'package org.apache.spark.sql.acme\nobject B {\n  private[spark] val acmea = 4711\n  protected[spark] def acmeb(x: Int): Int = x + acmea\n  private[spark] val c = spark.range(1)\n  def d(x: Acme) { x.withColumn("acmec", lit(1)) }\n}\n'})
+        self.assertEqual(set(s), {"B.scala"}); self.assertEqual([int(l.split()[0][1:]) for l in s["B.scala"].splitlines()[1:]], [5, 6, 6]); self.assertNotRegex(s["B.scala"], "acme|4711")
+
+    def test_a_message_of_an_error(self):
+        """It speaks of a query and is none"""
+        s = self.skeleton({"A.scala": 'object A {\n  val a = spark.range(1)\n  throw new IllegalArgumentException("ALTER TABLE SET acmea is not supported for acmeb")\n  acmefail(new AcmeError(s"DROP TABLE IF EXISTS acmec needs $x"), spark)\n  spark.sql("DROP TABLE acmed")\n}\n'})["A.scala"]
+        self.assertEqual(s.count("sql`"), 1); self.assertNotRegex(s, "acme|ALTER|EXISTS")
+
+    def test_queries_in_properties(self):
+        s = self.skeleton({"a.properties": "# SELECT acmea FROM acmeb\nacmek(a,b).q=SELECT acmea FROM acmet WHERE acmeb = 4711\nx=1\n", "b.toml": '[acme]\nq = """\nSELECT acmea\nFROM acmet"""\ntitle = "Select acme from the list"\n', "c.conf": 'jobs { q = "DELETE FROM acmet" }\nq : "INSERT INTO acmet SELECT * FROM acmes"\n', "d.yml": "rights:\n  - CREATE TABLE\n  - CREATE SCHEMA\n"})
+        self.assertEqual(set(s), {"a.properties", "b.toml", "c.conf"}); self.assertRegex(s["a.properties"], r"^language SQL\nL2 sql`SELECT n\d+ FROM n\d+ WHERE n\d+ = INT`\n$"); self.assertRegex(s["b.toml"], r"^language SQL\nL3 sql`SELECT n\d+ FROM n\d+`\n$"); self.assertRegex(s["c.conf"], r"^language SQL\nL2 sql`INSERT INTO n\d+ SELECT \* FROM n\d+`\n$")
+
+    def test_a_query_in_pieces_in_java(self):
+        """The pieces are one query, and an escaped line end is a line end"""
+        s = self.skeleton({"A.java": 'class A {\n  void a() {\n    spark.sql("SELECT acmea,\\n" + "acmeb\\tFROM acmet " +\n      "WHERE acmec = \\"acmed\\" " + acmex);\n    spark.table("acmee" + "acmef" + 1);\n  }\n}\n', "B.scala": 'object B {\n  spark.sql("SELECT 1 " + s"FROM acme_$x " + """WHERE acmeb > 2""")\n}\n'})
+        self.assertRegex(s["A.java"], r"sql \( sql`SELECT n\d+ , n\d+ FROM n\d+ WHERE n\d+ = \"n\d+\"` \+ v\d+ \)"); self.assertRegex(s["B.scala"], r"sql \( sql`SELECT 1 FROM [^`]* WHERE n\d+ > INT` \)"); self.assertNotIn("acme", "".join(s.values()))
+
+    def test_a_query_with_a_margin(self):
+        s = self.skeleton({"B.scala": 'object B {\n  spark.sql("""SELECT acmea,\n    |  1 | 2\n    |FROM acmet""".stripMargin)\n}\n'})["B.scala"]
+        self.assertRegex(s, r"sql`SELECT n\d+ , 1 \| INT FROM n\d+`"); self.assertNotIn("acme", s)
+
+    def test_the_body_of_a_function(self):
+        """What stands between $$ and $$ is a program of the owner: not even its shape is shown"""
+        s = self.skeleton({"a.sql": "CREATE FUNCTION acmef(x INT) RETURNS INT LANGUAGE PYTHON AS $$\n  if x > 4711:\n    return acmeg(x) * (x - 1)\n$$;\nCREATE FUNCTION acmeh() RETURNS INT AS $acme$ return 1; $acme$;\nSELECT acmea FROM acmet;\n"})["a.sql"]
+        self.assertNotRegex(s, r"acme|if|return|[*>-]|\$"); self.assertIn("RETURNS INT", s); self.assertRegex(s, r"SELECT n\d+ FROM n\d+")
+
+    def test_a_folder_as_a_target(self):
+        s = self.skeleton({"a.sql": "INSERT OVERWRITE DIRECTORY '/acme/x' USING parquet SELECT acmea FROM acmet;\nINSERT OVERWRITE LOCAL DIRECTORY '/acme/x' SELECT 1 FROM directory;\nMERGE INTO acmet USING json ON a = b WHEN MATCHED THEN DELETE;\nOPTIMIZE '/acme/y' ZORDER BY (acmec);\nSELECT * FROM a JOIN b USING (csv);\n"})["a.sql"]
+        self.parts(s, "INSERT OVERWRITE DIRECTORY ", " USING PARQUET SELECT", "sql`OPTIMIZE s", "INSERT OVERWRITE LOCAL DIRECTORY "); self.assertNotRegex(s, "acme|JSON|json|csv|CSV"); self.assertEqual(s.count("DIRECTORY"), 2)
+
+    def test_the_catalog_of_spark(self):
+        s = self.skeleton({"A.scala": 'import org.apache.spark.sql.connector.catalog.{StagingTableCatalog, SupportsNamespaces, TableCatalog, TableChange, DelegatingCatalogExtension}\nimport org.apache.spark.sql.catalyst.TableIdentifier\nimport org.apache.spark.sql.catalyst.analysis.{NoSuchTableException, UnresolvedRelation}\nimport org.apache.spark.sql.catalyst.parser.ParserInterface\nimport org.apache.spark.sql.internal.SQLConf\n', "B.scala": 'import acme.{TableCatalog, SQLConf}\nobject B { spark.range(1).map(x => SQLConf(new TableCatalog(x))) }\n'})
+        self.assertNotIn("OTHER", s["A.scala"]); self.assertNotRegex(s["B.scala"], "TableCatalog|SQLConf")
 
     def test_a_large_notebook(self):
         """Only the code counts, and not its results"""
