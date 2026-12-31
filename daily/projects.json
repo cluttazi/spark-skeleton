@@ -11,11 +11,30 @@
   "stars": 9116,
   "commit": "0fa2955e46c3bc0c1c3a37217f4ffc7ad26e8779",
   "date": "2026-12-30",
-  "format": 3,
-  "id": "c0f17f00d9",
+  "format": 4,
+  "id": "fb2393e229",
   "files": 1378,
   "statements": 223754,
   "kept": 62878,
   "seconds": 19
+ },
+ {
+  "project": "ibis-project/ibis",
+  "id": null,
+  "date": "2026-12-31",
+  "why": "a library for about 20 databases; Spark is only one of its back ends"
+ },
+ {
+  "project": "microsoft/SynapseML",
+  "license": "MIT",
+  "stars": 5267,
+  "commit": "81f0ebc41f66011c452509eebd9065d49acac055",
+  "date": "2026-12-31",
+  "format": 4,
+  "id": "50dd120f57",
+  "files": 881,
+  "statements": 113882,
+  "kept": 29869,
+  "seconds": 21
  }
 ]
