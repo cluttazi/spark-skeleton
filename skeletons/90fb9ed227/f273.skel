@@ -1,0 +1,2 @@
+language java
+L1032 v59 + = v505 . m433 ( sql`SELECT count ( * ) FROM` + v1246 + sql`WHERE n79 in ( "n880" , "n356" )` , Long . class ) . m479 ( )

@@ -1,0 +1,18 @@
+language PY
+L118 def u178(v79):
+L120   if (isinstance(v79, type) and v201(v79, v200)):
+L121     return v79
+L122   if (v222(v79) is v223):
+L123     v224 = comp(v160 for v160 in v225(v79) if (isinstance(v160, type) and v201(v160, v200)))
+L124     if (len(v224) == 1):
+L125       return v224[0]
+L129 def u179(v25):
+L131   return comp((v99.m22 or v48): v226(getattr(v25, v48)) for (v48, v99) in type(v25).m43.items() if (getattr(v25, v48) is not None))
+L140 def u180(v69, v227):
+L146   for (v48, v99) in COND:
+L147     v10 = (v99.m22 or v48)
+L148     if (v10 not in v227):
+L150     v228 = u178(v99.m62)
+L151     v229[v10] = (v228.from_dict(v227[v10]) if ((v228 is not None) and (v227[v10] is not None)) else v227[v10])
+L196 for v230 in COND:
+L198   v230.m63 = u179

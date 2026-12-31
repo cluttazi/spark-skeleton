@@ -1,0 +1,2 @@
+language java
+L290 v495 ( v1080 . m473 ( ) ) . contains ( s465[letters,quote] ) . contains ( s466[letters,space,quote] ) . m474 ( sql`INSERT INTO` ) . m474 ( s467[letters,space] ) . m474 ( "n764" )

@@ -1,0 +1,6 @@
+language scala
+L3 import org.apache.spark.sql.catalyst.util.{OTHER,OTHER}
+L4 import org.apache.spark.sql.types.{MetadataBuilder,StructType}
+L9 def v477 ( v315 : Array [ Column ] ) : StructType =
+L10 val v110 = v478 . m230 ( v315 )
+L11 StructType ( v110 . m67 . zip ( v315 ) . map { case ( v99 , v479 ) => val v267 = new MetadataBuilder ( ) . withMetadata ( v99 . m231 ) Option ( v479 . m232 ( ) ) . foreach { v480 => v267 . m233 ( v481 . m234 , v480 ) } Option ( v479 . m235 ( ) ) . foreach { v482 => v267 . m236 ( v483 . m237 , v482 . m238 ) . m236 ( v483 . m239 , v482 . m240 ) . m241 ( v483 . m242 , v482 . m243 ) } v99 . copy ( v267 = v267 . build ( ) ) } )

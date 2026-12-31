@@ -1,0 +1,2 @@
+language SQL
+L1 sql`ALTER TABLE n435 ADD COLUMN n755 VARCHAR ( INT )`

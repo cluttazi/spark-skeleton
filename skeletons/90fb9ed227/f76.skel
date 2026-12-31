@@ -1,0 +1,4 @@
+language java
+L24 import org.apache.spark.sql.connector.catalog.OTHER
+L25 import org.apache.spark.sql.connector.catalog.TableCatalog
+L41 private TableCatalog v573

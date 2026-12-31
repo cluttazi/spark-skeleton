@@ -1,0 +1,64 @@
+language scala
+L23 import org.apache.spark.sql.catalyst.analysis.{
+L31 import org.apache.spark.sql.catalyst.catalog.CatalogTable
+L32 import org.apache.spark.sql.catalyst.util.OTHER
+L33 import org.apache.spark.sql.connector.catalog.{
+L34 Column , v80~2 , v301 , v285 , v302 , v303 , Table , TableCatalog , v304 , v305 , v306
+L46 import org.apache.spark.sql.internal.SQLConf
+L47 import org.apache.spark.sql.types.star
+L217 v307 . columns ( v308 . m105 )
+L284 v309 . put ( CatalogTable . m106 + v51 , v49 )
+L288 Option ( v306~2 . m107 ( ) ) . filter ( _ != v310 . m93 ) . foreach ( v311 => v309 . put ( CatalogTable . m95 , v311 ) )
+L344 Column . create ( v246 . name ( ) , v246 . dataType ( ) , v246 . nullable ( ) , Option ( v236 . m99 ) . m108 ( v246 . comment ( ) ) , v246 . m66 ( ) )
+L360 val v312 = Option ( v313 . get ( CatalogTable . m95 ) ) . m108 ( v314 )
+L371 val v30 = new v306 . m2~2 ( ) . withColumns ( v315 ) . m109 ( v313 ) . m110 ( v316 . m111 ( v282 . m87 ) ) . m112 ( v282 . m98 ) . m113 ( v317 ) . m114 ( v318 ) . m115 ( v319 ) . m116 ( v312 ) . m117 ( v320 )
+L382 Option ( v282 . m99 ) . filter ( _ . m100 ) . foreach ( v30 . m118 )
+L384 v30 . m119 ( v321 ( v322 ) )
+L387 new v323 ( v30 ) else v30 . build ( )
+L448 def v324 ( v47 : String ) : Option [ Column ] = try Some ( v325 . m120 ( v47 ) )
+L452 val v326 = Option ( v47 ) . filter ( _ . contains ( v327 ) ) . flatMap ( v324 ) . filter ( v236 => ! v328 . m121 ( v236 . m122 ) && Option ( v236 . m66 ) . exists ( v329 . m60 ( _ ) . m123 ( v327 ) ) )
+L456 val v330 = v326 . flatMap {
+L457 val v331 = v332 ( v236 )
+L458 Option . when ( v331 . m122 != v236 . m122 ) ( v331 )
+L460 if ( ( v315 v333 v334 ) && v326 . m124 && v330 . isEmpty && Option ( v335 ) . exists ( _ . m125 . exists { v336 => v336 . m89 == v337 . m89 && Option ( v336 . m126 ) . flatMap ( v324 ) . exists ( v236 => v328 . m121 ( v236 . m122 ) ) } ) )
+L468 val ( v338 , v251 ) = v330 . map {
+L469 val v339 = Column . create ( v236 . m20 , v236 . m122 , v236 . m127 , Option ( v337 . m99 ) . m108 ( v236 . m57 ) , v236 . m66 )
+L471 ( v236 . m122 . catalogString , v325 . m128 ( v339 ) )
+L491 private def v340 ( v306~2 : v306 , v341 : DataType => v300 ) : Seq [ v342 ] =
+L497 case v343 : v323 => v343 . m129
+L498 case _ => v306~2 . columns ( ) . map ( v332 )
+L521 case v344 : v345 if v344 . m123 ( v327 ) && v328 . m121 ( DataType . fromJson ( v227 . get ( "n133" ) . m93 ) ) =>
+L530 private def v332 ( v236 : Column ) : Column =
+L531 val v237 = v236 . m66
+L532 if ( v328 . m121 ( v236 . m122 ) || v237 == null || ! v237 . contains ( v327 ) ) return v236
+L534 try v329 . m60 ( v237 ) match
+L537 v346 ( v236 . m122 , v323 . m130 ( v347 . m131 ( ) ) )
+L538 . filter ( _ != v236 . m122 ) . map {
+L540 Column . create ( v236 . m20 , v330 , v236 . m127 , v236 . m57 , v344 . m93 )
+L541 . m108 ( v236 )
+L542 case _ => v236
+L546 v236
+L552 private def v346 ( v348 : DataType , v331 : DataType ) : Option [ DataType ] = ( v348 , v331 ) match
+L554 case ( v337 : StringType , v349 : CharType ) if v337 == v349 . m132 => Some ( v349 )
+L555 case ( v337 : StringType , v349 : VarcharType ) if v337 == v349 . m132 => Some ( v349 )
+L556 case ( ArrayType ( v350 , v351 ) , ArrayType ( v352 , _ ) ) =>
+L557 v346 ( v350 , v352 ) . map ( ArrayType ( _ , v351 ) )
+L558 case ( MapType ( v353 , v354 , v355 ) , MapType ( v356 , v357 , _ ) ) =>
+L559 for ( v51 <- v346 ( v353 , v356 ) ; v49 <- v346 ( v354 , v357 ) )
+L560 yield MapType ( v51 , v49 , v355 )
+L561 case ( StructType ( v358 ) , StructType ( v359 ) )
+L564 v346 ( v337 . m122 , v349 . m122 ) . map ( v360 => v337 . copy ( v245 = v360 ) )
+L566 if ( v50 . forall ( _ . m124 ) ) Some ( StructType ( v50 . map ( _ . m133 ) ) ) else None
+L578 def v361 : Array [ Column ] = super . columns ( )
+L580 override def v315 ( ) : Array [ Column ] = if ( SQLConf . m133 . m134 ) v361
+L582 else v361 . map {
+L588 Column . create ( v337 . m20 , v328 . m135 ( v337 . m122 ) , v337 . m127 , v337 . m57 , v267 . m93 )
+L599 val v362 = new SQLConf ( )
+L600 v362 . m136 ( "spark.sql.timestampType" , "n160" )
+L601 v362
+L605 def v363 ( v347 : String ) : DataType = SQLConf . m137 ( v364 ) ( DataType . fromDDL ( v347 ) )
+L609 private def v365 ( v360 : DataType ) : String = v360 match
+L610 case ArrayType ( v366 , _ ) => s250[letters]
+L611 case MapType ( v10 , v11 , _ ) => s251[letters]
+L612 case v114 : StructType =>
+L614 val v48 = org . apache . spark . sql . m138 . m139 . m140 . m141 ( v99 . m20 )

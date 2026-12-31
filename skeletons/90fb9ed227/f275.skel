@@ -1,0 +1,2 @@
+language java
+L300 return v1247 . m477 ( true , v1248 -> v1248 . m431 ( sql`SELECT n17 . n79 FROM n881 n17` , String . class ) . m417 ( ) )

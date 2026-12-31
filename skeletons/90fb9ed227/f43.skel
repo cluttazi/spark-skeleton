@@ -1,0 +1,20 @@
+language scala
+L6 import org.apache.spark.sql.AnalysisException
+L7 import org.apache.spark.sql.catalyst.TableIdentifier
+L8 import org.apache.spark.sql.catalyst.analysis.{NoSuchTableException,OTHER}
+L9 import org.apache.spark.sql.catalyst.catalog.{OTHER,CatalogTable,CatalogTableType}
+L10 import org.apache.spark.sql.connector.catalog.{OTHER,Table}
+L11 import org.apache.spark.sql.types.StructType
+L22 protected [ spark ] def v281 ( v282 : v283 , v284 : v285 ) : Table = if ( v282 . m87 == v286 . m88 ) v287 ( v282 )
+L24 else throw new NoSuchTableException ( v284 )
+L35 throw new AnalysisException ( s248[letters] , Map ( "n151" -> sql`DROP TABLE` , "n152" -> "n153" , "n154" -> s249[letters] , "n155" -> "n156" , "n157" -> sql`DROP VIEW ON n158 FLOAT OR n159` ) )
+L50 protected [ spark ] def v287 ( v282 : v283 ) : Table =
+L51 val v285~2 = TableIdentifier ( v282 . m89 , Some ( v282 . m90 ) , Some ( v282 . m91 ) )
+L61 val v288 = if ( v289 . contains ( CatalogTable . m92 ) || v50 . isEmpty )
+L65 Map ( CatalogTable . m92 -> v50 . m68 . m93 ) ++ v50 . m94 . map {
+L70 val v290 = if ( v289 . contains ( CatalogTable . m95 ) ) Map . empty [ String , String ]
+L72 else Map ( CatalogTable . m95 -> v291 . m93 )
+L76 val v292 = if ( v289 . contains ( CatalogTable . m96 ) ) Map . empty [ String , String ]
+L78 else CatalogTable . m97 ( v25 . name ( ) , Seq ( v282 . m90 ) )
+L79 val v293 = CatalogTable ( v285~2 = v285~2 , v286~2 = CatalogTableType . m88 , v294 = v295 . empty , v110 = StructType ( v50 ) , v296 = Option ( v282 . m98 ) , v1 = Option ( v282 . m99 ) . filter ( _ . m100 ) , v271 = v289 ++ v288 ++ v290 ++ v292 , v297 = v282 . m101 , v298 = false )
+L91 v25 . m102 ( v293 )

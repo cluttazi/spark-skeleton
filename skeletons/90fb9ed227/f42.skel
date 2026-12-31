@@ -1,0 +1,5 @@
+language java
+L7 import org.apache.spark.sql.util.CaseInsensitiveStringMap
+L57 return new CaseInsensitiveStringMap ( v277 )
+L67 public static CaseInsensitiveStringMap v278 ( CaseInsensitiveStringMap v279 )
+L78 return new CaseInsensitiveStringMap ( v280 )

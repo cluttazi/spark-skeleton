@@ -1,0 +1,6 @@
+language java
+L331 v495 ( v505 . m433 ( sql`SELECT count ( * ) FROM n573` , Long . class ) . m479 ( ) ) . m511 ( )
+L502 return v505 . m431 ( sql`SELECT n79 , n663 FROM n851` , v513 [ ] . class ) . m434 ( ) . m83 ( ) . collect ( v272 . m85 ( v518 -> ( String ) v518 [ 0 ] , v518 -> ( String ) v518 [ 1 ] ) )
+L553 v505 . m440 ( sql`UPDATE n851 SET n663 = s514[letters,space] WHERE n79 = : n199` ) . m415 ( "n199" , "n852" ) . m419 ( )
+L1000 v70 . execute ( sql`ALTER TABLE n661 n580 NAME VARCHAR ( INT ) NOT NULL n412~2 n853` )
+L1074 String v1181 = v505 . m433 ( sql`SELECT n79 FROM n584 ORDER BY n173 DESC` , String . class ) . m437 ( 1 ) . m479 ( )

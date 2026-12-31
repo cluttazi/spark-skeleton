@@ -1,0 +1,17 @@
+language java
+L21 import org.apache.spark.sql.DataFrameWriterV2
+L22 import org.apache.spark.sql.Row
+L23 import org.apache.spark.sql.connector.catalog.TableCatalog
+L24 import org.apache.spark.sql.types.DataTypes
+L117 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n18" )` , v530 )
+L119 v514 ( sql ( sql`SELECT * FROM TEMPLATE` , v530 ) , v517 . m72 ( 1 , "n18" ) )
+L133 v495 ( v315 . get ( 0 ) . m259 ( ) ) . isNull ( )
+L137 v495 ( v315 . get ( 1 ) . m259 ( ) ) . isNull ( )
+L140 v519 ( v505 . table ( v530 ) . schema ( ) , v517 . m72 ( "n186" , DataTypes . IntegerType ) , v517 . m72 ( "n17" , DataTypes . StringType ) )
+L169 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n18" )` , v530 )
+L170 v514 ( sql ( sql`SELECT * FROM TEMPLATE` , v530 ) , v517 . m72 ( 1 , "n18" ) )
+L175 v495 ( v576 . m226 ( ) ) . m274 ( v10 -> v10 . m80 ( s274[letters] ) ) . m274 ( v10 -> v10 . m80 ( TableCatalog . m81 + s274[letters] ) ) . m274 ( v569 . m275 : : v577 ) . m274 ( v10 -> v10 . m71 ( "spark.sql.sources.schema" ) || v10 . m80 ( "spark.sql.sources.schema.OTHER" ) || v10 . m71 ( "spark.sql.partitionSchema" ) || v10 . m80 ( "spark.sql.partitionSchema.OTHER" ) ) . m274 ( v10 -> v10 . m80 ( TableCatalog . m81 + "spark.sql.sources.schema" ) || v10 . m80 ( TableCatalog . m81 + "spark.sql.partitionSchema" ) )
+L195 String v530 = v486 + "." + v487 + "." + v553
+L196 v529 ( ( ) -> sql ( sql`CREATE n228 TABLE TEMPLATE ( n79 STRING ) USING TEMPLATE` , v530 , v578 ( ) ) ) . m254 ( s275[letters,space] )
+L245 DataFrameWriterV2 < Row > v579 = v505 . range ( 1 ) . toDF ( ) . writeTo ( v279 . m276 ( ) ) . using ( "delta" ) . tableProperty ( TableCatalog . m77 , v393 )
+L252 v529 ( v579 : : v580 ) . m253 ( v435 . class ) . m277 ( sql`CREATE OR REPLACE TABLE WITH n229 IS NOT n230` )

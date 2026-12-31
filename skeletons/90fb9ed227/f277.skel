@@ -1,0 +1,6 @@
+language java
+L81 v1046~2 ( sql`CREATE n226` + v48 + sql`n884 SET n885 n412~2 n886` )
+L90 try ( v1070 v977 = v70 . m468 ( sql`SHOW TABLES` ) )
+L96 try ( v1070 v977 = v70 . m468 ( sql`SHOW CREATE TABLE `` + v391 + s310[quote] ) )
+L117 v70 . m542 ( sql`INSERT INTO `` + v391 + sql`` SELECT * FROM` + v1255 + s521[quote] + v391 + s310[quote] )
+L136 return sql`DROP n226` + v48

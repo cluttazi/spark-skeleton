@@ -1,0 +1,86 @@
+language PY
+L94 def u4():
+L95   try:
+L96     import m1
+L98     if not hasattr(m1.m2, "n1"):
+L132 class u14():
+L137   def u5(v25, v26, v27, v28: str, v29):
+L161     v25.spark = None
+L167   def u6(v25):
+L168     if (v25.spark is None):
+L170     if hasattr(v25.spark, "n2"):
+L171       return not v25.spark.m10
+L172     return (v25.spark.getActiveSession() is not None)
+L174   def u7(v25):
+L178     if not v25.u6():
+L181   def u8(v25):
+L182     if v25.u6():
+L183       v25.spark.stop()
+L185   def u9(v25):
+L192     import m1
+L194     if COND:
+L195       v30 = m1.m2.profile(v25.m11).m12(True)
+L196     else:
+L196       if COND:
+L200         v30 = m1.m2.m13(v31)
+L202       else:
+L202         v30 = m1.m2.m12(True)
+L203     v25.spark = v30.getOrCreate()
+L219   def u10(v25, v32):
+L238     if COND:
+L241       v25.spark.sql(v32)
+L694   def u12(v25, v33, v34, v29):
+L698     if COND:
+L700     else:
+L700       if COND:
+L701         return v25.u11(v33, v34)
+L709   def u13(v25, v33, v34):
+L766     if COND:
+L772     else:
+L772       try:
+L773         import pandas
+L796   def u11(v25, v33, v34):
+L803     try:
+L804       v35 = v25.spark.sql(sqlQuery=v36.m14, args=(v36.m15 or None))
+L805       if COND:
+L806         v11 = v37(v35.collect()[0][0])
+L807         return v38(k1="n3", k2=v11)
+L809       else:
+L810         v39 = (v35.count() > v40)
+L811         v41 = v35.limit(v40).toPandas()
+L813         v41.to_csv(v42, index=False)
+L814         return v38(k1="n4", k2=v42.m16(), k3=v39)
+L953 def u15(v11):
+L966   if v43(v11):
+L967     return v11.toJson()
+L968   v11 = v45(v44(v11))
+L969   if ((v11 is None) or isinstance(v11, str)):
+L970     return v11
+L971   if isinstance(v11, (dict, list)):
+L972     return v46(v11)
+L973   if isinstance(v11, (bool, int, float)):
+L974     return v47.m17(v11)
+L975   return str(v11)
+L978 def u16(v11):
+L979   try:
+L980     import Row
+L983     Row = ()
+L985   if isinstance(v11, Row):
+L990     return comp(v48: v44(v49) for (v48, v49) in zip(v50, v11, k4=True))
+L991   if COND:
+L992     return comp(v44(v49) for v49 in v11)
+L993   if COND:
+L994     return comp((v46(v45(v44(v51))) if isinstance(v51, Row) else v51): v44(v49) for (v51, v49) in v11.items())
+L1055 def u17(v53, v34):
+L1060   v52 = ""
+L1061   if COND:
+L1062     v52 += fstring(sql`SELECT `TEMPLATE` . `TEMPLATE` . `TEMPLATE` (`, v53.m18, v53.m19, v53.m20)
+L1064   else:
+L1064     v52 += fstring(sql`SELECT * FROM `TEMPLATE` . `TEMPLATE` . `TEMPLATE` (`, v53.m18, v53.m19, v53.m20)
+L1069   if COND:
+L1123     v52 += ",".join(v55)
+L1124   v52 += s1[]
+L1147 def u18(v53, v34):
+L1159   if COND:
+L1166   else:
+L1166     v56.append(fstring(sql`SELECT * FROM TEMPLATE (`, v53.m21))

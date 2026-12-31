@@ -1,0 +1,2 @@
+language SQL
+L1 sql`INSERT INTO n838 ( n173 , n829 , n79 , n830 , n316 ) VALUES ( s537[digits,letters] , s538[digits,letters] , "n18" , "n903" , "n904" ) , ( s539[digits,letters] , s538[digits,letters] , "n19" , "n903~2" , "n904~2" ) , ( s540[digits,letters] , s538[digits,letters] , "n20" , "n905" , "n904~3" ) , ( s541[digits,letters] , s538[digits,letters] , "n39" , NULL , NULL ) , ( s542[digits,letters] , s538[digits,letters] , "n172" , NULL , NULL )`

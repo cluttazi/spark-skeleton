@@ -1,0 +1,2 @@
+language java
+L1596 v1190 v1191 = ( ) -> v1002 . m435 ( v1192 , v579 -> v579 . m440 ( sql`UPDATE n851 SET n79 = : n79 WHERE n173 = : n173` ) . m415 ( "n79" , "n209" ) . m415 ( "n173" , v1193 ) . m419 ( ) , s515[letters,space] , false )

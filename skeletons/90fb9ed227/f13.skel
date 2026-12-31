@@ -1,0 +1,7 @@
+language PY
+L135 def u63():
+L137   with COND:
+L139     v26.spark = v119()
+L140     v26.spark.sql.m27.m28.m27 = [["n41"]]
+L146   v52 = v26.spark.sql.m29.m30["n42"]
+L147   assert (fstring(s47[letters,space,quote], v120, v121[0]) in v52)

@@ -1,0 +1,4 @@
+language java
+L160 case v963 -> sql`SELECT count ( * ) FROM n474~2 . n888 WHERE n889 IS NOT NULL`
+L162 case v1256 -> sql`SELECT count ( * ) FROM n842 WHERE n843 = current_database ( ) AND n890 = "n891"`
+L167 case v1257 -> sql`SELECT count ( * ) FROM n892 . n893`

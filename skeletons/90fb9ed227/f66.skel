@@ -1,0 +1,9 @@
+language java
+L38 private static final String v590 = v486 + "." + v487 + "." + v591
+L39 private static final String v155~2 = sql`SELECT * FROM TEMPLATE ORDER BY n186`
+L50 v505 . sparkContext ( ) . hadoopConfiguration ( ) . set ( "n248.n249.n250" , v592 . class . m89 ( ) )
+L54 v593 = s280[digits,letters] + v594 . resolve ( v595 ) . normalize ( )
+L55 v596 = v593 + "/" + v597
+L77 sql ( sql`INSERT OVERWRITE DIRECTORY s253[letters,percent] USING PARQUET SELECT 1 AS n186 , "n18" AS n17` , v593 )
+L78 sql ( sql`INSERT OVERWRITE DIRECTORY s253[letters,percent] USING PARQUET SELECT INT AS n186 , "n19" AS n17` , v596 )
+L90 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n17 STRING ) USING PARQUET OPTIONS ( n251 "true" ) LOCATION s253[letters,percent]` , v590 , v593 )

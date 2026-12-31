@@ -1,0 +1,16 @@
+language scala
+L19 import org.apache.spark.sql.SparkSession
+L20 import org.apache.spark.sql.connector.catalog.{TableCatalog,TableChange}
+L39 def v373 ( v374 : Array [ TableChange ] , v375 : => Array [ String ] ) : Unit =
+L63 private def v376 ( v377 : TableChange ) : String = v377 match
+L64 case v378 : TableChange . m146 if v378 . property ( ) == TableCatalog . m77 =>
+L69 private def v379 ( v377 : TableChange ) : Any = v377 match
+L71 case _ : TableChange . m147 => "n161"
+L72 case _ : TableChange . m148 => "n162"
+L73 case v378 : TableChange . m146 if v378 . property ( ) == TableCatalog . m77 =>
+L75 case _ : TableChange . m146 => "n163"
+L76 case _ : TableChange . m149 => "n164"
+L77 case _ : TableChange . m150 => "n165"
+L82 private def v380 : Boolean = SparkSession . getActiveSession . m151 ( SparkSession . getDefaultSession ) . exists ( _ . sessionState . conf . m152 ( v381 , "true" ) . m153 )
+L91 private def v382 ( v374 : Array [ TableChange ] , v375 : => Array [ String ] ) : Boolean =
+L95 case v383 : TableChange . m148 if v383 . fieldNames ( ) . m68 == 1 => v383 . fieldNames ( ) . head

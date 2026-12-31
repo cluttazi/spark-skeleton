@@ -1,0 +1,5 @@
+language scala
+L4 import org.apache.spark.sql.types.{DataType,GeographyType,GeometryType}
+L8 def v299 ( v245 : DataType ) : Option [ v300 ] = v245 match
+L9 case _ : GeometryType => Some ( v300 . m103 )
+L10 case _ : GeographyType => Some ( v300 . m104 )

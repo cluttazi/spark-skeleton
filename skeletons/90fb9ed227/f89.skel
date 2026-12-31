@@ -1,0 +1,25 @@
+language java
+L25 import org.apache.spark.api.java.OTHER.OTHER
+L26 import org.apache.spark.sql.Encoders
+L27 import org.apache.spark.sql.Row
+L28 import org.apache.spark.sql.SparkSession
+L90 private static SparkSession spark
+L102 SparkSession . Builder v30 = SparkSession . builder ( ) . appName ( s421[letters] ) . master ( s323[digits,letters] ) . config ( "spark.hadoop.fs.OTHER.OTHER" , "n167.n168.n449.n248.n278.n450" ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "spark.sql.adaptive.enabled" , "false" ) . config ( "spark.sql.adaptive.coalescePartitions.enabled" , "false" )
+L120 spark = v30 . getOrCreate ( )
+L122 sql ( sql`CREATE n47~2 IF NOT EXISTS TEMPLATE . TEMPLATE` , v486 , v487 )
+L123 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` , v782 ( v286~2 ) )
+L124 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` , v783 ( v286~2 ) )
+L126 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA PARTITIONED BY ( PARTITION n131~2 )` , v782 ( v286~2 ) )
+L129 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA` , v783 ( v286~2 ) )
+L131 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA LOCATION s422[letters,percent] PARTITIONED BY ( PARTITION n131~2 )` , v782 ( v286~2 ) , v914 , v915 . m412 ( ) )
+L134 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA LOCATION s422[letters,percent]` , v783 ( v286~2 ) , v914 , v915 . m412 ( ) )
+L142 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` , v782 ( v916 ) )
+L143 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` , v783 ( v916 ) )
+L145 if ( spark != null )
+L146 spark . stop ( )
+L147 spark = null
+L164 sql ( sql`INSERT INTO TEMPLATE SELECT n173 , n173 FROM n456 ( 0 , TEMPLATE )` , v782 , v917 )
+L172 spark . read ( ) . format ( "delta" ) . table ( v782 ) . repartition ( ( int ) v917 ) . mapPartitions ( ( v784 < Row , v516 > ) v785 -> { v153~2 . m357 ( INT * INT ) ; return v786 . m359 ( v785 , v518 -> v518 . getInt ( 0 ) ) ; } , Encoders . m208 ( ) ) . withColumnRenamed ( "n352" , "n173" ) . write ( ) . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v783 )
+L190 List < Row > v906 = sql ( sql`SELECT count ( * ) FROM TEMPLATE` , v783 )
+L195 private static List < Row > sql ( String v70 , v513 . . . m15 )
+L196 return spark . sql ( String . format ( v70 , v55 ) ) . collectAsList ( )

@@ -1,0 +1,3 @@
+language java
+L233 v1207 . m487 ( v1213 . class ) . m518 ( ) . m519 ( v1214 . class ) . m520 ( v1215 . m521 , new v1216 ( ) { @ v1217 public void v1218 ( v1219 v1220 ) { if ( v1220 . m522 ( ) instanceof v1020 v258 && v258 . m441 ( ) . m93 ( ) . m71 ( v391 . m515 ( ) ) ) { v1207 . m477 ( v505 -> v505 . m418 ( sql`ALTER TABLE n463 RENAME TO n855` ) . m419 ( ) ) ; } } @ v1217 public void v1221 ( v1219 v1220 ) { } @ v1217 public boolean v1222 ( v1223 v1224 ) { return v1224 . m523 ( ) == v1020 . class ; } } )
+L278 v1207 . m477 ( v505 -> v505 . m418 ( sql`ALTER TABLE n855 RENAME TO n463` ) . m419 ( ) )

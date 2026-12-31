@@ -1,0 +1,2 @@
+language java
+L121 v1198~2 . createTable ( new v402~2 ( ) . name ( "n876" ) . catalogName ( v913 . m18~2 ) . m364 ( v913 . m19~2 ) . m365 ( type ) . columns ( v534 . m105 ( ) ) . m366 ( sql`SELECT * FROM` + v913 . m540 ) . m377 ( new v301 ( ) . m379 ( List . m72 ( new v80~2 ( ) . table ( new v304 ( ) . m481 ( v913 . m540 ) ) ) ) ) )

@@ -1,0 +1,2 @@
+language SQL
+L1 sql`CREATE TABLE IF NOT EXISTS n622 ( n623 BOOLEAN NOT NULL , n548 timestamp ( 6 ) WITH n587 n588 NOT NULL , n624 timestamp ( 6 ) WITH n587 n588 NOT NULL , n625 timestamp ( 6 ) WITH n587 n588 , n589 timestamp ( 6 ) WITH n587 n588 NOT NULL , n626 VARCHAR ( 36 ) , n173 n590 NOT NULL , n618 n590 NOT NULL , n627 VARCHAR ( 64 ) , PRIMARY KEY ( n173 ) , n496~2 n628 n594 ( n626 ) , n496~2 n629 n594 ( n627 ) , n496~2 n630 FOREIGN KEY ( n618 ) n601 n613 ( n173 ) )`

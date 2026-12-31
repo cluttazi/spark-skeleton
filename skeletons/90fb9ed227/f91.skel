@@ -1,0 +1,13 @@
+language java
+L10 import org.apache.spark.OTHER
+L11 import org.apache.spark.sql.AnalysisException
+L32 spark . sql ( v678 ( sql`CREATE n47~2 TEMPLATE` , v110~2 ) )
+L33 spark . sql ( v678 ( s423[letters,space,percent] , v110~2 ) )
+L38 v918 ( ) . m413 ( v919 -> spark . sql ( v678 ( sql`DROP TABLE IF EXISTS TEMPLATE` , v920 ( v919 ) ) ) )
+L42 spark . sql ( v678 ( sql`DROP n47~2 IF EXISTS TEMPLATE` , v110~2 ) )
+L46 return spark . sql ( v678 ( sql`SELECT * FROM TEMPLATE ORDER BY n457 ASC` , v391 ) ) . toJSON ( ) . collectAsList ( )
+L61 spark . sql ( v678 ( sql`CREATE TABLE TEMPLATE ( n457 INT , n458 DOUBLE ) USING PARQUET LOCATION s253[letters,percent]` , v391 , v393 ) )
+L74 spark . sql ( v678 ( sql`INSERT INTO TEMPLATE VALUES ( 0 , 0 ) , ( 1 , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT )` , v391 ) )
+L94 v529 ( ( ) -> spark . sql ( v678 ( sql`MERGE INTO TEMPLATE n459 USING ( SELECT * FROM VALUES ( 1 , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT ) AS n460 ( n457 , n458 ) ) n461 ON n461 . n457 = n459 . n457 WHEN MATCHED THEN DELETE WHEN NOT MATCHED THEN INSERT *` , v391 ) ) ) . m253 ( v921 . class ) . m254 ( sql`MERGE INTO TABLE IS NOT n230 n462` )
+L116 v529 ( ( ) -> spark . sql ( v678 ( sql`DELETE FROM TEMPLATE WHERE n457 < INT` , v391 ) ) ) . m253 ( AnalysisException . class ) . m254 ( s424[letters,space] )
+L127 v529 ( ( ) -> spark . sql ( v678 ( sql`UPDATE TEMPLATE SET n458 = n457 * FLOAT WHERE n457 = INT` , v391 ) ) ) . m253 ( v921 . class ) . m254 ( s425[letters,space] )

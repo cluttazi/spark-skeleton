@@ -1,0 +1,22 @@
+language java
+L24 import org.apache.spark.sql.Row
+L79 String v536 = v486 + "." + v487 + s354[letters]
+L80 String v534 = v486 + "." + v487 + s355[letters]
+L81 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n17 STRING ) USING DELTA LOCATION s356[digits,letters,percent]` , v536 , v594 )
+L84 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n17 STRING ) USING DELTA LOCATION s357[digits,letters,percent]` , v534 , v594 )
+L87 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n18" )` , v534 )
+L89 v760 ( true , sql`INSERT INTO TEMPLATE VALUES ( 1 , "n18" ) , ( INT , "n19" )` , v536 )
+L90 v760 ( false , sql`SELECT * FROM TEMPLATE` , v536 )
+L91 v760 ( true , sql`UPDATE TEMPLATE SET n17 = "n20" WHERE n186 = 1` , v536 )
+L92 v760 ( true , sql`DELETE FROM TEMPLATE WHERE n186 = INT` , v536 )
+L97 sql ( sql`MERGE INTO TEMPLATE USING TEMPLATE ON TEMPLATE . n186 = TEMPLATE . n186 WHEN NOT MATCHED THEN INSERT *` , v536 , v534 , v536 , v534 )
+L111 String v391 = v486 + "." + v487 + s358[letters]
+L112 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n17 STRING ) USING DELTA LOCATION s359[digits,letters,percent]` , v391 , v594 )
+L115 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n18" )` , v391 )
+L125 List < Row > v515 = sql ( sql`SELECT * FROM TEMPLATE` , v391 )
+L133 v529 ( ( ) -> sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n19" )` , v391 ) ) . m254 ( "n361" )
+L142 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n20" )` , v391 )
+L151 String v391 = v486 + "." + v487 + s360[letters]
+L152 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n17 STRING ) USING PARQUET LOCATION s361[digits,letters,percent]` , v391 , v594 )
+L156 v760 ( true , sql`INSERT INTO TEMPLATE VALUES ( 1 , "n18" )` , v391 )
+L157 v760 ( false , sql`SELECT * FROM TEMPLATE` , v391 )

@@ -1,0 +1,3 @@
+language PY
+L110 def u32(v48: str, v11, v102, v103):
+L120   for (v10, v101) in COND:

@@ -1,0 +1,28 @@
+language java
+L10 import org.apache.spark.sql.SparkSession
+L11 import org.apache.spark.sql.connector.catalog.OTHER
+L12 import org.apache.spark.sql.connector.catalog.TableCatalog
+L13 import org.apache.spark.sql.connector.catalog.TableChange
+L14 import org.apache.spark.sql.types.DataTypes
+L15 import org.apache.spark.sql.types.StructType
+L27 private static final String v189~2 = v486 + "." + v487 + "." + v391~3
+L32 private TableCatalog v118~2
+L37 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n17 STRING ) USING DELTA` , v189~2 )
+L38 v118~2 = ( TableCatalog ) v505 . sessionState ( ) . m160 ( ) . catalog ( v486 )
+L43 TableChange v557 = TableChange . m146~2 ( "delta.appendOnly" , "true" )
+L45 v558 ( s263[letters,space] , v557 , TableChange . m263 ( new String [ ] { "n17" } , DataTypes . IntegerType ) )
+L49 v558 ( s264[letters,space] , v557 , TableChange . addColumn ( new String [ ] { "n186" } , DataTypes . IntegerType ) )
+L59 sql ( sql`ALTER TABLE TEMPLATE REPLACE COLUMNS ( n186 INT , n17 STRING , n199 INT )` , v189~2 )
+L63 v559 v560 = v558 ( s265[letters,space] , TableChange . m148~2 ( new String [ ] { "n186" } , false ) , TableChange . addColumn ( new String [ ] { "n23" } , DataTypes . IntegerType ) )
+L68 v495 ( v560 . m264 ( ) ) . m265 ( v561 + s266[letters] )
+L72 TableChange [ ] v562 =
+L73 TableChange . m148~2 ( new String [ ] { "n186" } , false ) , TableChange . m148~2 ( new String [ ] { "n17" } , false ) , TableChange . m148~2 ( new String [ ] { "n199" } , false ) , TableChange . addColumn ( new String [ ] { "n23" } , DataTypes . IntegerType )
+L81 SparkSession . clearActiveSession ( )
+L85 SparkSession . setActiveSession ( v505 )
+L90 private v559 v558 ( String v563 , TableChange . . . m266 )
+L92 StructType v564 = v505 . table ( v189~2 ) . schema ( )
+L95 v559 v565 = v566 ( ( ) -> v118~2 . m267 ( v284~2 , v374 ) )
+L99 v495 ( v505 . table ( v189~2 ) . schema ( ) ) . m246 ( v564 )
+L100 v495 ( v565 ) . m253 ( v540 . class ) . m254 ( s267[letters,space] ) . m254 ( v563 )
+L104 return v565
+L108 return sql ( sql`SHOW TBLPROPERTIES TEMPLATE` , v189~2 ) . m83 ( ) . map ( v518 -> v518 . getString ( 0 ) + sql`=` + v518 . getString ( 1 ) ) . collect ( v272 . m247 ( ) )

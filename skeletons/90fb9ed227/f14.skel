@@ -1,0 +1,11 @@
+language PY
+L43 def u64(v33, v123):
+L44   with COND:
+L46     v26.spark = v119()
+L47     v26.spark.sql.m27.m28.m27 = [["n41"]]
+L51   v122 = v26.spark.sql.m29.m30
+L52   return (v122["n42"], (v122["n43"] or {}))
+L69 v124 = v126.m31.m32(("n44", "n5~2"), [(u64, s48[letters,space,quote]), (v125, s49[letters,space])], k6=["n1", "n45"])
+L81 @v124 def u65(v122, v53, v127): BODY 2 LINES
+L88 @v124 def u66(v122, v53): BODY 2 LINES
+L100 @v124 def u67(v122, v53): BODY 2 LINES

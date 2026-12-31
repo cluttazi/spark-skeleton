@@ -1,0 +1,3 @@
+language java
+L55 protected static final String v1097 = sql`SELECT n457 , n769 FROM` + v1098
+L107 v868 v307 = new v868 ( ) . columns ( List . m72 ( v315~2 . m133 ( 0 ) ) ) . m366 ( sql`SELECT n457 FROM` + v1099 ) . m377 ( v1100 ( v1099 ) ) . comment ( s270[letters,space] ) . properties ( Map . m72 ( "n770" , "n352" ) )

@@ -1,0 +1,2 @@
+language java
+L266 new v1198 ( v1199 ) . createTable ( new v402~2 ( ) . catalogName ( v118 ) . m364 ( v110~2 ) . name ( "n858" ) . m365 ( v286 . m88 ) . columns ( v1200 ) . m366 ( sql`SELECT n173 FROM` + v473~2 + s517[letters] ) . m377 ( new v301 ( ) . m379 ( List . m72 ( new v80~2 ( ) . table ( new v304 ( ) . m481 ( v473~2 + s517[letters] ) ) ) ) ) . properties ( Map . m72 ( "n859" , "n860" ) ) . comment ( s518[letters,space] ) )

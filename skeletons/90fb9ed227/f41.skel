@@ -1,0 +1,8 @@
+language java
+L6 import org.apache.spark.sql.connector.catalog.TableCatalog
+L30 public static final Set < String > v269 = Set . m72 ( TableCatalog . m73 , TableCatalog . m74 , TableCatalog . m75 , TableCatalog . m76 , TableCatalog . m77 , TableCatalog . m78 , TableCatalog . m79 , v270 )
+L58 if ( v10 . m80 ( TableCatalog . m81 ) )
+L59 return v10 . substring ( TableCatalog . m81 . m68 ( ) )
+L69 return v271 . m82 ( ) . m83 ( ) . filter ( v255 -> v255 . m84 ( ) . m80 ( TableCatalog . m81 ) ) . collect ( v272 . m85 ( v255 -> v273 ( v255 . m84 ( ) ) , Map . m86 : : v274 ) )
+L80 return v11 != null && v11 . m71 ( v271 . get ( TableCatalog . m81 + v10 ) )
+L88 return v271 . m82 ( ) . m83 ( ) . filter ( v255 -> ! v255 . m84 ( ) . m80 ( TableCatalog . m81 ) ) . filter ( v255 -> ! v275 ( v271 , v255 . m84 ( ) ) ) . collect ( v272 . m85 ( Map . m86 : : v276 , Map . m86 : : v274 ) )

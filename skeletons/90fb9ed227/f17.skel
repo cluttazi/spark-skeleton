@@ -1,0 +1,102 @@
+language PY
+L52 def u96():
+L64   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n70` ( n18 LONG COMMENT s80[letters,space] , n19 LONG COMMENT s81[letters,space] ) RETURNS LONG LANGUAGE n7 COMMENT s82[letters,space] AS s83[letters] ;`
+L76 def u97():
+L95   v154 = sql`CREATE n5 `n68` . `n69` . `n71` ( n18 LONG COMMENT s84[letters,space] , n19 LONG COMMENT s85[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s86[letters,space] AS s87[letters] ;`
+L107 def u98():
+L128   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n72` ( n18 LONG COMMENT s84[letters,space] , n19 LONG COMMENT s85[letters,space] ) RETURNS LONG LANGUAGE n7 COMMENT s88[letters,space] AS s89[letters] ;`
+L142 def u99():
+L158   v154 = sql`CREATE n5 `n68` . `n69` . `n73` ( n18 LONG COMMENT s90[letters,space] , n19 STRING COMMENT s91[letters,space] ) RETURNS DOUBLE LANGUAGE n7 COMMENT s92[letters,space] AS s93[letters] ;`
+L170 def u100():
+L190   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n74` ( n18 LONG COMMENT s94[letters,space] , n19 STRING COMMENT s95[digits,letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s96[letters,space] AS s97[letters] ;`
+L202 def u101():
+L225   v154 = sql`CREATE n5 `n68` . `n69` . `n75` ( n18 LONG COMMENT s98[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s99[letters,space] AS s100[letters] ;`
+L245 def u102():
+L262   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n76` ( n18 LONG COMMENT s101[letters,space] ) RETURNS STRING LANGUAGE n7 n51 ( n52 = s102[letters,space,quote] , n55 = "n56" ) COMMENT s103[letters,space] AS s100[letters] ;`
+L276 def u103():
+L293   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n76` ( n18 LONG COMMENT s101[letters,space] ) RETURNS STRING LANGUAGE n7 n51 ( n52 = s102[letters,space,quote] , n55 = s11[digits] ) COMMENT s103[letters,space] AS s100[letters] ;`
+L307 def u104():
+L324   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n76` ( n18 LONG COMMENT s101[letters,space] ) RETURNS STRING LANGUAGE n7 n51 ( n55 = s11[digits] ) COMMENT s103[letters,space] AS s100[letters] ;`
+L343 def u105():
+L363   v154 = sql`CREATE n5 `n68` . `n69` . `n77` ( n23 LONG COMMENT s104[letters,space] , n24 LONG COMMENT s105[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s106[letters,space] AS s107[letters] ;`
+L378 def u106():
+L393   v154 = sql`CREATE n5 `n68` . `n69` . `n78` ( n79 STRING COMMENT s108[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s109[letters,space] AS s110[letters] ;`
+L459 def u107(v48: str):
+L466   v155 = sql`SELECT * FROM TEMPLATE`
+L656 v156 = [(sql`n80 = "" s111[letters,space,edge,newline] "" n81 n80 . n82 ( n79 = n79 )`, s112[letters,space,edge,newline]), (sql`n80 = "" s113[letters,space,edge,newline] "" n81 n80 . n82 ( n79 = n79 )`, s114[letters,space,edge,newline]), (sql`n80 = "" s115[letters,space,edge,newline] "" n81 n80 . n82 ( n79 = n79 )`, s116[letters,space,edge,newline]), (sql`n80 = "" s117[letters,space,edge,newline] "" n81 n80 . n82 ( n79 = n79 )`, s116[letters,space,edge,newline]), (sql`n80 = "" s118[letters,space,edge,newline] "" n81 n80 . n82 ( n79 = n79 )`, s112[letters,space,edge,newline]), (sql`n80 = "" s119[letters,space,newline] "" n81 n80 . n82 ( n79 = n79 )`, s120[letters,space,newline]), (sql`n8 = "" s121[letters,space] "" n81 n8 . n82 ( n79 = n79 )`, sql`SELECT * FROM n83`), (s122[letters,space,quote,newline], s123[letters,space]), (sql`n84 = "" s124[letters,space,newline] "" IF n79 : n81 n84 . n82 ( n79 = n79 ) n81 ""`, s125[letters,space,newline]), (sql`n84 = s126[letters,quote,newline] n81 n84 . n82 ( n79 = n79 )`, s127[letters,newline]), (s128[letters,space,quote,backslash,newline], s123[letters,space])]
+L734 def u108():
+L758   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n85` ( n18 LONG COMMENT s129[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s130[letters,space] AS s131[letters] ;`
+L778 def u109():
+L794   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n86` ( n23 LONG COMMENT s132[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s133[letters,space] AS s134[letters] ;`
+L807 def u110():
+L823   v154 = sql`CREATE n5 `n68` . `n69` . `n87` ( n18 ARRAY < MAP < STRING , ARRAY < MAP < STRING , LONG > > > > n88 s135[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s136[letters,space] AS s100[letters] ;`
+L841 def u111():
+L858   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n89` ( n18 LONG COMMENT s137[letters,space] , n19 LONG COMMENT s138[letters,space] ) RETURNS LONG LANGUAGE n7 COMMENT s139[letters,space] AS s83[letters] ;`
+L875 def u112():
+L894   v154 = sql`CREATE n5 `n68` . `n69` . `n90` ( n18 LONG COMMENT s140[letters,space] , n19 LONG COMMENT s141[letters,space] ) RETURNS LONG LANGUAGE n7 COMMENT s142[letters,space] AS s143[letters] ;`
+L909 def u113():
+L923   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n91` ( n18 LONG COMMENT s101[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s144[letters,space] AS s145[letters] ;`
+L984 def u114():
+L999   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n92` ( n18 ARRAY < LONG > n88 s146[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s147[letters,space] AS s100[letters] ;`
+L1011 def u115():
+L1026   v154 = sql`CREATE n5 `n68` . `n69` . `n93` ( n18 MAP < STRING , LONG > n88 s148[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s149[letters,space] AS s100[letters] ;`
+L1038 def u116():
+L1053   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n94` ( n18 MAP < STRING , ARRAY < STRING > > n88 s150[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s151[letters,space] AS s100[letters] ;`
+L1065 def u117():
+L1080   v154 = sql`CREATE n5 `n68` . `n69` . `n95` ( n18 ARRAY < MAP < STRING , LONG > > n88 s152[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s153[letters,space] AS s100[letters] ;`
+L1092 def u118():
+L1106   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n96` ( n18 VARIANT COMMENT s154[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s155[letters,space] AS s100[letters] ;`
+L1118 def u119():
+L1134   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n97` ( n18 ARRAY < VARIANT > n88 s156[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s157[letters,space] AS s100[letters] ;`
+L1146 def u120():
+L1162   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n98` ( n18 MAP < STRING , VARIANT > n88 s158[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s159[letters,space] AS s100[letters] ;`
+L1179 def u121():
+L1193   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n99` ( ) RETURNS ARRAY < LONG > n100 n7 COMMENT s160[letters,space] AS s161[letters] ;`
+L1205 def u122():
+L1217   v154 = sql`CREATE n5 `n68` . `n69` . `n101` ( ) RETURNS MAP < STRING , LONG > n100 n7 COMMENT s162[letters,space] AS s163[letters] ;`
+L1229 def u123():
+L1241   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n102` ( ) RETURNS MAP LANGUAGE n7 COMMENT s164[letters,space] AS s165[letters] ;`
+L1253 def u124():
+L1264   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n103` ( ) RETURNS VARIANT LANGUAGE n7 COMMENT s166[letters,space] AS s167[letters] ;`
+L1276 def u126():
+L1277   def u125(v157, v158, v159): BODY 2 LINES
+L1586 def u127():
+L1603   v154 = sql`CREATE n5 `n68` . `n69` . `n104` ( n18 LONG COMMENT s168[letters,space] , n19 LONG n37 INT COMMENT s169[digits,letters,space] , n20 STRING n37 "n37~2" COMMENT s170[letters,space,quote] ) RETURNS STRING LANGUAGE n7 COMMENT s171[letters,space] AS s172[letters] ;`
+L1615 def u128():
+L1632   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n105` ( n18 LONG COMMENT s173[letters,space] , n19 LONG n37 INT COMMENT s174[digits,letters,space] , n20 LONG n37 INT COMMENT s175[digits,letters,space] ) RETURNS LONG LANGUAGE n7 COMMENT s176[letters,space] AS s177[letters] ;`
+L1644 def u129():
+L1659   v154 = sql`CREATE n5 `n68` . `n69` . `n106` ( n18 STRING n37 "n107" COMMENT s178[letters,space,quote] ) RETURNS STRING LANGUAGE n7 COMMENT s179[letters,space] AS s180[letters] ;`
+L1718 def u130():
+L1733   v154 = sql`CREATE n5 `n68` . `n69` . `n108` ( n18 STRING n37 s181[letters,quote,backslash] COMMENT s182[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s179[letters,space] AS s180[letters] ;`
+L1805 def u131():
+L1824   v154 = sql`CREATE n5 `n68` . `n69` . `n109` ( n39 DATE n37 s183[digits] COMMENT s184[letters,space] , n110 TIMESTAMP n37 s185[digits,letters] COMMENT s186[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s187[letters,space] AS s188[letters] ;`
+L1836 def u132():
+L1857   v154 = sql`CREATE n5 `n68` . `n69` . `n111` ( n112 INTERVAL n22 TO SECOND n37 INTERVAL s189[digits,space] DAY TO SECOND COMMENT s190[letters,space] , n113 INTERVAL n22 TO SECOND n37 INTERVAL s191[digits,space] DAY TO SECOND COMMENT s192[letters,space] ) RETURNS INTERVAL n22 TO SECOND LANGUAGE n7 COMMENT s193[letters,space] AS s194[letters] ;`
+L1920 def u133():
+L1935   v154 = sql`CREATE n5 `n68` . `n69` . `n114` ( n18 BINARY n37 n23~2 s195[digits] COMMENT s196[letters,space] ) RETURNS BINARY LANGUAGE n7 COMMENT s197[letters,space] AS s180[letters] ;`
+L2089 def u134():
+L2105   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n106` ( n18 STRING n37 "n107" COMMENT s178[letters,space,quote] ) RETURNS STRING LANGUAGE n7 COMMENT s179[letters,space] AS s180[letters] ;`
+L2117 def u135():
+L2135   v154 = sql`CREATE n5 `n68` . `n69` . `n115` ( n18 LONG n37 INT COMMENT s198[digits,letters,space] , n19 STRING n37 "n116" COMMENT s199[letters,space,quote] ) RETURNS STRING LANGUAGE n7 COMMENT s200[letters,space] AS s201[letters] ;`
+L2147 def u136():
+L2163   v154 = sql`CREATE n5 `n68` . `n69` . `n117` ( n18 LONG n37 NULL COMMENT s202[letters,space] , n19 STRING n37 "n37~2" COMMENT s203[letters,space,quote] ) RETURNS STRING LANGUAGE n7 COMMENT s204[letters,space] AS s97[letters] ;`
+L2175 def u137():
+L2188   v154 = sql`CREATE n5 `n68` . `n69` . `n118` ( n18 LONG n37 NULL COMMENT s205[letters,space] , n19 STRING n37 "n37~2" COMMENT s206[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s207[digits,letters,space] AS s97[letters] ;`
+L2200 def u138():
+L2201   def u125(v160): BODY 2 LINES
+L2214 def u139():
+L2215   def u125(v160): BODY 2 LINES
+L2230 def u140():
+L2231   def u125(v160: int): BODY 2 LINES
+L2417 def u141(v161, v162):
+L2418   def u125(v160): BODY 2 LINES
+L2569 def u142():
+L2593   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n119` ( n18 LONG COMMENT s208[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s209[digits,letters,space] AS s210[letters] ;`
+L2613 def u143():
+L2630   v154 = sql`CREATE n5 `n68` . `n69` . `n120` ( n18 LONG COMMENT s211[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s212[letters,space] AS s213[letters] ;`
+L3360 def u144():
+L3372   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n121` ( n18 LONG COMMENT s101[letters,space] ) RETURNS STRING LANGUAGE n7 n51 ( n52 = s214[letters,quote] , n55 = s215[digits] ) n122 ( `n123` AS `n20` n37 ) n124 ( `n65` . `n66` . `n125` ) COMMENT s216[letters,space] AS s100[letters] ;`
+L3388 def u145():
+L3393   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n121` ( n18 LONG COMMENT s101[letters,space] ) RETURNS STRING LANGUAGE n7 n122 ( `n123` ) COMMENT s216[letters,space] AS s100[letters] ;`
+L3407 def u146():
+L3417   v154 = sql`CREATE OR REPLACE n5 `n68` . `n69` . `n121` ( n18 LONG COMMENT s101[letters,space] ) RETURNS STRING LANGUAGE n7 n51 ( n55 = s215[digits] ) n124 ( `n65` . `n66` . `n125` ) COMMENT s216[letters,space] AS s100[letters] ;`

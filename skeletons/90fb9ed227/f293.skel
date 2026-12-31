@@ -1,0 +1,2 @@
+language SQL
+L1 sql`CREATE TABLE n899 ( n173 n590~2 NOT NULL PRIMARY KEY , n79 VARCHAR ( INT ) , n496 n900 n594~2 ( n79 ) )`

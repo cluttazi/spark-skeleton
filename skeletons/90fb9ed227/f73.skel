@@ -1,0 +1,22 @@
+language java
+L18 import org.apache.spark.sql.SparkSession
+L19 import org.apache.spark.sql.connector.catalog.DelegatingCatalogExtension
+L20 import org.apache.spark.sql.connector.catalog.SupportsNamespaces
+L21 import org.apache.spark.sql.connector.catalog.TableCatalog
+L22 import org.apache.spark.sql.util.CaseInsensitiveStringMap
+L51 TableCatalog v573
+L52 SupportsNamespaces v675
+L94 v573 = ( TableCatalog ) v725
+L95 v573 . initialize ( v440 , new CaseInsensitiveStringMap ( v726 . m327 ( ) ) )
+L102 v675 = ( SupportsNamespaces ) v725
+L107 static SparkSession v688 ( String v440 )
+L108 return v688 ( v440 , false )
+L115 static SparkSession v688 ( String v440 , boolean v727 )
+L116 SparkSession . clearActiveSession ( )
+L117 SparkSession . clearDefaultSession ( )
+L119 return SparkSession . builder ( ) . master ( s323[digits,letters] ) . config ( v728 , v395 . class . m89 ( ) ) . config ( v728 + "." + v729 . m328 , s324[digits,letters] ) . config ( v728 + "." + v729 . m329 , "n280" ) . config ( v728 + "." + v729 . m330 , String . m331 ( v727 ) ) . getOrCreate ( )
+L130 static v395 v730 ( TableCatalog v731 , v513 v573 , boolean v732 )
+L150 static void v689 ( SparkSession spark , String v440 , v680 v573 )
+L151 v395 v118~2 = ( v395 ) spark . sessionState ( ) . m160 ( ) . catalog ( v440 )
+L153 v118~2 . m332 $ v333 ( v573 )
+L154 ( ( DelegatingCatalogExtension ) v118~2 . m333 ( ) ) . m334 ( v573 )

@@ -1,0 +1,5 @@
+language java
+L29 private static final String v961 = sql`SELECT n472 . n473 FROM n474 . n475 n472 JOIN n474 . n476 n477 ON n477 . n478 = n472 . n478 AND n477 . n473 = n472 . n473 WHERE n472 . n479 = "n480" AND n472 . n481 = TEMPLATE AND lower ( n472 . n482 ) = ? AND n477 . n483 = ?`
+L42 private static final String v962 = sql`SELECT n484 . n485 FROM n486 n484 JOIN n487 n20 ON n20 . n488 = n484 . n489 JOIN n490 n199 ON n199 . n488 = n20 . n491 WHERE n484 . n492 = "n20" AND n199 . n493 = current_schema ( ) AND n20 . n494 = ? AND n495 ( n484 . n488 ) = ?`
+L153 case v963 , v964 -> sql`ALTER TABLE TEMPLATE DROP n496 s253[letters,percent]` . m421 ( v391 , v48 . replace ( s426[quote] , s427[quote] ) )
+L155 case v965 -> sql`ALTER TABLE TEMPLATE DROP n480 `TEMPLATE`` . m421 ( v391 , v48 . replace ( s310[quote] , s428[quote] ) )

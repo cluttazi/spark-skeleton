@@ -1,0 +1,4 @@
+language PY
+L425 def u31(v35):
+L435   if COND:
+L436     import pandas

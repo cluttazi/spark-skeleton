@@ -1,0 +1,18 @@
+language scala
+L3 import org.apache.spark.sql.catalyst.util.{OTHER,OTHER}
+L4 import org.apache.spark.sql.connector.catalog.{
+L10 import org.apache.spark.sql.connector.expressions.OTHER
+L11 import org.apache.spark.sql.types.DataTypes
+L19 val v315 = Array ( Column . create ( "n428" , DataTypes . IntegerType ) , Column . create ( "n429" , DataTypes . IntegerType , true , null , new v895 ( s53[digits] , v896 . m409 ( v516 . m331 ( INT ) ) ) , null ) , Column . create ( "n430" , DataTypes . IntegerType , true , s417[letters,space] , s418[digits,letters,space] , null ) )
+L31 val v110 = v897 . m230 ( v315 )
+L32 val v898 = v110 ( sql`n430` )
+L34 v814 ( Some ( s417[letters,space] ) , v898 . m99 )
+L35 v814 ( Some ( s53[digits] ) , v110 ( sql`n429` ) . m410 )
+L36 v814 ( s418[digits,letters,space] , v898 . m231 . getString ( v481 . m234 ) )
+L44 val v315 = Array ( Column . create ( "n352" , DataTypes . StringType ) , Column . create ( "n173" , DataTypes . LongType , false , s419[letters,space] , v899 , s420[letters,quote] ) )
+L54 val v482 = v897 . m230 ( v315 ) ( "n173" )
+L56 v814 ( Some ( s419[letters,space] ) , v482 . m99 )
+L57 v814 ( "n431" , v482 . m231 . getString ( "n432" ) )
+L58 v814 ( v899 . m238 , v482 . m231 . getLong ( v483 . m237 ) )
+L61 v814 ( v899 . m240 , v482 . m231 . getLong ( v483 . m239 ) )
+L64 v814 ( v899 . m243 , v482 . m231 . getBoolean ( v483 . m242 ) )

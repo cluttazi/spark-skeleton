@@ -1,0 +1,11 @@
+language scala
+L7 import org.apache.spark.internal.OTHER
+L8 import org.apache.spark.sql.SparkSession
+L9 import org.apache.spark.sql.catalyst.analysis.UnresolvedRelation
+L10 import org.apache.spark.sql.catalyst.plans.logical.{LogicalPlan,OTHER}
+L33 val spark = SparkSession . m142
+L34 val v246 = spark . sessionState . m143 . m144 ( v367 )
+L35 Some ( v368 ( v246 , v317 , v318 , spark . sessionState . conf . m145 ) )
+L48 def v368 ( v246 : LogicalPlan , v317 : String , v318 : Seq [ String ] , v369 : Boolean ) : Seq [ String ] =
+L71 private def v370 ( v371 : LogicalPlan , v372 : Set [ String ] , v369 : Boolean ) : Seq [ Seq [ String ] ] = v371 match
+L88 case v349 : UnresolvedRelation =>

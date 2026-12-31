@@ -1,0 +1,14 @@
+language scala
+L3 import org.apache.spark.sql.catalyst.parser.OTHER
+L14 def v813 ( ) : Unit = v814 ( Seq ( "n146.n37~2.n388" ) , v815 ( sql`SELECT * FROM n388` ) )
+L18 def v816 ( ) : Unit = v814 ( Seq ( "n146.n185.n388" ) , v815 ( sql`SELECT * FROM n185 . n388` ) )
+L22 def v817 ( ) : Unit = v814 ( Seq ( "n347.n185.n388" ) , v815 ( sql`SELECT * FROM n347 . n185 . n388` ) )
+L26 def v818 ( ) : Unit = v814 ( Set ( "n146.n37~2.n18" , "n146.n37~2.n19" ) , v815 ( sql`SELECT * FROM n18 JOIN n19 ON n18 . n173 = n19 . n173` ) . m369 )
+L32 def v819 ( ) : Unit = v814 ( Set ( "n146.n37~2.n18" , "n146.n37~2.n19" ) , v815 ( sql`SELECT * FROM n18 WHERE n173 in ( SELECT n173 FROM n19 )` ) . m369 )
+L38 def v820 ( ) : Unit = v814 ( Set ( "n146.n37~2.n18" , "n146.n37~2.n19" ) , v815 ( sql`SELECT * FROM n18 UNION SELECT * FROM n19` ) . m369 )
+L44 def v821 ( ) : Unit = v814 ( Seq ( "n146.n37~2.n18" ) , v815 ( sql`SELECT * FROM n18 UNION ALL SELECT * FROM n18` ) )
+L48 def v822 ( ) : Unit = v823 ( v815 ( sql`SELECT * FROM n18 . n19 . n20 . n39` ) . isEmpty )
+L52 def v824 ( ) : Unit = v814 ( Seq ( "n146.n37~2.n30~2" ) , v815 ( sql`WITH n20 AS ( SELECT * FROM n30~2 ) SELECT * FROM n20` ) )
+L56 def v825 ( ) : Unit = v814 ( Seq ( "n146.n37~2.n328" ) , v815 ( sql`WITH n18 AS ( SELECT * FROM n328 ) , n19 AS ( SELECT * FROM n18 ) SELECT * FROM n19` ) )
+L62 def v826 ( ) : Unit = v823 ( v815 ( sql`WITH RECURSIVE n389 AS ( SELECT 1 UNION ALL SELECT * FROM n389 ) SELECT * FROM n389` ) . isEmpty )
+L67 def v827 ( ) : Unit = v814 ( Seq ( "n146.n37~2.n30~2" ) , v815 ( sql`WITH RECURSIVE n389 AS ( SELECT * FROM n30~2 UNION ALL SELECT * FROM n389 ) SELECT * FROM n389` ) )

@@ -1,0 +1,14 @@
+language java
+L13 import org.apache.spark.sql.Row
+L47 protected static final String v485 = v486 + "." + v487 + "." + v488
+L53 protected static final String v489 = v490 + "." + v491 + "." + v492
+L69 protected static final String v493 = sql`SELECT INT , n172 . n173 AS n174 , n172 . n79 AS n175 , n39 . n176 , n39 . n21 , named_struct ( "n173" , n172 . n173 , "n79" , n172 . n79 ) AS n177 FROM` + v488 + sql`n172 JOIN` + v489 + sql`n39 ON n172 . n178 = n39 . n178 WHERE n39 . n176 > INT`
+L100 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT , n79 STRING , n178 INT ) USING DELTA` , v485 )
+L103 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n60" , INT ) , ( INT , "n179" , INT ) , ( INT , "n180" , INT ) , ( INT , "n181" , INT )` , v485 )
+L106 sql ( sql`CREATE n47~2 IF NOT EXISTS TEMPLATE . TEMPLATE` , v490 , v491 )
+L107 sql ( sql`CREATE TABLE TEMPLATE ( n178 INT , n176 INT , n21 ARRAY < STRING > ) USING DELTA LOCATION s253[letters,percent]` , v489 , v494 . resolve ( v492 ) . m245 ( ) )
+L110 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT , array ( "n182" , "n183" ) ) , ( INT , INT , array ( "n184" ) ) , ( INT , INT , array ( "n185" ) )` , v489 )
+L131 v495 ( v496 ( sql ( sql`SHOW TABLES IN TEMPLATE . TEMPLATE` , v486 , v487 ) ) ) . m246 ( v497 )
+L134 v495 ( v496 ( sql ( sql`SHOW TABLES` ) ) ) . m246 ( v497 )
+L138 private static boolean v496 ( List < Row > v498 )
+L151 v495 ( sql ( sql`SELECT * FROM TEMPLATE ORDER BY TEMPLATE` , v499 , v500 [ 1 ] ) . m83 ( ) . map ( v349 -> v349 . getInt ( 0 ) + ":" + v349 . getInt ( 1 ) + ":" + v349 . getString ( INT ) + ":" + v349 . getInt ( INT ) + ":" + v349 . getList ( INT ) + ":" + v349 . getStruct ( INT ) ) . collect ( v272 . m247 ( ) ) ) . m248 ( s254[digits,letters,space] , s255[digits,letters,space] )

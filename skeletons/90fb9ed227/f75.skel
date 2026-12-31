@@ -1,0 +1,5 @@
+language java
+L5 import org.apache.spark.sql.connector.catalog.TableCatalog
+L29 v495 ( v569 . m346 ( TableCatalog . m81 + "spark.sql.sources.schema.part.OTHER" ) ) . m262 ( )
+L64 v495 ( v569 . m347 ( TableCatalog . m81 + "n248.n278.n279.n280" ) ) . m310 ( )
+L70 v495 ( v569 . m347 ( TableCatalog . m81 + "spark.sql.sources.schema.part.OTHER" ) ) . m310 ( )

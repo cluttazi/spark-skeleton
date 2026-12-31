@@ -1,0 +1,47 @@
+language java
+L15 import org.apache.spark.sql.Row
+L16 import org.apache.spark.sql.RowFactory
+L17 import org.apache.spark.sql.catalyst.analysis.TableAlreadyExistsException
+L18 import org.apache.spark.sql.connector.catalog.Column
+L19 import org.apache.spark.sql.connector.catalog.OTHER
+L20 import org.apache.spark.sql.connector.catalog.TableCatalog
+L21 import org.apache.spark.sql.connector.expressions.OTHER
+L22 import org.apache.spark.sql.types.DataType
+L23 import org.apache.spark.sql.types.DataTypes
+L24 import org.apache.spark.sql.types.Metadata
+L25 import org.apache.spark.sql.types.MetadataBuilder
+L26 import org.apache.spark.sql.types.StructField
+L44 String v530 = v535 ( new v552 ( ) . m260 ( v486 ) . m261 ( v553 ) . m204 ( List . m72 ( v517 . m72 ( "n252" , "n253" ) , v517 . m72 ( "n254" , "n131~2" ) , v517 . m72 ( "n255" , "n256" ) , v517 . m72 ( "n257" , "n258" ) , v517 . m72 ( "n259" , "n260" ) , v517 . m72 ( "n261" , "n262" ) , v517 . m72 ( "n263" , sql`decimal ( 18 , 2 )` ) ) ) )
+L62 v495 ( v576 . m226 ( ) ) . m274 ( v10 -> v10 . m71 ( "spark.sql.sources.schema" ) || v10 . m80 ( "spark.sql.sources.schema.OTHER" ) || v10 . m71 ( "spark.sql.partitionSchema" ) || v10 . m80 ( "spark.sql.partitionSchema.OTHER" ) ) . m274 ( v10 -> v10 . m80 ( TableCatalog . m81 + "spark.sql.sources.schema" ) || v10 . m80 ( TableCatalog . m81 + "spark.sql.partitionSchema" ) )
+L75 v495 ( sql ( sql`SELECT * FROM TEMPLATE` , v530 ) ) . isEmpty ( )
+L91 TableCatalog v118~2 = ( TableCatalog ) v505 . sessionState ( ) . m160 ( ) . catalog ( v486 )
+L102 v529 ( ( ) -> v118~2 . createTable ( v285 . m72 ( new String [ ] { v487 } , v553 ) , new Column [ ] { Column . create ( "n186" , DataTypes . IntegerType ) } , new v404 [ 0 ] , Map . m72 ( TableCatalog . m79 , "n264" , TableCatalog . m77 , v598 ) ) ) . m253 ( TableAlreadyExistsException . class )
+L122 String v530 = v535 ( new v552 ( ) . m260 ( v486 ) . m261 ( v553 ) . m204 ( List . m72 ( v517 . m72 ( "n18" , "n131~2" ) , v517 . m72 ( "n19" , s281[digits,letters,space] ) , v517 . m72 ( "n17" , sql`VARCHAR ( 3 ) COMMENT "n84"` ) ) ) )
+L133 Metadata v343 = v505 . table ( v530 ) . schema ( ) . apply ( "n19" ) . metadata ( )
+L137 TableCatalog v118~2 = ( TableCatalog ) v505 . sessionState ( ) . m160 ( ) . catalog ( v486 )
+L139 StructField v599 = v118~2 . m280 ( v285 . m72 ( new String [ ] { v487 } , v553 ) ) . schema ( ) . apply ( "n17" )
+L144 v495 ( v599 . dataType ( ) ) . m246 ( DataType . fromDDL ( sql`VARCHAR ( 3 )` ) )
+L145 v495 ( v599 . m99 ( ) . get ( ) ) . m246 ( "n84" )
+L146 v495 ( v599 . metadata ( ) ) . m246 ( new MetadataBuilder ( ) . m233 ( "n88~2" , "n84" ) . build ( ) )
+L149 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , INT , "n218" )` , v530 )
+L150 v529 ( ( ) -> sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , INT , "n219" )` , v530 ) ) . m273 ( s271[letters,space] )
+L156 sql ( sql`CREATE TABLE TEMPLATE ( n18 INT , n201 INT COMMENT s282[letters,space] , n19 STRING n37 "n265" ) USING PARQUET PARTITIONED BY ( n201 ) LOCATION s253[letters,percent]` , v600 , v567 ( v601 ) )
+L160 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n266" , INT )` , v600 )
+L161 sql ( sql`INSERT INTO TEMPLATE ( n201 , n18 ) VALUES ( INT , INT )` , v600 )
+L163 v495 ( v602 ( v600 ) ) . m248 ( RowFactory . create ( "n18" , "n131" , null ) , RowFactory . create ( "n19" , "n253~2" , null ) , RowFactory . create ( "n201" , "n131" , s282[letters,space] ) )
+L168 v495 ( sql ( sql`SELECT * FROM TEMPLATE ORDER BY n18` , v600 ) ) . m248 ( RowFactory . create ( 1 , "n266" , INT ) , RowFactory . create ( INT , "n265" , INT ) )
+L174 sql ( sql`CREATE TABLE TEMPLATE ( n18 INT , n201 INT , n19 STRING , n267 STRING ) USING PARQUET PARTITIONED BY ( n267 , n201 ) LOCATION s253[letters,percent]` , v603 , v567 ( v604 ) )
+L178 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n266" , "n23" , INT )` , v603 )
+L180 v495 ( v602 ( v603 ) ) . m248 ( RowFactory . create ( "n18" , "n131" , null ) , RowFactory . create ( "n19" , "n253~2" , null ) , RowFactory . create ( "n267" , "n253~2" , null ) , RowFactory . create ( "n201" , "n131" , null ) )
+L186 v495 ( sql ( sql`SELECT * FROM TEMPLATE` , v603 ) ) . m248 ( RowFactory . create ( 1 , "n266" , "n23" , INT ) )
+L190 private List < Row > v602 ( String v530 )
+L191 return sql ( sql`DESCRIBE TABLE TEMPLATE` , v530 ) . m83 ( ) . m281 ( v518 -> ! v518 . getString ( 0 ) . m80 ( s283[] ) ) . collect ( v272 . m247 ( ) )
+L206 sql ( sql`CREATE TABLE TEMPLATE ( n186 INT , n17 STRING ) USING PARQUET COMMENT s284[digits,letters,space,unicode,quote,backslash] TBLPROPERTIES ( "n268" = s285[letters] ) LOCATION s253[letters,percent]` , v530 , v567 ( v279 ) )
+L210 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n18" ) , ( INT , "n19" )` , v530 )
+L212 v495 ( sql ( sql`SELECT n186 , n17 FROM TEMPLATE ORDER BY n186` , v530 ) ) . m248 ( RowFactory . create ( 1 , "n18" ) , RowFactory . create ( INT , "n19" ) )
+L214 v495 ( sql ( sql`SHOW TBLPROPERTIES TEMPLATE` , v530 ) ) . m248 ( RowFactory . create ( "n268" , s285[letters] ) )
+L224 v495 ( v505 . catalog ( ) . getTable ( v605 . m276 ( ) ) . description ( ) ) . isNull ( )
+L229 return sql ( sql`DESCRIBE TABLE n211 TEMPLATE` , v530 ) . m83 ( ) . filter ( v518 -> sql`n88~3` . m71 ( v518 . getString ( 0 ) ) ) . map ( v518 -> v518 . getString ( 1 ) ) . collect ( v272 . m247 ( ) )
+L249 v495 ( sql ( sql`SELECT n18 , n19 FROM TEMPLATE ORDER BY n18` , v530 ) ) . m248 ( RowFactory . create ( 1 , INT ) , RowFactory . create ( INT , null ) )
+L252 sql ( sql`INSERT INTO TEMPLATE ( n18 ) VALUES ( INT )` , v530 )
+L254 v495 ( sql ( sql`SELECT n18 , n19 FROM TEMPLATE ORDER BY n18` , v530 ) ) . m248 ( RowFactory . create ( 1 , INT ) , RowFactory . create ( INT , null ) , RowFactory . create ( INT , INT ) )

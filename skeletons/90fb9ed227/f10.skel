@@ -1,0 +1,9 @@
+language PY
+L216 def u33(v26, v110: str, v109, v108):
+L225   v108 = (v108 or fstring(sql`CREATE OR REPLACE n5 TEMPLATE ( n6 INTEGER COMMENT s7[digits,letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s8[letters] AS s9[letters]`, v109, v1))
+L249 def u34(v26, v110: str, v109, v108):
+L258   v108 = (v108 or fstring(sql`CREATE n5 TEMPLATE ( n8 STRING ) RETURNS TABLE ( n9 STRING , n10 MAP < STRING , STRING > ) RETURN SELECT n11 AS n9 , map ( "n12" , n13 , "n14" , n14 ) AS n10 FROM ( SELECT "n15" AS n11 , s10[letters] AS n13 , s11[digits] AS n14 ) AS n16 ;`, v109))
+L441 class u37():
+L451   if COND:
+L454     def u36(v25, v111):
+L455       def u35(v14: int): BODY 1 LINES

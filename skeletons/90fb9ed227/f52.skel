@@ -1,0 +1,4 @@
+language scala
+L3 import org.apache.spark.sql.SparkSessionExtensions
+L12 class v474 extends ( SparkSessionExtensions => Unit )
+L14 override def v386 ( v475 : SparkSessionExtensions ) : Unit =

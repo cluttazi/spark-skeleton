@@ -1,0 +1,3 @@
+language SQL
+L1 sql`ALTER TABLE n442 DROP n496 s523[letters,space] , n762 CHECK ( n342 BETWEEN 0 AND INT )`
+L5 sql`ALTER TABLE n692 DROP n496 s524[letters,space] , n762 CHECK ( n655 BETWEEN 0 AND INT )`

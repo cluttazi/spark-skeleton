@@ -1,0 +1,3 @@
+language java
+L143 v70 . execute ( sql`CREATE TABLE n773 ( n774 INT )` )
+L166 try ( v151~2 v151 = v1103 . dataSource ( ) . m466 ( ) ; v70~2 v70 = v151 . m467 ( ) ; v1070 v977 = v70 . m468 ( sql`SELECT count ( * ) FROM n474 . n501~2 WHERE n500~2 = "n775" AND n482 = "n773~2"` ) )

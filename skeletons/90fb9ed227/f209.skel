@@ -1,0 +1,2 @@
+language SQL
+L1 sql`ALTER TABLE n445 ALTER COLUMN n658 TYPE TEXT USING n758 ( n759 ( n658 ) , "n760" )`

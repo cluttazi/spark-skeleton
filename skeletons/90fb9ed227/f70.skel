@@ -1,0 +1,20 @@
+language java
+L15 import org.apache.spark.sql.SparkSession
+L16 import org.apache.spark.sql.connector.catalog.CatalogPlugin
+L17 import org.apache.spark.sql.connector.catalog.OTHER
+L18 import org.apache.spark.sql.connector.catalog.Table
+L19 import org.apache.spark.sql.connector.catalog.TableCatalog
+L33 private SparkSession v663 ( boolean v664 )
+L34 SparkSession . Builder v30 = SparkSession . builder ( ) . appName ( s295[letters] ) . master ( s256[letters] ) . config ( "spark.sql.shuffle.partitions" , s257[digits] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" )
+L75 if ( v505 != null )
+L76 v505 . close ( )
+L77 v505 = null
+L79 v505 = v663 ( v664 )
+L82 CatalogPlugin v665 = v505 . sessionState ( ) . m160 ( ) . catalog ( v486 )
+L83 TableCatalog v666 = ( TableCatalog ) v665
+L88 Table v667 = null
+L90 v667 = v666 . m280 ( v420 )
+L103 v495 ( v668 ) . isNotNull ( ) . m296 ( v255 -> v495 ( v255 . m304 ( ) . m89 ( ) ) . m305 ( "n304" ) )
+L113 v495 ( v505 . conf ( ) . get ( "spark.databricks.delta.catalog.enableServerSidePlanning" ) ) . m246 ( "true" )
+L120 v495 ( v668 ) . isNull ( )
+L121 v495 ( v667 ) . isNotNull ( )

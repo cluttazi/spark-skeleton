@@ -1,0 +1,5 @@
+language java
+L10 import org.apache.spark.sql.RowFactory
+L66 sql ( sql`CREATE TABLE TEMPLATE ( n18 INT , n201 INT , n19 STRING ) USING DELTA PARTITIONED BY ( n201 ) LOCATION s253[letters,percent]` , v530 , v567 ( v279 ) )
+L69 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , INT , "n23" )` , v530 )
+L72 v495 ( sql ( sql`SELECT * FROM TEMPLATE` , v530 ) ) . m248 ( RowFactory . create ( 1 , INT , "n23" ) )

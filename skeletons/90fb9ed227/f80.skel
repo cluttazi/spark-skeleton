@@ -1,0 +1,13 @@
+language java
+L13 import org.apache.spark.sql.Row
+L54 String v787 = String . join ( "." , v527 , v487 , "n370" )
+L55 String v788 = String . join ( "." , v486 , v487 , "n371" )
+L57 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT , n372 STRING ) USING DELTA` , v787 )
+L58 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , s375[letters] ) , ( INT , s376[letters] )` , v787 )
+L60 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT , n373 STRING ) USING ICEBERG` , v788 )
+L61 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , s377[letters] ) , ( INT , s378[letters] )` , v788 )
+L70 List < Row > v789 = sql ( sql`SELECT n39 . n173 , n39 . n372 , n186 . n373 FROM TEMPLATE n39 JOIN TEMPLATE n186 ON n39 . n173 = n186 . n173` , v787 , v788 )
+L75 Row v518 = v789 . get ( 0 )
+L76 v495 ( v518 . getInt ( 0 ) ) . m246 ( 1 )
+L77 v495 ( v518 . getString ( 1 ) ) . m246 ( s375[letters] )
+L78 v495 ( v518 . getString ( INT ) ) . m246 ( s377[letters] )

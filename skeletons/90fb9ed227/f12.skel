@@ -1,0 +1,39 @@
+language PY
+L167 def u52(v26):
+L168   with COND:
+L169     v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 STRING ) RETURNS STRING LANGUAGE n7 AS s24[letters]`, v109)
+L521 def u53(v117: str):
+L524   v116 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE ( n32 STRING ) RETURNS STRING RETURN SELECT n33 ( n32 , INT )`, v112)
+L537 def u54(v26):
+L551   with COND:
+L552     v109 = fstring(s25[letters], v118, v110~2)
+L560 def u55(v26):
+L561   v32 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE . TEMPLATE . n34 ( n35 VARIANT ) RETURNS STRING LANGUAGE n7 COMMENT s26[letters,space] AS s27[letters]`, v118, v110~2)
+L569   with COND:
+L570     v109 = fstring(s28[letters], v118, v110~2)
+L578 def u56(v26):
+L579   v108 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE . TEMPLATE . n36 ( n18 INT n37 INT COMMENT s29[digits,letters,space] , n19 STRING n37 "n37~2" COMMENT s30[letters,space] ) RETURNS STRING CONTAINS SQL COMMENT s31[letters,space] RETURN concat ( cast ( n18 AS STRING ) , " " , n19 ) ;`, v118, v110~2)
+L589   with COND:
+L590     v109 = fstring(s32[letters], v118, v110~2)
+L600 def u57(v26):
+L601   v108 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE . TEMPLATE . n38 ( n18 INT n37 1 COMMENT s33[digits,letters,space] , n19 STRING n37 "n37~2" COMMENT s30[letters,space] , n20 DOUBLE n37 FLOAT COMMENT s34[digits,letters,space] , n39 BOOLEAN n37 TRUE COMMENT s35[letters,space] ) RETURNS STRING CONTAINS SQL COMMENT s36[letters,space] RETURN concat ( cast ( n18 AS STRING ) , " " , n19 , " " , cast ( n20 AS STRING ) , " " , cast ( n39 AS STRING ) ) ;`, v118, v110~2)
+L613   with COND:
+L614     v109 = fstring(s37[letters], v118, v110~2)
+L653 def u58(v26):
+L688   with COND:
+L689     v112 = fstring(s38[letters], v118, v110~2)
+L706 def u59(v26):
+L720   with COND:
+L721     v112 = fstring(s39[letters], v118, v110~2)
+L728 def u60(v26):
+L744   with COND:
+L745     v112 = fstring(s39[letters], v118, v110~2)
+L788 def u61(v26):
+L789   v108 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE . TEMPLATE . n40 ( n18 STRING n37 NULL COMMENT s40[letters,space] , n19 STRING n37 s41[letters] COMMENT s42[letters,space] ) RETURNS STRING CONTAINS SQL COMMENT s43[letters,space] RETURN CASE WHEN n18 IS NULL THEN s44[letters,space,edge] || n19 ELSE n18 || s45[letters,space,edge] || n19 END ;`, v118, v110~2)
+L799   with COND:
+L800     v109 = fstring(s46[letters], v118, v110~2)
+L819 def u62():
+L821   assert (v26.spark is None)
+L836   with COND:
+L837     assert (v26.spark is not None)
+L838     v112 = fstring(s39[letters], v118, v110~2)

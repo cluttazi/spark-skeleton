@@ -1,0 +1,9 @@
+language java
+L121 v151 . m467 ( ) . execute ( sql`CREATE TABLE n765 ( n173 INT )` )
+L135 v70 . execute ( sql`SELECT n173 FROM n765` )
+L136 v70 . execute ( sql`DROP TABLE n765` )
+L188 v151 . m467 ( ) . execute ( sql`CREATE TABLE n766 ( n173 INT )` )
+L222 try ( v151~2 v151 = v1081 . m466 ( v1082 , "" , "" ) ; v1070 v533 = v151 . m467 ( ) . m468 ( sql`SELECT count ( * ) FROM n474 . n503~2 WHERE n482 = '` + v391 + s308[quote] ) )
+L255 v70 . execute ( sql`CREATE TABLE n767 ( n173 INT )` )
+L256 v70 . execute ( sql`INSERT INTO n767 VALUES ( 1 )` )
+L271 try ( v151~2 v151 = v1081 . m466 ( v1083 , "" , "" ) ; v1070 v515 = v151 . m467 ( ) . m468 ( sql`SELECT count ( * ) FROM n767` ) )

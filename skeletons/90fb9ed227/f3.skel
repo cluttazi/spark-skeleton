@@ -1,0 +1,5 @@
+language PY
+L338 def u3():
+L347   try:
+L348     import m1
+L350     if hasattr(m1.m2, "n1"):

@@ -1,0 +1,30 @@
+language PY
+L13 def u38(v109: str):
+L14   v108 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE ( n17 STRUCT < n18 : SHORT NOT NULL COMMENT s12[letters,space] , n19 : MAP < STRING , FLOAT > , n20 : INT NOT NULL > ) RETURNS STRING LANGUAGE n7 AS s13[letters]`, v109)
+L32 def u39(v109: str):
+L33   v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 ARRAY < BYTE > ) RETURNS STRING LANGUAGE n7 AS s14[letters]`, v109)
+L47 def u40(v109: str):
+L48   v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 STRING ) RETURNS STRING LANGUAGE n7 AS s15[letters]`, v109)
+L62 def u41(v109: str):
+L63   v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 BINARY ) RETURNS STRING LANGUAGE n7 AS s16[letters]`, v109)
+L81 def u42(v109: str):
+L82   v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 ARRAY < STRUCT < n19 : BINARY , n21 : MAP < STRING , BINARY > > > ) RETURNS STRING LANGUAGE n7 AS s17[letters]`, v109)
+L106 def u43(v109: str):
+L107   v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 INTERVAL n22 TO SECOND ) RETURNS STRING LANGUAGE n7 AS s18[letters]`, v109)
+L127 def u44(v109: str):
+L128   v108 = fstring(sql`CREATE n5 TEMPLATE ( n23 TIMESTAMP , n24 TIMESTAMP_NTZ ) RETURNS STRING LANGUAGE n7 AS s19[letters]`, v109)
+L148 def u45(v109: str):
+L149   v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 DATE ) RETURNS STRING LANGUAGE n7 AS s20[letters]`, v109)
+L163 def u46(v109: str):
+L164   v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 MAP < STRING , ARRAY < INT > > ) RETURNS STRING LANGUAGE n7 AS s21[letters]`, v109)
+L181 def u47(v109: str):
+L182   v108 = fstring(sql`CREATE n5 TEMPLATE ( n17 decimal ( 10 , 2 ) ) RETURNS STRING LANGUAGE n7 AS s22[letters]`, v109)
+L196 def u48(v109: str):
+L198   v108 = fstring(sql`CREATE n5 TEMPLATE ( n25 DATE , END n26 ) RETURNS TABLE ( n27 STRING , n22~2 DATE ) RETURN SELECT extract ( n28 FROM n22~2 ) , n22~2 FROM ( SELECT sequence ( TEMPLATE . n25 , TEMPLATE . n29 ) ) AS n30 ( n31 ) LATERAL VIEW explode ( n31 ) AS n22~2 WHERE extract ( n28 FROM n22~2 ) BETWEEN 1 AND INT ;`, v109, v112, v112)
+L212 def u49(v109: str):
+L225   v108 = fstring(sql`CREATE n5 TEMPLATE ( n8 STRING ) RETURNS STRING LANGUAGE n7 AS s23[letters]`, v109, v113)
+L343 def u50():
+L344   def u46(v114):
+L347     for (v10, v11) in COND:
+L370 def u51(v109: str):
+L371   return fstring(sql`CREATE n5 TEMPLATE ( n17 STRING ) RETURNS STRING LANGUAGE n7 AS s24[letters]`, v109)

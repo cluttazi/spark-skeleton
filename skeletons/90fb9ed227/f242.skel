@@ -1,0 +1,3 @@
+language java
+L281 v342 v479 = new v342 ( ) . name ( "n771" ) . typeName ( v300 . m219 ) . m367 ( v338 ) . m368 ( s470[letters,quote] + v251 + s471[letters,quote] ) . nullable ( true ) . comment ( s472[letters,space] ) . position ( 0 )
+L291 return v391 ( v306~2 , v286 . m88 , null , List . m72 ( v479 ) ) . m366 ( sql`SELECT named_struct ( '` + v1101 + sql`' , n772 ) AS n771 FROM` + v1102 ) . m377 ( new v301 ( ) . m379 ( List . m72 ( new v80~2 ( ) . table ( new v304 ( ) . m481 ( v1102 ) ) ) ) )

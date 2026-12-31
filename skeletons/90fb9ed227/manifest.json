@@ -1,0 +1,29 @@
+{
+ "counts": {
+  "files without Spark": 668,
+  "files: jvm": 117,
+  "files: python": 46,
+  "files: sql": 166,
+  "statements": 47175,
+  "statements kept": 2829
+ },
+ "format": 5,
+ "not_read": {},
+ "said_by": "nobody",
+ "spark_version": "unknown",
+ "unknown_methods": 555,
+ "versions_in_build_files": {
+  "databricks connect": [
+   "15.1.0"
+  ],
+  "pandas": [
+   "1.0.0"
+  ],
+  "spark in a build": [
+   "4.0.0",
+   "4.1.0",
+   "4.2.0",
+   "4.3.0"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+language java
+L10 import org.apache.spark.sql.SparkSession
+L14 protected static SparkSession spark
+L18 spark = v506 ( v913 . m18~2 )
+L21 protected static SparkSession v506 ( String . . . m249 )
+L22 SparkSession . Builder v30 = SparkSession . builder ( ) . appName ( "n48" ) . master ( s256[letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "spark.hadoop.fs.OTHER.OTHER" , "n167.n168.n449.n248.n278.n450" ) . config ( "spark.hadoop.fs.OTHER.OTHER.OTHER" , "n451.n452.n453.n449.n248.n454.n455" )

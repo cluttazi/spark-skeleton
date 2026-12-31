@@ -1,0 +1,37 @@
+language java
+L11 import org.apache.spark.sql.connector.catalog.Column
+L12 import org.apache.spark.sql.types.DataType
+L13 import org.apache.spark.sql.types.DataTypes
+L14 import org.apache.spark.sql.types.Metadata
+L15 import org.apache.spark.sql.types.MetadataBuilder
+L16 import org.apache.spark.sql.types.StructField
+L17 import org.apache.spark.sql.types.StructType
+L38 private Column v324 ( String v47 )
+L44 Column v669 = Column . create ( "n231" , DataTypes . StringType , true , s296[letters,space] , null )
+L46 String v47 = v325 . m128 ( v669 )
+L47 Column v246 = v324 ( v47 )
+L49 v495 ( v246 . name ( ) ) . m246 ( "n231" )
+L50 v495 ( v246 . dataType ( ) ) . m246 ( DataTypes . StringType )
+L51 v495 ( v246 . nullable ( ) ) . m262 ( )
+L52 v495 ( v246 . comment ( ) ) . m246 ( s296[letters,space] )
+L66 StructField v99 = new StructField ( "n20" , DataType . fromDDL ( v670 ) , true , Metadata . empty ( ) )
+L68 String v47 = v325 . m306 ( v99 )
+L78 String v671 = new StructType ( new StructField [ ] { v99 } ) . json ( )
+L81 StructType v672 = ( StructType ) DataType . fromJson ( s297[letters,quote] + v47 + s298[] )
+L83 v495 ( v672 . m67 ( ) [ 0 ] ) . m246 ( v99 )
+L110 Column v479 = v324 ( v251 )
+L112 v495 ( v479 . dataType ( ) ) . m246 ( DataType . fromDDL ( v670 ) )
+L113 v495 ( v479 . comment ( ) ) . m246 ( "n84" )
+L116 v495 ( v325 . m128 ( v479 ) ) . m246 ( v251 )
+L151 Metadata v139 = new MetadataBuilder ( ) . m233 ( "n305" , s53[digits] ) . m233 ( "n306" , s53[digits] ) . build ( )
+L156 v495 ( v325 . m199 ( "n19" , v47 ) ) . m246 ( v139 )
+L169 Metadata v139 = new MetadataBuilder ( ) . m233 ( "n213~2.n307" , "n308" ) . m233 ( "n309" , s299[digits,letters] ) . m233 ( "n305" , s300[letters,quote] ) . build ( )
+L175 v495 ( v325 . m199 ( "n19" , v47 ) ) . m246 ( v139 )
+L183 Metadata v139 = new MetadataBuilder ( ) . m233 ( "n61" , "n62" ) . build ( )
+L184 v495 ( v325 . m199 ( "n19" , v47 ) ) . m246 ( v139 )
+L192 Metadata v139 = new MetadataBuilder ( ) . m236 ( "n199" , INT ) . m307 ( "n39" , FLOAT ) . m241 ( "n310" , true ) . m308 ( "n21" , new String [ ] { "n23" , "n24" } ) . m309 ( "n311" , new MetadataBuilder ( ) . m233 ( "n61" , "n62" ) . build ( ) ) . build ( )
+L200 v495 ( v325 . m199 ( "n19" , v47 ) ) . m246 ( v139 )
+L217 v495 ( v325 . m199 ( "n19" , v251 ) ) . m246 ( Metadata . empty ( ) )
+L222 v495 ( v325 . m199 ( "n19" , s301[letters,space] ) ) . m246 ( Metadata . empty ( ) )
+L227 v495 ( v325 . m199 ( "n19" , v673 ( s302[digits,letters,quote] ) ) ) . m246 ( Metadata . empty ( ) )
+L229 v495 ( v325 . m199 ( "n19" , v673 ( s303[digits,letters,quote] ) ) ) . m246 ( Metadata . empty ( ) )

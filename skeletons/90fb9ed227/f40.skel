@@ -1,0 +1,54 @@
+language java
+L11 import org.apache.spark.SparkRuntimeException
+L12 import org.apache.spark.sql.connector.catalog.Column
+L13 import org.apache.spark.sql.connector.expressions.OTHER
+L14 import org.apache.spark.sql.connector.expressions.OTHER
+L15 import org.apache.spark.sql.types.ArrayType
+L16 import org.apache.spark.sql.types.DataType
+L17 import org.apache.spark.sql.types.MapType
+L18 import org.apache.spark.sql.types.Metadata
+L19 import org.apache.spark.sql.types.StructField
+L20 import org.apache.spark.sql.types.StructType
+L61 public static String v231 ( StructField v99 )
+L64 v218 v232 = v233 ( new StructType ( new StructField [ ] { v99 } ) . json ( ) )
+L65 return v234 ( v232 . get ( "n150" ) . get ( 0 ) )
+L80 public static String v235 ( Column v236 )
+L82 String v237 = v236 . m66 ( )
+L86 if ( v236 . comment ( ) != null )
+L87 v238 . put ( v239 , v236 . comment ( ) )
+L90 v67 . put ( v240 , v236 . name ( ) )
+L91 v67 . set ( v241 , v233 ( v236 . dataType ( ) . json ( ) ) )
+L92 v67 . put ( v242 , v236 . nullable ( ) )
+L104 public static Column v243 ( String v244 )
+L119 DataType v245 = DataType . fromJson ( v234 ( v246 . get ( v241 ) ) )
+L139 return Column . create ( v48 , v245 , v247 , v1 , v248 )
+L159 static Metadata v249 ( String v250 , String v251 )
+L161 return Metadata . empty ( )
+L166 return Metadata . empty ( )
+L173 return Metadata . fromJson ( v234 ( v252 ) )
+L174 catch ( v253 | v254 | SparkRuntimeException v255 )
+L178 return Metadata . empty ( )
+L187 static DataType v256 ( DataType v245 )
+L188 if ( v245 instanceof StructType )
+L189 StructType v257 = ( StructType ) v245
+L190 StructField [ ] v50 = v257 . m67 ( )
+L191 StructField [ ] v258 = new StructField [ v50 . m68 ]
+L194 StructField v99 = v50 [ v107 ]
+L195 DataType v259 = v256 ( v99 . dataType ( ) )
+L196 Metadata v260 = v256 ( v99 . metadata ( ) )
+L199 v258 [ v107 ] = new StructField ( v99 . name ( ) , v259 , v99 . nullable ( ) , v260 )
+L204 return v261 ? new StructType ( v258 ) : v257
+L206 if ( v245 instanceof ArrayType )
+L207 ArrayType v262 = ( ArrayType ) v245
+L208 DataType v263 = v256 ( v262 . elementType ( ) )
+L209 return v263 == v262 . elementType ( )
+L210 ? v262 : new ArrayType ( v263 , v262 . containsNull ( ) )
+L213 if ( v245 instanceof MapType )
+L214 MapType v264 = ( MapType ) v245
+L215 DataType v265 = v256 ( v264 . m69 ( ) )
+L216 DataType v266 = v256 ( v264 . m70 ( ) )
+L217 return ( v265 == v264 . m69 ( ) && v266 == v264 . m70 ( ) )
+L218 ? v264 : new MapType ( v265 , v266 , v264 . valueContainsNull ( ) )
+L224 private static Metadata v256 ( Metadata v267 )
+L225 if ( v267 == null || v267 . m71 ( Metadata . empty ( ) ) )
+L231 return v268 ? Metadata . fromJson ( v234 ( v67 ) ) : v267

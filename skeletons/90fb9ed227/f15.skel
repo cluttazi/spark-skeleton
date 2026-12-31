@@ -1,0 +1,60 @@
+language PY
+L24 import Row
+L701 def u68(v129, v128, v130):
+L711   v26.spark = v128
+L725 def u69(v129, v128, v130):
+L726   with COND:
+L745     v26.spark = v128
+L764 def u70(v129, v128):
+L765   with COND:
+L766     v32 = fstring(sql`CREATE n5 n46 . n47 . n48 ( n17 STRING ) RETURNS STRING LANGUAGE n7 AS s15[letters]`)
+L782     v26.spark = v128
+L803 def u71(v129, v128):
+L804   with COND:
+L805     v32 = sql`CREATE n5 `n46` . `n47` . `n49` ( ) RETURNS INT AS s50[letters]`
+L816     v26.spark = v128
+L828 def u72(v129, v128, v130):
+L835   v26.spark = v128
+L879 def u73(v129, v128, v130):
+L911   v26.spark = v128
+L926 def u74(v129, v128, v130):
+L963   v26.spark = v128
+L978 def u75(v129, v128, v130):
+L1011   v26.spark = v128
+L1025 def u76(v129, v128):
+L1057   v26.spark = v128
+L1082 def u77(v26):
+L1098   v131 = sql`CREATE OR REPLACE n5 n46 . n47 . n50 ( n18 INT , n19 STRING ) RETURNS STRING LANGUAGE n7 n51 ( n52 = [ "n53" , "n54" ] , n55 = "n56" ) AS s51[letters] ;`
+L1141 def u78(v26):
+L1157   v131 = sql`CREATE OR REPLACE n5 n46 . n47 . n57 ( n23 DOUBLE , n24 DOUBLE ) RETURNS DOUBLE LANGUAGE n7 n51 ( n55 = s11[digits] ) AS s52[letters] ;`
+L1204 def u79(v129):
+L1212   assert (v26.spark is None)
+L1342 def u80(v129, v128, v132, v11):
+L1348   v26.spark = v128
+L1408 @v126.m31.m32(("n58", "n59"), [("n60", "n60"), ("", ""), (None, None), (INT, s53[digits]), (FLOAT, s54[digits]), (True, "true"), (Row(k5="n60", k7=INT), s55[digits,letters,space,quote]), ([Row(k8=1, k9=None)], s56[digits,letters,space,quote]), ({"n61": Row(k8=[1, INT])}, s57[digits,letters,space,quote]), ({Row(k8=1): "n62"}, s58[digits,letters,space,quote,backslash]), (v133(bytes s59), s60[letters]), (v134.m38(INT, 1, INT), s61[digits]), (v134.m39(INT, 1, INT, INT, INT, INT), s62[digits,letters]), (v135(s63[digits]), s63[digits]), (v134.m40(k10=1, k11=INT), s64[digits,letters,space,quote]), (v136(), s65[digits,letters,quote]), ([v136()], s66[digits,letters,quote]), (Row(k12=v136()), s67[digits,letters,space,quote]), ({"n61": v136()}, s68[digits,letters,space,quote]), (Row(k13=v134.m38(INT, 1, INT)), s69[digits,letters,space,quote]), ([float("nan"), float("n63"), float(s70[letters])], s71[letters,space,quote]), (Row(k14=float("nan")), s72[letters,space,quote]), ({FLOAT: float("n63")}, s73[digits,letters,space,quote]), (float("nan"), "NaN"), (v134.m41(INT, INT, INT), s74[digits]), (v137(), "n64"), ([v134.m41(INT, INT, INT)], s75[digits,quote]), (Row(k15=v137()), s76[letters,space,quote]), ({v134.m41(INT, INT, INT): v137()}, s77[digits,letters,space,quote])]) def u81(v129, v128, v138, v139):
+L1414   v26.spark = v128
+L1433 @v126.m31.m32("n58", [Row("n23", "n23")(1, 0), [Row("n23", "n23")(1, 0)], {"n61": Row("n23", "n23")(1, 0)}, {Row("n23", "n23")(1, 0): "n18", Row("n23", "n23")(INT, 0): "n19"}]) def u82(v129, v128, v138):
+L1439   v26.spark = v128
+L1535 def u83(v129, v128):
+L1536   v140 = sql`CREATE n5 n65 . n66 . n67 ( ) RETURNS STRING LANGUAGE n7 AS s78[letters] ;`
+L1540   with COND:
+L1544     with COND:
+L1549       v26.spark = v128
+L1574 def u84(v129, v128):
+L1575   v140 = sql`CREATE n5 n65 . n66 . n67 ( ) RETURNS STRING LANGUAGE n7 n51 ( n52 = s79[digits,letters,quote] , n55 = s11[digits] ) AS s78[letters] ;`
+L1577   with COND:
+L1581     with COND:
+L1586       v26.spark = v128
+L1624 def u85(v129, v128):
+L1665   v26.spark = v128
+L1682 def u86(v129, v128):
+L1737   v26.spark = v128
+L1755 def u87(v129, v128):
+L1779   v26.spark = v128
+L1795 def u88(v129, v128):
+L1829   v26.spark = v128
+L1901 def u89(v129, v128, v141, v132, v142, v34, v143, v144):
+L1913   v26.spark = v128
+L2578 def u90():
+L2579   with COND:
+L2584     assert (v26.spark is None)

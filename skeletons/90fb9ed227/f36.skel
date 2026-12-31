@@ -1,0 +1,6 @@
+language PY
+L236 def u176():
+L239   v108 = fstring(sql`CREATE n5 TEMPLATE ( n25 DATE , END n26 ) RETURNS TABLE ( n27 STRING , n22~2 DATE ) COMMENT s243[letters,space] RETURN SELECT extract ( n28 FROM n22~2 ) , n22~2 FROM ( SELECT sequence ( TEMPLATE . n25 , TEMPLATE . n29 ) ) AS n30 ( n31 ) LATERAL VIEW explode ( n31 ) AS n22~2 WHERE extract ( n28 FROM n22~2 ) BETWEEN 1 AND INT ;`, v109, v112, v112)
+L309 def u177():
+L311   v214 = fstring(sql`CREATE n5 TEMPLATE ( n17 STRING ) RETURNS STRING COMMENT s244[letters,space] LANGUAGE n7 AS s245[letters]`, v215)
+L320   v216 = fstring(sql`CREATE n5 TEMPLATE ( n17 STRING ) RETURNS STRING COMMENT s246[letters,space] LANGUAGE n7 AS s247[letters]`, v217)

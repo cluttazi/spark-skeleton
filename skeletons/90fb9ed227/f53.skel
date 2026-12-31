@@ -1,0 +1,14 @@
+language scala
+L7 import org.apache.spark.sql.catalyst.catalog.CatalogTable
+L30 if ( v51 . m80 ( CatalogTable . m106 ) )
+L31 v476 . put ( v51 . substring ( CatalogTable . m106 . m68 ) , v49 )
+L44 v271 . put ( CatalogTable . m92 , v320 . m68 . m93 )
+L57 CatalogTable . m97 ( v317 , v318 . m203 ) . foreach {
+L67 Option ( v271 . get ( CatalogTable . m92 ) ) . flatMap {
+L85 Option ( v271 . get ( CatalogTable . m96 ) ) . flatMap {
+L106 v271 . m226 ( ) . m227 ( _ . m80 ( CatalogTable . m106 ) )
+L107 v271 . remove ( CatalogTable . m95 )
+L108 v271 . remove ( CatalogTable . m92 )
+L109 v271 . m226 ( ) . m227 ( _ . m80 ( CatalogTable . m228 ) )
+L110 v271 . remove ( CatalogTable . m96 )
+L111 v271 . m226 ( ) . m227 ( _ . m80 ( CatalogTable . m229 ) )

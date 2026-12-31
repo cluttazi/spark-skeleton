@@ -1,0 +1,2 @@
+language SQL
+L1 sql`INSERT INTO n838 ( n173 , n829 , n79 , n830 , n316 ) VALUES ( unhex ( s556[digits,letters] ) , unhex ( s557[digits,letters] ) , "n18" , "n903" , "n904" ) , ( unhex ( s558[digits,letters] ) , unhex ( s557[digits,letters] ) , "n19" , "n903~2" , "n904~2" ) , ( unhex ( s559[digits,letters] ) , unhex ( s557[digits,letters] ) , "n20" , "n905" , "n904~3" ) , ( unhex ( s560[digits,letters] ) , unhex ( s557[digits,letters] ) , "n39" , NULL , NULL ) , ( unhex ( s561[digits,letters] ) , unhex ( s557[digits,letters] ) , "n172" , NULL , NULL )`

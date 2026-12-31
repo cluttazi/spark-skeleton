@@ -1,0 +1,9 @@
+language PY
+L390 def u149():
+L391   v139 = v167.m42(sql`CREATE n5 `n68` . `n69` . `n126` ( n18 LONG COMMENT s217[letters,space] , n19 STRING COMMENT s218[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s219[letters,space] AS s220[letters] ;`).strip()
+L417 def u150():
+L418   v139 = v167.m42(sql`CREATE n5 `n68` . `n69` . `n127` ( n18 LONG COMMENT s217[letters,space] , n19 STRING COMMENT s218[letters,space] ) RETURNS STRING LANGUAGE n7 COMMENT s219[letters,space] AS s221[letters] ;`).strip()
+L707 def u151():
+L708   v139 = sql`{ "n128" : n129 . n130 [ n131 ] , "n81" : < n132 "n131" > }`
+L875 def u152():
+L885   v139 = ((["n133"] * INT) + ["n5~2", "n134", "n133"])

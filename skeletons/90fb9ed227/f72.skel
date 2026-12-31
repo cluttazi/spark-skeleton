@@ -1,0 +1,176 @@
+language java
+L48 import org.apache.spark.sql.AnalysisException
+L49 import org.apache.spark.sql.Encoders
+L50 import org.apache.spark.sql.RowFactory
+L51 import org.apache.spark.sql.SparkSession
+L52 import org.apache.spark.sql.catalyst.analysis.NoSuchNamespaceException
+L53 import org.apache.spark.sql.catalyst.analysis.NoSuchTableException
+L54 import org.apache.spark.sql.catalyst.analysis.TableAlreadyExistsException
+L55 import org.apache.spark.sql.catalyst.catalog.CatalogTable
+L56 import org.apache.spark.sql.connector.catalog.Column
+L57 import org.apache.spark.sql.connector.catalog.OTHER
+L58 import org.apache.spark.sql.connector.catalog.SupportsNamespaces
+L59 import org.apache.spark.sql.connector.catalog.Table
+L60 import org.apache.spark.sql.connector.catalog.TableCatalog
+L61 import org.apache.spark.sql.connector.catalog.V1Table
+L62 import org.apache.spark.sql.connector.expressions.OTHER
+L63 import org.apache.spark.sql.types.DataTypes
+L64 import org.apache.spark.sql.types.Metadata
+L65 import org.apache.spark.sql.types.MetadataBuilder
+L66 import org.apache.spark.sql.types.StructField
+L67 import org.apache.spark.sql.types.StructType
+L97 private static final Map < String , String > v674 = Map . m72 ( TableCatalog . m79 , "n264" , TableCatalog . m77 , s304[digits,letters] )
+L102 private TableCatalog v573
+L103 private SupportsNamespaces v675
+L273 v529 ( ( ) -> v573 . m280 ( v285 . m72 ( new String [ ] { "n264" } , v68 ) ) ) . m253 ( NoSuchTableException . class )
+L289 v529 ( ( ) -> v573 . m280 ( v285 . m72 ( new String [ ] { "n264" } , v68 ) ) ) . m253 ( NoSuchTableException . class )
+L300 private Table v676 ( v677 v678 ) throws v679
+L330 private static String [ ] v458 ( Table v391 )
+L342 Table v391 = v676 ( v678 )
+L344 StructType v110 = v391 . schema ( )
+L345 v495 ( v110 . fieldNames ( ) ) . m248 ( "n18" , "n19" , "n267" , "n201" )
+L347 v495 ( v110 . apply ( "n201" ) . m99 ( ) . get ( ) ) . m246 ( s305[letters,space] )
+L348 v495 ( v110 . apply ( "n267" ) . metadata ( ) . getString ( "n305" ) ) . m246 ( s306[digits] )
+L357 Table v391 = v676 ( v678 )
+L467 StructField v99 = ( ( v680 ) v573 ) . m272 ( v681 ( "n312" ) )
+L474 StructField v99 = ( ( v680 ) v573 ) . m272 ( v681 ( null ) )
+L480 String [ ] v56 = org . apache . spark . package $ . m64 $ . m65 ( ) . split ( "\\." )
+L513 StructField v99 = ( ( v680 ) v573 ) . m272 ( v479 )
+L546 StructField v99 = ( ( v680 ) v573 ) . m272 ( v479 )
+L553 StructType v682 = ( StructType ) v99 . dataType ( )
+L554 v495 ( v682 . apply ( "n220" ) . metadata ( ) . contains ( "n213~2.n313.n173" ) ) . m310 ( )
+L555 v495 ( v682 . apply ( "n220" ) . metadata ( ) . contains ( "n213~2.n313.n314" ) ) . m310 ( )
+L556 v495 ( v682 . apply ( "n220" ) . m99 ( ) . get ( ) ) . m246 ( s307[letters,space] )
+L557 v495 ( v682 . apply ( "n18" ) . metadata ( ) . contains ( "n213~2.n313.n173" ) ) . m310 ( )
+L558 v495 ( v682 . apply ( "n315" ) . metadata ( ) . contains ( "n213~2.n313.n173" ) ) . m310 ( )
+L559 StructField v683 = ( ( StructType ) ( ( org . apache . spark . sql . types . MapType ) v682 . apply ( "n315" ) . dataType ( ) ) . m70 ( ) ) . apply ( "n316" )
+L563 v495 ( v683 . metadata ( ) . contains ( "n213~2.n313.n173" ) ) . m310 ( )
+L585 v529 ( ( ) -> ( ( v680 ) v573 ) . m272 ( v684 ) ) . m253 ( org . apache . spark . sql . m138 . m311 . m312 . class ) . m296 ( v255 -> v495 ( v255 . m313 ( ) ) . m314 ( v114 -> ! ( v114 instanceof org . apache . spark . sql . m138 . m311 . m312 ) ) )
+L604 v495 ( ( ( v680 ) v573 ) . m315 ( org . apache . spark . sql . types . DataType . fromDDL ( v670 ) ) ) . m246 ( v139 )
+L652 StructType v110 = v573 . m280 ( v285 . m72 ( v473~2 , "n317" ) ) . schema ( )
+L654 Metadata v685 = new MetadataBuilder ( ) . m316 ( "n88~2" ) . build ( )
+L655 Metadata v686 = new MetadataBuilder ( ) . withMetadata ( v685 ) . m233 ( "n305" , s53[digits] ) . m233 ( "n306" , s53[digits] ) . build ( )
+L661 v495 ( v110 ) . m246 ( new StructType ( ) . add ( "n318" , DataTypes . IntegerType , true , v685 ) . add ( "n319" , DataTypes . IntegerType , true , v685 ) . add ( "n320" , DataTypes . IntegerType , true , v686 ) )
+L669 private CatalogTable v687 ( String v48 , v677 v678 , Map < String , String > v313 ) throws v679
+L692 return ( ( V1Table ) v573 . m280 ( v285 . m72 ( v473~2 , v48 ) ) ) . m317 ( )
+L697 CatalogTable v391 = v687 ( "n321" , v677 . m318 , Map . m72 ( "n322.n323" , "true" , "n61" , "n62" ) )
+L710 CatalogTable v391 = v687 ( "n324" , v677 . m318 , Map . m72 ( "n322.n323" , "true" , "n323" , "true" , "n322.n325" , "|" , "n325" , "," , "n322.n326" , "n327" , "n326~2" , "n327" ) )
+L745 SparkSession spark = v688 ( v486 )
+L747 v689 ( spark , v486 , ( v680 ) v573 )
+L748 String v690 = sql`CREATE TABLE TEMPLATE n68 . n69 . n328 ( n20 STRING ) USING PARQUET LOCATION '` + v691 . m245 ( ) + s308[quote]
+L753 spark . sql ( String . format ( v690 , s309[letters,space] ) )
+L754 v529 ( ( ) -> spark . sql ( String . format ( v690 , "" ) ) ) . m253 ( TableAlreadyExistsException . class )
+L758 spark . stop ( )
+L765 Column [ ] v315 =
+L765 Column . create ( "n20" , DataTypes . StringType )
+L776 v529 ( ( ) -> v573 . createTable ( v284 , v315 , new v404 [ 0 ] , v674 ) ) . m319 ( v104 )
+L786 v529 ( ( ) -> v573 . createTable ( v285 . m72 ( v473~2 , "n328" ) , new Column [ ] { Column . create ( "n20" , DataTypes . StringType ) } , new v404 [ 0 ] , v674 ) ) . m253 ( TableAlreadyExistsException . class )
+L803 Column [ ] v315 =
+L803 Column . create ( "n20" , DataTypes . StringType )
+L816 List < v692 > v693 = List . m72 ( ( ) -> v573 . createTable ( v694 , v315 , new v404 [ 0 ] , v674 ) , ( ) -> v573 . m320 ( v694 , v285 . m72 ( v695 , "n329" ) ) )
+L847 Column [ ] v315 =
+L847 Column . create ( "n20" , DataTypes . StringType )
+L848 List < v692 > v124~2 = List . m72 ( ( ) -> v573 . listTables ( new String [ ] { "n37~2" } ) , ( ) -> v573 . createTable ( v284 , v315 , new v404 [ 0 ] , v674 ) )
+L855 v529 ( v122 ) . m253 ( NoSuchNamespaceException . class ) . m254 ( s310[quote] + v486 + s311[letters,quote] )
+L889 SparkSession spark = v688 ( v440 )
+L891 String v696 = v697 ( spark , v691 , 0 )
+L892 String v698 = v697 ( spark , v691 , 1 )
+L893 String v699 = v697 ( spark , v691 , INT )
+L894 String v700 = v697 ( spark , v691 , INT )
+L899 v689 ( spark , v440 , ( v680 ) v701 . m321 )
+L902 v702 ( spark , v703 , v440 , v391 , v696 , v698 , v699 , v700 )
+L905 v704 ( spark , v701 . m321 , v703 , v440 , v696 , v698 )
+L912 v689 ( spark , v440 , ( v680 ) v705 . m321 )
+L913 v706 ( spark , v707 , v440 , v696 , v698 )
+L916 spark . stop ( )
+L920 private static void v702 ( SparkSession spark , Map < String , v434~2 > v533 , String v440 , String v391 , String v696 , String v698 , String v699 , String v700 )
+L929 String v708 = String . join ( "." , v440 , v487 , v391 )
+L930 String v690 = sql`CREATE TABLE` + v708 + sql`( n173 INT ) USING n264~2 n229 s253[letters,percent]`
+L932 spark . sql ( String . format ( v690 , v696 ) )
+L933 v495 ( v709 ( spark , v708 ) ) . m246 ( 0 )
+L935 spark . sql ( sql`DROP TABLE` + v708 )
+L937 v495 ( v709 ( spark , v708 ) ) . m246 ( 1 )
+L940 spark . sql ( String . format ( v690 , v699 ) )
+L941 v495 ( v709 ( spark , v708 ) ) . m246 ( INT )
+L944 spark . sql ( sql`REFRESH TABLE` + v708 )
+L945 v495 ( v709 ( spark , v708 ) ) . m246 ( INT )
+L953 private static void v706 ( SparkSession spark , Map < String , v434~2 > v533 , String v440 , String v696 , String v698 )
+L959 String v710 = v440 + s312[letters]
+L960 String v690 = sql`CREATE TABLE` + v710 + sql`TEMPLATE ( n173 INT ) USING n264~2 n229 s253[letters,percent]`
+L964 spark . sql ( String . format ( v690 , v48 , v696 ) )
+L965 v495 ( v709 ( spark , v710 + v48 ) ) . m246 ( 0 )
+L968 spark . sql ( sql`DROP TABLE` + v710 + sql`n330` )
+L978 spark . sql ( String . format ( v690 , "n331" , v698 ) )
+L979 spark . sql ( sql`REFRESH TABLE` + v710 + sql`n332` )
+L980 spark . sql ( sql`REFRESH TABLE` + v710 + sql`n333` )
+L981 spark . sql ( sql`ALTER TABLE` + v710 + sql`n334 n216 TO n335 . n336` )
+L985 v711 . m322 ( v709 ( spark , v710 + v48 ) ) . as ( v48 ) . m246 ( 1 )
+L995 private static void v704 ( SparkSession spark , TableCatalog v573 , Map < String , v434~2 > v533 , String v440 , String v696 , String v698 ) throws v679
+L1003 String v710 = v440 + "." + v487 + "."
+L1004 String v712 = sql`ALTER TABLE` + v710 + s313[letters,space,edge]
+L1013 v713 . put ( "n337" , ( ) -> spark . sql ( v712 + v487 + sql`. n337` ) )
+L1014 v713 . put ( "n338" , ( ) -> spark . sql ( v712 + v710 + sql`n338` ) )
+L1019 v495 ( v709 ( spark , v710 + v48 ) ) . m246 ( 0 )
+L1032 v711 . m322 ( v709 ( spark , v710 + v48 ) ) . as ( v48 ) . m246 ( 1 )
+L1053 SparkSession spark = v688 ( v486 )
+L1055 v689 ( spark , v486 , ( v680 ) v573 )
+L1056 spark . sql ( String . format ( sql`CREATE TABLE TEMPLATE ( n17 STRING , n186 INT ) USING CSV OPTIONS ( comment s283[] ) LOCATION s253[letters,percent]` , v714 , v691 . m245 ( ) ) )
+L1060 spark . sql ( String . format ( sql`CREATE TABLE TEMPLATE ( n17 STRING , n186 INT ) USING CSV COMMENT s314[letters,space] OPTIONS ( comment s283[] ) LOCATION s253[letters,percent]` , v339 , v691 . m245 ( ) ) )
+L1065 spark . sql ( String . format ( sql`CREATE TABLE TEMPLATE ( n17 STRING , n186 INT ) USING CSV COMMENT s283[] OPTIONS ( comment s283[] ) LOCATION s253[letters,percent]` , v715 , v691 . m245 ( ) ) )
+L1072 v495 ( spark . sql ( sql`SELECT n17 , n186 FROM` + v708 + sql`ORDER BY n17` ) . collectAsList ( ) ) . m248 ( RowFactory . create ( "n23" , 1 ) , RowFactory . create ( "n24" , INT ) )
+L1075 v495 ( spark . catalog ( ) . getTable ( v714 ) . description ( ) ) . isNull ( )
+L1076 v495 ( spark . catalog ( ) . getTable ( v339 ) . description ( ) ) . m246 ( s314[letters,space] )
+L1077 v495 ( spark . catalog ( ) . getTable ( v715 ) . description ( ) ) . isNull ( )
+L1080 v716 ( spark , v678 , false , v691 )
+L1081 v716 ( spark , v678 , true , v691 )
+L1084 spark . stop ( )
+L1093 private static void v716 ( SparkSession spark , String v678 , boolean v717 , v68~2 v691 )
+L1096 String v391 = String . join ( "." , v486 , v487 , v48 )
+L1097 spark . sql ( String . format ( sql`CREATE TABLE TEMPLATE ( n173 INT , n62 VARCHAR ( 3 ) , n20 char ( 5 ) ) USING TEMPLATE TEMPLATE LOCATION s253[letters,percent]` , v391 , v678 , v717 ? sql`PARTITIONED BY ( n20 )` : "" , v691 . resolve ( v48 ) . m245 ( ) ) )
+L1101 spark . sql ( sql`INSERT INTO` + v391 + sql`VALUES ( 1 , "n339" , "n340" )` )
+L1103 v495 ( spark . sql ( sql`SELECT * FROM` + v391 ) . collectAsList ( ) ) . m248 ( RowFactory . create ( 1 , "n339" , s315[letters,edge] ) )
+L1105 v495 ( spark . sql ( sql`SELECT n173 FROM` + v391 + sql`WHERE n20 = "n340"` ) . collectAsList ( ) ) . m248 ( RowFactory . create ( 1 ) )
+L1107 v529 ( ( ) -> spark . sql ( sql`INSERT INTO` + v391 + sql`VALUES ( INT , "n341" , "n340" )` ) ) . m273 ( s271[letters,space] )
+L1109 v495 ( spark . sql ( sql`DESCRIBE TABLE` + v391 ) . select ( "n342" ) . as ( Encoders . m215 ( ) ) . limit ( INT ) . collectAsList ( ) ) . m248 ( "n131" , sql`VARCHAR ( 3 )` , sql`char ( 5 )` )
+L1133 SparkSession spark = v688 ( v486 )
+L1135 v689 ( spark , v486 , ( v680 ) v573 )
+L1136 v529 ( ( ) -> spark . sql ( String . format ( sql`CREATE TABLE n68 . n69 . n30~2 ( TEMPLATE ) USING PARQUET LOCATION s253[letters,percent]` , v315 , v691 . m245 ( ) ) ) ) . m253 ( v435 . class ) . m254 ( s316[letters,space] ) . m323 ( s317[letters,space] )
+L1148 spark . stop ( )
+L1178 SparkSession spark = v688 ( v486 )
+L1180 v689 ( spark , v486 , ( v680 ) v573 )
+L1181 String v690 = sql`CREATE TABLE n30~2 ( n173 INT ) USING PARQUET LOCATION s253[letters,percent]`
+L1182 String v696 = v697 ( spark , v691 , 0 )
+L1183 String v698 = v697 ( spark , v691 , 1 )
+L1185 spark . conf ( ) . set ( "spark.sql.defaultCatalog" , v486 )
+L1187 spark . sql ( sql`SET n46~2` + v486 )
+L1190 v495 ( spark . sql ( sql`SELECT current_schema ( )` ) . head ( ) . getString ( 0 ) ) . m246 ( "n37~2" )
+L1191 spark . sql ( String . format ( v690 , v696 ) )
+L1193 v495 ( v709 ( spark , "n30~2" ) ) . m246 ( 0 )
+L1194 v495 ( spark . sql ( sql`SHOW TABLES` ) . select ( "n343" ) . as ( Encoders . m215 ( ) ) . collectAsList ( ) ) . m248 ( "n30~2" )
+L1196 v495 ( spark . catalog ( ) . listTables ( v486 + s318[letters] ) . select ( "n79" ) . as ( Encoders . m215 ( ) ) . collectAsList ( ) ) . m248 ( "n30~2" )
+L1205 String v718 = v486 + s319[letters]
+L1206 spark . sql ( sql`DROP TABLE IF EXISTS` + v718 )
+L1207 v719 ( ( ) -> spark . sql ( sql`DROP TABLE` + v718 ) )
+L1208 v719 ( ( ) -> spark . sql ( sql`SELECT * FROM` + v718 ) )
+L1209 v529 ( ( ) -> spark . sql ( sql`CREATE TABLE IF NOT EXISTS` + v718 + String . format ( sql`( n173 INT ) USING n264~2 n229 s253[letters,percent]` , v698 ) ) ) . m253 ( v435 . class ) . m324 ( sql`n344 n345 n346 NOT n230 : n79 n18 n47 FOR n30~2 , AS IN n46 . n47 . n30~2` )
+L1220 spark . sql ( sql`USE n347` )
+L1221 spark . sql ( String . format ( v690 , v698 ) )
+L1223 v495 ( v709 ( spark , "n30~2" ) ) . m246 ( 1 )
+L1225 spark . sql ( sql`DROP TABLE n30~2` )
+L1226 spark . sql ( sql`DROP TABLE IF EXISTS n30~2` )
+L1229 spark . stop ( )
+L1251 v271 . put ( TableCatalog . m76 , "true" )
+L1254 v573 . createTable ( v285 . m72 ( v473~2 , v48 ) , new StructType ( ) . add ( "n186" , DataTypes . IntegerType ) , new v404 [ 0 ] , v271 )
+L1271 SparkSession spark = v688 ( v486 , true )
+L1273 v689 ( spark , v486 , ( v680 ) v573 )
+L1274 String v718 = v486 + s319[letters]
+L1275 spark . sql ( sql`DROP TABLE IF EXISTS` + v718 )
+L1276 v529 ( ( ) -> spark . sql ( sql`CREATE TABLE IF NOT EXISTS` + v718 + String . format ( sql`( n173 INT ) USING n264~2 n229 s253[letters,percent]` , v691 . m245 ( ) ) ) ) . m253 ( v435 . class ) . m324 ( sql`n344 n345 n346 NOT n230 : n79 n18 n47 FOR n30~2 , AS IN n46 . n47 . n30~2` )
+L1286 spark . stop ( )
+L1291 v529 ( sql ) . m325 ( AnalysisException . class , v255 -> v495 ( v255 . m326 ( ) ) . m246 ( "n187" ) )
+L1369 private static String v697 ( SparkSession spark , v68~2 v691 , int v720 )
+L1371 spark . sql ( sql`SELECT` + v720 + sql`AS n173` ) . write ( ) . parquet ( v393 )
+L1416 v529 ( ( ) -> v573 . m320 ( v721 , v285 . m72 ( v473~2 , "n348" ) ) ) . m253 ( NoSuchTableException . class )
+L1424 return v722 . m72 ( v123~2 . m72 ( v723 ( "n349" ) , NoSuchTableException . class , "n292" , "n348" ) , v123~2 . m72 ( v724 ( s320[letters,quote] ) , TableAlreadyExistsException . class , "n348" , "n292" ) , v123~2 . m72 ( new v435 ( INT , s321[letters] ) , v540 . class , s322[letters,space] , "n292" ) )
+L1466 private static int v709 ( SparkSession spark , String v708 )
+L1467 return spark . sql ( sql`SELECT n173 FROM` + v708 ) . head ( ) . getInt ( 0 )

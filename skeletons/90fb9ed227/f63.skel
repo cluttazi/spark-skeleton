@@ -1,0 +1,42 @@
+language java
+L23 import org.apache.spark.sql.Row
+L24 import org.apache.spark.sql.connector.catalog.TableCatalog
+L25 import org.apache.spark.sql.types.DataTypes
+L26 import org.apache.spark.sql.types.Metadata
+L86 String v530 = v486 + "." + v487 + "." + v568
+L87 v529 ( ( ) -> sql ( sql`CREATE TABLE TEMPLATE ( n79 STRING ) USING PARQUET` , v530 ) ) . m254 ( s268[letters,space] )
+L89 v529 ( ( ) -> sql ( sql`CREATE TABLE TEMPLATE ( n79 STRING ) USING DELTA TBLPROPERTIES ( s253[letters,percent] = "n202" )` , v530 , v569 . m268 ) ) . m254 ( String . format ( s269[letters,space,quote,percent] , v569 . m268 , v569 . m269 ) )
+L99 v529 ( ( ) -> sql ( sql`CREATE TABLE TEMPLATE ( n79 STRING ) USING DELTA TBLPROPERTIES ( s253[letters,percent] = "n203" )` , v530 , v569 . m270 ) ) . m254 ( v569 . m270 )
+L105 v529 ( ( ) -> sql ( sql`CREATE TABLE TEMPLATE ( n79 STRING ) USING DELTA TBLPROPERTIES ( s253[letters,percent] = "false" )` , v530 , TableCatalog . m76 ) ) . m254 ( "n204" )
+L114 sql ( sql`CREATE TABLE TEMPLATE ( n79 STRING ) USING DELTA TBLPROPERTIES ( s253[letters,percent] = s253[letters,percent] )` , v530 , v569 . m268 , v569 . m269 )
+L119 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` , v530 )
+L132 String v530 = v486 + "." + v487 + "." + v568 + "n205"
+L133 v570 ( ( ) -> { sql ( sql`CREATE TABLE TEMPLATE ( n79 STRING )` , v530 ) ; sql ( sql`INSERT INTO TEMPLATE VALUES ( "n18" )` , v530 ) ; v495 ( sql ( sql`SELECT n79 FROM TEMPLATE` , v530 ) ) . m271 ( 1 ) ; v571 ( v530 ) ; } , v530 )
+L147 String v530 = v486 + "." + v487 + "." + v568 + "n206"
+L148 v570 ( ( ) -> { sql ( sql`CREATE TABLE TEMPLATE AS SELECT "n18" AS n79` , v530 ) ; v495 ( sql ( sql`SELECT n79 FROM TEMPLATE` , v530 ) ) . m271 ( 1 ) ; v571 ( v530 ) ; } , v530 )
+L162 String v530 = v486 + "." + v487 + "." + v568 + "n207"
+L163 v570 ( ( ) -> { sql ( sql`CREATE OR REPLACE TABLE TEMPLATE ( n79 STRING )` , v530 ) ; sql ( sql`INSERT INTO TEMPLATE VALUES ( "n18" )` , v530 ) ; v495 ( sql ( sql`SELECT n79 FROM TEMPLATE` , v530 ) ) . m271 ( 1 ) ; v571 ( v530 ) ; } , v530 )
+L180 String v530 = v486 + "." + v487 + "." + v568 + "n208"
+L181 sql ( sql`CREATE TABLE TEMPLATE ( n79 STRING ) USING DELTA` , v530 )
+L182 sql ( sql`INSERT INTO TEMPLATE VALUES ( "n137" )` , v530 )
+L183 v570 ( ( ) -> { sql ( sql`REPLACE TABLE TEMPLATE ( n79 STRING )` , v530 ) ; sql ( sql`INSERT INTO TEMPLATE VALUES ( "n209" )` , v530 ) ; v495 ( sql ( sql`SELECT n79 FROM TEMPLATE` , v530 ) ) . m271 ( 1 ) ; v571 ( v530 ) ; } , v530 )
+L202 String v530 = v486 + "." + v487 + "." + v568 + "n210"
+L206 v529 ( ( ) -> sql ( sql`CREATE TABLE TEMPLATE ( n79 STRING )` , v530 ) ) . m254 ( s268[letters,space] )
+L245 sql ( sql`INSERT INTO TEMPLATE SELECT 1 , "n18"` , v530 )
+L248 List < Row > v515 = sql ( sql`DESC n211` + v530 )
+L277 v519 ( v505 . table ( v530 ) . schema ( ) , v517 . m72 ( "n186" , DataTypes . IntegerType ) , v517 . m72 ( "n17" , DataTypes . StringType ) )
+L302 v572 ( List . m72 ( String . format ( sql`REPLACE TABLE TEMPLATE ( n186 INT , n212 STRING ) USING n213` , v530 ) , String . format ( sql`REPLACE TABLE TEMPLATE ( n186 INT , n17 STRING ) USING n213 PARTITIONED BY ( n17 )` , v530 ) , String . format ( sql`CREATE OR REPLACE TABLE TEMPLATE ( n186 INT COMMENT s270[letters,space] , n17 STRING ) USING DELTA` , v530 ) , String . format ( sql`REPLACE TABLE TEMPLATE USING n213 AS SELECT 1 AS n186 , INT AS n214` , v530 ) , String . format ( sql`CREATE OR REPLACE TABLE TEMPLATE ( n186 INT , n214 INT ) USING DELTA` , v530 ) ) )
+L323 v529 ( ( ) -> sql ( sql`ALTER TABLE TEMPLATE RENAME COLUMN n186 TO n215` , v530 ) ) . m254 ( sql`ALTER TABLE n216 n217` )
+L339 String v530 = v535 ( new v552 ( ) . m260 ( v486 ) . m261 ( v553 ) . m204 ( List . m72 ( v517 . m72 ( "n186" , "n131~2" ) , v517 . m72 ( "n17" , sql`VARCHAR ( 3 ) COMMENT "n84"` ) ) ) )
+L353 Metadata v343 = v573 . m272 ( v574 ) . metadata ( )
+L358 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , "n218" )` , v530 )
+L360 v514 ( sql ( sql`SELECT * FROM TEMPLATE` , v530 ) , v517 . m72 ( 1 , "n218" ) )
+L363 v529 ( ( ) -> sql ( sql`INSERT INTO TEMPLATE VALUES ( INT , "n219" )` , v530 ) ) . m273 ( s271[letters,space] )
+L379 String v530 = v535 ( new v552 ( ) . m260 ( v486 ) . m261 ( v553 ) . m204 ( List . m72 ( v517 . m72 ( "n186" , "n131~2" ) , v517 . m72 ( "n220" , sql`n221 ( INT )` ) , v517 . m72 ( "n222" , sql`n223 ( INT )` ) ) ) )
+L416 sql ( sql`INSERT INTO TEMPLATE SELECT 1 , "n224"` , v530 )
+L424 v514 ( sql ( sql`SELECT * FROM TEMPLATE` , v530 ) , v517 . m72 ( 1 , "n224" ) )
+L444 sql ( sql`INSERT INTO TEMPLATE SELECT 0 , "n225"` , v530 )
+L484 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` , v530 )
+L526 v495 ( v565 ) . as ( s272[letters,space,quote,percent] , v575 , v70 ) . isNotNull ( )
+L536 v495 ( v565 ) . as ( s273[letters,space,quote,percent] , v575 , v70 ) . isNull ( )
+L546 sql ( sql`CREATE n226 IF NOT EXISTS n227 . TEMPLATE` , v487 )

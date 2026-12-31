@@ -1,0 +1,37 @@
+language java
+L7 import io.delta.tables.DeltaTable
+L46 import org.apache.spark.api.java.OTHER.OTHER
+L47 import org.apache.spark.sql.Encoders
+L48 import org.apache.spark.sql.Row
+L49 import org.apache.spark.sql.RowFactory
+L50 import org.apache.spark.sql.SparkSession
+L51 import org.apache.spark.util.SerializableConfiguration
+L83 private static final String v591 = String . format ( s367[letters,percent] , v486 , v487 )
+L88 private SparkSession v505
+L143 private SparkSession v764 ( )
+L144 SparkSession . Builder v30 = SparkSession . builder ( ) . appName ( s368[letters] ) . master ( s323[digits,letters] ) . config ( "spark.sql.extensions" , "io.delta.sql.DeltaSparkSessionExtension" ) . config ( "spark.sql.catalog.spark_catalog" , "org.apache.spark.sql.delta.catalog.DeltaCatalog" ) . config ( "spark.hadoop.OTHER" + v638 . m350 , v765 ) . config ( "spark.hadoop.OTHER" + v638 . m351 , v766 ( ) ) . config ( "spark.sql.shuffle.partitions" , s11[digits] )
+L190 v505 = v764 ( )
+L204 sql ( sql`DROP TABLE IF EXISTS TEMPLATE` , v591 )
+L213 v767 ( ( ) -> v505 . close ( ) )
+L241 String v393 = String . format ( s369[letters,percent] , v768 ( ) , v594 . m293 ( ) )
+L245 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA LOCATION s253[letters,percent]` , v591 , v393 )
+L248 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 )` , v591 )
+L251 SerializableConfiguration v769 = new SerializableConfiguration ( DeltaTable . forName ( v505 , v591 ) . m352 ( ) . m353 ( ) )
+L269 List < Row > v515 = v505 . read ( ) . format ( "delta" ) . table ( v591 ) . toJavaRDD ( ) . map ( v518 -> { v438 v362 = v769 . value ( ) ; v770 v771 = v770 . m133 ( new v409~2 ( v393 ) , v362 ) ; v772 < ? > v773 = ( v772 < ? > ) ( v771 instanceof v774 ? ( ( v774 ) v771 ) . m354 ( ) : v771 ) ; for ( int v775 = 0 ; v775 < INT ; v775 + = 1 ) { v773 . m355 ( v776 ) ; v495 ( v773 . m356 ( ) ) . m246 ( v775 ) ; v777 ( ) . m357 ( v778 . m358 ( v779 ) ) ; v773 . m355 ( v776 ) ; v495 ( v773 . m356 ( ) ) . m246 ( v775 + 1 ) ; } return RowFactory . create ( INT ) ; } ) . collect ( )
+L311 String v780 = String . format ( s370[letters,percent] , v768 ( ) , v594 . m293 ( ) )
+L312 String v781 = String . format ( s371[letters,percent] , v768 ( ) , v594 . m293 ( ) )
+L313 String v782 = String . format ( s372[letters,percent] , v486 , v487 )
+L314 String v783 = String . format ( s373[letters,percent] , v486 , v487 )
+L317 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA LOCATION s253[letters,percent] PARTITIONED BY ( PARTITION n131~2 )` , v782 , v780 )
+L320 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA LOCATION s253[letters,percent]` , v783 , v781 )
+L323 sql ( sql`INSERT INTO TEMPLATE VALUES ( 1 , 1 ) , ( INT , INT ) , ( INT , INT )` , v782 )
+L331 v505 . read ( ) . format ( "delta" ) . table ( v782 ) . mapPartitions ( ( v784 < Row , v516 > ) v785 -> { v777 ( ) . m357 ( v778 . m358 ( v779 ) ) ; return v786 . m359 ( v785 , v518 -> v518 . getInt ( 0 ) ) ; } , Encoders . m208 ( ) ) . withColumnRenamed ( "n352" , "n173" ) . write ( ) . format ( "delta" ) . mode ( "append" ) . saveAsTable ( v783 )
+L349 List < Row > v515 = sql ( sql`SELECT * FROM TEMPLATE ORDER BY n173 ASC` , v783 )
+L370 String v393 = String . format ( s374[letters,percent] , v768 ( ) , v594 . m293 ( ) )
+L371 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA LOCATION s253[letters,percent]` , v591 , v393 )
+L404 v438 v362 = DeltaTable . forName ( v505 , v591 ) . m352 ( ) . m353 ( )
+L405 v770 v773 = v770 . m133 ( new v409~2 ( v393 ) , v362 )
+L407 ( v773 instanceof v774 ? ( ( v774 ) v773 ) . m354 ( ) : v773 )
+L466 private List < Row > sql ( String v70 , v513 . . . m15 )
+L467 return v505 . sql ( String . format ( v70 , v55 ) ) . collectAsList ( )
+L508 v495 ( v455 ) . isNotNull ( )

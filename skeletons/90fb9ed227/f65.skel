@@ -1,0 +1,28 @@
+language java
+L15 import org.apache.spark.sql.AnalysisException
+L16 import org.apache.spark.sql.Row
+L17 import org.apache.spark.sql.RowFactory
+L35 v581 . m278 ( v582 ( INT , INT ) , s276[digits,letters,space,edge] + org . apache . spark . package $ . m64 $ . m65 ( ) )
+L51 sql ( sql`CREATE TABLE TEMPLATE ( n231 STRING , n232 INT ) USING PARQUET LOCATION s253[letters,percent]` , v583 ( "n233" ) , v584 . m245~2 ( ) )
+L54 sql ( sql`INSERT INTO TEMPLATE VALUES ( "n234" , 1 ) , ( "n234" , INT ) , ( "n235" , INT )` , v583 ( "n233" ) )
+L58 return sql ( sql`SHOW VIEWS IN TEMPLATE . TEMPLATE` , v486 , v487 ) . m83 ( ) . map ( v349 -> v349 . getString ( 1 ) ) . collect ( java . m139 . m83 . m279 . m247 ( ) )
+L65 sql ( sql`CREATE VIEW TEMPLATE WITH n236 LANGUAGE n237 AS s277[letters]` , v583 ( v48 ) , v583 ( "n233" ) )
+L93 List < String > v585 = sql ( sql`SHOW VIEWS IN TEMPLATE . TEMPLATE` , v486 , v487 ) . m83 ( ) . map ( v349 -> v349 . getString ( 1 ) ) . collect ( java . m139 . m83 . m279 . m247 ( ) )
+L101 List < String > v533 = sql ( sql`SHOW TABLES IN TEMPLATE . TEMPLATE` , v486 , v487 ) . m83 ( ) . map ( v349 -> v349 . getString ( 1 ) ) . collect ( java . m139 . m83 . m279 . m247 ( ) )
+L110 List < Row > v586 = sql ( sql`DESCRIBE TEMPLATE` , v583 ( "n238" ) )
+L116 List < Row > v587 = sql ( sql`DESCRIBE EXTENDED TEMPLATE` , v583 ( "n238" ) )
+L122 List < Row > v515 = sql ( sql`SELECT n231 , n239 ( n240 ) FROM TEMPLATE GROUP BY n231 ORDER BY n231` , v583 ( "n238" ) )
+L136 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE WITH n236 LANGUAGE n237 AS s278[letters]` , v583 ( "n238" ) , v583 ( "n233" ) )
+L154 List < Row > v588 = sql ( sql`SELECT n231 , n239 ( n241 ) FROM TEMPLATE GROUP BY n231 ORDER BY n231` , v583 ( "n238" ) )
+L158 v495 ( v588 ) . m248 ( RowFactory . create ( "n235" , INT ) , RowFactory . create ( "n234" , INT ) )
+L163 sql ( sql`ALTER VIEW TEMPLATE SET TBLPROPERTIES ( "n242" = "n243" )` , v583 ( "n238" ) )
+L168 sql ( sql`ALTER VIEW TEMPLATE UNSET TBLPROPERTIES ( "n242" )` , v583 ( "n238" ) )
+L175 v529 ( ( ) -> sql ( sql`ALTER TABLE TEMPLATE RENAME TO TEMPLATE` , v583 ( "n238" ) , v583 ( "n244" ) ) ) . m253 ( AnalysisException . class ) . m254 ( "n245" )
+L178 v529 ( ( ) -> sql ( sql`ALTER VIEW TEMPLATE RENAME TO TEMPLATE` , v583 ( "n233" ) , v583 ( "n246" ) ) ) . m253 ( AnalysisException . class ) . m254 ( s279[letters,space] )
+L187 sql ( sql`ALTER VIEW TEMPLATE RENAME TO TEMPLATE` , v583 ( "n238" ) , v583 ( "n244" ) )
+L189 v495 ( sql ( sql`SELECT n231 , n239 ( n241 ) FROM TEMPLATE GROUP BY n231` , v583 ( "n244" ) ) ) . m271 ( INT )
+L191 sql ( sql`ALTER VIEW TEMPLATE RENAME TO TEMPLATE` , v583 ( "n244" ) , v583 ( "n238" ) )
+L195 sql ( sql`DROP VIEW TEMPLATE` , v583 ( "n238" ) )
+L196 List < Row > v589 = sql ( sql`SHOW VIEWS IN TEMPLATE . TEMPLATE` , v486 , v487 )
+L200 sql ( sql`DROP VIEW IF EXISTS TEMPLATE` , v583 ( "n238" ) )
+L201 sql ( sql`DROP VIEW IF EXISTS TEMPLATE` , v583 ( "n247" ) )

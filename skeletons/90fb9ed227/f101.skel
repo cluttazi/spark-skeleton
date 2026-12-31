@@ -1,0 +1,13 @@
+language java
+L585 String v971 = sql`SELECT n199 . n493 FROM n487 n20 JOIN n490 n199 ON n199 . n488 = n20 . n491 WHERE n20 . n497 in ( "n389" , "n201" ) AND n20 . n494 LIKE '` + v972 . m425 ( ) . replace ( "_" , s429[backslash] ) + s430[quote,percent]
+L1383 boolean v973 = v70 . trim ( ) . m426 ( true , 0 , sql`ALTER TABLE` , 0 , INT )
+L1464 case v963 -> sql`SELECT n482~2 , n473~2 FROM n474~2 . n475~2 WHERE n478~2 = n47~2 ( )`
+L1467 case v964 -> sql`SELECT n30~2 . n494 , n20 . n485 FROM n486 n20 JOIN n487 n30~2 ON n30~2 . n488 = n20 . n489 JOIN n490 n199 ON n199 . n488 = n20 . n498 WHERE n199 . n493 = current_schema ( )`
+L1471 case v965 -> sql`SELECT n482~2 , n473~2 FROM n474 . n475~2 WHERE n478~2 = n226 ( )`
+L1480 return v974 ( sql`SELECT n482~2 , n473~2 FROM n474 . n475~2 WHERE n478~2 = n226 ( ) AND n479~2 = "n480"` )
+L1528 case v963 -> sql`SELECT "n499" , n500 , n482~2 FROM n474~2 . n501 WHERE n502 = n47~2 ( ) UNION ALL SELECT "n496~2" , n473~2 , n482~2 FROM n474~2 . n475~2 WHERE n478~2 = n47~2 ( ) UNION ALL SELECT "n156~2" , n482~2 , NULL FROM n474~2 . n503 WHERE n481~2 = n47~2 ( ) AND n504 = "n156" UNION ALL SELECT "n505" , n506 , NULL FROM n474~2 . n507 WHERE n508 = n47~2 ( )`
+L1537 case v964 -> sql`SELECT CASE n20 . n497 WHEN "n389" THEN "n153~2" WHEN "n201" THEN s431[letters,space] WHEN "n62" THEN "n156~2" WHEN "n315" THEN "n156~2" WHEN "n17~2" THEN "n509" WHEN "n186" THEN "n499" WHEN "n186~2" THEN "n499" ELSE "n510" END , n20 . n494 , n30~2 . n494 FROM n487 n20 JOIN n490 n199 ON n199 . n488 = n20 . n491 LEFT JOIN n511 n23 ON n23 . n512 = n20 . n488 LEFT JOIN n487 n30~2 ON n30~2 . n488 = n23 . n513 WHERE n199 . n493 = current_schema ( ) UNION ALL SELECT "n133" , n24 . n514 , NULL FROM n515 n24 JOIN n490 n315 ON n315 . n488 = n24 . n516 WHERE n315 . n493 = current_schema ( ) AND n24 . n517 = 0 AND n24 . n518 <> "n18~2"`
+L1549 case v965 -> sql`SELECT s432[letters,space] , n473~2 , n482~2 FROM n474 . n475~2 WHERE n478~2 = n226 ( ) AND n479~2 = s433[letters,space] UNION ALL SELECT s434[letters,space] , n473~2 , n482~2 FROM n474 . n475~2 WHERE n478~2 = n226 ( ) AND n479~2 = "n480" UNION ALL SELECT "n156~2" , n482~2 , NULL FROM n474 . n503 WHERE n481~2 = n226 ( ) AND n504 = "n156"`
+L1686 try ( v966 v975 = v151 . m422 ( sql`DELETE FROM % 1 $ n17 % INT $ n17 % 1 $ n17 WHERE % 1 $ n519 % 1 $ n17 = FALSE AND % 1 $ n520 % 1 $ n17 = ?` . m421 ( v976 , v972 . m427 ( ) ) ) )
+L2023 String v48 = v977 . getString ( "n500" )
+L2090 static final v978 v964 = new v978 ( sql`SELECT n521 (` + v979 + s1[] , sql`SELECT TRUE FROM n522 (` + v979 + s1[] , sql`SELECT n523 (` + v979 + s1[] )

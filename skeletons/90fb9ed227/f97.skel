@@ -1,0 +1,3 @@
+language java
+L47 private static final String v948 = sql`SELECT count ( * ) , coalesce ( max ( n173 ) , 0 ) FROM n463`
+L50 private static final String v949 = sql`SELECT coalesce ( max ( n173 ) , 0 ) FROM n463`

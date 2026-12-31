@@ -1,0 +1,2 @@
+language java
+L62 String v999 = sql`DELETE FROM n557 n39 WHERE n39 . n558 = : n558 AND n39 . n559 = : n559`

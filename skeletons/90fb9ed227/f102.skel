@@ -1,0 +1,6 @@
+language java
+L45 private static final String v980 = sql`SELECT n472 . n482 , n477 . n483 FROM n474 . n475 n472 JOIN n474 . n476 n477 ON n477 . n478 = n472 . n478 AND n477 . n473 = n472 . n473 WHERE n472 . n479 = "n480" AND n472 . n481 = TEMPLATE`
+L55 private static final String v981 = sql`SELECT n472 . n482 , n477 . n483 , n472 . n524 FROM n474 . n475 n472 JOIN n474 . n476 n477 ON n477 . n478 = n472 . n478 AND n477 . n473 = n472 . n473 WHERE n472 . n479 = "n480" AND n472 . n481 = n226~2 ( )`
+L64 private static final String v982 = sql`SELECT n20 . n494 , n495 ( n484 . n488 ) FROM n486 n484 JOIN n487 n20 ON n20 . n488 = n484 . n489 JOIN n490 n199 ON n199 . n488 = n20 . n491 WHERE n484 . n492 = "n20" AND n199 . n493 = current_schema ( )`
+L74 private static final String v983 = sql`SELECT n20 . n482 , n20 . n525 , CASE WHEN n20 . n342 in ( "n526" , "n527" ) THEN n20 . n528 END , CASE WHEN n20 . n529 <> n17 . n530 THEN n20 . n529 END FROM n474 . n531 n20 JOIN n474 . n532 n17 ON n17 . n533 = n20 . n481 WHERE n20 . n481 = n226~2 ( )`
+L85 private static final String v984 = sql`SELECT n20 . n494 , n18 . n534 , NULL , n535 . n536 FROM n537 n18 JOIN n487 n20 ON n20 . n488 = n18 . n538 JOIN n490 n199 ON n199 . n488 = n20 . n491 JOIN n539 n535 ON n535 . n488 = n18 . n540 WHERE n199 . n493 = current_schema ( ) AND n18 . n541 > 0 AND n535 . n536 <> "n37~2"`

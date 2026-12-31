@@ -1,0 +1,12 @@
+language PY
+L30 v118 = "n147"
+L31 v110~2 = "n148"
+L58 v192 = fstring(s225[letters], v118, v110~2)
+L59 v108 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE ( n142 STRING COMMENT s235[letters,space] ) RETURNS STRING COMMENT s236[digits,letters,space] RETURN SELECT n143 ( n142 )`, v192)
+L67 v193 = fstring(s228[letters], v118, v110~2)
+L68 v108 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE ( n32 STRING COMMENT s237[letters,space] , n144 INT COMMENT s238[digits,letters,space] ) RETURNS STRING COMMENT s239[letters,space] RETURN SELECT n33 ( n32 , n144 )`, v193)
+L76 v191 = fstring(s222[letters], v118, v110~2)
+L77 v108 = fstring(sql`CREATE OR REPLACE n5 TEMPLATE ( n140 STRING COMMENT s240[letters,space] , n100~2 STRING COMMENT s241[letters,space] ) RETURNS STRING COMMENT s242[letters,space] RETURN SELECT n141 ( n140 , n100~2 )`, v191)
+L89 v192 = fstring(s225[letters], v118, v110~2)
+L90 v193 = fstring(s228[letters], v118, v110~2)
+L91 v191 = fstring(s222[letters], v118, v110~2)

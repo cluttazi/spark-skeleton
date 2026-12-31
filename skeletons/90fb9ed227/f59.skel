@@ -1,0 +1,19 @@
+language java
+L38 import org.apache.spark.sql.Row
+L39 import org.apache.spark.sql.SparkSession
+L72 protected SparkSession v505
+L98 protected SparkSession v506 ( String . . . m249 )
+L99 return v506 ( true , true , v507 )
+L103 private SparkSession . Builder v508 ( )
+L104 return SparkSession . builder ( ) . appName ( "n48" ) . master ( s256[letters] ) . config ( "spark.sql.shuffle.partitions" , s257[digits] ) . config ( "spark.databricks.delta.geo.preview.enabled" , "true" )
+L112 protected SparkSession v506 ( boolean v509 , boolean v415 , String . . . m249 )
+L136 SparkSession . Builder v30 = v508 ( ) . config ( "spark.sql.extensions" , String . join ( "," , v475 ) )
+L193 protected static SparkSession . Builder v510 ( SparkSession . Builder v30 )
+L230 private SparkSession . Builder v511 ( SparkSession . Builder v30 , String v118~2 , boolean v509 , boolean v415 )
+L251 private SparkSession . Builder v512 ( SparkSession . Builder v30 , String v118~2 )
+L276 protected List < Row > sql ( String v70 , v513 . . . m15 )
+L277 return v505 . sql ( String . format ( v70 , v55 ) ) . collectAsList ( )
+L282 String [ ] v56 = org . apache . spark . package $ . m64 $ . m65 ( ) . split ( "\\." )
+L464 if ( v505 != null )
+L465 v505 . close ( )
+L466 v505 = null

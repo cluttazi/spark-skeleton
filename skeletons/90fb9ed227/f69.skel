@@ -1,0 +1,27 @@
+language java
+L17 import org.apache.spark.sql.Row
+L18 import org.apache.spark.sql.catalyst.analysis.NamespaceAlreadyExistsException
+L19 import org.apache.spark.sql.catalyst.analysis.NoSuchNamespaceException
+L53 sql ( sql`CREATE n226 n296` )
+L57 List < String > v660 = sql ( sql`SHOW SCHEMAS` ) . m83 ( ) . map ( v518 -> v518 . getString ( 0 ) ) . collect ( v272 . m247 ( ) )
+L62 List < Row > v661 = sql ( sql`DESC n47~2 n296` )
+L67 sql ( sql`DROP n226 TEMPLATE . n296` , v118~2 )
+L82 String v393 = s292[digits,letters]
+L84 sql ( sql`CREATE n47~2 n297 COMMENT s293[letters,space] LOCATION s253[letters,percent]` , v393 )
+L98 sql ( sql`DROP n47~2 TEMPLATE . n297` , v486 )
+L109 sql ( sql`CREATE n226 n298` )
+L111 sql ( sql`CREATE n226 IF NOT EXISTS n298` )
+L113 sql ( sql`DROP n226 TEMPLATE . n298` , v486 )
+L121 sql ( sql`CREATE n226 n299` )
+L123 v529 ( ( ) -> sql ( sql`CREATE n226 n299` ) ) . m253 ( NamespaceAlreadyExistsException . class )
+L126 sql ( sql`DROP n226 TEMPLATE . n299` , v486 )
+L144 Row v518 = sql ( sql`SHOW SCHEMAS` ) . get ( 0 )
+L145 v495 ( v518 . getString ( 0 ) ) . m246 ( v487 )
+L146 v529 ( ( ) -> sql ( sql`SHOW SCHEMAS IN n18 . n19 . n20` ) ) . m253 ( v540 . class ) . m254 ( s294[letters,space] )
+L155 List < Row > v515 = sql ( sql`DESC n47~2 TEMPLATE` , v487 )
+L162 v529 ( ( ) -> sql ( sql`DESC n300 n301` ) ) . m253 ( NoSuchNamespaceException . class )
+L173 sql ( sql`CREATE n226 TEMPLATE . n302` , v527 )
+L174 sql ( sql`CREATE n226 TEMPLATE . n303` , v527 )
+L175 List < Row > v662 = sql ( sql`SHOW SCHEMAS IN TEMPLATE` , v527 )
+L183 sql ( sql`DROP n226 IF EXISTS TEMPLATE . n302` , v527 )
+L184 sql ( sql`DROP n226 IF EXISTS TEMPLATE . n303` , v527 )

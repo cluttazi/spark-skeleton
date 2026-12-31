@@ -1,0 +1,5 @@
+language PY
+L16 v118 = "n146"
+L17 v110~2 = "n37~2"
+L40 v191 = fstring(s222[letters], v118, v110~2)
+L41 v108 = fstring(sql`CREATE n5 TEMPLATE ( n140 STRING COMMENT s223[letters,space] , n100~2 STRING COMMENT s224[letters,space] ) RETURNS STRING RETURN SELECT n141 ( n140 , n100~2 )`, v191)

@@ -1,0 +1,37 @@
+language PY
+L232 def u22(v70): BODY 9 LINES
+L307 def u23(v67): BODY 5 LINES
+L390 def u24(v67): BODY 5 LINES
+L455 def u25(v75, v76, v77, v78: bool):
+L472   for v70 in COND:
+L473     if COND:
+L478     else:
+L478       if COND:
+L486       else:
+L486         if COND:
+L497         else:
+L518           for (v73, v74) in COND:
+L921 def u26(v82):
+L937   for v80 in COND:
+L941     for (v81, v48) in COND:
+L956 def u27(v83: str):
+L970   for (v81, v48) in COND:
+L1002 def u28(v92):
+L1025   for v84 in COND:
+L1026     if isinstance(v84, str):
+L1027       v84 = v85(k5=v84)
+L1029     v86 = v87(v84.m20, s2[letters,space])
+L1030     if (v84.m22 is not None):
+L1031       v86 += fstring(s4[letters,space,edge], v87(v84.m22, s3[letters,space]))
+L1032     if v84.m23:
+L1033       v86 += s5[letters,edge]
+L1034       v88.append(v84.m20)
+L1038     v89 = (v84.m22 or v84.m20)
+L1039     if (v89 in v90):
+L1040       raise ValueError(fstring(s6[letters,space], v89))
+L1044     v90.add(v89)
+L1045     v91.append(v86)
+L1183 def u29(v12):
+L1217   for (v94, v22) in COND:
+L1657 def u30(v97: str):
+L1710   for (v3, v96) in COND:

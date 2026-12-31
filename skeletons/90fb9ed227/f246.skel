@@ -1,0 +1,4 @@
+language java
+L89 String v391 = sql`CREATE TABLE n825 ( n173 INT PRIMARY KEY , n201 INT , n496 n826 FOREIGN KEY ( n201 ) n601~2 n825 ( n173 ) TEMPLATE )`
+L130 v1104 . m482 ( v1157 , sql`CREATE TABLE n825 ( n18 INT , n496 n827 n480 ( n18 > 0 ) )` )
+L131 v1104 . m482 ( v655 , sql`CREATE TABLE n825 ( n18 INT , n496 n827 n480 ( n18 > 0 ) , n496 n828 n480 ( n18 > 0 ) )` )

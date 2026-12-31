@@ -1,0 +1,26 @@
+language scala
+L8 import org.apache.spark.sql.SparkSession
+L9 import org.apache.spark.sql.catalyst.analysis.UnresolvedRelation
+L10 import org.apache.spark.sql.catalyst.plans.logical.{OTHER,OTHER,LogicalPlan}
+L11 import org.apache.spark.sql.catalyst.rules.OTHER
+L12 import org.apache.spark.sql.connector.catalog.OTHER
+L13 import org.apache.spark.sql.internal.SQLConf
+L14 import org.apache.spark.sql.util.CaseInsensitiveStringMap
+L64 case class v384 ( spark : SparkSession ) extends v385 [ LogicalPlan ]
+L68 override def v386 ( v371 : LogicalPlan ) : LogicalPlan =
+L75 case v387 : UnresolvedRelation if v388 ( v387 ) =>
+L76 v389 ( v387 , v390 )
+L85 case v387 : UnresolvedRelation if v388 ( v387 ) =>
+L86 v107 . copy ( v391 = v389 ( v387 , v390 ) )
+L99 val v362 = v392 ( v393 , v390 . m154 ( spark , v393 , v394 . m155 ) )
+L103 v107 . copy ( v294 = v107 . m156 . copy ( v271 = v107 . m156 . m157 ++ v362 . m125 ) )
+L109 private def v389 ( v302~2 : UnresolvedRelation , v390 : v395 ) : UnresolvedRelation =
+L113 val v362 = v392 ( v68 , v390 . m158 ( spark , v68 ) )
+L116 if ( v362 . isEmpty ) v302~2 else v302~2 . copy ( v279 = v396 ( v302~2 . m159 , v362 ) )
+L120 val v397 = spark . sessionState . m160
+L121 val v118~2 = try SQLConf . m137 ( spark . sessionState . conf )
+L123 v397 . m161
+L127 v118~2 match
+L140 private def v388 ( v302~2 : UnresolvedRelation ) : Boolean =
+L207 private def v396 ( v279 : CaseInsensitiveStringMap , v398 : java . m139 . Map [ String , String ] ) : CaseInsensitiveStringMap =
+L212 new CaseInsensitiveStringMap ( v399 )

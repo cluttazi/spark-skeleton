@@ -1,0 +1,3 @@
+language java
+L244 return v505 . m433 ( sql`SELECT count ( * ) FROM n865 WHERE n866 = : n173 AND n867 = : n133` , Long . class ) . m415 ( "n173" , v915 . m514 ( v420 ) ) . m415 ( "n133" , v1228 . m374~2 ) . m479 ( )
+L256 return v505 . m433 ( sql`SELECT count ( * ) FROM n577 WHERE n153~2 . n173 = : n173` , Long . class ) . m415 ( "n173" , v915 . m514 ( v420 ) ) . m479 ( )

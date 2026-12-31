@@ -1,0 +1,45 @@
+language java
+L35 sql ( sql`CREATE VIEW TEMPLATE ( TEMPLATE ) AS TEMPLATE` , v796 , String . join ( s261[edge] , v500 ) , v493 )
+L42 sql ( sql`DROP VIEW TEMPLATE` , v796 )
+L47 List < String > v585 = sql ( sql`SHOW VIEWS IN TEMPLATE . TEMPLATE` , v486 , v487 ) . m83 ( ) . map ( v349 -> v349 . getString ( 1 ) ) . m247 ( )
+L75 final String v797 = v486 + "." + v487 + "." + v798
+L79 sql ( sql`CREATE TABLE TEMPLATE ( n20 INT ) USING DELTA LOCATION s253[letters,percent]` , v797 , v494 . resolve ( v798 ) . m245 ( ) )
+L82 sql ( sql`CREATE VIEW TEMPLATE AS WITH n378 AS ( SELECT * FROM TEMPLATE ) SELECT * FROM n378~2` , v796 , v797 )
+L98 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE AS SELECT n173 AS n379 FROM TEMPLATE WHERE n173 = INT` , v796 , v488 )
+L110 v495 ( sql ( sql`SELECT n379 FROM TEMPLATE` , v796 ) . get ( 0 ) . getInt ( 0 ) ) . m246 ( INT )
+L117 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE COMMENT "n380" AS SELECT n173 FROM TEMPLATE` , v796 , v488 )
+L124 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE AS SELECT n173 FROM TEMPLATE` , v796 , v488 )
+L134 v529 ( ( ) -> sql ( sql`CREATE OR REPLACE VIEW TEMPLATE AS SELECT 1 AS n173` , v485 ) ) . m254 ( "n381" )
+L146 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE COMMENT "n380" AS SELECT n173 FROM TEMPLATE` , v796 , v488 )
+L151 sql ( sql`ALTER VIEW TEMPLATE SET TBLPROPERTIES ( "n61" = "n62" )` , v796 )
+L165 sql ( sql`DROP TABLE TEMPLATE` , v485 )
+L167 sql ( sql`ALTER VIEW TEMPLATE SET TBLPROPERTIES ( "n61" = "n62" )` , v796 )
+L182 final String v799 = "n382"
+L183 final String v800 = v486 + "." + v799 + "." + v488
+L185 sql ( sql`CREATE n47~2 TEMPLATE . TEMPLATE` , v486 , v799 )
+L186 sql ( sql`CREATE TABLE TEMPLATE ( n173 INT ) USING DELTA LOCATION s253[letters,percent]` , v800 , v494 . resolve ( v799 + "_" + v488 ) . m245 ( ) )
+L190 sql ( sql`INSERT INTO TEMPLATE VALUES ( INT )` , v800 )
+L191 String v155 = sql`SELECT n173 FROM` + v488
+L192 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE AS TEMPLATE` , v796 , v155 )
+L196 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE AS TEMPLATE` , v796 , v155 )
+L204 v495 ( sql ( sql`SELECT n173 FROM TEMPLATE` , v796 ) ) . m363 ( v518 -> v518 . getInt ( 0 ) ) . m248 ( INT )
+L217 String v801 = v486 + "." + v487 + s380[letters]
+L218 v802 . createTable ( new v402~2 ( ) . name ( "n383" ) . catalogName ( v486 ) . m364 ( v487 ) . m365 ( v286 . m88 ) . m366 ( sql`SELECT n173 FROM` + v485 ) . columns ( List . m72 ( new v342 ( ) . name ( "n173" ) . typeName ( v300 . m208 ) . m367 ( "n131" ) . m368 ( s381[letters,quote] ) . nullable ( true ) . position ( 0 ) . comment ( s382[letters,space] ) ) ) )
+L239 sql ( sql`ALTER VIEW TEMPLATE SET TBLPROPERTIES ( "n61" = "n62" )` , v801 )
+L244 sql ( sql`ALTER VIEW TEMPLATE UNSET TBLPROPERTIES ( "n61" )` , v801 )
+L257 sql ( sql`CREATE VIEW IF NOT EXISTS TEMPLATE AS SELECT 1 AS n347` , v796 )
+L268 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE AS SELECT n173 AS n379 FROM TEMPLATE WHERE n173 = 1` , v796 , v488 )
+L272 v495 ( sql ( sql`SELECT n379 FROM TEMPLATE` , v796 ) . get ( 0 ) . getInt ( 0 ) ) . m246 ( 1 )
+L280 String v803 = v486 + "." + v487 + s383[letters]
+L282 sql ( sql`CREATE TABLE TEMPLATE ( n20 char ( 5 ) n37 "n384" , n62 VARCHAR ( 5 ) n37 "n385" , n21 ARRAY < char ( 3 ) > ) USING PARQUET LOCATION s253[letters,percent]` , v803 , v494 . resolve ( "n386" ) . m245 ( ) )
+L286 sql ( sql`INSERT INTO TEMPLATE ( n21 ) VALUES ( array ( "n340" ) )` , v803 )
+L288 sql ( sql`CREATE OR REPLACE VIEW TEMPLATE AS SELECT n20 , n62 , n21 FROM TEMPLATE` , v804 , v803 )
+L291 v495 ( sql ( sql`SELECT n21 FROM TEMPLATE` , v804 ) ) . m363 ( v349 -> v349 . getList ( 0 ) ) . m248 ( List . m72 ( s384[letters,edge] ) )
+L296 v495 ( sql ( sql`SELECT n20 , n62 FROM TEMPLATE` , v804 ) ) . m363 ( v349 -> v349 . getString ( 0 ) , v349 -> v349 . getString ( 1 ) ) . m248 ( v805 ( s385[letters,edge] , "n385" ) )
+L309 v218 v806 = new v807 ( ) . m60 ( sql ( sql`DESCRIBE TABLE n211 TEMPLATE AS JSON` , v804 ) . get ( 0 ) . getString ( 0 ) )
+L316 sql ( sql`ALTER VIEW TEMPLATE SET TBLPROPERTIES ( "n61" = "n62" )` , v804 )
+L321 String v808 = v486 + "." + v487 + s386[letters]
+L322 sql ( sql`CREATE VIEW TEMPLATE AS SELECT n20 , n62 FROM TEMPLATE` , v808 , v804 )
+L328 String v809 = v810 ( "n387" , sql`SELECT n20 , n62 FROM` + v803 )
+L338 v495 ( sql ( sql`SELECT n20 , n62 FROM TEMPLATE` , v306~2 ) ) . m363 ( v349 -> v349 . getString ( 0 ) , v349 -> v349 . getString ( 1 ) ) . m248 ( v805 ( v11 , "n385" ) )
+L342 v495 ( sql ( sql`SELECT n62 FROM TEMPLATE WHERE n20 = s253[letters,percent]` , v306~2 , v811 ) ) . as ( sql`TEMPLATE WHERE n20 = s253[letters,percent]` , v306~2 , v811 ) . m363 ( v349 -> v349 . getString ( 0 ) ) . m246 ( v812 . contains ( v811 ) ? List . m72 ( "n385" ) : List . m72 ( ) )

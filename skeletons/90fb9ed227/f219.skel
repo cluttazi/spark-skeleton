@@ -1,0 +1,2 @@
+language SQL
+L1 sql`ALTER TABLE n720 DROP n496 n763 , n762 CONSTRAINT n763 CHECK ( n727 in ( "n153" , "n753" , "n731" , "n729" , "n728" , "n730" ) )`

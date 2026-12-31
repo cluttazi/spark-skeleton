@@ -1,0 +1,7 @@
+language scala
+L3 import org.apache.spark.sql.catalyst.catalog.CatalogTable
+L4 import org.apache.spark.sql.catalyst.util.OTHER
+L5 import org.apache.spark.sql.types.StructType
+L17 private class v459 ( v391 : CatalogTable ) extends v484 ( v391 . copy ( v110 = v328 . m244 ( v391 . schema ) ) )
+L20 override lazy val v110 : StructType = v391 . schema
+L24 def v386 ( v391 : CatalogTable ) : v391~2 = new v459 ( v391 )

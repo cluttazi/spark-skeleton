@@ -1,0 +1,120 @@
+language scala
+L31 import org.apache.spark.internal.OTHER
+L32 import org.apache.spark.sql.SparkSession
+L33 import org.apache.spark.sql.catalyst.{QualifiedTableName,TableIdentifier}
+L34 import org.apache.spark.sql.catalyst.analysis.{NamespaceAlreadyExistsException,NoSuchNamespaceException,NoSuchTableException,TableAlreadyExistsException,OTHER}
+L35 import org.apache.spark.sql.catalyst.catalog.{CatalogTable,CatalogTableType,CatalogUtils}
+L36 import org.apache.spark.sql.catalyst.parser.ParseException
+L37 import org.apache.spark.sql.connector.catalog.star
+L38 import org.apache.spark.sql.connector.expressions.OTHER
+L39 import org.apache.spark.sql.internal.SQLConf
+L40 import org.apache.spark.sql.types.star
+L41 import org.apache.spark.sql.util.CaseInsensitiveStringMap
+L89 override def v400 ( v48 : String , v279 : CaseInsensitiveStringMap ) : Unit =
+L145 private def v401 : String = SQLConf . m133 . getConf ( SQLConf . m162 )
+L256 throw new NoSuchTableException ( v284 )
+L260 throw new NoSuchTableException ( v284 )
+L304 override def v402 ( v284 : v285 , v315 : Array [ Column ] , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : Table =
+L344 private def v406 ( v284 : v285 , v315 : Array [ Column ] ) : Unit =
+L369 throw new TableAlreadyExistsException ( v284 )
+L371 throw new NoSuchNamespaceException ( Array ( v48 ( ) , v284 . m163 ( ) . head ) )
+L385 val v407 = v408 . m2 ( v409 . m93 , CatalogUtils . m164 ( v410 ) . m165 ) . m166 ( v411 . m167 ( ) ) . m168 ( v412 ) . m169 ( v413 ) . m170 ( v414 ) . m171 ( v415 ) . m172 ( v395 . m173 ( ) ) . m174 ( v416 , v417 . m175 )
+L394 v395 . m176 ( v418 , v407 )
+L484 val v407 = v408 . m2 ( v409 . m93 , v419 ) . m166 ( v411 . m167 ( ) ) . m168 ( v412 ) . m169 ( v413 ) . m170 ( v414 ) . m171 ( v415 ) . m172 ( v395 . m173 ( ) ) . m174 ( v420 , v417 . m175 )
+L493 v395 . m176 ( v418 , v407 )
+L520 val v407 = v408 . m2 ( v409 . m93 , CatalogUtils . m164 ( v393 ) . m165 ) . m166 ( v411 . m167 ( ) ) . m168 ( v412 ) . m169 ( v413 ) . m170 ( v414 ) . m171 ( v415 ) . m172 ( v395 . m173 ( ) ) . m177 ( v393 , v394 . m178 )
+L530 v395 . m176 ( v418 , v407 )
+L545 private [ spark ] def v421 ( spark : SparkSession , v393 : String , v422 : v394 ) : v405 . Map [ String , String ] =
+L551 v408 . m2 ( v409 . m93 , v423 ) . m166 ( v411 . m167 ( ) ) . m168 ( v412 ) . m169 ( v413 ) . m170 ( v414 ) . m171 ( v415 ) . m172 ( v395 . m173 ( spark ) ) . m177 ( v424 , v422 )
+L567 private [ spark ] def v425 ( spark : SparkSession , v393 : String , v422 : v394 ) : v405 . Map [ String , String ] =
+L572 v421 ( spark , v393 , v422 )
+L591 private [ spark ] def v426 ( spark : SparkSession , v393 : String ) : v405 . Map [ String , String ] =
+L594 val v427 = v425 ( spark , v393 , v394 . m155 )
+L595 if ( ! v427 . isEmpty )
+L596 v427
+L599 v425 ( spark , v393 , v394 . m179 )
+L603 override def v402 ( v284 : v285 , v110 : StructType , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : Table =
+L650 override def v428 ( v284 : v285 , v315 : Array [ Column ] , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : StagedTable =
+L662 override def v428 ( v284 : v285 , v110 : StructType , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : StagedTable =
+L669 return v429 . m180 ( v284 , v110 , v403 , v271 )
+L678 return v429 . m180 ( v284 , v110 , v403 , v271 )
+L688 v429 . m180 ( v284 , v110 , v403 , v418 )
+L692 override def v430 ( v284 : v285 , v315 : Array [ Column ] , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : StagedTable =
+L704 override def v430 ( v284 : v285 , v110 : StructType , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : StagedTable =
+L709 val v429 = v431 ( sql`CREATE OR REPLACE TABLE` )
+L711 return v429 . m181 ( v284 , v110 , v403 , v271 )
+L715 v432 ( sql`CREATE OR REPLACE TABLE` , v284 , v271 )
+L721 return v429 . m181 ( v284 , v110 , v403 , v271 )
+L727 v433 ( v284 , v434 , v271 , sql`CREATE OR REPLACE TABLE` )
+L737 v395 . m182 ( sql`CREATE OR REPLACE TABLE` , v418 )
+L738 v429 . m181 ( v284 , v110 , v403 , v418 )
+L756 case v255 : v435 if v255 . m183 == INT => throw new NoSuchTableException ( v284 )
+L801 override def v436 ( v284 : v285 , v315 : Array [ Column ] , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : StagedTable =
+L813 override def v436 ( v284 : v285 , v110 : StructType , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : StagedTable =
+L819 val v429 = v431 ( sql`CREATE TABLE AS SELECT ( n166 )` )
+L824 v429 . m184 ( v284 , v110 , v403 , v418 )
+L832 v429 . m184 ( v284 , v110 , v403 , v418 )
+L834 v429 . m184 ( v284 , v110 , v403 , v271 )
+L976 def v437 ( spark : SparkSession ) : v438 = spark . sessionState . m185 ( )
+L979 def v437 ( ) : v438 =
+L980 SparkSession . getActiveSession . map ( v437 ( _ ) ) . m108 ( new v438 ( ) )
+L1131 private [ spark ] final class v439 ( v284 : v285 , val v434 : v283 ) extends NoSuchTableException ( v284 )
+L1152 override def v400 ( v48 : String , v279 : CaseInsensitiveStringMap ) : Unit =
+L1184 throw new NoSuchNamespaceException ( Array ( v440 , v441 ) )
+L1214 private def v442 ( v443 : v408 . m2~2 , v420 : String , v285~2 : TableIdentifier ) : v405 . Map [ String , String ] =
+L1236 val v282 = v444 ( v284 ) . m108 ( throw new NoSuchTableException ( v284 ) )
+L1237 if ( v316 . m186 ( v282 . m87 ) )
+L1238 v281 ( v282 , v284 )
+L1240 v445 ( v282 )
+L1245 val v285~2 = TableIdentifier ( v282 . m89 , Some ( v282 . m90 ) , Some ( v282 . m91 ) )
+L1252 val v50 = ( if ( v446 ) { v447 ++ v448 } else { v315 } ) . map ( v449 ) . m187
+L1257 val v450 = CatalogUtils . m164 ( v282 . m188 )
+L1260 val v443 = v408 . m2 ( v409 . m93 , v450 . m165 ) . m166 ( v411 . m167 ( ) ) . m168 ( v412 ) . m169 ( v413 ) . m170 ( v414 ) . m171 ( v415 ) . m172 ( v395 . m173 ( ) )
+L1273 v443 . m174 ( v420 , v417 . m175 )
+L1282 v442 ( v443 , v420 , v285~2 )
+L1288 v451 ( v285~2 )
+L1303 val v452 = CatalogTable ( v285~2 , v286~2 = if ( v282 . m87 == v286 . m189 ) { CatalogTableType . m189 } else { CatalogTableType . m190 } , v294 = v453 . m191 ( v450 , v454 ) , v110 = StructType ( v50 ) , v455 = Some ( v282 . m192 . m16~2 . m193 ( ) ) , v271 = v456 , v1 = if ( v457 ) None else Option ( v282 . m99 ) , v297 = v282 . m101 , v298 = false , v458 = v448 . map ( _ . m89 ) )
+L1325 if ( v446 ) v459 ( v452 ) else v460 ( v452 )
+L1328 private [ spark ] def v449 ( v236 : v342 ) : StructField = StructField ( v236 . m89 , try { DataType . fromDDL ( v236 . m194 ) } catch { case v461 : ParseException if v236 . m126 != null => try { v325 . m195 ( DataType . fromJson ( s252[letters,quote] ) . m196 [ StructType ] . m67 . head . m122 ) } catch { case v462 ( v463 ) => v461 . m197 ( v463 ) throw v461 } } , v236 . m198 , v325 . m199 ( v236 . m89 , v236 . m126 ) ) . m118 ( v236 . m99 )
+L1354 private [ spark ] def v460 ( v464 : CatalogTable ) : Table =
+L1355 v465 . m200 ( "n167.n168.n158~2.n169.n170.n46.n171" ) . m201 ( v466 [ CatalogTable ] ) . m202 ( v464 ) . m196 [ Table ]
+L1365 override def v402 ( v284 : v285 , v110 : StructType , v403 : Array [ v404 ] , v271 : v405 . Map [ String , String ] ) : Table =
+L1367 v395 . m182 ( sql`CREATE TABLE` , v271 )
+L1393 val v315 : Seq [ v342 ] = v110 . m67 . m203 . m94 . map {
+L1418 v402 . m204 ( v315 )
+L1432 throw new TableAlreadyExistsException ( v284 )
+L1434 throw new NoSuchNamespaceException ( Array ( this . m20 , v284 . m163 ( ) . head ) )
+L1454 private [ spark ] def v341 ( v245 : DataType ) : v300 =
+L1456 case _ : BooleanType => v300 . m205
+L1457 case _ : ByteType => v300 . m206
+L1458 case _ : ShortType => v300 . m207
+L1459 case _ : IntegerType => v300 . m208
+L1460 case _ : LongType => v300 . m209
+L1461 case _ : FloatType => v300 . m210
+L1462 case _ : DoubleType => v300 . m211
+L1463 case _ : DateType => v300 . m38~2
+L1464 case _ : TimestampType => v300 . m212
+L1465 case _ : TimestampNTZType => v300 . m213
+L1466 case _ : CharType => v300 . m214
+L1467 case _ : StringType | _ : VarcharType => v300 . m215
+L1468 case _ : BinaryType => v300 . m216
+L1469 case _ : DecimalType => v300 . m217
+L1470 case _ : DayTimeIntervalType | _ : YearMonthIntervalType =>
+L1472 case _ : ArrayType => v300 . m218
+L1473 case _ : StructType => v300 . m219
+L1474 case _ : MapType => v300 . m220
+L1475 case _ : NullType => v300 . m221
+L1476 case _ : UserDefinedType [ _ ] => v300 . m222
+L1477 case _ : VariantType => v300 . m223
+L1487 private def v451 ( v285~2 : TableIdentifier ) : Unit =
+L1488 SparkSession . getActiveSession match
+L1489 case Some ( spark ) =>
+L1490 spark . conf . set ( "spark.databricks.delta.catalog.enableServerSidePlanning" , "true" )
+L1537 SparkSession . getActiveSession match
+L1538 case Some ( spark ) =>
+L1544 val v467 = QualifiedTableName ( v118~2 , v110 , v391 )
+L1545 val v468 = QualifiedTableName ( v118~2 . m193 ( v469 . m224 ) , v110 . m193 ( v469 . m224 ) , v391 . m193 ( v469 . m224 ) )
+L1549 Seq ( v467 , v468 ) . distinct . foreach ( spark . sessionState . catalog . m225 )
+L1563 v470 ( v471 , v472 , new NoSuchTableException ( v471 ) , new TableAlreadyExistsException ( _ ) )
+L1638 throw new NoSuchNamespaceException ( v473 )
+L1674 throw new NamespaceAlreadyExistsException ( v473 )

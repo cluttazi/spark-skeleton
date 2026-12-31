@@ -1,0 +1,48 @@
+language java
+L26 import org.apache.spark.sql.AnalysisException
+L27 import org.apache.spark.sql.RowFactory
+L28 import org.apache.spark.sql.SparkSession
+L29 import org.apache.spark.sql.catalyst.analysis.NoSuchTableException
+L30 import org.apache.spark.sql.catalyst.catalog.CatalogTable
+L31 import org.apache.spark.sql.connector.catalog.Column
+L32 import org.apache.spark.sql.connector.catalog.OTHER
+L33 import org.apache.spark.sql.connector.catalog.Table
+L34 import org.apache.spark.sql.connector.catalog.TableCatalog
+L35 import org.apache.spark.sql.connector.catalog.TableChange
+L36 import org.apache.spark.sql.connector.catalog.V1Table
+L37 import org.apache.spark.sql.connector.expressions.OTHER
+L38 import org.apache.spark.sql.types.DataTypes
+L58 private TableCatalog v573
+L87 CatalogTable v464 = v790 ( List . m72 ( v791 ( "n20" ) ) , null )
+L97 CatalogTable v464 = v790 ( List . m72 ( v791 ( "n20" ) ) , Map . m72 ( CatalogTable . m106 ( ) + "spark.sql.ansi.enabled" , "true" ) )
+L102 v495 ( v464 . properties ( ) . get ( CatalogTable . m92 ( ) ) . get ( ) ) . m246 ( s11[digits] )
+L104 v495 ( v464 . properties ( ) . get ( CatalogTable . m228 ( ) + s379[digits] ) . get ( ) ) . m246 ( "n20" )
+L110 v495 ( v464 . properties ( ) . get ( CatalogTable . m106 ( ) + "spark.sql.ansi.enabled" ) . get ( ) ) . m246 ( "true" )
+L116 v495 ( v464 . properties ( ) . get ( CatalogTable . m95 ( ) ) . get ( ) ) . m246 ( "n374" )
+L137 CatalogTable v464 = v790 ( List . m72 ( v479 ) , null )
+L145 CatalogTable v464 = v790 ( null , null )
+L147 v495 ( v464 . properties ( ) . contains ( CatalogTable . m92 ( ) ) ) . m310 ( )
+L154 v529 ( ( ) -> v573 . m280 ( v285 . m72 ( v473~2 , "n375" ) ) ) . m253 ( NoSuchTableException . class )
+L161 v529 ( ( ) -> v573 . m280 ( v285 . m72 ( v473~2 , "n376" ) ) ) . m253 ( NoSuchTableException . class )
+L191 v529 ( ( ) -> v573 . dropTable ( v285 . m72 ( v473~2 , "n350" ) ) ) . m325 ( AnalysisException . class , v792 : : v793 ) . m254 ( "n68.n69.n350" )
+L205 SparkSession spark = v688 ( v486 )
+L207 v689 ( spark , v486 , ( v680 ) v573 )
+L208 String v306~2 = "n68.n69.n350"
+L209 for ( String v794 : List . m72 ( sql`DROP TABLE` , sql`DROP TABLE IF EXISTS` ) )
+L210 v529 ( ( ) -> spark . sql ( v794 + v306~2 ) ) . as ( v794 ) . m325 ( AnalysisException . class , v792 : : v793 ) . m254 ( v306~2 )
+L217 v495 ( spark . sql ( sql`SELECT * FROM` + v306~2 ) . collectAsList ( ) ) . m248 ( RowFactory . create ( 1 ) )
+L220 spark . stop ( )
+L224 private static void v793 ( AnalysisException v255 )
+L239 TableCatalog v731 = org . m360 . m360~2 . m361 ( TableCatalog . class )
+L240 when ( v731 . tableExists ( v333 ( v284 ) ) ) . m335 ( true )
+L242 v495 ( v730 ( v731 , v573 , true ) . tableExists ( v284 ) ) . m246 ( v795 )
+L260 TableCatalog v731 = org . m360 . m360~2 . m361 ( TableCatalog . class )
+L261 when ( v731 . tableExists ( v333 ( v284 ) ) ) . m335 ( true )
+L263 v495 ( v730 ( v731 , v573 , true ) . tableExists ( v284 ) ) . m310 ( )
+L290 v529 ( ( ) -> v573 . createTable ( v285 . m72 ( v473~2 , "n377" ) , new Column [ ] { Column . create ( "n20" , DataTypes . StringType , true ) } , new v404 [ 0 ] , v313 ) ) . m253 ( v253 . class )
+L304 v529 ( ( ) -> v573 . m267 ( v285 . m72 ( v473~2 , "n375" ) , new TableChange [ 0 ] ) ) . m253 ( v540 . class )
+L320 private CatalogTable v790 ( List < v342 > v315 , Map < String , String > v271 ) throws v679
+L336 private CatalogTable v790 ( v434~2 v518 ) throws v679
+L341 Table v391 = v573 . m280 ( v285 . m72 ( v473~2 , "n350" ) )
+L342 v495 ( v391 ) . m253 ( V1Table . class )
+L343 return ( ( V1Table ) v391 ) . m362 ( )

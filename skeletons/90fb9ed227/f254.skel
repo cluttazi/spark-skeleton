@@ -1,0 +1,2 @@
+language java
+L164 v1189 . m512 ( ) . m477 ( v505 -> v505 . m418 ( sql`ALTER TABLE n746 ADD CONSTRAINT n856 CHECK ( n624 IS NULL )` ) . m419 ( ) )

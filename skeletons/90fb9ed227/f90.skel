@@ -1,0 +1,11 @@
+language java
+L29 spark . sql ( v678 ( sql`CREATE n47~2 TEMPLATE` , v110~2 ) )
+L30 spark . sql ( v678 ( s423[letters,space,percent] , v110~2 ) )
+L35 v918 ( ) . m413 ( v919 -> spark . sql ( v678 ( sql`DROP TABLE IF EXISTS TEMPLATE` , v920 ( v919 ) ) ) )
+L39 spark . sql ( v678 ( sql`DROP n47~2 IF EXISTS TEMPLATE` , v110~2 ) )
+L43 return spark . sql ( v678 ( sql`SELECT * FROM TEMPLATE ORDER BY n457 ASC` , v391 ) ) . toJSON ( ) . collectAsList ( )
+L58 spark . sql ( v678 ( sql`CREATE TABLE TEMPLATE ( n457 INT , n458 DOUBLE ) USING DELTA LOCATION s253[letters,percent]` , v391 , v393 ) )
+L71 spark . sql ( v678 ( sql`INSERT INTO TEMPLATE VALUES ( 0 , 0 ) , ( 1 , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT )` , v391 ) )
+L91 spark . sql ( v678 ( sql`MERGE INTO TEMPLATE n459 USING ( SELECT * FROM VALUES ( 1 , FLOAT ) , ( INT , FLOAT ) , ( INT , FLOAT ) AS n460 ( n457 , n458 ) ) n461 ON n461 . n457 = n459 . n457 WHEN MATCHED THEN DELETE WHEN NOT MATCHED THEN INSERT *` , v391 ) )
+L119 spark . sql ( v678 ( sql`DELETE FROM TEMPLATE WHERE n457 < INT` , v391 ) )
+L134 spark . sql ( v678 ( sql`UPDATE TEMPLATE SET n458 = n457 * FLOAT WHERE n457 = INT` , v391 ) )

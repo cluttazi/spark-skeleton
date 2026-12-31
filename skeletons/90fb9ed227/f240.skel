@@ -1,0 +1,3 @@
+language java
+L956 v1002 . m435 ( v1091 . m476 ( ) , v505 -> v505 . m440 ( sql`UPDATE n584 SET n13 = : n13 WHERE n79 = : n79` ) . m415 ( "n13" , v1082 ) . m415 ( "n79" , v1094 ) . m419 ( ) , s468[letters,space] , false )
+L1428 int v1095 = v1002 . m435 ( v1091 . m476 ( ) , v505 -> v505 . m440 ( sql`DELETE FROM n562 WHERE n173 = : n173` ) . m415 ( "n173" , v1096 ) . m419 ( ) , s469[letters,space] , false )

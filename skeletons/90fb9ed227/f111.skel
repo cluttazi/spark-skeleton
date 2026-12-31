@@ -1,0 +1,2 @@
+language java
+L134 return v1002 . m435 ( v959 , v505 -> { v1034 v1035 = v505 . m440 ( sql`DELETE FROM n578 WHERE n579 < : n565` ) ; v1035 . m415 ( "n565" , v1011 . from ( v1036 . m463 ( ) . minus ( v1037 ) ) ) ; return v1035 . m419 ( ) ; } , s443[letters,space] , false )

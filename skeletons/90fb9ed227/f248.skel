@@ -1,0 +1,2 @@
+language java
+L196 v402~2 v23 = new v402~2 ( ) . name ( v286~2 . name ( ) . m193 ( v469 . m224 ) + "n850" ) . catalogName ( v913 . m18~2 ) . m364 ( v913 . m19~2 ) . columns ( v315~2 ) . m365 ( v286~2 ) . m366 ( v286~2 == v286 . m88 ? sql`SELECT * FROM` + v1180 : s513[digits,letters,space,edge,quote,newline] + v1180 ) . m377 ( v82 )
