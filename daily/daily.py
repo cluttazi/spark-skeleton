@@ -10,7 +10,7 @@
 Nothing here may cost money: no GitHub Actions, no workflow file, no paid service. The tests run only on the machine of the daily run.
 Projects are only read, and none of their code is run. Everything about them stays in ~/spark-skeleton-daily, except the skeleton, the name, the commit and the license.
 """
-import ast, collections, concurrent.futures, datetime, importlib.util, json, os, re, shutil, subprocess, sys, time
+import ast, collections, concurrent.futures, datetime, importlib.util, json, os, re, shutil, subprocess, sys, time, warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -100,12 +100,14 @@ def lessons(at, r):
     ends, queries, missed, examples = collections.Counter(), collections.Counter(), collections.Counter(), []
     for name, source in sk.committed(at)[0]:
         end = Path(name).suffix or "none"
+        if end in (".scala", ".java"): source = sk.CODE.sub(lambda m: "" if m.lastgroup == "comment" else m.group(), source)  # a query in a comment is not missing
         if name not in skeleton:
             if re.search(r"\bspark\b", source, re.I): ends[end] += 1
             if len(source) < 300_000 and any(sk.QUERY.match(source, m.start()) for m in list(sk.MAYBE.finditer(source))[:50]): queries[end] += 1
         if end != ".py" or not re.search(r"spark", source, re.I): continue
         kept = {int(n) for n in re.findall(r"^L(\d+) ", skeleton.get(name, ""), re.M)}
-        try: tree = ast.parse(source)
+        try:
+            with warnings.catch_warnings(): warnings.simplefilter("ignore"); tree = ast.parse(source)
         except (SyntaxError, ValueError, RecursionError): continue
         for n in ast.walk(tree):
             if isinstance(n, (ast.Expr, ast.Assign, ast.Return, ast.AugAssign, ast.AnnAssign)) and n.lineno not in kept:
