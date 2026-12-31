@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROGRAM = ROOT / "spark_skeleton.py"
 # If one of these changes, skeletons made before can no longer be compared with new ones: raise FORMAT in the program, then change it here
-EXPECTED_ID = "bc63e1bff1"
+EXPECTED_ID = "845e93dcb4"
 
 FILES = {
     "jobs/load.py": '''from pyspark.sql import SparkSession, functions as F
@@ -298,6 +298,122 @@ def acmetwo(a, b):
 def acmepath(p): return os.path.join(p, "acmef")
 ''', "b.py": '"""no spark here"""\ndef f(q): return q.select("acmea").where("acmeb")\n'})
         self.parts(s["a.py"], '.select("n', ".filter(sql`n", '.join(v', 'how="left")', ".distinct()"); self.assertNotRegex(s["a.py"], "acme|471|path"); self.assertEqual(s["a.py"].count("return"), 2)
+
+    def test_a_name_counts_only_where_it_was_given(self):
+        """In Scala and Java the same name in another function is another thing"""
+        s = self.skeleton({"A.scala": '''import org.apache.spark.sql._
+class Jobs(base: DataFrame) {
+  def one(data: DataFrame, name: String): DataFrame = {
+    val found = data.filter("acmea > 1")
+    println(name)
+    found.show()
+    val n = found.count()
+    acmelog(n)
+    found
+  }
+  def two(data: Map[String, String]): Unit = {
+    val found = data.get("acmeb")
+    acmesend(found)
+    base.show()
+  }
+  def three(path: String)
+      : DataFrame = {
+    val far = one(spark.read.load(path), path)
+    far.collect().foreach { r =>
+      println(r)
+    }
+    far
+  }
+  def four(data: String): Int = data.length
+}
+''', "B.java": '''import org.apache.spark.sql.*;
+class Reports {
+  private Dataset<Row> base;
+  Dataset<Row> load(String path)
+  {
+    Dataset<Row> data = spark.read().load(path);
+    return data;
+  }
+  void send(String data) {
+    acmesend(data);
+    Dataset<Row> all = load(data);
+    all.show();
+    base.show();
+  }
+}
+'''}); lines = lambda n: [int(l.split()[0][1:]) for l in s[n].splitlines()[1:]]
+        self.assertEqual(lines("A.scala"), [1, 2, 3, 4, 6, 7, 9, 14, 16, 18, 19, 22]); self.assertEqual(lines("B.java"), [1, 3, 4, 6, 7, 11, 12, 13])
+
+    def test_a_class_that_was_imported_from_spark(self):
+        """It is Spark's own at any place, also if no DataFrame is near. The same name from somewhere else is not"""
+        body = '''object A {
+  val shape = StructType(Seq(StructField("acmea", LongType)))
+  def two(x: StructType): Int = 1
+  val few = Seq(1).toDF("acmeb")
+  def three(r: Row, n: Int) = {
+    r.getAs[String]("acmec")
+    acmelog(n)
+  }
+}
+'''
+        s = self.skeleton({"A.scala": "import org.apache.spark.sql.Row\nimport org.apache.spark.sql.types._\n" + body, "B.scala": "import org.apache.spark.util.Utils\nimport acme.{Row, StructType, StructField, LongType}\n" + body.replace(".toDF", ".toAcme").replace("getAs", "acmeget")}); lines = lambda n: [int(l.split()[0][1:]) for l in s[n].splitlines()[1:]]
+        self.assertEqual(lines("A.scala"), [1, 2, 4, 5, 6, 7, 8]); self.assertEqual(lines("B.scala"), [1]); self.assertNotIn("acme", "".join(s.values()))
+
+    def test_machine_learning_in_scala(self):
+        """fit and transform belong to Spark. What only sets a value of a class does not"""
+        s = self.skeleton({"A.scala": '''import org.apache.spark.ml.param._
+class A {
+  val acmea = new Param[String](this, "acmea", "text")
+  def acmeset(v: String): this.type = set(acmea, v)
+  def three(x: Acme) {
+    val m = x.fit(few)
+    m.transform(few).show()
+  }
+}
+'''})["A.scala"]
+        self.assertEqual([int(l.split()[0][1:]) for l in s.splitlines()[1:]], [1, 6, 7]); self.assertNotIn("acme", s)
+
+    def test_an_argument_of_the_owner(self):
+        """copy(rows = 1) sets a field of the owner. And sparkContext is Spark's, wherever it comes from"""
+        s = self.skeleton({"A.scala": 'import org.apache.spark.sql.types._\nobject A {\n  val a = acmea.copy(rows = 1, data = spark.table("acmeb"))\n  val b = sparkContext.getLocalProperty("acmec")\n  val c = Seq(StructField("acmed", LongType, nullable = true), Metadata(description = spark))\n}\n'})["A.scala"]
+        self.assertNotRegex(s, r"acme|\b(rows|data|description)\b"); self.assertIn("nullable = true", s); self.assertRegex(s, r"L4 val v\d+ = sparkContext \. getLocalProperty \(")
+
+    def test_a_method_of_another_class(self):
+        """Also if Spark has the same word, and the class stands in another file"""
+        s = self.skeleton({"A.scala": 'import org.apache.spark.sql.functions._\nobject A {\n  val a = Acme.decode(spark, 1).input(2)\n  val b = Window.partitionBy("acmea")\n  a.show()\n}\n'})["A.scala"]
+        self.parts(s, "Window . partitionBy (", ". show ("); self.assertNotRegex(s, "decode|acme")
+
+    def test_classes_of_spark_in_scala(self):
+        s = self.skeleton({"A.scala": 'import org.apache.spark.ml.param.{IntParam, ParamMap}\nimport org.apache.spark.ml.util.{DefaultParamsReadable, DefaultParamsWritable}\nimport org.apache.spark.sql.catalyst.InternalRow\nimport org.apache.spark.unsafe.types.UTF8String\nimport org.apache.spark.sql.sources.DataSourceRegister\n', "B.scala": 'import acme.{InternalRow, IntParam}\nobject A { spark.range(1).map(x => InternalRow(new IntParam(x))).show() }\n'})
+        self.assertNotIn("OTHER", s["A.scala"]); self.assertIn("DefaultParamsReadable", s["A.scala"]); self.assertNotRegex(s["B.scala"], "InternalRow|IntParam")
+
+    def test_names_of_arguments_in_scala(self):
+        s = self.skeleton({"A.scala": 'import io.delta.tables._\nobject A {\n  val t = DeltaTable.forName(spark, "x")\n  t.update(condition = expr("acmea = 1"), set = Map("acmeb" -> lit(1)))\n  t.toDF.sample(fraction = 0.5, acmeseed = 4711)\n  acmerun(t, condition = 1, name = 2)\n}\n'})["A.scala"]
+        self.parts(s, ". update ( condition = expr (", ", set = Map (", "sample ( fraction = FLOAT , v"); self.assertEqual(s.count("condition"), 1); self.assertNotRegex(s, r"acme|\bname\b")
+
+    def test_a_table_that_is_filled_in_later(self):
+        s = self.skeleton({"a.py": 'spark.sql("SELECT acmea FROM {} JOIN {acmet} ON a = b".format(x, acmet=y))\nspark.sql("SELECT acmea FROM %s.acmet WHERE b = %(acmev)s" % x)\nspark.sql("SELECT * FROM delta.`{}`".format(p))\n'})["a.py"]
+        self.parts(s, "FROM TEMPLATE JOIN TEMPLATE ON", "FROM TEMPLATE . n", "= TEMPLATE`", "FROM delta . `TEMPLATE`"); self.assertNotIn("acme", s)
+
+    def test_a_filter_without_a_type(self):
+        s = self.skeleton({"a.py": 'import pyspark\ndef f(data): return data.filter("acmeb > 5").count()\ndef g(data): return data.limit(5).collect()\ndef h(x): return x.filter(acmek=1)\n'})["a.py"]; self.parts(s, ".filter(sql`n", ".limit(INT).collect()"); self.assertEqual(s.count("return"), 2)
+
+    def test_queries_in_settings(self):
+        s = self.skeleton({"job.yml": "tasks:\n  - name: acmejob\n    description: Select the acme rows from the table\n    sql: |\n      SELECT acmea\n      FROM acmet\n\n      WHERE acmeb = 'acmev'\n    next: \"INSERT INTO acmet SELECT * FROM acmes\"\n  - DELETE FROM acmet WHERE acmea > 4711\n",
+            "job.json": '{\n "description": "Create table acmex",\n "q": "SELECT acmea\\nFROM acmet WHERE acmeb = \\"acmev\\""\n}\n', "other.json": '{"a": "select one"}', "errors.json": '{"q": "ALTER TABLE SET acmea is only for tables with acmeb.", "r": "DROP TABLE <acmename> IF acmed"}', "broken.json": '{"q": "SELECT acmea FROM acmet", '})
+        self.assertEqual(set(s), {"job.yml", "job.json", "broken.json"}); self.assertRegex(s["job.yml"], r"^language SQL\nL5 sql`SELECT n\d+ FROM n\d+ WHERE n\d+ = \"n\d+\"`\nL9 sql`INSERT INTO n\d+ SELECT \* FROM n\d+`\nL10 sql`DELETE FROM n\d+ WHERE n\d+ > INT`\n$")
+        self.assertRegex(s["job.json"], r"^language SQL\nL3 sql`SELECT n\d+ FROM n\d+ WHERE [^\n]*`\n$"); self.assertNotRegex("".join(s.values()), "acme|4711")
+
+    def test_a_notebook_of_zeppelin(self):
+        s = self.skeleton({"n.zpln": json.dumps({"paragraphs": [{"text": "%spark.pyspark\ndf = spark.table('acmet')"}, {"text": "%sql\nSELECT acmea FROM acmet"}, {"text": "%md\nacme spark"}, {"text": "%spark\nval d = spark.table(\"acmet\").count()"}, {"text": "val e = spark.range(4711)"}, {"config": {}}]})})["n.zpln"]
+        self.parts(s, "language PY", "language SQL", "language scala", 'spark . table ( "n', "spark . range ( INT )"); self.assertNotRegex(s, "acme|4711")
+
+    def test_a_column_of_something_imported(self):
+        """_.id is a column, also when _ was imported"""
+        s = self.skeleton({"a.py": "from ibis import _\nfrom pyspark.sql import functions as F, types as T\ndf = spark.table('t').filter(_.id > 1).select(_.values, F.col('a').cast(T.StringType))\nx = [(1,)]\ny = spark.createDataFrame([(1,)])\n"})["a.py"]; self.assertNotRegex(s, r"\bid\b|values"); self.parts(s, "types.StringType", "createDataFrame([(1,)])")
+
+    def test_errors_of_spark(self):
+        s = self.skeleton({"a.py": "from pyspark.errors import ParseException, PySparkValueError\n"})["a.py"]; self.parts(s, "import ParseException, PySparkValueError")
 
     def test_a_large_notebook(self):
         """Only the code counts, and not its results"""

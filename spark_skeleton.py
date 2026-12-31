@@ -16,7 +16,7 @@ s1[digits,space]: what kind of text it is. INT, LONG, FLOAT: a number that is no
 import ast, collections, hashlib, json, os, re, shutil, subprocess, sys, tempfile, threading, warnings
 from pathlib import Path
 
-FORMAT = 3
+FORMAT = 4
 WORDS = {  # Spark's own words, from the source of Spark 3.5, 4.0 and 4.3 and of Delta 4
 "functions": """abs acos acosh add_months aes_decrypt aes_encrypt aggregate and any any_value approxCountDistinct approx_count_distinct approx_percentile approx_top_k approx_top_k_accumulate approx_top_k_combine approx_top_k_estimate
 array array_agg array_append array_compact array_contains array_distinct array_except array_insert array_intersect array_join array_max array_min array_position array_prepend array_remove array_repeat array_size
@@ -206,7 +206,13 @@ traceback traces track tracking transfer transform transformation transforms tra
 unfinished unicode unified union unique unknown unload unmanaged unresolved unroll unsafe unschedulable unsupported untyped up upcast update updated updates upload url use user uses using v v1 v2 validate validation
 validity value valued values var varchar variable variant vector vectorized verification verify version versions view virtual visibility wait waiting warehouse warning watchdog watermark weight when where whole widening
 width window with without worker workers wrap wrapper write writer writers written xml xz yarn young zero zip zstandard zstd""".split(),
-"jvm": """fieldNames treeString simpleString AccumulatorV2 Aggregator AnalysisException Append AvailableNow CollectionAccumulator ColumnName Complete ConstantInputDStream Continuous DISK_ONLY DISK_ONLY_2 DStream DataTypes Dataset Decimal DoubleAccumulator
+"errors": """ArithmeticException ArrayIndexOutOfBoundsException CapturedException DateTimeException IllegalArgumentException NumberFormatException ParseException PickleException PySparkAssertionError PySparkAttributeError PySparkException PySparkImportError
+PySparkIndexError PySparkKeyError PySparkNotImplementedError PySparkPicklingError PySparkRuntimeError PySparkTypeError PySparkValueError PythonException QueryContext QueryContextType QueryExecutionException SessionNotSameException SparkConnectException
+SparkConnectGrpcException SparkNoSuchElementException SparkRuntimeException SparkUpgradeException StreamingPythonRunnerInitializationException TempTableAlreadyExistsException UnknownException UnsupportedOperationException""".split(),
+"jvm": """InternalRow UTF8String CaseInsensitiveStringMap SupportsRead SupportsWrite TableCapability ScanBuilder InputPartition PartitionReader PartitionReaderFactory WriteBuilder LogicalWriteInfo PhysicalWriteInfo DataWriterFactory WriterCommitMessage TableProvider
+DataSourceRegister BaseRelation RelationProvider SchemaRelationProvider PrunedScan PrunedFilteredScan InsertableRelation CreatableRelationProvider StreamSinkProvider StreamSourceProvider ExpressionEncoder RowEncoder GenericRowWithSchema GenericRow
+SparkListener SparkPlan LogicalPlan SparkSessionExtensions QueryExecution QueryExecutionListener SerializableConfiguration
+fieldNames treeString simpleString AccumulatorV2 Aggregator AnalysisException Append AvailableNow CollectionAccumulator ColumnName Complete ConstantInputDStream Continuous DISK_ONLY DISK_ONLY_2 DStream DataTypes Dataset Decimal DoubleAccumulator
 Duration Durations Encoder Encoders EventTimeTimeout ForeachWriter HadoopRDD HashPartitioner InputDStream JavaDStream JavaDoubleRDD JavaInputDStream JavaPairDStream JavaPairInputDStream JavaPairRDD JavaRDD
 JavaReceiverInputDStream JavaSparkContext JavaStreamingContext KeyValueGroupedDataset LongAccumulator MEMORY_AND_DISK MEMORY_AND_DISK_2 MEMORY_AND_DISK_SER MEMORY_AND_DISK_SER_2 MEMORY_ONLY MEMORY_ONLY_2
 MEMORY_ONLY_SER MEMORY_ONLY_SER_2 Metadata MetadataBuilder Milliseconds Minutes MutableAggregationBuffer NoTimeout OFF_HEAP ObjectType Once OutputMode PairDStreamFunctions PairRDDFunctions ProcessingTime
@@ -228,7 +234,8 @@ textFileStream toColumn toJavaRDD toRDD toSparkContext transformWith tuple typed
 addColumn addColumns addFeatureSupport build clone cloneAtTimestamp cloneAtVersion columnBuilder configure_spark_with_delta_pip convertToDelta createIfNotExists detail dropFeatureSupport execute executeCompaction
 executeZOrderBy forName forPath generate generatedAlwaysAs generatedAlwaysAsIdentity generatedByDefaultAsIdentity history insertExpr isDeltaTable location optimize restoreToTimestamp restoreToVersion updateExpr
 upgradeTableProtocol vacuum whenMatchedDelete whenMatchedUpdate whenMatchedUpdateAll whenNotMatchedBySourceDelete whenNotMatchedBySourceUpdate whenNotMatchedInsert whenNotMatchedInsertAll""".split(),
-"ml": """AFTSurvivalRegression AFTSurvivalRegressionModel ALS ALSModel Binarizer BinaryClassificationEvaluator BinaryLogisticRegressionSummary BinaryLogisticRegressionTrainingSummary BinaryRandomForestClassificationSummary
+"ml": """BooleanParam IntParam LongParam FloatParam DoubleParam StringArrayParam DoubleArrayParam IntArrayParam ParamMap ParamPair ParamValidators DefaultParamsReadable DefaultParamsWritable MLReadable MLWritable MLReader MLWriter
+AFTSurvivalRegression AFTSurvivalRegressionModel ALS ALSModel Binarizer BinaryClassificationEvaluator BinaryLogisticRegressionSummary BinaryLogisticRegressionTrainingSummary BinaryRandomForestClassificationSummary
 BinaryRandomForestClassificationTrainingSummary BisectingKMeans BisectingKMeansModel BisectingKMeansSummary BucketedRandomProjectionLSH BucketedRandomProjectionLSHModel Bucketizer ChiSqSelector ChiSqSelectorModel
 ChiSquareTest ClassificationModel Classifier ClusteringEvaluator ClusteringSummary Correlation CountVectorizer CountVectorizerModel CrossValidator CrossValidatorModel DCT DecisionTreeClassificationModel
 DecisionTreeClassifier DecisionTreeRegressionModel DecisionTreeRegressor DenseMatrix DenseVector DistributedLDAModel ElementwiseProduct Estimator Evaluator FMClassificationModel FMClassificationSummary
@@ -296,7 +303,7 @@ delta.inCommitTimestampEnablementVersion delta.isolationLevel delta.logRetention
 delta.randomizeFilePrefixes delta.requireCheckpointProtectionBeforeVersion delta.rowTrackingSuspended delta.sampleRetentionDuration delta.setTransactionRetentionDuration delta.universalFormat.enabledFormats
 delta.universalFormat.iceberg.atomicConversion.supported delta.writePartitionColumnsToParquet""".split(),
 }
-FUNCTIONS, API, OPTIONS, CONF = set(WORDS["functions"]), set().union(*(WORDS[k] for k in ("api", "pandas", "jvm", "delta", "ml"))), set(WORDS["options"]) | set("""host port includeTimestamp path checkpointLocation triggerInterval maxFilesPerTrigger maxBytesPerTrigger latestFirst fileNameOnly maxFileAge
+FUNCTIONS, API, OPTIONS, CONF = set(WORDS["functions"]), set().union(*(WORDS[k] for k in ("api", "pandas", "errors", "jvm", "delta", "ml"))), set(WORDS["options"]) | set("""host port includeTimestamp path checkpointLocation triggerInterval maxFilesPerTrigger maxBytesPerTrigger latestFirst fileNameOnly maxFileAge
  cleanSource queryName startingOffsets endingOffsets startingTimestamp startingVersion endingVersion failOnDataLoss minPartitions maxOffsetsPerTrigger subscribe subscribePattern assign includeHeaders rowsPerSecond numPartitions rampUpTime mergeSchema overwriteSchema replaceWhere
  partitionOverwriteMode versionAsOf timestampAsOf readChangeFeed readChangeData ignoreDeletes ignoreChanges skipChangeCommits txnVersion txnAppId optimizeWrite autoCompact maxRecordsPerFile userMetadata dataChange replaceOn replaceUsing targetAlias excludeRegex ignoreFileDeletion schemaTrackingLocation streamingSourceTrackingId user password driver query partitionColumn lowerBound upperBound fetchsize""".split()), set(WORDS["conf"])
 SQL = set(WORDS["sql"]) | set("""INT INTEGER BIGINT LONG SMALLINT SHORT TINYINT BYTE STRING VARCHAR CHAR CHARACTER BOOLEAN BINARY DATE TIMESTAMP TIMESTAMP_NTZ TIMESTAMP_LTZ TIME DOUBLE FLOAT REAL DECIMAL DEC NUMERIC INTERVAL ARRAY MAP
@@ -320,12 +327,17 @@ SPARK_ONLY = set("""withColumn withColumns withColumnRenamed selectExpr groupBy 
  getAs joinWith mapGroups flatMapGroups mapGroupsWithState flatMapGroupsWithState toJavaRDD whenMatched whenNotMatched whenNotMatchedBySource whenMatchedUpdate whenMatchedUpdateAll whenMatchedDelete whenNotMatchedInsert whenNotMatchedInsertAll""".split())
 SEEDS = {"spark", "sqlContext", "SparkSession", "SparkContext", "SparkConf", "DataFrame", "Dataset", "DeltaTable", "sc", "udf", "pandas_udf"}
 TYPED = set("RDD JavaRDD JavaPairRDD JavaSparkContext StreamingContext JavaStreamingContext DStream JavaDStream JavaPairDStream StreamingQuery DataFrameReader DataFrameWriter DataStreamReader DataStreamWriter RelationalGroupedDataset KeyValueGroupedDataset UserDefinedFunction".split())  # Scala and Java: what has such a type belongs to Spark
+CHAIN = set("filter limit distinct count collect show union drop sort first take cache toDF".split())  # and two of these, one after the other
+SCALAR = set("count isEmpty nonEmpty size length toString mkString exists contains toInt toLong toDouble".split())  # what comes out of these is no longer Spark's
+SIMPLE = set("String Int Integer Long Double Float Boolean Unit Short Byte BigDecimal int long double float boolean void short byte char".split())
+ROWS = {"toDF", "toDS", "getAs", "isNullAt", "transformSchema", "fit", "transform"}  # Scala and Java: only Spark has these
 FRAME = {"select", "where", "agg", "orderBy"}  # in a file that imports Spark, what has one of these methods is taken for a DataFrame
-CAREFUL = set(WORDS["jvm"]) | set(WORDS["delta"]) | set(WORDS["ml"]) | set("Accumulator Broadcast Builder Catalog Database Expanding Frame Function Geography Geometry Observation Partitioner Rolling Series Table".split())  # many are ordinary words. As a class in Scala and Java they are shown only if they were imported from Spark
-PACKAGES = set("io delta tables implicits ml mllib feature classification regression clustering recommendation evaluation tuning linalg stat fpm util streaming rdd api storage broadcast expressions dstream graphx".split())
+CAREFUL = set(WORDS["errors"]) | set(WORDS["jvm"]) | set(WORDS["delta"]) | set(WORDS["ml"]) | set("Accumulator Broadcast Builder Catalog Database Expanding Frame Function Geography Geometry Observation Partitioner Rolling Series Table".split())  # many are ordinary words. As a class in Scala and Java they are shown only if they were imported from Spark
+PACKAGES = set("io delta tables implicits ml mllib feature classification regression clustering recommendation evaluation tuning linalg stat fpm util streaming rdd api storage broadcast expressions dstream graphx param catalyst analysis encoders plans logical execution internal datasources connector errors sources unsafe".split())
 DOTTED = set(WORDS["delta properties"]) | set("""io.delta.sql.DeltaSparkSessionExtension org.apache.spark.sql.delta.catalog.DeltaCatalog org.apache.spark.serializer.KryoSerializer org.apache.spark.serializer.JavaSerializer""".split())  # shown only as a whole
 SQL_ARGUMENT = set("sql expr selectExpr filter where having cast try_cast astype schema from_json from_csv from_xml from_avro fromDDL udf pandas_udf arrow_udf applyInPandas applyInArrow mapInPandas mapInArrow createDataFrame register returnType outputStructType stateStructType".split())
 CONDITIONS = set("""merge delete update updateExpr insertExpr whenMatched whenNotMatched whenNotMatchedBySource whenMatchedUpdate whenMatchedDelete whenNotMatchedInsert whenNotMatchedBySourceUpdate whenNotMatchedBySourceDelete replaceWhere""".split())  # Delta: a condition or a value in SQL, or only a name
+NAMED = (SPARK_ONLY | CHAIN | set(FUNCTIONS) | set(WORDS["delta"]) | CONDITIONS | set("sample range parallelize trigger select where orderBy agg".split())) - {"copy"}  # Scala: here the name of an argument is Spark's. copy(rows = 1) sets a field of the owner
 OPERATOR = re.compile(r"[=<>+*]|\s(?:AND|OR|IS|IN|NOT|LIKE|BETWEEN)\s", re.I)
 SHOWN_NUMBERS = set("DecimalType DECIMAL NUMERIC DEC CHAR VARCHAR CharType VarcharType round bround substring substr conv format_number make_interval TIMESTAMP TIME TimeType".split())
 # Where a word of Spark is a word of Spark, and not a name or a value of the owner
@@ -340,7 +352,7 @@ OWN = W("Row assign agg aggregate dict format rename struct named_struct observe
 SETTINGS = W("how mode format errors keep outputMode compression header sep method inclusive joinType closed label interpolation orient saveMode timeMode functionType")  # and the values of these arguments are Spark's
 PROPERTIES = W("""write writeStream read readStream rdd columns schema dtypes na stat catalog conf streams sparkContext sparkSession builder str dt cat plot index values shape loc iloc at iat ndim empty isStreaming storageLevel sql udf udtf tvf dataSource
  lastProgress recentProgress isActive exception runId defaultParallelism defaultMinPartitions applicationId uiWebUrl functions types pandas window""")
-BARE = PROPERTIES | W("count distinct cache collect show isEmpty first head last toDF rdd persist unpersist printSchema isNull isNotNull isNaN asc desc asc_nulls_first asc_nulls_last desc_nulls_first desc_nulls_last toPandas explain awaitTermination sessionState sharedState queryExecution fieldNames sqlContext implicits javaRDD toJavaRDD unboundedPreceding unboundedFollowing currentRow catalogString updateAll insertAll")  # Scala needs no brackets
+BARE = PROPERTIES | W("count distinct cache collect show isEmpty first head last toDF rdd persist unpersist printSchema isNull isNotNull isNaN asc desc asc_nulls_first asc_nulls_last desc_nulls_first desc_nulls_last toPandas explain awaitTermination sessionState sharedState queryExecution fieldNames sqlContext implicits javaRDD toJavaRDD unboundedPreceding unboundedFollowing currentRow catalogString getActiveSession getDefaultSession updateAll insertAll")  # Scala needs no brackets
 # SQL: these are always grammar. All others may be the name of a column too
 HARD = W("""ALL AND ANTI ANY AS ASC BETWEEN BY CASE CAST CREATE CROSS CURRENT CURRENT_CATALOG CURRENT_DATABASE CURRENT_DATE CURRENT_PATH CURRENT_SCHEMA CURRENT_TIME CURRENT_TIMESTAMP CURRENT_USER DELETE DESC DISTINCT DIV DROP ELSE END ESCAPE EXCEPT EXISTS FALSE FOLLOWING FOR FROM
  FULL GROUP GROUPING HAVING IF ILIKE IN INNER INSERT INTERSECT INTERVAL INTO IS JOIN LATERAL LEFT LIKE LOCALTIME MATCHED MERGE MINUS NATURAL NOT NULL NULLS OF ON OR ORDER OUTER OVER OVERWRITE PARTITION PIVOT PRECEDING QUALIFY RECURSIVE REGEXP REPLACE RIGHT RLIKE SELECT SEMI
@@ -369,9 +381,10 @@ RUN = r"(?:yyyy|yy|MMMM|MMM|MM|dd|HH|hh|mm|ss|S{1,9}|XXX|XX|EEEE|EEE|DDD|'T'|'Z'
 DELTA_CONF = CONF | set(WORDS["delta conf"])  # only after spark.databricks.delta
 PATTERN = re.compile(rf"{RUN}(?:[-/:., ]?{RUN})+(?:[-/:., ]?(?:a|z|Z|X|E))?")
 PARTS = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+\d*|\d+")
-TOKEN = re.compile(r"""(?P<hint>/\*\+.*?\*/)|(?P<comment>--[^\n]*|/\*.*?\*/)|(?P<template>\{\{.*?\}\}|\{%.*?%\}|\{\#.*?\#\}|\$\{.*?\})|(?P<text>[rR]?'(?:[^'\\]|\\.|'')*'|[rR]?"(?:[^"\\]|\\.)*")|(?P<tick>`(?:[^`]|``)*`)
+TOKEN = re.compile(r"""(?P<hint>/\*\+.*?\*/)|(?P<comment>--[^\n]*|/\*.*?\*/)|(?P<template>\{\{.*?\}\}|\{%.*?%\}|\{\#.*?\#\}|\$\{.*?\}|\{\w*\}|%s\b|%\(\w+\)s\b)|(?P<text>[rR]?'(?:[^'\\]|\\.|'')*'|[rR]?"(?:[^"\\]|\\.)*")|(?P<tick>`(?:[^`]|``)*`)
  |(?P<number>\d+(?:\.\d*)?(?:[eE][+-]?\d+)?(?:BD|[LSYDF])?(?!\w)|\.\d+)|(?P<word>[^\W\d]\w*)|(?P<sign><=>|<>|!=|==|<=|>=|\|\||::|->|=>|[^\s\w])|(?P<rest>\w+)""", re.S | re.X)
 CODE = re.compile(r'''(?P<comment>//[^\n]*|/\*.*?\*/)|(?P<text>[a-z]?"""(?:.*?)"""|[a-z]*"(?:[^"\\\n]|\\.)*")|(?P<char>'(?:[^'\\\n]|\\.)')|(?P<number>\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?[LlDdFf]?)|(?P<word>[^\W\d]\w*)|(?P<line>\n)|(?P<sign>=>|<-|===|=!=|<=>|->|==|!=|<=|>=|\+\+|&&|\|\||[^\s\w])|(?P<rest>\w+)''', re.S)
+TEMPLATE = re.compile(r"\$\{[^{}]*\}|\{\w*\}|%s|%\(\w+\)s")
 
 
 class Names:
@@ -473,7 +486,7 @@ def sql(s, hint=False):
         if kind == "hint": out.append("/*+ " + sql(t[3:-2], True) + " */"); kind = "key"
         elif kind == "template": out.append("TEMPLATE")
         elif kind == "text": body = t[2:-1] if t[0] in "rR" else t[1:-1]; out.append(text(body, shown=KINDS.get(PLACES.get(depth[-1] if depth else ""), ())) if not begins(body) else names("s", body, show=False) + "[letters,space]")
-        elif kind == "tick": out.append("`" + names("n", t[1:-1]) + "`"); kind = "name"
+        elif kind == "tick": out.append("`TEMPLATE`" if TEMPLATE.fullmatch(t[1:-1]) else "`" + names("n", t[1:-1]) + "`"); kind = "name"
         elif kind == "number": out.append(number(t, bool(depth and depth[-1].upper() in SHOWN_NUMBERS)))
         elif kind == "word":
             call = after == "(" and before != "." and t.lower() in FUNCTIONS and not (before in ("INTO", "TABLE", "UPDATE", "EXISTS") or before == "VIEW" and at(i - 2) != "LATERAL")
@@ -599,7 +612,8 @@ class Python:
     def frame(self, n):
         """Whether something without a type is used as a DataFrame"""
         if not (self.frames and isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)) or isinstance(n.func.value, ast.Constant) or isinstance(n.func.value, ast.Name) and n.func.value.id in self.modules: return False
-        return n.func.attr in FRAME and bool(n.args) or isinstance(n.func.value, ast.Attribute) and n.func.value.attr == "write" and n.func.attr in API or n.func.attr == "join" and (any(k.arg in ("on", "how") for k in n.keywords) or len(n.args) == 3 and isinstance(n.args[2], ast.Constant) and isinstance(n.args[2].value, str) and n.args[2].value in KINDS["join"])
+        return n.func.attr in FRAME and bool(n.args) or isinstance(n.func.value, ast.Attribute) and n.func.value.attr == "write" and n.func.attr in API or n.func.attr == "filter" and len(n.args) == 1 and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str) and bool(OPERATOR.search(n.args[0].value)) \
+            or n.func.attr in CHAIN and isinstance(n.func.value, ast.Call) and isinstance(n.func.value.func, ast.Attribute) and n.func.value.func.attr in CHAIN and not n.func.value.keywords and isinstance(n.func.value.func.value, ast.Name) and n.func.value.func.value.id not in self.modules or n.func.attr == "join" and (any(k.arg in ("on", "how") for k in n.keywords) or len(n.args) == 3 and isinstance(n.args[2], ast.Constant) and isinstance(n.args[2].value, str) and n.args[2].value in KINDS["join"])
 
     def touches(self, n):
         return n is not None and any(isinstance(x, ast.Name) and x.id in self.spark or isinstance(x, ast.Attribute) and x.attr in SPARK_ONLY or self.frame(x) for x in ast.walk(n))
@@ -612,7 +626,7 @@ class Python:
         elif isinstance(n, (ast.For, ast.AsyncFor, ast.comprehension)) and self.touches(n.iter): self.mark(n.target)
         elif isinstance(n, (ast.With, ast.AsyncWith)): [self.mark(i.optional_vars) for i in n.items if i.optional_vars is not None and self.touches(i.context_expr)]
         elif isinstance(n, ast.Attribute) and n.attr in SPARK_ONLY and isinstance(n.value, ast.Name): self.spark.add(n.value.id)
-        elif isinstance(n, ast.Call) and self.frame(n): self.spark |= {x.id for x in (n.func.value.value if isinstance(n.func.value, ast.Attribute) and n.func.value.attr == "write" else n.func.value, *(n.args[:1] if n.func.attr == "join" else [])) if isinstance(x, ast.Name)}
+        elif isinstance(n, ast.Call) and self.frame(n): self.spark |= {x.id for x in (n.func.value.value if isinstance(n.func.value, ast.Attribute) and n.func.value.attr == "write" else n.func.value.func.value if n.func.attr in CHAIN and isinstance(n.func.value, ast.Call) else n.func.value, *(n.args[:1] if n.func.attr == "join" else [])) if isinstance(x, ast.Name)}
         elif isinstance(n, ast.arg) and self.touches(n.annotation): self.spark.add(n.arg)
         elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and any(isinstance(x, ast.Return) and self.touches(x.value) for x in ast.walk(n)): self.spark.add(n.name)
 
@@ -669,7 +683,8 @@ class Python:
         root = n.value
         while isinstance(root, ast.Attribute): root = root.value
         if isinstance(n.value, ast.Name) and n.attr in self.own and (n.value.id in ("self", "cls") or n.value.id in self.own): return f"{self.show(n.value)}.{names('u', n.attr)}"
-        known = n.attr in API or n.attr in FUNCTIONS; return f"{self.show(n.value)}.{n.attr if known and (called or n.attr in PROPERTIES or isinstance(root, ast.Name) and root.id in self.known) else names('m', n.attr)}"
+        known = n.attr in API or n.attr in FUNCTIONS; given = self.known.get(root.id, "") if isinstance(root, ast.Name) else ""; strange = bool(re.match(r"m\d", given))  # strange: it was imported, and not from Spark
+        return f"{self.show(n.value)}.{n.attr if known and (called or not strange and (given or n.attr in PROPERTIES)) else names('m', n.attr)}"
 
     def show(self, n, method=""):
         """An expression in our own words: Python's own printing differs between its versions"""
@@ -697,7 +712,7 @@ class Python:
         if isinstance(n, ast.BoolOp): return "(" + (" and " if isinstance(n.op, ast.And) else " or ").join(S(v) for v in n.values) + ")"
         if isinstance(n, ast.UnaryOp): return {"Not": "not ", "USub": "-", "UAdd": "+", "Invert": "~ "}[type(n.op).__name__] + S(n.operand, method)
         if isinstance(n, ast.Compare): return "(" + S(n.left) + "".join(f" {SIGNS.get(type(o).__name__, 'other')} {S(c)}" for o, c in zip(n.ops, n.comparators)) + ")"
-        if isinstance(n, (ast.List, ast.Tuple, ast.Set)): a, z = {"List": "[]", "Tuple": "()", "Set": "{}"}[type(n).__name__]; return a + ", ".join(S(x, method) for x in n.elts) + z
+        if isinstance(n, (ast.List, ast.Tuple, ast.Set)): a, z = {"List": "[]", "Tuple": "()", "Set": "{}"}[type(n).__name__]; return a + ", ".join(S(x, method) for x in n.elts) + ("," if a == "(" and len(n.elts) == 1 else "") + z
         if isinstance(n, ast.Dict): key, value = ("option", "option") if method in MAPS else ("", method if method in ("agg", "aggregate") or method in CONDITIONS else ""); return "{" + ", ".join(("**" if k is None else S(k, key) + ": ") + S(v, value) for k, v in zip(n.keys, n.values)) + "}"
         if isinstance(n, ast.Subscript): return f"{S(n.value)}[{S(n.slice)}]"
         if isinstance(n, ast.Slice): return "slice(" + ", ".join(S(x) for x in (n.lower, n.upper, n.step)) + ")"
@@ -720,58 +735,123 @@ def jvm(source, java=False):
         if m.lastgroup != "comment": found.append((line, m.lastgroup, m.group()))
         line += m.group().count("\n")
     statements, now, depth, nexts, following = [], [], 0, [], ""
+    path, places, classes, blocks, fresh = (0,), [], set(), 1, False  # the blocks around each statement. The last one is its own: what stands between its brackets counts there, and in the block that it opens
+
+    def end():
+        nonlocal now, blocks, fresh
+        if now: statements.append(now); places.append((*path, blocks)); blocks += 1; now = []; fresh = True
     for _, kind, t in reversed(found): nexts.append(following); following = t if kind != "line" else following
     for (l, kind, t), following in zip(found, reversed(nexts)):
         if kind == "line":
-            if depth <= 0 and now and following not in ("+", "++") and not following.startswith(".") and now[-1][2] not in ("=", ".", ",", "+", "&&", "||", "==", "!=", "<=", ">=", "->", "++"): statements.append(now); now = []
+            if depth <= 0 and now and following not in ("+", "++", ":", "extends", "with", "implements", "throws") and not following.startswith(".") and now[-1][2] not in ("=", ".", ",", "+", "&&", "||", "==", "!=", "<=", ">=", "->", "++"): end()
             continue
         if t in "([": depth += 1
         if t in ")]": depth -= 1
         if t in "{}" and now and now[0][2] == "import": now.append((l, kind, t)); continue
         if t in "{};" and depth <= 0:
             if t == "{" and len(now) > 1 and now[-1][1] == "word" and now[-2][2] == ".": now.append((l, "sign", t))  # x.map {
-            if now: statements.append(now); now = []
-            continue
+            end()
+            if t == "{":
+                if fresh: path = places[-1]
+                else: path = (*path, blocks); blocks += 1
+                if fresh and any(w in ("class", "object", "trait", "interface", "enum") for _, _, w in statements[-1]): classes.add(path[-1])
+            if t == "}" and len(path) > 1: path = path[:-1]
+            fresh = False; continue
         now.append((l, kind, t))
-    if now: statements.append(now)
-    spark, out = (set(SEEDS) | TYPED) - {"udf"}, []; head = lambda s: [t for _, _, t in s[1:] if t != "static"]; ours = lambda s: head(s)[:5:2] == ["org", "apache", "spark"] or head(s)[:3:2] == ["io", "delta"] and head(s)[4:5] in (["tables"], ["sql"], ["implicits"])
+    end()
+    always, out = (set(SEEDS) | TYPED | {"sparkContext"}) - {"udf"}, []; declared, spark = collections.defaultdict(set), collections.defaultdict(set); head = lambda s: [t for _, _, t in s[1:] if t != "static"]; ours = lambda s: head(s)[:5:2] == ["org", "apache", "spark"] or head(s)[:3:2] == ["io", "delta"] and head(s)[4:5] in (["tables"], ["sql"], ["implicits"])
     imports = [s for s in statements if s[0][2] == "import"]; given = {t for s in imports if ours(s) for t in head(s)}; frames = bool(given); stars = {bool({"ml", "mllib"} & set(head(s))) for s in imports if ours(s) and head(s)[-1:] + head(s)[-2:-1] and {"_", "*"} & set(head(s))}
     own = {t for s in imports if not ours(s) for t in head(s) if t[0].isupper()} - given  # what the owner has written, or has from somewhere else
+
+    def ours_here(t):
+        """Whether this class was imported from Spark"""
+        return t not in own and "Param" not in t and t != "Identifiable" and (t in given and (t in API or t == "Row") or False in stars and (t == "Row" or t in API and t not in CAREFUL and t not in LANGUAGE) or True in stars and t in WORDS["ml"] and t not in LANGUAGE)
+
+    def method(s):
+        """Where the brackets of a function in Java begin, if this statement is one"""
+        call = next((i for i, x in enumerate(s) if x[2] == "("), 0) if java else 0
+        return call if call > 1 and s[call - 1][1] == "word" and (s[call - 2][1] == "word" and s[call - 2][2] not in ("new", "return", "throw", "else", "case") or s[call - 2][2] in (">", "]")) and not any(t in ("=", ".", "return", "new") for _, _, t in s[:call]) else 0
+
     for s in statements:
         if s[0][2] in ("import", "package"): continue
         own |= {s[i + 1][2] for i in range(len(s) - 1) if s[i][2] in ("def", "class", "object", "trait", "interface", "enum", "type") and s[i + 1][1] == "word" and (not i or s[i - 1][2] != ".")}
-        call = next((i for i, x in enumerate(s) if x[2] == "("), 0) if java else 0
-        if call > 1 and s[call - 1][1] == "word" and (s[call - 2][1] == "word" and s[call - 2][2] not in ("new", "return", "throw", "else", "case") or s[call - 2][2] in (">", "]")) and not any(t in ("=", ".", "return", "new") for _, _, t in s[:call]): own.add(s[call - 1][2])
+        if method(s): own.add(s[method(s) - 1][2])
 
-    def touches(s): return any(k == "word" and (t in spark or i and s[i - 1][2] == "." and (t in SPARK_ONLY or frames and i + 1 < len(s) and s[i + 1][2] == ("." if t == "write" else "(") and (t in FRAME or t == "write"))) for i, (_, k, t) in enumerate(s))
+    def after(s, i):
+        """Where the brackets that begin at i end"""
+        deep = 0
+        while i < len(s):
+            deep += (s[i][2] in ("(", "[")) - (s[i][2] in (")", "]")); i += 1
+            if not deep and (i == len(s) or s[i][2] not in ("(", "[")): break
+        return i
 
-    def typed(s):
-        """The variables that get a type of Spark, or are used like a DataFrame"""
+    def given_here(s):
+        """[(variable, whether it belongs to the statement itself, its type)]"""
+        start = next((i for i, (_, _, t) in enumerate(s) if t in ("def", "class", "object", "trait", "interface", "enum")), len(s)); equal = next((i for i, x in enumerate(s) if x[2] == "="), len(s)); start = start if start < equal else method(s) or (0 if s[0][2] in ("for", "try", "catch", "while", "if") else len(s)); deep = 0
         for i, (_, k, t) in enumerate(s):
-            if k != "word": continue
-            if i > 1 and s[i - 1][2] == "." and s[i - 2][1] == "word" and s[i - 2][2][0].islower() and s[i - 2][2] not in LANGUAGE and (i < 3 or s[i - 3][2] != ".") and (t in SPARK_ONLY - {"alias", "cast", "over", "rdd"} or frames and (t in FRAME or t == "write")) and s[i + 1:] and s[i + 1][2] == ("." if t == "write" else "("): yield s[i - 2][2]
-            if t not in SEEDS and t not in TYPED or not t[0].isupper(): continue
-            if i > 1 and s[i - 1][2] == ":" and s[i - 2][1] == "word": yield s[i - 2][2]
-            if not java: continue
-            j, deep = i + 1, 0
-            while j < len(s) and (deep or s[j][2] == "<"): deep += (s[j][2] == "<") - (s[j][2] == ">"); j += 1
-            if j < len(s) and s[j][1] == "word" and (j + 1 == len(s) or s[j + 1][2] in ("=", ",", ")", ":")): yield s[j][2]
-    for s in statements:
-        if s[0][2] not in ("import", "package"): spark |= set(typed(s)) - LANGUAGE
+            deep += (t == "(") - (t == ")"); before, following = s[i - 1][2] if i else "", s[i + 1][2] if i + 1 < len(s) else ""; inside = deep > 0 and i > start
+            if k != "word" or before == ".": continue
+            if before in ("val", "var"): yield t, inside, s[i + 2][2] if following == ":" and i + 2 < len(s) else ""
+            elif before == "def": yield t, False, ""
+            elif following == ":" and i + 2 < len(s) and s[i + 2][1] == "word" and s[0][2] != "case": yield t, inside, s[i + 2][2]
+            elif following == "<-": yield t, inside, ""
+            elif java and i and t not in LANGUAGE and following in ("=", ",", ")", ":", "") and (s[i - 1][1] == "word" and before not in ("new", "return", "throw", "case", "instanceof", "package", "extends", "implements") or before in (">", "]")):
+                j, wide = i - 1, 0
+                while j > 0 and (wide or s[j][2] in (">", "]")): wide += (s[j][2] in (">", "]")) - (s[j][2] in ("<", "[")); j -= 1
+                if s[j][1] == "word": yield t, inside, s[j][2]
+            elif java and i and i + 1 == method(s): yield t, False, ""
+
+    def scope(t, place):
+        """The block that gives this variable its meaning here, or -1"""
+        return next((b for b in reversed(place) if b in declared[t]), -1) if t in declared else -1
+    code = [(s, p) for s, p in zip(statements, places) if s[0][2] not in ("import", "package")]
+    for s, p in code:
+        for t, inside, kind in given_here(s):
+            b = p[-1 if inside else -2]; declared[t].add(b)
+            if kind in TYPED or kind in SEEDS and kind[0].isupper() or kind in ("Row", "Column", "StructType") and ours_here(kind): spark[t].add(b)
+
+    def touch(s, p, start=0):
+        """Whether something in this statement belongs to Spark"""
+        for i in range(start, len(s)):
+            t = s[i][2]
+            if s[i][1] != "word": continue
+            if t in always or t[0].isupper() and ours_here(t) and (not i or s[i - 1][2] != "."): return True
+            following = s[i + 1][2] if i + 1 < len(s) else ""
+            if i and s[i - 1][2] == ".":
+                if t in SPARK_ONLY or frames and (t in FRAME and following == "(" or t in ROWS and following in ("(", "[") or t == "write" and following == "."): return True
+                if spark.get(t) and not classes.isdisjoint(spark[t]) and (following != "(" or t in defined): return True
+            elif spark.get(t) and scope(t, p) in spark[t] and not (following == "=" and i and s[i - 1][2] in ("(", ",")): return True
+        return False
+    touches = lambda s: touch(s, where[id(s)]); where = {id(s): p for s, p in zip(statements, places)}
+    defined = {s[i + 1][2] for s, _ in code for i in range(len(s) - 1) if s[i][2] == "def"} | {s[method(s) - 1][2] for s, _ in code if method(s)}
+    for s, p in code:  # what is used like a DataFrame
+        for i, (_, k, t) in enumerate(s):
+            if k == "word" and i > 1 and s[i - 1][2] == "." and s[i - 2][1] == "word" and s[i - 2][2][0].islower() and s[i - 2][2] not in LANGUAGE and (i < 3 or s[i - 3][2] != ".") and (t in SPARK_ONLY - {"alias", "cast", "over", "rdd"} or frames and (t in FRAME or t == "write")) and s[i + 1:] and s[i + 1][2] == ("." if t == "write" else "("): spark[s[i - 2][2]].add(scope(s[i - 2][2], p))
+    for _ in range(6):
+        size = sum(map(len, spark.values()))
+        for s, p in code:
+            for i in range(len(s) - 1):
+                b, t = s[i][2], s[i + 1][2]
+                if s[i + 1][1] != "word": continue
+                if b in ("val", "var"):
+                    kind = s[i + 3][2] if i + 3 < len(s) and s[i + 2][2] == ":" else ""; last = s[-3][2] if s[-1][2] == ")" and s[-2][2] == "(" and len(s) > 2 else s[-1][2]
+                    if kind not in SIMPLE and (kind in SEEDS or last not in SCALAR) and touch(s, p, i + 2): spark[t].add(p[-2])
+                elif b == "def":
+                    j = after(s, i + 2) if s[i + 2:] and s[i + 2][2] in ("(", "[") else i + 2; tail = s[j:]
+                    if (tail[0][2] == ":" and len(tail) > 1 and tail[1][2] not in SIMPLE or tail[0][2] == "=") and touch(s, p, j if tail[0][2] == ":" or len(tail) > 1 else i + 2) if tail else False: spark[t].add(p[-2])
+            if java and method(s) and any(k == "word" and (t in SEEDS or t in TYPED) for _, k, t in s[:method(s) - 1]): spark[s[method(s) - 1][2]].add(p[-2])
+            equal = next((i for i, x in enumerate(s[:12]) if x[2] == "="), 0)
+            if equal and s[equal - 1][1] == "word" and equal < 3 and s[0][2] not in ("val", "var", "def") and not (equal == 2 and s[0][2] in SIMPLE) and touch(s, p, equal): spark[s[equal - 1][2]].add(scope(s[equal - 1][2], p))
+        if sum(map(len, spark.values())) == size: break
 
     def shown(s, i, words):
         """Whether the word at i is Spark's own here"""
-        t, before, after = s[i][2], s[i - 1][2] if i else "", s[i + 1][2] if i + 1 < len(s) else ""; root = s[i - 2][2] if i > 1 and before == "." else ""
-        if t == "_" or t in LANGUAGE or t in SEEDS: return True
+        t, before, following = s[i][2], s[i - 1][2] if i else "", s[i + 1][2] if i + 1 < len(s) else ""; root = s[i - 2][2] if i > 1 and before == "." else ""
+        if t == "_" or t in LANGUAGE or t in SEEDS or t == "sparkContext": return True
         if t not in API and t not in FUNCTIONS or t in own and before != ".": return False
         if t[0].isupper(): return t not in CAREFUL or (words[-2] == root if root else t in given or (t in WORDS["ml"]) in stars)
-        if before == ".": return (after in ("(", "[", "{") or t in BARE) and not (root == "this" and t not in SPARK_ONLY or t in own and (root in own or root[:1].isupper() and root not in API))
-        return after in ("(", "[") and (t in FUNCTIONS or t in SPARK_ONLY or t == "table")
-    for _ in range(6):
-        size = len(spark)
-        for s in statements:
-            if touches(s) and s[0][2] not in ("import", "package"): spark |= {s[i + 1][2] for i in range(len(s) - 1) if s[i][2] in ("val", "var", "def") and s[i + 1][1] == "word"} | ({s[1][2]} if len(s) > 2 and s[2][2] == "=" and s[1][1] == "word" else set())
-        if len(spark) == size: break
+        if before == ".": return (following in ("(", "[", "{") or t in BARE) and not (root == "this" and t not in SPARK_ONLY or root[:1].isupper() and (root in own or root not in API and root not in given and root not in LANGUAGE and root not in SEEDS and root not in TYPED))
+        return following in ("(", "[") and (t in FUNCTIONS or t in SPARK_ONLY or t == "table")
     bare = lambda t: re.sub(r'^[a-z]*"+|"+$', "", t); asked = set()
 
     def target(s):
@@ -793,18 +873,18 @@ def jvm(source, java=False):
             continue
         inside = holds(s) or target(s) in asked and any(k == "text" for _, k, _ in s)
         if not inside and not touches(s): continue
-        words, call = [], []
+        words, call, known = [], [], []  # known: whether the function around is Spark's own
         for i, (_, kind, t) in enumerate(s):
             before = s[i - 1][2] if i else ""
-            if t == "(": call.append(before)
-            elif t == ")" and call: call.pop()
-            method = call[-1] if call else ""
-            if kind == "word": words.append(t if shown(s, i, words) else names("m" if before == "." else "v", t))
+            if t == "(": call.append(before); known.append(bool(words) and words[-1] == before and (before in NAMED or before.endswith(("Type", "StructField")) and before in API))
+            elif t == ")" and call: call.pop(); known.pop()
+            name = call[-1] if call else ""
+            if kind == "word": words.append(t if shown(s, i, words) or known and known[-1] and before in ("(", ",") and i + 1 < len(s) and s[i + 1][2] == "=" and (t in API or t in OPTIONS or t in FUNCTIONS) and name not in OWN else names("m" if before == "." else "v", t))
             elif kind == "text":
                 place = next((c for c in reversed(call) if c not in ("Map", "Seq", "List", "Array", "of", "asList")), ""); place = "option" if place in MAPS else "" if place == "agg" and before not in (">", "->") else place; body = bare(t); place = "replaceWhere" if place == "option" and i > 1 and before == "," and s[i - 2][2] == '"replaceWhere"' else place
-                words.append(text(re.sub(r"\$\{[^}]*\}|\$\w+", "${x}", body) if t[0] in "sf" else body, method in SQL_ARGUMENT or place in CONDITIONS and bool(OPERATOR.search(body)) or inside and bool(PIECE.search(body)), KINDS.get(PLACES.get(place), ())))
+                words.append(text(re.sub(r"\$\{[^}]*\}|\$\w+", "${x}", body) if t[0] in "sf" else body, name in SQL_ARGUMENT or place in CONDITIONS and bool(OPERATOR.search(body)) or inside and bool(PIECE.search(body)), KINDS.get(PLACES.get(place), ())))
             elif kind == "char": words.append(names("s", t, show=False) + "[letters]")
-            elif kind == "number": words.append(number(t.rstrip("lLdDfF") if "." in t else t.upper().rstrip("DF"), method in SHOWN_NUMBERS))
+            elif kind == "number": words.append(number(t.rstrip("lLdDfF") if "." in t else t.upper().rstrip("DF"), name in SHOWN_NUMBERS))
             elif kind == "rest": words.append("other")
             else: words.append(t if t.isascii() else "?")
         out.append(f"L{s[0][0]} " + " ".join(words))
@@ -821,7 +901,37 @@ def sql_file(source):
     return out, len(out)
 
 
-CODE_FILES, SQL_FILES, TEXT_FILES = (".py", ".scala", ".java", ".ipynb"), (".sql", ".hql"), (".txt", ".ddl", ".dml", ".q", ".query", ".tmpl", ".tpl", ".template", ".j2", ".jinja", ".jinja2")
+CODE_FILES, SQL_FILES, TEXT_FILES = (".py", ".scala", ".java", ".ipynb", ".zpln"), (".sql", ".hql"), (".txt", ".ddl", ".dml", ".q", ".query", ".tmpl", ".tpl", ".template", ".j2", ".jinja", ".jinja2")
+SENTENCE = re.compile(r"[.!?:]\s*$|<\w+>")  # a message, and not a query
+SETTINGS_FILES = (".yml", ".yaml", ".json"); PROSE = re.compile(r"(?i)(description|desc|comment|name|title|summary|message|help|doc|documentation|text|note)s?")
+
+
+def settings_file(source, yaml):
+    """The queries in the texts of a file with settings: [(line, query)]"""
+    out, at = [], 0
+    if not yaml:
+        for m in re.finditer(r'(?:"([\w .-]*)"\s*:\s*)?("(?:[^"\\\n]|\\.)*")(?!\s*:)', source):
+            if not MAYBE.search(m[2]) or m[1] and PROSE.fullmatch(m[1]): continue
+            try: body = json.loads(m[2], strict=False)
+            except ValueError: continue
+            if begins(body) and not SENTENCE.search(body): out.append((source.count("\n", 0, m.start(2)) + 1, body))
+        return out
+    lines = source.split("\n")
+    while at < len(lines):
+        m = re.match(r"( *)((?:- +)*)(?:[\"']?([\w .-]+)[\"']?:(?: +|$))?(.*)$", lines[at].rstrip()); at += 1
+        if not m: continue
+        body, first = m[4], at
+        if re.fullmatch(r"[|>][+-]?\d?[+-]?(?:\s+#.*)?", body):
+            block, first = [], at + 1
+            while at < len(lines) and (not lines[at].strip() or len(lines[at]) - len(lines[at].lstrip(" ")) > len(m[1])): block.append(lines[at]); at += 1
+            while block and not block[0].strip(): block.pop(0); first += 1
+            body = "\n".join(block)
+        elif len(body) > 1 and body[0] == body[-1] == '"':
+            try: body = json.loads(body, strict=False)
+            except ValueError: continue
+        elif len(body) > 1 and body[0] == body[-1] == "'": body = body[1:-1].replace("''", "'")
+        if not (m[3] and PROSE.fullmatch(m[3])) and MAYBE.search(body) and begins(body) and not SENTENCE.search(body): out.append((first, body))
+    return out
 
 
 def pieces(path, source):
@@ -834,6 +944,12 @@ def pieces(path, source):
             body = c["source"] if isinstance(c["source"], str) else "".join(c["source"]); m = re.match(r"\s*%%?(sql|scala|python|pyspark|spark)\b[^\n]*\n?", body); kind = {"sql": "sql", "scala": "jvm"}.get(m[1] if m else "", "python"); body = body[m.end():] if m else body
             if re.match(r"\s*(%%|%(sh|md|fs|r|run|bash|html|js)\b)", body): continue
             out[kind].append(re.sub(r"(?m)^(\s*)[%!].*$", r"\1pass", body) if kind == "python" else body)
+        return [(k, ("\n;\n" if k == "sql" else "\n").join(v)) for k, v in sorted(out.items())]
+    if end == ".zpln":
+        out = collections.defaultdict(list)
+        for c in json.loads(source).get("paragraphs", []):
+            body = c.get("text") or ""; m = re.match(r"\s*%([\w.]+)[^\n]*\n?", body); kind = {"sql": "sql", "pyspark": "python", "python": "python", "ipyspark": "python", "spark": "jvm", "scala": "jvm"}.get(m[1].split(".")[-1]) if m else "jvm"
+            if kind: out[kind].append(body[m.end():] if m else body)
         return [(k, ("\n;\n" if k == "sql" else "\n").join(v)) for k, v in sorted(out.items())]
     if end == ".py":
         magic = "\n".join(l[len("# MAGIC"):] if l.startswith("# MAGIC") else ";" for l in source.splitlines()) if "# MAGIC %sql" in source else ""
@@ -958,16 +1074,18 @@ def make(repo, out, private, given):
     for name, source in files:
         p = Path(name)
         if p.suffix in (".r", ".R", ".kt", ".cs") and "spark" in source.lower(): unread["another language"] += 1
-        if p.suffix not in CODE_FILES + SQL_FILES and not (p.suffix in TEXT_FILES and begins(source)): continue
+        settings = settings_file(source, p.suffix != ".json") if p.suffix in SETTINGS_FILES and MAYBE.search(source) else []
+        if p.suffix not in CODE_FILES + SQL_FILES and not (p.suffix in TEXT_FILES and begins(source)) and not settings: continue
         spark = p.suffix not in CODE_FILES or bool(re.search(r"spark|databricks|dbutils", source, re.I))
         if not spark and not MAYBE.search(source): count["files without Spark"] += 1; continue
         label = f"f{len(paths) + 1}"; names.place = name; lines = []; before = count.copy()
         try:
-            for language, part in pieces(p, source):
+            for language, part in pieces(p, source) if not settings else []:
                 if language == "python": x = Python(parse(part)); got, every, kept = x.out, x.all, x.kept
                 else: got, every = sql_file(part) if language == "sql" else jvm(part, p.suffix == ".java"); kept = len(got)
                 if got: lines += [f"language {'PY' if language == 'python' else 'SQL' if language == 'sql' else 'scala' if p.suffix != '.java' else 'java'}", *got]; count[f"files: {language}"] += 1; count["statements kept"] += kept
                 count["statements"] += every
+            if settings: lines = ["language SQL", *(f"L{n} sql`{sql(q)}`" for n, q in settings)]; count["files: settings"] += 1; count["statements kept"] += len(settings); count["statements"] += len(settings)
         except (SyntaxError, ValueError, RecursionError, MemoryError, KeyError, AttributeError) as e:
             unread["could not be parsed"] += 1; print(f"NOT READ: {name} ({type(e).__name__})"); newer += [name] * (isinstance(e, SyntaxError) and sys.version_info < GRAMMAR); continue
         if not lines and not spark: count = before; count["files without Spark"] += 1; continue
